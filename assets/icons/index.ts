@@ -1,0 +1,15 @@
+export {default as BellIcon} from './Bell';
+export {default as MapIcon} from './Map';
+export {default as MoreIcon} from './More';
+export {default as GraphIcon} from './Graph';
+export {default as TableIcon} from './Table';
+export {default as UsersIcon} from './Users';
+export {default as LogoutIcon} from './Logout';
+export {default as StarIcon} from './StarIcon';
+export {default as FilterIcon} from './Filter';
+export {default as EditMapIcon} from './EditMap';
+export {default as NoDataIcon} from './NoDataIcon';
+export {default as FishInfoIcon} from './FishInfo';
+export {default as FishCountIcon} from './FishCount';
+export {default as MapLayersIcon} from './MapLayers';
+export {default as RegulationsIcon} from './Regulations';

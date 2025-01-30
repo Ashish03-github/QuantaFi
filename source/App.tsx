@@ -1,0 +1,39 @@
+import {StatusBar, StyleSheet} from 'react-native';
+import React from 'react';
+
+// import {useTheme} from './hooks';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
+import Navigation from './navigation';
+import FlashMessage from 'react-native-flash-message';
+
+const App = () => {
+  // const {currentTheme} = useTheme();
+
+  // const barStyle =
+  //   currentTheme === 'default' ? 'dark-content' : 'light-content';
+
+  return (
+    <GestureHandlerRootView style={styles.container}>
+      <SafeAreaProvider>
+        <StatusBar
+          barStyle="light-content"
+          // barStyle={barStyle}
+          backgroundColor="rgba(0,0,0,0)"
+          translucent
+        />
+
+        <Navigation />
+        <FlashMessage position="top" />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
+
+export default App;

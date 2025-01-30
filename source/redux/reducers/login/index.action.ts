@@ -1,0 +1,72 @@
+import EncryptedStorage from 'react-native-encrypted-storage';
+import {apiCallBegan} from '../../actions/api';
+import {logout, request, success, fail} from '.';
+import {RootState} from '../../store';
+import {IloginReq} from './index.types';
+
+export async function storeUserData(data: object, storeName?: string) {
+  try {
+    await EncryptedStorage.setItem(
+      storeName ? storeName : 'loginData',
+      JSON.stringify(data),
+    );
+    return {status: true};
+  } catch (error) {
+    // There was an error on the native side
+    console.log('Could not save data to device storage', error);
+    return {status: false};
+  }
+}
+
+export const retrieveUserData = async (storeName?: string) => {
+  try {
+    const data = await EncryptedStorage.getItem(
+      storeName ? storeName : 'loginData',
+    );
+
+    if (data !== undefined) {
+      return data !== null ? JSON.parse(data) : {};
+    }
+  } catch (error) {
+    // There was an error on the native side
+    console.log('Could not retrieve data from device storage', error);
+    return {status: false};
+  }
+};
+
+async function removeUserSession() {
+  try {
+    await EncryptedStorage.removeItem('loginData');
+    // Congrats! You've just removed your first value!
+  } catch (error) {
+    // There was an error on the native side
+  }
+}
+
+export async function clearStorage() {
+  try {
+    await EncryptedStorage.clear();
+    return {status: true};
+  } catch (error) {
+    // There was an error on the native side
+    console.log('Could not clear data from device storage', error);
+    return {status: false};
+  }
+}
+export const loginSliceValue = (state: RootState) => state.loginReducer;
+const loggedInUserSlice = (state: RootState) => state.loggedInUser;
+
+export const loginUser = (formData: IloginReq, newUser?: boolean) =>
+  apiCallBegan({
+    url: '/users/login',
+    method: 'POST',
+    data: {formData, newUser},
+    onAuthStart: request.type,
+    onAuthSuccess: success.type,
+    onAuthFailed: fail.type,
+  });
+
+export const logoutUser = () =>
+  apiCallBegan({
+    onAuthReset: logout.type,
+  });

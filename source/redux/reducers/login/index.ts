@@ -1,0 +1,78 @@
+import {createSlice} from '@reduxjs/toolkit';
+import type {PayloadAction} from '@reduxjs/toolkit';
+import {LoginError, LoginState, LoginSuccess} from './index.types';
+import {storeUserData, clearStorage} from './index.action';
+import {RootState} from '../../store';
+import {recordError} from '../../../utils/log';
+
+const initialState: LoginState = {
+  loading: false,
+};
+
+export const loginSlice = createSlice({
+  name: 'userLogin',
+  initialState,
+  reducers: {
+    request: state => {
+      state.loading = true;
+    },
+    success: (state, action: PayloadAction<LoginSuccess>) => {
+      state.loading = false;
+      state.error = undefined;
+      state.userDetails = action.payload;
+      storeUserData(action.payload)
+        .then(res =>
+          console.log(
+            'Login Successful and saved data to storage.',
+            res.status,
+          ),
+        )
+        .catch(err =>
+          console.log(
+            'Login Successful but could not save data to device storage',
+          ),
+        );
+    },
+    fetchLoginSuccess: (state, action: PayloadAction<LoginSuccess>) => {
+      state.loading = false;
+      state.error = undefined;
+      state.userDetails = action.payload;
+      console.log('Fetched login data from storage');
+    },
+    turnOffNewUser: (state, action: PayloadAction<LoginSuccess>) => {
+      state.loading = false;
+      state.error = undefined;
+      state.userDetails = action.payload;
+      console.log('Turned off new user flag');
+    },
+    fail: (state, action: PayloadAction<LoginError>) => {
+      state.loading = false;
+      state.userDetails = undefined;
+      state.error = action.payload;
+      recordError(action.payload, 'Login.fail');
+    },
+    logout: (state, action) => {
+      state.loading = false;
+      state.error = undefined;
+      state.userDetails = undefined;
+
+      clearStorage()
+        .then(res => console.log('Logout Successful', res.status))
+        .catch(err => console.log('There is an issue with clearing logout'));
+    },
+  },
+});
+
+// Action creators are generated for each case reducer function
+export const {
+  request,
+  success,
+  fetchLoginSuccess,
+  turnOffNewUser,
+  fail,
+  logout,
+} = loginSlice.actions;
+
+export const loginUserSliceValue = (state: RootState) => state.loginReducer;
+
+export default loginSlice.reducer;

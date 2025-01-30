@@ -1,0 +1,54 @@
+import {ImageBackground, StyleSheet, ScrollView} from 'react-native';
+import React from 'react';
+import type {PropsWithChildren} from 'react';
+import LinearGradient from 'react-native-linear-gradient';
+import {useTheme} from '../hooks';
+import {ThemeLayout} from '../theme/theme.type';
+
+type ContentLoginProps = PropsWithChildren<{}>;
+
+const ContentLogin: React.FC<ContentLoginProps> = props => {
+  const {Colors, Layout} = useTheme();
+  const styles = React.useMemo(() => stylesFn(Layout), [Layout]);
+
+  return (
+    <ImageBackground
+      source={require('../../assets/images/preauth_bg.png')}
+      style={styles.container}>
+      <LinearGradient
+        colors={Colors.preAuthGradient}
+        style={[styles.loginContainer]}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{
+            ...Layout.fill,
+            ...Layout.alignItemsCenter,
+            ...Layout.justifyContentEnd,
+          }}>
+          {props.children}
+        </ScrollView>
+      </LinearGradient>
+    </ImageBackground>
+  );
+};
+
+const stylesFn = (Layout: ThemeLayout) =>
+  StyleSheet.create({
+    container: {
+      ...Layout.fullWidth,
+      ...Layout.fullHeight,
+    },
+    loginContainer: {
+      ...Layout.fill,
+      paddingBottom: 20,
+      paddingHorizontal: 25,
+    },
+    loginContainerInside: {
+      ...Layout.fill,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentEnd,
+    },
+  });
+
+export default ContentLogin;
