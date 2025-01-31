@@ -6,6 +6,7 @@ import {
   HomeScreen,
   LoginScreen,
   RegisterScreen,
+  StartScreen,
 } from '../screens';
 import {
   createStackNavigator,
@@ -15,6 +16,7 @@ import {
 } from '@react-navigation/stack';
 
 export type RootStackParamList = {
+  Start?: undefined;
   Login?: {email: string; newUser?: boolean};
   ForgotPassword?: {email: string};
   Register?: undefined;
@@ -32,8 +34,9 @@ function RootStack() {
         ...TransitionPresets.SlideFromRightIOS,
         headerShown: false,
       }}
-      initialRouteName={'Login'}>
+      initialRouteName={'Start'}>
       {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
+      <Stack.Screen name="Start" component={StartScreen} />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />

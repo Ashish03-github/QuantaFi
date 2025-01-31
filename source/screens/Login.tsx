@@ -1,52 +1,120 @@
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, Image} from 'react-native';
 import React from 'react';
-import {Button, ContentLogin} from '../components';
+import {useNavigation} from '@react-navigation/native';
+import {StackNavigation} from '../navigation';
+import {
+  Button,
+  ContentLogin,
+  InputBox,
+  SimpleButton,
+} from '../components/common';
 import {useTheme} from '../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
+import {EmailIcon, LockIcon} from '../../assets/icons';
+import {usePreAuthStyles} from '../components/pages/PreAuth';
+import {validateEmail, validatePassword} from '../utils/validations';
 
 const LoginScreen = () => {
-  const {Colors, Fonts, Layout} = useTheme();
-  const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout),
-    [Colors, Fonts, Layout],
-  );
+  const navigation = useNavigation<StackNavigation>();
+  const [state, setState] = React.useState({
+    email: {value: '', error: false},
+    password: {value: '', error: false},
+  });
+
+  const {styles} = usePreAuthStyles();
+  const {Colors, Layout} = useTheme();
+
+  const handleLogin = async () => {
+    if (!validateEmail(state.email.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        email: {value: prevVal.email.value, error: true},
+      }));
+    } else if (!validatePassword(state.password.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        password: {value: prevVal.password.value, error: true},
+      }));
+    }
+  };
 
   return (
     <ContentLogin>
       <View style={styles.content}>
-        <Text style={styles.subheading}>{'Manage\nyour finance'}</Text>
-        <Text style={styles.heading}>effortlessly</Text>
-        <Text style={styles.text}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud.
-        </Text>
-        <Button icon="arrowright" containerStyle={{marginTop: 20}} />
+        <Image source={Colors.logo} style={styles.logo} />
+        <Text style={styles.subheading}>{'Log into\nyour account'}</Text>
+        <InputBox
+          label="Email address"
+          icon={
+            <EmailIcon
+              color={state.email.error ? Colors.lightRed : Colors.primaryColor}
+            />
+          }
+          placeholder="Email address"
+          value={state.email.value}
+          error={state.email.error}
+          onChangeText={value =>
+            setState(prevVal => ({
+              ...prevVal,
+              email: {value, error: false},
+            }))
+          }
+          containerStyle={{marginTop: 20, marginBottom: 15}}
+        />
+        <InputBox
+          label="Password"
+          icon={
+            <LockIcon
+              color={
+                state.password.error ? Colors.lightRed : Colors.primaryColor
+              }
+            />
+          }
+          placeholder="Password"
+          value={state.password.value}
+          error={state.password.error}
+          onChangeText={value =>
+            setState(prevVal => ({
+              ...prevVal,
+              password: {value, error: false},
+            }))
+          }
+        />
+        <View
+          style={[
+            Layout.row,
+            Layout.alignItemsCenter,
+            Layout.justifyContentBetween,
+            {marginTop: 20},
+          ]}>
+          <Button icon="arrowright" onPress={handleLogin} />
+          <SimpleButton
+            label="Forgot Password?"
+            onPress={() => navigation.navigate('ForgotPassword')}
+          />
+        </View>
+
+        <View style={styles.lineContent}>
+          <View style={styles.line}></View>
+          <Text style={styles.lineText}>OR</Text>
+          <View style={styles.line}></View>
+        </View>
+
+        <View
+          style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+          <Button
+            label="Sign in with Google"
+            style={[styles.smallButton, {marginRight: 10}]}
+          />
+          <Button label="Sign in with Apple ID" style={styles.smallButton} />
+        </View>
+        <SimpleButton
+          label="Don’t have an account? Register Now"
+          style={styles.bottomBtn}
+          onPress={() => navigation.navigate('Register')}
+        />
       </View>
     </ContentLogin>
   );
 };
-
-const stylesFn = (
-  Colors: ThemeColors,
-  Fonts: ThemeFonts,
-  Layout: ThemeLayout,
-) =>
-  StyleSheet.create({
-    content: {
-      ...Layout.alignItemsStart,
-    },
-    heading: {
-      ...Fonts.font400,
-      ...Fonts.sz40,
-      color: Colors.primaryColor,
-    },
-    subheading: {
-      ...Fonts.font600,
-      ...Fonts.bigFontSize,
-      color: Colors.white,
-    },
-    text: {...Fonts.font500, ...Fonts.sz13, color: Colors.lightGrey},
-  });
 
 export default LoginScreen;

@@ -2,8 +2,8 @@ import {ImageBackground, StyleSheet, ScrollView} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import {useTheme} from '../hooks';
-import {ThemeLayout} from '../theme/theme.type';
+import {useTheme} from '../../hooks';
+import {ThemeLayout} from '../../theme/theme.type';
 
 type ContentLoginProps = PropsWithChildren<{}>;
 
@@ -13,7 +13,7 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
 
   return (
     <ImageBackground
-      source={require('../../assets/images/preauth_bg.png')}
+      source={require('../../../assets/images/preauth_bg.png')}
       style={styles.container}>
       <LinearGradient
         colors={Colors.preAuthGradient}

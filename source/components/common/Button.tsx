@@ -9,12 +9,12 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/AntDesign';
-import {useTheme} from '../hooks';
-import {btnOpacity} from '../theme/variables';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
+import {useTheme} from '../../hooks';
+import {btnOpacity} from '../../theme/variables';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface ButtonProps {
-  icon: string;
+  icon?: string;
   label?: string;
   onPress?: (event: GestureResponderEvent) => void;
   containerStyle?: StyleProp<ViewStyle>;
@@ -41,7 +41,9 @@ const Button: React.FC<ButtonProps> = props => {
         {props.label ? (
           <Text style={styles.buttonText}>{props.label}</Text>
         ) : null}
-        <Icon name={props.icon} size={25} color={Colors.white} />
+        {props.icon ? (
+          <Icon name={props.icon} size={25} color={Colors.white} />
+        ) : null}
       </LinearGradient>
     </TouchableOpacity>
   );
@@ -64,7 +66,6 @@ const stylesFn = (
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
       color: Colors.white,
-      marginRight: 10,
     },
   });
 

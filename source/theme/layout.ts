@@ -177,7 +177,7 @@ export default function (Colors: ThemeColors) {
       opacity: 1,
     },
     shadow: {
-      shadowColor: Colors.shadowColorLight,
+      // shadowColor: Colors.shadowColorLight,
       shadowOffset: {
         width: 0,
         height: 4,
@@ -187,7 +187,7 @@ export default function (Colors: ThemeColors) {
       elevation: 8,
     },
     shadowDark: {
-      shadowColor: Colors.shadowColor,
+      // shadowColor: Colors.shadowColor,
       shadowOffset: {
         width: 0,
         height: 4,
