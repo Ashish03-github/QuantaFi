@@ -1,0 +1,68 @@
+import {View, Text, Image, GestureResponderEvent} from 'react-native';
+import React from 'react';
+import {useNavigation} from '@react-navigation/native';
+import {StackNavigation} from '../../../navigation';
+import usePreAuthStyles from './usePreAuthStyles';
+import {useTheme} from '../../../hooks';
+import {Button, InputBox, SimpleButton} from '../../common';
+import {EmailIcon, LockIcon} from '../../../../assets/icons';
+import {IForgotPasswordState} from './index.type';
+
+interface ForgotPasswordStep1Props {
+  handleVerifyEmail?: (event: GestureResponderEvent) => void;
+  setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
+  state: IForgotPasswordState;
+}
+
+const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
+  handleVerifyEmail,
+  setState,
+  state,
+}) => {
+  const navigation = useNavigation<StackNavigation>();
+  const {styles} = usePreAuthStyles();
+  const {Colors, Layout} = useTheme();
+
+  return (
+    <View style={styles.content}>
+      <Image source={Colors.logo} style={styles.logo} />
+      <Text style={styles.subheading}>{'Forgot\nPassword?'}</Text>
+      <InputBox
+        label="Email address"
+        icon={
+          <EmailIcon
+            color={state.email.error ? Colors.lightRed : Colors.primaryColor}
+          />
+        }
+        placeholder="Email address"
+        value={state.email.value}
+        error={state.email.error}
+        onChangeText={value =>
+          setState(prevVal => ({
+            ...prevVal,
+            email: {value, error: false},
+          }))
+        }
+        containerStyle={{marginTop: 20, marginBottom: 15}}
+      />
+
+      <View
+        style={[
+          Layout.row,
+          Layout.alignItemsCenter,
+          Layout.justifyContentBetween,
+          {marginBottom: 20},
+        ]}>
+        <Button icon="arrowright" onPress={handleVerifyEmail} />
+      </View>
+
+      <SimpleButton
+        label="Already have an account? Login Now"
+        style={styles.bottomBtn}
+        onPress={() => navigation.navigate('Login')}
+      />
+    </View>
+  );
+};
+
+export default ForgotPasswordStep1;

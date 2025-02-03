@@ -7,11 +7,12 @@ import {
   StyleProp,
   TextStyle,
   ViewStyle,
+  TouchableOpacity,
 } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useTheme} from '../../hooks';
-import {EmailIcon} from '../../../assets/icons';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface InputBoxProps extends TextInputProps {
@@ -22,7 +23,10 @@ interface InputBoxProps extends TextInputProps {
   containerStyle?: StyleProp<ViewStyle>;
 }
 
-const InputBox: React.FC<InputBoxProps> = props => {
+const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
+  const [showPassword, setShowPassword] = React.useState<boolean | undefined>(
+    props.secureTextEntry,
+  );
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
@@ -33,19 +37,60 @@ const InputBox: React.FC<InputBoxProps> = props => {
 
   return (
     <View style={[styles.container, props.containerStyle]}>
-      <View>
+      <View
+        style={{
+          width: editable
+            ? props.secureTextEntry
+              ? '80%'
+              : '90%'
+            : props.secureTextEntry
+            ? '70%'
+            : '80%',
+        }}>
         <Text style={[styles.label, {color: primaryColor}]}>{props.label}</Text>
         <TextInput
           {...props}
+          editable={editable}
+          secureTextEntry={showPassword}
           style={[styles.textInput, props.style, {color: whiteColor}]}
           placeholderTextColor={Colors.lightGrey}
         />
       </View>
-      {typeof props.icon === 'string' ? (
-        <Icon name={props.icon} size={25} color={primaryColor} />
-      ) : (
-        props.icon
-      )}
+      <View style={[Layout.row, Layout.alignItemsCenter]}>
+        {!editable ? (
+          <Ionicons
+            name="lock-closed"
+            size={15}
+            color={Colors.lightGrey}
+            style={{marginRight: 5}}
+          />
+        ) : null}
+        {props.secureTextEntry ? (
+          <TouchableOpacity
+            onPress={() => setShowPassword(prevVal => !prevVal)}>
+            {showPassword ? (
+              <Ionicons
+                name="eye-outline"
+                size={25}
+                color={Colors.lightGrey}
+                style={{marginRight: 5}}
+              />
+            ) : (
+              <Ionicons
+                name="eye-off-outline"
+                size={25}
+                color={Colors.lightGrey}
+                style={{marginRight: 5}}
+              />
+            )}
+          </TouchableOpacity>
+        ) : null}
+        {typeof props.icon === 'string' ? (
+          <Icon name={props.icon} size={25} color={primaryColor} />
+        ) : (
+          props.icon
+        )}
+      </View>
     </View>
   );
 };

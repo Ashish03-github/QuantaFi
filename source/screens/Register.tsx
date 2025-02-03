@@ -1,11 +1,115 @@
-import {View, Text} from 'react-native';
+import {View, Text, Image} from 'react-native';
 import React from 'react';
+import {useNavigation} from '@react-navigation/native';
+import {StackNavigation} from '../navigation';
+import {
+  Button,
+  ContentLogin,
+  InputBox,
+  SimpleButton,
+} from '../components/common';
+import {usePreAuthStyles} from '../components/pages/PreAuth';
+import {useTheme} from '../hooks';
+import {validateEmail, validatePassword} from '../utils/validations';
+import {EmailIcon, LockIcon} from '../../assets/icons';
 
 const RegisterScreen = () => {
+  const navigation = useNavigation<StackNavigation>();
+  const [state, setState] = React.useState({
+    email: {value: '', error: false},
+    password: {value: '', error: false},
+  });
+
+  const {styles} = usePreAuthStyles();
+  const {Colors, Layout} = useTheme();
+
+  const handleRegister = async () => {
+    if (!validateEmail(state.email.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        email: {value: prevVal.email.value, error: true},
+      }));
+    } else if (!validatePassword(state.password.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        password: {value: prevVal.password.value, error: true},
+      }));
+    }
+  };
+
   return (
-    <View>
-      <Text>RegisterScreen</Text>
-    </View>
+    <ContentLogin>
+      <View style={styles.content}>
+        <Image source={Colors.logo} style={styles.logo} />
+        <Text style={styles.subheading}>{'Register\nyour account'}</Text>
+        <InputBox
+          label="Email address"
+          icon={
+            <EmailIcon
+              color={state.email.error ? Colors.lightRed : Colors.primaryColor}
+            />
+          }
+          placeholder="Email address"
+          value={state.email.value}
+          error={state.email.error}
+          onChangeText={value =>
+            setState(prevVal => ({
+              ...prevVal,
+              email: {value, error: false},
+            }))
+          }
+          containerStyle={{marginTop: 20, marginBottom: 15}}
+        />
+        <InputBox
+          label="Password"
+          icon={
+            <LockIcon
+              color={
+                state.password.error ? Colors.lightRed : Colors.primaryColor
+              }
+            />
+          }
+          placeholder="Password"
+          value={state.password.value}
+          error={state.password.error}
+          onChangeText={value =>
+            setState(prevVal => ({
+              ...prevVal,
+              password: {value, error: false},
+            }))
+          }
+        />
+        <View
+          style={[
+            Layout.row,
+            Layout.alignItemsCenter,
+            Layout.justifyContentBetween,
+            {marginTop: 20},
+          ]}>
+          <Button icon="arrowright" onPress={handleRegister} />
+        </View>
+
+        <View style={styles.lineContent}>
+          <View style={styles.line}></View>
+          <Text style={styles.lineText}>OR</Text>
+          <View style={styles.line}></View>
+        </View>
+
+        <View
+          style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+          <Button
+            label="Sign in with Google"
+            style={[styles.smallButton, {marginRight: 10}]}
+          />
+          <Button label="Sign in with Apple ID" style={styles.smallButton} />
+        </View>
+        <SimpleButton
+          label="Already have an account? Login Now"
+          style={styles.bottomBtn}
+          onPress={() => navigation.navigate('Login')}
+        />
+      </View>
+    </ContentLogin>
   );
 };
 

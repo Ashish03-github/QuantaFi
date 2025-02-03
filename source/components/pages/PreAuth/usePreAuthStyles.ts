@@ -38,6 +38,7 @@ const stylesFn = (
       color: Colors.white,
     },
     text: {...Fonts.font500, ...Fonts.sz13, color: Colors.lightGrey},
+    smallText: {...Fonts.font500, ...Fonts.sz11, color: Colors.lightGrey},
     lineContent: {
       ...Layout.row,
       ...Layout.alignItemsCenter,

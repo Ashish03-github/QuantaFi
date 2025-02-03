@@ -69,6 +69,7 @@ const LoginScreen = () => {
               }
             />
           }
+          secureTextEntry
           placeholder="Password"
           value={state.password.value}
           error={state.password.error}
