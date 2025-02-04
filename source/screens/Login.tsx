@@ -16,8 +16,8 @@ import {validateEmail, validatePassword} from '../utils/validations';
 const LoginScreen = () => {
   const navigation = useNavigation<StackNavigation>();
   const [state, setState] = React.useState({
-    email: {value: '', error: false},
-    password: {value: '', error: false},
+    email: {value: 'test@test.com', error: false},
+    password: {value: 'Test@123', error: false},
   });
 
   const {styles} = usePreAuthStyles();
@@ -34,6 +34,8 @@ const LoginScreen = () => {
         ...prevVal,
         password: {value: prevVal.password.value, error: true},
       }));
+    } else {
+      navigation.navigate('Welcome');
     }
   };
 

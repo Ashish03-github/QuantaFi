@@ -2,12 +2,12 @@
  * @format
  */
 
+import 'react-native-gesture-handler';
 import {AppRegistry, Text, TextInput} from 'react-native';
 import App from './source/App';
 import {name as appName} from './app.json';
 import {store} from './source/redux/store';
 import {Provider} from 'react-redux';
-import 'react-native-gesture-handler';
 
 const Main = () => {
   Text.defaultProps = Text.defaultProps || {};

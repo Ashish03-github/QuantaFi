@@ -1,6 +1,7 @@
 import {View, Text, Image, GestureResponderEvent} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
+import Animated, {SlideOutLeft} from 'react-native-reanimated';
 import {StackNavigation} from '../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
 import {useTheme} from '../../../hooks';
@@ -24,7 +25,7 @@ const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
   const {Colors, Layout} = useTheme();
 
   return (
-    <View style={styles.content}>
+    <Animated.View style={styles.content} exiting={SlideOutLeft.duration(500)}>
       <Image source={Colors.logo} style={styles.logo} />
       <Text style={styles.subheading}>{'Forgot\nPassword?'}</Text>
       <InputBox
@@ -61,7 +62,7 @@ const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
         style={styles.bottomBtn}
         onPress={() => navigation.navigate('Login')}
       />
-    </View>
+    </Animated.View>
   );
 };
 

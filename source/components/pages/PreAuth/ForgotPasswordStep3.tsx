@@ -1,11 +1,11 @@
 import {View, Text, Image, GestureResponderEvent} from 'react-native';
+import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import React from 'react';
 import usePreAuthStyles from './usePreAuthStyles';
 import {useTheme} from '../../../hooks';
 import {Button, InputBox} from '../../common';
 import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {IForgotPasswordState} from './index.type';
-import {returnOnlyNumber} from '../../../utils/validations';
 
 interface ForgotPasswordStep3Props {
   handleChangePassword?: (event: GestureResponderEvent) => void;
@@ -22,7 +22,10 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
   const {Colors, Layout} = useTheme();
 
   return (
-    <View style={styles.content}>
+    <Animated.View
+      style={styles.content}
+      entering={SlideInRight.duration(500)}
+      exiting={SlideOutLeft.duration(500)}>
       <Image source={Colors.logo} style={styles.logo} />
       <Text style={styles.subheading}>{'Forgot\nPassword?'}</Text>
       <InputBox
@@ -72,7 +75,7 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
         ]}>
         <Button icon="arrowright" onPress={handleChangePassword} />
       </View>
-    </View>
+    </Animated.View>
   );
 };
 

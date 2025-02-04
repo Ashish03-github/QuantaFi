@@ -6,7 +6,9 @@ import {
   HomeScreen,
   LoginScreen,
   RegisterScreen,
+  SetupBudgetScreen,
   StartScreen,
+  WelcomeScreen,
 } from '../screens';
 import {
   createStackNavigator,
@@ -17,9 +19,11 @@ import {
 
 export type RootStackParamList = {
   Start?: undefined;
+  Welcome?: undefined;
   Login?: {email: string; newUser?: boolean};
   ForgotPassword?: {email: string};
   Register?: undefined;
+  SetupBudget?: undefined;
   Home: undefined;
 };
 
@@ -40,6 +44,8 @@ function RootStack() {
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+      <Stack.Screen name="Welcome" component={WelcomeScreen} />
+      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} />
     </Stack.Navigator>
   );
 }

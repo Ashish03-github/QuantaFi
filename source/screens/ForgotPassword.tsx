@@ -1,5 +1,7 @@
 import React from 'react';
 import {ContentLogin} from '../components/common';
+import {useNavigation} from '@react-navigation/native';
+import {StackNavigation} from '../navigation';
 import {
   ForgotPasswordStep1,
   ForgotPasswordStep2,
@@ -9,11 +11,12 @@ import {validateEmail, validatePassword} from '../utils/validations';
 import {IForgotPasswordState} from '../components/pages/PreAuth/index.type';
 
 const ForgotPasswordScreen = () => {
+  const navigation = useNavigation<StackNavigation>();
   const [cuurentStep, setCurrentStep] = React.useState<number>(1);
   const [state, setState] = React.useState<IForgotPasswordState>({
-    email: {value: '', error: false},
-    code: {value: '', error: false},
-    password: {value: '', error: false},
+    email: {value: 'test@test.com', error: false},
+    code: {value: '123456', error: false},
+    password: {value: 'Test@123', error: false},
   });
 
   const handleVerifyEmail = async () => {
@@ -60,7 +63,7 @@ const ForgotPasswordScreen = () => {
         password: {value: prevVal.password.value, error: true},
       }));
     } else {
-      setCurrentStep(1);
+      navigation.navigate('Welcome');
     }
   };
 
