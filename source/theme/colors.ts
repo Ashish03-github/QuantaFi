@@ -4,6 +4,7 @@ export const Colors = {
 
     preAuthGradient: ['rgba(0,0,0,0)', 'rgba(0,0,0,1)'],
     postAuthGradient: ['rgba(0,44,56,0)', 'rgba(0,44,56,1)'],
+    contentGradient: ['rgba(0,44,56,.7)', 'rgba(0,44,56,1)'],
     btnGradient: ['rgba(0,53,68,1)', 'rgba(0,88,113,1)'],
 
     backgroundColor: '#002C38',
@@ -27,6 +28,7 @@ export const Colors = {
 
     preAuthGradient: ['rgba(0,0,0,0)', 'rgba(0,0,0,1)'],
     postAuthGradient: ['rgba(0,44,56,0)', 'rgba(0,44,56,1)'],
+    contentGradient: ['rgba(0,44,56,.7)', 'rgba(0,44,56,1)'],
     btnGradient: ['rgba(0,53,68,1)', 'rgba(0,88,113,1)'],
 
     backgroundColor: '#002C38',

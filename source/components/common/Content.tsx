@@ -1,4 +1,4 @@
-import {View, StyleSheet, GestureResponderEvent} from 'react-native';
+import {View, StyleSheet, GestureResponderEvent, Image} from 'react-native';
 import React from 'react';
 import type {FC, PropsWithChildren} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
@@ -11,6 +11,7 @@ import Button from './Button';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
 import {StackNavigation} from '../../navigation';
+import LinearGradient from 'react-native-linear-gradient';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -56,6 +57,13 @@ const Content: FC<ContentProps> = props => {
 
   return (
     <View style={[styles.container]}>
+      <Image
+        source={require('../../../assets/images/contentbg.jpg')}
+        style={[styles.image, StyleSheet.absoluteFill]}
+      />
+      <LinearGradient
+        colors={Colors.contentGradient}
+        style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <View
@@ -103,6 +111,10 @@ const stylesFn = (
       backgroundColor: Colors.backgroundColor,
       paddingTop: 10,
       position: 'relative',
+    },
+    image: {
+      ...Layout.screenWidth,
+      height: Layout.screenHeight.height / 2,
     },
   });
 
