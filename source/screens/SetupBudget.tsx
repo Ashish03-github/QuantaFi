@@ -1,6 +1,8 @@
 import {View, Text, Image, StyleSheet} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
+import {useNavigation} from '@react-navigation/native';
+import {StackNavigation} from '../navigation';
 import {useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
@@ -14,6 +16,8 @@ import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 
 const SetupBudgetScreen = () => {
+  const navigation = useNavigation<StackNavigation>();
+
   const [currentBudget, setCurrentBudget] = React.useState<
     'monthly' | 'yearly'
   >('monthly');
@@ -118,6 +122,23 @@ const SetupBudgetScreen = () => {
               budget: returnOnlyNumber((Number(data) * 1).toString()),
             }))
           }
+          onIncrement={() =>
+            setCurrentBudgetItem(prevVal => ({
+              ...prevVal,
+              budget: prevVal.budget
+                ? (Number(prevVal.budget) + 100).toString()
+                : '100',
+            }))
+          }
+          onDecrement={() =>
+            setCurrentBudgetItem(prevVal => ({
+              ...prevVal,
+              budget:
+                Number(prevVal.budget) >= 100
+                  ? (Number(prevVal.budget) - 100).toString()
+                  : prevVal.budget,
+            }))
+          }
         />
         <View style={styles.dropdown}>
           <Text style={styles.dropdownLabel}>Category</Text>
@@ -169,6 +190,7 @@ const SetupBudgetScreen = () => {
           style={{borderRadius: 100}}
           textStyle={Fonts.mediumFontSize}
           disabled={!budgetItems.length}
+          onPress={() => navigation.navigate('Home')}
         />
       </View>
     </View>
@@ -220,12 +242,14 @@ const stylesFn = (
       borderWidth: 1,
     },
     budgetItems: {
-      marginVertical: 25,
+      marginTop: 25,
+      marginBottom: 15,
     },
     budgetItem: {
       ...Layout.row,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentBetween,
+      marginBottom: 10,
     },
     budgetItemText: {
       ...Fonts.font500,

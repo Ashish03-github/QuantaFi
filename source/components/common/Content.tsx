@@ -1,0 +1,109 @@
+import {View, StyleSheet, GestureResponderEvent} from 'react-native';
+import React from 'react';
+import type {FC, PropsWithChildren} from 'react';
+import {useNavigation, useRoute} from '@react-navigation/native';
+
+import {useKeyboard, useTheme} from '../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+import Header from './Header';
+import BottomTab from './BottomTab';
+import Button from './Button';
+import {useSelector} from 'react-redux';
+import {RootState} from '../../redux/store';
+import {StackNavigation} from '../../navigation';
+
+type ContentProps = PropsWithChildren<{
+  loading?: boolean;
+  noBottom?: boolean;
+  headerText?: string;
+  bottomSheetTitle?: string;
+  bottomSheetHeight?: number;
+  showBottomSheet?: boolean;
+  bottomButtonLabel?: string;
+  bottomButtonLoading?: boolean;
+  bottomButtonOnPress?: (event: GestureResponderEvent) => void;
+  onCloseBottomSheet?: () => void;
+  onBackPress?: () => void;
+  bottomSheetContent?: JSX.Element | JSX.Element[];
+}>;
+
+const Content: FC<ContentProps> = props => {
+  const route = useRoute();
+  const {keyboardOpen} = useKeyboard();
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  const bottomTabs = [
+    'Home',
+    'FishCounts',
+    'FishInfo',
+    'Regulations',
+    'MyProfile',
+  ];
+
+  const navigation = useNavigation<StackNavigation>();
+  const loginReducer = useSelector((state: RootState) => state.loginReducer);
+
+  // React.useEffect(() => {
+  //   if (!loginReducer.userDetails) {
+  //     navigation.navigate('Login');
+  //     setLogoutModal(false);
+  //   }
+  // }, [loginReducer]);
+
+  return (
+    <View style={[styles.container]}>
+      <Header headerText={props.headerText} onBackPress={props.onBackPress} />
+
+      <View
+        style={{
+          paddingHorizontal: 20,
+          paddingBottom: keyboardOpen
+            ? 20
+            : bottomTabs.includes(route.name) && !props.bottomButtonLabel
+            ? 250
+            : props.bottomButtonLabel
+            ? 250
+            : 20,
+        }}>
+        {props.children}
+      </View>
+
+      {/* {props.loading ? <FishingIconLoader /> : null} */}
+
+      {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
+          route.name,
+        ) && !props.bottomButtonLabel ? (
+        <BottomTab />
+      ) : props.bottomButtonLabel ? (
+        <Button
+          disabled={props.bottomButtonLoading}
+          label={props.bottomButtonLabel ? props.bottomButtonLabel : ''}
+          onPress={props.bottomButtonOnPress}
+          withGradient={false}
+          style={{borderRadius: 100}}
+          textStyle={Fonts.mediumFontSize}
+        />
+      ) : null}
+    </View>
+  );
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: Colors.backgroundColor,
+      paddingTop: 10,
+      position: 'relative',
+    },
+  });
+
+export default Content;

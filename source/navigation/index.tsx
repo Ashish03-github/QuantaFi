@@ -39,13 +39,14 @@ function RootStack() {
         headerShown: false,
       }}
       initialRouteName={'Start'}>
-      {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
       <Stack.Screen name="Start" component={StartScreen} />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
       <Stack.Screen name="Welcome" component={WelcomeScreen} />
       <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} />
+
+      <Stack.Screen name="Home" component={HomeScreen} />
     </Stack.Navigator>
   );
 }
