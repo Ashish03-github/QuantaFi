@@ -4,22 +4,173 @@ import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
+import {
+  Button,
+  Dropdown,
+  IncDecInputBox,
+  SimpleButton,
+} from '../components/common';
+import {ButtonProps} from '../components/common/Button';
+import {returnOnlyNumber} from '../utils/validations';
 
 const SetupBudgetScreen = () => {
+  const [currentBudget, setCurrentBudget] = React.useState<
+    'monthly' | 'yearly'
+  >('monthly');
+  const [activeCategories, setActiveCategories] = React.useState([
+    {label: 'Food', value: 'Food'},
+    {label: 'Rent', value: 'Rent'},
+    {label: 'Utilities', value: 'Utilities'},
+    {label: 'Entertainment', value: 'Entertainment'},
+  ]);
+  const [budgetItems, setBudgetItems] = React.useState<
+    {category: string; budget: string}[]
+  >([]);
+  const [currentBudgetItem, setCurrentBudgetItem] = React.useState<{
+    category: string;
+    budget: string;
+  }>({category: '', budget: ''});
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
+
+  const buttons: ButtonProps[] = [
+    {
+      label: 'Monthly',
+      withGradient: false,
+      style: [
+        styles.button,
+        {
+          borderColor:
+            currentBudget === 'monthly'
+              ? Colors.primaryColor
+              : Colors.backgroundColor2,
+        },
+      ],
+      textStyle: {
+        color: currentBudget === 'monthly' ? Colors.primaryColor : Colors.white,
+      },
+      onPress: () => setCurrentBudget('monthly'),
+    },
+    {
+      label: 'Yearly',
+      withGradient: false,
+      style: [
+        styles.button,
+        {
+          marginLeft: 5,
+          borderColor:
+            currentBudget === 'yearly'
+              ? Colors.primaryColor
+              : Colors.backgroundColor2,
+        },
+      ],
+      textStyle: {
+        color: currentBudget === 'yearly' ? Colors.primaryColor : Colors.white,
+      },
+      onPress: () => setCurrentBudget('yearly'),
+    },
+  ];
+
   return (
     <View style={styles.container}>
       <Image
-        source={require('../../assets/images/Welcome1.png')}
-        style={[styles.image]}
+        source={require('../../assets/images/budget.jpg')}
+        style={[styles.image, StyleSheet.absoluteFill]}
       />
       <LinearGradient
         colors={Colors.postAuthGradient}
         style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
+
+      <View style={styles.content}>
+        <Image source={Colors.logo} style={styles.logo} />
+        <Text style={styles.subheading}>Set up your</Text>
+        <Text style={styles.heading}>Budget</Text>
+        <View style={styles.hrLine}></View>
+
+        <View style={Layout.row}>
+          {buttons.map(button => (
+            <Button key={button.label} {...button} />
+          ))}
+        </View>
+
+        {budgetItems.length ? (
+          <View style={styles.budgetItems}>
+            {budgetItems.map((item, index) => (
+              <View key={item.category + index} style={styles.budgetItem}>
+                <Text style={styles.budgetItemText}>{item.category}</Text>
+                <View style={styles.budgetItemLine}></View>
+                <Text style={styles.budgetItemText}>${item.budget}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
+        <IncDecInputBox
+          placeholder="0"
+          value={currentBudgetItem.budget}
+          keyboardType="number-pad"
+          onChangeText={data =>
+            setCurrentBudgetItem(prevVal => ({
+              ...prevVal,
+              budget: returnOnlyNumber((Number(data) * 1).toString()),
+            }))
+          }
+        />
+        <View style={styles.dropdown}>
+          <Text style={styles.dropdownLabel}>Category</Text>
+          <Dropdown
+            data={activeCategories}
+            // dropdownPosition="auto"
+            dropdownPosition="top"
+            style={{width: Layout.screenWidth.width / 2}}
+            value={currentBudgetItem.category}
+            placeholder="Select Category"
+            onChange={item =>
+              setCurrentBudgetItem(prevVal => ({
+                ...prevVal,
+                category: item.value,
+              }))
+            }
+            // style={styles.textBox}
+            // textStyle={{marginRight: 10, width: 80}}
+          />
+        </View>
+        <SimpleButton
+          label="Add More +"
+          style={[Layout.selfEnd, {marginVertical: 25}]}
+          labelStyle={{
+            color: !(currentBudgetItem.budget && currentBudgetItem.category)
+              ? Colors.grey
+              : Colors.primaryColor,
+          }}
+          disabled={!(currentBudgetItem.budget && currentBudgetItem.category)}
+          onPress={() => {
+            const budgetItemsTemp = [...budgetItems];
+            const activeCategoriesTemp = [...activeCategories];
+            budgetItemsTemp.push({
+              category: currentBudgetItem.category,
+              budget: currentBudgetItem.budget,
+            });
+            activeCategoriesTemp.filter(
+              category => category.value !== currentBudgetItem.category,
+            );
+            setBudgetItems(budgetItemsTemp);
+            setActiveCategories(activeCategoriesTemp);
+            setCurrentBudgetItem({category: '', budget: ''});
+          }}
+        />
+
+        <Button
+          label="Save"
+          withGradient={false}
+          style={{borderRadius: 100}}
+          textStyle={Fonts.mediumFontSize}
+          disabled={!budgetItems.length}
+        />
+      </View>
     </View>
   );
 };
@@ -32,11 +183,73 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       ...Layout.fill,
+      ...Layout.justifyContentEnd,
       backgroundColor: Colors.backgroundColor,
+      paddingBottom: 20,
     },
     image: {
       width: SCREEN_WIDTH,
       height: 300,
+    },
+    content: {paddingHorizontal: 25},
+    logo: {
+      height: 40,
+      width: 40 * 0.833,
+      marginBottom: 10,
+    },
+    heading: {
+      ...Fonts.font400,
+      ...Fonts.sz25,
+      color: Colors.primaryColor,
+    },
+    subheading: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+    },
+    hrLine: {
+      height: 7,
+      width: 35,
+      backgroundColor: Colors.primaryColor,
+      borderRadius: 20,
+      marginBottom: 30,
+    },
+    button: {
+      paddingVertical: 3,
+      paddingHorizontal: 15,
+      borderWidth: 1,
+    },
+    budgetItems: {
+      marginVertical: 25,
+    },
+    budgetItem: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentBetween,
+    },
+    budgetItemText: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+    },
+    budgetItemLine: {
+      ...Layout.fill,
+      borderWidth: 1,
+      borderColor: Colors.lightGrey,
+      borderStyle: 'dashed',
+      borderRadius: 20,
+      marginHorizontal: 10,
+    },
+    dropdown: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
+    },
+    dropdownLabel: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+      marginRight: 10,
     },
   });
 

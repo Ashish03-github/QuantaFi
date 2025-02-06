@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   GestureResponderEvent,
+  TextStyle,
 } from 'react-native';
 import React from 'react';
 import {useTheme} from '../../hooks';
@@ -13,8 +14,10 @@ import {btnOpacity} from '../../theme/variables';
 
 interface SimpleButtonProps {
   label: string;
+  disabled?: boolean;
   onPress?: (event: GestureResponderEvent) => void;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
 }
 
 const SimpleButton: React.FC<SimpleButtonProps> = props => {
@@ -25,8 +28,9 @@ const SimpleButton: React.FC<SimpleButtonProps> = props => {
     <TouchableOpacity
       activeOpacity={btnOpacity}
       onPress={props.onPress}
+      disabled={props.disabled}
       style={props.style}>
-      <Text style={styles.label}>{props.label}</Text>
+      <Text style={[styles.label, props.labelStyle]}>{props.label}</Text>
     </TouchableOpacity>
   );
 };

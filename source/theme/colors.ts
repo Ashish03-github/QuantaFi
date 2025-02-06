@@ -7,6 +7,7 @@ export const Colors = {
     btnGradient: ['rgba(0,53,68,1)', 'rgba(0,88,113,1)'],
 
     backgroundColor: '#002C38',
+    backgroundColor2: '#005871',
     backgroundColorLight: 'rgba(0,44,56,0.6)',
     textBoxBg1: 'rgba(108,108,108,.8)',
     textBoxBg2: '#005469',
@@ -29,6 +30,7 @@ export const Colors = {
     btnGradient: ['rgba(0,53,68,1)', 'rgba(0,88,113,1)'],
 
     backgroundColor: '#002C38',
+    backgroundColor2: '#005871',
     backgroundColorLight: 'rgba(0,44,56,0.6)',
     textBoxBg1: 'rgba(108,108,108,.8)',
     textBoxBg2: '#005469',

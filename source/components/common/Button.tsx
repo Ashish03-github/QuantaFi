@@ -6,6 +6,8 @@ import {
   GestureResponderEvent,
   StyleProp,
   ViewStyle,
+  View,
+  TextStyle,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/AntDesign';
@@ -13,15 +15,20 @@ import {useTheme} from '../../hooks';
 import {btnOpacity} from '../../theme/variables';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
-interface ButtonProps {
+export interface ButtonProps {
   icon?: string;
+  iconSize?: number;
+  iconColor?: string;
   label?: string;
+  withGradient?: boolean;
+  disabled?: boolean;
   onPress?: (event: GestureResponderEvent) => void;
   containerStyle?: StyleProp<ViewStyle>;
   style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
 }
 
-const Button: React.FC<ButtonProps> = props => {
+const Button: React.FC<ButtonProps> = ({withGradient = true, ...props}) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
@@ -31,20 +38,55 @@ const Button: React.FC<ButtonProps> = props => {
   return (
     <TouchableOpacity
       activeOpacity={btnOpacity}
+      disabled={props.disabled}
       style={[styles.button, props.containerStyle]}
       onPress={props.onPress}>
-      <LinearGradient
-        useAngle
-        angle={90}
-        colors={Colors.btnGradient}
-        style={[styles.buttonGrad, props.style]}>
-        {props.label ? (
-          <Text style={styles.buttonText}>{props.label}</Text>
-        ) : null}
-        {props.icon ? (
-          <Icon name={props.icon} size={25} color={Colors.white} />
-        ) : null}
-      </LinearGradient>
+      {withGradient ? (
+        <LinearGradient
+          useAngle
+          angle={90}
+          colors={
+            props.disabled ? [Colors.grey, Colors.grey] : Colors.btnGradient
+          }
+          style={[styles.buttonGrad, props.style]}>
+          {props.label ? (
+            <Text style={[styles.buttonText, props.textStyle]}>
+              {props.label}
+            </Text>
+          ) : null}
+          {props.icon ? (
+            <Icon
+              name={props.icon}
+              size={props.iconSize ? props.iconSize : 25}
+              color={props.iconColor ? props.iconColor : Colors.white}
+            />
+          ) : null}
+        </LinearGradient>
+      ) : (
+        <View
+          style={[
+            styles.buttonGrad,
+            {
+              backgroundColor: props.disabled
+                ? Colors.grey
+                : Colors.backgroundColor2,
+            },
+            props.style,
+          ]}>
+          {props.label ? (
+            <Text style={[styles.buttonText, props.textStyle]}>
+              {props.label}
+            </Text>
+          ) : null}
+          {props.icon ? (
+            <Icon
+              name={props.icon}
+              size={props.iconSize ? props.iconSize : 25}
+              color={props.iconColor ? props.iconColor : Colors.white}
+            />
+          ) : null}
+        </View>
+      )}
     </TouchableOpacity>
   );
 };
