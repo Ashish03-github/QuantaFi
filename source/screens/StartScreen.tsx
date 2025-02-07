@@ -1,13 +1,13 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {StackNavigation} from '../navigation';
+import {DrawerNavigation} from '../navigation';
 import {useTheme} from '../hooks';
 import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {Button, ContentLogin} from '../components/common';
 
 const StartScreen = () => {
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Layout} = useTheme();
 

@@ -1,7 +1,9 @@
 import {View, Text, Image} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {StackNavigation} from '../navigation';
+import {DrawerNavigation} from '../navigation';
+import {useDispatch} from 'react-redux';
+import {loginUser} from '../redux/reducers/login/index.action';
 import {
   Button,
   ContentLogin,
@@ -14,9 +16,10 @@ import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {validateEmail, validatePassword} from '../utils/validations';
 
 const LoginScreen = () => {
-  const navigation = useNavigation<StackNavigation>();
+  const dispatch = useDispatch();
+  const navigation = useNavigation<DrawerNavigation>();
   const [state, setState] = React.useState({
-    email: {value: 'test@test.com', error: false},
+    email: {value: 'anjani@the-algo.com', error: false},
     password: {value: 'Test@123', error: false},
   });
 
@@ -35,7 +38,10 @@ const LoginScreen = () => {
         password: {value: prevVal.password.value, error: true},
       }));
     } else {
-      navigation.navigate('Welcome');
+      // navigation.navigate('Welcome');
+      dispatch(
+        loginUser({email: state.email.value, password: state.password.value}),
+      );
     }
   };
 

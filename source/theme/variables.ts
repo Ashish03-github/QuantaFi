@@ -16,7 +16,7 @@ const large = 30;
 const extraLarge = 90;
 export const btnOpacity = 0.6;
 
-export const BASE_SERVER = '';
+export const BASE_SERVER = 'http://159.65.37.101:5009';
 export const BASE_URL = BASE_SERVER + '/api';
 
 export const MetricsSizes = {

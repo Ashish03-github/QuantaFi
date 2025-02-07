@@ -46,7 +46,7 @@ const api =
 
         // await axios(config);
         console.log('called lgout');
-        
+
         return dispatch({type: onAuthReset, payload: null});
       }
 
@@ -61,9 +61,10 @@ const api =
           version: deviceInfo,
         },
       };
+
       const response = await axios(config);
 
-      if (response.data.success) {
+      if (response.data.status) {
         response.data.newUser = data.newUser;
         // For General
         dispatch(actions.apiCallSuccess(response.data));

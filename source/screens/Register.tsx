@@ -1,7 +1,9 @@
 import {View, Text, Image} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {StackNavigation} from '../navigation';
+import {DrawerNavigation} from '../navigation';
+import {useDispatch} from 'react-redux';
+import {registerUser} from '../redux/reducers/login/index.action';
 import {
   Button,
   ContentLogin,
@@ -14,7 +16,8 @@ import {validateEmail, validatePassword} from '../utils/validations';
 import {EmailIcon, LockIcon} from '../../assets/icons';
 
 const RegisterScreen = () => {
-  const navigation = useNavigation<StackNavigation>();
+  const dispatch = useDispatch();
+  const navigation = useNavigation<DrawerNavigation>();
   const [state, setState] = React.useState({
     email: {value: '', error: false},
     password: {value: '', error: false},
@@ -34,6 +37,13 @@ const RegisterScreen = () => {
         ...prevVal,
         password: {value: prevVal.password.value, error: true},
       }));
+    } else {
+      dispatch(
+        registerUser({
+          email: state.email.value,
+          password: state.password.value,
+        }),
+      );
     }
   };
 

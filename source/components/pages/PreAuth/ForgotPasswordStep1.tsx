@@ -2,7 +2,7 @@ import {View, Text, Image, GestureResponderEvent} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
-import {StackNavigation} from '../../../navigation';
+import {DrawerNavigation} from '../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
 import {useTheme} from '../../../hooks';
 import {Button, InputBox, SimpleButton} from '../../common';
@@ -20,7 +20,7 @@ const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
   setState,
   state,
 }) => {
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
 

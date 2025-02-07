@@ -10,7 +10,7 @@ import BottomTab from './BottomTab';
 import Button from './Button';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
-import {StackNavigation} from '../../navigation';
+import {DrawerNavigation} from '../../navigation';
 import LinearGradient from 'react-native-linear-gradient';
 
 type ContentProps = PropsWithChildren<{
@@ -45,15 +45,15 @@ const Content: FC<ContentProps> = props => {
     'MyProfile',
   ];
 
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
 
-  // React.useEffect(() => {
-  //   if (!loginReducer.userDetails) {
-  //     navigation.navigate('Login');
-  //     setLogoutModal(false);
-  //   }
-  // }, [loginReducer]);
+  React.useEffect(() => {
+    if (!loginReducer.userDetails) {
+      navigation.navigate('Login');
+      // setLogoutModal(false);
+    }
+  }, [loginReducer]);
 
   return (
     <View style={[styles.container]}>

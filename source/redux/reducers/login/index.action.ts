@@ -1,4 +1,5 @@
 // import EncryptedStorage from 'react-native-encrypted-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {apiCallBegan} from '../../actions/api';
 import {logout, request, success, fail} from '.';
 import {RootState} from '../../store';
@@ -6,10 +7,10 @@ import {IloginReq} from './index.types';
 
 export async function storeUserData(data: object, storeName?: string) {
   try {
-    // await EncryptedStorage.setItem(
-    //   storeName ? storeName : 'loginData',
-    //   JSON.stringify(data),
-    // );
+    await AsyncStorage.setItem(
+      storeName ? storeName : 'loginData',
+      JSON.stringify(data),
+    );
     return {status: true};
   } catch (error) {
     // There was an error on the native side
@@ -20,14 +21,13 @@ export async function storeUserData(data: object, storeName?: string) {
 
 export const retrieveUserData = async (storeName?: string) => {
   try {
-    // const data = await EncryptedStorage.getItem(
-    //   storeName ? storeName : 'loginData',
-    // );
+    const data = await AsyncStorage.getItem(
+      storeName ? storeName : 'loginData',
+    );
 
-    // if (data !== undefined) {
-    //   return data !== null ? JSON.parse(data) : {};
-    // }
-    return {};
+    if (data !== undefined) {
+      return data !== null ? JSON.parse(data) : {};
+    }
   } catch (error) {
     // There was an error on the native side
     console.log('Could not retrieve data from device storage', error);
@@ -37,7 +37,7 @@ export const retrieveUserData = async (storeName?: string) => {
 
 async function removeUserSession() {
   try {
-    // await EncryptedStorage.removeItem('loginData');
+    await AsyncStorage.removeItem('loginData');
     // Congrats! You've just removed your first value!
   } catch (error) {
     // There was an error on the native side
@@ -46,7 +46,7 @@ async function removeUserSession() {
 
 export async function clearStorage() {
   try {
-    // await EncryptedStorage.clear();
+    await AsyncStorage.clear();
     return {status: true};
   } catch (error) {
     // There was an error on the native side
@@ -59,7 +59,17 @@ const loggedInUserSlice = (state: RootState) => state.loggedInUser;
 
 export const loginUser = (formData: IloginReq, newUser?: boolean) =>
   apiCallBegan({
-    url: '/users/login',
+    url: '/auth/login',
+    method: 'POST',
+    data: {formData, newUser},
+    onAuthStart: request.type,
+    onAuthSuccess: success.type,
+    onAuthFailed: fail.type,
+  });
+
+export const registerUser = (formData: IloginReq, newUser?: boolean) =>
+  apiCallBegan({
+    url: '/auth/register',
     method: 'POST',
     data: {formData, newUser},
     onAuthStart: request.type,

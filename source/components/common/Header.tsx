@@ -10,7 +10,7 @@ import React from 'react';
 import {useRoute} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
-import {StackNavigation} from '../../navigation';
+import {DrawerNavigation, StackNavigation} from '../../navigation';
 
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {useTheme} from '../../hooks';
@@ -25,7 +25,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = props => {
   const route = useRoute();
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
 
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -37,15 +37,11 @@ const Header: React.FC<HeaderProps> = props => {
     <>
       <View style={[styles.container]}>
         <View style={Layout.rowHCenter}>
-          <Pressable
+          <TouchableOpacity
             style={styles.backBtn}
-            // onPress={
-            //   props.onBackPress ? props.onBackPress : () => navigation.goBack()
-            //   // () => console.log('pressedd')
-            // }
-          >
+            onPress={() => navigation.openDrawer()}>
             <MenuIcon color={Colors.white} />
-          </Pressable>
+          </TouchableOpacity>
           {route.name === 'Home' ? (
             <Image source={Colors.logo} style={styles.logo} />
           ) : (

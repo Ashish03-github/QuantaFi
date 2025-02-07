@@ -1,7 +1,7 @@
 import React from 'react';
 import {ContentLogin} from '../components/common';
 import {useNavigation} from '@react-navigation/native';
-import {StackNavigation} from '../navigation';
+import {DrawerNavigation} from '../navigation';
 import {
   ForgotPasswordStep1,
   ForgotPasswordStep2,
@@ -11,7 +11,7 @@ import {validateEmail, validatePassword} from '../utils/validations';
 import {IForgotPasswordState} from '../components/pages/PreAuth/index.type';
 
 const ForgotPasswordScreen = () => {
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
   const [cuurentStep, setCurrentStep] = React.useState<number>(1);
   const [state, setState] = React.useState<IForgotPasswordState>({
     email: {value: 'test@test.com', error: false},

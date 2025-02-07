@@ -2,7 +2,7 @@ import {View, Text, Image, StyleSheet} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
-import {StackNavigation} from '../navigation';
+import {DrawerNavigation} from '../navigation';
 import {useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
@@ -16,7 +16,7 @@ import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 
 const SetupBudgetScreen = () => {
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
 
   const [currentBudget, setCurrentBudget] = React.useState<
     'monthly' | 'yearly'

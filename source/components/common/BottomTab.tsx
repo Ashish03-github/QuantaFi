@@ -2,7 +2,7 @@ import React from 'react';
 import {Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import Animated, {FlipInXUp, FlipOutXDown} from 'react-native-reanimated';
-import {StackNavigation} from '../../navigation';
+import {DrawerNavigation} from '../../navigation';
 
 import {
   BillsIcon,
@@ -17,7 +17,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {btnOpacity} from '../../theme/variables';
 
 const BottomTab = () => {
-  const navigation = useNavigation<StackNavigation>();
+  const navigation = useNavigation<DrawerNavigation>();
   const route = useRoute();
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(

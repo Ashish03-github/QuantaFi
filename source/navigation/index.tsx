@@ -16,8 +16,19 @@ import {
   StackScreenProps,
   TransitionPresets,
 } from '@react-navigation/stack';
+import {
+  createDrawerNavigator,
+  DrawerScreenProps,
+  DrawerNavigationProp,
+} from '@react-navigation/drawer';
+import {retrieveUserData} from '../redux/reducers/login/index.action';
+import {fetchLoginSuccess} from '../redux/reducers/login';
+import {useDispatch} from 'react-redux';
 
 export type RootStackParamList = {
+  Root: undefined;
+};
+export type RootDrawerParamList = {
   Start?: undefined;
   Welcome?: undefined;
   Login?: {email: string; newUser?: boolean};
@@ -25,28 +36,76 @@ export type RootStackParamList = {
   Register?: undefined;
   SetupBudget?: undefined;
   Home: undefined;
+  Debt?: undefined;
+  Notifications?: undefined;
+  MyProfile?: undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
 export type Props = StackScreenProps<RootStackParamList>;
 const Stack = createStackNavigator<RootStackParamList>();
 
+export type DrawerNavigation = DrawerNavigationProp<RootDrawerParamList>;
+export type DrawerProps = DrawerScreenProps<RootDrawerParamList>;
+const Drawer = createDrawerNavigator<RootDrawerParamList>();
+
+function Root() {
+  return (
+    <Drawer.Navigator
+      screenOptions={{
+        ...TransitionPresets.SlideFromRightIOS,
+        headerShown: false,
+      }}
+      initialRouteName={'Start'}>
+      <Drawer.Screen name="Start" component={StartScreen} />
+      <Drawer.Screen name="Login" component={LoginScreen} />
+      <Drawer.Screen name="Register" component={RegisterScreen} />
+      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+      <Drawer.Screen name="Welcome" component={WelcomeScreen} />
+      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
+
+      <Drawer.Screen name="Home" component={HomeScreen} />
+      <Drawer.Screen name="Debt" component={HomeScreen} />
+      <Drawer.Screen name="Notifications" component={HomeScreen} />
+      <Drawer.Screen name="MyProfile" component={HomeScreen} />
+    </Drawer.Navigator>
+  );
+}
+
 function RootStack() {
+  const dispatch = useDispatch();
+  const [dataLoading, setDataLoading] = React.useState<boolean>(false);
+
+  React.useEffect(() => {
+    const getUserData = async () => {
+      setDataLoading(true);
+      const data = await retrieveUserData();
+
+      if (data?.status) {
+        const newData = {...data, newUser: false};
+        dispatch(fetchLoginSuccess(newData));
+      }
+      setDataLoading(false);
+    };
+    getUserData();
+  }, [dispatch]);
+
   return (
     <Stack.Navigator
       screenOptions={{
         ...TransitionPresets.SlideFromRightIOS,
         headerShown: false,
       }}
-      initialRouteName={'Start'}>
-      <Stack.Screen name="Start" component={StartScreen} />
+      initialRouteName={'Root'}>
+      {/* <Stack.Screen name="Start" component={StartScreen} />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
       <Stack.Screen name="Welcome" component={WelcomeScreen} />
-      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} />
+      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} /> */}
 
-      <Stack.Screen name="Home" component={HomeScreen} />
+      <Stack.Screen name="Root" component={Root} />
+      {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
     </Stack.Navigator>
   );
 }

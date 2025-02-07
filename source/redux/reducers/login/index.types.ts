@@ -1,10 +1,10 @@
 export interface IloginReq {
   email: string;
   password: string;
-  device_type: string;
-  unique_device_id: string;
-  device_id: string;
-  app_version: string;
+  // device_type: string;
+  // unique_device_id: string;
+  // device_id: string;
+  // app_version: string;
 }
 export interface UserDetailsState {
   status: 'success' | 'fail';
@@ -110,15 +110,15 @@ interface IUser {
   zip_code: string;
 }
 export interface LoginSuccess {
+  status: boolean;
+  accessToken: string;
   message: string;
-  success: boolean;
-  newUser: boolean;
-  data: IUser;
+  refreshToken: string;
 }
 export interface LoginError {
   error: {status: number};
   message: string;
-  success: boolean;
+  status: boolean;
 }
 export interface LoginState {
   loading?: boolean;
