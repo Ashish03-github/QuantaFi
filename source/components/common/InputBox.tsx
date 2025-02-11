@@ -18,7 +18,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 interface InputBoxProps extends TextInputProps {
   label: string;
   icon: string | JSX.Element;
-  error?: boolean;
+  error?: string;
   style?: StyleProp<TextStyle>;
   containerStyle?: StyleProp<ViewStyle>;
 }
@@ -36,61 +36,68 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
   const whiteColor = props.error ? Colors.lightRed : Colors.white;
 
   return (
-    <View style={[styles.container, props.containerStyle]}>
-      <View
-        style={{
-          width: editable
-            ? props.secureTextEntry
-              ? '80%'
-              : '90%'
-            : props.secureTextEntry
-            ? '70%'
-            : '80%',
-        }}>
-        <Text style={[styles.label, {color: primaryColor}]}>{props.label}</Text>
-        <TextInput
-          {...props}
-          editable={editable}
-          secureTextEntry={showPassword}
-          style={[styles.textInput, props.style, {color: whiteColor}]}
-          placeholderTextColor={Colors.lightGrey}
-        />
-      </View>
-      <View style={[Layout.row, Layout.alignItemsCenter]}>
-        {!editable ? (
-          <Ionicons
-            name="lock-closed"
-            size={15}
-            color={Colors.lightGrey}
-            style={{marginRight: 5}}
+    <View style={[props.containerStyle]}>
+      <View style={[styles.container]}>
+        <View
+          style={{
+            width: editable
+              ? props.secureTextEntry
+                ? '80%'
+                : '90%'
+              : props.secureTextEntry
+              ? '70%'
+              : '80%',
+          }}>
+          <Text style={[styles.label, {color: primaryColor}]}>
+            {props.label}
+          </Text>
+          <TextInput
+            {...props}
+            editable={editable}
+            secureTextEntry={showPassword}
+            style={[styles.textInput, props.style, {color: whiteColor}]}
+            placeholderTextColor={Colors.lightGrey}
           />
-        ) : null}
-        {props.secureTextEntry ? (
-          <TouchableOpacity
-            onPress={() => setShowPassword(prevVal => !prevVal)}>
-            {showPassword ? (
-              <Ionicons
-                name="eye-outline"
-                size={25}
-                color={Colors.lightGrey}
-                style={{marginRight: 5}}
-              />
-            ) : (
-              <Ionicons
-                name="eye-off-outline"
-                size={25}
-                color={Colors.lightGrey}
-                style={{marginRight: 5}}
-              />
-            )}
-          </TouchableOpacity>
-        ) : null}
-        {typeof props.icon === 'string' ? (
-          <Icon name={props.icon} size={25} color={primaryColor} />
-        ) : (
-          props.icon
-        )}
+        </View>
+        <View style={[Layout.row, Layout.alignItemsCenter]}>
+          {!editable ? (
+            <Ionicons
+              name="lock-closed"
+              size={15}
+              color={Colors.lightGrey}
+              style={{marginRight: 5}}
+            />
+          ) : null}
+          {props.secureTextEntry ? (
+            <TouchableOpacity
+              onPress={() => setShowPassword(prevVal => !prevVal)}>
+              {showPassword ? (
+                <Ionicons
+                  name="eye-outline"
+                  size={25}
+                  color={Colors.lightGrey}
+                  style={{marginRight: 5}}
+                />
+              ) : (
+                <Ionicons
+                  name="eye-off-outline"
+                  size={25}
+                  color={Colors.lightGrey}
+                  style={{marginRight: 5}}
+                />
+              )}
+            </TouchableOpacity>
+          ) : null}
+          {typeof props.icon === 'string' ? (
+            <Icon name={props.icon} size={25} color={primaryColor} />
+          ) : (
+            props.icon
+          )}
+        </View>
       </View>
+      {props.error ? (
+        <Text style={[styles.errorText]}>{props.error}</Text>
+      ) : null}
     </View>
   );
 };
@@ -121,6 +128,13 @@ const stylesFn = (
       ...Fonts.mediumFontSize,
       marginTop: -5,
       paddingLeft: -10,
+    },
+    errorText: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.lightRed,
+      marginTop: 10,
+      marginHorizontal: 20,
     },
   });
 

@@ -11,14 +11,14 @@ export interface IState {
 export interface IForgotPasswordState {
   email: {
     value: string;
-    error: boolean;
+    error: string;
   };
   password: {
     value: string;
-    error: boolean;
+    error: string;
   };
   code: {
     value: string;
-    error: boolean;
+    error: string;
   };
 }

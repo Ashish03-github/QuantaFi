@@ -19,8 +19,8 @@ const RegisterScreen = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
   const [state, setState] = React.useState({
-    email: {value: '', error: false},
-    password: {value: '', error: false},
+    email: {value: '', error: ''},
+    password: {value: '', error: ''},
   });
 
   const {styles} = usePreAuthStyles();
@@ -30,12 +30,19 @@ const RegisterScreen = () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
-        email: {value: prevVal.email.value, error: true},
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
       }));
     } else if (!validatePassword(state.password.value)) {
       setState(prevVal => ({
         ...prevVal,
-        password: {value: prevVal.password.value, error: true},
+        password: {
+          value: prevVal.password.value,
+          error:
+            'Password must be at least 8 characters long and must contain at least one numeric, special character, one lowercase letter and one uppercase letter.',
+        },
       }));
     } else {
       dispatch(
@@ -65,7 +72,7 @@ const RegisterScreen = () => {
           onChangeText={value =>
             setState(prevVal => ({
               ...prevVal,
-              email: {value, error: false},
+              email: {value, error: ''},
             }))
           }
           containerStyle={{marginTop: 20, marginBottom: 15}}
@@ -85,7 +92,7 @@ const RegisterScreen = () => {
           onChangeText={value =>
             setState(prevVal => ({
               ...prevVal,
-              password: {value, error: false},
+              password: {value, error: ''},
             }))
           }
         />

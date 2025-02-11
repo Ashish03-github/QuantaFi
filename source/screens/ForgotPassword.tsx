@@ -14,16 +14,19 @@ const ForgotPasswordScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
   const [cuurentStep, setCurrentStep] = React.useState<number>(1);
   const [state, setState] = React.useState<IForgotPasswordState>({
-    email: {value: 'test@test.com', error: false},
-    code: {value: '123456', error: false},
-    password: {value: 'Test@123', error: false},
+    email: {value: 'test@test.com', error: ''},
+    code: {value: '123456', error: ''},
+    password: {value: 'Test@123', error: ''},
   });
 
   const handleVerifyEmail = async () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
-        email: {value: prevVal.email.value, error: true},
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
       }));
     } else {
       setCurrentStep(prevVal => prevVal + 1);
@@ -34,12 +37,18 @@ const ForgotPasswordScreen = () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
-        email: {value: prevVal.email.value, error: true},
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
       }));
     } else if (state.code.value.length !== 6) {
       setState(prevVal => ({
         ...prevVal,
-        code: {value: prevVal.code.value, error: true},
+        code: {
+          value: prevVal.code.value,
+          error: 'Please enter valid secure code',
+        },
       }));
     } else {
       setCurrentStep(prevVal => prevVal + 1);
@@ -50,17 +59,27 @@ const ForgotPasswordScreen = () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
-        email: {value: prevVal.email.value, error: true},
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
       }));
     } else if (state.code.value.length !== 6) {
       setState(prevVal => ({
         ...prevVal,
-        code: {value: prevVal.code.value, error: true},
+        code: {
+          value: prevVal.code.value,
+          error: 'Please enter valid secure code',
+        },
       }));
     } else if (!validatePassword(state.password.value)) {
       setState(prevVal => ({
         ...prevVal,
-        password: {value: prevVal.password.value, error: true},
+        password: {
+          value: prevVal.password.value,
+          error:
+            'Password must be at least 8 characters long and must contain at least one numeric, special character, one lowercase letter and one uppercase letter.',
+        },
       }));
     } else {
       navigation.navigate('Welcome');

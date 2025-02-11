@@ -41,7 +41,7 @@ const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
         onChangeText={value =>
           setState(prevVal => ({
             ...prevVal,
-            email: {value, error: false},
+            email: {value, error: ''},
           }))
         }
         containerStyle={{marginTop: 20, marginBottom: 15}}

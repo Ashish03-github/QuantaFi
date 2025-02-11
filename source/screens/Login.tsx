@@ -19,8 +19,8 @@ const LoginScreen = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
   const [state, setState] = React.useState({
-    email: {value: 'anjani@the-algo.com', error: false},
-    password: {value: 'Test@123', error: false},
+    email: {value: 'anjani@the-algo.com', error: ''},
+    password: {value: 'Test@123', error: ''},
   });
 
   const {styles} = usePreAuthStyles();
@@ -30,12 +30,19 @@ const LoginScreen = () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
-        email: {value: prevVal.email.value, error: true},
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
       }));
     } else if (!validatePassword(state.password.value)) {
       setState(prevVal => ({
         ...prevVal,
-        password: {value: prevVal.password.value, error: true},
+        password: {
+          value: prevVal.password.value,
+          error:
+            'Password must be at least 8 characters long and must contain at least one numeric, special character, one lowercase letter and one uppercase letter.',
+        },
       }));
     } else {
       // navigation.navigate('Welcome');
@@ -63,7 +70,7 @@ const LoginScreen = () => {
           onChangeText={value =>
             setState(prevVal => ({
               ...prevVal,
-              email: {value, error: false},
+              email: {value, error: ''},
             }))
           }
           containerStyle={{marginTop: 20, marginBottom: 15}}
@@ -84,7 +91,7 @@ const LoginScreen = () => {
           onChangeText={value =>
             setState(prevVal => ({
               ...prevVal,
-              password: {value, error: false},
+              password: {value, error: ''},
             }))
           }
         />
