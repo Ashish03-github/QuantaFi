@@ -15,6 +15,16 @@ import {EmailIcon, LockIcon} from '../../assets/icons';
 import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {validateEmail, validatePassword} from '../utils/validations';
 
+import {
+  GoogleSignin,
+  GoogleSigninButton,
+  isErrorWithCode,
+  isSuccessResponse,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
+
+GoogleSignin.configure();
+
 const LoginScreen = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
@@ -49,6 +59,41 @@ const LoginScreen = () => {
       dispatch(
         loginUser({email: state.email.value, password: state.password.value}),
       );
+    }
+  };
+
+  const signIn = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const response = await GoogleSignin.signIn();
+      if (isSuccessResponse(response)) {
+        // setState({userInfo: response.data});
+        console.log(response);
+        console.log('============');
+        console.log(response.data);
+      } else {
+        // sign in was cancelled by user
+        console.log('============Error=========');
+      }
+    } catch (error) {
+      if (isErrorWithCode(error)) {
+        switch (error.code) {
+          case statusCodes.IN_PROGRESS:
+            console.log('============Error1=========');
+            // operation (eg. sign in) already in progress
+            break;
+          case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
+            console.log('============Error2=========');
+            // Android only, play services not available or outdated
+            break;
+          default:
+            console.log('============Error=========\n', error);
+          // some other error happened
+        }
+      } else {
+        console.log('============Error4=========');
+        // an error that's not related to google sign in occurred
+      }
     }
   };
 
@@ -119,6 +164,7 @@ const LoginScreen = () => {
           style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
           <Button
             label="Sign in with Google"
+            onPress={signIn}
             style={[styles.smallButton, {marginRight: 10}]}
           />
           <Button label="Sign in with Apple ID" style={styles.smallButton} />
