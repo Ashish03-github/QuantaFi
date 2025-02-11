@@ -2,7 +2,7 @@ import {ImageBackground, StyleSheet, ScrollView} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../navigation';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
@@ -18,11 +18,13 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
 
-  React.useEffect(() => {
-    if (loginReducer.userDetails?.status) {
-      navigation.navigate('Home');
-    }
-  }, [loginReducer]);
+  useFocusEffect(
+    React.useCallback(() => {
+      if (loginReducer.userDetails?.status) {
+        navigation.navigate('Home');
+      }
+    }, [loginReducer]),
+  );
 
   return (
     <ImageBackground

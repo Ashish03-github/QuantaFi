@@ -20,10 +20,12 @@ import {
   createDrawerNavigator,
   DrawerScreenProps,
   DrawerNavigationProp,
+  DrawerContentComponentProps,
 } from '@react-navigation/drawer';
 import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
 import {useDispatch} from 'react-redux';
+import DrawerNavigation from './DrawerNavigation';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -52,6 +54,9 @@ const Drawer = createDrawerNavigator<RootDrawerParamList>();
 function Root() {
   return (
     <Drawer.Navigator
+      drawerContent={(props: DrawerContentComponentProps) => (
+        <DrawerNavigation {...props} />
+      )}
       screenOptions={{
         ...TransitionPresets.SlideFromRightIOS,
         headerShown: false,

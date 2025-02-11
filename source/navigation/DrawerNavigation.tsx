@@ -1,0 +1,200 @@
+import {
+  View,
+  Text,
+  Image,
+  StatusBar,
+  ScrollView,
+  StyleSheet,
+} from 'react-native';
+import React from 'react';
+import {
+  DrawerItem,
+  DrawerContentComponentProps,
+} from '@react-navigation/drawer';
+import {useTheme} from '../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
+import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
+import {useDispatch} from 'react-redux';
+import {logoutUser} from '../redux/reducers/login/index.action';
+
+const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
+  const dispatch = useDispatch();
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <View>
+        <View style={styles.logoContainer}>
+          <Image source={Colors.logo} style={styles.logo} />
+          <Text style={styles.userName}>John Smith</Text>
+          <Text style={styles.userEmail}>johnsmith@example.com</Text>
+        </View>
+
+        <View style={styles.navItems}>
+          <DrawerItem
+            icon={props => (
+              <DebtIcon
+                color={props.focused ? Colors.primaryColor : Colors.white}
+              />
+            )}
+            label={props => (
+              <>
+                <Text
+                  style={[
+                    styles.buttonText,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Debt Management
+                </Text>
+                <Text
+                  style={[
+                    styles.buttonTextSub,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Sed ut perspiciatis unde omnis iste natus.
+                </Text>
+              </>
+            )}
+            onPress={() => props.navigation.navigate('Home')}
+          />
+          <DrawerItem
+            icon={props => (
+              <BellIcon
+                color={props.focused ? Colors.primaryColor : Colors.white}
+              />
+            )}
+            label={props => (
+              <>
+                <Text
+                  style={[
+                    styles.buttonText,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Notifications
+                </Text>
+                <Text
+                  style={[
+                    styles.buttonTextSub,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Sed ut perspiciatis unde omnis iste natus.
+                </Text>
+              </>
+            )}
+            onPress={() => props.navigation.navigate('Debt')}
+          />
+          <DrawerItem
+            icon={props => (
+              <ProfileIcon
+                color={props.focused ? Colors.primaryColor : Colors.white}
+              />
+            )}
+            label={props => (
+              <>
+                <Text
+                  style={[
+                    styles.buttonText,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  User Profile & Settings
+                </Text>
+                <Text
+                  style={[
+                    styles.buttonTextSub,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Manage account settings
+                </Text>
+              </>
+            )}
+            onPress={() => props.navigation.navigate('Debt')}
+          />
+        </View>
+      </View>
+
+      <View style={styles.navItems}>
+        <DrawerItem
+          icon={props => (
+            <LogoutIcon
+              color={props.focused ? Colors.primaryColor : Colors.white}
+            />
+          )}
+          label={props => (
+            <>
+              <Text
+                style={[
+                  styles.buttonText,
+                  {color: props.focused ? Colors.primaryColor : Colors.white},
+                ]}>
+                Log out
+              </Text>
+              <Text
+                style={[
+                  styles.buttonTextSub,
+                  {color: props.focused ? Colors.primaryColor : Colors.white},
+                ]}>
+                Log out from the QuantaFI app
+              </Text>
+            </>
+          )}
+          onPress={() => dispatch(logoutUser())}
+        />
+      </View>
+    </ScrollView>
+  );
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    container: {
+      ...Layout.fill,
+      overflow: 'scroll',
+      paddingTop: StatusBar.currentHeight
+        ? StatusBar.currentHeight + 15
+        : 24 + 15,
+      paddingBottom: 10,
+      backgroundColor: Colors.backgroundColor2,
+      justifyContent: 'space-between',
+    },
+    logoContainer: {
+      paddingHorizontal: 15,
+    },
+    logo: {
+      height: 40,
+      width: 40 * 0.833,
+    },
+    userName: {
+      ...Fonts.font600,
+      ...Fonts.bigFontSize,
+      color: Colors.white,
+      marginTop: 10,
+    },
+    userEmail: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+    },
+    navItems: {
+      borderTopColor: Colors.grey,
+      borderTopWidth: 1,
+      marginTop: 15,
+    },
+    buttonText: {
+      ...Fonts.font500,
+      ...Fonts.mediumFontSize,
+    },
+    buttonTextSub: {
+      ...Fonts.font500,
+      ...Fonts.smallFontSize,
+    },
+  });
+
+export default DrawerNavigation;

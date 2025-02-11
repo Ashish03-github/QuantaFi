@@ -1,7 +1,11 @@
 import {View, StyleSheet, GestureResponderEvent, Image} from 'react-native';
 import React from 'react';
 import type {FC, PropsWithChildren} from 'react';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 
 import {useKeyboard, useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
@@ -48,12 +52,14 @@ const Content: FC<ContentProps> = props => {
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
 
-  React.useEffect(() => {
-    if (!loginReducer.userDetails) {
-      navigation.navigate('Login');
-      // setLogoutModal(false);
-    }
-  }, [loginReducer]);
+  useFocusEffect(
+    React.useCallback(() => {
+      if (!loginReducer.userDetails) {
+        navigation.navigate('Login');
+        // setLogoutModal(false);
+      }
+    }, [loginReducer]),
+  );
 
   return (
     <View style={[styles.container]}>

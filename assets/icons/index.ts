@@ -1,11 +1,13 @@
 export {default as MenuIcon} from './Menu';
 export {default as BellIcon} from './Bell';
 export {default as LockIcon} from './Lock';
+export {default as DebtIcon} from './Debt';
 export {default as EmailIcon} from './Email';
 export {default as BillsIcon} from './Bills';
 export {default as LogoutIcon} from './Logout';
 export {default as StarIcon} from './StarIcon';
 export {default as BudgetIcon} from './Budget';
+export {default as ProfileIcon} from './Profile';
 export {default as SavingsIcon} from './Savings';
 export {default as ExpensesIcon} from './Expenses';
 export {default as DashboardIcon} from './Dashboard';
