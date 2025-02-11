@@ -16,7 +16,7 @@ import {btnOpacity} from '../../theme/variables';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 export interface ButtonProps {
-  icon?: string;
+  icon?: string | JSX.Element;
   iconSize?: number;
   iconColor?: string;
   label?: string;
@@ -55,11 +55,15 @@ const Button: React.FC<ButtonProps> = ({withGradient = true, ...props}) => {
             </Text>
           ) : null}
           {props.icon ? (
-            <Icon
-              name={props.icon}
-              size={props.iconSize ? props.iconSize : 25}
-              color={props.iconColor ? props.iconColor : Colors.white}
-            />
+            typeof props.icon === 'string' ? (
+              <Icon
+                name={props.icon}
+                size={props.iconSize ? props.iconSize : 25}
+                color={props.iconColor ? props.iconColor : Colors.white}
+              />
+            ) : (
+              props.icon
+            )
           ) : null}
         </LinearGradient>
       ) : (
@@ -79,11 +83,15 @@ const Button: React.FC<ButtonProps> = ({withGradient = true, ...props}) => {
             </Text>
           ) : null}
           {props.icon ? (
-            <Icon
-              name={props.icon}
-              size={props.iconSize ? props.iconSize : 25}
-              color={props.iconColor ? props.iconColor : Colors.white}
-            />
+            typeof props.icon === 'string' ? (
+              <Icon
+                name={props.icon}
+                size={props.iconSize ? props.iconSize : 25}
+                color={props.iconColor ? props.iconColor : Colors.white}
+              />
+            ) : (
+              props.icon
+            )
           ) : null}
         </View>
       )}

@@ -1,8 +1,9 @@
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, ActivityIndicator} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
+import {RootState} from '../redux/store';
 import {loginUser} from '../redux/reducers/login/index.action';
 import {
   Button,
@@ -35,6 +36,7 @@ const LoginScreen = () => {
 
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
+  const loginReducer = useSelector((state: RootState) => state.loginReducer);
 
   const handleLogin = async () => {
     if (!validateEmail(state.email.value)) {
@@ -147,7 +149,17 @@ const LoginScreen = () => {
             Layout.justifyContentBetween,
             {marginTop: 20},
           ]}>
-          <Button icon="arrowright" onPress={handleLogin} />
+          <Button
+            icon={
+              loginReducer.loading ? (
+                <ActivityIndicator size={25} color={Colors.white} />
+              ) : (
+                'arrowright'
+              )
+            }
+            onPress={handleLogin}
+            disabled={loginReducer.loading}
+          />
           <SimpleButton
             label="Forgot Password?"
             onPress={() => navigation.navigate('ForgotPassword')}
