@@ -4,7 +4,7 @@ import {IUserSignUp} from '../../actions/types';
 
 export const getLoggedinUserDetails = () =>
   apiCallBegan({
-    url: '/users/get-user',
+    url: '/auth/profile',
     method: 'GET',
     data: {},
     onStart: request.type,

@@ -86,7 +86,7 @@ function RootStack() {
       setDataLoading(true);
       const data = await retrieveUserData();
 
-      if (data?.status) {
+      if (data?.success) {
         const newData = {...data, newUser: false};
         dispatch(fetchLoginSuccess(newData));
       }

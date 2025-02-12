@@ -12,10 +12,11 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Header from './Header';
 import BottomTab from './BottomTab';
 import Button from './Button';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
 import {DrawerNavigation} from '../../navigation';
 import LinearGradient from 'react-native-linear-gradient';
+import {getLoggedinUserDetails} from '../../redux/reducers/user/index.actions';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -49,8 +50,20 @@ const Content: FC<ContentProps> = props => {
     'MyProfile',
   ];
 
+  const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
+  const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+
+  React.useEffect(() => {
+    if (loginReducer.userDetails?.accessToken) {
+      dispatch(getLoggedinUserDetails());
+    }
+  }, [loginReducer, dispatch]);
+
+  // React.useEffect(() => {
+  //   console.log(loggedInUser);
+  // }, [loggedInUser]);
 
   useFocusEffect(
     React.useCallback(() => {

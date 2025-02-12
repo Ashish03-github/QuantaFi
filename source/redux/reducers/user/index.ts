@@ -18,7 +18,7 @@ const userSlice = createSlice({
       state.loading = true;
     },
     success: (state, action: PayloadAction<IUserResp>) => {
-      // traceStoreReducer('User.Success', data);
+      traceStoreReducer('User.Success', action.payload);
       state.loading = false;
       state.user = action.payload;
       state.error = undefined;
