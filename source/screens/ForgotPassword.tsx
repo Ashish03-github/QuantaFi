@@ -9,15 +9,23 @@ import {
 } from '../components/pages/PreAuth';
 import {validateEmail, validatePassword} from '../utils/validations';
 import {IForgotPasswordState} from '../components/pages/PreAuth/index.type';
+import {useCheckEmail, useVerifyCode} from '../hooks';
+import useChangeForgotPassword from '../hooks/useChangeForgotPassword';
+import useResendCode from '../hooks/useResendCode';
 
 const ForgotPasswordScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
   const [cuurentStep, setCurrentStep] = React.useState<number>(1);
   const [state, setState] = React.useState<IForgotPasswordState>({
-    email: {value: 'test@test.com', error: ''},
-    code: {value: '123456', error: ''},
-    password: {value: 'Test@123', error: ''},
+    email: {value: 'anjani@the-algo.com', error: ''},
+    code: {value: '', error: ''},
+    password: {value: '', error: ''},
   });
+
+  const {forgotPasswordLoading, checkEmail} = useCheckEmail();
+  const {resendCodeLoading, resendCode} = useResendCode();
+  const {verifyCodeLoading, verifyCode} = useVerifyCode();
+  const {changePasswordLoading, changePassword} = useChangeForgotPassword();
 
   const handleVerifyEmail = async () => {
     if (!validateEmail(state.email.value)) {
@@ -29,7 +37,23 @@ const ForgotPasswordScreen = () => {
         },
       }));
     } else {
-      setCurrentStep(prevVal => prevVal + 1);
+      const data = await checkEmail({email: state.email.value});
+      if (data?.success) {
+        setCurrentStep(prevVal => prevVal + 1);
+      }
+    }
+  };
+  const handleResendEmail = async () => {
+    if (!validateEmail(state.email.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
+      }));
+    } else {
+      await resendCode({email: state.email.value});
     }
   };
 
@@ -51,7 +75,13 @@ const ForgotPasswordScreen = () => {
         },
       }));
     } else {
-      setCurrentStep(prevVal => prevVal + 1);
+      const data = await verifyCode({
+        email: state.email.value,
+        otp: state.code.value,
+      });
+      if (data?.success) {
+        setCurrentStep(prevVal => prevVal + 1);
+      }
     }
   };
 
@@ -82,7 +112,13 @@ const ForgotPasswordScreen = () => {
         },
       }));
     } else {
-      navigation.navigate('Welcome');
+      const data = await changePassword({
+        email: state.email.value,
+        newPassword: state.password.value,
+      });
+      if (data?.success) {
+        navigation.navigate('Login', {email: state.email.value});
+      }
     }
   };
 
@@ -93,18 +129,22 @@ const ForgotPasswordScreen = () => {
           handleVerifyEmail={handleVerifyEmail}
           setState={setState}
           state={state}
+          loading={forgotPasswordLoading}
         />
       ) : cuurentStep === 2 ? (
         <ForgotPasswordStep2
           handleVerifyCode={handleVerifyCode}
+          handleResendCode={handleResendEmail}
           setState={setState}
           state={state}
+          loading={verifyCodeLoading || resendCodeLoading}
         />
       ) : cuurentStep === 3 ? (
         <ForgotPasswordStep3
           handleChangePassword={handleChangePassword}
           setState={setState}
           state={state}
+          loading={changePasswordLoading}
         />
       ) : null}
     </ContentLogin>

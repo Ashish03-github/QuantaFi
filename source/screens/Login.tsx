@@ -1,6 +1,6 @@
 import {View, Text, Image, ActivityIndicator} from 'react-native';
 import React from 'react';
-import {useNavigation} from '@react-navigation/native';
+import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../redux/store';
@@ -29,14 +29,27 @@ GoogleSignin.configure();
 const LoginScreen = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
+  const route: RouteProp<
+    {params: {email: string; newUser?: boolean}},
+    'params'
+  > = useRoute();
+
   const [state, setState] = React.useState({
     email: {value: 'anjani@the-algo.com', error: ''},
-    password: {value: 'Test@123', error: ''},
+    password: {value: 'Test@1234', error: ''},
   });
 
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
+
+  React.useEffect(() => {
+    if (route && route.params && route.params.email)
+      setState(prevVal => ({
+        ...prevVal,
+        email: {value: route.params.email, error: ''},
+      }));
+  }, [route]);
 
   const handleLogin = async () => {
     if (!validateEmail(state.email.value)) {
@@ -98,6 +111,22 @@ const LoginScreen = () => {
       }
     }
   };
+
+  React.useEffect(() => {
+    if (
+      loginReducer.error &&
+      !loginReducer.error.success &&
+      loginReducer.error.message
+    ) {
+      setState(prevVal => ({
+        ...prevVal,
+        password: {
+          value: prevVal.password.value,
+          error: loginReducer.error ? loginReducer.error.message : '',
+        },
+      }));
+    }
+  }, [loginReducer]);
 
   return (
     <ContentLogin>

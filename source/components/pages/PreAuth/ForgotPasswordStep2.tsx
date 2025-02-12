@@ -1,23 +1,33 @@
-import {View, Text, Image, GestureResponderEvent} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  GestureResponderEvent,
+  ActivityIndicator,
+} from 'react-native';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import React from 'react';
 import usePreAuthStyles from './usePreAuthStyles';
 import {useTheme} from '../../../hooks';
-import {Button, InputBox} from '../../common';
+import {Button, InputBox, SimpleButton} from '../../common';
 import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {IForgotPasswordState} from './index.type';
 import {returnOnlyNumber} from '../../../utils/validations';
 
 interface ForgotPasswordStep2Props {
   handleVerifyCode?: (event: GestureResponderEvent) => void;
+  handleResendCode?: (event: GestureResponderEvent) => void;
   setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
   state: IForgotPasswordState;
+  loading?: boolean;
 }
 
 const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
   handleVerifyCode,
+  handleResendCode,
   setState,
   state,
+  loading,
 }) => {
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
@@ -57,12 +67,12 @@ const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
         }
         placeholder="Enter secure code"
         value={state.code.value}
-        keyboardType="number-pad"
+        // keyboardType="number-pad"
         error={state.code.error}
         onChangeText={value =>
           setState(prevVal => ({
             ...prevVal,
-            code: {value: returnOnlyNumber(value), error: ''},
+            code: {value: value, error: ''},
           }))
         }
         containerStyle={{marginBottom: 15}}
@@ -77,7 +87,23 @@ const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
           Layout.justifyContentBetween,
           {marginTop: 20},
         ]}>
-        <Button icon="arrowright" onPress={handleVerifyCode} />
+        <Button
+          icon={
+            loading ? (
+              <ActivityIndicator size={25} color={Colors.white} />
+            ) : (
+              'arrowright'
+            )
+          }
+          onPress={handleVerifyCode}
+          disabled={loading}
+        />
+        <SimpleButton
+          label="Resend secure code"
+          style={styles.bottomBtn}
+          onPress={handleResendCode}
+          disabled={loading}
+        />
       </View>
     </Animated.View>
   );

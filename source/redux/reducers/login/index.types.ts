@@ -110,15 +110,15 @@ interface IUser {
   zip_code: string;
 }
 export interface LoginSuccess {
-  status: boolean;
+  success: boolean;
   accessToken: string;
   message: string;
   refreshToken: string;
+  emailVerified: boolean;
 }
 export interface LoginError {
-  error: {status: number};
   message: string;
-  status: boolean;
+  success: boolean;
 }
 export interface LoginState {
   loading?: boolean;

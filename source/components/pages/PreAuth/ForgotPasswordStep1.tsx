@@ -1,4 +1,10 @@
-import {View, Text, Image, GestureResponderEvent} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  GestureResponderEvent,
+  ActivityIndicator,
+} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
@@ -13,12 +19,14 @@ interface ForgotPasswordStep1Props {
   handleVerifyEmail?: (event: GestureResponderEvent) => void;
   setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
   state: IForgotPasswordState;
+  loading?: boolean;
 }
 
 const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
   handleVerifyEmail,
   setState,
   state,
+  loading,
 }) => {
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
@@ -54,7 +62,17 @@ const ForgotPasswordStep1: React.FC<ForgotPasswordStep1Props> = ({
           Layout.justifyContentBetween,
           {marginBottom: 20},
         ]}>
-        <Button icon="arrowright" onPress={handleVerifyEmail} />
+        <Button
+          icon={
+            loading ? (
+              <ActivityIndicator size={25} color={Colors.white} />
+            ) : (
+              'arrowright'
+            )
+          }
+          onPress={handleVerifyEmail}
+          disabled={loading}
+        />
       </View>
 
       <SimpleButton

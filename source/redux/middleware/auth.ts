@@ -64,7 +64,7 @@ const api =
 
       const response = await axios(config);
 
-      if (response.data.status) {
+      if (response.data.success) {
         response.data.newUser = data.newUser;
         // For General
         dispatch(actions.apiCallSuccess(response.data));

@@ -1,4 +1,10 @@
-import {View, Text, Image, GestureResponderEvent} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  GestureResponderEvent,
+  ActivityIndicator,
+} from 'react-native';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import React from 'react';
 import usePreAuthStyles from './usePreAuthStyles';
@@ -11,12 +17,14 @@ interface ForgotPasswordStep3Props {
   handleChangePassword?: (event: GestureResponderEvent) => void;
   setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
   state: IForgotPasswordState;
+  loading: boolean;
 }
 
 const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
   handleChangePassword,
   setState,
   state,
+  loading,
 }) => {
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
@@ -73,7 +81,17 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
           Layout.justifyContentBetween,
           {marginTop: 20},
         ]}>
-        <Button icon="arrowright" onPress={handleChangePassword} />
+        <Button
+          icon={
+            loading ? (
+              <ActivityIndicator size={25} color={Colors.white} />
+            ) : (
+              'arrowright'
+            )
+          }
+          onPress={handleChangePassword}
+          disabled={loading}
+        />
       </View>
     </Animated.View>
   );
