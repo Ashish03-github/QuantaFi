@@ -41,6 +41,20 @@ export const loginSlice = createSlice({
       state.userDetails = action.payload;
       console.log('Fetched login data from storage');
     },
+    verifyNewUserEmail: (state, action: PayloadAction<boolean>) => {
+      state.loading = false;
+      state.error = undefined;
+      if (state.userDetails) {
+        state.userDetails.emailVerified = action.payload;
+        storeUserData(state.userDetails)
+          .then(res => console.log('Verified user email', res.status))
+          .catch(err =>
+            console.log(
+              'Email verified but could not save data to device storage',
+            ),
+          );
+      }
+    },
     turnOffNewUser: (state, action: PayloadAction<LoginSuccess>) => {
       state.loading = false;
       state.error = undefined;
@@ -71,6 +85,7 @@ export const {
   success,
   fetchLoginSuccess,
   turnOffNewUser,
+  verifyNewUserEmail,
   fail,
   logout,
 } = loginSlice.actions;

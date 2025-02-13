@@ -72,7 +72,10 @@ const LoginScreen = () => {
     } else {
       // navigation.navigate('Welcome');
       dispatch(
-        loginUser({email: state.email.value, password: state.password.value}),
+        loginUser(
+          {email: state.email.value, password: state.password.value},
+          false,
+        ),
       );
     }
   };

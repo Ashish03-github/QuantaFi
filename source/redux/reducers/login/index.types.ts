@@ -6,6 +6,14 @@ export interface IloginReq {
   // device_id: string;
   // app_version: string;
 }
+export interface IRegisterReq {
+  email: string;
+  otp: string;
+  // device_type: string;
+  // unique_device_id: string;
+  // device_id: string;
+  // app_version: string;
+}
 export interface UserDetailsState {
   status: 'success' | 'fail';
   token: string;
@@ -115,6 +123,7 @@ export interface LoginSuccess {
   message: string;
   refreshToken: string;
   emailVerified: boolean;
+  newUser?: boolean;
 }
 export interface LoginError {
   message: string;

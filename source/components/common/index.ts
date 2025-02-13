@@ -6,4 +6,5 @@ export {default as SimpleButton} from './SimpleButton';
 export {default as ContentLogin} from './ContentLogin';
 export {default as ImageCarousel} from './ImageCarousel';
 export {default as IncDecInputBox} from './IncDecInputBox';
+export {default as useBottomSheetStyles} from './useBottomSheetStyles';
 export {default as KayboardAvoidingWrapper} from './KayboardAvoidingWrapper';

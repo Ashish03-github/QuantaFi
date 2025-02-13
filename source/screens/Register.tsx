@@ -1,30 +1,41 @@
-import {View, Text, Image} from 'react-native';
 import React from 'react';
-import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {registerUser} from '../redux/reducers/login/index.action';
-import {
-  Button,
-  ContentLogin,
-  InputBox,
-  SimpleButton,
-} from '../components/common';
-import {usePreAuthStyles} from '../components/pages/PreAuth';
-import {useTheme} from '../hooks';
+import {ContentLogin} from '../components/common';
+import {RegisterStep1, RegisterStep2} from '../components/pages/PreAuth';
 import {validateEmail, validatePassword} from '../utils/validations';
-import {EmailIcon, LockIcon} from '../../assets/icons';
+import {useRegisterAccount, useResendCode} from '../hooks';
+import {RootState} from '../redux/store';
 
 const RegisterScreen = () => {
   const dispatch = useDispatch();
-  const navigation = useNavigation<DrawerNavigation>();
+
+  const [cuurentStep, setCurrentStep] = React.useState<number>(1);
   const [state, setState] = React.useState({
-    email: {value: '', error: ''},
+    email: {value: 'anjani@the-algo.com', error: ''},
+    code: {value: '', error: ''},
     password: {value: '', error: ''},
   });
 
-  const {styles} = usePreAuthStyles();
-  const {Colors, Layout} = useTheme();
+  const loginReducer = useSelector((state: RootState) => state.loginReducer);
+  const {registerAccountLoading, registerAccount} = useRegisterAccount();
+  const {resendCodeLoading, resendCode} = useResendCode();
+
+  React.useEffect(() => {
+    if (
+      !loginReducer.loading &&
+      !loginReducer.error?.success &&
+      loginReducer.error?.message
+    ) {
+      setState(prevVal => ({
+        ...prevVal,
+        code: {
+          ...prevVal.code,
+          error: loginReducer.error?.message ? loginReducer.error?.message : '',
+        },
+      }));
+    }
+  }, [loginReducer]);
 
   const handleRegister = async () => {
     if (!validateEmail(state.email.value)) {
@@ -45,87 +56,78 @@ const RegisterScreen = () => {
         },
       }));
     } else {
+      const data = await registerAccount({
+        email: state.email.value,
+        password: state.password.value,
+      });
+      if (data?.success) {
+        setCurrentStep(prevVal => prevVal + 1);
+      }
+    }
+  };
+
+  const handleVerifyEmail = async () => {
+    if (!validateEmail(state.email.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
+      }));
+    } else if (state.code.value.length !== 6) {
+      setState(prevVal => ({
+        ...prevVal,
+        code: {
+          value: prevVal.code.value,
+          error: 'Please enter valid secure code',
+        },
+      }));
+    } else {
       dispatch(
-        registerUser({
-          email: state.email.value,
-          password: state.password.value,
-        }),
+        registerUser(
+          {
+            email: state.email.value,
+            otp: state.code.value,
+          },
+          true,
+        ),
       );
+    }
+  };
+
+  const handleResendCode = async () => {
+    if (!validateEmail(state.email.value)) {
+      setState(prevVal => ({
+        ...prevVal,
+        email: {
+          value: prevVal.email.value,
+          error: 'Please enter valid email address',
+        },
+      }));
+    } else {
+      await resendCode({email: state.email.value});
     }
   };
 
   return (
     <ContentLogin>
-      <View style={styles.content}>
-        <Image source={Colors.logo} style={styles.logo} />
-        <Text style={styles.subheading}>{'Register\nyour account'}</Text>
-        <InputBox
-          label="Email address"
-          icon={
-            <EmailIcon
-              color={state.email.error ? Colors.lightRed : Colors.primaryColor}
-            />
-          }
-          placeholder="Email address"
-          value={state.email.value}
-          error={state.email.error}
-          onChangeText={value =>
-            setState(prevVal => ({
-              ...prevVal,
-              email: {value, error: ''},
-            }))
-          }
-          containerStyle={{marginTop: 20, marginBottom: 15}}
+      {cuurentStep === 1 ? (
+        <RegisterStep1
+          handleRegister={handleRegister}
+          setState={setState}
+          state={state}
+          loading={registerAccountLoading}
         />
-        <InputBox
-          label="Password"
-          icon={
-            <LockIcon
-              color={
-                state.password.error ? Colors.lightRed : Colors.primaryColor
-              }
-            />
-          }
-          placeholder="Password"
-          value={state.password.value}
-          error={state.password.error}
-          onChangeText={value =>
-            setState(prevVal => ({
-              ...prevVal,
-              password: {value, error: ''},
-            }))
-          }
+      ) : cuurentStep === 2 ? (
+        <RegisterStep2
+          handleValidateCode={handleVerifyEmail}
+          handleResendCode={handleResendCode}
+          setState={setState}
+          state={state}
+          loading={resendCodeLoading || loginReducer.loading}
         />
-        <View
-          style={[
-            Layout.row,
-            Layout.alignItemsCenter,
-            Layout.justifyContentBetween,
-            {marginTop: 20},
-          ]}>
-          <Button icon="arrowright" onPress={handleRegister} />
-        </View>
-
-        <View style={styles.lineContent}>
-          <View style={styles.line}></View>
-          <Text style={styles.lineText}>OR</Text>
-          <View style={styles.line}></View>
-        </View>
-
-        <View
-          style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
-          <Button
-            label="Sign in with Google"
-            style={[styles.smallButton, {marginRight: 10}]}
-          />
-          <Button label="Sign in with Apple ID" style={styles.smallButton} />
-        </View>
-        <SimpleButton
-          label="Already have an account? Login Now"
-          style={styles.bottomBtn}
-          onPress={() => navigation.navigate('Login')}
-        />
-      </View>
+      ) : null}
     </ContentLogin>
   );
 };

@@ -21,7 +21,12 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
   useFocusEffect(
     React.useCallback(() => {
       if (loginReducer.userDetails?.success) {
-        navigation.navigate('Welcome');
+        navigation.navigate(
+          loginReducer.userDetails.newUser ||
+            !loginReducer.userDetails.emailVerified
+            ? 'Welcome'
+            : 'Home',
+        );
       }
     }, [loginReducer]),
   );
