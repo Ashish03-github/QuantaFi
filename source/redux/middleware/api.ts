@@ -48,9 +48,11 @@ const api =
         //   ? progress => onUploadProgress(progress.loaded / progress.total)
         //   : undefined,
       };
-      if (userDetails?.token) {
-        config.headers.Authorization = 'Bearer ' + userDetails.token;
+
+      if (userDetails?.accessToken) {
+        config.headers.Authorization = 'Bearer ' + userDetails.accessToken;
       }
+      // console.log(config);
 
       const response = await axios(config);
 

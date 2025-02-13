@@ -18,7 +18,7 @@ import {DrawerNavigation} from '../../navigation';
 import LinearGradient from 'react-native-linear-gradient';
 import {getLoggedinUserDetails} from '../../redux/reducers/user/index.actions';
 import BottomSheet from './BottomSheet';
-import VerifyEmail from '../pages/Home/VerifyEmail';
+import {VerifyEmail, SavePersonalInfo} from '../pages/Home';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -121,6 +121,15 @@ const Content: FC<ContentProps> = props => {
       {!loginReducer.userDetails?.emailVerified ? (
         <BottomSheet open height={340} title="Verfiy your email">
           <VerifyEmail />
+        </BottomSheet>
+      ) : !loggedInUser.loading &&
+        !(
+          loggedInUser.user?.userProfile.firstName ||
+          loggedInUser.user?.userProfile.lastName ||
+          loggedInUser.user?.userProfile.phoneNumber
+        ) ? (
+        <BottomSheet open height={480} title="Save your profile details">
+          <SavePersonalInfo />
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
         <BottomSheet

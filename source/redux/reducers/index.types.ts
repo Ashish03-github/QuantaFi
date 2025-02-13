@@ -1,4 +1,4 @@
 export interface APIErrorResp {
-  status: 'fail';
-  msg: string;
+  success: boolean;
+  message: string;
 }

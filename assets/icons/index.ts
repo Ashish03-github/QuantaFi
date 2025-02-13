@@ -1,3 +1,4 @@
+export {default as UserIcon} from './User';
 export {default as MenuIcon} from './Menu';
 export {default as BellIcon} from './Bell';
 export {default as LockIcon} from './Lock';

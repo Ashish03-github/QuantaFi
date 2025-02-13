@@ -26,3 +26,9 @@ export interface IForgotPasswordRes {
   message: string;
   success: boolean;
 }
+export interface ISaveProfileReq {
+  firstName?: string;
+  lastName?: string;
+  phoneNumber?: string;
+  password?: string;
+}

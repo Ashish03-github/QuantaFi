@@ -81,18 +81,19 @@ const VerifyEmail = () => {
         {`Secure code has been sent to your email.\nPlease enter code above.`}
       </Text>
 
-      <Button
-        icon={
-          verifyEmailLoading ? (
-            <ActivityIndicator size={25} color={Colors.white} />
-          ) : (
-            'arrowright'
-          )
-        }
-        onPress={handleVerifyEmail}
-        disabled={verifyEmailLoading || resendCodeLoading}
-        style={[Layout.alignItemSelfCenter, {marginTop: 20}]}
-      />
+      <View style={[Layout.alignItemSelfCenter, {marginTop: 20}]}>
+        <Button
+          icon={
+            verifyEmailLoading ? (
+              <ActivityIndicator size={25} color={Colors.white} />
+            ) : (
+              'arrowright'
+            )
+          }
+          onPress={handleVerifyEmail}
+          disabled={verifyEmailLoading || resendCodeLoading}
+        />
+      </View>
     </View>
   );
 };

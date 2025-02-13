@@ -20,7 +20,6 @@ export const loginSlice = createSlice({
       state.loading = false;
       state.error = undefined;
       state.userDetails = action.payload;
-      console.log(action.payload);
 
       storeUserData(action.payload)
         .then(res =>

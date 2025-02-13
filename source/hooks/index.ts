@@ -12,4 +12,5 @@ export {default as useCheckEmail} from './useCheckEmail';
 export {default as useVerifyCode} from './useVerifyCode';
 export {default as useResendCode} from './useResendCode';
 export {default as useVerifyEmail} from './useVerifyEmail';
+export {default as useSaveProfileInfo} from './useSaveProfileInfo';
 export {default as useRegisterAccount} from './useRegisterAccount';
