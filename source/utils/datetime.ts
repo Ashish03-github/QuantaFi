@@ -1,16 +1,16 @@
 const monthNames = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
+  'January',
+  'February',
+  'March',
+  'April',
   'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 const weekDayName = ['Mon', 'Tue', 'Web', 'Thur', 'Fri', 'Sat', 'Sun'];
 
@@ -37,7 +37,7 @@ const getShortWeekDayWeek = (day: string) => {
 };
 
 const getMonthName = (month: number) => {
-  return monthNames[month - 1];
+  return monthNames[month];
 };
 
 const matchMonthAndDate = ({

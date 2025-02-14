@@ -32,3 +32,10 @@ export interface ISaveProfileReq {
   phoneNumber?: string;
   password?: string;
 }
+export interface ISaveBudgetReq {
+  period: string;
+  month: string;
+  year: number;
+  totalBudget: number;
+  categories: {name: string; amount: string}[];
+}

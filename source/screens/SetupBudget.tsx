@@ -3,7 +3,7 @@ import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {useTheme} from '../hooks';
+import {useSaveBudget, useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
 import {
@@ -14,13 +14,14 @@ import {
 } from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
+import {getMonthName} from '../utils/datetime';
 
 const SetupBudgetScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
 
   const [currentBudget, setCurrentBudget] = React.useState<
-    'monthly' | 'yearly'
-  >('monthly');
+    'Monthly' | 'Yearly'
+  >('Monthly');
   const [activeCategories, setActiveCategories] = React.useState([
     {label: 'Food', value: 'Food'},
     {label: 'Rent', value: 'Rent'},
@@ -28,7 +29,7 @@ const SetupBudgetScreen = () => {
     {label: 'Entertainment', value: 'Entertainment'},
   ]);
   const [budgetItems, setBudgetItems] = React.useState<
-    {category: string; budget: string}[]
+    {name: string; amount: string}[]
   >([]);
   const [currentBudgetItem, setCurrentBudgetItem] = React.useState<{
     category: string;
@@ -40,6 +41,8 @@ const SetupBudgetScreen = () => {
     [Colors, Fonts, Layout],
   );
 
+  const {saveBudgetLoading, saveBudget} = useSaveBudget();
+
   const buttons: ButtonProps[] = [
     {
       label: 'Monthly',
@@ -48,15 +51,15 @@ const SetupBudgetScreen = () => {
         styles.button,
         {
           borderColor:
-            currentBudget === 'monthly'
+            currentBudget === 'Monthly'
               ? Colors.primaryColor
               : Colors.backgroundColor2,
         },
       ],
       textStyle: {
-        color: currentBudget === 'monthly' ? Colors.primaryColor : Colors.white,
+        color: currentBudget === 'Monthly' ? Colors.primaryColor : Colors.white,
       },
-      onPress: () => setCurrentBudget('monthly'),
+      onPress: () => setCurrentBudget('Monthly'),
     },
     {
       label: 'Yearly',
@@ -66,17 +69,38 @@ const SetupBudgetScreen = () => {
         {
           marginLeft: 5,
           borderColor:
-            currentBudget === 'yearly'
+            currentBudget === 'Yearly'
               ? Colors.primaryColor
               : Colors.backgroundColor2,
         },
       ],
       textStyle: {
-        color: currentBudget === 'yearly' ? Colors.primaryColor : Colors.white,
+        color: currentBudget === 'Yearly' ? Colors.primaryColor : Colors.white,
       },
-      onPress: () => setCurrentBudget('yearly'),
+      onPress: () => setCurrentBudget('Yearly'),
     },
   ];
+
+  const handleSaveBudget = async () => {
+    const date = new Date();
+    const currentMonth = date.getMonth();
+    const currentYear = date.getFullYear();
+    let totalBudget = 0;
+    budgetItems.forEach(item => {
+      totalBudget += Number(item.amount);
+    });
+
+    const formData = {
+      period: currentBudget,
+      month: getMonthName(currentMonth),
+      year: currentYear,
+      totalBudget,
+      categories: budgetItems,
+    };
+    // console.log(formData);
+    const data = await saveBudget(formData);
+    if (data?.success) navigation.navigate('Home');
+  };
 
   return (
     <View style={styles.container}>
@@ -103,10 +127,10 @@ const SetupBudgetScreen = () => {
         {budgetItems.length ? (
           <View style={styles.budgetItems}>
             {budgetItems.map((item, index) => (
-              <View key={item.category + index} style={styles.budgetItem}>
-                <Text style={styles.budgetItemText}>{item.category}</Text>
+              <View key={item.name + index} style={styles.budgetItem}>
+                <Text style={styles.budgetItemText}>{item.name}</Text>
                 <View style={styles.budgetItemLine}></View>
-                <Text style={styles.budgetItemText}>${item.budget}</Text>
+                <Text style={styles.budgetItemText}>${item.amount}</Text>
               </View>
             ))}
           </View>
@@ -172,8 +196,8 @@ const SetupBudgetScreen = () => {
             const budgetItemsTemp = [...budgetItems];
             const activeCategoriesTemp = [...activeCategories];
             budgetItemsTemp.push({
-              category: currentBudgetItem.category,
-              budget: currentBudgetItem.budget,
+              name: currentBudgetItem.category,
+              amount: currentBudgetItem.budget,
             });
             activeCategoriesTemp.filter(
               category => category.value !== currentBudgetItem.category,
@@ -189,8 +213,8 @@ const SetupBudgetScreen = () => {
           withGradient={false}
           style={{borderRadius: 100}}
           textStyle={Fonts.mediumFontSize}
-          disabled={!budgetItems.length}
-          onPress={() => navigation.navigate('Home')}
+          disabled={!budgetItems.length || saveBudgetLoading}
+          onPress={handleSaveBudget}
         />
       </View>
     </View>
