@@ -72,8 +72,11 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
             recordError(
               new Error('useApiError Else'),
               `url: ${url} , method: ${method} user:${JSON.stringify({
-                name: loggedInUser?.user?.data.data.name,
-                _id: loggedInUser?.user?.data.data._id,
+                name:
+                  loggedInUser?.user?.userProfile.firstName +
+                  ' ' +
+                  loggedInUser?.user?.userProfile.lastName,
+                _id: loggedInUser?.user?.userProfile._id,
               })} data: ${JSON.stringify(input)}`,
             );
             return {
@@ -93,14 +96,17 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
           recordError(
             new Error('useApiError Catch'),
             `url: ${url} , method: ${method} user:${JSON.stringify({
-              name: loggedInUser?.user?.data.data.name,
-              _id: loggedInUser?.user?.data.data._id,
+              name:
+                loggedInUser?.user?.userProfile.firstName +
+                ' ' +
+                loggedInUser?.user?.userProfile.lastName,
+              _id: loggedInUser?.user?.userProfile._id,
             })} dataInput: ${JSON.stringify(input)}`,
           );
           if (
             error &&
             !error.success &&
-            error.message === 'Invalid access token'
+            error.message === 'Invalid or expired token'
           )
             dispatch(logoutUser());
           return {

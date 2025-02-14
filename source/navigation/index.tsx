@@ -26,6 +26,7 @@ import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
 import {useDispatch} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
+import {useRefreshToken} from '../hooks';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -81,14 +82,32 @@ function RootStack() {
   const dispatch = useDispatch();
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
 
+  const {verifyingToken, verifyToken, isExpiredToken} = useRefreshToken();
+
   React.useEffect(() => {
     const getUserData = async () => {
       setDataLoading(true);
       const data = await retrieveUserData();
 
       if (data?.success) {
-        const newData = {...data, newUser: false};
-        dispatch(fetchLoginSuccess(newData));
+        // const data = await verifyToken(data.);
+        const isExpired = isExpiredToken(data.accessToken);
+
+        if (!isExpired) {
+          const newData = {...data, newUser: false};
+          dispatch(fetchLoginSuccess(newData));
+        } else {
+          const respData = await verifyToken(data.refreshToken);
+          if (respData.success) {
+            const newData = {
+              ...data,
+              accessToken: respData.accessToken,
+              refreshToken: respData.refreshToken,
+              newUser: false,
+            };
+            dispatch(fetchLoginSuccess(newData));
+          }
+        }
       }
       setDataLoading(false);
     };
