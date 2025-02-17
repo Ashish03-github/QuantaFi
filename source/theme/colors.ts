@@ -23,6 +23,7 @@ export const Colors = {
     lightRed: '#FFAA9B',
     green: '#4ED28B',
     black: '#000000',
+    black50: 'rgba(0,0,0,0.50)',
   },
   dark: {
     logo: require('../../assets/images/logo.png'),
@@ -48,6 +49,7 @@ export const Colors = {
     lightRed: '#FFAA9B',
     green: '#4ED28B',
     black: '#000000',
+    black50: 'rgba(0,0,0,0.50)',
   },
 };
 

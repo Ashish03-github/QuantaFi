@@ -20,7 +20,7 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     budgetItemBox: {
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.black50,
       paddingVertical: 15,
       paddingHorizontal: 15,
       borderRadius: 20,
