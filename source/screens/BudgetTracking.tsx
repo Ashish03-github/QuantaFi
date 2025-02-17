@@ -5,6 +5,7 @@ import {useTheme} from '../hooks';
 import {
   BudgetChart,
   BudgetData,
+  BudgetTable,
   useBudgetStyles,
 } from '../components/pages/BudgetTracking';
 import {ScrollView} from 'react-native';
@@ -66,9 +67,12 @@ const BudgetTrackingScreen = () => {
 
   return (
     <Content headerText="Budget Tracking">
-      <ScrollView style={{height: SCREEN_HEIGHT - 200}}>
+      <ScrollView
+        style={{height: SCREEN_HEIGHT - 200}}
+        showsVerticalScrollIndicator={false}>
         <BudgetData buttons={buttons} budgetItems={budgetItems} />
         <BudgetChart />
+        <BudgetTable />
       </ScrollView>
     </Content>
   );

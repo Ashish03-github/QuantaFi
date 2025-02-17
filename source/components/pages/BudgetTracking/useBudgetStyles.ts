@@ -81,6 +81,28 @@ const stylesFn = (
       color: Colors.white,
       marginLeft: 5,
     },
+
+    tavleContainer: {
+      marginTop: 15,
+    },
+    rowBox: {
+      borderBottomWidth: 1,
+      borderBottomColor: Colors.backgroundColor2,
+      marginBottom: 8,
+      paddingBottom: 8,
+    },
+    headerText: {
+      ...Fonts.font600,
+      ...Fonts.mediumFontSize,
+      color: Colors.lightGrey,
+      textAlign: 'right',
+    },
+    text: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+      textAlign: 'right',
+    },
   });
 
 export default useBudgetStyles;
