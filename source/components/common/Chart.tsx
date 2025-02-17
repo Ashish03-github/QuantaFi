@@ -1,0 +1,107 @@
+import {StyleProp, StyleSheet, ViewStyle, processColor} from 'react-native';
+import React from 'react';
+import {
+  AxisLimitLine,
+  LineChart,
+  LineDataset,
+  ValueFormatter,
+} from 'react-native-charts-wrapper';
+import {useTheme} from '../../hooks';
+import {SCREEN_HEIGHT} from '../../theme/layout';
+
+export interface ChartProps {
+  datasets: LineDataset[];
+  xAxisData?: ValueFormatter;
+  valueFormatterPattern?: string;
+  labelRotationAngle?: number;
+  limitLines?: AxisLimitLine[];
+  drawXGridLines?: boolean;
+  drawYGridLines?: boolean;
+  valueFormatter?: ValueFormatter;
+  style?: StyleProp<ViewStyle>;
+}
+
+const Chart: React.FC<ChartProps> = props => {
+  const {Colors, Fonts} = useTheme();
+
+  return (
+    <LineChart
+      style={[styles.chart, props.style]}
+      data={{
+        dataSets: props.datasets,
+      }}
+      chartDescription={{text: ''}}
+      legend={{
+        enabled: false,
+      }}
+      marker={{
+        enabled: true,
+        markerColor: processColor(Colors.black),
+        textColor: processColor(Colors.white),
+      }}
+      xAxis={{
+        enabled: true,
+        granularity: 1,
+        labelRotationAngle: props.labelRotationAngle,
+        drawLabels: true,
+        position: 'BOTTOM',
+        drawAxisLine: true,
+        drawGridLines: props.drawXGridLines,
+        fontFamily: Fonts.font600.fontFamily,
+        // fontWeight: 'bold',
+        textSize: 10,
+        textColor: processColor(Colors.lighterGrey),
+        gridColor: processColor(Colors.grey),
+        valueFormatter: props.xAxisData,
+        limitLines: props.limitLines,
+      }}
+      yAxis={{
+        left: {
+          enabled: true,
+          textColor: processColor(Colors.lighterGrey),
+          drawAxisLine: true,
+          drawGridLines: props.drawYGridLines,
+          gridLineWidth: 1,
+          drawLabels: true,
+          position: 'OUTSIDE_CHART',
+          fontFamily: Fonts.font600.fontFamily,
+          fontWeight: 'bold',
+          textSize: 10,
+          gridColor: processColor(Colors.grey),
+
+          valueFormatter: props.valueFormatter,
+        },
+        right: {
+          enabled: false,
+        },
+      }}
+      autoScaleMinMaxEnabled={true}
+      animation={{
+        durationX: 0,
+        durationY: 1500,
+        easingY: 'EaseInOutQuart',
+      }}
+      drawGridBackground={false}
+      drawBorders={false}
+      touchEnabled={true}
+      // dragEnabled={false}
+      // scaleEnabled={false}
+      // scaleXEnabled={false}
+      // scaleYEnabled={false}
+      // pinchZoom={false}
+      // doubleTapToZoomEnabled={false}
+      // dragDecelerationEnabled={true}
+      // dragDecelerationFrictionCoef={0.99}
+      keepPositionOnRotation={false}
+    />
+  );
+};
+
+const styles = StyleSheet.create({
+  chart: {
+    height: SCREEN_HEIGHT / 2,
+    marginBottom: 20,
+  },
+});
+
+export default Chart;

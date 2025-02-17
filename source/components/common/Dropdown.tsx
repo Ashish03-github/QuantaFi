@@ -28,12 +28,12 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
   );
 
   return (
-    <View style={[styles.dropdownContainer, props.style]}>
-      <View style={styles.container}>
+    <View style={[styles.dropdownContainer, props.containerStyle]}>
+      <View style={[styles.container, props.style]}>
         <Dropdown
           // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
           style={[styles.dropdown]}
-          containerStyle={[styles.dropdownStyle, props.containerStyle]}
+          containerStyle={[styles.dropdownStyle]}
           dropdownPosition={props.dropdownPosition}
           placeholderStyle={[styles.placeholderStyle]}
           selectedTextStyle={[styles.selectedTextStyle]}

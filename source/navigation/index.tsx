@@ -2,6 +2,7 @@ import * as React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
+  BudgetTrackingScreen,
   ForgotPasswordScreen,
   HomeScreen,
   LoginScreen,
@@ -39,6 +40,7 @@ export type RootDrawerParamList = {
   Register?: undefined;
   SetupBudget?: undefined;
   Home: undefined;
+  Budget: undefined;
   Debt?: undefined;
   Notifications?: undefined;
   MyProfile?: undefined;
@@ -71,6 +73,7 @@ function Root() {
       <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
 
       <Drawer.Screen name="Home" component={HomeScreen} />
+      <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
       <Drawer.Screen name="Debt" component={HomeScreen} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
       <Drawer.Screen name="MyProfile" component={HomeScreen} />
@@ -92,22 +95,24 @@ function RootStack() {
       if (data?.success) {
         // const data = await verifyToken(data.);
         const isExpired = isExpiredToken(data.accessToken);
+        const newData = {...data, newUser: false};
+        dispatch(fetchLoginSuccess(newData));
 
-        if (!isExpired) {
-          const newData = {...data, newUser: false};
-          dispatch(fetchLoginSuccess(newData));
-        } else {
-          const respData = await verifyToken(data.refreshToken);
-          if (respData.success) {
-            const newData = {
-              ...data,
-              accessToken: respData.accessToken,
-              refreshToken: respData.refreshToken,
-              newUser: false,
-            };
-            dispatch(fetchLoginSuccess(newData));
-          }
-        }
+        // if (!isExpired) {
+        //   const newData = {...data, newUser: false};
+        //   dispatch(fetchLoginSuccess(newData));
+        // } else {
+        //   const respData = await verifyToken(data.refreshToken);
+        //   if (respData.success) {
+        //     const newData = {
+        //       ...data,
+        //       accessToken: respData.accessToken,
+        //       refreshToken: respData.refreshToken,
+        //       newUser: false,
+        //     };
+        //     dispatch(fetchLoginSuccess(newData));
+        //   }
+        // }
       }
       setDataLoading(false);
     };

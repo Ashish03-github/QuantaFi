@@ -103,8 +103,7 @@ const BottomTab = () => {
       <TouchableOpacity
         activeOpacity={btnOpacity}
         style={[budgetContainerColor]}
-        // onPress={() => navigation.navigate('Budget')}
-      >
+        onPress={() => navigation.navigate('Budget')}>
         <BudgetIcon color={budgetIconColor} />
         <Text style={[budgetLinkTextStyle]}>Budget</Text>
       </TouchableOpacity>

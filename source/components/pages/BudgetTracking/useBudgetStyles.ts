@@ -1,0 +1,86 @@
+import {View, Text, StyleSheet} from 'react-native';
+import React from 'react';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {useTheme} from '../../../hooks';
+
+const useBudgetStyles = () => {
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  return {styles};
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    budgetItemBox: {
+      backgroundColor: Colors.black,
+      paddingVertical: 15,
+      paddingHorizontal: 15,
+      borderRadius: 20,
+      marginBottom: 20,
+    },
+    button: {
+      paddingVertical: 3,
+      paddingHorizontal: 15,
+      borderWidth: 1,
+    },
+    budgetItems: {
+      marginTop: 25,
+      marginBottom: 15,
+    },
+    budgetItem: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentBetween,
+      marginBottom: 10,
+    },
+    budgetItemText: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+    },
+    budgetItemLine: {
+      ...Layout.fill,
+      borderBottomWidth: 1,
+      borderBottomColor: Colors.lightGrey,
+      borderStyle: 'dashed',
+      borderRadius: 20,
+      marginHorizontal: 10,
+    },
+
+    chartContainer: {marginBottom: 20},
+    heading: {
+      ...Fonts.font500,
+      ...Fonts.mediumFontSize,
+      color: Colors.white,
+    },
+    dropdown: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentBetween,
+      marginTop: 10,
+    },
+    legend: {
+      ...Layout.rowHCenter,
+    },
+    legendBox: {
+      height: 17,
+      width: 13,
+      borderRadius: 5,
+    },
+    legendText: {
+      ...Fonts.font500,
+      ...Fonts.smallFontSize,
+      color: Colors.white,
+      marginLeft: 5,
+    },
+  });
+
+export default useBudgetStyles;

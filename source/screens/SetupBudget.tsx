@@ -170,7 +170,7 @@ const SetupBudgetScreen = () => {
             data={activeCategories}
             // dropdownPosition="auto"
             dropdownPosition="top"
-            style={{width: Layout.screenWidth.width / 2}}
+            containerStyle={{width: Layout.screenWidth.width / 2}}
             value={currentBudgetItem.category}
             placeholder="Select Category"
             onChange={item =>
@@ -282,7 +282,7 @@ const stylesFn = (
     },
     budgetItemLine: {
       ...Layout.fill,
-      borderWidth: 1,
+      borderBottomWidth: 1,
       borderColor: Colors.lightGrey,
       borderStyle: 'dashed',
       borderRadius: 20,

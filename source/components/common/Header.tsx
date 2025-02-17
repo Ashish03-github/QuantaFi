@@ -37,9 +37,7 @@ const Header: React.FC<HeaderProps> = props => {
     <>
       <View style={[styles.container]}>
         <View style={Layout.rowHCenter}>
-          <TouchableOpacity
-            style={styles.backBtn}
-            onPress={() => navigation.openDrawer()}>
+          <TouchableOpacity onPress={() => navigation.openDrawer()}>
             <MenuIcon color={Colors.white} />
           </TouchableOpacity>
           {route.name === 'Home' ? (
@@ -54,7 +52,11 @@ const Header: React.FC<HeaderProps> = props => {
                   : () => navigation.goBack()
                 // () => console.log('pressedd')
               }>
-              <Icon name="arrow-left" size={25} color={Colors.lightGrey} />
+              <Icon
+                name="chevron-left"
+                size={25}
+                color={Colors.backgroundColor}
+              />
             </Pressable>
           )}
           {props.headerText && (
@@ -68,7 +70,6 @@ const Header: React.FC<HeaderProps> = props => {
         <View style={Layout.rowHCenter}>
           <TouchableOpacity
             activeOpacity={btnOpacity}
-            style={styles.backBtn}
             // onPress={() => navigation.navigate('Notifications')}
           >
             <BellIcon color={Colors.white} />
@@ -95,14 +96,19 @@ const stylesFn = (
     logo: {
       height: 28,
       width: 28 * 0.833,
+      marginLeft: 10,
     },
     backBtn: {
-      marginRight: 10,
+      ...Layout.center,
+      marginLeft: 10,
+      backgroundColor: Colors.white,
+      borderRadius: 1000,
     },
     headerText: {
-      ...Fonts.font500,
-      ...Fonts.bigFontSize,
-      color: Colors.lightGrey,
+      ...Fonts.font600,
+      ...Fonts.mediumFontSize,
+      color: Colors.white,
+      marginLeft: 10,
     },
   });
 

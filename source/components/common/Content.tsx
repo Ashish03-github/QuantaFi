@@ -44,13 +44,7 @@ const Content: FC<ContentProps> = props => {
     [Colors, Fonts, Layout],
   );
 
-  const bottomTabs = [
-    'Home',
-    'FishCounts',
-    'FishInfo',
-    'Regulations',
-    'MyProfile',
-  ];
+  const bottomTabs = ['Home', 'Budget', 'MyProfile'];
 
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
@@ -123,11 +117,9 @@ const Content: FC<ContentProps> = props => {
           <VerifyEmail />
         </BottomSheet>
       ) : !loggedInUser.loading &&
-        !(
-          loggedInUser.user?.userProfile.firstName ||
+        (loggedInUser.user?.userProfile.firstName ||
           loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
-        ) ? (
+          loggedInUser.user?.userProfile.phoneNumber) ? (
         <BottomSheet open height={480} title="Save your profile details">
           <SavePersonalInfo />
         </BottomSheet>
