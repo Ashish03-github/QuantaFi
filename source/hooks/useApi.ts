@@ -103,12 +103,12 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
               _id: loggedInUser?.user?.userProfile._id,
             })} dataInput: ${JSON.stringify(input)}`,
           );
-          if (
-            error &&
-            !error.success &&
-            error.message === 'Invalid or expired token'
-          )
-            dispatch(logoutUser());
+          // if (
+          //   error &&
+          //   !error.success &&
+          //   error.message === 'Invalid or expired token'
+          // )
+          //   dispatch(logoutUser());
           return {
             response: undefined,
             loading,

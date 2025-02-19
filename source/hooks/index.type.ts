@@ -36,6 +36,6 @@ export interface ISaveBudgetReq {
   period: string;
   month: string;
   year: number;
-  totalBudget: number;
-  categories: {name: string; amount: string}[];
+  totalBudget?: number;
+  categories?: {name: string; amount: string}[];
 }

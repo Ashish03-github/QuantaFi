@@ -3,7 +3,7 @@ import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {useSaveBudget, useTheme} from '../hooks';
+import {useGetOrSaveBudget, useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
 import {
@@ -41,7 +41,9 @@ const SetupBudgetScreen = () => {
     [Colors, Fonts, Layout],
   );
 
-  const {saveBudgetLoading, saveBudget} = useSaveBudget();
+  const {getOrSaveBudgetLoading, getOrSaveBudget} = useGetOrSaveBudget({
+    noToast: true,
+  });
 
   const buttons: ButtonProps[] = [
     {
@@ -98,7 +100,7 @@ const SetupBudgetScreen = () => {
       categories: budgetItems,
     };
     // console.log(formData);
-    const data = await saveBudget(formData);
+    const data = await getOrSaveBudget(formData);
     if (data?.success) navigation.navigate('Home');
   };
 
@@ -213,7 +215,7 @@ const SetupBudgetScreen = () => {
           withGradient={false}
           style={{borderRadius: 100}}
           textStyle={Fonts.mediumFontSize}
-          disabled={!budgetItems.length || saveBudgetLoading}
+          disabled={!budgetItems.length || getOrSaveBudgetLoading}
           onPress={handleSaveBudget}
         />
       </View>

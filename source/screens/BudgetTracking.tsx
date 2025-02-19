@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {useCallback} from 'react';
 import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
-import {useTheme} from '../hooks';
+import {useGetCategory, useGetOrSaveBudget, useTheme} from '../hooks';
 import {
   BudgetChart,
   BudgetData,
@@ -10,6 +10,8 @@ import {
 } from '../components/pages/BudgetTracking';
 import {ScrollView} from 'react-native';
 import {SCREEN_HEIGHT} from '../theme/layout';
+import {useFocusEffect} from '@react-navigation/native';
+import {ISaveBudgetReq} from '../hooks/index.type';
 
 const BudgetTrackingScreen = () => {
   const [currentBudget, setCurrentBudget] = React.useState<
@@ -26,6 +28,21 @@ const BudgetTrackingScreen = () => {
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
+  const {getCategoriesLoading, getCategories} = useGetCategory();
+  const {getOrSaveBudgetLoading, getOrSaveBudget} = useGetOrSaveBudget({
+    noToast: true,
+  });
+
+  useFocusEffect(
+    useCallback(() => {
+      const formData: ISaveBudgetReq = {
+        period: currentBudget,
+        month: 'February',
+        year: 2025,
+      };
+      getOrSaveBudget(formData);
+    }, []),
+  );
 
   const buttons: ButtonProps[] = [
     {

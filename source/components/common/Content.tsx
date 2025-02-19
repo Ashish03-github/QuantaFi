@@ -117,9 +117,11 @@ const Content: FC<ContentProps> = props => {
           <VerifyEmail />
         </BottomSheet>
       ) : !loggedInUser.loading &&
-        (loggedInUser.user?.userProfile.firstName ||
+        !(
+          loggedInUser.user?.userProfile.firstName ||
           loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber) ? (
+          loggedInUser.user?.userProfile.phoneNumber
+        ) ? (
         <BottomSheet open height={480} title="Save your profile details">
           <SavePersonalInfo />
         </BottomSheet>
