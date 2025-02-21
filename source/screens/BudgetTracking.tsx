@@ -28,7 +28,7 @@ const BudgetTrackingScreen = () => {
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getCategoriesLoading, getCategories} = useGetCategory();
+  const {getCategoriesLoading, categories} = useGetCategory();
   const {getOrSaveBudgetLoading, getOrSaveBudget} = useGetOrSaveBudget({
     noToast: true,
   });

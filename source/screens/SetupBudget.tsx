@@ -3,7 +3,7 @@ import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {useGetOrSaveBudget, useTheme} from '../hooks';
+import {useGetCategory, useGetOrSaveBudget, useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
 import {
@@ -16,13 +16,18 @@ import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 import {getMonthName} from '../utils/datetime';
 
+interface ICategory {
+  label: string;
+  value: string;
+}
+
 const SetupBudgetScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
 
   const [currentBudget, setCurrentBudget] = React.useState<
     'Monthly' | 'Yearly'
   >('Monthly');
-  const [activeCategories, setActiveCategories] = React.useState([
+  const [activeCategories, setActiveCategories] = React.useState<ICategory[]>([
     {label: 'Food', value: 'Food'},
     {label: 'Rent', value: 'Rent'},
     {label: 'Utilities', value: 'Utilities'},
@@ -41,9 +46,20 @@ const SetupBudgetScreen = () => {
     [Colors, Fonts, Layout],
   );
 
+  const {getCategoriesLoading, categories} = useGetCategory();
   const {getOrSaveBudgetLoading, getOrSaveBudget} = useGetOrSaveBudget({
     noToast: true,
   });
+
+  React.useEffect(() => {
+    const tempCat: ICategory[] = [];
+    if (categories?.categories.length) {
+      categories.categories.map(cat => {
+        tempCat.push({label: cat, value: cat});
+      });
+      setActiveCategories(tempCat);
+    }
+  }, [categories]);
 
   const buttons: ButtonProps[] = [
     {
@@ -196,16 +212,16 @@ const SetupBudgetScreen = () => {
           disabled={!(currentBudgetItem.budget && currentBudgetItem.category)}
           onPress={() => {
             const budgetItemsTemp = [...budgetItems];
-            const activeCategoriesTemp = [...activeCategories];
+            // const activeCategoriesTemp = [...activeCategories];
             budgetItemsTemp.push({
               name: currentBudgetItem.category,
               amount: currentBudgetItem.budget,
             });
-            activeCategoriesTemp.filter(
-              category => category.value !== currentBudgetItem.category,
-            );
+            // activeCategoriesTemp.filter(
+            //   category => category.value !== currentBudgetItem.category,
+            // );
             setBudgetItems(budgetItemsTemp);
-            setActiveCategories(activeCategoriesTemp);
+            // setActiveCategories(activeCategoriesTemp);
             setCurrentBudgetItem({category: '', budget: ''});
           }}
         />
@@ -215,7 +231,11 @@ const SetupBudgetScreen = () => {
           withGradient={false}
           style={{borderRadius: 100}}
           textStyle={Fonts.mediumFontSize}
-          disabled={!budgetItems.length || getOrSaveBudgetLoading}
+          disabled={
+            !budgetItems.length ||
+            getOrSaveBudgetLoading ||
+            getCategoriesLoading
+          }
           onPress={handleSaveBudget}
         />
       </View>

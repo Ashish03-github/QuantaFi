@@ -39,3 +39,8 @@ export interface ISaveBudgetReq {
   totalBudget?: number;
   categories?: {name: string; amount: string}[];
 }
+export interface ICategoriesRes {
+  categories: string[];
+  success: boolean;
+  message: string;
+}
