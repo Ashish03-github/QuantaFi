@@ -1,0 +1,119 @@
+import {View, Text, StyleSheet, GestureResponderEvent} from 'react-native';
+import React from 'react';
+import {Button, Dropdown, IncDecInputBox} from '../../common';
+import {returnOnlyNumber} from '../../../utils/validations';
+import {useTheme} from '../../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+
+interface AddEditBudgetProps {
+  disabled?: boolean;
+  currentBudgetItem: {
+    category: string;
+    budget: string;
+  };
+  setCurrentBudgetItem: React.Dispatch<
+    React.SetStateAction<{
+      category: string;
+      budget: string;
+    }>
+  >;
+  activeCategories: {label: string; value: string}[];
+  handleSaveBudget?: (event: GestureResponderEvent) => void;
+}
+
+const AddEditBudget: React.FC<AddEditBudgetProps> = ({
+  disabled,
+  currentBudgetItem,
+  setCurrentBudgetItem,
+  activeCategories,
+  handleSaveBudget,
+}) => {
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  return (
+    <View style={{width: '100%'}}>
+      <IncDecInputBox
+        placeholder="0"
+        value={currentBudgetItem.budget}
+        keyboardType="number-pad"
+        onChangeText={data =>
+          setCurrentBudgetItem(prevVal => ({
+            ...prevVal,
+            budget: returnOnlyNumber((Number(data) * 1).toString()),
+          }))
+        }
+        onIncrement={() =>
+          setCurrentBudgetItem(prevVal => ({
+            ...prevVal,
+            budget: prevVal.budget
+              ? (Number(prevVal.budget) + 100).toString()
+              : '100',
+          }))
+        }
+        onDecrement={() =>
+          setCurrentBudgetItem(prevVal => ({
+            ...prevVal,
+            budget:
+              Number(prevVal.budget) >= 100
+                ? (Number(prevVal.budget) - 100).toString()
+                : prevVal.budget,
+          }))
+        }
+      />
+      <View style={styles.dropdown}>
+        <Text style={styles.dropdownLabel}>Category</Text>
+        <Dropdown
+          data={activeCategories}
+          // dropdownPosition="auto"
+          dropdownPosition="top"
+          containerStyle={{width: Layout.screenWidth.width / 2}}
+          value={currentBudgetItem.category}
+          placeholder="Select Category"
+          onChange={item =>
+            setCurrentBudgetItem(prevVal => ({
+              ...prevVal,
+              category: item.value,
+            }))
+          }
+          // style={styles.textBox}
+          // textStyle={{marginRight: 10, width: 80}}
+        />
+      </View>
+
+      <Button
+        label="Save"
+        withGradient={false}
+        style={{borderRadius: 100}}
+        textStyle={Fonts.mediumFontSize}
+        disabled={disabled}
+        onPress={handleSaveBudget}
+      />
+    </View>
+  );
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    dropdown: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
+      marginBottom: 20,
+    },
+    dropdownLabel: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+      marginRight: 10,
+    },
+  });
+
+export default AddEditBudget;

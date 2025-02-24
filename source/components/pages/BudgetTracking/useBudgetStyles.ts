@@ -19,6 +19,13 @@ const stylesFn = (
   Layout: ThemeLayout,
 ) =>
   StyleSheet.create({
+    budgetHeaderText: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.primaryColor,
+      marginTop: 15,
+      marginLeft: 10,
+    },
     budgetItemBox: {
       backgroundColor: Colors.black50,
       paddingVertical: 15,
@@ -32,7 +39,7 @@ const stylesFn = (
       borderWidth: 1,
     },
     budgetItems: {
-      marginTop: 25,
+      marginTop: 10,
       marginBottom: 15,
     },
     budgetItem: {

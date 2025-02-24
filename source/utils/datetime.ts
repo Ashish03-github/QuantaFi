@@ -39,6 +39,9 @@ const getShortWeekDayWeek = (day: string) => {
 const getMonthName = (month: number) => {
   return monthNames[month];
 };
+export const getMonthIndex = (month: string) => {
+  return monthNames.indexOf(month);
+};
 
 const matchMonthAndDate = ({
   date,

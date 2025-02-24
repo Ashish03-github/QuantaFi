@@ -32,12 +32,34 @@ export interface ISaveProfileReq {
   phoneNumber?: string;
   password?: string;
 }
+export interface ICategory {
+  _id?: string;
+  name: string;
+  actualSpent: number;
+  budgetedAmount: number;
+}
 export interface ISaveBudgetReq {
   period: string;
   month: string;
   year: number;
   totalBudget?: number;
-  categories?: {name: string; amount: string}[];
+  categories?: ICategory[];
+}
+export interface ISaveBudgetRes {
+  budget: {
+    createdAt: string;
+    endDate: string;
+    period: string;
+    startDate: string;
+    totalBudget: number;
+    totalSpent: number;
+    userId: string;
+    __v: number;
+    _id: string;
+    categories: ICategory[];
+  };
+  success: boolean;
+  message: string;
 }
 export interface ICategoriesRes {
   categories: string[];

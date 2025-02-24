@@ -1,8 +1,14 @@
 import React, {useCallback} from 'react';
 import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
-import {useGetCategory, useGetOrSaveBudget, useTheme} from '../hooks';
 import {
+  useGetCategory,
+  useGetOrSaveBudget,
+  useTheme,
+  useUpdateBudget,
+} from '../hooks';
+import {
+  AddEditBudget,
   BudgetChart,
   BudgetData,
   BudgetTable,
@@ -11,37 +17,68 @@ import {
 import {ScrollView} from 'react-native';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
-import {ISaveBudgetReq} from '../hooks/index.type';
+import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
+import {getMonthIndex, getMonthName} from '../utils/datetime';
+
+interface ICategory {
+  label: string;
+  value: string;
+}
 
 const BudgetTrackingScreen = () => {
   const [currentBudget, setCurrentBudget] = React.useState<
     'Monthly' | 'Yearly'
   >('Monthly');
-  const [budgetItems, setBudgetItems] = React.useState<
-    {name: string; amount: string}[]
-  >([
-    {name: 'Food', amount: '5000'},
-    {name: 'Rent', amount: '15000'},
-    {name: 'Utilities', amount: '3500'},
-    {name: 'Entertainment', amount: '2300'},
-  ]);
+
+  const date = new Date();
+  const [currentMonth, setCurrentMonth] = React.useState<string>(
+    getMonthName(date.getMonth()),
+  );
+  const [currentYear, setCurrentYear] = React.useState<number>(
+    date.getFullYear(),
+  );
+
+  const [showBottomSheet, setShowBottomSheet] = React.useState<boolean>(false);
+  const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
+    [],
+  );
+  const [currentBudgetItem, setCurrentBudgetItem] = React.useState<{
+    _id?: string;
+    category: string;
+    budget: string;
+  }>({category: '', budget: ''});
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getCategoriesLoading, categories} = useGetCategory();
-  const {getOrSaveBudgetLoading, getOrSaveBudget} = useGetOrSaveBudget({
-    noToast: true,
+  const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
+    useGetOrSaveBudget({
+      noToast: true,
+    });
+  const {updateBudgetLoading, updateBudget} = useUpdateBudget({
+    budgetId: budgetData?.budget._id,
   });
+
+  React.useEffect(() => {
+    const tempCat: ICategory[] = [];
+    if (categories?.categories.length) {
+      categories.categories.map(cat => {
+        tempCat.push({label: cat, value: cat});
+      });
+      setActiveCategories(tempCat);
+    }
+  }, [categories]);
 
   useFocusEffect(
     useCallback(() => {
       const formData: ISaveBudgetReq = {
         period: currentBudget,
-        month: 'February',
-        year: 2025,
+        month: currentMonth,
+        year: currentYear,
       };
+
       getOrSaveBudget(formData);
-    }, []),
+    }, [currentBudget, currentMonth, currentYear]),
   );
 
   const buttons: ButtonProps[] = [
@@ -82,12 +119,134 @@ const BudgetTrackingScreen = () => {
     },
   ];
 
+  const handleCloseBottomSheet = () => {
+    setShowBottomSheet(false);
+    setCurrentBudgetItem({category: '', budget: ''});
+  };
+
+  const handleSaveBudget = async () => {
+    const date = new Date();
+    const currentMonth = date.getMonth();
+    const currentYear = date.getFullYear();
+    let totalBudget = 0;
+    const budCat = budgetData?.budget.categories.length
+      ? budgetData.budget.categories
+      : [];
+    let categories: ISaveBudgetRes['budget']['categories'] = [];
+    if (currentBudgetItem._id) {
+      budCat.length &&
+        budCat.forEach(cat => {
+          if (cat._id === currentBudgetItem._id) {
+            cat.name = currentBudgetItem.category;
+            cat.budgetedAmount = Number(currentBudgetItem.budget);
+          }
+        });
+
+      categories = budCat;
+      budCat.forEach(item => {
+        totalBudget += Number(item.budgetedAmount);
+      });
+    } else {
+      categories = [
+        ...budCat,
+        {
+          name: currentBudgetItem.category,
+          budgetedAmount: Number(currentBudgetItem.budget),
+          actualSpent: 0,
+        },
+      ];
+
+      categories.forEach(item => {
+        totalBudget += Number(item.budgetedAmount);
+      });
+    }
+
+    const formData = {
+      period: currentBudget,
+      month: getMonthName(currentMonth),
+      year: currentYear,
+      totalBudget,
+      categories,
+    };
+    const data = await updateBudget(formData);
+    if (data?.success) {
+      getOrSaveBudget({
+        period: currentBudget,
+        month: getMonthName(currentMonth),
+        year: currentYear,
+      });
+      handleCloseBottomSheet();
+    }
+  };
+
   return (
-    <Content headerText="Budget Tracking">
+    <Content
+      headerText="Budget Tracking"
+      bottomSheetTitle="Set a budget"
+      bottomSheetContent={
+        <AddEditBudget
+          activeCategories={activeCategories}
+          currentBudgetItem={currentBudgetItem}
+          setCurrentBudgetItem={setCurrentBudgetItem}
+          handleSaveBudget={handleSaveBudget}
+          disabled={!(currentBudgetItem.budget && currentBudgetItem.category)}
+        />
+      }
+      bottomSheetHeight={320}
+      showBottomSheet={showBottomSheet}
+      onCloseBottomSheet={handleCloseBottomSheet}>
       <ScrollView
         style={{height: SCREEN_HEIGHT - 200}}
         showsVerticalScrollIndicator={false}>
-        <BudgetData buttons={buttons} budgetItems={budgetItems} />
+        <BudgetData
+          loading={
+            getCategoriesLoading ||
+            getOrSaveBudgetLoading ||
+            updateBudgetLoading
+          }
+          buttons={buttons}
+          onAddMore={() => setShowBottomSheet(true)}
+          budgetData={budgetData}
+          headingText={
+            currentBudget === 'Monthly'
+              ? currentMonth + ' ' + currentYear
+              : currentYear.toString()
+          }
+          handleEdit={item => {
+            setShowBottomSheet(true);
+            setCurrentBudgetItem({
+              _id: item._id,
+              category: item.name,
+              budget: item.budgetedAmount.toString(),
+            });
+          }}
+          handleNext={() => {
+            if (currentBudget === 'Monthly') {
+              const monInd = getMonthIndex(currentMonth);
+              if (monInd === 11) {
+                setCurrentMonth(getMonthName(0));
+                setCurrentYear(prevVal => prevVal + 1);
+              } else {
+                setCurrentMonth(getMonthName(monInd + 1));
+              }
+            } else {
+              setCurrentYear(prevVal => prevVal + 1);
+            }
+          }}
+          handlePrevious={() => {
+            if (currentBudget === 'Monthly') {
+              const monInd = getMonthIndex(currentMonth);
+              if (monInd === 0) {
+                setCurrentMonth(getMonthName(11));
+                setCurrentYear(prevVal => prevVal - 1);
+              } else {
+                setCurrentMonth(getMonthName(monInd - 1));
+              }
+            } else {
+              setCurrentYear(prevVal => prevVal - 1);
+            }
+          }}
+        />
         <BudgetChart />
         <BudgetTable />
       </ScrollView>

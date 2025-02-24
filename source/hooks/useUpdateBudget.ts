@@ -5,14 +5,14 @@ import {ISaveBudgetReq, IRegisterAccountRes} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
-const useUpdateBudget = ({budgetId}: {budgetId: string}) => {
-  const {loading: getBudgetLoading, makeApiCall} = useApi({
-    url: `/auth/api/auth/budgets/${budgetId}`,
-    method: 'POST',
+const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
+  const {loading: updateBudgetLoading, makeApiCall} = useApi({
+    url: `/auth/budgets/${budgetId}`,
+    method: 'PUT',
   });
   const {showToast} = useToast();
 
-  const getBudget = async (formData: ISaveBudgetReq) => {
+  const updateBudget = async (formData: ISaveBudgetReq) => {
     const {response, error} = await makeApiCall<
       ISaveBudgetReq,
       IRegisterAccountRes
@@ -34,17 +34,7 @@ const useUpdateBudget = ({budgetId}: {budgetId: string}) => {
     }
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getBudget({
-        period: 'Monthly',
-        month: 'February',
-        year: 2025,
-      });
-      console.log('called');
-    }, []),
-  );
-  return {getBudgetLoading, getBudget};
+  return {updateBudgetLoading, updateBudget};
 };
 
 export default useUpdateBudget;

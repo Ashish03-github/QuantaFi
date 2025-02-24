@@ -1,10 +1,11 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import useApi from './useApi';
-import {ISaveBudgetReq, IRegisterAccountRes} from './index.type';
+import {ISaveBudgetReq, ISaveBudgetRes} from './index.type';
 import useToast from './useToast';
 
 const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
+  const [budgetData, setBudgetData] = React.useState<ISaveBudgetRes>();
   const {loading: getOrSaveBudgetLoading, makeApiCall} = useApi({
     url: '/auth/budget/createOrFetchBudget',
     method: 'POST',
@@ -12,26 +13,28 @@ const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
   const {showToast} = useToast();
 
   const getOrSaveBudget = async (formData: ISaveBudgetReq) => {
-    const {response, error} = await makeApiCall<
-      ISaveBudgetReq,
-      IRegisterAccountRes
-    >(formData);
+    const {response, error} = await makeApiCall<ISaveBudgetReq, ISaveBudgetRes>(
+      formData,
+    );
 
     if (response?.success) {
       noToast ? null : showToast('success', response.message);
+      setBudgetData(response);
+
       return response;
     }
 
     if (!response?.success && response?.message) {
       showToast('error', response.message);
-
+      setBudgetData(undefined);
       return response;
     }
     if (error) {
       showToast('error', error.message);
+      setBudgetData(undefined);
     }
   };
-  return {getOrSaveBudgetLoading, getOrSaveBudget};
+  return {getOrSaveBudgetLoading, getOrSaveBudget, budgetData};
 };
 
 export default useGetOrSaveBudget;
