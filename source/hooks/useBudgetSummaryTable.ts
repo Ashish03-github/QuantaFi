@@ -23,8 +23,6 @@ const useBudgetSummaryTable = () => {
       IBudgetSummartTableRes
     >();
 
-    console.log(response, error);
-
     if (response?.success) {
       setSummaryTableData(response);
       const summaryTableDataFormattedTemp: ITableData['tableData'] = [];

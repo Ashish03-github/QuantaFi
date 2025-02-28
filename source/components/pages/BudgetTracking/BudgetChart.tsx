@@ -18,6 +18,7 @@ const BudgetChart = () => {
     startDate: string;
     endDate: string;
   }>({startDate: '', endDate: ''});
+  const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
 
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
@@ -45,9 +46,27 @@ const BudgetChart = () => {
     valueTextSize: 15,
   };
 
+  React.useEffect(() => {
+    if (chartData) {
+      const datasets: LineDataset[] = [];
+      chartData.datasets.forEach(dataset => {
+        const data = {
+          ...dataset,
+          config: {
+            ...staticConfig,
+            color: processColor(dataset.config.color),
+            circleColor: processColor(dataset.config.circleColor),
+          },
+        };
+        datasets.push(data);
+      });
+
+      setChartDatasets(datasets);
+    }
+  }, [chartData]);
   const datasets: LineDataset[] = [
     {
-      values: [{y: 10}, {y: 15}, {y: 10}, {y: 25}],
+      values: [{y: 10, marker: 'afsd'}, {y: 15}, {y: 10}, {y: 25}],
       label: '',
       config: {
         ...staticConfig,
@@ -148,7 +167,7 @@ const BudgetChart = () => {
       </View>
 
       <Chart
-        datasets={datasets}
+        datasets={chartDatasets}
         xAxisData={axisData}
         style={{height: SCREEN_HEIGHT / 4}}
       />

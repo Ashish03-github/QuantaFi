@@ -77,3 +77,42 @@ export interface IBudgetSummartTableRes {
   success: boolean;
   message: string;
 }
+export interface IChartDataRes {
+  success: boolean;
+  message: string;
+  xAxisData: string[];
+  datasets: {
+    values: {
+      y: number;
+    }[];
+    label: string;
+    config: {
+      color: string;
+      circleColor: string;
+    };
+  }[];
+}
+
+// const data = {
+//   success: true,
+//   message: 'Expenses vs Budget data retrieved successfully.',
+//   xAxisData: ['Aug 24', 'Aug 24', 'Aug 24', 'Aug 24', 'Aug 24'],
+//   datasets: [
+//     {
+//       values: [{y: 400}, {y: 410}, {y: 380}, {y: 400}, {y: 400}],
+//       label: 'Budget',
+//       config: {
+//         color: '#88E1FA',
+//         circleColor: '#88E1FA',
+//       },
+//     },
+//     {
+//       values: [{y: 300}, {y: 230}, {y: 360}, {y: 310}, {y: 100}],
+//       label: 'Expenses',
+//       config: {
+//         color: '#4ED28B',
+//         circleColor: '#4ED28B',
+//       },
+//     },
+//   ],
+// };
