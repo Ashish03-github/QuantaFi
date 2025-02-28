@@ -66,3 +66,14 @@ export interface ICategoriesRes {
   success: boolean;
   message: string;
 }
+export interface ITableData {
+  loading: boolean;
+  tableHead: string[];
+  widthArr: number[];
+  tableData: (string | number)[][];
+}
+export interface IBudgetSummartTableRes {
+  data: {budget: 0; month: 'Mar 2024'; savings: 0; spent: 0}[];
+  success: boolean;
+  message: string;
+}

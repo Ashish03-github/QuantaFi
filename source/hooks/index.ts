@@ -18,4 +18,5 @@ export {default as useUpdateBudget} from './useUpdateBudget';
 export {default as useGetOrSaveBudget} from './useGetOrSaveBudget';
 export {default as useSaveProfileInfo} from './useSaveProfileInfo';
 export {default as useRegisterAccount} from './useRegisterAccount';
+export {default as useBudgetSummaryTable} from './useBudgetSummaryTable';
 export {default as useGetExpensesAgainstBudget} from './useGetExpensesAgainstBudget';

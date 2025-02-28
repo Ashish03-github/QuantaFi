@@ -22,8 +22,6 @@ const useGetExpensesAgainstBudget = ({
   const getChartData = async () => {
     const {response, error} = await makeApiCall<undefined, ICategoriesRes>();
 
-    console.log(response, error, startDate, endDate);
-
     if (response?.success) {
       setChartData(response);
     }
