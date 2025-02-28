@@ -42,6 +42,10 @@ const BudgetTrackingScreen = () => {
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
+  const [customCategoryName, setCustomCategoryName] = React.useState<{
+    value: string;
+    error: string;
+  }>({value: '', error: ''});
   const [currentBudgetItem, setCurrentBudgetItem] = React.useState<{
     _id?: string;
     category: string;
@@ -50,7 +54,8 @@ const BudgetTrackingScreen = () => {
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getCategoriesLoading, categories} = useGetCategory();
+  const {getCategoriesLoading, getCategories, categories} = useGetCategory();
+
   const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
     useGetOrSaveBudget({
       noToast: true,
@@ -65,6 +70,7 @@ const BudgetTrackingScreen = () => {
       categories.categories.map(cat => {
         tempCat.push({label: cat, value: cat});
       });
+      tempCat.push({label: 'Add New +', value: 'addNew'});
       setActiveCategories(tempCat);
     }
   }, [categories]);
@@ -122,60 +128,75 @@ const BudgetTrackingScreen = () => {
   const handleCloseBottomSheet = () => {
     setShowBottomSheet(false);
     setCurrentBudgetItem({category: '', budget: ''});
+    setCustomCategoryName({value: '', error: ''});
   };
 
   const handleSaveBudget = async () => {
-    const date = new Date();
-    const currentMonth = date.getMonth();
-    const currentYear = date.getFullYear();
-    let totalBudget = 0;
-    const budCat = budgetData?.budget.categories.length
-      ? budgetData.budget.categories
-      : [];
-    let categories: ISaveBudgetRes['budget']['categories'] = [];
-    if (currentBudgetItem._id) {
-      budCat.length &&
-        budCat.forEach(cat => {
-          if (cat._id === currentBudgetItem._id) {
-            cat.name = currentBudgetItem.category;
-            cat.budgetedAmount = Number(currentBudgetItem.budget);
-          }
-        });
-
-      categories = budCat;
-      budCat.forEach(item => {
-        totalBudget += Number(item.budgetedAmount);
-      });
+    if (currentBudgetItem.category === 'addNew' && !customCategoryName.value) {
+      setCustomCategoryName(prevVal => ({
+        ...prevVal,
+        error: 'Please enter category name',
+      }));
     } else {
-      categories = [
-        ...budCat,
-        {
-          name: currentBudgetItem.category,
-          budgetedAmount: Number(currentBudgetItem.budget),
-          actualSpent: 0,
-        },
-      ];
+      const date = new Date();
+      const currentMonth = date.getMonth();
+      const currentYear = date.getFullYear();
+      let totalBudget = 0;
+      const budCat = budgetData?.budget.categories.length
+        ? budgetData.budget.categories
+        : [];
+      let categories: ISaveBudgetRes['budget']['categories'] = [];
+      if (currentBudgetItem._id) {
+        budCat.length &&
+          budCat.forEach(cat => {
+            if (cat._id === currentBudgetItem._id) {
+              cat.name =
+                currentBudgetItem.category === 'addNew'
+                  ? customCategoryName.value
+                  : currentBudgetItem.category;
+              cat.budgetedAmount = Number(currentBudgetItem.budget);
+            }
+          });
 
-      categories.forEach(item => {
-        totalBudget += Number(item.budgetedAmount);
-      });
-    }
+        categories = budCat;
+        budCat.forEach(item => {
+          totalBudget += Number(item.budgetedAmount);
+        });
+      } else {
+        categories = [
+          ...budCat,
+          {
+            name:
+              currentBudgetItem.category === 'addNew'
+                ? customCategoryName.value
+                : currentBudgetItem.category,
+            budgetedAmount: Number(currentBudgetItem.budget),
+            actualSpent: 0,
+          },
+        ];
 
-    const formData = {
-      period: currentBudget,
-      month: getMonthName(currentMonth),
-      year: currentYear,
-      totalBudget,
-      categories,
-    };
-    const data = await updateBudget(formData);
-    if (data?.success) {
-      getOrSaveBudget({
+        categories.forEach(item => {
+          totalBudget += Number(item.budgetedAmount);
+        });
+      }
+
+      const formData = {
         period: currentBudget,
         month: getMonthName(currentMonth),
         year: currentYear,
-      });
-      handleCloseBottomSheet();
+        totalBudget,
+        categories,
+      };
+      const data = await updateBudget(formData);
+      if (data?.success) {
+        await getOrSaveBudget({
+          period: currentBudget,
+          month: getMonthName(currentMonth),
+          year: currentYear,
+        });
+        handleCloseBottomSheet();
+        if (currentBudgetItem.category === 'addNew') await getCategories();
+      }
     }
   };
 
@@ -185,14 +206,27 @@ const BudgetTrackingScreen = () => {
       bottomSheetTitle="Set a budget"
       bottomSheetContent={
         <AddEditBudget
+          customCategoryName={customCategoryName}
+          setCustomCategoryName={setCustomCategoryName}
           activeCategories={activeCategories}
           currentBudgetItem={currentBudgetItem}
           setCurrentBudgetItem={setCurrentBudgetItem}
           handleSaveBudget={handleSaveBudget}
-          disabled={!(currentBudgetItem.budget && currentBudgetItem.category)}
+          disabled={
+            !(currentBudgetItem.budget && currentBudgetItem.category) ||
+            currentBudgetItem.budget === '0' ||
+            (currentBudgetItem.category === 'addNew' &&
+              !customCategoryName.value)
+          }
         />
       }
-      bottomSheetHeight={320}
+      bottomSheetHeight={
+        currentBudgetItem.category === 'addNew'
+          ? customCategoryName.error
+            ? 440
+            : 400
+          : 320
+      }
       showBottomSheet={showBottomSheet}
       onCloseBottomSheet={handleCloseBottomSheet}>
       <ScrollView

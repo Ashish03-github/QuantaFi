@@ -1,5 +1,5 @@
 import {View, Text, processColor} from 'react-native';
-import React from 'react';
+import React, {useCallback} from 'react';
 import useBudgetStyles from './useBudgetStyles';
 import {
   LineDataset,
@@ -7,17 +7,25 @@ import {
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown} from '../../common';
-import {useTheme} from '../../../hooks';
+import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
+import {useFocusEffect} from '@react-navigation/native';
 
 const BudgetChart = () => {
   const [currentChartData, setCurrentChartData] =
     React.useState<string>('6months');
+  const [filterDates, setfilterDates] = React.useState<{
+    startDate: string;
+    endDate: string;
+  }>({startDate: '', endDate: ''});
 
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
+  const {getChartDataLoading, chartData} =
+    useGetExpensesAgainstBudget(filterDates);
 
   const activeCategories = [
+    {label: 'Last 30 days', value: '30days'},
     {label: 'Last 6 months', value: '6months'},
     {label: 'Last 1 year', value: '1year'},
   ];
@@ -58,6 +66,48 @@ const BudgetChart = () => {
     },
   ];
   const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25'];
+
+  useFocusEffect(
+    useCallback(() => {
+      const today = new Date(Date.now());
+      let fromDate = new Date();
+      fromDate.setHours(0, 0, 0, 0);
+
+      let toDate = new Date();
+      toDate.setHours(0, 0, 0, 0);
+
+      if (currentChartData) {
+        switch (currentChartData) {
+          case '6months':
+            fromDate.setDate(today.getDate() - 180);
+            toDate.setDate(today.getDate());
+            setfilterDates({
+              startDate: fromDate.toISOString().split('T')[0],
+              endDate: toDate.toISOString().split('T')[0],
+            });
+            break;
+          case '1year':
+            fromDate.setDate(today.getDate() - 365);
+            toDate.setDate(today.getDate());
+            setfilterDates({
+              startDate: fromDate.toISOString().split('T')[0],
+              endDate: toDate.toISOString().split('T')[0],
+            });
+            break;
+          case '30days':
+            fromDate.setDate(today.getDate() - 30);
+            toDate.setDate(today.getDate());
+            setfilterDates({
+              startDate: fromDate.toISOString().split('T')[0],
+              endDate: toDate.toISOString().split('T')[0],
+            });
+            break;
+          default:
+            break;
+        }
+      }
+    }, [currentChartData]),
+  );
 
   return (
     <View style={styles.chartContainer}>

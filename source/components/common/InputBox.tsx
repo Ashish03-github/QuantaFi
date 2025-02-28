@@ -17,7 +17,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
-  icon: string | JSX.Element;
+  icon?: string | JSX.Element;
   error?: string;
   style?: StyleProp<TextStyle>;
   containerStyle?: StyleProp<ViewStyle>;
@@ -88,11 +88,13 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               )}
             </TouchableOpacity>
           ) : null}
-          {typeof props.icon === 'string' ? (
-            <Icon name={props.icon} size={25} color={primaryColor} />
-          ) : (
-            props.icon
-          )}
+          {props.icon ? (
+            typeof props.icon === 'string' ? (
+              <Icon name={props.icon} size={25} color={primaryColor} />
+            ) : (
+              props.icon
+            )
+          ) : null}
         </View>
       </View>
       {props.error ? (

@@ -25,9 +25,10 @@ import {
 } from '@react-navigation/drawer';
 import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
 import {useRefreshToken} from '../hooks';
+import {RootState} from '../redux/store';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -85,6 +86,7 @@ function RootStack() {
   const dispatch = useDispatch();
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
 
+  const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const {verifyingToken, verifyToken, isExpiredToken} = useRefreshToken();
 
   React.useEffect(() => {

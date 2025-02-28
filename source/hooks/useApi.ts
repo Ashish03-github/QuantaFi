@@ -62,7 +62,7 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
             // const offset = new Date().getTimezoneOffset();
             // console.log(offset);
           }
-          traceCallback('UseApi.makeApiCall', 'config:', config);
+          // traceCallback('UseApi.makeApiCall', 'config:', config);
           const response = await axios(config);
           if (response) {
             return {response: response.data, loading, error: undefined};

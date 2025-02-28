@@ -1,12 +1,23 @@
 import {View, Text, StyleSheet, GestureResponderEvent} from 'react-native';
 import React from 'react';
-import {Button, Dropdown, IncDecInputBox} from '../../common';
+import {Button, Dropdown, IncDecInputBox, InputBox} from '../../common';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {LockIcon} from '../../../../assets/icons';
 
 interface AddEditBudgetProps {
   disabled?: boolean;
+  customCategoryName: {
+    value: string;
+    error: string;
+  };
+  setCustomCategoryName: React.Dispatch<
+    React.SetStateAction<{
+      value: string;
+      error: string;
+    }>
+  >;
   currentBudgetItem: {
     category: string;
     budget: string;
@@ -23,6 +34,8 @@ interface AddEditBudgetProps {
 
 const AddEditBudget: React.FC<AddEditBudgetProps> = ({
   disabled,
+  customCategoryName,
+  setCustomCategoryName,
   currentBudgetItem,
   setCurrentBudgetItem,
   activeCategories,
@@ -83,6 +96,18 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
           // textStyle={{marginRight: 10, width: 80}}
         />
       </View>
+
+      {currentBudgetItem.category === 'addNew' && (
+        <InputBox
+          label="New Category Name"
+          placeholder="Category Name"
+          value={customCategoryName.value}
+          error={customCategoryName.error}
+          onChangeText={value => setCustomCategoryName({value, error: ''})}
+          containerStyle={{alignSelf: 'center', marginBottom: 20}}
+          maxLength={20}
+        />
+      )}
 
       <Button
         label="Save"

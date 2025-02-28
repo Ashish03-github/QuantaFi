@@ -10,13 +10,15 @@ import {
   Button,
   Dropdown,
   IncDecInputBox,
+  InputBox,
   SimpleButton,
 } from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 import {getMonthName} from '../utils/datetime';
+import {ICategory} from '../hooks/index.type';
 
-interface ICategory {
+interface ICat {
   label: string;
   value: string;
 }
@@ -27,19 +29,18 @@ const SetupBudgetScreen = () => {
   const [currentBudget, setCurrentBudget] = React.useState<
     'Monthly' | 'Yearly'
   >('Monthly');
-  const [activeCategories, setActiveCategories] = React.useState<ICategory[]>([
-    {label: 'Food', value: 'Food'},
-    {label: 'Rent', value: 'Rent'},
-    {label: 'Utilities', value: 'Utilities'},
-    {label: 'Entertainment', value: 'Entertainment'},
-  ]);
-  const [budgetItems, setBudgetItems] = React.useState<
-    {name: string; amount: string}[]
-  >([]);
+  const [activeCategories, setActiveCategories] = React.useState<ICat[]>([]);
+  const [budgetItems, setBudgetItems] = React.useState<ICategory[]>([]);
   const [currentBudgetItem, setCurrentBudgetItem] = React.useState<{
+    _id?: string;
     category: string;
     budget: string;
   }>({category: '', budget: ''});
+  const [customCategoryName, setCustomCategoryName] = React.useState<{
+    value: string;
+    error: string;
+  }>({value: '', error: ''});
+
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
@@ -52,13 +53,14 @@ const SetupBudgetScreen = () => {
   });
 
   React.useEffect(() => {
-    const tempCat: ICategory[] = [];
+    const tempCat: ICat[] = [];
     if (categories?.categories.length) {
       categories.categories.map(cat => {
         tempCat.push({label: cat, value: cat});
       });
-      setActiveCategories(tempCat);
     }
+    tempCat.push({label: 'Add New +', value: 'addNew'});
+    setActiveCategories(tempCat);
   }, [categories]);
 
   const buttons: ButtonProps[] = [
@@ -105,7 +107,7 @@ const SetupBudgetScreen = () => {
     const currentYear = date.getFullYear();
     let totalBudget = 0;
     budgetItems.forEach(item => {
-      totalBudget += Number(item.amount);
+      totalBudget += Number(item.budgetedAmount);
     });
 
     const formData = {
@@ -148,7 +150,9 @@ const SetupBudgetScreen = () => {
               <View key={item.name + index} style={styles.budgetItem}>
                 <Text style={styles.budgetItemText}>{item.name}</Text>
                 <View style={styles.budgetItemLine}></View>
-                <Text style={styles.budgetItemText}>${item.amount}</Text>
+                <Text style={styles.budgetItemText}>
+                  ${item.budgetedAmount}
+                </Text>
               </View>
             ))}
           </View>
@@ -201,28 +205,48 @@ const SetupBudgetScreen = () => {
             // textStyle={{marginRight: 10, width: 80}}
           />
         </View>
+        {currentBudgetItem.category === 'addNew' && (
+          <InputBox
+            label="New Category Name"
+            placeholder="Category Name"
+            value={customCategoryName.value}
+            error={customCategoryName.error}
+            onChangeText={value => setCustomCategoryName({value, error: ''})}
+            containerStyle={{alignSelf: 'center', marginTop: 20}}
+            maxLength={20}
+          />
+        )}
         <SimpleButton
           label="Add More +"
           style={[Layout.selfEnd, {marginVertical: 25}]}
           labelStyle={{
-            color: !(currentBudgetItem.budget && currentBudgetItem.category)
-              ? Colors.grey
-              : Colors.primaryColor,
+            color:
+              !(currentBudgetItem.budget && currentBudgetItem.category) ||
+              currentBudgetItem.budget === '0' ||
+              (currentBudgetItem.category === 'addNew' &&
+                !customCategoryName.value)
+                ? Colors.grey
+                : Colors.primaryColor,
           }}
-          disabled={!(currentBudgetItem.budget && currentBudgetItem.category)}
+          disabled={
+            !(currentBudgetItem.budget && currentBudgetItem.category) ||
+            currentBudgetItem.budget === '0' ||
+            (currentBudgetItem.category === 'addNew' &&
+              !customCategoryName.value)
+          }
           onPress={() => {
             const budgetItemsTemp = [...budgetItems];
-            // const activeCategoriesTemp = [...activeCategories];
             budgetItemsTemp.push({
-              name: currentBudgetItem.category,
-              amount: currentBudgetItem.budget,
+              name:
+                currentBudgetItem.category === 'addNew'
+                  ? customCategoryName.value
+                  : currentBudgetItem.category,
+              actualSpent: 0,
+              budgetedAmount: Number(currentBudgetItem.budget),
             });
-            // activeCategoriesTemp.filter(
-            //   category => category.value !== currentBudgetItem.category,
-            // );
             setBudgetItems(budgetItemsTemp);
-            // setActiveCategories(activeCategoriesTemp);
             setCurrentBudgetItem({category: '', budget: ''});
+            setCustomCategoryName({value: '', error: ''});
           }}
         />
 
