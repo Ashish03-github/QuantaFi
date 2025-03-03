@@ -7,6 +7,9 @@ export const Colors = {
     contentGradient: ['rgba(0,44,56,.7)', 'rgba(0,44,56,1)'],
     btnGradient: ['rgba(0,53,68,1)', 'rgba(0,88,113,1)'],
 
+    skeletonBackground: 'rgba(0,88,113,1)',
+    skeletonHighlight: 'rgba(0,53,68,1)',
+
     backgroundColor: '#002C38',
     backgroundColor2: '#005871',
     backgroundColorLight: 'rgba(0,44,56,0.6)',
@@ -32,6 +35,9 @@ export const Colors = {
     postAuthGradient: ['rgba(0,44,56,0)', 'rgba(0,44,56,1)'],
     contentGradient: ['rgba(0,44,56,.7)', 'rgba(0,44,56,1)'],
     btnGradient: ['rgba(0,53,68,1)', 'rgba(0,88,113,1)'],
+
+    skeletonBackground: 'rgba(0,88,113,1)',
+    skeletonHighlight: 'rgba(0,53,68,1)',
 
     backgroundColor: '#002C38',
     backgroundColor2: '#005871',

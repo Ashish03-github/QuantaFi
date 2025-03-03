@@ -19,6 +19,12 @@ const stylesFn = (
   Layout: ThemeLayout,
 ) =>
   StyleSheet.create({
+    nodata: {
+      ...Fonts.font500,
+      ...Fonts.smallFontSize,
+      ...Fonts.textCenter,
+      color: Colors.lightGrey,
+    },
     budgetHeaderText: {
       ...Fonts.font500,
       ...Fonts.defaultFontSize,

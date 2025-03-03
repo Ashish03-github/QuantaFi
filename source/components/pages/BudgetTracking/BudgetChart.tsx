@@ -6,10 +6,11 @@ import {
   LineDatasetConfig,
   LineValue,
 } from 'react-native-charts-wrapper';
-import {Chart, Dropdown} from '../../common';
+import {Chart, Dropdown, DropdownSkeleton} from '../../common';
 import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
+import BudgetChartSkeleton from './BudgetChartSkeleton';
 
 const BudgetChart = () => {
   const [currentChartData, setCurrentChartData] =
@@ -133,18 +134,19 @@ const BudgetChart = () => {
       <Text style={styles.heading}>Expenses against the projected budget</Text>
 
       <View style={styles.dropdown}>
-        <Dropdown
-          data={activeCategories}
-          // dropdownPosition="auto"
-          dropdownPosition="top"
-          value={currentChartData}
-          placeholder="Select Category"
-          onChange={item => setCurrentChartData(item.value)}
-          containerStyle={{width: Layout.screenWidth.width / 2}}
-          style={{paddingVertical: 5}}
-          // style={styles.textBox}
-          // textStyle={{marginRight: 10, width: 80}}
-        />
+        {getChartDataLoading ? (
+          <DropdownSkeleton />
+        ) : (
+          <Dropdown
+            data={activeCategories}
+            dropdownPosition="top"
+            value={currentChartData}
+            placeholder="Select Category"
+            onChange={item => setCurrentChartData(item.value)}
+            containerStyle={{width: Layout.screenWidth.width / 2}}
+            style={{paddingVertical: 5}}
+          />
+        )}
 
         <View>
           <View style={styles.legend}>
@@ -166,11 +168,15 @@ const BudgetChart = () => {
         </View>
       </View>
 
-      <Chart
-        datasets={chartDatasets}
-        xAxisData={axisData}
-        style={{height: SCREEN_HEIGHT / 4}}
-      />
+      {getChartDataLoading ? (
+        <BudgetChartSkeleton />
+      ) : chartDatasets.length ? (
+        <Chart
+          datasets={chartDatasets}
+          xAxisData={chartData?.xAxisData}
+          style={{height: SCREEN_HEIGHT / 4}}
+        />
+      ) : null}
     </View>
   );
 };

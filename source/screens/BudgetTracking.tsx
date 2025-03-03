@@ -38,7 +38,8 @@ const BudgetTrackingScreen = () => {
     date.getFullYear(),
   );
 
-  const [showBottomSheet, setShowBottomSheet] = React.useState<boolean>(false);
+  const [showBudgetBottomSheet, setShowBudgetBottomSheet] =
+    React.useState<boolean>(false);
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
@@ -51,6 +52,10 @@ const BudgetTrackingScreen = () => {
     category: string;
     budget: string;
   }>({category: '', budget: ''});
+
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
+    'addEdit' | 'calendar'
+  >();
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -126,7 +131,7 @@ const BudgetTrackingScreen = () => {
   ];
 
   const handleCloseBottomSheet = () => {
-    setShowBottomSheet(false);
+    setShowBudgetBottomSheet(false);
     setCurrentBudgetItem({category: '', budget: ''});
     setCustomCategoryName({value: '', error: ''});
   };
@@ -227,7 +232,7 @@ const BudgetTrackingScreen = () => {
             : 400
           : 320
       }
-      showBottomSheet={showBottomSheet}
+      showBottomSheet={showBudgetBottomSheet}
       onCloseBottomSheet={handleCloseBottomSheet}>
       <ScrollView
         style={{height: SCREEN_HEIGHT - 200}}
@@ -239,7 +244,7 @@ const BudgetTrackingScreen = () => {
             updateBudgetLoading
           }
           buttons={buttons}
-          onAddMore={() => setShowBottomSheet(true)}
+          onAddMore={() => setShowBudgetBottomSheet(true)}
           budgetData={budgetData}
           headingText={
             currentBudget === 'Monthly'
@@ -247,7 +252,7 @@ const BudgetTrackingScreen = () => {
               : currentYear.toString()
           }
           handleEdit={item => {
-            setShowBottomSheet(true);
+            setShowBudgetBottomSheet(true);
             setCurrentBudgetItem({
               _id: item._id,
               category: item.name,

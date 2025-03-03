@@ -21,31 +21,12 @@ const useGetExpensesAgainstBudget = ({
 
   const getChartData = async () => {
     const {response, error} = await makeApiCall<undefined, IChartDataRes>();
+    // console.log('startDate', startDate);
+    // console.log('endDate', endDate);
+    // console.log(response);
 
     if (response?.success) {
-      setChartData({
-        success: true,
-        message: 'Expenses vs Budget data retrieved successfully.',
-        xAxisData: ['Aug 24', 'Aug 24', 'Aug 24', 'Aug 24', 'Aug 24'],
-        datasets: [
-          {
-            values: [{y: 400}, {y: 410}, {y: 380}, {y: 400}, {y: 400}],
-            label: 'Budget',
-            config: {
-              color: '#4ED28B',
-              circleColor: '#4ED28B',
-            },
-          },
-          {
-            values: [{y: 300}, {y: 230}, {y: 360}, {y: 310}, {y: 100}],
-            label: 'Expenses',
-            config: {
-              color: '#88E1FA',
-              circleColor: '#88E1FA',
-            },
-          },
-        ],
-      });
+      setChartData(response);
     }
 
     if (!response?.success && response?.message) {

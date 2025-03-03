@@ -1,10 +1,11 @@
 import {View, Text, ScrollView} from 'react-native';
 import React from 'react';
-import {Table, TableWrapper, Row, Rows} from 'react-native-reanimated-table';
+// import {Table, TableWrapper, Row, Rows} from 'react-native-reanimated-table';
 import {useBudgetSummaryTable, useTheme} from '../../../hooks';
 import useBudgetStyles from './useBudgetStyles';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import {ITableData} from '../../../hooks/index.type';
+import {SimpleButton, Table} from '../../common';
 
 const BudgetTable = () => {
   const {Colors, Layout} = useTheme();
@@ -26,7 +27,21 @@ const BudgetTable = () => {
   };
   return (
     <View>
-      <Table style={styles.tavleContainer}>
+      <View style={[Layout.row, Layout.scrollSpaceBetween]}>
+        <Text style={styles.heading}>Summary Table</Text>
+        <SimpleButton
+          label="Generate Report"
+          labelStyle={{color: Colors.primaryColor}}
+        />
+      </View>
+
+      <Table
+        loading={getSummaryTableLoading}
+        tableHead={['Month', 'Savings']}
+        tableBody={summaryTableDataFormatted}
+        containerStyle={styles.tavleContainer}></Table>
+
+      {/* <Table style={styles.tavleContainer}>
         <Row
           data={tableData.tableHead}
           widthArr={tableData.widthArr}
@@ -47,7 +62,7 @@ const BudgetTable = () => {
             />
           ))}
         </Table>
-      </ScrollView>
+      </ScrollView> */}
     </View>
   );
 };
