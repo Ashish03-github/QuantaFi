@@ -1,5 +1,5 @@
 import React, {useCallback} from 'react';
-import {Content} from '../components/common';
+import {Content, CustomDateRange} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
   useGetCategory,
@@ -38,8 +38,9 @@ const BudgetTrackingScreen = () => {
     date.getFullYear(),
   );
 
-  const [showBudgetBottomSheet, setShowBudgetBottomSheet] =
-    React.useState<boolean>(false);
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
+    'addEdit' | 'calendar' | ''
+  >('');
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
@@ -53,9 +54,10 @@ const BudgetTrackingScreen = () => {
     budget: string;
   }>({category: '', budget: ''});
 
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'addEdit' | 'calendar'
-  >();
+  const [filterDates, setfilterDates] = React.useState<{
+    startDate: string;
+    endDate: string;
+  }>({startDate: '', endDate: ''});
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -130,8 +132,8 @@ const BudgetTrackingScreen = () => {
     },
   ];
 
-  const handleCloseBottomSheet = () => {
-    setShowBudgetBottomSheet(false);
+  const handleCloseAddEditBottomSheet = () => {
+    setCurrentBottomSheet('');
     setCurrentBudgetItem({category: '', budget: ''});
     setCustomCategoryName({value: '', error: ''});
   };
@@ -199,41 +201,77 @@ const BudgetTrackingScreen = () => {
           month: getMonthName(currentMonth),
           year: currentYear,
         });
-        handleCloseBottomSheet();
+        handleCloseAddEditBottomSheet();
         if (currentBudgetItem.category === 'addNew') await getCategories();
       }
     }
   };
 
+  const getBottomSheetDetails = () => {
+    const returnValue = {
+      text: '',
+      content: <></>,
+      contentHeight: 500,
+      handleClose: () => {},
+    };
+    switch (currentButtomSheet) {
+      case 'addEdit':
+        returnValue.text = 'Set a budget';
+        returnValue.handleClose = handleCloseAddEditBottomSheet;
+        returnValue.contentHeight =
+          currentBudgetItem.category === 'addNew'
+            ? customCategoryName.error
+              ? 440
+              : 400
+            : 320;
+        returnValue.content = (
+          <AddEditBudget
+            customCategoryName={customCategoryName}
+            setCustomCategoryName={setCustomCategoryName}
+            activeCategories={activeCategories}
+            currentBudgetItem={currentBudgetItem}
+            setCurrentBudgetItem={setCurrentBudgetItem}
+            handleSaveBudget={handleSaveBudget}
+            disabled={
+              !(currentBudgetItem.budget && currentBudgetItem.category) ||
+              currentBudgetItem.budget === '0' ||
+              (currentBudgetItem.category === 'addNew' &&
+                !customCategoryName.value)
+            }
+          />
+        );
+        break;
+      case 'calendar':
+        returnValue.text = 'Select start and end date:';
+        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.content = (
+          <CustomDateRange
+            handleSubmit={dates => {
+              setfilterDates({
+                startDate: dates.startDate,
+                endDate: dates.endDate,
+              });
+              setCurrentBottomSheet('');
+            }}
+          />
+        );
+        returnValue.contentHeight = 500;
+        break;
+      default:
+        returnValue.text = '';
+        break;
+    }
+    return returnValue;
+  };
+
   return (
     <Content
       headerText="Budget Tracking"
-      bottomSheetTitle="Set a budget"
-      bottomSheetContent={
-        <AddEditBudget
-          customCategoryName={customCategoryName}
-          setCustomCategoryName={setCustomCategoryName}
-          activeCategories={activeCategories}
-          currentBudgetItem={currentBudgetItem}
-          setCurrentBudgetItem={setCurrentBudgetItem}
-          handleSaveBudget={handleSaveBudget}
-          disabled={
-            !(currentBudgetItem.budget && currentBudgetItem.category) ||
-            currentBudgetItem.budget === '0' ||
-            (currentBudgetItem.category === 'addNew' &&
-              !customCategoryName.value)
-          }
-        />
-      }
-      bottomSheetHeight={
-        currentBudgetItem.category === 'addNew'
-          ? customCategoryName.error
-            ? 440
-            : 400
-          : 320
-      }
-      showBottomSheet={showBudgetBottomSheet}
-      onCloseBottomSheet={handleCloseBottomSheet}>
+      bottomSheetTitle={getBottomSheetDetails().text}
+      bottomSheetHeight={getBottomSheetDetails().contentHeight}
+      bottomSheetContent={getBottomSheetDetails().content}
+      showBottomSheet={currentButtomSheet !== ''}
+      onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
         style={{height: SCREEN_HEIGHT - 200}}
         showsVerticalScrollIndicator={false}>
@@ -244,7 +282,7 @@ const BudgetTrackingScreen = () => {
             updateBudgetLoading
           }
           buttons={buttons}
-          onAddMore={() => setShowBudgetBottomSheet(true)}
+          onAddMore={() => setCurrentBottomSheet('addEdit')}
           budgetData={budgetData}
           headingText={
             currentBudget === 'Monthly'
@@ -252,7 +290,7 @@ const BudgetTrackingScreen = () => {
               : currentYear.toString()
           }
           handleEdit={item => {
-            setShowBudgetBottomSheet(true);
+            setCurrentBottomSheet('addEdit');
             setCurrentBudgetItem({
               _id: item._id,
               category: item.name,
@@ -286,7 +324,11 @@ const BudgetTrackingScreen = () => {
             }
           }}
         />
-        <BudgetChart />
+        <BudgetChart
+          filterDates={filterDates}
+          setfilterDates={setfilterDates}
+          handleCustomFilter={() => setCurrentBottomSheet('calendar')}
+        />
         <BudgetTable />
       </ScrollView>
     </Content>

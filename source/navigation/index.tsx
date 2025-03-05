@@ -3,6 +3,7 @@ import {NavigationContainer} from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
   BudgetTrackingScreen,
+  ExpensesScreen,
   ForgotPasswordScreen,
   HomeScreen,
   LoginScreen,
@@ -42,6 +43,7 @@ export type RootDrawerParamList = {
   SetupBudget?: undefined;
   Home: undefined;
   Budget: undefined;
+  Expenses: undefined;
   Debt?: undefined;
   Notifications?: undefined;
   MyProfile?: undefined;
@@ -75,6 +77,7 @@ function Root() {
 
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
+      <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Debt" component={HomeScreen} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
       <Drawer.Screen name="MyProfile" component={HomeScreen} />

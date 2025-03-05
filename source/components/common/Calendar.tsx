@@ -22,7 +22,7 @@ const Calendar: React.FC<CalendarProps> = props => {
         scrollable
         // allowRangeSelection
         allowRangeSelection={true}
-        onDateChange={(date, type) => console.log(date.toDateString(), type)}
+        onDateChange={props.onDateChange}
         selectedDayTextColor={Colors.primaryColor}
         selectedDayColor={Colors.backgroundColor2}
         todayBackgroundColor={Colors.backgroundColor2}

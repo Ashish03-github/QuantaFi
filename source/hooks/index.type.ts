@@ -92,6 +92,29 @@ export interface IChartDataRes {
     };
   }[];
 }
+export interface IExpense {
+  amount: number;
+  category: string;
+  date: string;
+  isCustomCategory: boolean;
+  source: string;
+  userId: string;
+  __v: number;
+  _id: string;
+}
+export interface IGetExpensesRes {
+  categories: {amount: number; category: string}[];
+  expenses: IExpense[];
+  period: string;
+  message: string;
+  success: boolean;
+  totalExpenses: number;
+}
+export interface ISaveExpensesReq {
+  category: string;
+  amount: string;
+  date: string;
+}
 
 // const data = {
 //   success: true,

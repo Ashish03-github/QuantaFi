@@ -74,6 +74,11 @@ const stylesFn = (
       ...Fonts.mediumFontSize,
       color: Colors.white,
     },
+    subHeading: {
+      ...Fonts.font500,
+      ...Fonts.smallFontSize,
+      color: Colors.white,
+    },
     dropdown: {
       ...Layout.row,
       ...Layout.alignItemsCenter,

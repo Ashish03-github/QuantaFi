@@ -1,0 +1,120 @@
+import {View, Text, StyleSheet, GestureResponderEvent} from 'react-native';
+import React from 'react';
+import {Button, Dropdown, IncDecInputBox, InputBox} from '../../common';
+import {returnOnlyNumber} from '../../../utils/validations';
+import {useTheme} from '../../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {LockIcon} from '../../../../assets/icons';
+
+interface AddEditExpenseProps {
+  disabled?: boolean;
+  currentExpenseItem: {
+    category: string;
+    expense: string;
+  };
+  setCurrentExpenseItem: React.Dispatch<
+    React.SetStateAction<{
+      category: string;
+      expense: string;
+    }>
+  >;
+  activeCategories: {label: string; value: string}[];
+  handleSaveExpense?: (event: GestureResponderEvent) => void;
+}
+
+const AddEditExpense: React.FC<AddEditExpenseProps> = ({
+  disabled,
+  currentExpenseItem,
+  setCurrentExpenseItem,
+  activeCategories,
+  handleSaveExpense,
+}) => {
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  return (
+    <View style={{width: '100%'}}>
+      <IncDecInputBox
+        placeholder="0"
+        value={currentExpenseItem.expense}
+        keyboardType="number-pad"
+        onChangeText={data =>
+          setCurrentExpenseItem(prevVal => ({
+            ...prevVal,
+            expense: returnOnlyNumber((Number(data) * 1).toString()),
+          }))
+        }
+        onIncrement={() =>
+          setCurrentExpenseItem(prevVal => ({
+            ...prevVal,
+            expense: prevVal.expense
+              ? (Number(prevVal.expense) + 100).toString()
+              : '100',
+          }))
+        }
+        onDecrement={() =>
+          setCurrentExpenseItem(prevVal => ({
+            ...prevVal,
+            expense:
+              Number(prevVal.expense) >= 100
+                ? (Number(prevVal.expense) - 100).toString()
+                : prevVal.expense,
+          }))
+        }
+      />
+      <View style={styles.dropdown}>
+        <Text style={styles.dropdownLabel}>Category</Text>
+        <Dropdown
+          data={activeCategories}
+          // dropdownPosition="auto"
+          dropdownPosition="top"
+          containerStyle={{width: Layout.screenWidth.width / 2}}
+          value={currentExpenseItem.category}
+          placeholder="Select Category"
+          onChange={item =>
+            setCurrentExpenseItem(prevVal => ({
+              ...prevVal,
+              category: item.value,
+            }))
+          }
+          // style={styles.textBox}
+          // textStyle={{marginRight: 10, width: 80}}
+        />
+      </View>
+
+      <Button
+        label="Save"
+        withGradient={false}
+        style={{borderRadius: 100}}
+        textStyle={Fonts.mediumFontSize}
+        disabled={disabled}
+        onPress={handleSaveExpense}
+      />
+    </View>
+  );
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    dropdown: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
+      marginBottom: 20,
+    },
+    dropdownLabel: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+      marginRight: 10,
+    },
+  });
+
+export default AddEditExpense;

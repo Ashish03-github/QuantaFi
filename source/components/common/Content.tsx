@@ -44,7 +44,7 @@ const Content: FC<ContentProps> = props => {
     [Colors, Fonts, Layout],
   );
 
-  const bottomTabs = ['Home', 'Budget', 'MyProfile'];
+  const bottomTabs = ['Home', 'Budget', 'Expenses', 'MyProfile'];
 
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();

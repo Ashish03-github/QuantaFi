@@ -12,13 +12,28 @@ import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
 
-const BudgetChart = () => {
-  const [currentChartData, setCurrentChartData] =
-    React.useState<string>('6months');
-  const [filterDates, setfilterDates] = React.useState<{
+interface BudgetChartProps {
+  filterDates: {
     startDate: string;
     endDate: string;
-  }>({startDate: '', endDate: ''});
+  };
+  setfilterDates: React.Dispatch<
+    React.SetStateAction<{
+      startDate: string;
+      endDate: string;
+    }>
+  >;
+  handleCustomFilter: () => void;
+}
+
+const BudgetChart: React.FC<BudgetChartProps> = ({
+  filterDates,
+  setfilterDates,
+  handleCustomFilter,
+}) => {
+  const [currentChartData, setCurrentChartData] =
+    React.useState<string>('6months');
+
   const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
 
   const {Colors, Layout} = useTheme();
@@ -30,6 +45,7 @@ const BudgetChart = () => {
     {label: 'Last 30 days', value: '30days'},
     {label: 'Last 6 months', value: '6months'},
     {label: 'Last 1 year', value: '1year'},
+    {label: 'Custom Date', value: 'custom'},
   ];
 
   const petrel = 'rgb(59, 145, 153)';
@@ -122,6 +138,13 @@ const BudgetChart = () => {
               endDate: toDate.toISOString().split('T')[0],
             });
             break;
+          case 'custom':
+            // setfilterDates({
+            //   startDate: '',
+            //   endDate: '',
+            // });
+            handleCustomFilter();
+            break;
           default:
             break;
         }
@@ -137,15 +160,27 @@ const BudgetChart = () => {
         {getChartDataLoading ? (
           <DropdownSkeleton />
         ) : (
-          <Dropdown
-            data={activeCategories}
-            dropdownPosition="top"
-            value={currentChartData}
-            placeholder="Select Category"
-            onChange={item => setCurrentChartData(item.value)}
-            containerStyle={{width: Layout.screenWidth.width / 2}}
-            style={{paddingVertical: 5}}
-          />
+          <View>
+            <Dropdown
+              data={activeCategories}
+              dropdownPosition="top"
+              value={currentChartData}
+              placeholder="Select Category"
+              onChange={item => setCurrentChartData(item.value)}
+              containerStyle={{width: Layout.screenWidth.width / 2}}
+              style={{paddingVertical: 5}}
+            />
+            {currentChartData === 'custom' ? (
+              <View style={[{marginTop: 10}]}>
+                <Text style={styles.subHeading}>
+                  Start Date: {filterDates.startDate}
+                </Text>
+                <Text style={styles.subHeading}>
+                  End Date: {filterDates.endDate}
+                </Text>
+              </View>
+            ) : null}
+          </View>
         )}
 
         <View>
