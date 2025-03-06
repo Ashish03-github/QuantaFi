@@ -2,12 +2,14 @@ import {View, Text, processColor} from 'react-native';
 import React, {useCallback} from 'react';
 import useBudgetStyles from '../BudgetTracking/useBudgetStyles';
 import {
+  BarDataset,
+  CombinedData,
   LineDataset,
   LineDatasetConfig,
   LineValue,
 } from 'react-native-charts-wrapper';
-import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {Chart, CombinedChart, Dropdown, DropdownSkeleton} from '../../common';
+import {useGetExpensesChart, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
@@ -19,12 +21,12 @@ const ExpenseChart = () => {
     startDate: string;
     endDate: string;
   }>({startDate: '', endDate: ''});
-  const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
+  const [chartDataFormatted, setChartDataFormatted] =
+    React.useState<CombinedData>({});
 
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getChartDataLoading, chartData} =
-    useGetExpensesAgainstBudget(filterDates);
+  const {getChartDataLoading, chartData} = useGetExpensesChart(filterDates);
 
   const activeCategories = [
     {label: 'Last 30 days', value: '30days'},
@@ -48,44 +50,69 @@ const ExpenseChart = () => {
   };
 
   React.useEffect(() => {
-    if (chartData) {
-      const datasets: LineDataset[] = [];
-      chartData.datasets.forEach(dataset => {
-        const data = {
+    const chartDataFormattedTemp: CombinedData = {};
+    const barData: BarDataset[] = [];
+    const lineData: LineDataset[] = [];
+
+    if (chartData && Object.keys(chartData.data).length) {
+      chartData.data.barData.dataSets.forEach(dataset => {
+        barData.push({
+          ...dataset,
+          config: {
+            ...dataset.config,
+            color: processColor(dataset.config.color),
+            highlightColor: processColor(dataset.config.highlightColor),
+          },
+        });
+      });
+      chartData.data.lineData.dataSets.forEach(dataset => {
+        lineData.push({
           ...dataset,
           config: {
             ...staticConfig,
+            ...dataset.config,
             color: processColor(dataset.config.color),
             circleColor: processColor(dataset.config.circleColor),
           },
-        };
-        datasets.push(data);
+        });
       });
-
-      setChartDatasets(datasets);
+      chartDataFormattedTemp.barData = {dataSets: barData};
+      chartDataFormattedTemp.lineData = {dataSets: lineData};
+      setChartDataFormatted(chartDataFormattedTemp);
     }
   }, [chartData]);
-  const datasets: LineDataset[] = [
-    {
-      values: [{y: 10, marker: 'afsd'}, {y: 15}, {y: 10}, {y: 25}],
-      label: '',
+
+  const data: CombinedData = {
+    barData: {
+      dataSets: [
+        {
+          values: [70, 120, 10, 80, 20],
+          label: 'Budget',
+          config: {
+            color: processColor(Colors.backgroundColor2),
+            highlightColor: processColor(Colors.backgroundColor2),
+          },
+        },
+      ],
       config: {
-        ...staticConfig,
-        color: processColor(Colors.primaryColor),
-        circleColor: processColor(Colors.primaryColor),
+        barWidth: 0.5,
       },
     },
-    {
-      values: [{y: 15}, {y: 25}, {y: 5}, {y: 35}],
-      label: '',
-      config: {
-        ...staticConfig,
-        color: processColor(Colors.green),
-        circleColor: processColor(Colors.green),
-      },
+    lineData: {
+      dataSets: [
+        {
+          values: [50, 100, 50, 100, 50],
+          label: 'Expense',
+          config: {
+            ...staticConfig,
+            color: processColor(Colors.primaryColor),
+            circleColor: processColor(Colors.primaryColor),
+          },
+        },
+      ],
     },
-  ];
-  const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25'];
+  };
+  const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25', 'Feb 25'];
 
   useFocusEffect(
     useCallback(() => {
@@ -131,7 +158,7 @@ const ExpenseChart = () => {
 
   return (
     <View style={styles.chartContainer}>
-      <Text style={styles.heading}>Expenses against the projected budget</Text>
+      <Text style={styles.heading}>Expenses</Text>
 
       <View style={styles.dropdown}>
         {getChartDataLoading ? (
@@ -170,11 +197,14 @@ const ExpenseChart = () => {
 
       {getChartDataLoading ? (
         <BudgetChartSkeleton />
-      ) : chartDatasets.length ? (
-        <Chart
-          datasets={datasets}
-          // datasets={chartDatasets}
+      ) : chartData && Object.keys(chartData.data).length ? (
+        <CombinedChart
+          // data={data}
+          // xAxisData={axisData}
           xAxisData={chartData?.xAxisData}
+          data={chartDataFormatted}
+          drawXGridLines={false}
+          drawYGridLines={false}
           style={{height: SCREEN_HEIGHT / 4}}
         />
       ) : null}

@@ -1,3 +1,5 @@
+import {CombinedData} from 'react-native-charts-wrapper';
+
 export interface dropDownProps {
   label: string;
   value: string;
@@ -81,16 +83,28 @@ export interface IChartDataRes {
   success: boolean;
   message: string;
   xAxisData: string[];
-  datasets: {
-    values: {
-      y: number;
-    }[];
-    label: string;
-    config: {
-      color: string;
-      circleColor: string;
+  data: {
+    barData: {
+      dataSets: {
+        values: number[];
+        label: string;
+        config: {
+          color: string;
+          highlightColor: string;
+        };
+      }[];
     };
-  }[];
+    lineData: {
+      dataSets: {
+        values: number[];
+        label: string;
+        config: {
+          color: string;
+          circleColor: string;
+        };
+      }[];
+    };
+  };
 }
 export interface IExpense {
   amount: number;
