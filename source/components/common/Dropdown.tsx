@@ -1,6 +1,6 @@
 import React from 'react';
 import type {PropsWithChildren} from 'react';
-import {StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {StyleProp, StyleSheet, Text, TextProps, TextStyle, View, ViewStyle} from 'react-native';
 import {Dropdown} from 'react-native-element-dropdown';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
@@ -18,6 +18,10 @@ type DropdownProps = PropsWithChildren<{
   containerStyle?: StyleProp<ViewStyle>;
   dropdownPosition?: 'auto' | 'bottom' | 'top';
   renderLeftIcon?: (visible?: boolean) => React.ReactElement | null;
+  placeholderTextStyle?:StyleProp<TextStyle>
+  selectedTextStyle?:StyleProp<TextStyle>
+  renderRightIcon?: (visible?: boolean) => React.ReactElement | null;
+  showSecondDropdowIcon?:boolean
 }>;
 
 const DropdownComponent: React.FC<DropdownProps> = props => {
@@ -33,11 +37,11 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
         <Dropdown
           // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
           style={[styles.dropdown]}
-          containerStyle={[styles.dropdownStyle]}
+          containerStyle={[styles.dropdownStyle,{width:100}]}
           dropdownPosition={props.dropdownPosition}
-          placeholderStyle={[styles.placeholderStyle]}
-          selectedTextStyle={[styles.selectedTextStyle]}
-          itemTextStyle={[styles.selectedTextStyle2]}
+          placeholderStyle={[styles.placeholderStyle,props.placeholderTextStyle]}
+          selectedTextStyle={[styles.selectedTextStyle,props.selectedTextStyle]}
+          itemTextStyle={[styles.selectedTextStyle2,{fontSize:12}]}
           activeColor={Colors.backgroundColor}
           inputSearchStyle={styles.inputSearchStyle}
           showsVerticalScrollIndicator={false}
@@ -54,6 +58,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
           onBlur={props.onBlur}
           onChange={props.onChange}
           renderLeftIcon={props.renderLeftIcon}
+          renderRightIcon={props.renderRightIcon}
         />
       </View>
       {props.error && <Text style={styles.errorText}>{props.error}</Text>}

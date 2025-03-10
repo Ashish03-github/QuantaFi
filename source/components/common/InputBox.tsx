@@ -21,6 +21,7 @@ interface InputBoxProps extends TextInputProps {
   error?: string;
   style?: StyleProp<TextStyle>;
   containerStyle?: StyleProp<ViewStyle>;
+  subContainerStyle?: StyleProp<ViewStyle>;
 }
 
 const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
@@ -37,7 +38,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
 
   return (
     <View style={[props.containerStyle]}>
-      <View style={[styles.container]}>
+      <View style={[styles.container,props.subContainerStyle]}>
         <View
           style={{
             width: editable
