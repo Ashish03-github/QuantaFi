@@ -197,6 +197,7 @@ const stylesFn = (
         ...Fonts.extraSmallFontSize,
         ...Fonts.font500,
     }
+   
 })
 
 export default useBillStyles;

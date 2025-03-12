@@ -126,4 +126,40 @@ export const PastBillsData = [
     }
     
 ]
+
+export const DaysBeforeDueDate = [
+    {
+        value:"1",
+        label:"1 Week"
+    },
+    {
+        value:"2",
+        label:"3 Week"
+    },
+    {
+        value:"3",
+        label:"3 Week"
+    },
+    {
+        value:"4",
+        label:"4 Week"
+    }
+]
+
+export const generateTimeSlots = () => {
+    const timeSlots = [];
+    for (let hour = 0; hour < 24; hour++) {
+      for (let minute = 0; minute < 60; minute += 30) {
+        const period = hour < 12 ? "AM" : "PM";
+        let formattedHour = hour % 12 === 0 ? 12 : hour % 12;
+        const formattedMinute = minute.toString().padStart(2, '0');
+        
+        timeSlots.push({
+          value: `${hour}:${formattedMinute}`, // 24-hour format
+          label: `${formattedHour}:${formattedMinute} ${period}` // 12-hour format
+        });
+      }
+    }
+    return timeSlots;
+};
 export default config;

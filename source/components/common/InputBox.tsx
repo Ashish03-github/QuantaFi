@@ -14,6 +14,8 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+import Dollar from '../../../assets/icons/Dollar';
+import { scale } from '../../theme/scale';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
@@ -22,6 +24,7 @@ interface InputBoxProps extends TextInputProps {
   style?: StyleProp<TextStyle>;
   containerStyle?: StyleProp<ViewStyle>;
   subContainerStyle?: StyleProp<ViewStyle>;
+  showCurrencyIcon?: boolean;
 }
 
 const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
@@ -52,13 +55,18 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
           <Text style={[styles.label, {color: primaryColor}]}>
             {props.label}
           </Text>
-          <TextInput
-            {...props}
-            editable={editable}
-            secureTextEntry={showPassword}
-            style={[styles.textInput, props.style, {color: whiteColor}]}
-            placeholderTextColor={Colors.lightGrey}
-          />
+          <View style={props.showCurrencyIcon? {flexDirection:"row"}:{}}>
+            {
+              props.showCurrencyIcon && <Text style={styles.dollarTextStyle}>$</Text>
+            }
+            <TextInput
+              {...props}
+              editable={editable}
+              secureTextEntry={showPassword}
+              style={[styles.textInput, props.style, {color: whiteColor}]}
+              placeholderTextColor={Colors.lightGrey}
+            />
+          </View>
         </View>
         <View style={[Layout.row, Layout.alignItemsCenter]}>
           {!editable ? (
@@ -121,6 +129,13 @@ const stylesFn = (
       paddingTop: 10,
       paddingHorizontal: 20,
       borderRadius: 20,
+    },
+    dollarTextStyle:{
+      ...Fonts.mediumFontSize,
+      color:Colors.grey,
+      ...Fonts.font600,
+      marginTop:scale(5),
+      marginRight:scale(5)
     },
     label: {
       ...Fonts.font600,

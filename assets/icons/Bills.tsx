@@ -5,6 +5,7 @@ export interface IconProps {
   color?: string;
   height?: number;
   width?: number;
+  onPress?:()=>void;
 }
 
 const BillsIcon = ({color = 'black', height = 24, width = 24}: IconProps) => {

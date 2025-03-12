@@ -66,6 +66,31 @@ export interface ICategoriesRes {
   success: boolean;
   message: string;
 }
+
+export interface IPaymentCategoriesRes {
+  success: boolean,
+  paymentMethods: string[];
+  message: string;
+}
+
+export interface ISaveBillRes {
+  success: boolean,
+  message: string,
+  bill: {
+    user: string,
+    name: string,
+    amount: string,
+    dueDate: string,
+    recurrence: string,
+    category: string,
+    paymentMethod: string,
+    notes: string,
+    status: string,
+    _id: string,
+    createdAt: string,
+    __v: 0
+  }
+}
 export interface ITableData {
   loading: boolean;
   tableHead: string[];
