@@ -1,11 +1,11 @@
 import { View, Text, ScrollView, TouchableOpacity, useWindowDimensions, Pressable, FlatList } from 'react-native'
-import React, { useState } from 'react'
-import { Button, Content, Dropdown } from '../components/common'
+import React, { useCallback, useState } from 'react'
+import { Button, Content, CustomDateRange, Dropdown } from '../components/common'
 import { SCREEN_HEIGHT } from '../theme/layout'
 import { Colors } from '../theme'
-import { useTheme } from '../hooks'
+import { useGetCategory, useTheme } from '../hooks'
 import useBillStyles from '../components/pages/Bills/useBillStyles'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../navigation'
 import { TabView, SceneMap } from "react-native-tab-view"
 import { ButtonProps } from '../components/common/Button'
@@ -15,16 +15,20 @@ import DropdownIcon from '../../assets/icons/DropdownIcon'
 import Dollar from '../../assets/icons/Dollar'
 import Edit from '../../assets/icons/Edit'
 import { BillCategory, BillTypeProps } from '../components/pages/Bills/bills.type'
-import { PastBillsData, UpcommingBillsData } from '../components/pages/Bills/config'
+import { formatDate, PastBillsData, paymentStatus, UpcommingBillsData } from '../components/pages/Bills/config'
+import BillScreenSkeleton from '../components/pages/Bills/BillScreenSkeleton'
+import useGetUpcomingBills from '../hooks/useGetUpcomingBills'
+import { IBills } from '../hooks/index.type'
+import useGetPastBills from '../hooks/useGetPastBills'
+import { BillCategories } from '../components/pages/Bills/AddBills'
 
 const BillScreen = () => {
 
+  // ============================== Logics Section =============================
   const navigation = useNavigation<DrawerNavigation>()
   const { Colors } = useTheme()
   const { styles } = useBillStyles()
   const [selectedTab,setSelectedTab] = useState<"Upcoming Bills" | "Past Bills">("Upcoming Bills")
-  const [upcomingBills] = useState<BillTypeProps[]>(UpcommingBillsData)
-  const [pastBills] = useState<BillTypeProps[]>(PastBillsData)
 
   const buttons: ButtonProps[] = [
     {
@@ -57,12 +61,79 @@ const BillScreen = () => {
     },
   ];
 
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
+  'addEdit' | 'calendar' | ''
+  >('');
+
+  const [dropDownCategories,setDropDownCategories] = useState<BillCategories[]>([])
+  const [filterState, setFilterState] = useState({
+    startDate:"",
+    endDate:"",
+    status:"",
+    category:""
+  })
+
+  const {isUpcomingBillsLoading,upcomingBills} = useGetUpcomingBills()
+  const {isPastBillsLoading, pastBills} = useGetPastBills()
+  const {categories} = useGetCategory();
+
+  
+  React.useEffect(()=>{
+      let temCategories:BillCategories[] = []
+      if(categories?.categories.length){
+          temCategories = categories?.categories.map(cat => {
+            return {
+              label:cat,
+              value:cat
+            }
+          })
+      }
+      setDropDownCategories(temCategories)
+  },[categories])
+
+
+
+  // ============================= UI Section =============================
+
+  const getBottomSheetDetails = () => {
+    const returnValue = {
+      text: '',
+      content: <></>,
+      contentHeight: 500,
+      handleClose: () => {},
+    };
+    switch (currentButtomSheet) {
+      case 'calendar':
+        returnValue.text = 'Select bill due date:';
+        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.content = (
+          <CustomDateRange
+            minDate={Date.now()}
+            allowRangeSelection={false}
+            onDateChange={dates => {
+              console.log(dates)
+              setCurrentBottomSheet("")
+            }}
+            handleSubmit={dates => {
+              console.log('date ==>',dates)
+            }}
+          />
+        );
+        returnValue.contentHeight = 500;
+        break;
+      default:
+        returnValue.text = '';
+        break;
+    }
+    return returnValue;
+  };
+
   const renderSortingAndFilters = () =>{
     return (
       <View style={styles.alltypeOfSortingContainer}>
       <View style={styles.sortAndFilterContainer}>
         <View style={styles.sortContainer}>
-          <Text style={styles.sortText}>Short </Text>
+          <Text style={styles.sortText}>Short</Text>
           <Sort />
         </View>
         
@@ -82,6 +153,7 @@ const BillScreen = () => {
                 placeholder='mm-dd-yy' 
                 value='' 
                 onChange={()=>{}}
+                onFocus={()=>setCurrentBottomSheet("calendar")}
                 selectedTextStyle={{fontSize:8}} 
                 placeholderTextStyle={{fontSize:10}}
                 renderRightIcon={()=><DropdownIcon/>} 
@@ -101,6 +173,7 @@ const BillScreen = () => {
                 placeholder='mm-dd-yy' 
                 value='' 
                 onChange={()=>{}}
+                onFocus={()=>setCurrentBottomSheet("calendar")}
                 selectedTextStyle={{fontSize:8}} 
                 placeholderTextStyle={{fontSize:10}}
                 renderRightIcon={()=><DropdownIcon/>} 
@@ -119,7 +192,7 @@ const BillScreen = () => {
             <View style={styles.paidContainer}>
               <Text style={styles.secondDropdownContainerText}>Paid/Unpaid</Text>
               <Dropdown 
-                data={[]} 
+                data={paymentStatus} 
                 placeholder='None' 
                 value='' 
                 onChange={()=>{}}
@@ -131,10 +204,10 @@ const BillScreen = () => {
             </View>
             <View style={styles.categoryContainer}>
               <Dropdown 
-                data={[]} 
+                data={dropDownCategories} 
                 placeholder='All' 
                 value='' 
-                onChange={()=>{}}
+                onChange={item=>console.log("selected categoriy ===>",item.value)}
                 selectedTextStyle={{fontSize:10}} 
                 placeholderTextStyle={{fontSize:10}}
                 renderRightIcon={()=>(<DropdownIcon/>)}
@@ -149,27 +222,24 @@ const BillScreen = () => {
     )
   }
 
-  const renderBillItem = (item:BillTypeProps) =>{
+  const renderBillItem = ({item}:{item:IBills}) =>{
     return(
       <View style={styles.billItemContainer}>
-
         <View style={styles.billHeadingContainer}>
           <Text style={styles.billHeadingText}>{item?.name}{" "} </Text>
 
           <View style={{ flexDirection: "row" }}>
-            {item?.categories.map((item:BillCategory, i:number) => (
-              <View key={i} style={styles.billTypeTextContainer} >
-                <Text style={styles.billTypeText}>
-                  {item.name}
-                </Text>
-              </View>
-            ))}
+            {/* {item?.categories.map((item:BillCategory, i:number) => (
+              <View key={i} style={styles.billTypeTextContainer} > */}
+                <Text style={styles.billTypeText}> {item?.category} </Text>
+              {/* </View>
+            ))} */}
           </View>
         </View>
 
         <View style={styles.billDetailsTextContainer}>
           <View style={{flex:0.8}}>
-            <Text ellipsizeMode='tail' style={styles.billDetailsText}>{item?.details}
+            <Text ellipsizeMode='tail' style={styles.billDetailsText}>{item?.notes}
             </Text>
           </View>
           <View style={{flex:0.2}} />
@@ -178,10 +248,10 @@ const BillScreen = () => {
         <View style={styles.billPriceContainer}>
           <View style={styles.priceAndDueDateContainer}>
             <Text style={styles.priceText}>
-              {item?.price}{" "}
-              <Text style={{fontSize:8,color:Colors.primaryColor}}>{item?.duration}</Text>
+              {"$"}{item?.amount}{" "}
+              <Text style={{fontSize:8,color:Colors.primaryColor}}>{item?.recurrence}</Text>
             </Text>
-            <Text style={styles.dateText}>Due date: {item?.due_date}</Text>
+            <Text style={styles.dateText}>Due date: {formatDate(item?.dueDate)}</Text>
           </View>
           <View style={styles.editAndMarkAsPaidContainer}>
 
@@ -199,36 +269,51 @@ const BillScreen = () => {
     )
   } 
 
-  const renderBillList = () =>(
-    selectedTab === "Upcoming Bills" && upcomingBills.map(bill=>renderBillItem(bill))
-    || 
-    selectedTab === "Past Bills" && pastBills.map(bill=>renderBillItem(bill))
-  )
+  const renderBillList = () =>{
+    let data = selectedTab === "Upcoming Bills" ? upcomingBills : pastBills
+    return(
+      <FlatList
+        data={data}
+        showsVerticalScrollIndicator={false}
+        renderItem={renderBillItem}
+      />
+    )
 
+  }
+  
+  const renderSkeletonLoader = () =>{
+    return(
+      <>{new Array(3).fill(0).map((_,i)=>(<BillScreenSkeleton/>))}</>
+    )
+  }
+  
   return (
-    <Content headerText='Bills' > 
-      <ScrollView style={{height: SCREEN_HEIGHT - 200}} showsVerticalScrollIndicator={false}>
+    <Content 
+      headerText='Bills'
+      bottomSheetTitle={getBottomSheetDetails().text}
+      bottomSheetHeight={getBottomSheetDetails().contentHeight}
+      bottomSheetContent={getBottomSheetDetails().content}
+      showBottomSheet={currentButtomSheet !== ''}
+      onCloseBottomSheet={getBottomSheetDetails().handleClose}
+    > 
+      <View style={{height: SCREEN_HEIGHT - 200}}>
+          <Button
+            onPress={()=>navigation.navigate("AddBill")}
+            withGradient={false}
+            style={styles.addBillButton} 
+            label={'Add Bill +'}
+            textStyle={styles.addBillText}
+          />
 
-        <Button
-          onPress={()=>navigation.navigate("AddBill")}
-          withGradient={false}
-          style={styles.addBillButton} 
-          label={'Add Bill +'}
-          textStyle={styles.addBillText}
-        />
+          {/* tabs */}
+          <View style={styles.tabContainer}> {buttons.map( button => ( <Button key={button.label} {...button} /> ))}</View>
 
-        {/* tabs */}
-        <View style={styles.tabContainer}> {buttons.map( button => ( <Button key={button.label} {...button} /> ))}</View>
+          {/* Sorting And Filters */}
+          { renderSortingAndFilters() }
 
-        {/* Sorting And Filters */}
-        { renderSortingAndFilters() }
-
-
-        {/* Bills List */}
-        { renderBillList()}
-
-
-      </ScrollView>
+          {/* Bills List */}
+          { isUpcomingBillsLoading ? renderSkeletonLoader() : renderBillList()}
+      </View>
     </Content>
   )
 }

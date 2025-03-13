@@ -150,11 +150,17 @@ const stylesFn = (
     billTypeText:{ 
         color: Colors.white,
         fontSize:8,
-        ...Fonts.font500
+        ...Fonts.font500,
+        backgroundColor: Colors.black50,
+        paddingHorizontal: scale(12),
+        paddingVertical:scale(2),
+        borderRadius:scale(20),
+        marginHorizontal: scale(3)
     },
     billDetailsTextContainer:{
         flexDirection:"row",
         justifyContent:"center",
+        height:scale(28)
     },
     billDetailsText:{
         ...Fonts.font500Italic,

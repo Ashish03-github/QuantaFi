@@ -60,7 +60,7 @@ const AddBills = () => {
     const [state,setState] = useState({
         name:{ value:"",error:"" },
         amount:{ value:"", error:"", numericValue:"" },
-        dueDate:{value:"2025-10-03", error:""},
+        dueDate:{value:"2025-05-03", error:""},
         category:{ value:"", error:''},
         paymentMethod: {value:"",error:""},
         recurrence:{ value:billDuration,error:''},
@@ -173,7 +173,7 @@ const AddBills = () => {
                 recurrence: state.recurrence.value,
                 category: state.category.value,
                 paymentMethod: state.paymentMethod.value,
-                notes: state.paymentMethod.value,
+                notes: state.notes.value,
                 status: state.status,
                 daysBefore: state.daysBefore.value,
                 timeOfDay: state.timeOfDay.value,
@@ -234,6 +234,53 @@ const AddBills = () => {
         return returnValue;
     };
 
+    const renderNotificationPreferencesSection = () =>(
+        <View style={{marginTop:20}}>
+            <View>
+                <Text style={styles.preferenceText}>{config.preferenceText}</Text>
+            </View>
+            <View style={{flexDirection:"row",paddingTop:8}}>
+                <View style={{flex:0.5}}>
+                    <Text style={styles.userNotificationPreferenc}>{config.dayBeforeDate}</Text>
+                    <Dropdown
+                        value={state.daysBefore.value}
+                        placeholder={state.daysBefore.value}
+                        onChange={ item => 
+                            setState( preVal =>({
+                                ...preVal,
+                                daysBefore : { value:item.value, error:''}
+                            }))
+                        }
+                        dropdownPosition="top"
+                        data={DaysBeforeDueDate}
+                        placeholderTextStyle={styles.selectedTextStyle}
+                        selectedTextStyle={styles.selectedTextStyle}
+                        containerStyle={styles.dropDownContainerStyle}
+                        style={styles.dropDownStyle}
+                    />
+                </View>
+                <View style={{flex:0.5}}>
+                    <Text style={styles.userNotificationPreferenc}>{config.timeForNotification}</Text>
+                    <Dropdown
+                        dropdownPosition='top'
+                        value={state.timeOfDay.value}
+                        placeholder={state.timeOfDay.value}
+                        onChange={ item => 
+                            setState( preVal =>({
+                                ...preVal,
+                                timeOfDay : { value:item.value, error:''}
+                            }))
+                        }
+                        data={generateTimeSlots()}
+                        placeholderTextStyle={styles.selectedTextStyle}
+                        selectedTextStyle={styles.selectedTextStyle}
+                        containerStyle={styles.dropDownContainerStyle}
+                        style={styles.dropDownStyle}
+                    />
+                </View>
+            </View>
+        </View>
+    )
 
   return (
    <Content
@@ -255,7 +302,6 @@ const AddBills = () => {
                 placeholder={config.billName}
                 containerStyle={styles.containerStyle}
                 subContainerStyle={styles.subContainerStyle}
-                keyboardType="number-pad"
                 onChangeText={ value =>{
                     setState(prevVal => ({
                       ...prevVal,
@@ -266,6 +312,7 @@ const AddBills = () => {
 
             <InputBox
                 label='Amount'
+                keyboardType="number-pad"
                 showCurrencyIcon={true}
                 value={state.amount.value}
                 error={state.amount.error}
@@ -274,7 +321,7 @@ const AddBills = () => {
                 containerStyle={styles.containerStyle}
                 subContainerStyle={styles.subContainerStyle}
                 onChangeText={ value =>{
-                    let numericValue = value.replace(/[^0-9.]/g, '');
+                    let numericValue = value.replace(/[^0-9.]/g, "0");
                     let formattedValue = parseFloat(numericValue).toLocaleString('en-US');
                     setState(prevVal => ({
                         ...prevVal,
@@ -314,7 +361,6 @@ const AddBills = () => {
                 renderRightIcon={()=><DropdownIcon width={14} height={14}/>}
                 errorTextStyle={styles.errorText}
                 renderCustomRightIcon={<Calander onPress={()=>setCurrentBottomSheet("calendar")} />}
-
             />
 
             {renderDurationSelction()}
@@ -386,51 +432,7 @@ const AddBills = () => {
 
             <View style={styles.sepratorLineStyle}/>
 
-            <View style={{marginTop:20}}>
-                <View>
-                    <Text style={styles.preferenceText}>{config.preferenceText}</Text>
-                </View>
-                <View style={{flexDirection:"row",paddingTop:8}}>
-                    <View style={{flex:0.5}}>
-                        <Text style={styles.userNotificationPreferenc}>{config.dayBeforeDate}</Text>
-                        <Dropdown
-                            value={state.daysBefore.value}
-                            placeholder={state.daysBefore.value}
-                            onChange={ item => 
-                                setState( preVal =>({
-                                    ...preVal,
-                                    daysBefore : { value:item.value, error:''}
-                                }))
-                            }
-                            dropdownPosition="top"
-                            data={DaysBeforeDueDate}
-                            placeholderTextStyle={styles.selectedTextStyle}
-                            selectedTextStyle={styles.selectedTextStyle}
-                            containerStyle={styles.dropDownContainerStyle}
-                            style={styles.dropDownStyle}
-                        />
-                    </View>
-                    <View style={{flex:0.5}}>
-                        <Text style={styles.userNotificationPreferenc}>{config.timeForNotification}</Text>
-                        <Dropdown
-                            dropdownPosition='top'
-                            value={state.timeOfDay.value}
-                            placeholder={state.timeOfDay.value}
-                            onChange={ item => 
-                                setState( preVal =>({
-                                    ...preVal,
-                                    timeOfDay : { value:item.value, error:''}
-                                }))
-                            }
-                            data={generateTimeSlots()}
-                            placeholderTextStyle={styles.selectedTextStyle}
-                            selectedTextStyle={styles.selectedTextStyle}
-                            containerStyle={styles.dropDownContainerStyle}
-                            style={styles.dropDownStyle}
-                        />
-                    </View>
-                </View>
-            </View>
+            {renderNotificationPreferencesSection()}
 
             <Button 
                 label='Save' 

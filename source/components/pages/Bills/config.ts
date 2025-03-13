@@ -162,4 +162,28 @@ export const generateTimeSlots = () => {
     }
     return timeSlots;
 };
+
+export const paymentStatus = [
+    {
+        label:"Paid",
+        valeu:"Paid"
+    },
+    {
+        label:"Unpaid",
+        valeu:"Unpaid"
+    },
+    {
+        label:"Overdue",
+        valeu:"Overdue"
+    }
+]
+
+export const formatDate = (dateString:string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+};
 export default config;

@@ -164,3 +164,52 @@ export interface ISaveExpensesReq {
 //     },
 //   ],
 // };
+
+export interface IBills {
+  _id: string;
+  user: string;
+  name: string;
+  amount: number;
+  dueDate: string;
+  recurrence: string;
+  category: string;
+  paymentMethod: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+  __v: number;
+}
+
+export interface IAllBillsRes {
+  success: boolean;
+  message: string;
+  totalBills: number;
+  totalPages: number;
+  currentPage: number;
+  limit: number;
+  sortBy: string;
+  order: 'asc' | 'desc';
+  bills: IBills[];
+}
+
+export interface IPastBill {
+  _id: string;
+  user: string;
+  name: string;
+  amount: number;
+  dueDate: string;
+  recurrence: string;
+  category: string;
+  paymentMethod: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+  __v: number;
+}
+
+export interface IPastBillsRes {
+  success: boolean;
+  count: number;
+  message:string;
+  pastBills: IPastBill[];
+}

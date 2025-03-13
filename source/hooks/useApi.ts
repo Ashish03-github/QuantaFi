@@ -64,7 +64,6 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
           }
           // traceCallback('UseApi.makeApiCall', 'config:', config);
           const response = await axios(config);
-          console.log("response ===>",response)
           if (response) {
             return {response: response.data, loading, error: undefined};
           } else {
