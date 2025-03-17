@@ -25,6 +25,7 @@ const Calendar: React.FC<CalendarProps> = (props:CalendarProps) => {
         scrollable
         // allowRangeSelection
         allowRangeSelection={props.allowRangeSelection}
+        allowBackwardRangeSelect={props.allowBackwardRangeSelect}
         onDateChange={props.onDateChange}
         selectedDayTextColor={Colors.primaryColor}
         selectedDayColor={Colors.backgroundColor2}

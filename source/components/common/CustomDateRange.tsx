@@ -29,18 +29,18 @@ const CustomDateRange: React.FC<CustomDateRangeProps> = (props) => {
         // allowRangeSelection={props.allowRangeSelection}
         // onDateChange={props.onDateChange}
         
-        // onDateChange={(date, type) => {
-        //   if (type === 'START_DATE')
-        //     setCalendarDate(prevVal => ({
-        //       ...prevVal,
-        //       startDate: date.toISOString().split('T')[0],
-        //     }));
-        //   else
-        //     setCalendarDate(prevVal => ({
-        //       ...prevVal,
-        //       endDate: date.toISOString().split('T')[0],
-        //     }));
-        // }}
+        onDateChange={(date, type) => {
+          if (type === 'START_DATE')
+            setCalendarDate(prevVal => ({
+              ...prevVal,
+              startDate: date.toISOString().split('T')[0],
+            }));
+          else
+            setCalendarDate(prevVal => ({
+              ...prevVal,
+              endDate: date.toISOString().split('T')[0],
+            }));
+        }}
       />
 
       <Button

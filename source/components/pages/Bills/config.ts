@@ -11,7 +11,6 @@ const config = {
     timeForNotification:"Time of day for the notification"
 }
 
-
 export const UpcommingBillsData = [
     {
         id:0,
@@ -134,7 +133,7 @@ export const DaysBeforeDueDate = [
     },
     {
         value:"2",
-        label:"3 Week"
+        label:"2 Week"
     },
     {
         value:"3",

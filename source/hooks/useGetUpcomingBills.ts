@@ -5,10 +5,10 @@ import {IAllBillsRes, IBills, ICategoriesRes} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
-const useGetUpcomingBills = () => {
+const useGetUpcomingBills = (filterState:any) => {
   const [upcomingBills, setUpcomingBills] = React.useState<IBills[] | undefined>([]);
   const {loading: isUpcomingBillsLoading, makeApiCall} = useApi({
-    url: '/auth/bills',
+    url: `/auth/bills?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sortBy=dueDate&order=asc`,
     method: 'GET',
   });
   const {showToast} = useToast();
@@ -19,7 +19,7 @@ const useGetUpcomingBills = () => {
     // console.log(response, error);
 
     if (response?.success) {
-        setUpcomingBills(response.bills);
+      setUpcomingBills(response.bills);
     }
 
     if (!response?.success && response?.message) {
@@ -36,7 +36,7 @@ const useGetUpcomingBills = () => {
   useFocusEffect(
     useCallback(() => {
         getUpcomingBills();
-    }, []),
+    }, [filterState]),
   );
 
   return {upcomingBills, getUpcomingBills, isUpcomingBillsLoading};

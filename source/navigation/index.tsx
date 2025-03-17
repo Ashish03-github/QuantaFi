@@ -32,6 +32,7 @@ import {useRefreshToken} from '../hooks';
 import {RootState} from '../redux/store';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
+import { IBills } from '../hooks/index.type';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -50,7 +51,7 @@ export type RootDrawerParamList = {
   Notifications?: undefined;
   MyProfile?: undefined;
   Bills?:undefined,
-  AddBill:undefined
+  AddBill:{data:IBills}
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;

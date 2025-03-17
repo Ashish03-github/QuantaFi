@@ -79,6 +79,14 @@ const stylesFn = (
         color:Colors.white,
         ...Fonts.sz10
     },
+    noItemFountContainer:{
+        ...Layout.fill,
+        ...Layout.colCenter
+    },
+    messageText:{
+        ...Fonts.font500,
+        color:Colors.white
+    },
     alltypeOfSortingContainer:{
         marginTop:scale(14)
     },
@@ -97,6 +105,18 @@ const stylesFn = (
         position:"absolute",
         right:scale(110),
         top:scale(5)
+    },
+    selectDateDropdownStyle:{
+        // flexDirection:"row",
+        width:scale(105),
+        height:scale(24),
+        paddingHorizontal:scale(8),
+        paddingVertical:5,
+        alignSelf:"flex-end",
+    },
+    dropdownTextStyle:{
+        ...Fonts.sz10,
+        ...Fonts.font500
     },
     paidContainer:{
         flex:0.53,

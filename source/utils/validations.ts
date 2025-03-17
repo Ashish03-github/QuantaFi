@@ -113,13 +113,6 @@ export const validateForm = (state: any) => {
     newState.paymentMethod.error = "";
   }
 
-  // Validate recurrence
-  if (!state.recurrence.value.trim()) {
-    newState.recurrence.error = "Select a recurrence option.";
-    isValid = false;
-  } else {
-    newState.recurrence.error = "";
-  }
 
   // Validate notes
   if (!state.notes.value.trim()) {

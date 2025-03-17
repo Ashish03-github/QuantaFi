@@ -17,11 +17,15 @@ import Note from '../../../../assets/icons/Note'
 import DropdownComponent from '../../common/Dropdown'
 import { scale } from '../../../theme/scale'
 import DropdownIcon from '../../../../assets/icons/DropdownIcon'
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useRoute } from '@react-navigation/native'
 import { getMonthName } from '../../../utils/datetime'
 import { validateForm } from '../../../utils/validations'
 import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories'
 import useSaveBills from '../../../hooks/useSaveBills'
+import SingleDatePicker from '../../common/SingleDatePicker'
+import { IBills } from '../../../hooks/index.type'
+import { DrawerProps, RootDrawerParamList } from '../../../navigation'
+import { DrawerScreenProps } from '@react-navigation/drawer'
 
 
 export type BillCategories = {
@@ -34,6 +38,8 @@ export type PaymentCategories = {
     value:string
 }
 
+type AddBillRouteProps = DrawerScreenProps<RootDrawerParamList, 'AddBill'>;
+
 
 const AddBills = () => {
     const { Colors, Fonts, Layout } = useTheme()
@@ -43,7 +49,7 @@ const AddBills = () => {
     )
 
     const [billDuration, setBillDuration] = useState
-    <'Monthly' | 'Yearly' | 'Quaterly'| 'One-Time'>('One-Time');
+    <'Monthly' | 'Yearly' | 'Quaterly'| 'One-Time' | '' | string >('');
     const [isFormInvalid,setIsFormInvalid] = useState<boolean>(true)
 
     const date = new Date();
@@ -55,18 +61,17 @@ const AddBills = () => {
     );
     const [dropDownCategories,setDropDownCategories] = useState<BillCategories[]>([])
     const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<PaymentCategories[]>([])
-    let  { loading, saveBill } =  useSaveBills()
 
     const [state,setState] = useState({
         name:{ value:"",error:"" },
         amount:{ value:"", error:"", numericValue:"" },
-        dueDate:{value:"2025-05-03", error:""},
+        dueDate:{value:"", error:""},
         category:{ value:"", error:''},
         paymentMethod: {value:"",error:""},
         recurrence:{ value:billDuration,error:''},
         notes:{value:"",error:""},
         status: "Unpaid",
-        daysBefore: { value:"3", error:"" },
+        daysBefore: { value:"1", error:"" },
         timeOfDay: { value:"11:00 AM", error:"" },
         type: { value:"email", error:''}
     })
@@ -77,10 +82,11 @@ const AddBills = () => {
     'addEdit' | 'calendar' | ''
     >('');
 
-    const [filterDates, setfilterDates] = React.useState<{
-    startDate: string;
-    endDate: string;
-    }>({startDate: '', endDate: ''});
+    // Edit Bills Details
+    const route = useRoute<AddBillRouteProps['route']>();
+    const { data:EditBillData } = route.params || {};
+
+    const { saveBill } = useSaveBills(EditBillData,EditBillData._id)
 
     const buttons:ButtonProps[] = [
         {
@@ -135,6 +141,29 @@ const AddBills = () => {
     
     // ==================== Logical Functions =====================
 
+    React.useEffect(() => {
+        if (EditBillData) {
+            setState({
+                name: { value: EditBillData.name || "", error: "" },
+                amount: { 
+                    value: EditBillData.amount ? `${EditBillData.amount}` : "", 
+                    numericValue: EditBillData.amount ? `${EditBillData.amount}` : "", 
+                    error: "" 
+                },
+                dueDate: { value: EditBillData.dueDate.split("T")[0] || "", error: "" },
+                category: { value: EditBillData.category || "", error: "" },
+                paymentMethod: { value: EditBillData.paymentMethod || "", error: "" },
+                recurrence: { value: EditBillData.recurrence || "", error: "" },
+                notes: { value: EditBillData.notes || "", error: "" },
+                status: EditBillData.status || "Unpaid",
+                daysBefore: { value: EditBillData.daysBefore || "1", error: "" },
+                timeOfDay: { value: EditBillData.timeOfDay || "11:00 AM", error: "" },
+                type: { value: EditBillData.type || "email", error: "" }
+            });
+            setBillDuration(EditBillData.recurrence || '');
+        }
+    }, [EditBillData]);
+
     React.useEffect(()=>{
         let temCategories:BillCategories[] = []
         if(categories?.categories.length){
@@ -163,13 +192,14 @@ const AddBills = () => {
 
     const submitBill = async () =>{
         let {isValid,newState} = validateForm(state)
+        console.log(newState)
         setIsFormInvalid(isValid)
         setState(newState)
         if(isValid){
             let data = {
                 name: state.name.value,
                 amount: state.amount.numericValue,
-                dueDate: "2025-10-30T00:00:00.000Z",
+                dueDate: state.dueDate.value,
                 recurrence: state.recurrence.value,
                 category: state.category.value,
                 paymentMethod: state.paymentMethod.value,
@@ -179,6 +209,7 @@ const AddBills = () => {
                 timeOfDay: state.timeOfDay.value,
                 type: state.type.value
             }
+            // @ts-ignore
             await saveBill(data)
         }
     }
@@ -200,7 +231,7 @@ const AddBills = () => {
         setCurrentBottomSheet('');
         // setCurrentBudgetItem({category: '', budget: ''});
         // setCustomCategoryName({value: '', error: ''});
-      };
+    };
 
     const getBottomSheetDetails = () => {
         const returnValue = {
@@ -214,15 +245,16 @@ const AddBills = () => {
             returnValue.text = 'Select bill due date:';
             returnValue.handleClose = () => setCurrentBottomSheet('');
             returnValue.content = (
-              <CustomDateRange
+              <SingleDatePicker
                 minDate={Date.now()}
                 allowRangeSelection={false}
-                onDateChange={dates => {
-                    console.log(dates)
-                }}
-                handleSubmit={dates => {
-                  console.log('date ==>',dates)
-                }}
+                handleSubmit={ date => {
+                    setState(preVal => ({
+                      ...preVal,
+                      dueDate:{ value:date, error:''}
+                    }));
+                    setCurrentBottomSheet('');
+                  }}
               />
             );
             returnValue.contentHeight = 500;
@@ -284,7 +316,7 @@ const AddBills = () => {
 
   return (
    <Content
-        headerText='Add Bill'
+        headerText={EditBillData?._id ? 'Edit Bill' : 'Add Bill'}
         bottomSheetTitle={getBottomSheetDetails().text}
         bottomSheetHeight={getBottomSheetDetails().contentHeight}
         bottomSheetContent={getBottomSheetDetails().content}
@@ -342,13 +374,9 @@ const AddBills = () => {
                 value={state.dueDate.value}
                 error={state.dueDate.error}
                 label='Due Date'
-                placeholder='Select Due Date'
-                onChange={ item => 
-                    setState( preVal =>({
-                        ...preVal,
-                        dueDate : { value:item.value, error:''}
-                    }))
-                }
+                placeholder={state.dueDate.value?state.dueDate.value:"Select due date"}
+                onChange={()=>{}}
+                onFocus={()=>setCurrentBottomSheet("calendar")}
                 selectedTextStyle={
                     state.dueDate.error ? 
                     { ...styles.placeholderTextStyle,color:Colors.lightRed} : styles.placeholderTextStyle
@@ -360,7 +388,7 @@ const AddBills = () => {
                 isSpecialDropdown={true}
                 renderRightIcon={()=><DropdownIcon width={14} height={14}/>}
                 errorTextStyle={styles.errorText}
-                renderCustomRightIcon={<Calander onPress={()=>setCurrentBottomSheet("calendar")} />}
+                renderCustomRightIcon={<Calander />}
             />
 
             {renderDurationSelction()}

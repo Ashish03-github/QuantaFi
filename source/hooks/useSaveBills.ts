@@ -3,17 +3,13 @@ import React from 'react'
 import useApi from './useApi'
 import useToast from './useToast'
 import { BillCategories } from '../components/pages/Bills/AddBills'
-import { ISaveBillRes } from './index.type'
-
-
-
-
+import { IBills, ISaveBillRes } from './index.type'
 
 interface IBillDetails {
     name: string,
-    amount: string,
+    amount: string | number,
     dueDate: string,
-    recurrence: "Monthly" | "Yearly" | "Quaterly" | "One-Time",
+    recurrence: string,
     category: string,
     paymentMethod: any,
     notes: string,
@@ -23,15 +19,15 @@ interface IBillDetails {
     type: string
 }
 
-const useSaveBills = () => {
-    const {loading, makeApiCall} = useApi({
-      url:"/auth/bills",
-      method:"POST"
-    })
+const useSaveBills = (formData?:IBillDetails, billId?:string|undefined) => {
+      const { loading, makeApiCall } = useApi({
+        url: billId ? `/auth/bills/${billId}` : "/auth/bills",
+        method: billId ? "PUT" : "POST"
+      });
 
     const {showToast} = useToast();
 
-    const saveBill = async (formData:IBillDetails) =>{
+    const saveBill = async (formData:IBills) =>{
         let { response, error } = await makeApiCall<IBillDetails,ISaveBillRes>(formData)
 
         if (response?.success) {

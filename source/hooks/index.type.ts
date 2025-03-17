@@ -169,7 +169,7 @@ export interface IBills {
   _id: string;
   user: string;
   name: string;
-  amount: number;
+  amount: number | string;
   dueDate: string;
   recurrence: string;
   category: string;
@@ -177,6 +177,9 @@ export interface IBills {
   notes: string;
   status: string;
   createdAt: string;
+  daysBefore: string
+  timeOfDay: string
+  type: string
   __v: number;
 }
 

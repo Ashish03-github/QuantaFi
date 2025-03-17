@@ -5,10 +5,10 @@ import {ICategoriesRes, IPastBill, IPastBillsRes} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
-const useGetPastBills = () => {
+const useGetPastBills = (filterState:any) => {
   const [pastBills, setPastBills] = React.useState<IPastBill[] | undefined>([]);
   const {loading: isPastBillsLoading, makeApiCall} = useApi({
-    url: '/auth/bill/past',
+    url: `/auth/bill/past?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sortBy=dueDate&order=asc`,
     method: 'GET',
   });
   const {showToast} = useToast();
@@ -36,7 +36,7 @@ const useGetPastBills = () => {
   useFocusEffect(
     useCallback(() => {
         getPastBills();
-    }, []),
+    }, [filterState]),
   );
 
   return {pastBills, getPastBills, isPastBillsLoading};

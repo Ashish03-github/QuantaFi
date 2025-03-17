@@ -1,12 +1,12 @@
 import { View, Text, ScrollView, TouchableOpacity, useWindowDimensions, Pressable, FlatList } from 'react-native'
 import React, { useCallback, useState } from 'react'
-import { Button, Content, CustomDateRange, Dropdown } from '../components/common'
+import { Button, Calendar, Content, CustomDateRange, Dropdown } from '../components/common'
 import { SCREEN_HEIGHT } from '../theme/layout'
 import { Colors } from '../theme'
 import { useGetCategory, useTheme } from '../hooks'
 import useBillStyles from '../components/pages/Bills/useBillStyles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { DrawerNavigation } from '../navigation'
+import { DrawerNavigation, RootDrawerParamList } from '../navigation'
 import { TabView, SceneMap } from "react-native-tab-view"
 import { ButtonProps } from '../components/common/Button'
 import { scale } from '../theme/scale'
@@ -21,11 +21,18 @@ import useGetUpcomingBills from '../hooks/useGetUpcomingBills'
 import { IBills } from '../hooks/index.type'
 import useGetPastBills from '../hooks/useGetPastBills'
 import { BillCategories } from '../components/pages/Bills/AddBills'
+import SingleDatePicker from '../components/common/SingleDatePicker'
+import useSaveBills from '../hooks/useSaveBills'
+import { DrawerScreenProps } from '@react-navigation/drawer'
+import useUpdatePaymentStatus from '../hooks/useUpdatePaymentStatus'
+
+
+type BillScreenRouteProps = DrawerScreenProps<RootDrawerParamList, 'Bills'>;
 
 const BillScreen = () => {
 
   // ============================== Logics Section =============================
-  const navigation = useNavigation<DrawerNavigation>()
+  const navigation = useNavigation<BillScreenRouteProps>()
   const { Colors } = useTheme()
   const { styles } = useBillStyles()
   const [selectedTab,setSelectedTab] = useState<"Upcoming Bills" | "Past Bills">("Upcoming Bills")
@@ -34,7 +41,7 @@ const BillScreen = () => {
     {
       label: 'Upcoming Bills',
       withGradient: false,
-      containerStyle:{ width:"46%" },
+      containerStyle: { width: "46%" },
       style: [
         styles.button,
         {
@@ -43,12 +50,12 @@ const BillScreen = () => {
         },
       ],
       textStyle: { color: selectedTab === 'Upcoming Bills' ? Colors.primaryColor : Colors.white },
-      onPress: () => setSelectedTab('Upcoming Bills'),
+      onPress: () => handleTabChange('Upcoming Bills'),
     },
     {
       label: 'Past Bills',
       withGradient: false,
-      containerStyle:{ width:"45%" },
+      containerStyle: { width: "45%" },
       style: [
         styles.button,
         {
@@ -57,26 +64,52 @@ const BillScreen = () => {
         },
       ],
       textStyle: { color: selectedTab === 'Past Bills' ? Colors.primaryColor : Colors.white },
-      onPress: () => setSelectedTab('Past Bills'),
+      onPress: () => handleTabChange('Past Bills'),
     },
   ];
-
+  
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-  'addEdit' | 'calendar' | ''
+  'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate'|''
   >('');
 
   const [dropDownCategories,setDropDownCategories] = useState<BillCategories[]>([])
+
+  const initialFilterState = {
+    startDate: "",
+    endDate: "",
+    status: "",
+    category: "",
+    recurrence: ""
+  };
+
   const [filterState, setFilterState] = useState({
     startDate:"",
     endDate:"",
     status:"",
-    category:""
+    category:"",
+    recurrence:""
   })
 
-  const {isUpcomingBillsLoading,upcomingBills} = useGetUpcomingBills()
-  const {isPastBillsLoading, pastBills} = useGetPastBills()
-  const {categories} = useGetCategory();
+  const { 
+    isUpcomingBillsLoading,
+    upcomingBills
+  } = useGetUpcomingBills(filterState)
 
+  const {isPastBillsLoading, pastBills} = useGetPastBills(filterState)
+  const {categories} = useGetCategory();
+  const { saveBill } = useSaveBills()
+
+  useFocusEffect(
+    useCallback(()=>{
+      setFilterState({
+        startDate:"",
+        endDate:"",
+        status:'',
+        category:"",
+        recurrence:''
+      })
+    },[])
+  )
   
   React.useEffect(()=>{
       let temCategories:BillCategories[] = []
@@ -91,6 +124,24 @@ const BillScreen = () => {
       setDropDownCategories(temCategories)
   },[categories])
 
+  const handleTabChange = (tab: "Upcoming Bills" | "Past Bills") => {
+    setSelectedTab(tab);
+    setFilterState(initialFilterState);
+    setCurrentBottomSheet("");
+  };
+
+  const navigateToUpdateBills = (item:IBills) =>{
+    navigation.navigate("AddBill",{ data:item })
+  }
+
+  const updatePaymentStatus = async (item:IBills) =>{
+    let data = {
+      ...item,
+      status: "Paid"
+    }
+    let { updatePaymentStatus } = useUpdatePaymentStatus(item?._id)
+    await updatePaymentStatus(data)
+  }
 
 
   // ============================= UI Section =============================
@@ -103,27 +154,48 @@ const BillScreen = () => {
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
-      case 'calendar':
-        returnValue.text = 'Select bill due date:';
+       case 'selectStartDate':
+        returnValue.text = 'Select start date ';
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
-          <CustomDateRange
-            minDate={Date.now()}
-            allowRangeSelection={false}
-            onDateChange={dates => {
-              console.log(dates)
-              setCurrentBottomSheet("")
-            }}
-            handleSubmit={dates => {
-              console.log('date ==>',dates)
+          <SingleDatePicker
+            minDate={selectedTab === "Upcoming Bills"? Date.now() : '' }
+            maxDate={selectedTab === "Past Bills" ? Date.now() :""}
+            todayBackgroundColor={"black"}
+            handleSubmit={(date) => {
+              setFilterState(prev => ({
+                ...prev,
+                startDate: prev.startDate === date ? "" : date,
+                endDate: prev.endDate,
+              }));
+              setCurrentBottomSheet('');
             }}
           />
         );
-        returnValue.contentHeight = 500;
-        break;
+          returnValue.contentHeight = 500;
+          break;
+        case 'selectEndDate':
+          returnValue.text = 'Select end date ';
+          returnValue.handleClose = () => setCurrentBottomSheet('');
+          returnValue.content = (
+            <SingleDatePicker
+              minDate={selectedTab==="Upcoming Bills"? filterState.startDate :"" }
+              maxDate={selectedTab === "Past Bills" ? Date.now() :""}
+              handleSubmit={(date) => {
+                setFilterState(prev => ({
+                  ...prev,
+                  endDate: prev.endDate === date ? "" : date,
+                  startDate: prev.startDate,
+                }));
+                setCurrentBottomSheet('');
+              }}
+            />
+          );
+          returnValue.contentHeight = 500;
+          break;
       default:
-        returnValue.text = '';
-        break;
+      returnValue.text = '';
+      break;
     }
     return returnValue;
   };
@@ -149,73 +221,65 @@ const BillScreen = () => {
           </View>
           <View style={{marginHorizontal:scale(5)}}>
             <Dropdown 
-                data={[]} 
-                placeholder='mm-dd-yy' 
-                value='' 
+                data={[]}
+                placeholder={filterState.startDate?filterState.startDate:'mm-dd-yyyy'}
+                value=''
                 onChange={()=>{}}
-                onFocus={()=>setCurrentBottomSheet("calendar")}
-                selectedTextStyle={{fontSize:8}} 
-                placeholderTextStyle={{fontSize:10}}
+                onFocus={()=>setCurrentBottomSheet("selectStartDate")}
+                selectedTextStyle={styles.dropdownTextStyle} 
+                placeholderTextStyle={styles.dropdownTextStyle}
                 renderRightIcon={()=><DropdownIcon/>} 
-                style={{
-                  // flexDirection:"row",
-                  width:scale(105),
-                  height:scale(24),
-                  paddingHorizontal:scale(8),
-                  paddingVertical:5,
-                  alignSelf:"flex-end",
-                }} 
+                style={styles.selectDateDropdownStyle} 
               />
           </View>
           <View>
             <Dropdown 
-                data={[]} 
-                placeholder='mm-dd-yy' 
-                value='' 
-                onChange={()=>{}}
-                onFocus={()=>setCurrentBottomSheet("calendar")}
-                selectedTextStyle={{fontSize:8}} 
-                placeholderTextStyle={{fontSize:10}}
-                renderRightIcon={()=><DropdownIcon/>} 
-                style={{
-                  // flexDirection:"row",
-                  width:scale(105),
-                  height:scale(24),
-                  paddingHorizontal:scale(8),
-                  paddingVertical:5,
-                  alignSelf:"flex-end",
-                }} 
-              />
+              data={[]} 
+              placeholder={filterState.endDate?filterState.endDate:'mm-dd-yyyy'}
+              value={''}
+              onChange={()=>{}}
+              onFocus={()=>setCurrentBottomSheet('selectEndDate')}
+              selectedTextStyle={styles.dropdownTextStyle} 
+              placeholderTextStyle={styles.dropdownTextStyle}
+              renderRightIcon={()=><DropdownIcon/>} 
+              style={styles.selectDateDropdownStyle}
+            />
           </View>
         </View>
         <View style={styles.paidAndCategoryContainer}>
-            <View style={styles.paidContainer}>
-              <Text style={styles.secondDropdownContainerText}>Paid/Unpaid</Text>
-              <Dropdown 
-                data={paymentStatus} 
-                placeholder='None' 
-                value='' 
-                onChange={()=>{}}
-                selectedTextStyle={{fontSize:10}} 
-                placeholderTextStyle={{fontSize:10}}
-                renderRightIcon={()=><DropdownIcon/>} 
-                style={styles.paidDropDownStyle} 
-              />
-            </View>
-            <View style={styles.categoryContainer}>
-              <Dropdown 
-                data={dropDownCategories} 
-                placeholder='All' 
-                value='' 
-                onChange={item=>console.log("selected categoriy ===>",item.value)}
-                selectedTextStyle={{fontSize:10}} 
-                placeholderTextStyle={{fontSize:10}}
-                renderRightIcon={()=>(<DropdownIcon/>)}
-                style={styles.paidDropDownStyle}
-              
-              />
-              <Text style={styles.secondDropdownContainerText}>Category</Text>
-            </View>
+          <View style={styles.paidContainer}>
+            <Text style={styles.secondDropdownContainerText}>Paid/Unpaid</Text>
+            <Dropdown
+              data={paymentStatus} 
+              placeholder='None' 
+              value={filterState.status}
+              onChange={item => setFilterState(preVal => ({
+                ...preVal,
+                status: preVal.status === item.value ? "" : item.value
+              }))}
+              selectedTextStyle={styles.dropdownTextStyle} 
+              placeholderTextStyle={styles.dropdownTextStyle}
+              renderRightIcon={()=><DropdownIcon/>} 
+              style={styles.paidDropDownStyle} 
+            />
+          </View>
+          <View style={styles.categoryContainer}>
+            <Dropdown 
+              data={dropDownCategories} 
+              placeholder='All' 
+              value={filterState.category}
+              onChange={item => setFilterState(preVal => ({
+                ...preVal,
+                category: preVal.category === item.value ? "" : item.value
+              }))}
+              selectedTextStyle={{fontSize:10}} 
+              placeholderTextStyle={{fontSize:10}}
+              renderRightIcon={()=>(<DropdownIcon/>)}
+              style={styles.paidDropDownStyle}
+            
+            />
+            <Text style={styles.secondDropdownContainerText}>Category</Text>
+          </View>
         </View>
       </View>
     </View>
@@ -255,11 +319,11 @@ const BillScreen = () => {
           </View>
           <View style={styles.editAndMarkAsPaidContainer}>
 
-            <Pressable style={styles.editIconButton}>
+            <Pressable onPress={()=>navigateToUpdateBills(item)} style={styles.editIconButton}>
               <Edit />
             </Pressable>
 
-            <Pressable style={[styles.editIconButton,{backgroundColor:Colors.green}]}>
+            <Pressable onPress={()=>updatePaymentStatus(item)} style={[styles.editIconButton,{backgroundColor:Colors.green}]}>
                 <Text style={styles.markAsPaidText}>Mark as paid</Text>
             </Pressable>
 
@@ -298,7 +362,7 @@ const BillScreen = () => {
     > 
       <View style={{height: SCREEN_HEIGHT - 200}}>
           <Button
-            onPress={()=>navigation.navigate("AddBill")}
+            onPress={()=>navigation.navigate("AddBill",{data:{}})}
             withGradient={false}
             style={styles.addBillButton} 
             label={'Add Bill +'}
@@ -312,7 +376,14 @@ const BillScreen = () => {
           { renderSortingAndFilters() }
 
           {/* Bills List */}
-          { isUpcomingBillsLoading ? renderSkeletonLoader() : renderBillList()}
+          { isUpcomingBillsLoading ? 
+            renderSkeletonLoader() : 
+            upcomingBills?.length!==0 ?
+            renderBillList() :
+            <View style={styles.noItemFountContainer}>
+              <Text style={styles.messageText}>{`No ${selectedTab.toLocaleLowerCase()} found`}</Text>
+            </View>
+          }
       </View>
     </Content>
   )
