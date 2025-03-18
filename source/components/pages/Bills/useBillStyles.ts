@@ -1,229 +1,230 @@
-import React from "react"
-import { useTheme } from "../../../hooks"
-import { ThemeColors, ThemeFonts, ThemeLayout } from "../../../theme/theme.type"
-import { StyleSheet } from "react-native"
-import { scale } from "../../../theme/scale"
+import React from 'react';
+import {useTheme} from '../../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {StyleSheet} from 'react-native';
+import {scale} from '../../../theme/scale';
 
-const useBillStyles = () =>{
-    const {Colors, Fonts, Layout} = useTheme()
+const useBillStyles = () => {
+  const {Colors, Fonts, Layout} = useTheme();
 
-    const styles = React.useMemo(
-        () =>stylesFn(Colors,Fonts,Layout),
-        [Colors,Fonts,Layout]
-    )
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
 
-    return { styles }
-}
+  return {styles};
+};
 
 const stylesFn = (
-    Colors:ThemeColors,
-    Fonts:ThemeFonts,
-    Layout:ThemeLayout
-) =>StyleSheet.create({
-    addBillButton:{
-        backgroundColor:Colors.primaryColor,
-        ...Layout.colCenter,
-        borderRadius:scale(50),
-        paddingHorizontal:scale(16),
-        paddingVertical:scale(6),
-        ...Layout.selfEnd
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    addBillButton: {
+      backgroundColor: Colors.primaryColor,
+      ...Layout.colCenter,
+      borderRadius: scale(50),
+      paddingHorizontal: scale(16),
+      paddingVertical: scale(6),
+      ...Layout.selfEnd,
     },
-    addBillText:{
-        ...Fonts.font500,
-        ...Fonts.defaultFontSize,
-        color:Colors.black,        
+    addBillText: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.black,
     },
-    tabContainer:{
-        ...Layout.fullWidth,
-        ...Layout.row,
-        height:scale(53),
-        backgroundColor:Colors.black,
-        marginTop:scale(16),
-        borderRadius:scale(26),
-        ...Layout.justifyContentAround,
-        ...Layout.alignItemsCenter
+    tabContainer: {
+      ...Layout.fullWidth,
+      ...Layout.row,
+      height: scale(53),
+      backgroundColor: Colors.black,
+      marginTop: scale(16),
+      borderRadius: scale(26),
+      ...Layout.justifyContentAround,
+      ...Layout.alignItemsCenter,
     },
-    tabItemStyle:{
-        paddingVertical:8,
-        paddingHorizontal:scale(64),
-        backgroundColor:Colors.primaryColor,
-        ...Layout.colCenter
+    tabItemStyle: {
+      paddingVertical: 8,
+      paddingHorizontal: scale(64),
+      backgroundColor: Colors.primaryColor,
+      ...Layout.colCenter,
     },
     button: {
-        // marginHorizontal:0,
-        paddingVertical:scale(6),
-        borderWidth: 1,
+      // marginHorizontal:0,
+      paddingVertical: scale(6),
+      borderWidth: 1,
     },
-    sortAndFilterContainer:{
-       ...Layout.row,
-       ...Layout.justifyContentBetween
-    //    ...Layout.rowCenter
+    sortAndFilterContainer: {
+      ...Layout.row,
+      ...Layout.justifyContentBetween,
+      //    ...Layout.rowCenter
     },
-    sortContainer:{
-        ...Layout.row,
-        ...Layout.justifyContentBetween
+    sortContainer: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentBetween,
     },
-    sortText:{
-        ...Fonts.smallFontSize,
-        ...Fonts.font500,
-        color:Colors.white
+    sortText: {
+      ...Fonts.smallFontSize,
+      ...Fonts.font500,
+      color: Colors.white,
+      marginRight: 5,
     },
-    dueDateDropdownsContainer:{
-        height:scale(35),
-        ...Layout.row,
-        ...Layout.justifyContentEnd,
-        ...Layout.alignItemsCenter
+    dueDateDropdownsContainer: {
+      height: scale(35),
+      ...Layout.row,
+      ...Layout.justifyContentEnd,
+      ...Layout.alignItemsCenter,
     },
-    filterItemText:{
-        ...Fonts.font500,
-        color:Colors.white,
-        ...Fonts.sz10
+    filterItemText: {
+      ...Fonts.font500,
+      color: Colors.white,
+      ...Fonts.sz10,
     },
-    noItemFountContainer:{
-        ...Layout.fill,
-        ...Layout.colCenter
+    noItemFountContainer: {
+      ...Layout.fill,
+      ...Layout.colCenter,
     },
-    messageText:{
-        ...Fonts.font500,
-        color:Colors.white
+    messageText: {
+      ...Fonts.font500,
+      color: Colors.white,
     },
-    alltypeOfSortingContainer:{
-        marginTop:scale(14)
+    alltypeOfSortingContainer: {
+      marginTop: scale(14),
     },
-    dueAndPaidContainer:{
-        width:"100%",
-        marginTop:scale(5)
+    dueAndPaidContainer: {
+      width: '100%',
+      marginTop: scale(5),
     },
-    paidAndCategoryContainer:{
-        flexDirection:"row",
-        marginTop:scale(5)
+    paidAndCategoryContainer: {
+      flexDirection: 'row',
+      marginTop: scale(5),
     },
-    secondDropdownContainerText:{
-        ...Fonts.font500,
-        color:Colors.white,
-        ...Fonts.sz10,
-        position:"absolute",
-        right:scale(110),
-        top:scale(5)
+    secondDropdownContainerText: {
+      ...Fonts.font500,
+      color: Colors.white,
+      ...Fonts.sz10,
+      position: 'absolute',
+      right: scale(110),
+      top: scale(5),
     },
-    selectDateDropdownStyle:{
-        // flexDirection:"row",
-        width:scale(105),
-        height:scale(24),
-        paddingHorizontal:scale(8),
-        paddingVertical:5,
-        alignSelf:"flex-end",
+    selectDateDropdownStyle: {
+      // flexDirection:"row",
+      width: scale(105),
+      height: scale(24),
+      paddingHorizontal: scale(8),
+      paddingVertical: 5,
+      alignSelf: 'flex-end',
     },
-    dropdownTextStyle:{
-        ...Fonts.sz10,
-        ...Fonts.font500
+    dropdownTextStyle: {
+      ...Fonts.sz10,
+      ...Fonts.font500,
     },
-    paidContainer:{
-        flex:0.53,
-        height:40,
-        flexDirection:"row-reverse",
+    paidContainer: {
+      flex: 0.53,
+      height: 40,
+      flexDirection: 'row-reverse',
     },
-    paidDropDownStyle:{
-        width:scale(105),
-        height:scale(24),
-        paddingHorizontal:scale(8),
-        paddingVertical:5,
-        position:"absolute",
-        marginTop:0,
-        right:0
+    paidDropDownStyle: {
+      width: scale(105),
+      height: scale(24),
+      paddingHorizontal: scale(8),
+      paddingVertical: 5,
+      position: 'absolute',
+      marginTop: 0,
+      right: 0,
     },
-    categoryContainer:{
-        flex:0.47,
-        height:40,
-        // backgroundColor:"pink",
-        flexDirection:"row-reverse",
-        // justifyContent:"center",
+    categoryContainer: {
+      flex: 0.47,
+      height: 40,
+      // backgroundColor:"pink",
+      flexDirection: 'row-reverse',
+      // justifyContent:"center",
     },
-    billItemContainer:{
-        width:"100%",
-        marginTop:scale(10),
-        height:scale(118),
-        backgroundColor:Colors.backgroundColor2,
-        borderRadius:scale(20),
-        paddingHorizontal:scale(16),
-        paddingVertical:scale(10)
+    billItemContainer: {
+      width: '100%',
+      marginTop: scale(10),
+      height: scale(118),
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(20),
+      paddingHorizontal: scale(16),
+      paddingVertical: scale(10),
     },
-    billHeadingContainer:{
-        // flex:0.2, 
-        flexDirection:"row",
-        alignItems:"center"
+    billHeadingContainer: {
+      // flex:0.2,
+      flexDirection: 'row',
+      alignItems: 'center',
     },
-    billHeadingText:{
-        color: Colors.white,
-        ...Fonts.mediumFontSize,
-        ...Fonts.font500
+    billHeadingText: {
+      color: Colors.white,
+      ...Fonts.mediumFontSize,
+      ...Fonts.font500,
     },
-    billTypeTextContainer:{
-        backgroundColor: Colors.black50,
-        paddingHorizontal: scale(12),
-        justifyContent:"center",
-        paddingVertical:scale(3),
-        // height:scale(16),
-        borderRadius:scale(20),
-        marginHorizontal: scale(3)
+    billTypeTextContainer: {
+      backgroundColor: Colors.black50,
+      paddingHorizontal: scale(12),
+      justifyContent: 'center',
+      paddingVertical: scale(3),
+      // height:scale(16),
+      borderRadius: scale(20),
+      marginHorizontal: scale(3),
     },
-    billTypeText:{ 
-        color: Colors.white,
-        fontSize:8,
-        ...Fonts.font500,
-        backgroundColor: Colors.black50,
-        paddingHorizontal: scale(12),
-        paddingVertical:scale(2),
-        borderRadius:scale(20),
-        marginHorizontal: scale(3)
+    billTypeText: {
+      color: Colors.white,
+      fontSize: 8,
+      ...Fonts.font500,
+      backgroundColor: Colors.black50,
+      paddingHorizontal: scale(12),
+      paddingVertical: scale(2),
+      borderRadius: scale(20),
+      marginHorizontal: scale(3),
     },
-    billDetailsTextContainer:{
-        flexDirection:"row",
-        justifyContent:"center",
-        height:scale(28)
+    billDetailsTextContainer: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      height: scale(28),
     },
-    billDetailsText:{
-        ...Fonts.font500Italic,
-        ...Fonts.extraSmallFontSize,
-        color:Colors.mediumGrey
+    billDetailsText: {
+      ...Fonts.font500Italic,
+      ...Fonts.extraSmallFontSize,
+      color: Colors.mediumGrey,
     },
-    billPriceContainer:{
-        flexDirection:"row"
+    billPriceContainer: {
+      flexDirection: 'row',
     },
-    priceAndDueDateContainer:{
-        flex:0.5,
-        justifyContent:"center"
+    priceAndDueDateContainer: {
+      flex: 0.5,
+      justifyContent: 'center',
     },
-    priceText:{
-        ...Fonts.sz20,
-        ...Fonts.font600,
-        marginBottom:scale(-5),
-        color:"white"
+    priceText: {
+      ...Fonts.sz20,
+      ...Fonts.font600,
+      marginBottom: scale(-5),
+      color: 'white',
     },
-    dateText:{
-        ...Fonts.sz8,
-        ...Fonts.font500,
-        color:Colors.white
+    dateText: {
+      ...Fonts.sz8,
+      ...Fonts.font500,
+      color: Colors.white,
     },
-    editAndMarkAsPaidContainer:{
-        flex:0.5,
-        ...Layout.row,
-        ...Layout.center,
-        ...Layout.justifyContentEvenly,
-        
+    editAndMarkAsPaidContainer: {
+      flex: 0.5,
+      ...Layout.row,
+      ...Layout.center,
+      ...Layout.justifyContentEvenly,
     },
-    editIconButton:{
-        height:scale(20),
-        paddingHorizontal:scale(12),
-        ...Layout.center,
-        borderRadius:scale(20),
-        backgroundColor:Colors.primaryColor
+    editIconButton: {
+      height: scale(20),
+      paddingHorizontal: scale(12),
+      ...Layout.center,
+      borderRadius: scale(20),
+      backgroundColor: Colors.primaryColor,
     },
-    markAsPaidText:{
-        ...Fonts.extraSmallFontSize,
-        ...Fonts.font500,
-    }
-   
-})
+    markAsPaidText: {
+      ...Fonts.extraSmallFontSize,
+      ...Fonts.font500,
+    },
+  });
 
 export default useBillStyles;
