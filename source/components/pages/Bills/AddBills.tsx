@@ -369,11 +369,12 @@ const AddBills = () => {
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
-        contentContainerStyle={
-          isFormInvalid
-            ? {height: SCREEN_HEIGHT}
-            : {height: SCREEN_HEIGHT + scale(200)}
-        }
+        // contentContainerStyle={
+        //   isFormInvalid
+        //     ? {height: SCREEN_HEIGHT}
+        //     : {height: SCREEN_HEIGHT + scale(200)}
+        // }
+        style={{height: SCREEN_HEIGHT - scale(120)}}
         showsVerticalScrollIndicator={false}>
         <InputBox
           label="Bill Name"
