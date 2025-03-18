@@ -41,6 +41,8 @@ import {
   RootDrawerParamList,
 } from '../../../navigation';
 import {DrawerScreenProps} from '@react-navigation/drawer';
+import RecurrenceSection from './RecurrenceSection';
+import NotificationPreferencesSection from './NotificationPreferencesSection';
 
 export type BillCategories = {
   label: string;
@@ -59,9 +61,6 @@ const AddBills = () => {
     [Colors, Fonts, Layout],
   );
 
-  const [billDuration, setBillDuration] = useState<
-    'Monthly' | 'Yearly' | 'Quaterly' | 'One-Time' | '' | string
-  >('');
   const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
 
   const date = new Date();
@@ -72,6 +71,8 @@ const AddBills = () => {
   const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<
     PaymentCategories[]
   >([]);
+
+  const [billDuration, setBillDuration] = React.useState<"Monthly" | "Quaterly" | "Yearly" | "One-Time" | string>('');
 
   const [state, setState] = useState({
     name: {value: '', error: ''},
@@ -99,77 +100,6 @@ const AddBills = () => {
   const {data: EditBillData} = route.params || undefined;
 
   const {saveBill} = useSaveBills(EditBillData?._id);
-
-  const buttons: ButtonProps[] = [
-    {
-      label: 'Monthly',
-      withGradient: false,
-      style: [
-        styles.button,
-        {
-          borderColor:
-            billDuration === 'Monthly'
-              ? Colors.primaryColor
-              : Colors.backgroundColor2,
-        },
-      ],
-      textStyle: {
-        color: billDuration === 'Monthly' ? Colors.primaryColor : Colors.white,
-        ...Fonts.sz12,
-      },
-      onPress: () =>
-        billDuration === 'Monthly'
-          ? setBillDuration('')
-          : setBillDuration('Monthly'),
-    },
-    {
-      label: 'Quaterly',
-      withGradient: false,
-      style: [
-        styles.button,
-        {
-          marginLeft: 5,
-          borderColor:
-            billDuration === 'Quaterly'
-              ? Colors.primaryColor
-              : Colors.backgroundColor2,
-        },
-      ],
-      textStyle: {
-        color: billDuration === 'Quaterly' ? Colors.primaryColor : Colors.white,
-        ...Fonts.sz12,
-      },
-      onPress: () =>
-        billDuration === 'Quaterly'
-          ? setBillDuration('')
-          : setBillDuration('Quaterly'),
-    },
-    {
-      label: 'Yearly',
-      withGradient: false,
-      style: [
-        styles.button,
-        {
-          marginLeft: 5,
-          borderColor:
-            billDuration === 'Yearly'
-              ? Colors.primaryColor
-              : Colors.backgroundColor2,
-        },
-      ],
-      textStyle: {
-        color: billDuration === 'Yearly' ? Colors.primaryColor : Colors.white,
-        ...Fonts.sz12,
-      },
-      onPress: () =>
-        billDuration === 'Yearly'
-          ? setBillDuration('')
-          : setBillDuration('Yearly'),
-    },
-    ,
-  ];
-
-  // ==================== Logical Functions =====================
 
   React.useEffect(() => {
     if (EditBillData) {
@@ -222,7 +152,6 @@ const AddBills = () => {
 
   const submitBill = async () => {
     let {isValid, newState} = validateForm(state);
-    console.log(newState);
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
@@ -239,34 +168,12 @@ const AddBills = () => {
         timeOfDay: state.timeOfDay.value,
         type: state.type.value,
       };
-      // @ts-ignore
+      // // @ts-ignore
       await saveBill(data);
     }
   };
 
   // ====================== UI =========================
-
-  const renderDurationSelction = () => (
-    <View style={{paddingHorizontal: 16}}>
-      <View
-        style={{
-          flexDirection: 'row',
-          marginTop: 16,
-          justifyContent: 'flex-end',
-        }}>
-        {buttons.map(button => (
-          <Button key={button.label} {...button} />
-        ))}
-      </View>
-      <Text style={styles.infoTextStyle}>{config.infoPlaceholder}</Text>
-    </View>
-  );
-
-  const handleCloseAddEditBottomSheet = () => {
-    setCurrentBottomSheet('');
-    // setCurrentBudgetItem({category: '', budget: ''});
-    // setCustomCategoryName({value: '', error: ''});
-  };
 
   const getBottomSheetDetails = () => {
     const returnValue = {
@@ -300,58 +207,6 @@ const AddBills = () => {
     }
     return returnValue;
   };
-
-  const renderNotificationPreferencesSection = () => (
-    <View style={{marginTop: 20}}>
-      <View>
-        <Text style={styles.preferenceText}>{config.preferenceText}</Text>
-      </View>
-      <View style={{flexDirection: 'row', paddingTop: 8}}>
-        <View style={{flex: 0.5}}>
-          <Text style={styles.userNotificationPreferenc}>
-            {config.dayBeforeDate}
-          </Text>
-          <Dropdown
-            value={state.daysBefore.value}
-            placeholder={state.daysBefore.value}
-            onChange={item =>
-              setState(preVal => ({
-                ...preVal,
-                daysBefore: {value: item.value, error: ''},
-              }))
-            }
-            dropdownPosition="top"
-            data={DaysBeforeDueDate}
-            placeholderTextStyle={styles.selectedTextStyle}
-            selectedTextStyle={styles.selectedTextStyle}
-            containerStyle={styles.dropDownContainerStyle}
-            style={styles.dropDownStyle}
-          />
-        </View>
-        <View style={{flex: 0.5}}>
-          <Text style={styles.userNotificationPreferenc}>
-            {config.timeForNotification}
-          </Text>
-          <Dropdown
-            dropdownPosition="top"
-            value={state.timeOfDay.value}
-            placeholder={state.timeOfDay.value}
-            onChange={item =>
-              setState(preVal => ({
-                ...preVal,
-                timeOfDay: {value: item.value, error: ''},
-              }))
-            }
-            data={generateTimeSlots()}
-            placeholderTextStyle={styles.selectedTextStyle}
-            selectedTextStyle={styles.selectedTextStyle}
-            containerStyle={styles.dropDownContainerStyle}
-            style={styles.dropDownStyle}
-          />
-        </View>
-      </View>
-    </View>
-  );
 
   const navigation = useNavigation<DrawerNavigation>();
 
@@ -443,7 +298,16 @@ const AddBills = () => {
           renderCustomRightIcon={<Calander />}
         />
 
-        {renderDurationSelction()}
+        {/* Recurrence Section  */}
+        <RecurrenceSection  
+          billDuration={state.recurrence.value}
+          setBillDuration={(value) =>
+            setState(prev => ({
+              ...prev,
+              recurrence: { value: value, error: '' }
+            }))
+          } 
+        />
 
         <DropdownComponent
           data={dropDownCategories}
@@ -512,7 +376,14 @@ const AddBills = () => {
 
         <View style={styles.sepratorLineStyle} />
 
-        {renderNotificationPreferencesSection()}
+
+        {/* Notification Preference Section  */}
+        <NotificationPreferencesSection
+          state={state}
+          setState={setState}
+          DaysBeforeDueDate={DaysBeforeDueDate}
+          generateTimeSlots={generateTimeSlots}
+        />
 
         <Button
           label="Save"
@@ -625,6 +496,6 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.sz20,
       ...Fonts.font700,
     },
-  });
+});
 
 export default AddBills;

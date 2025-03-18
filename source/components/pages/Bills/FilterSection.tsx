@@ -1,4 +1,4 @@
-import {View, Text} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
 import useBillStyles from './useBillStyles';
 import {useTheme} from '../../../hooks';
@@ -8,6 +8,7 @@ import {paymentStatus} from './config';
 import {scale} from '../../../theme/scale';
 import {IfilterState} from '../../../screens/BillScreen';
 import {BillCategories} from './AddBills';
+import { btnOpacity } from '../../../theme/variables';
 
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
@@ -18,6 +19,9 @@ interface FilterSectionProps {
       '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar'
     >,
   ) => void;
+  onSortPress: () => void;
+  isSortingVisible: boolean;
+  setIsSortingVisible:()=>void
 }
 
 const FilterSection: React.FC<FilterSectionProps> = ({
@@ -25,17 +29,105 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   setFilterState,
   dropDownCategories,
   setCurrentBottomSheet,
+  onSortPress,
+  isSortingVisible,
+  setIsSortingVisible
 }) => {
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
 
+  const renderSortDropdown = () => (
+    <View style={styles.sortingDropdwonContainer}>
+      <View>
+        {/* ASCENDING OPTION */}
+        <TouchableOpacity
+          activeOpacity={0.4}
+          onPress={() => {
+            setFilterState(prev => ({
+              ...prev,
+              sortOrder: prev.sortOrder === 'asc' ? '' : 'asc', 
+            }));
+            setIsSortingVisible()
+          }}
+          style={[
+            {
+              padding: scale(15),
+              borderTopLeftRadius: scale(12),
+              borderTopRightRadius: scale(12),
+            },
+            {
+              backgroundColor:
+                filterState.sortOrder === 'asc'
+                  ? Colors.backgroundColor
+                  : Colors.backgroundColor2,
+            },
+          ]}>
+          <Text
+            style={[
+              styles.sortOptionText,
+              {
+                color:
+                  filterState.sortOrder === 'asc'
+                    ? Colors.white
+                    : Colors.mediumGrey,
+              },
+            ]}>
+            Ascending
+          </Text>
+        </TouchableOpacity>
+
+        {/* DESCENDING OPTION */}
+        <TouchableOpacity
+          activeOpacity={0.4}
+          onPress={() => {
+            setFilterState(prev => ({
+              ...prev,
+              sortOrder: prev.sortOrder === 'desc' ? '' : 'desc', 
+            }));
+            setIsSortingVisible()
+          }}
+          style={[
+            {
+              padding: scale(15),
+              borderBottomLeftRadius: scale(12),
+              borderBottomRightRadius: scale(12),
+            },
+            {
+              backgroundColor:
+                filterState.sortOrder === 'desc'
+                  ? Colors.backgroundColor
+                  : Colors.backgroundColor2,
+            },
+          ]}>
+          <Text
+            style={[
+              styles.sortOptionText,
+              {
+                color:
+                  filterState.sortOrder === 'desc'
+                    ? Colors.white
+                    : Colors.mediumGrey,
+              },
+            ]}>
+            Descending
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+
   return (
     <View style={styles.alltypeOfSortingContainer}>
       <View style={styles.sortAndFilterContainer}>
-        <View style={styles.sortContainer}>
+        <TouchableOpacity
+          activeOpacity={btnOpacity}
+          onPress={onSortPress}
+          style={styles.sortContainer}>
           <Text style={styles.sortText}>Sort</Text>
           <SortIcon color={Colors.mediumGrey} />
-        </View>
+        </TouchableOpacity>
+
+        {isSortingVisible && renderSortDropdown()}
 
         <View>
           <Text style={styles.sortText}>Filter By</Text>

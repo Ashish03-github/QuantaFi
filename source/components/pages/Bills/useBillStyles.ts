@@ -172,7 +172,7 @@ const stylesFn = (
     },
     billTypeText: {
       color: Colors.white,
-      fontSize: 8,
+      fontSize: scale(10),
       ...Fonts.font500,
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
@@ -224,6 +224,22 @@ const stylesFn = (
     markAsPaidText: {
       ...Fonts.extraSmallFontSize,
       ...Fonts.font500,
+    },
+    sortingDropdwonContainer:{
+      position: "absolute",
+      marginTop: scale(20),
+      zIndex: 10,
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(20),
+      width:scale(120),
+      height:scale(80),
+    },
+    sortOptionButton: {
+      flex:1,
+    },
+    sortOptionText: {
+      ...Fonts.smallFontSize,
+      ...Fonts.font500
     },
   });
 

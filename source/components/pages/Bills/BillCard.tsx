@@ -35,6 +35,7 @@ const BillCard: React.FC<BillCardProps> = ({
           {/* {item?.categories.map((item:BillCategory, i:number) => (
               <View key={i} style={styles.billTypeTextContainer} > */}
           <Text style={styles.billTypeText}> {item?.category} </Text>
+          
           {/* </View>
             ))} */}
         </View>

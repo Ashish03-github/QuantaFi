@@ -27,6 +27,7 @@ export interface IfilterState {
   status: string;
   category: string;
   recurrence: string;
+  sortOrder:'asc' | 'desc' | ''
 }
 
 const BillScreen = () => {
@@ -99,6 +100,7 @@ const BillScreen = () => {
     status: '',
     category: '',
     recurrence: '',
+    sortOrder: ''
   };
 
   const [filterState, setFilterState] = useState<IfilterState>({
@@ -107,12 +109,14 @@ const BillScreen = () => {
     status: '',
     category: '',
     recurrence: '',
+    sortOrder:''
   });
 
-  const {isUpcomingBillsLoading, upcomingBills} =
-    useGetUpcomingBills(filterState);
+  const {isUpcomingBillsLoading, upcomingBills} = useGetUpcomingBills(filterState);
   const {isPastBillsLoading, pastBills} = useGetPastBills(filterState);
   const {categories} = useGetCategory();
+  const [isSortingVisible, setIsSortingVisible] = useState(false)
+
 
   useFocusEffect(
     useCallback(() => {
@@ -122,6 +126,7 @@ const BillScreen = () => {
         status: '',
         category: '',
         recurrence: '',
+        sortOrder:''
       });
     }, []),
   );
@@ -156,6 +161,10 @@ const BillScreen = () => {
     };
     let {updatePaymentStatus} = useUpdatePaymentStatus(item?._id);
     await updatePaymentStatus(data);
+  };
+
+  const onSortPress = () => {
+    setIsSortingVisible(prev => !prev);
   };
 
   // ============================= UI Section =============================
@@ -269,6 +278,9 @@ const BillScreen = () => {
           filterState={filterState}
           setFilterState={setFilterState}
           setCurrentBottomSheet={setCurrentBottomSheet}
+          onSortPress={onSortPress}
+          isSortingVisible={isSortingVisible}
+          setIsSortingVisible={()=>setIsSortingVisible(false)}
         />
 
         {/* Bills List */}

@@ -115,15 +115,15 @@ export const validateForm = (state: any) => {
 
 
   // Validate notes
-  if (!state.notes.value.trim()) {
-    newState.notes.error = "Notes cannot be empty.";
-    isValid = false;
-  } else if (state.notes.value.trim().length < 3) {
-    newState.notes.error = "Notes must be at least 3 characters long.";
-    isValid = false;
-  } else {
-    newState.notes.error = "";
-  }
+  // if (!state.notes.value.trim()) {
+  //   newState.notes.error = "Notes cannot be empty.";
+  //   isValid = false;
+  // } else if (state.notes.value.trim().length < 3) {
+  //   newState.notes.error = "Notes must be at least 3 characters long.";
+  //   isValid = false;
+  // } else {
+  //   newState.notes.error = "";
+  // }
 
   // Validate days before
   if (!state.daysBefore.value.trim() || isNaN(Number(state.daysBefore.value)) || Number(state.daysBefore.value) <= 0) {
