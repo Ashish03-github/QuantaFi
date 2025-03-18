@@ -1,12 +1,13 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useApi from './useApi';
-import {ICategoriesRes, IPastBill, IPastBillsRes} from './index.type';
+import {IBills, IPastBillsRes} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
+import {IfilterState} from '../screens/BillScreen';
 
-const useGetPastBills = (filterState:any) => {
-  const [pastBills, setPastBills] = React.useState<IPastBill[] | undefined>([]);
+const useGetPastBills = (filterState: IfilterState) => {
+  const [pastBills, setPastBills] = React.useState<IBills[] | undefined>([]);
   const {loading: isPastBillsLoading, makeApiCall} = useApi({
     url: `/auth/bill/past?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sortBy=dueDate&order=asc`,
     method: 'GET',
@@ -19,7 +20,7 @@ const useGetPastBills = (filterState:any) => {
     // console.log(response, error);
 
     if (response?.success) {
-        setPastBills(response.pastBills);
+      setPastBills(response.pastBills);
     }
 
     if (!response?.success && response?.message) {
@@ -35,7 +36,7 @@ const useGetPastBills = (filterState:any) => {
 
   useFocusEffect(
     useCallback(() => {
-        getPastBills();
+      getPastBills();
     }, [filterState]),
   );
 

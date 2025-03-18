@@ -68,28 +68,28 @@ export interface ICategoriesRes {
 }
 
 export interface IPaymentCategoriesRes {
-  success: boolean,
+  success: boolean;
   paymentMethods: string[];
   message: string;
 }
 
 export interface ISaveBillRes {
-  success: boolean,
-  message: string,
+  success: boolean;
+  message: string;
   bill: {
-    user: string,
-    name: string,
-    amount: string,
-    dueDate: string,
-    recurrence: string,
-    category: string,
-    paymentMethod: string,
-    notes: string,
-    status: string,
-    _id: string,
-    createdAt: string,
-    __v: 0
-  }
+    user: string;
+    name: string;
+    amount: string;
+    dueDate: string;
+    recurrence: string;
+    category: string;
+    paymentMethod: string;
+    notes: string;
+    status: string;
+    _id: string;
+    createdAt: string;
+    __v: 0;
+  };
 }
 export interface ITableData {
   loading: boolean;
@@ -177,9 +177,9 @@ export interface IBills {
   notes: string;
   status: string;
   createdAt: string;
-  daysBefore: string
-  timeOfDay: string
-  type: string
+  daysBefore: string;
+  timeOfDay: string;
+  type: string;
   __v: number;
 }
 
@@ -213,6 +213,6 @@ export interface IPastBill {
 export interface IPastBillsRes {
   success: boolean;
   count: number;
-  message:string;
-  pastBills: IPastBill[];
+  message: string;
+  pastBills: IBills[];
 }
