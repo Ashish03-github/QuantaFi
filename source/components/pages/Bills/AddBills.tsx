@@ -74,6 +74,20 @@ const AddBills = () => {
 
   const [billDuration, setBillDuration] = React.useState<"Monthly" | "Quaterly" | "Yearly" | "One-Time" | string>('');
 
+  const initialState = {
+    name: {value: '', error: ''},
+    amount: {value: '', error: '', numericValue: ''},
+    dueDate: {value: '', error: ''},
+    category: {value: '', error: ''},
+    paymentMethod: {value: '', error: ''},
+    recurrence: {value: billDuration, error: ''},
+    notes: {value: '', error: ''},
+    status: 'Unpaid',
+    daysBefore: {value: '1', error: ''},
+    timeOfDay: {value: '11:00 AM', error: ''},
+    type: {value: 'email', error: ''},
+  }
+
   const [state, setState] = useState({
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
@@ -100,6 +114,13 @@ const AddBills = () => {
   const {data: EditBillData} = route.params || undefined;
 
   const {saveBill} = useSaveBills(EditBillData?._id);
+
+
+  useFocusEffect(
+    useCallback(()=>{
+      setState(initialState)
+    },[])
+  )
 
   React.useEffect(() => {
     if (EditBillData) {
