@@ -3,12 +3,14 @@ import React from 'react';
 import {Button, Calendar} from '.';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+import { CalendarPickerProps } from 'react-native-calendar-picker';
 
-interface CustomDateRangeProps {
+interface CustomDateRangeProps extends CalendarPickerProps {
   handleSubmit: (dates: {startDate: string; endDate: string}) => void;
+  allowRangeSelection?: boolean;
 }
 
-const CustomDateRange: React.FC<CustomDateRangeProps> = ({handleSubmit}) => {
+const CustomDateRange: React.FC<CustomDateRangeProps> = (props) => {
   const [calendarDate, setCalendarDate] = React.useState<{
     startDate: string;
     endDate: string;
@@ -23,6 +25,10 @@ const CustomDateRange: React.FC<CustomDateRangeProps> = ({handleSubmit}) => {
   return (
     <View style={{width: '100%'}}>
       <Calendar
+        {...props}
+        // allowRangeSelection={props.allowRangeSelection}
+        // onDateChange={props.onDateChange}
+        
         onDateChange={(date, type) => {
           if (type === 'START_DATE')
             setCalendarDate(prevVal => ({
@@ -43,7 +49,7 @@ const CustomDateRange: React.FC<CustomDateRangeProps> = ({handleSubmit}) => {
         style={{borderRadius: 100}}
         textStyle={Fonts.mediumFontSize}
         disabled={!calendarDate.startDate || !calendarDate.endDate}
-        onPress={() => handleSubmit(calendarDate)}
+        onPress={() => props.handleSubmit(calendarDate)}
       />
     </View>
   );

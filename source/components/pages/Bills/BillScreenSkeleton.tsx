@@ -1,0 +1,36 @@
+import {View} from 'react-native';
+import React from 'react';
+import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
+import {useTheme} from '../../../hooks';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../theme/layout';
+import {scale} from '../../../theme/scale';
+
+interface BillScreenSkeletonProps {
+  card?: number;
+}
+
+const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({card = 3}) => {
+  const {Colors} = useTheme();
+  return (
+    <>
+      {new Array(card).fill(0).map((_, i) => (
+        <View
+          key={i}
+          style={{marginTop: scale(14), borderRadius: 30, overflow: 'hidden'}}>
+          <SkeletonPlaceholder
+            borderRadius={4}
+            backgroundColor={Colors.skeletonBackground}
+            highlightColor={Colors.skeletonHighlight}>
+            <View
+              style={{
+                height: SCREEN_HEIGHT / 6.5,
+                width: SCREEN_WIDTH - 40,
+              }}></View>
+          </SkeletonPlaceholder>
+        </View>
+      ))}
+    </>
+  );
+};
+
+export default BillScreenSkeleton;

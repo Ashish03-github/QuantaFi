@@ -5,6 +5,7 @@ import { useTheme } from '../../../hooks'
 import CircularProgress from '../../common/CircleProgress'
 import { scale } from '../../../theme/scale'
 import Delete from '../../../../assets/icons/Delete'
+import Edit from '../../../../assets/icons/Edit'
 
 const ActiveGoalsList = () => {
     let { styles } = useSavingStyle()
@@ -38,7 +39,7 @@ const ActiveGoalsList = () => {
                         </View>
                         <View style={styles.editAndDeleteContainer}>
                             <TouchableOpacity style={styles.editButton}>
-                                <Delete />
+                                <Edit />
                             </TouchableOpacity>
                             <TouchableOpacity style={styles.deleteButton}>
                                 <Delete />

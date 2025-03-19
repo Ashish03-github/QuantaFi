@@ -60,3 +60,95 @@ export const returnOnlyNumber = (data: string) => {
 export function numberWithCommas(x: string) {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
+
+export const validateForm = (state: any) => {
+  let isValid = true;
+  let newState = { ...state };
+
+  const namePattern = /^[A-Za-z0-9 ]{3,}$/;
+  const amountPattern = /^[0-9]+(\.[0-9]{1,2})?$/;
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+  // Validate name
+  if (!state.name.value.trim() || !namePattern.test(state.name.value)) {
+    newState.name.error = "Enter a valid name (min 3 characters).";
+    isValid = false;
+  } else {
+    newState.name.error = "";
+  }
+
+  // Validate amount
+  if (
+    !state.amount.numericValue ||
+    isNaN(state.amount.numericValue) ||
+    parseFloat(state.amount.numericValue) <= 0
+  ) {
+    newState.amount.error = "Enter a valid amount greater than 0 (e.g., 100 or 100.50).";
+    isValid = false;
+  } else {
+    newState.amount.error = "";
+  }
+
+  // Validate due date
+  if (!state.dueDate.value.trim() || !datePattern.test(state.dueDate.value)) {
+    newState.dueDate.error = "Enter a valid date (YYYY-MM-DD).";
+    isValid = false;
+  } else {
+    newState.dueDate.error = "";
+  }
+
+  // Validate category
+  if (!state.category.value.trim()) {
+    newState.category.error = "Select a category.";
+    isValid = false;
+  } else {
+    newState.category.error = "";
+  }
+
+  // Validate payment method
+  if (!state.paymentMethod.value.trim()) {
+    newState.paymentMethod.error = "Select a payment method.";
+    isValid = false;
+  } else {
+    newState.paymentMethod.error = "";
+  }
+
+
+  // Validate notes
+  // if (!state.notes.value.trim()) {
+  //   newState.notes.error = "Notes cannot be empty.";
+  //   isValid = false;
+  // } else if (state.notes.value.trim().length < 3) {
+  //   newState.notes.error = "Notes must be at least 3 characters long.";
+  //   isValid = false;
+  // } else {
+  //   newState.notes.error = "";
+  // }
+
+  // Validate days before
+  if (!state.daysBefore.value.trim() || isNaN(Number(state.daysBefore.value)) || Number(state.daysBefore.value) <= 0) {
+    newState.daysBefore.error = "Enter a valid number of days before.";
+    isValid = false;
+  } else {
+    newState.daysBefore.error = "";
+  }
+
+  // Validate time of day
+  if (!state.timeOfDay.value.trim()) {
+    newState.timeOfDay.error = "Select a valid time.";
+    isValid = false;
+  } else {
+    newState.timeOfDay.error = "";
+  }
+
+  // Validate type
+  if (!state.type.value.trim()) {
+    newState.type.error = "Select a notification type.";
+    isValid = false;
+  } else {
+    newState.type.error = "";
+  }
+
+  return { isValid, newState };
+};
+
