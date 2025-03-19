@@ -8,6 +8,7 @@ import {
   HomeScreen,
   LoginScreen,
   RegisterScreen,
+  SavingScreen,
   SetupBudgetScreen,
   StartScreen,
   WelcomeScreen,
@@ -30,6 +31,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
 import {useRefreshToken} from '../hooks';
 import {RootState} from '../redux/store';
+import Savings from '../screens/Savings';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -47,6 +49,7 @@ export type RootDrawerParamList = {
   Debt?: undefined;
   Notifications?: undefined;
   MyProfile?: undefined;
+  Savings?:undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -81,6 +84,7 @@ function Root() {
       <Drawer.Screen name="Debt" component={HomeScreen} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
       <Drawer.Screen name="MyProfile" component={HomeScreen} />
+      <Drawer.Screen name="Savings" component={SavingScreen} />
     </Drawer.Navigator>
   );
 }

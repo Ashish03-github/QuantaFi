@@ -7,3 +7,4 @@ export {default as WelcomeScreen} from './WelcomeScreen';
 export {default as SetupBudgetScreen} from './SetupBudget';
 export {default as ForgotPasswordScreen} from './ForgotPassword';
 export {default as BudgetTrackingScreen} from './BudgetTracking';
+export {default as SavingScreen } from './Savings'

@@ -2,6 +2,7 @@ import {StyleSheet} from 'react-native';
 
 import {FontSize} from './variables';
 import {ThemeColors} from './theme.type';
+import { scale } from './scale';
 
 export default function (Colors: ThemeColors) {
   return StyleSheet.create({
@@ -138,13 +139,13 @@ export default function (Colors: ThemeColors) {
       fontSize: 10,
     },
     sz11: {
-      fontSize: 11,
+      fontSize: scale(11),
     },
     sz12: {
       fontSize: 12,
     },
     sz13: {
-      fontSize: 13,
+      fontSize: scale(13),
     },
     sz14: {
       fontSize: 14,
@@ -165,7 +166,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 19,
     },
     sz20: {
-      fontSize: 20,
+      fontSize: scale(20),
     },
     sz21: {
       fontSize: 21,
