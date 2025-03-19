@@ -230,3 +230,18 @@ export interface IPastBillsRes {
   message: string;
   pastBills: IBills[];
 }
+
+// Saving Screen Props
+export interface IActiveGoals{
+  "id": string,
+  "name": string,
+  "targetAmount": number,
+  "currentAmount": number,
+  "percentage": string
+}
+
+export interface IActiveGoalsRes{
+  success: boolean,
+  message?:string;
+  goals: IActiveGoals[]
+}

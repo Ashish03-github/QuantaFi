@@ -1,26 +1,31 @@
-import { View, Text, TouchableOpacity, FlatList } from 'react-native'
-import React, { useState } from 'react'
+import { View, Text, TouchableOpacity } from 'react-native'
+import React from 'react'
 import useSavingStyle from './useSavingStyle'
-import { useTheme } from '../../../hooks'
 import CircularProgress from '../../common/CircleProgress'
 import { scale } from '../../../theme/scale'
+import { useTheme } from '../../../hooks'
 import Delete from '../../../../assets/icons/Delete'
 import Edit from '../../../../assets/icons/Edit'
+import { IActiveGoals } from '../../../hooks/index.type'
 
-const ActiveGoalsList = () => {
-    let { styles } = useSavingStyle()
-    let { Colors } = useTheme()
+interface IActiveGoalCardProps {
+    item: IActiveGoals;
+}
 
-    const [progress, setProgress] = useState(0.3);
+const GoalsCard: React.FC<IActiveGoalCardProps> = ({ item }) => {
+    const { styles } = useSavingStyle()
+    const { Colors } = useTheme()
 
-    const renderGoalsCardItem = ({item}:{item:any}) =>(
+    const progressValue = parseFloat(item.percentage.replace('%', '')) / 100;
+
+    return (
         <View style={styles.activeGoalsCardContainer}>
             <View style={styles.goalCardContainer}>
                 <View style={styles.circularGraphContainer}>
                     <CircularProgress
-                        size={50} 
-                        strokeWidth={scale(8)} 
-                        progress={progress} 
+                        size={50}
+                        strokeWidth={scale(8)}
+                        progress={progressValue}
                         duration={700}
                         color={Colors.primaryColor}
                         bgColor={Colors.grey}
@@ -28,13 +33,13 @@ const ActiveGoalsList = () => {
                 </View>
                 <View style={styles.goalsDetailsContainer}>
                     <View style={styles.goalsMessageContainer}>
-                        <Text style={styles.goalsMessageText}>Save $500 for vacation by June</Text>
+                        <Text style={styles.goalsMessageText}>{item.name}</Text>
                     </View>
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>
                             <Text style={styles.regularAmountText}>
-                                $150
-                                <Text style={styles.goalsMessageText}>/$500</Text>
+                                ${item.currentAmount}
+                                <Text style={styles.goalsMessageText}>/${item.targetAmount}</Text>
                             </Text>
                         </View>
                         <View style={styles.editAndDeleteContainer}>
@@ -50,15 +55,6 @@ const ActiveGoalsList = () => {
             </View>
         </View>
     )
-
-    return (
-        <FlatList
-            data={[{id:1},{id:2},{id:3},{id:4}]}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(_,index)=>index.toString()}
-            renderItem={renderGoalsCardItem}
-        />
-    )
 }
 
-export default ActiveGoalsList
+export default GoalsCard
