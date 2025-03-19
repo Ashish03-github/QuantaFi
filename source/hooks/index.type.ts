@@ -167,20 +167,20 @@ export interface ISaveExpensesReq {
 
 export interface IBills {
   _id: string;
-  user: string;
+  user?: string;
   name: string;
-  amount: number | string;
+  amount?: any;
   dueDate: string;
-  recurrence: string;
-  category: string;
-  paymentMethod: string;
-  notes: string;
-  status: string;
-  createdAt: string;
-  daysBefore: string;
-  timeOfDay: string;
-  type: string;
-  __v: number;
+  recurrence?: string;
+  category?: string;
+  paymentMethod?: string;
+  notes?: string;
+  status?: string;
+  createdAt?: string;
+  daysBefore?: string;
+  timeOfDay?: string;
+  type?: string;
+  __v?: number;
 }
 
 export interface IAllBillsRes {

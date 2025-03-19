@@ -5,7 +5,7 @@ import useToast from './useToast';
 import {BillCategories} from '../components/pages/Bills/AddBills';
 import {IBills, ISaveBillRes} from './index.type';
 
-interface IBillDetails {
+export interface IBillDetails {
   name: string;
   amount: string | number;
   dueDate: string;
@@ -19,18 +19,14 @@ interface IBillDetails {
   type: string;
 }
 
-const useUpdatePaymentStatus = (billId: string) => {
-  const {loading, makeApiCall} = useApi({
-    url: `/api/auth/bills/${billId}`,
-    method: 'PUT',
-  });
+  export const updatePaymentStatus = async (formData: IBillDetails, billId?: string) => {
+  const { showToast } = useToast();
+    const { makeApiCall } = useApi({
+      url: `/auth/bills/${billId}`,
+      method: 'PUT',
+    });
+    const { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(formData);
 
-  const {showToast} = useToast();
-
-  const updatePaymentStatus = async (formData: IBills) => {
-    let {response, error} = await makeApiCall<IBillDetails, ISaveBillRes>(
-      formData,
-    );
     if (response?.success) {
       showToast('success', response.message);
       return response;
@@ -40,12 +36,9 @@ const useUpdatePaymentStatus = (billId: string) => {
       showToast('error', response.message);
       return response;
     }
+
     if (error) {
       showToast('error', error.message);
     }
   };
 
-  return {loading, updatePaymentStatus};
-};
-
-export default useUpdatePaymentStatus;

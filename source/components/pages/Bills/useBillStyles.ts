@@ -172,7 +172,7 @@ const stylesFn = (
     },
     billTypeText: {
       color: Colors.white,
-      fontSize: scale(10),
+      fontSize: scale(8),
       ...Fonts.font500,
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),

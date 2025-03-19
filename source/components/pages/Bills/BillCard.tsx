@@ -32,12 +32,9 @@ const BillCard: React.FC<BillCardProps> = ({
         <Text style={styles.billHeadingText}>{item?.name} </Text>
 
         <View style={{flexDirection: 'row'}}>
-          {/* {item?.categories.map((item:BillCategory, i:number) => (
-              <View key={i} style={styles.billTypeTextContainer} > */}
           <Text style={styles.billTypeText}> {item?.category} </Text>
-          
-          {/* </View>
-            ))} */}
+          <Text style={styles.billTypeText}> {item?.paymentMethod} </Text>
+         
         </View>
       </View>
 

@@ -15,6 +15,7 @@ const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({card = 3}) => {
     <>
       {new Array(card).fill(0).map((_, i) => (
         <View
+          key={i}
           style={{marginTop: scale(14), borderRadius: 30, overflow: 'hidden'}}>
           <SkeletonPlaceholder
             borderRadius={4}

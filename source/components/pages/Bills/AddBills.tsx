@@ -119,7 +119,7 @@ const AddBills = () => {
   useFocusEffect(
     useCallback(()=>{
       setState(initialState)
-    },[])
+    },[EditBillData])
   )
 
   React.useEffect(() => {
