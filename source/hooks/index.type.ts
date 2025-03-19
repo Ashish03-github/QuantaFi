@@ -68,6 +68,31 @@ export interface ICategoriesRes {
   success: boolean;
   message: string;
 }
+
+export interface IPaymentCategoriesRes {
+  success: boolean;
+  paymentMethods: string[];
+  message: string;
+}
+
+export interface ISaveBillRes {
+  success: boolean;
+  message: string;
+  bill: {
+    user: string;
+    name: string;
+    amount: string;
+    dueDate: string;
+    recurrence: string;
+    category: string;
+    paymentMethod: string;
+    notes: string;
+    status: string;
+    _id: string;
+    createdAt: string;
+    __v: 0;
+  };
+}
 export interface ITableData {
   loading: boolean;
   tableHead: string[];
@@ -153,3 +178,55 @@ export interface ISaveExpensesReq {
 //     },
 //   ],
 // };
+
+export interface IBills {
+  _id: string;
+  user?: string;
+  name: string;
+  amount?: any;
+  dueDate: string;
+  recurrence?: string;
+  category?: string;
+  paymentMethod?: string;
+  notes?: string;
+  status?: string;
+  createdAt?: string;
+  daysBefore?: string;
+  timeOfDay?: string;
+  type?: string;
+  __v?: number;
+}
+
+export interface IAllBillsRes {
+  success: boolean;
+  message: string;
+  totalBills: number;
+  totalPages: number;
+  currentPage: number;
+  limit: number;
+  sortBy: string;
+  order: 'asc' | 'desc';
+  bills: IBills[];
+}
+
+export interface IPastBill {
+  _id: string;
+  user: string;
+  name: string;
+  amount: number;
+  dueDate: string;
+  recurrence: string;
+  category: string;
+  paymentMethod: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+  __v: number;
+}
+
+export interface IPastBillsRes {
+  success: boolean;
+  count: number;
+  message: string;
+  pastBills: IBills[];
+}

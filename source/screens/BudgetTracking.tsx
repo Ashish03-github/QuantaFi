@@ -59,6 +59,11 @@ const BudgetTrackingScreen = () => {
     endDate: string;
   }>({startDate: '', endDate: ''});
 
+    const [calendarDate, setCalendarDate] = React.useState<{
+      startDate: string;
+      endDate: string;
+    }>({startDate: '', endDate: ''});
+
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
@@ -246,6 +251,20 @@ const BudgetTrackingScreen = () => {
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
           <CustomDateRange
+            allowRangeSelection={true}
+            maxDate={Date.now()}
+            onDateChange={(date, type) => {
+              if (type === 'START_DATE')
+                setCalendarDate(prevVal => ({
+                  ...prevVal,
+                  startDate: date.toISOString().split('T')[0],
+                }));
+              else
+                setCalendarDate(prevVal => ({
+                  ...prevVal,
+                  endDate: date.toISOString().split('T')[0],
+                }));
+            }}
             handleSubmit={dates => {
               setfilterDates({
                 startDate: dates.startDate,

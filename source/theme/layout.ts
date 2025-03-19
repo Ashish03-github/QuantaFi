@@ -83,6 +83,9 @@ export default function (Colors: ThemeColors) {
     justifyContentCenter: {
       justifyContent: 'center',
     },
+    justifyContentEvenly:{
+      justifyContent:"space-evenly"
+    },
     justifyContentAround: {
       justifyContent: 'space-around',
     },

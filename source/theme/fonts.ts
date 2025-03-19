@@ -2,6 +2,7 @@ import {StyleSheet} from 'react-native';
 
 import {FontSize} from './variables';
 import {ThemeColors} from './theme.type';
+import { moderateScale, scale } from './scale';
 
 export default function (Colors: ThemeColors) {
   return StyleSheet.create({
@@ -101,12 +102,12 @@ export default function (Colors: ThemeColors) {
     textRight: {
       textAlign: 'right',
     },
-    extraSmallFontSize: {fontSize: 10},
-    smallFontSize: {fontSize: 12},
-    defaultFontSize: {fontSize: 14},
-    mediumFontSize: {fontSize: 16},
-    bigFontSize: {fontSize: 18},
-    hugeFontSize: {fontSize: 25},
+    extraSmallFontSize: {fontSize: moderateScale(10)},
+    smallFontSize: {fontSize: moderateScale(12)},
+    defaultFontSize: {fontSize: moderateScale(14)},
+    mediumFontSize: {fontSize: moderateScale(16)},
+    bigFontSize: {fontSize: moderateScale(18)},
+    hugeFontSize: {fontSize: moderateScale(25)},
     sz1: {
       fontSize: 1,
     },

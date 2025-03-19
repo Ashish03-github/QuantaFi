@@ -1,10 +1,13 @@
 import React from 'react';
 import type {PropsWithChildren} from 'react';
-import {StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {StyleProp, StyleSheet, Text, TextProps, TextStyle, View, ViewStyle} from 'react-native';
 import {Dropdown} from 'react-native-element-dropdown';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {SCREEN_WIDTH} from '../../theme/layout';
+import { scale } from '../../theme/scale';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Calander from '../../../assets/icons/Calander';
 
 type DropdownProps = PropsWithChildren<{
   data: any[];
@@ -18,6 +21,14 @@ type DropdownProps = PropsWithChildren<{
   containerStyle?: StyleProp<ViewStyle>;
   dropdownPosition?: 'auto' | 'bottom' | 'top';
   renderLeftIcon?: (visible?: boolean) => React.ReactElement | null;
+  placeholderTextStyle?:StyleProp<TextStyle>
+  selectedTextStyle?:StyleProp<TextStyle>
+  renderRightIcon?: (visible?: boolean) => React.ReactElement | null;
+  label?:string,
+  renderCustomRightIcon?: string | JSX.Element,
+  isSpecialDropdown?: boolean,
+  errorTextStyle?: StyleProp<TextStyle>
+  dropDownStyle?: StyleProp<ViewStyle>
 }>;
 
 const DropdownComponent: React.FC<DropdownProps> = props => {
@@ -30,33 +41,60 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
   return (
     <View style={[styles.dropdownContainer, props.containerStyle]}>
       <View style={[styles.container, props.style]}>
-        <Dropdown
-          // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-          style={[styles.dropdown]}
-          containerStyle={[styles.dropdownStyle]}
-          dropdownPosition={props.dropdownPosition}
-          placeholderStyle={[styles.placeholderStyle]}
-          selectedTextStyle={[styles.selectedTextStyle]}
-          itemTextStyle={[styles.selectedTextStyle2]}
-          activeColor={Colors.backgroundColor}
-          inputSearchStyle={styles.inputSearchStyle}
-          showsVerticalScrollIndicator={false}
-          iconStyle={styles.iconStyle}
-          data={props.data}
-          search={false}
-          searchPlaceholder="Search..."
-          maxHeight={300}
-          labelField="label"
-          valueField="value"
-          placeholder={props.placeholder}
-          value={props.value}
-          onFocus={props.onFocus}
-          onBlur={props.onBlur}
-          onChange={props.onChange}
-          renderLeftIcon={props.renderLeftIcon}
-        />
+        <View style={props.isSpecialDropdown ? styles.customIconRowContainerStyle : {}}>
+          <View style={props.isSpecialDropdown? styles.dropdownContainerWidth:{}}>
+            { 
+              props.label && 
+              <Text 
+                style={[
+                  props.error?{...styles.labelStyle,color:Colors.lightRed}:styles.labelStyle
+              ]}>
+                  {props.label}
+              </Text>
+            }
+            <Dropdown
+              // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+              style={[styles.dropdown]}
+              containerStyle={[styles.dropdownStyle,{width:100},props.dropDownStyle]}
+              dropdownPosition={props.dropdownPosition}
+              placeholderStyle={[styles.placeholderStyle,props.placeholderTextStyle]}
+              selectedTextStyle={[styles.selectedTextStyle,props.selectedTextStyle]}
+              itemTextStyle={[styles.selectedTextStyle2,{fontSize:12}]}
+              activeColor={Colors.backgroundColor}
+              itemContainerStyle={{}}
+              inputSearchStyle={styles.inputSearchStyle}
+              showsVerticalScrollIndicator={false}
+              iconStyle={styles.iconStyle}
+              data={props.data}
+              search={false}
+              searchPlaceholder="Search..."
+              maxHeight={400}
+              labelField="label"
+              valueField="value"
+              placeholder={props.placeholder}
+              value={props.value}
+              onFocus={props.onFocus}
+              onBlur={props.onBlur}
+              onChange={props.onChange}
+              renderLeftIcon={props.renderLeftIcon}
+              renderRightIcon={props.renderRightIcon}
+            />
+          </View>
+
+          {props.renderCustomRightIcon ? (
+            typeof props.renderCustomRightIcon === 'string' ? (
+              <View style={{width:"20%",justifyContent:"center",alignItems:"center"}}>
+                <Icon name={props.renderCustomRightIcon} size={25} color={Colors.primaryColor} />
+              </View>
+            ) : (
+              <View style={{width:"20%",justifyContent:"center",alignItems:"center"}}>
+                {props.renderCustomRightIcon}
+              </View>
+            )
+          ) : null}
+        </View>
       </View>
-      {props.error && <Text style={styles.errorText}>{props.error}</Text>}
+      {props.error && <Text style={[styles.errorText,props.errorTextStyle]}>{props.error}</Text>}
     </View>
   );
 };
@@ -78,6 +116,16 @@ const stylesFn = (
       backgroundColor: 'transparent',
       borderWidth: 1,
       borderColor: error ? Colors.lightRed : Colors.white,
+    },
+    labelStyle:{
+      ...Fonts.font600,
+      ...Fonts.sz13,
+      marginTop:scale(-4),
+      color:Colors.primaryColor,
+    },
+    dropdownContainerWidth:{width:"85%"},
+    customIconRowContainerStyle:{
+      flexDirection:"row"
     },
     dropdown: {},
     dropdownStyle: {
