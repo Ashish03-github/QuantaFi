@@ -5,15 +5,15 @@ import { IActiveGoals, IActiveGoalsRes, ISaveGoalsRes } from './index.type'
 import useToast from './useToast'
 
 interface IGoalsData{
-    targetAmount: string
+    targetAmount: string | number
     targetMonth: string
     targetYear: string
     category: string
 }
-const useSaveGoals = () => {
+const useSaveGoals = (id?:string) => {
     let { loading, makeApiCall } = useApi({
-        url:"/auth/savings-goals",
-        method:"POST"
+        url: id? `/auth/savings-goals/${id}` : "/auth/savings-goals",
+        method:id ? "PUT" : "POST"
     })
 
     const saveGoals = async (data:IGoalsData) =>{

@@ -2,24 +2,25 @@ import { View, Text, TouchableOpacity, FlatList, GestureResponderEvent } from 'r
 import React, { useEffect } from 'react'
 import useSavingStyle from './useSavingStyle'
 import { btnOpacity } from '../../../theme/variables'
-import { useTheme,useGetActiveGoals } from '../../../hooks'
+import { useGetActiveGoals } from '../../../hooks'
 import GoalsCard from './GoalsCard'
 import { BillScreenSkeleton } from '../Bills'
 import { scale } from '../../../theme/scale'
 import { SCREEN_WIDTH } from '../../../theme/layout'
 import { useFocusEffect } from '@react-navigation/native'
+import { IGoalStateProps } from '../../../screens/Savings'
+import { useZustGoalStore } from '../../../zustang'
+import useGoalsStore from '../../../zustang/store/goalStore'
 
 interface IActiveGoalSection{
-    refreshGoals?: boolean,
-    setActiveBottomSheet: React.Dispatch<React.SetStateAction<"" | "AddGoals" | "EditGoals">>
 }
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
-    refreshGoals,
-    setActiveBottomSheet
+   // Props 
 }) => {
     let { styles } = useSavingStyle()
-    let { activeGoals, isActiveGoalsLoading,getActiveGoals } = useGetActiveGoals()
+    let { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
+    const { refreshGoals, editable,setCurrentBottomSheet } = useGoalsStore();
 
     useEffect(() => {
         getActiveGoals();
@@ -32,7 +33,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
             {/* Heading */}
             <View style={styles.activeAndAddGoalsContainer}>
                 <Text style={styles.activeText}>Active Goals</Text>
-                <TouchableOpacity onPress={()=>setActiveBottomSheet('AddGoals')} activeOpacity={btnOpacity}>
+                <TouchableOpacity onPress={()=>setCurrentBottomSheet('AddGoal')} activeOpacity={btnOpacity}>
                     <Text style={styles.addText}>Add Goal</Text>
                 </TouchableOpacity>
             </View>
@@ -45,7 +46,11 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
                         data={activeGoals}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(_,index)=>index.toString()}
-                        renderItem={({item})=><GoalsCard item={item}  />}
+                        renderItem={({item})=>(
+                            <GoalsCard 
+                                item={item}
+                            />
+                        )}
                     />
                 ) : (
                     <BillScreenSkeleton 

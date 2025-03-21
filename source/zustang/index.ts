@@ -1,0 +1,1 @@
+export { default as useZustGoalStore } from './store/goalStore'

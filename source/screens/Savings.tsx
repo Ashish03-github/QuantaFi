@@ -14,36 +14,45 @@ import { btnOpacity } from '../theme/variables'
 import useSaveGoals from '../hooks/useSaveGoals'
 import { validateSaveGoalsDetails } from '../utils/validations'
 import { useFocusEffect } from '@react-navigation/native'
+import GoalBottomSheet from '../components/common/GoalBottomSheet'
+import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories'
+import useGoalsStore from '../zustang/store/goalStore'
+import GoalsCard from '../components/pages/Savings/GoalsCard'
+import CircularProgress from '../components/common/CircleProgress'
+import { BillScreenSkeleton } from '../components/pages/Bills'
+import { SCREEN_WIDTH } from '../theme/layout'
+import useDeleteGoal from '../hooks/useDeleteGoal'
 
+export interface IGoalStateProps {
+    amount: { value: string, error: string, numericValue: number | string },
+    category: { value: string, error: string },
+    month: { value: string, error: string },
+    year: { value: string, error: string },
+}
 const Savings = () => {
 
-    // State and Variable Declarations
-    let { styles } = useSavingStyle()
-    let { Colors } = useTheme()
-    const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'EditGoals' | 'AddGoals' | ''
-    >('');
-
-    const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
-
-    const [state, setState] = useState({
-        amount: { value: '0', error: '', numericValue: '' },
-        category: { value: '', error: '' },
-        month: { value: '', error: '' },
-        year: { value: '', error: '' },
-    });
-
-    const [refreshGoals, setRefreshGoals] = useState(false);
-
-    const Months = React.useMemo(()=>generateMonths(),[])
-    const Years = React.useMemo(()=>generateYears(),[])
+    // Styles
+    const { styles } = useSavingStyle();
+    const { Colors } = useTheme()
 
     // Hooks
-    const {categories} = useGetCategory();
-    const { saveGoals } = useSaveGoals()
+    const { categories } = useGetSavingGoalsCategories();
+    const { deleteGoal } = useDeleteGoal()
 
+    // Zustang States and Functions
+    const {
+        state,
+        currentBottomSheet,
+        setCurrentBottomSheet,
+        editable,
+        selectedGoals,
+        resetSelectedGoals
+    } = useGoalsStore();
 
-    React.useEffect(() => {
+    const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
+    const [loading, setLoading] = useState<boolean>(false)
+
+    useEffect(() => {
         let temCategories: BillCategories[] = [];
         if (categories?.categories.length) {
             temCategories = categories?.categories.map(cat => ({
@@ -54,176 +63,140 @@ const Savings = () => {
         setDropDownCategories(temCategories);
     }, [categories]);
 
-    // Logics
-    const onSaveGoalsPress = async () =>{
-        let {valid,newState} = validateSaveGoalsDetails(state)
-        setState(newState)
-        if(valid){
-            let data = {
-                targetAmount: state.amount.numericValue,
-                targetMonth: state.month.value,
-                targetYear: state.year.value,
-                category: state.category.value
-            }
-            setRefreshGoals(prev => !prev);
-            setCurrentBottomSheet('');
-            await saveGoals(data)
-        }
+    const onDeleteGoalPress = async ()=>{
+        setLoading(true)
+        setTimeout(() => {
+            setLoading(false)
+            setCurrentBottomSheet('')
+        }, 2000);
+        let {response ,isDeletingInProgress} = await deleteGoal(selectedGoals.id)
+        // setLoading(isDeletingInProgress)
+        // console.log("loading ===>",isDeletingInProgress,"response ====>",response)
     }
-
-    // UI Section
-    const getBottomSheetDetails = () =>{
+    
+    const bottomSheetDetails = React.useMemo(() => {
         let returnValue = {
             text: '',
             content: <></>,
             contentHeight: scale(450),
-            handleClose: () => setCurrentBottomSheet(''),
-        }
-        switch (currentButtomSheet) {
-            case "AddGoals" :
-                returnValue.text = "Let’s create your saving goal!"
+            handleClose: () => {
+                resetSelectedGoals()
+                setCurrentBottomSheet('')
+            },
+        };
+
+        switch (currentBottomSheet) {
+            case "AddGoal":
+                returnValue.text = "Let’s create your saving goal!";
                 returnValue.content = (
-                    <View style={styles.bottomSheetContainer} >
-
-                        <View style={styles.amountContainer}>
-
-                            <TouchableOpacity activeOpacity={btnOpacity} style={styles.increaseAndDecreaseButton}>
-                                <Text style={styles.minusText}>-</Text>
-                            </TouchableOpacity>
-
-                            <View style={styles.inputContainer}>
-                                <Text style={styles.dollarIconText}>$</Text>
-                                <TextInput 
-                                    style={styles.inputStyle}
-                                    verticalAlign="middle"
-                                    value={formatCurrency(state.amount.numericValue)}
-                                    placeholderTextColor={"white"}
-                                    placeholder='0' 
-                                    keyboardType='numeric'
-                                    onChangeText={(text) => {
-                                        const numericValue = unformatCurrency(text);
-                                        setState(prev => ({
-                                            ...prev,
-                                            amount: { ...prev.amount, value: text, numericValue,error:'' }
-                                        }))
-                                    }}
-                                />
-                            </View>
-
-                            <TouchableOpacity activeOpacity={btnOpacity} style={styles.increaseAndDecreaseButton}>
-                                <Text style={styles.plusText}>+</Text>
-                            </TouchableOpacity>
-
-                        </View>
-                        <Text style={styles.amountErrorText}>{state.amount.error}</Text>
-
-                        <View style={styles.dropdownItemContainer}>
-                            <Text style={styles.categoryText}>Category</Text>
-                            <Dropdown
-                                data={dropDownCategories}
-                                placeholder="Category"
-                                error={state.category.error}
-                                value={state.category.value}
-                                onChange={item => {
-                                    setState(prev => ({
-                                        ...prev,
-                                        category: { ...prev.category, value: item.value, error:'' }
-                                    }))
-                                }}
-                                errorTextStyle={styles.dropdownErrorText}
-                                selectedTextStyle={styles.dropdownCategoriesText}
-                                placeholderTextStyle={styles.dropdownCategoriesText}
-                                dropDownStyle={{width:scale(133),marginLeft:scale(-20)}}
-                                renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                                style={styles.categoryDropdownContainer}
-                            />
-
-                        </View>
-
-                        <View style={styles.dropdownItemContainer}>
-
-                            <Text style={styles.categoryText}>You will save ${formatCurrency(state.amount.numericValue) || '0'} by</Text>
-
-                            <View style={styles.bottomDropdownContainer}>
-
-                                <Dropdown
-                                    data={Months}
-                                    dropdownPosition='top'
-                                    placeholder={state.month.value?state.month.value:"Month"}
-                                    error={state.month.error}
-                                    value={state.month.value}
-                                    onChange={item => {
-                                        setState(prev => ({
-                                            ...prev,
-                                            month: { 
-                                                ...prev.month, 
-                                                value: item.label,
-                                                numericValue: item.value,
-                                                year: item.year,
-                                                error: ''
-                                            }
-                                        }))
-                                    }}
-                                    errorTextStyle={styles.dropdownErrorText}
-                                    dropDownStyle={{width:scale(133),marginLeft:scale(-20)}}
-                                    selectedTextStyle={styles.dropdownCategoriesText}
-                                    placeholderTextStyle={styles.dropdownCategoriesText}
-                                    renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                                    style={styles.categoryDropdownContainer}
-                                />
-
-                                <Dropdown
-                                    data={Years}
-                                    dropdownPosition='top'
-                                    placeholder="Year"
-                                    error={state.year.error}
-                                    value={state.year.value}
-                                    onChange={item => {
-                                        setState(prev => ({
-                                            ...prev,
-                                            year: { ...prev.year, value: item.value,error:'' }
-                                        }))
-                                    }}
-                                    errorTextStyle={styles.dropdownErrorText}
-                                    dropDownStyle={{width:scale(85),marginLeft:scale(-20)}}
-                                    selectedTextStyle={styles.dropdownCategoriesText}
-                                    placeholderTextStyle={styles.dropdownCategoriesText}
-                                    renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                                    style={styles.yearDropdownContainer}
-                                />
-                            </View>
-
-                        </View>
-
-                        <Button
-                            label="Save"
-                            withGradient={false}
-                            onPress={onSaveGoalsPress}
-                            textStyle={styles.saveButtonTextStyle}
-                            style={styles.saveButtonStyle}
-                        />
-                    </View>
-                )
+                    <GoalBottomSheet
+                        dropDownCategories={dropDownCategories}
+                    />
+                );
                 break;
+            case "EditGoal":
+                returnValue.text = "Let’s edit your saving goal!";
+                returnValue.content = (
+                    <GoalBottomSheet
+                        dropDownCategories={dropDownCategories}
+                    />
+                );
+                break;
+            case "DeleteGoal":
+                returnValue.text = "Are you sure to delete this saving goal?";
+                returnValue.content = (
+                    <>
+                        <View style={styles.activeGoalsCardContainer}>
+                            {
+                                loading ? (
+                                    <BillScreenSkeleton 
+                                        card={1} 
+                                        cardWidth={scale(SCREEN_WIDTH) - scale(80)} 
+                                        cardHeight={scale(72)} 
+                                        style={{marginTop:0,borderRadius:scale(20)}}
+                                    />
+                                ) :(
+                                    <View style={styles.goalCardContainer}>
+                                        <View style={styles.circularGraphContainer}>
+                                            <CircularProgress
+                                                size={50}
+                                                strokeWidth={scale(8)}
+                                                progress={0}
+                                                duration={700}
+                                                color={Colors.primaryColor}
+                                                bgColor={Colors.grey}
+                                            />
+                                        </View>
+                                        <View style={styles.goalsDetailsContainer}>
+                                            <View style={styles.goalsMessageContainer}>
+                                                <Text numberOfLines={1} style={styles.goalsMessageText}>{"Selected Goal Name"}</Text>
+                                            </View>
 
+                                            <View style={styles.priceEditAndDeleteContainer}>
+                                                <View style={styles.goalPriceContainer}>
+                                                    <Text style={styles.regularAmountText}>
+                                                        ${formatCurrency(0)}
+                                                        <Text style={styles.goalsMessageText}>/${formatCurrency(selectedGoals?.amount.numericValue)}</Text>
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        </View>
+                                    </View>
+                                )
+                            }
+                        </View>
+                        <View style={styles.deleteBottomsheetButtonsContainer}>
+                            {
+                                loading ? (
+                                    <BillScreenSkeleton 
+                                        card={1} 
+                                        cardWidth={scale(140)} 
+                                        cardHeight={scale(50)}
+                                        style={{marginTop:0}}
+                                    />
+                                ) : (
+                                    <>
+                                        <Button 
+                                            label='Yes, delete'
+                                            withGradient={false}
+                                            onPress={onDeleteGoalPress}
+                                            textStyle={{color:Colors.backgroundColor}}
+                                            style={styles.cancelConfirmationButton}
+                                        />
+
+                                        <TouchableOpacity style={{alignSelf:"center"}} onPress={()=>setCurrentBottomSheet('')} activeOpacity={btnOpacity}>
+                                            <Text style={styles.cancelDeleteText}>Cancel</Text>
+                                        </TouchableOpacity>
+                                    </>
+
+                                )
+                            }
+                        </View>
+                    </>
+                );
+                returnValue.contentHeight = scale(260)
+                break;
+            
             default:
                 break;
         }
 
-        return returnValue
-    }
+        return returnValue;
+    }, [currentBottomSheet, editable, selectedGoals, state, dropDownCategories,loading]);
+    
 
     return (
         <Content
-            bottomSheetTitle={getBottomSheetDetails().text}
-            bottomSheetHeight={getBottomSheetDetails().contentHeight}
-            bottomSheetContent={getBottomSheetDetails().content}
-            showBottomSheet={currentButtomSheet !== ''}
-            onCloseBottomSheet={getBottomSheetDetails().handleClose}
+            bottomSheetTitle={bottomSheetDetails.text}
+            bottomSheetHeight={bottomSheetDetails.contentHeight}
+            bottomSheetContent={bottomSheetDetails.content}
+            showBottomSheet={currentBottomSheet !== ''}
+            onCloseBottomSheet={bottomSheetDetails.handleClose}
             headerText="Savings"
         >
             <View style={styles.container}>
-                <ActiveGoalSection refreshGoals={refreshGoals} setActiveBottomSheet={setCurrentBottomSheet}  />
+                <ActiveGoalSection />
+
                 {/* Goals History */}
                 <View style={styles.goalHistoryContainer}>
                     

@@ -146,10 +146,10 @@ const styleFn = (
         fontSize:scale(26)
     },
     inputStyle:{
-        height:scale(60),
+        height:scale(80),
         color:Colors.white,
         ...Fonts.sz40,
-        ...Fonts.textCenter,
+        // ...Fonts.textCenter,
         ...Fonts.font300,
         marginTop:scale(15)
     },
@@ -163,7 +163,7 @@ const styleFn = (
     dropdownItemContainer:{
         ...Layout.fullWidth,
         height:scale(90),
-        backgroundColor:Colors.black,
+        // backgroundColor:Colors.red,
         ...Layout.justifyContentEvenly,
        ...Layout.alignItemsCenter
     },
@@ -204,6 +204,23 @@ const styleFn = (
     dropdownErrorText:{
         ...Fonts.textCenter,
         marginTop:scale(5)
+    },
+    deleteBottomsheetButtonsContainer:{
+        ...Layout.fullWidth,
+        marginTop:scale(20),
+        ...Layout.row,
+        ...Layout.justifyContentBetween
+    },
+    cancelConfirmationButton:{
+        width:scale(140),
+        height:scale(50),
+        borderRadius:scale(1000),
+        backgroundColor:Colors.lightRed,
+    },
+    cancelDeleteText:{
+        ...Fonts.sz16,
+        ...Fonts.font600,
+        color:Colors.white,
     },
     goalHistoryContainer:{
 

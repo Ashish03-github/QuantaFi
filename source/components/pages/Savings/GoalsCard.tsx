@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity } from 'react-native'
-import React from 'react'
+import React, { useEffect } from 'react'
 import useSavingStyle from './useSavingStyle'
 import CircularProgress from '../../common/CircleProgress'
 import { scale } from '../../../theme/scale'
@@ -8,17 +8,61 @@ import Delete from '../../../../assets/icons/Delete'
 import Edit from '../../../../assets/icons/Edit'
 import { IActiveGoals } from '../../../hooks/index.type'
 import { formatCurrency } from '../../../utils/formattedText'
+import { btnOpacity } from '../../../theme/variables'
+import { IGoalStateProps } from '../../../screens/Savings'
+import { useZustGoalStore } from '../../../zustang'
+import useGoalsStore from '../../../zustang/store/goalStore'
 
 interface IActiveGoalCardProps {
     item: IActiveGoals;
+    isDeletable?: boolean;
+    // setEditable:React.Dispatch<React.SetStateAction<boolean>>;
+    // setActiveBottomSheet: React.Dispatch<React.SetStateAction<"" | "AddGoals" | "EditGoals">>
+    // setSelectedGoals:React.Dispatch<React.SetStateAction<IGoalStateProps>>
 }
 
-const GoalsCard: React.FC<IActiveGoalCardProps> = ({ item }) => {
+const GoalsCard: React.FC<IActiveGoalCardProps> = ({ 
+    item,
+    isDeletable
+}) => {
     const { styles } = useSavingStyle()
-    const { Colors } = useTheme()
+    const { Colors } = useTheme()   
+    // const progressValue = parseFloat(item.percentage.replace('%', '')) / 100 || 0;
+    const progressValue =  0;
+    const { 
+        setEditable,
+        setDeletable,
+        setCurrentBottomSheet, 
+        setSelectedGoals, 
+    } = useGoalsStore();
 
-    const progressValue = parseFloat(item.percentage.replace('%', '')) / 100;
+    const onEditGoalPress = () => {
+        let currentGoal = {
+            amount: { value: formatCurrency(item.targetAmount), error: '', numericValue: item.targetAmount },
+            category: { value: item?.category || "Entertainment", error: '' },
+            month: { value: item?.targetMonth || "January", error: '' },
+            year: { value: item?.targetYear || "2030", error: '' },
+            id:item.id
+        }
+        setSelectedGoals(currentGoal);
+        setEditable(true);
+        setCurrentBottomSheet('EditGoal');
+    };
 
+    const onDeleteGoalPress = () => {
+        let currentGoal = {
+            amount: { value: formatCurrency(item.targetAmount), error: '', numericValue: item.targetAmount },
+            category: { value: item?.category || "Entertainment", error: '' },
+            month: { value: item?.targetMonth || "January", error: '' },
+            year: { value: item?.targetYear || "2030", error: '' },
+            id:item.id
+        }
+        setSelectedGoals(currentGoal);
+        setDeletable(true);
+        setCurrentBottomSheet('DeleteGoal');
+    };
+    
+    
     return (
         <View style={styles.activeGoalsCardContainer}>
             <View style={styles.goalCardContainer}>
@@ -34,8 +78,9 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({ item }) => {
                 </View>
                 <View style={styles.goalsDetailsContainer}>
                     <View style={styles.goalsMessageContainer}>
-                        <Text style={styles.goalsMessageText}>{item.name}</Text>
+                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item.name}</Text>
                     </View>
+
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>
                             <Text style={styles.regularAmountText}>
@@ -44,10 +89,18 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({ item }) => {
                             </Text>
                         </View>
                         <View style={styles.editAndDeleteContainer}>
-                            <TouchableOpacity style={styles.editButton}>
+                            <TouchableOpacity 
+                                onPress={onEditGoalPress} 
+                                activeOpacity={btnOpacity} 
+                                style={styles.editButton}
+                            >
                                 <Edit />
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.deleteButton}>
+                            <TouchableOpacity
+                                onPress={onDeleteGoalPress}
+                                activeOpacity={btnOpacity} 
+                                style={styles.deleteButton}
+                            >
                                 <Delete />
                             </TouchableOpacity>
                         </View>
