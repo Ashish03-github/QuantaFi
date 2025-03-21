@@ -7,6 +7,7 @@ import { useTheme } from '../../../hooks'
 import Delete from '../../../../assets/icons/Delete'
 import Edit from '../../../../assets/icons/Edit'
 import { IActiveGoals } from '../../../hooks/index.type'
+import { formatCurrency } from '../../../utils/formattedText'
 
 interface IActiveGoalCardProps {
     item: IActiveGoals;
@@ -38,8 +39,8 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({ item }) => {
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>
                             <Text style={styles.regularAmountText}>
-                                ${item.currentAmount}
-                                <Text style={styles.goalsMessageText}>/${item.targetAmount}</Text>
+                                ${formatCurrency(item.currentAmount)}
+                                <Text style={styles.goalsMessageText}>/${formatCurrency(item.targetAmount)}</Text>
                             </Text>
                         </View>
                         <View style={styles.editAndDeleteContainer}>

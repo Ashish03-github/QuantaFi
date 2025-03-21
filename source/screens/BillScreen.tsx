@@ -14,14 +14,11 @@ import {
   BillScreenSkeleton,
 } from '../components/pages/Bills';
 
-import {IBills, ISaveBillRes} from '../hooks/index.type';
+import {IBills} from '../hooks/index.type';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {useGetCategory, useTheme, useToast} from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
-// import { IBillDetails, updatePaymentStatus } from '../hooks/useUpdatePaymentStatus';
-import useApi from '../hooks/useApi';
-import { IBillDetails } from '../hooks/useUpdatePaymentStatus';
 
 export interface IfilterState {
   startDate: string;

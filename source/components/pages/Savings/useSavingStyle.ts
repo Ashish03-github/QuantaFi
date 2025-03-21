@@ -73,7 +73,7 @@ const styleFn = (
     },
     priceEditAndDeleteContainer:{
         flex:0.6,
-        flexDirection:"row"
+        ...Layout.row,
     },
     goalsMessageText:{
         ...Fonts.smallFontSize,
@@ -108,6 +108,102 @@ const styleFn = (
         backgroundColor:Colors.lightRed,
         borderRadius:scale(20),
         marginHorizontal:scale(3)
+    },
+    increaseAndDecreaseButton:{
+        width:scale(40),
+        height:scale(40),
+        borderRadius:scale(40),
+        backgroundColor:Colors.primaryColor,
+        ...Layout.colCenter
+    },
+    saveButtonStyle: {
+        backgroundColor: Colors.backgroundColor2,
+        height: scale(72),
+        borderRadius: scale(100),
+        marginTop: scale(20),
+    },
+    saveButtonTextStyle: {
+        ...Fonts.sz20,
+        ...Fonts.font700,
+    },
+    bottomSheetContainer:{
+        ...Layout.fullWidth
+    },
+    dollarIconText:{
+        ...Fonts.sz40,
+        color:Colors.white
+        
+    },
+    inputContainer:{
+        width:scale(143),
+        height:scale(60),
+        ...Layout.rowCenter
+    },
+    minusText:{
+        fontSize:scale(26)
+    },
+    plusText:{
+        fontSize:scale(26)
+    },
+    inputStyle:{
+        height:scale(60),
+        color:Colors.white,
+        ...Fonts.sz40,
+        ...Fonts.textCenter,
+        ...Fonts.font300,
+        marginTop:scale(15)
+    },
+    amountContainer:{ 
+        ...Layout.fullWidth,
+        height:scale(70),
+        ...Layout.row,
+        ...Layout.justifyContentBetween,
+        ...Layout.alignItemsCenter
+    },
+    dropdownItemContainer:{
+        ...Layout.fullWidth,
+        height:scale(90),
+        backgroundColor:Colors.black,
+        ...Layout.justifyContentEvenly,
+       ...Layout.alignItemsCenter
+    },
+    bottomDropdownContainer:{
+        ...Layout.rowCenter,
+        width:"40%",
+    },
+    categoryDropdownContainer: {
+        width: scale(130),
+        height: scale(33),
+        ...Layout.alignItemSelfCenter,
+        paddingVertical:scale(5)
+    },
+    yearDropdownContainer:{
+        width: scale(85),
+        height: scale(33),
+        ...Layout.alignItemSelfCenter,
+        paddingVertical:scale(5)
+    },
+    categoryText:{
+        ...Fonts.font500,
+        color:Colors.white,
+        ...Fonts.sz14,
+        marginVertical:scale(2)
+    },
+    dropdownCategoriesText:{
+        ...Fonts.font500,
+        color:Colors.white,
+        ...Fonts.sz14
+    },
+    amountErrorText:{
+        ...Fonts.textCenter,
+        marginTop:scale(-10),
+        ...Fonts.sz12,
+        ...Fonts.font500,
+        color:Colors.lightRed
+    },
+    dropdownErrorText:{
+        ...Fonts.textCenter,
+        marginTop:scale(5)
     },
     goalHistoryContainer:{
 

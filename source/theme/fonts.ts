@@ -226,7 +226,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 39,
     },
     sz40: {
-      fontSize: 40,
+      fontSize: scale(40),
     },
   });
 }

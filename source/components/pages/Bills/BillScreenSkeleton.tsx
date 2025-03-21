@@ -7,9 +7,15 @@ import {scale} from '../../../theme/scale';
 
 interface BillScreenSkeletonProps {
   card?: number;
+  cardWidth?:number
+  cardHeight?:number
 }
 
-const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({card = 3}) => {
+const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({
+  card = 3,
+  cardWidth = SCREEN_WIDTH - 40,
+  cardHeight =  SCREEN_HEIGHT / 6.5
+}) => {
   const {Colors} = useTheme();
   return (
     <>
@@ -23,8 +29,8 @@ const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({card = 3}) => {
             highlightColor={Colors.skeletonHighlight}>
             <View
               style={{
-                height: SCREEN_HEIGHT / 6.5,
-                width: SCREEN_WIDTH - 40,
+                height: cardHeight,
+                width: cardWidth
               }}></View>
           </SkeletonPlaceholder>
         </View>

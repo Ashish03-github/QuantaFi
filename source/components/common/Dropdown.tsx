@@ -29,6 +29,7 @@ type DropdownProps = PropsWithChildren<{
   isSpecialDropdown?: boolean,
   errorTextStyle?: StyleProp<TextStyle>
   dropDownStyle?: StyleProp<ViewStyle>
+  itemContainerStyle?:StyleProp<ViewStyle>
 }>;
 
 const DropdownComponent: React.FC<DropdownProps> = props => {
@@ -61,7 +62,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
               selectedTextStyle={[styles.selectedTextStyle,props.selectedTextStyle]}
               itemTextStyle={[styles.selectedTextStyle2,{fontSize:12}]}
               activeColor={Colors.backgroundColor}
-              itemContainerStyle={{}}
+              itemContainerStyle={[{},props.itemContainerStyle]}
               inputSearchStyle={styles.inputSearchStyle}
               showsVerticalScrollIndicator={false}
               iconStyle={styles.iconStyle}

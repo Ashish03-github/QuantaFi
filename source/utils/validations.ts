@@ -1,3 +1,5 @@
+import moment from "moment";
+
 export const validateOnlyChacters = (name: string) => {
   const re = /^[a-zA-Z \s]+$/;
   return re.test(name);
@@ -150,5 +152,60 @@ export const validateForm = (state: any) => {
   }
 
   return { isValid, newState };
+};
+
+
+export const validateSaveGoalsDetails = (state: any) => {
+  let valid = true;
+  const newState = { ...state };
+
+  // Amount
+  if (!state.amount.value ||  state.amount.value === "0") {
+      newState.amount.error = 'Amount should be greater then 0';
+      valid = false;
+  } else {
+      newState.amount.error = '';
+  }
+
+  // Category
+  if (!state.category.value) {
+      newState.category.error = 'Category is required';
+      valid = false;
+  } else {
+      newState.category.error = '';
+  }
+
+  // Month
+  if (!state.month.value) {
+      newState.month.error = 'Month is required';
+      valid = false;
+  } else {
+      newState.month.error = '';
+  }
+
+  // Year
+  if (!state.year.value) {
+      newState.year.error = 'Year is required';
+      valid = false;
+  } else {
+      newState.year.error = '';
+  }
+
+  // Date Logic (month + year cannot be in the past)
+  if (state.month.value && state.year.value) {
+      const selectedDate = moment(`${state.year.value}-${state.month.value}-01`);
+      const now = moment().startOf('month');
+      if (selectedDate.isBefore(now)) {
+          newState.month.error = 'Cannot select past month';
+          newState.year.error = 'Cannot select past year';
+          valid = false;
+      } else {
+          // If month & year are valid, clear errors
+          newState.month.error = '';
+          newState.year.error = '';
+      }
+  }
+
+  return { valid, newState };
 };
 
