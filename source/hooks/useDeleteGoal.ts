@@ -5,33 +5,36 @@ import useToast from './useToast'
 import { useFocusEffect } from '@react-navigation/native'
 
 
+interface IDeleteGoalRes{
+  message:string;
+  success:boolean;
+}
 
 const useDeleteGoal = () => {
+  const { loading:isDeletingInProgress, makeApiCall } = useApi({
+    url:`/auth/savings-goals`,
+    method:"DELETE"
+  })
     const { showToast } = useToast()
-    const deleteGoal = async (id:string) =>{
-        const { loading:isDeletingInProgress, makeApiCall } = useApi({
-            url:`/auth/savings-goals/${id}`,
-            method:"DELETE"
-        })
-        let { response, error } = await makeApiCall()
-        console.log("Delete Response ===>",response)
+    const deleteGoal = async (id:string='') =>{
+      const { response, error } = await makeApiCall<undefined, IDeleteGoalRes>(undefined, `/auth/savings-goals/${id}`);
 
-        if (response?.success) {
-            showToast('success', response.message);
-          }
-      
-          if (!response?.success && response?.message) {
-            showToast('error', response.message);
-      
-          }
-          if (error) {
-            showToast('error', error.message);
-          }
+      if (response?.success) {
+        showToast('success', response.message);
+      }
+    
+      if (!response?.success && response?.message) {
+        showToast('error', response.message);
+      }
+
+      if (error) {
+        showToast('error', error.message);
+      }
 
         return { response, isDeletingInProgress }
     }
 
-    return { deleteGoal }
+    return { deleteGoal,isDeletingInProgress }
 }
 
 export default useDeleteGoal

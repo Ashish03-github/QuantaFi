@@ -139,22 +139,22 @@ export default function (Colors: ThemeColors) {
       fontSize: 10,
     },
     sz11: {
-      fontSize: scale(11),
+      fontSize: moderateScale(11),
     },
     sz12: {
       fontSize: 12,
     },
     sz13: {
-      fontSize: scale(13),
+      fontSize: moderateScale(13),
     },
     sz14: {
       fontSize: 14,
     },
     sz15: {
-      fontSize: 15,
+      fontSize: moderateScale(15),
     },
     sz16: {
-      fontSize: 16,
+      fontSize: moderateScale(16),
     },
     sz17: {
       fontSize: 17,

@@ -12,6 +12,7 @@ import { btnOpacity } from '../../../theme/variables'
 import { IGoalStateProps } from '../../../screens/Savings'
 import { useZustGoalStore } from '../../../zustang'
 import useGoalsStore from '../../../zustang/store/goalStore'
+import useDeleteGoal from '../../../hooks/useDeleteGoal'
 
 interface IActiveGoalCardProps {
     item: IActiveGoals;
@@ -27,6 +28,9 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
 }) => {
     const { styles } = useSavingStyle()
     const { Colors } = useTheme()   
+
+    // hooks
+    const { deleteGoal, isDeletingInProgress } = useDeleteGoal()
     // const progressValue = parseFloat(item.percentage.replace('%', '')) / 100 || 0;
     const progressValue =  0;
     const { 
@@ -34,6 +38,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
         setDeletable,
         setCurrentBottomSheet, 
         setSelectedGoals, 
+        setRefreshGoals
     } = useGoalsStore();
 
     const onEditGoalPress = () => {
@@ -49,7 +54,8 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
         setCurrentBottomSheet('EditGoal');
     };
 
-    const onDeleteGoalPress = () => {
+    const onDeleteGoalPress = async () => {
+        setCurrentBottomSheet('DeleteGoal')
         let currentGoal = {
             amount: { value: formatCurrency(item.targetAmount), error: '', numericValue: item.targetAmount },
             category: { value: item?.category || "Entertainment", error: '' },
@@ -58,8 +64,6 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
             id:item.id
         }
         setSelectedGoals(currentGoal);
-        setDeletable(true);
-        setCurrentBottomSheet('DeleteGoal');
     };
     
     

@@ -1,4 +1,4 @@
-import { TextInput, View } from 'react-native'
+import { FlatList, TextInput, View } from 'react-native'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Button, Content, Dropdown } from '../components/common'
 import useSavingStyle from '../components/pages/Savings/useSavingStyle'
@@ -17,11 +17,15 @@ import { useFocusEffect } from '@react-navigation/native'
 import GoalBottomSheet from '../components/common/GoalBottomSheet'
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories'
 import useGoalsStore from '../zustang/store/goalStore'
-import GoalsCard from '../components/pages/Savings/GoalsCard'
+import { 
+    GoalsCard,
+    GoalsHistory
+} from '../components/pages/Savings/index'
 import CircularProgress from '../components/common/CircleProgress'
 import { BillScreenSkeleton } from '../components/pages/Bills'
 import { SCREEN_WIDTH } from '../theme/layout'
 import useDeleteGoal from '../hooks/useDeleteGoal'
+import useGetGoalsHistory from '../hooks/useGetGoalsHistory'
 
 export interface IGoalStateProps {
     amount: { value: string, error: string, numericValue: number | string },
@@ -37,6 +41,7 @@ const Savings = () => {
 
     // Hooks
     const { categories } = useGetSavingGoalsCategories();
+    const { goalsHistory } = useGetGoalsHistory()
     const { deleteGoal } = useDeleteGoal()
 
     // Zustang States and Functions
@@ -46,12 +51,15 @@ const Savings = () => {
         setCurrentBottomSheet,
         editable,
         selectedGoals,
+        refreshGoals,
+        setRefreshGoals,
         resetSelectedGoals
     } = useGoalsStore();
 
     const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
     const [loading, setLoading] = useState<boolean>(false)
 
+    // useEffect
     useEffect(() => {
         let temCategories: BillCategories[] = [];
         if (categories?.categories.length) {
@@ -63,17 +71,19 @@ const Savings = () => {
         setDropDownCategories(temCategories);
     }, [categories]);
 
-    const onDeleteGoalPress = async ()=>{
-        setLoading(true)
+
+    const onDeleteGoalPress = async () =>{
+        let itemToDelete = selectedGoals
+        let { isDeletingInProgress } = await deleteGoal(itemToDelete?.id)
+        setRefreshGoals(isDeletingInProgress)
         setTimeout(() => {
-            setLoading(false)
-            setCurrentBottomSheet('')
-        }, 2000);
-        let {response ,isDeletingInProgress} = await deleteGoal(selectedGoals.id)
-        // setLoading(isDeletingInProgress)
-        // console.log("loading ===>",isDeletingInProgress,"response ====>",response)
+           setRefreshGoals(false)
+           setCurrentBottomSheet('')
+        }, 4000);
+
     }
-    
+
+    // UI
     const bottomSheetDetails = React.useMemo(() => {
         let returnValue = {
             text: '',
@@ -89,17 +99,13 @@ const Savings = () => {
             case "AddGoal":
                 returnValue.text = "Let’s create your saving goal!";
                 returnValue.content = (
-                    <GoalBottomSheet
-                        dropDownCategories={dropDownCategories}
-                    />
+                    <GoalBottomSheet dropDownCategories={dropDownCategories} />
                 );
                 break;
             case "EditGoal":
                 returnValue.text = "Let’s edit your saving goal!";
                 returnValue.content = (
-                    <GoalBottomSheet
-                        dropDownCategories={dropDownCategories}
-                    />
+                    <GoalBottomSheet dropDownCategories={dropDownCategories} />
                 );
                 break;
             case "DeleteGoal":
@@ -108,7 +114,7 @@ const Savings = () => {
                     <>
                         <View style={styles.activeGoalsCardContainer}>
                             {
-                                loading ? (
+                                refreshGoals ? (
                                     <BillScreenSkeleton 
                                         card={1} 
                                         cardWidth={scale(SCREEN_WIDTH) - scale(80)} 
@@ -147,7 +153,7 @@ const Savings = () => {
                         </View>
                         <View style={styles.deleteBottomsheetButtonsContainer}>
                             {
-                                loading ? (
+                                refreshGoals ? (
                                     <BillScreenSkeleton 
                                         card={1} 
                                         cardWidth={scale(140)} 
@@ -182,7 +188,7 @@ const Savings = () => {
         }
 
         return returnValue;
-    }, [currentBottomSheet, editable, selectedGoals, state, dropDownCategories,loading]);
+    }, [currentBottomSheet, editable, selectedGoals, state, dropDownCategories,loading,refreshGoals]);
     
 
     return (
@@ -195,12 +201,10 @@ const Savings = () => {
             headerText="Savings"
         >
             <View style={styles.container}>
-                <ActiveGoalSection />
+                <ActiveGoalSection isLoading={refreshGoals} />
 
                 {/* Goals History */}
-                <View style={styles.goalHistoryContainer}>
-                    
-                </View>
+                <GoalsHistory />
             </View>
         </Content>
     )

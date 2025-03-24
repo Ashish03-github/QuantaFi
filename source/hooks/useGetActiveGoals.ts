@@ -5,6 +5,7 @@ import {IAllBillsRes } from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 import { IActiveGoals, IActiveGoalsRes } from './index.type';
+import useGoalsStore from '../zustang/store/goalStore';
 
 
 const useGetActiveGoals = () => {
@@ -14,6 +15,9 @@ const useGetActiveGoals = () => {
     method: 'GET',
   });
   const {showToast} = useToast();
+  // const { setRefreshGoals} = useGoalsStore()
+  // setRefreshGoals(isActiveGoalsLoading)
+
 
   const getActiveGoals = async () => {
     const {response, error} = await makeApiCall<[], IActiveGoalsRes>();

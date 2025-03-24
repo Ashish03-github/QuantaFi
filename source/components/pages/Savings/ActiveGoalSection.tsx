@@ -7,16 +7,16 @@ import GoalsCard from './GoalsCard'
 import { BillScreenSkeleton } from '../Bills'
 import { scale } from '../../../theme/scale'
 import { SCREEN_WIDTH } from '../../../theme/layout'
-import { useFocusEffect } from '@react-navigation/native'
-import { IGoalStateProps } from '../../../screens/Savings'
-import { useZustGoalStore } from '../../../zustang'
 import useGoalsStore from '../../../zustang/store/goalStore'
+import { CustomizableSkeleton } from '../../common'
 
 interface IActiveGoalSection{
+    isLoading?:boolean
 }
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
    // Props 
+   isLoading
 }) => {
     let { styles } = useSavingStyle()
     let { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
@@ -24,7 +24,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 
     useEffect(() => {
         getActiveGoals();
-    }, [refreshGoals]);
+    }, [refreshGoals,isLoading]);
 
 
     return (
@@ -41,24 +41,21 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 
             {/* Active Goals Card Listing  */}
             { 
-                !isActiveGoalsLoading ? (
+                refreshGoals || !isActiveGoalsLoading ? (
                     <FlatList
                         data={activeGoals}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(_,index)=>index.toString()}
-                        renderItem={({item})=>(
-                            <GoalsCard 
-                                item={item}
-                            />
-                        )}
+                        renderItem={({item})=>(<GoalsCard item={item} />)}
                     />
-                ) : (
-                    <BillScreenSkeleton 
-                        card={4}
-                        cardWidth={scale(SCREEN_WIDTH)} 
-                        cardHeight={scale(72)} 
-                    />
-                )
+                ) : (<CustomizableSkeleton 
+                        card={4} 
+                        cardWidth={SCREEN_WIDTH} 
+                        borderRadius={20} 
+                        cardHeight={72} 
+                        style={{marginTop:scale(14)}}
+                        />
+                    )
             }
 
         </View>

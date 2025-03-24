@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import useApi from './useApi'
 import { IActiveGoals, IActiveGoalsRes, ISaveGoalsRes } from './index.type'
 import useToast from './useToast'
+import useGoalsStore from '../zustang/store/goalStore'
 
 interface IGoalsData{
     targetAmount: string | number
@@ -18,22 +19,28 @@ const useSaveGoals = (id?:string) => {
 
     const saveGoals = async (data:IGoalsData) =>{
         let { response, error } = await makeApiCall<IGoalsData,ISaveGoalsRes>(data)
-        console.log(response)
+        // console.log("update ===>",response)
         const { showToast } = useToast()
-        if (response?.success) {
+        if (response?.success && id) {
+            showToast('success', response.goal.name);
+            return response;
+        }
+
+        if(response?.success && !id){
             showToast('success', response.message);
             return response;
         }
       
         if (!response?.success && response?.message) {
-        showToast('error', response.message);
-        return response;
+            showToast('error', response.message);
+            return response;
         }
 
         if (error) {
-        showToast('error', error.message);
+            showToast('error', error.message);
         }
-       
+
+        return response
     }
 
     return { loading, saveGoals }

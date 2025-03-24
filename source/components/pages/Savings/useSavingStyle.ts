@@ -24,7 +24,9 @@ const styleFn = (
     Layout:ThemeLayout
 ) => StyleSheet.create({
     container:{
+        width:SCREEN_WIDTH - scale(40),
         height: SCREEN_HEIGHT - scale(185),
+        ...Layout.alignItemsCenter
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,
@@ -194,6 +196,30 @@ const styleFn = (
         color:Colors.white,
         ...Fonts.sz14
     },
+    categoryDropdownSkeletonContainer:{
+        width:scale(133),
+        height:scale(33),
+        borderRadius:scale(1000)
+    },
+    monthYearDropdownContainer:{
+        width:"100%",
+        flexDirection:"row",
+        justifyContent:"center",
+        // alignItems:"center",
+        // backgroundColor:'red'
+    },
+    monthDropdwonSkeleton:{
+        width:scale(130),
+        height:scale(33),
+        borderRadius:scale(1000),
+        marginLeft:scale(5)
+    },
+    yearDropdownSkeleton:{
+        width:scale(80),
+        height:scale(33),
+        borderRadius:scale(1000),
+        marginHorizontal:scale(5)
+    },
     amountErrorText:{
         ...Fonts.textCenter,
         marginTop:scale(-10),
@@ -223,6 +249,57 @@ const styleFn = (
         color:Colors.white,
     },
     goalHistoryContainer:{
-
+        ...Layout.fullWidth,
+        height:scale(330),
+    },
+    history_dropdownContainer:{
+        height:scale(60),
+        ...Layout.row,
+        ...Layout.justifyContentBetween,
+        ...Layout.alignItemsCenter,
+        paddingTop:scale(10),
+    },
+    goal_amountContainer:{
+        height:scale(35),
+        ...Layout.row,
+        ...Layout.justifyContentBetween,
+        ...Layout.alignItemsCenter,
+        borderBottomWidth:scale(1),
+        borderColor:Colors.backgroundColor2
+    },
+    historyDropdownContainer:{
+        width: scale(120),
+        height: scale(33),
+        position:"absolute",
+        paddingVertical:5,
+        paddingHorizontal:scale(10),
+        right:scale(60),
+        top:scale(-16)
+    },
+    historyText:{
+        ...Fonts.sz15,
+        ...Fonts.font600,
+        color:Colors.white
+    },
+    historyItemContainer:{
+        height:scale(45),
+        ...Layout.row,
+        borderBottomWidth:scale(1),
+        borderColor:Colors.backgroundColor2
+    },
+    historyItemSkeleton:{
+        height:scale(200),
+        borderRadius:scale(20),
+        ...Layout.row,
+    },
+    itemHistoryMessageText:{
+        ...Fonts.sz13,
+        ...Fonts.font400,
+        color:Colors.white
+    },
+    itemHistoryAmountText:{
+        ...Fonts.sz16,
+        ...Fonts.font600,
+        color:Colors.white
     }
 })

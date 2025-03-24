@@ -117,7 +117,6 @@ export const formatCurrency = (value: string | number): string => {
 };
 
 // Removes formatting and returns plain numeric string.
-
 export const unformatCurrency = (value: string): string => {
   return value.replace(/[^0-9]/g, '');
 };

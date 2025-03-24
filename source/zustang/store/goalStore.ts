@@ -1,4 +1,4 @@
-import { create } from 'zustand'
+import { create } from 'zustand';
 
 const initialGoalState: IGoalStateProps = {
     amount: { value: '0', error: '', numericValue: 0 },
@@ -8,6 +8,7 @@ const initialGoalState: IGoalStateProps = {
 };
 
 interface IGoalStateProps {
+    id?: string;
     amount: { value: string, error: string, numericValue: number | string },
     category: { value: string, error: string },
     month: { value: string, error: string },
@@ -17,11 +18,13 @@ interface IGoalStateProps {
 interface GoalStore {
     state: IGoalStateProps;
     setState: (updater: (prev: IGoalStateProps) => IGoalStateProps) => void;
+    setPartialState: (partial: Partial<IGoalStateProps>) => void;
 
-    currentBottomSheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal' ;
+    currentBottomSheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal';
     setCurrentBottomSheet: (sheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal') => void;
 
     refreshGoals: boolean;
+    setRefreshGoals: (status: boolean) => void;
     toggleRefreshGoals: () => void;
 
     editable: boolean;
@@ -32,41 +35,38 @@ interface GoalStore {
 
     selectedGoals: IGoalStateProps;
     setSelectedGoals: (goal: IGoalStateProps) => void;
+    setPartialSelectedGoals: (partial: Partial<IGoalStateProps>) => void;
 
     resetSelectedGoals: () => void;
-
 }
 
 const useGoalsStore = create<GoalStore>((set) => ({
-    state: {
-        amount: { value: '0', error: '', numericValue: 0 },
-        category: { value: '', error: '' },
-        month: { value: '', error: '' },
-        year: { value: '', error: '' },
-    },
-    setState: (newState) => set((s) => ({
-        state: { ...s.state, ...newState }
+    state: initialGoalState,
+    setState: (updater) => set((s) => ({
+        state: updater(s.state)
+    })),
+    setPartialState: (partial) => set((s) => ({
+        state: { ...s.state, ...partial }
     })),
 
     currentBottomSheet: '',
     setCurrentBottomSheet: (sheet) => set({ currentBottomSheet: sheet }),
 
     refreshGoals: false,
+    setRefreshGoals: (status) => set({ refreshGoals: status }),
     toggleRefreshGoals: () => set((s) => ({ refreshGoals: !s.refreshGoals })),
 
     editable: false,
     setEditable: (editable) => set({ editable }),
 
-    selectedGoals: {
-        amount: { value: '0', error: '', numericValue: 0 },
-        category: { value: '', error: '' },
-        month: { value: '', error: '' },
-        year: { value: '', error: '' },
-    },
-    setSelectedGoals: (goal) => set({ selectedGoals: goal }),
-
     deletable: false,
     setDeletable: (deletable) => set({ deletable }),
+
+    selectedGoals: initialGoalState,
+    setSelectedGoals: (goal) => set({ selectedGoals: goal }),
+    setPartialSelectedGoals: (partial) => set((s) => ({
+        selectedGoals: { ...s.selectedGoals, ...partial }
+    })),
 
     resetSelectedGoals: () => set({ selectedGoals: initialGoalState })
 }));

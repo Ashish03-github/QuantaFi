@@ -35,6 +35,7 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
   const makeApiCall = useCallback(
     async <T, R>(
       input?: T,
+      overrideUrl?: string,
     ): Promise<{
       response: R | undefined;
       loading: boolean;
@@ -44,7 +45,7 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
         setLoading(true);
         try {
           const config = {
-            url: `${BASE_URL + url}`,
+            url: `${BASE_URL + (overrideUrl || url)}`,
             method,
             data: input,
             headers: {
