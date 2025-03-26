@@ -18,6 +18,7 @@ const useSaveGoals = (id?: string) => {
     const { showToast } = useToast();
 
     const saveGoals = async (data: IGoalsData) => {
+        console.log("id ==>",id)
         const { response, error } = await makeApiCall<IGoalsData, ISaveGoalsRes>(data);
 
         if (response?.success) {

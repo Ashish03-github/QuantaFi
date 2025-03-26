@@ -80,7 +80,8 @@ const styleFn = (
     goalsMessageText:{
         ...Fonts.smallFontSize,
         ...Fonts.font500,
-        color:Colors.textGrey
+        color:Colors.textGrey,
+        marginRight:scale(15)
     },
     regularAmountText:{
         ...Fonts.sz20,
@@ -151,7 +152,6 @@ const styleFn = (
         height:scale(80),
         color:Colors.white,
         ...Fonts.sz40,
-        // ...Fonts.textCenter,
         ...Fonts.font300,
         marginTop:scale(15)
     },
@@ -165,7 +165,6 @@ const styleFn = (
     dropdownItemContainer:{
         ...Layout.fullWidth,
         height:scale(90),
-        // backgroundColor:Colors.red,
         ...Layout.justifyContentEvenly,
        ...Layout.alignItemsCenter
     },
@@ -279,7 +278,7 @@ const styleFn = (
     historyText:{
         ...Fonts.sz15,
         ...Fonts.font600,
-        color:Colors.white
+        color:Colors["#BBBBBB"]
     },
     historyItemContainer:{
         height:scale(45),
@@ -304,11 +303,6 @@ const styleFn = (
     },
 
     // Goals Details Screen Styles
-    // goalsDetaileScreenContainer:{
-    //     width:SCREEN_WIDTH - scale(40),
-    //     height: SCREEN_HEIGHT - scale(185),
-    //     ...Layout.alignItemsCenter
-    // }
     goalNameAndEditButtonContainer:{
         ...Layout.fullWidth,
         ...Layout.row,
@@ -352,7 +346,6 @@ const styleFn = (
         ...Layout.row,
         ...Layout.justifyContentBetween,
         ...Layout.alignItemsCenter,
-        alignItems:"center",
         borderBottomWidth:1,
         borderBottomColor:Colors['#BBBBBB']
     },
@@ -362,6 +355,47 @@ const styleFn = (
         color:Colors.white
     },
     goalAmount:{
+        ...Fonts.sz20,
+        ...Fonts.font500,
+        color:Colors.white
+    },
+
+
+    // Goals Details Graph Container
+    graphContainer:{
+        ...Layout.row,
+        marginTop:scale(5)
+    },
+    savedAmountGraphContainer:{
+        height:scale(216),
+        ...Layout.justifyContentEnd,
+    },
+    savedTextAndAmountContainer:{
+        marginBottom:scale(5),
+        borderBottomWidth:1,
+        borderBottomColor:Colors.white,
+        ...Layout.row,
+        ...Layout.justifyContentBetween,
+        ...Layout.alignItemsCenter
+    },
+    savedAmountLiningContainer:{
+        ...Layout.row,
+        ...Layout.alignItemsEnd
+    },
+    remainingAmountGraphContainer:{
+        ...Layout.row
+    },
+    graphLineStyle:{
+        width:scale(1),
+        backgroundColor:Colors.grey,
+        marginHorizontal:scale(3)
+    },
+    savedText:{
+        ...Fonts.sz13,
+        ...Fonts.font500,
+        color:Colors.white
+    },
+    savedAmountText:{
         ...Fonts.sz20,
         ...Fonts.font500,
         color:Colors.white

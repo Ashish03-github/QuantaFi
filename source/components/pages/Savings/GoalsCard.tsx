@@ -10,9 +10,7 @@ import { IActiveGoals } from '../../../hooks/index.type'
 import { formatCurrency } from '../../../utils/formattedText'
 import { btnOpacity } from '../../../theme/variables'
 import { IGoalStateProps } from '../../../screens/Savings'
-import { useZustGoalStore } from '../../../zustang'
 import useGoalsStore from '../../../zustang/store/goalStore'
-import useDeleteGoal from '../../../hooks/useDeleteGoal'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
 
@@ -73,7 +71,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     };
 
     const onCardPress = () =>{
-        navigation.navigate("GoalDetails")
+        navigation.navigate("GoalDetails",{data:item})
     }
     
     

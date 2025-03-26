@@ -1,24 +1,21 @@
-import { FlatList, TextInput, View } from 'react-native'
+import { View } from 'react-native'
 import React, { useCallback, useEffect, useState } from 'react'
-import { Button, Content, Dropdown } from '../components/common'
+import { Button, Content } from '../components/common'
 import useSavingStyle from '../components/pages/Savings/useSavingStyle'
 import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection'
 import { scale } from '../theme/scale'
 import { Text } from 'react-native'
 import { TouchableOpacity } from 'react-native'
-import { useGetCategory, useTheme } from '../hooks'
-import { DropdownIcon } from '../../assets/icons'
+import { useTheme } from '../hooks'
 import { BillCategories } from '../components/pages/Bills/AddBills'
-import { formatCurrency, generateMonths, generateYears, unformatCurrency } from '../utils/formattedText'
+import { formatCurrency } from '../utils/formattedText'
 import { btnOpacity } from '../theme/variables'
 import useSaveGoals from '../hooks/useSaveGoals'
 import { validateSaveGoalsDetails } from '../utils/validations'
-import { useFocusEffect } from '@react-navigation/native'
 import GoalBottomSheet from '../components/common/GoalBottomSheet'
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories'
 import useGoalsStore, { initialGoalState } from '../zustang/store/goalStore'
 import { 
-    GoalsCard,
     GoalsHistory
 } from '../components/pages/Savings/index'
 import CircularProgress from '../components/common/CircleProgress'
@@ -26,6 +23,7 @@ import { BillScreenSkeleton } from '../components/pages/Bills'
 import { SCREEN_WIDTH } from '../theme/layout'
 import useDeleteGoal from '../hooks/useDeleteGoal'
 import useGetGoalsHistory from '../hooks/useGetGoalsHistory'
+import { useFocusEffect } from '@react-navigation/native'
 
 export interface IGoalStateProps {
     id?:string,
@@ -47,7 +45,6 @@ const Savings = () => {
 
     // Zustang States and Functions
     const {
-        // state,
         currentBottomSheet,
         setCurrentBottomSheet,
         editable,
@@ -55,7 +52,6 @@ const Savings = () => {
         setSelectedGoals,
         // refreshGoals,
         setEditable,
-        // setRefreshGoals,
         resetSelectedGoals,
     } = useGoalsStore();
 
@@ -79,6 +75,11 @@ const Savings = () => {
         setDropDownCategories(temCategories);
     }, [categories]);
 
+    // useFocusEffect(
+    //     useCallback(() => {
+    //         setState(initialGoalState)
+    //     }, []),
+    // )
 
 
     const onEditGoalPress = async () => {
@@ -134,6 +135,13 @@ const Savings = () => {
     }, []);
 
 
+    useEffect(() => {
+        if (!currentBottomSheet) {
+            setState(initialGoalState);
+        }
+    }, [currentBottomSheet]);
+
+
     // UI
     const bottomSheetDetails = React.useMemo(() => {
         let returnValue = {
@@ -141,8 +149,9 @@ const Savings = () => {
             content: <></>,
             contentHeight: scale(450),
             handleClose: () => {
-                resetSelectedGoals()
-                setCurrentBottomSheet('')
+                resetSelectedGoals();
+                setState(initialGoalState);
+                setCurrentBottomSheet('');
             },
         };
 

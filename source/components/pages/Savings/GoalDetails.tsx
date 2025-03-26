@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text, TouchableOpacity, StyleProp, ViewStyle } from 'react-native'
 import React, { useCallback, useState } from 'react'
 import { Content } from '../../common'
 import useSavingStyle from './useSavingStyle'
@@ -11,39 +11,68 @@ import { BillCategories } from '../Bills/AddBills'
 import { IGoalStateProps } from '../../../screens/Savings'
 import useSaveGoals from '../../../hooks/useSaveGoals'
 import { validateSaveGoalsDetails } from '../../../utils/validations'
-import { useFocusEffect } from '@react-navigation/native'
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native'
+import { useTheme } from '../../../hooks'
+import { IActiveGoals } from '../../../hooks/index.type'
+import { formatCurrency } from '../../../utils/formattedText'
+
+
+
+interface IGraphLine {
+    count: number,
+    height: number
+}
+// Graph Line 
+const GraphLine = ({
+    count = 25,
+    height
+}:IGraphLine) =>{
+    const { styles } = useSavingStyle()
+    return(
+        <>
+            {
+                new Array(count).fill(0).map((_,i)=>(
+                    <View key={i} style={[{height:scale(height)},styles.graphLineStyle]}/>
+                ))
+            }
+        </>
+    )
+}
 
 const GoalDetails = () => {
     const { styles } = useSavingStyle()
 
-
     const {
         currentBottomSheet,
         setCurrentBottomSheet,
-        editable,
-        selectedGoals,
         resetSelectedGoals,
+        setEditable
     } = useGoalsStore();
 
     
+    // state
     const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
     const [loading, setLoading] = useState<boolean>(false)
     const [refreshGoals, setRefreshGoals] = useState(false);
     const [state, setState] = useState<IGoalStateProps>(initialGoalState)
+    const route:RouteProp<{params:{data:IActiveGoals}}> = useRoute()
+    let { data } = route.params
     
+    // Hooks
     const { saveGoals } = useSaveGoals(state?.id)
 
-    // useFocusEffect(
-    //     useCallback(() => {
-    //         setState(initialGoalState)
-    //     }, [])
-    // )
-    
+    // Logics
+    const hightBasedOnProgress = useCallback(()=>(
+        (parseFloat("50%".replace("%",''))/100 || 0)*216
+    ),[route])
+
     const triggerRefreshGoals = useCallback(() => {
         setRefreshGoals(prev => !prev);
     }, []);
 
     const onEditGoalPress = async () => {
+        // setEditable(true)
+        // setState(initialGoalState)
         let { newState, valid} = validateSaveGoalsDetails(state)
         // console.log("New State ==>",newState)
         setState(newState)
@@ -106,7 +135,7 @@ const GoalDetails = () => {
 
                 <View style={styles.goalNameAndEditButtonContainer}>
                     <View style={styles.goalNameContainer}>
-                        <Text numberOfLines={2} style={styles.goalNameText}>Save $5000 for vacation by June</Text>
+                        <Text numberOfLines={2} style={styles.goalNameText}>{data.name}</Text>
                     </View>
 
                     <View style={styles.editButtonContainer}>
@@ -125,16 +154,35 @@ const GoalDetails = () => {
                 </View>
 
                 <Text style={styles.remainingText}>Remaining amount to be saved by June</Text>
-                <Text style={styles.remainingAmountText}>$ 1,440.0</Text>
+                <Text style={styles.remainingAmountText}>
+                    $ {formatCurrency(data.targetAmount - data.currentAmount)}
+                </Text>
 
                 {/* Chart */}
-                <View style={{marginTop:scale(15)}}>
+                <View style={{marginTop:scale(15),height:scale(251)}}>
                     <View style={styles.goalTextAmountContainer}>
                         <Text style={styles.goalAmountText}>GOAL AMOUNT</Text>
-                        <Text style={styles.goalAmount}>$5000</Text>
+                        <Text style={styles.goalAmount}>${formatCurrency(data.targetAmount)}</Text>
+                    </View>
+
+                    <View style={styles.graphContainer}>
+                        <View style={styles.savedAmountGraphContainer}>
+                            <View style={styles.savedTextAndAmountContainer}>
+                                <Text style={styles.savedText}>SAVED</Text>
+                                <Text style={styles.savedAmountText}>$ {data.currentAmount}</Text>
+                            </View>
+
+                            <View style={styles.savedAmountLiningContainer}>                               
+                                <GraphLine count={25} height={hightBasedOnProgress()} />
+                            </View>
+                        </View>
+
+
+                        <View style={styles.remainingAmountGraphContainer}>
+                            <GraphLine count={25} height={216}  />
+                        </View>
                     </View>
                 </View>
-
             </View>
         </Content>
     )
