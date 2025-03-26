@@ -16,7 +16,7 @@ import { validateSaveGoalsDetails } from '../utils/validations'
 import { useFocusEffect } from '@react-navigation/native'
 import GoalBottomSheet from '../components/common/GoalBottomSheet'
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories'
-import useGoalsStore from '../zustang/store/goalStore'
+import useGoalsStore, { initialGoalState } from '../zustang/store/goalStore'
 import { 
     GoalsCard,
     GoalsHistory
@@ -28,6 +28,7 @@ import useDeleteGoal from '../hooks/useDeleteGoal'
 import useGetGoalsHistory from '../hooks/useGetGoalsHistory'
 
 export interface IGoalStateProps {
+    id?:string,
     amount: { value: string, error: string, numericValue: number | string },
     category: { value: string, error: string },
     month: { value: string, error: string },
@@ -46,18 +47,25 @@ const Savings = () => {
 
     // Zustang States and Functions
     const {
-        state,
+        // state,
         currentBottomSheet,
         setCurrentBottomSheet,
         editable,
         selectedGoals,
-        refreshGoals,
-        setRefreshGoals,
-        resetSelectedGoals
+        setSelectedGoals,
+        // refreshGoals,
+        setEditable,
+        // setRefreshGoals,
+        resetSelectedGoals,
     } = useGoalsStore();
 
+    
     const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
     const [loading, setLoading] = useState<boolean>(false)
+    const [refreshGoals, setRefreshGoals] = useState(false);
+    const [state, setState] = useState<IGoalStateProps>(initialGoalState)
+    
+    const { saveGoals } = useSaveGoals(state?.id)
 
     // useEffect
     useEffect(() => {
@@ -72,16 +80,59 @@ const Savings = () => {
     }, [categories]);
 
 
-    const onDeleteGoalPress = async () =>{
-        let itemToDelete = selectedGoals
-        let { isDeletingInProgress } = await deleteGoal(itemToDelete?.id)
-        setRefreshGoals(isDeletingInProgress)
-        setTimeout(() => {
-           setRefreshGoals(false)
-           setCurrentBottomSheet('')
-        }, 4000);
 
+    const onEditGoalPress = async () => {
+        let { newState, valid} = validateSaveGoalsDetails(state)
+        setState(newState)
+        if(valid){
+            let goal = {
+                targetAmount: state.amount.numericValue,
+                category: state.category.value,
+                targetMonth: state.month.value,
+                targetYear: state.year.value,
+            }
+            await saveGoals(goal)
+            triggerRefreshGoals()
+            setCurrentBottomSheet('')
+        }
+    };
+
+    const onDeleteGoalPress = async () => {
+        try {
+            setLoading(true);
+            let { newState, valid} = validateSaveGoalsDetails(state)
+            setState(newState)
+            let { isDeletingInProgress } = await deleteGoal(selectedGoals?.id);
+            setLoading(isDeletingInProgress);
+            setCurrentBottomSheet('');
+            triggerRefreshGoals(); 
+        } catch (error) {
+            console.error("Failed to delete goal:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const onSaveGoals = async () =>{
+        let { newState, valid} = validateSaveGoalsDetails(state)
+        setState(newState)
+        if(valid){
+            let goal = {
+                targetAmount: state.amount.numericValue,
+                category: state.category.value,
+                targetMonth: state.month.value,
+                targetYear: state.year.value,
+            }
+            await saveGoals(goal)
+            triggerRefreshGoals()
+            setCurrentBottomSheet('')
+        }
     }
+
+    const triggerRefreshGoals = useCallback(() => {
+        setRefreshGoals(prev => !prev);
+    }, []);
+
 
     // UI
     const bottomSheetDetails = React.useMemo(() => {
@@ -99,13 +150,26 @@ const Savings = () => {
             case "AddGoal":
                 returnValue.text = "Let’s create your saving goal!";
                 returnValue.content = (
-                    <GoalBottomSheet dropDownCategories={dropDownCategories} />
+                    <GoalBottomSheet 
+                        // setLoading={setLoading}
+                        state={state}
+                        setState={setState}
+                        setRefreshGoals={setRefreshGoals} 
+                        dropDownCategories={dropDownCategories} 
+                        onSave={onSaveGoals}
+                    />
                 );
                 break;
             case "EditGoal":
                 returnValue.text = "Let’s edit your saving goal!";
                 returnValue.content = (
-                    <GoalBottomSheet dropDownCategories={dropDownCategories} />
+                    <GoalBottomSheet 
+                        state={state}
+                        setState={setState}
+                        setRefreshGoals={setRefreshGoals}  
+                        dropDownCategories={dropDownCategories} 
+                        onSave={onEditGoalPress}
+                    />
                 );
                 break;
             case "DeleteGoal":
@@ -114,7 +178,7 @@ const Savings = () => {
                     <>
                         <View style={styles.activeGoalsCardContainer}>
                             {
-                                refreshGoals ? (
+                                loading ? (
                                     <BillScreenSkeleton 
                                         card={1} 
                                         cardWidth={scale(SCREEN_WIDTH) - scale(80)} 
@@ -153,7 +217,7 @@ const Savings = () => {
                         </View>
                         <View style={styles.deleteBottomsheetButtonsContainer}>
                             {
-                                refreshGoals ? (
+                                loading ? (
                                     <BillScreenSkeleton 
                                         card={1} 
                                         cardWidth={scale(140)} 
@@ -201,7 +265,13 @@ const Savings = () => {
             headerText="Savings"
         >
             <View style={styles.container}>
-                <ActiveGoalSection isLoading={refreshGoals} />
+                {/* Active Goals Section */}
+                <ActiveGoalSection 
+                    refresh={refreshGoals}  
+                    isLoading={loading}
+                    state={state}
+                    setState={setState}
+                />
 
                 {/* Goals History */}
                 <GoalsHistory />

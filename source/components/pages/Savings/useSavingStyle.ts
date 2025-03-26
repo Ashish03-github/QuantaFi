@@ -26,7 +26,7 @@ const styleFn = (
     container:{
         width:SCREEN_WIDTH - scale(40),
         height: SCREEN_HEIGHT - scale(185),
-        ...Layout.alignItemsCenter
+        // ...Layout.alignItemsCenter
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,
@@ -301,5 +301,70 @@ const styleFn = (
         ...Fonts.sz16,
         ...Fonts.font600,
         color:Colors.white
+    },
+
+    // Goals Details Screen Styles
+    // goalsDetaileScreenContainer:{
+    //     width:SCREEN_WIDTH - scale(40),
+    //     height: SCREEN_HEIGHT - scale(185),
+    //     ...Layout.alignItemsCenter
+    // }
+    goalNameAndEditButtonContainer:{
+        ...Layout.fullWidth,
+        ...Layout.row,
+    },
+    goalNameContainer:{
+        flex:0.5,
+        ...Layout.justifyContentCenter
+    },
+    goalNameText:{
+        ...Fonts.sz20,
+        ...Fonts.font600,
+        color:Colors.white
+    },
+    editButtonContainer:{
+        flex:0.5,
+        ...Layout.alignItemsEnd
+    },
+    goalsDetailsEditButton:{
+        width:scale(60),
+        height:scale(36),
+        ...Layout.colCenter,
+        backgroundColor:Colors.primaryColor,
+        borderRadius:scale(40)
+    },
+    remainingText:{
+        marginTop:scale(15),
+        ...Fonts.sz13,
+        ...Fonts.font600,
+        color:Colors.white
+    },
+    remainingAmountText:{
+        ...Fonts.sz40,
+        ...Fonts.font300,
+        color:Colors.white
+    },
+
+
+    goalTextAmountContainer:{
+        ...Layout.fullWidth,
+        height:scale(30),
+        ...Layout.row,
+        ...Layout.justifyContentBetween,
+        ...Layout.alignItemsCenter,
+        alignItems:"center",
+        borderBottomWidth:1,
+        borderBottomColor:Colors['#BBBBBB']
+    },
+    goalAmountText:{
+        ...Fonts.sz13,
+        ...Fonts.font500,
+        color:Colors.white
+    },
+    goalAmount:{
+        ...Fonts.sz20,
+        ...Fonts.font500,
+        color:Colors.white
     }
+
 })

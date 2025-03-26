@@ -12,79 +12,56 @@ import useGoalsStore from '../../zustang/store/goalStore';
 import useSaveGoals from '../../hooks/useSaveGoals';
 import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
 import { useFocusEffect } from '@react-navigation/native';
+import useGetSavingGoalsCategories from '../../hooks/useGetSavingGoalsCategories';
+import { IGoalStateProps } from '../../screens/Savings';
 
 interface IGoalBottomSheet {
+    // dropDownCategories: BillCategories[];
+    onSave: () => void;
+    // setLoading:(status:boolean) => void;
+    state:IGoalStateProps,
     dropDownCategories: BillCategories[];
-    onSave?: (event: GestureResponderEvent) => void | undefined;
+    // setLoading: (status: boolean) => void;
+    setRefreshGoals: React.Dispatch<React.SetStateAction<boolean>>;
+    setState:React.Dispatch<React.SetStateAction<IGoalStateProps>>
 }
 
-const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => {
+const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ 
+    dropDownCategories,
+    onSave,
+    setState,
+    state
+}) => {
     const { styles } = useSavingStyle();
     const Months = React.useMemo(() => generateMonths(), []);
     const Years = React.useMemo(() => generateYears(), []);
 
     const {
-        setState,
         setPartialState,
-        state,
         editable,
         selectedGoals,
-        setPartialSelectedGoals,
-        setCurrentBottomSheet,
-        setRefreshGoals,
-        refreshGoals
     } = useGoalsStore();
 
-    // const [ loading, setLoading] = useState(false)
-    const { saveGoals, loading } = useSaveGoals(editable ? selectedGoals.id : undefined);
+    const { isSavingOrEditingInProgress } = useSaveGoals(editable ? selectedGoals.id : undefined);
     const data = editable ? selectedGoals : state;
 
-    const updateGoalField = (key: keyof typeof data, value: any) => {
-        if (editable) {
-            setPartialSelectedGoals({
-                [key]: { ...selectedGoals[key], ...value }
-            });
-        } else {
-            setPartialState({
-                [key]: { ...state[key], ...value }
-            });
-        }
-    };
 
     useFocusEffect(
-        useCallback(()=>{
-            setPartialState({
-                amount: { value: '0', error: '', numericValue: 0 },
-                category: { value: '', error: '' },
-                month: { value: '', error: '' },
-                year: { value: '', error: '' },
-            })
-        },[])
-    )
-
-    const onSaveGoals = async () => {
-        // setLoading(true)
-        const goalsData = {
-            targetAmount: data.amount.numericValue,
-            category: data.category.value,
-            targetYear: data.year.value,
-            targetMonth: data.month.value
-        };
-        let response  = await saveGoals(goalsData);
-        setCurrentBottomSheet('')
-        // console.log("response ===>",response)
-        if(response?.success ){
-            // setLoading(false)
-            setCurrentBottomSheet('');
-        }else{
-            // setLoading(false)
-            // setCurrentBottomSheet('');
-        }
-    };
+        useCallback(() => {
+            if (!editable) {
+                setPartialState({
+                    amount: { value: '0', error: '', numericValue: 0 },
+                    category: { value: '', error: '' },
+                    month: { value: '', error: '' },
+                    year: { value: '', error: '' },
+                });
+            }
+        }, [editable])
+    );
 
     return (
         <>
-            { !loading ? (
+            { !isSavingOrEditingInProgress ? (
                 <View style={styles.bottomSheetContainer}>
                     {/* Amount Section */}
                     <View style={styles.amountContainer}>
@@ -107,7 +84,14 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => 
                                 keyboardType="numeric"
                                 onChangeText={(text) => {
                                     const numericValue = unformatCurrency(text);
-                                    updateGoalField('amount', { value: text, numericValue, error: '' });
+                                    setState(preVal =>({
+                                        ...preVal,
+                                        amount:{
+                                            value:text,
+                                            numericValue:numericValue,
+                                            error:''
+                                        }
+                                    }))
                                 }}
                             />
                         </View>
@@ -120,6 +104,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => 
                             <Text style={styles.plusText}>+</Text>
                         </TouchableOpacity>
                     </View>
+
                     <Text style={styles.amountErrorText}>{data.amount.error}</Text>
 
                     {/* Category Dropdown */}
@@ -131,7 +116,13 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => 
                             error={data.category.error}
                             value={data.category.value}
                             onChange={item => {
-                                updateGoalField('category', { value: item.value, error: '' });
+                                setState(preVal =>({
+                                    ...preVal,
+                                    category:{
+                                        value:item.value,
+                                        error:''
+                                    }
+                                }))
                             }}
                             errorTextStyle={styles.dropdownErrorText}
                             selectedTextStyle={styles.dropdownCategoriesText}
@@ -155,12 +146,13 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => 
                                 error={data.month.error}
                                 value={data.month.value}
                                 onChange={item => {
-                                    updateGoalField('month', {
-                                        value: item.label,
-                                        numericValue: item.value,
-                                        year: item.year,
-                                        error: ''
-                                    });
+                                    setState(preVal =>({
+                                        ...preVal,
+                                        month:{
+                                            value:item.label,
+                                            error:''
+                                        }
+                                    }))
                                 }}
                                 errorTextStyle={styles.dropdownErrorText}
                                 dropDownStyle={{ width: scale(133), marginLeft: scale(-20) }}
@@ -176,7 +168,13 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => 
                                 error={data.year.error}
                                 value={data.year.value}
                                 onChange={item => {
-                                    updateGoalField('year', { value: item.value, error: '' });
+                                    setState(preVal =>({
+                                        ...preVal,
+                                        year:{
+                                            value:item.value,
+                                            error:''
+                                        }
+                                    }))
                                 }}
                                 errorTextStyle={styles.dropdownErrorText}
                                 dropDownStyle={{ width: scale(85), marginLeft: scale(-20) }}
@@ -192,7 +190,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ dropDownCategories }) => 
                     <Button
                         label="Save"
                         withGradient={false}
-                        onPress={onSaveGoals}
+                        onPress={onSave}
                         textStyle={styles.saveButtonTextStyle}
                         style={styles.saveButtonStyle}
                     />

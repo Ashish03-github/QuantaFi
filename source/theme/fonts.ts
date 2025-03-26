@@ -166,7 +166,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 19,
     },
     sz20: {
-      fontSize: scale(20),
+      fontSize: moderateScale(20),
     },
     sz21: {
       fontSize: 21,
@@ -178,7 +178,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 23,
     },
     sz24: {
-      fontSize: 24,
+      fontSize: moderateScale(24),
     },
     sz25: {
       fontSize: 25,
@@ -226,7 +226,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 39,
     },
     sz40: {
-      fontSize: scale(40),
+      fontSize: moderateScale(40),
     },
   });
 }

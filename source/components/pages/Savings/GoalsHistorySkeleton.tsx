@@ -16,7 +16,7 @@ const GoalsHistorySkeleton:React.FC = () => {
             <CustomizableSkeleton 
                 card={3} 
                 cardWidth={SCREEN_WIDTH-60} 
-                borderRadius={scale(10)}
+                borderRadius={scale(20)}
                 style={{marginTop:scale(14)}}
                 cardHeight={scale(45)}
             />

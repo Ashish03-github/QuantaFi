@@ -13,10 +13,14 @@ import { IGoalStateProps } from '../../../screens/Savings'
 import { useZustGoalStore } from '../../../zustang'
 import useGoalsStore from '../../../zustang/store/goalStore'
 import useDeleteGoal from '../../../hooks/useDeleteGoal'
+import { useNavigation } from '@react-navigation/native'
+import { DrawerNavigation } from '../../../navigation'
 
 interface IActiveGoalCardProps {
     item: IActiveGoals;
     isDeletable?: boolean;
+    state:IGoalStateProps,
+    setState:React.Dispatch<React.SetStateAction<IGoalStateProps>>
     // setEditable:React.Dispatch<React.SetStateAction<boolean>>;
     // setActiveBottomSheet: React.Dispatch<React.SetStateAction<"" | "AddGoals" | "EditGoals">>
     // setSelectedGoals:React.Dispatch<React.SetStateAction<IGoalStateProps>>
@@ -24,13 +28,15 @@ interface IActiveGoalCardProps {
 
 const GoalsCard: React.FC<IActiveGoalCardProps> = ({ 
     item,
-    isDeletable
+    isDeletable,
+    state,
+    setState
 }) => {
+
+    const navigation =  useNavigation<DrawerNavigation>()
     const { styles } = useSavingStyle()
     const { Colors } = useTheme()   
 
-    // hooks
-    const { deleteGoal, isDeletingInProgress } = useDeleteGoal()
     // const progressValue = parseFloat(item.percentage.replace('%', '')) / 100 || 0;
     const progressValue =  0;
     const { 
@@ -42,15 +48,15 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     } = useGoalsStore();
 
     const onEditGoalPress = () => {
-        let currentGoal = {
+        setState({
             amount: { value: formatCurrency(item.targetAmount), error: '', numericValue: item.targetAmount },
             category: { value: item?.category || "Entertainment", error: '' },
             month: { value: item?.targetMonth || "January", error: '' },
             year: { value: item?.targetYear || "2030", error: '' },
             id:item.id
-        }
-        setSelectedGoals(currentGoal);
-        setEditable(true);
+        })
+        // setSelectedGoals(currentGoal);
+        // setEditable(true);
         setCurrentBottomSheet('EditGoal');
     };
 
@@ -65,6 +71,10 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
         }
         setSelectedGoals(currentGoal);
     };
+
+    const onCardPress = () =>{
+        navigation.navigate("GoalDetails")
+    }
     
     
     return (
@@ -81,9 +91,9 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                     />
                 </View>
                 <View style={styles.goalsDetailsContainer}>
-                    <View style={styles.goalsMessageContainer}>
+                    <TouchableOpacity activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalsMessageContainer}>
                         <Text numberOfLines={1} style={styles.goalsMessageText}>{item.name}</Text>
-                    </View>
+                    </TouchableOpacity>
 
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>

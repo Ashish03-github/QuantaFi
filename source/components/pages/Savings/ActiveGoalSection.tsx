@@ -9,14 +9,21 @@ import { scale } from '../../../theme/scale'
 import { SCREEN_WIDTH } from '../../../theme/layout'
 import useGoalsStore from '../../../zustang/store/goalStore'
 import { CustomizableSkeleton } from '../../common'
+import { IGoalStateProps } from '../../../screens/Savings'
 
 interface IActiveGoalSection{
-    isLoading?:boolean
+    isLoading?:boolean,
+    refresh?:boolean,
+    state:IGoalStateProps,
+    setState:React.Dispatch<React.SetStateAction<IGoalStateProps>>
 }
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
    // Props 
-   isLoading
+   isLoading,
+   refresh,
+   state,
+   setState
 }) => {
     let { styles } = useSavingStyle()
     let { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
@@ -24,7 +31,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 
     useEffect(() => {
         getActiveGoals();
-    }, [refreshGoals,isLoading]);
+    }, [refresh,isLoading]);
 
 
     return (
@@ -46,7 +53,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
                         data={activeGoals}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(_,index)=>index.toString()}
-                        renderItem={({item})=>(<GoalsCard item={item} />)}
+                        renderItem={({item})=>(<GoalsCard state={state} setState={setState} item={item} />)}
                     />
                 ) : (<CustomizableSkeleton 
                         card={4} 
@@ -55,7 +62,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
                         cardHeight={72} 
                         style={{marginTop:scale(14)}}
                         />
-                    )
+                )
             }
 
         </View>

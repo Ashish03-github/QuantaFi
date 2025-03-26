@@ -30,15 +30,15 @@ const BottomTab = () => {
   const iconActiveStyle = Colors.backgroundColor;
 
   const savingsContainerColor =
-    route.name === 'Savings' || route.name === 'SavingDetails'
+    route.name === 'Savings' || route.name === 'GoalDetails'
       ? containerActiveStyle
       : styles.link;
   const savingsIconColor =
-    route.name === 'Savings' || route.name === 'SavingDetails'
+    route.name === 'Savings' || route.name === 'GoalDetails'
       ? iconActiveStyle
       : Colors.lightGrey;
   const savingsLinkTextStyle =
-    route.name === 'Savings' || route.name === 'SavingDetails'
+    route.name === 'Savings' || route.name === 'GoalDetails'
       ? linkActiveStyle
       : styles.linkText;
 

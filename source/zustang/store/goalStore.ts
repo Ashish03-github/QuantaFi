@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-const initialGoalState: IGoalStateProps = {
+export const initialGoalState: IGoalStateProps = {
     amount: { value: '0', error: '', numericValue: 0 },
     category: { value: '', error: '' },
     month: { value: '', error: '' },
