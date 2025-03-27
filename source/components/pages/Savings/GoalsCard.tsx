@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity } from 'react-native'
-import React, { useEffect } from 'react'
+import React from 'react'
 import useSavingStyle from './useSavingStyle'
 import CircularProgress from '../../common/CircleProgress'
 import { scale } from '../../../theme/scale'
@@ -9,16 +9,15 @@ import Edit from '../../../../assets/icons/Edit'
 import { IActiveGoals } from '../../../hooks/index.type'
 import { formatCurrency } from '../../../utils/formattedText'
 import { btnOpacity } from '../../../theme/variables'
-import { IGoalStateProps } from '../../../screens/Savings'
 import useGoalsStore from '../../../zustang/store/goalStore'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
 
 interface IActiveGoalCardProps {
-    item: IActiveGoals;
+    item: IActiveGoals['values'];
     isDeletable?: boolean;
-    state:IGoalStateProps,
-    setState:React.Dispatch<React.SetStateAction<IGoalStateProps>>
+    state:IActiveGoals,
+    setState:React.Dispatch<React.SetStateAction<IActiveGoals>>
     // setEditable:React.Dispatch<React.SetStateAction<boolean>>;
     // setActiveBottomSheet: React.Dispatch<React.SetStateAction<"" | "AddGoals" | "EditGoals">>
     // setSelectedGoals:React.Dispatch<React.SetStateAction<IGoalStateProps>>
@@ -38,34 +37,45 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     // const progressValue = parseFloat(item.percentage.replace('%', '')) / 100 || 0;
     const progressValue =  0;
     const { 
-        setEditable,
-        setDeletable,
         setCurrentBottomSheet, 
         setSelectedGoals, 
-        setRefreshGoals
     } = useGoalsStore();
 
     const onEditGoalPress = () => {
         setState({
-            amount: { value: formatCurrency(item.targetAmount), error: '', numericValue: item.targetAmount },
-            category: { value: item?.category || "Entertainment", error: '' },
-            month: { value: item?.targetMonth || "January", error: '' },
-            year: { value: item?.targetYear || "2030", error: '' },
-            id:item.id
+            values:{
+                id: item?.id,
+                name: item?.name,
+                targetAmount: formatCurrency(item.targetAmount),
+                currentAmount: item?.currentAmount,
+                percentage: item?.percentage || "0.00%",
+                targetMonth: item?.targetMonth || "January",
+                targetYear: item?.targetYear || "2030",
+                category: item?.category || "Entertainment"
+            },
+            errors:{
+                ...state.errors
+            }
         })
-        // setSelectedGoals(currentGoal);
-        // setEditable(true);
         setCurrentBottomSheet('EditGoal');
     };
 
     const onDeleteGoalPress = async () => {
         setCurrentBottomSheet('DeleteGoal')
         let currentGoal = {
-            amount: { value: formatCurrency(item.targetAmount), error: '', numericValue: item.targetAmount },
-            category: { value: item?.category || "Entertainment", error: '' },
-            month: { value: item?.targetMonth || "January", error: '' },
-            year: { value: item?.targetYear || "2030", error: '' },
-            id:item.id
+            values:{
+                id: item?.id,
+                name: item?.name,
+                targetAmount: formatCurrency(item.targetAmount),
+                currentAmount: '0',
+                percentage: item?.percentage || "0.00%",
+                targetMonth: item?.targetMonth || "January",
+                targetYear: item?.targetYear || "2030",
+                category: item?.category || "Entertainment"
+            },
+            errors:{
+                ...state.errors
+            }
         }
         setSelectedGoals(currentGoal);
     };
@@ -90,7 +100,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                 </View>
                 <View style={styles.goalsDetailsContainer}>
                     <TouchableOpacity activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalsMessageContainer}>
-                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item.name}</Text>
+                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item?.name}</Text>
                     </TouchableOpacity>
 
                     <View style={styles.priceEditAndDeleteContainer}>

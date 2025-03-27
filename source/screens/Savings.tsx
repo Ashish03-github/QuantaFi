@@ -22,16 +22,9 @@ import CircularProgress from '../components/common/CircleProgress'
 import { BillScreenSkeleton } from '../components/pages/Bills'
 import { SCREEN_WIDTH } from '../theme/layout'
 import useDeleteGoal from '../hooks/useDeleteGoal'
-import useGetGoalsHistory from '../hooks/useGetGoalsHistory'
-import { useFocusEffect } from '@react-navigation/native'
+import { IActiveGoals } from '../hooks/index.type'
 
-export interface IGoalStateProps {
-    id?:string,
-    amount: { value: string, error: string, numericValue: number | string },
-    category: { value: string, error: string },
-    month: { value: string, error: string },
-    year: { value: string, error: string },
-}
+
 const Savings = () => {
 
     // Styles
@@ -40,7 +33,6 @@ const Savings = () => {
 
     // Hooks
     const { categories } = useGetSavingGoalsCategories();
-    const { goalsHistory } = useGetGoalsHistory()
     const { deleteGoal } = useDeleteGoal()
 
     // Zustang States and Functions
@@ -49,9 +41,6 @@ const Savings = () => {
         setCurrentBottomSheet,
         editable,
         selectedGoals,
-        setSelectedGoals,
-        // refreshGoals,
-        setEditable,
         resetSelectedGoals,
     } = useGoalsStore();
 
@@ -59,9 +48,9 @@ const Savings = () => {
     const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
     const [loading, setLoading] = useState<boolean>(false)
     const [refreshGoals, setRefreshGoals] = useState(false);
-    const [state, setState] = useState<IGoalStateProps>(initialGoalState)
+    const [state, setState] = useState<IActiveGoals>(initialGoalState)
     
-    const { saveGoals } = useSaveGoals(state?.id)
+    const { saveGoals } = useSaveGoals(state?.values?.id)
 
     // useEffect
     useEffect(() => {
@@ -75,22 +64,40 @@ const Savings = () => {
         setDropDownCategories(temCategories);
     }, [categories]);
 
-    // useFocusEffect(
-    //     useCallback(() => {
-    //         setState(initialGoalState)
-    //     }, []),
-    // )
+    useEffect(() => {
+        if (!currentBottomSheet) {
+            setState(initialGoalState);
+        }
+    }, [currentBottomSheet]);
 
 
+
+    // Logics
     const onEditGoalPress = async () => {
         let { newState, valid} = validateSaveGoalsDetails(state)
         setState(newState)
         if(valid){
             let goal = {
-                targetAmount: state.amount.numericValue,
-                category: state.category.value,
-                targetMonth: state.month.value,
-                targetYear: state.year.value,
+                values:{
+                    id: '',
+                    name: '',
+                    percentage: '',
+                    currentAmount: '',
+                    targetAmount: state.values.targetAmount,
+                    category: state.values.category,
+                    targetMonth: state.values.targetMonth,
+                    targetYear: state.values.targetYear,
+                },
+                errors:{
+                    id: '',
+                    name: '',
+                    targetAmount: '0',
+                    currentAmount: '0',
+                    percentage: '',
+                    targetMonth: '',
+                    targetYear: '',
+                    category: ''
+                }
             }
             await saveGoals(goal)
             triggerRefreshGoals()
@@ -103,7 +110,7 @@ const Savings = () => {
             setLoading(true);
             let { newState, valid} = validateSaveGoalsDetails(state)
             setState(newState)
-            let { isDeletingInProgress } = await deleteGoal(selectedGoals?.id);
+            let { isDeletingInProgress } = await deleteGoal(selectedGoals?.values.id);
             setLoading(isDeletingInProgress);
             setCurrentBottomSheet('');
             triggerRefreshGoals(); 
@@ -115,14 +122,31 @@ const Savings = () => {
     };
 
     const onSaveGoals = async () =>{
+        console.log("Final Sate ===>",state)
         let { newState, valid} = validateSaveGoalsDetails(state)
         setState(newState)
         if(valid){
             let goal = {
-                targetAmount: state.amount.numericValue,
-                category: state.category.value,
-                targetMonth: state.month.value,
-                targetYear: state.year.value,
+                values:{
+                    id: '',
+                    name: '',
+                    percentage: '',
+                    currentAmount: '',
+                    targetAmount: state.values.targetAmount,
+                    category: state.values.category,
+                    targetMonth: state.values.targetMonth,
+                    targetYear: state.values.targetYear,
+                },
+                errors:{
+                    id: '',
+                    name: '',
+                    targetAmount: '0',
+                    currentAmount: '0',
+                    percentage: '',
+                    targetMonth: '',
+                    targetYear: '',
+                    category: ''
+                }
             }
             await saveGoals(goal)
             triggerRefreshGoals()
@@ -133,13 +157,6 @@ const Savings = () => {
     const triggerRefreshGoals = useCallback(() => {
         setRefreshGoals(prev => !prev);
     }, []);
-
-
-    useEffect(() => {
-        if (!currentBottomSheet) {
-            setState(initialGoalState);
-        }
-    }, [currentBottomSheet]);
 
 
     // UI
@@ -161,6 +178,7 @@ const Savings = () => {
                 returnValue.content = (
                     <GoalBottomSheet 
                         // setLoading={setLoading}
+                        type='Add'
                         state={state}
                         setState={setState}
                         setRefreshGoals={setRefreshGoals} 
@@ -173,6 +191,7 @@ const Savings = () => {
                 returnValue.text = "Let’s edit your saving goal!";
                 returnValue.content = (
                     <GoalBottomSheet 
+                        type='Edit'
                         state={state}
                         setState={setState}
                         setRefreshGoals={setRefreshGoals}  
@@ -215,7 +234,7 @@ const Savings = () => {
                                                 <View style={styles.goalPriceContainer}>
                                                     <Text style={styles.regularAmountText}>
                                                         ${formatCurrency(0)}
-                                                        <Text style={styles.goalsMessageText}>/${formatCurrency(selectedGoals?.amount.numericValue)}</Text>
+                                                        <Text style={styles.goalsMessageText}>/${formatCurrency(selectedGoals?.values.currentAmount)}</Text>
                                                     </Text>
                                                 </View>
                                             </View>

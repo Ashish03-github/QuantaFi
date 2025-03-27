@@ -1,21 +1,20 @@
-import { View, Text, TouchableOpacity, FlatList, GestureResponderEvent } from 'react-native'
+import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 import React, { useEffect } from 'react'
 import useSavingStyle from './useSavingStyle'
 import { btnOpacity } from '../../../theme/variables'
 import { useGetActiveGoals } from '../../../hooks'
 import GoalsCard from './GoalsCard'
-import { BillScreenSkeleton } from '../Bills'
 import { scale } from '../../../theme/scale'
 import { SCREEN_WIDTH } from '../../../theme/layout'
 import useGoalsStore from '../../../zustang/store/goalStore'
 import { CustomizableSkeleton } from '../../common'
-import { IGoalStateProps } from '../../../screens/Savings'
+import { IActiveGoals } from '../../../hooks/index.type'
 
 interface IActiveGoalSection{
     isLoading?:boolean,
     refresh?:boolean,
-    state:IGoalStateProps,
-    setState:React.Dispatch<React.SetStateAction<IGoalStateProps>>
+    state:IActiveGoals,
+    setState:React.Dispatch<React.SetStateAction<IActiveGoals>>
 }
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({

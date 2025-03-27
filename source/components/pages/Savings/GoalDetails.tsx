@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity, StyleProp, ViewStyle } from 'react-native'
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Content } from '../../common'
 import useSavingStyle from './useSavingStyle'
 import { EditIcon } from '../../../../assets/icons'
@@ -8,13 +8,12 @@ import { btnOpacity } from '../../../theme/variables'
 import GoalBottomSheet from '../../common/GoalBottomSheet'
 import useGoalsStore, { initialGoalState } from '../../../zustang/store/goalStore'
 import { BillCategories } from '../Bills/AddBills'
-import { IGoalStateProps } from '../../../screens/Savings'
 import useSaveGoals from '../../../hooks/useSaveGoals'
 import { validateSaveGoalsDetails } from '../../../utils/validations'
-import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native'
-import { useTheme } from '../../../hooks'
+import { RouteProp, useRoute } from '@react-navigation/native'
 import { IActiveGoals } from '../../../hooks/index.type'
 import { formatCurrency } from '../../../utils/formattedText'
+import { SCREEN_HEIGHT } from '../../../theme/layout'
 
 
 
@@ -51,15 +50,35 @@ const GoalDetails = () => {
 
     
     // state
-    const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
-    const [loading, setLoading] = useState<boolean>(false)
+    const [dropDownCategories] = useState<BillCategories[]>([]);
     const [refreshGoals, setRefreshGoals] = useState(false);
-    const [state, setState] = useState<IGoalStateProps>(initialGoalState)
+    const [state, setState] = useState<IActiveGoals>(initialGoalState)
     const route:RouteProp<{params:{data:IActiveGoals}}> = useRoute()
-    let { data } = route.params
+    let { data }:{data:IActiveGoals} = route.params
     
     // Hooks
-    const { saveGoals } = useSaveGoals(state?.id)
+    const { saveGoals } = useSaveGoals(state?.values.id)
+
+
+    // useEffect
+    useEffect(()=>{
+        let selectedGoalData = {
+            values:{
+                id: data.id,
+                name: data.name,
+                targetAmount: data.targetAmount,
+                currentAmount: data.currentAmount,
+                percentage: data.percentage,
+                targetMonth: data.targetMonth,
+                targetYear: data.targetYear,
+                category: data.category
+            },
+            errors:{
+                ...state.errors
+            }
+        }
+        setState(selectedGoalData)
+    },[data])
 
     // Logics
     const hightBasedOnProgress = useCallback(()=>(
@@ -71,17 +90,23 @@ const GoalDetails = () => {
     }, []);
 
     const onEditGoalPress = async () => {
-        // setEditable(true)
-        // setState(initialGoalState)
         let { newState, valid} = validateSaveGoalsDetails(state)
-        // console.log("New State ==>",newState)
         setState(newState)
         if(valid){
             let goal = {
-                targetAmount: state.amount.numericValue,
-                category: state.category.value,
-                targetMonth: state.month.value,
-                targetYear: state.year.value,
+                values:{
+                    id: '',
+                    name: '',
+                    percentage: '',
+                    currentAmount: '',
+                    targetAmount: data?.values.targetAmount,
+                    category:data?.values.category,
+                    targetMonth:data?.values.targetMonth,
+                    targetYear:data?.values.targetYear,
+                },
+                errors:{
+                    ...data.errors
+                }
             }
             await saveGoals(goal)
             triggerRefreshGoals()
@@ -93,7 +118,7 @@ const GoalDetails = () => {
         let returnValue = {
             text: '',
             content: <></>,
-            contentHeight: scale(450),
+            contentHeight: scale(SCREEN_HEIGHT*0.53),
             handleClose: () => {
                 resetSelectedGoals()
                 setCurrentBottomSheet('')
@@ -102,10 +127,11 @@ const GoalDetails = () => {
 
         switch (currentBottomSheet) {
             case "EditGoal":
-                returnValue.text = "Let’s edit your saving goal!";
+                returnValue.text = "Let’s edit your saving goal details!";
                 returnValue.content = (
                     <GoalBottomSheet 
                         state={state}
+                        type="Edit Goal Details"
                         setState={setState}
                         setRefreshGoals={setRefreshGoals}  
                         dropDownCategories={dropDownCategories} 
@@ -113,14 +139,12 @@ const GoalDetails = () => {
                     />
                 );
                 break;
-            
             default:
                 break;
         }
 
         return returnValue;
-    }, [currentBottomSheet]);
-    
+    }, [currentBottomSheet,state]);    
 
     return (
         <Content
@@ -135,7 +159,7 @@ const GoalDetails = () => {
 
                 <View style={styles.goalNameAndEditButtonContainer}>
                     <View style={styles.goalNameContainer}>
-                        <Text numberOfLines={2} style={styles.goalNameText}>{data.name}</Text>
+                        <Text numberOfLines={2} style={styles.goalNameText}>{state.values?.name}</Text>
                     </View>
 
                     <View style={styles.editButtonContainer}>
@@ -143,7 +167,6 @@ const GoalDetails = () => {
                             activeOpacity={btnOpacity} 
                             style={styles.goalsDetailsEditButton}
                             onPress={()=>{
-                                setState(initialGoalState)
                                 setCurrentBottomSheet("EditGoal")
                             }}
                         >
@@ -155,7 +178,7 @@ const GoalDetails = () => {
 
                 <Text style={styles.remainingText}>Remaining amount to be saved by June</Text>
                 <Text style={styles.remainingAmountText}>
-                    $ {formatCurrency(data.targetAmount - data.currentAmount)}
+                    $ {formatCurrency(parseFloat(data.targetAmount) - parseFloat(data.currentAmount))}
                 </Text>
 
                 {/* Chart */}

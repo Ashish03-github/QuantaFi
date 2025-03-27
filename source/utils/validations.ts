@@ -1,4 +1,5 @@
 import moment from "moment";
+import { IActiveGoals } from "../hooks/index.type";
 
 export const validateOnlyChacters = (name: string) => {
   const re = /^[a-zA-Z \s]+$/;
@@ -155,55 +156,65 @@ export const validateForm = (state: any) => {
 };
 
 
-export const validateSaveGoalsDetails = (state: any) => {
+export const validateSaveGoalsDetails = (state: IActiveGoals) => {
   let valid = true;
   const newState = { ...state };
 
-  // Amount
-  if (!state.amount.value ||  state.amount.value === "0") {
-      newState.amount.error = 'Amount should be greater then 0';
-      valid = false;
+  // Reset errors
+  newState.errors = { ...state.errors };
+
+  // Target Amount
+  if (!state.values.targetAmount || state.values.targetAmount === "0") {
+    newState.errors.targetAmount = "Goal Amount should be greater than 0";
+    valid = false;
   } else {
-      newState.amount.error = '';
+    newState.errors.targetAmount = "";
+  }
+
+  // Target Amount
+  if (!state.values.currentAmount || state.values.currentAmount === "0") {
+    newState.errors.currentAmount = "Saved Amount should be greater than 0";
+    valid = false;
+  } else {
+    newState.errors.currentAmount = "";
   }
 
   // Category
-  if (!state.category.value) {
-      newState.category.error = 'Category is required';
-      valid = false;
+  if (!state.values.category) {
+    newState.errors.category = "Category is required";
+    valid = false;
   } else {
-      newState.category.error = '';
+    newState.errors.category = "";
   }
 
   // Month
-  if (!state.month.value) {
-      newState.month.error = 'Month is required';
-      valid = false;
+  if (!state.values.targetMonth) {
+    newState.errors.targetMonth = "Month is required";
+    valid = false;
   } else {
-      newState.month.error = '';
+    newState.errors.targetMonth = "";
   }
 
   // Year
-  if (!state.year.value) {
-      newState.year.error = 'Year is required';
-      valid = false;
+  if (!state.values.targetYear) {
+    newState.errors.targetYear = "Year is required";
+    valid = false;
   } else {
-      newState.year.error = '';
+    newState.errors.targetYear = "";
   }
 
   // Date Logic (month + year cannot be in the past)
-  if (state.month.value && state.year.value) {
-      const selectedDate = moment(`${state.year.value}-${state.month.value}-01`);
-      const now = moment().startOf('month');
-      if (selectedDate.isBefore(now)) {
-          newState.month.error = 'Cannot select past month';
-          newState.year.error = 'Cannot select past year';
-          valid = false;
-      } else {
-          // If month & year are valid, clear errors
-          newState.month.error = '';
-          newState.year.error = '';
-      }
+  if (state.values.targetMonth && state.values.targetYear) {
+    const selectedDate = moment(`${state.values.targetYear}-${state.values.targetMonth}-01`);
+    const now = moment().startOf("month");
+    if (selectedDate.isBefore(now)) {
+      newState.errors.targetMonth = "Cannot select past month";
+      newState.errors.targetYear = "Cannot select past year";
+      valid = false;
+    } else {
+      newState.errors.targetMonth = "";
+      newState.errors.targetYear = "";
+    }
   }
 
   return { valid, newState };

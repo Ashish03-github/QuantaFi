@@ -240,15 +240,26 @@ export interface IPastBillsRes {
 //   "targetYear": string
 // }
 export interface IActiveGoals{
-  "id"?: string,
-  "name"?: string,
-  "targetAmount": number | string,
-  "currentAmount": number,
-  "percentage": string,
-  category?: string,
-  targetMonth?: string,
-  targetYear?:string
-
+  values:{
+    "id"?: string,
+    "name"?: string,
+    "targetAmount": string,
+    "currentAmount": string,
+    "percentage"?: string,
+    category: string,
+    targetMonth?: string,
+    targetYear?:string
+  },
+  errors:{
+    "id"?: string,
+    "name"?: string,
+    "targetAmount"?: string,
+    "currentAmount"?: string,
+    "percentage"?: string,
+    category?: string,
+    targetMonth?: string,
+    targetYear?:string
+  }
 }
 
 export interface IActiveGoalsRes{

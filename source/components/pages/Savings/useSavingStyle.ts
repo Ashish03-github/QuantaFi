@@ -399,6 +399,13 @@ const styleFn = (
         ...Fonts.sz20,
         ...Fonts.font500,
         color:Colors.white
+    }, 
+
+    // Edit Goals Details Sheet
+    editGoalsDetailsSheetInputContainer:{
+        marginTop:scale(16),
+        ...Layout.alignItemSelfCenter,
+        backgroundColor:Colors.backgroundColorLight,   
     }
 
 })

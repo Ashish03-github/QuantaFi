@@ -1,24 +1,32 @@
 import { create } from 'zustand';
+import { IActiveGoals } from '../../hooks/index.type';
 
-export const initialGoalState: IGoalStateProps = {
-    amount: { value: '0', error: '', numericValue: 0 },
-    category: { value: '', error: '' },
-    month: { value: '', error: '' },
-    year: { value: '', error: '' },
-};
-
-interface IGoalStateProps {
-    id?: string;
-    amount: { value: string, error: string, numericValue: number | string },
-    category: { value: string, error: string },
-    month: { value: string, error: string },
-    year: { value: string, error: string },
-}
-
+export const initialGoalState:IActiveGoals ={
+    values:{
+        id: '',
+        name: '',
+        targetAmount: '0',
+        currentAmount: '0',
+        percentage: '',
+        targetMonth: '',
+        targetYear: '',
+        category: ''
+    },
+    errors:{
+        id: '',
+        name: '',
+        targetAmount: '',
+        currentAmount: '',
+        percentage: '',
+        targetMonth: '',
+        targetYear: '',
+        category: ''
+    }
+} 
 interface GoalStore {
-    state: IGoalStateProps;
-    setState: (updater: (prev: IGoalStateProps) => IGoalStateProps) => void;
-    setPartialState: (partial: Partial<IGoalStateProps>) => void;
+    state: IActiveGoals["values"];
+    setState: (updater: (prev: IActiveGoals["values"]) => IActiveGoals["values"]) => void;
+    setPartialState: (partial: Partial<IActiveGoals["values"]>) => void;
 
     currentBottomSheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal';
     setCurrentBottomSheet: (sheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal') => void;
@@ -33,15 +41,15 @@ interface GoalStore {
     deletable: boolean;
     setDeletable: (deletable: boolean) => void;
 
-    selectedGoals: IGoalStateProps;
-    setSelectedGoals: (goal: IGoalStateProps) => void;
-    setPartialSelectedGoals: (partial: Partial<IGoalStateProps>) => void;
+    selectedGoals: IActiveGoals;
+    setSelectedGoals: (goal: IActiveGoals) => void;
+    setPartialSelectedGoals: (partial: Partial<IActiveGoals>) => void;
 
     resetSelectedGoals: () => void;
 }
 
 const useGoalsStore = create<GoalStore>((set) => ({
-    state: initialGoalState,
+    state: initialGoalState["values"],
     setState: (updater) => set((s) => ({
         state: updater(s.state)
     })),

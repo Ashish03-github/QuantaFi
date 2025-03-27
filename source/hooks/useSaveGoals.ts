@@ -1,13 +1,7 @@
 import useApi from './useApi';
-import { IActiveGoalsRes, ISaveGoalsRes } from './index.type';
+import { IActiveGoalsRes, ISaveGoalsRes, IActiveGoals } from './index.type';
 import useToast from './useToast';
 
-interface IGoalsData {
-    targetAmount: string | number;
-    targetMonth: string;
-    targetYear: string;
-    category: string;
-}
 
 const useSaveGoals = (id?: string) => {
     const { loading:isSavingOrEditingInProgress, makeApiCall } = useApi({
@@ -17,9 +11,8 @@ const useSaveGoals = (id?: string) => {
 
     const { showToast } = useToast();
 
-    const saveGoals = async (data: IGoalsData) => {
-        console.log("id ==>",id)
-        const { response, error } = await makeApiCall<IGoalsData, ISaveGoalsRes>(data);
+    const saveGoals = async (data: IActiveGoals) => {
+        const { response, error } = await makeApiCall<IActiveGoals["values"], ISaveGoalsRes>(data.values);
 
         if (response?.success) {
             if (id) {
