@@ -28,6 +28,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
     let { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
     const { refreshGoals, editable,setCurrentBottomSheet } = useGoalsStore();
 
+    // Fetching Active Goals
     useEffect(() => {
         getActiveGoals();
     }, [refresh,isLoading]);
@@ -52,7 +53,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
                         data={activeGoals}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(_,index)=>index.toString()}
-                        renderItem={({item})=>(<GoalsCard state={state} setState={setState} item={item} />)}
+                        renderItem={({item}:{item:IActiveGoals})=>(<GoalsCard state={state} setState={setState} item={item} />)}
                     />
                 ) : (<CustomizableSkeleton 
                         card={4} 

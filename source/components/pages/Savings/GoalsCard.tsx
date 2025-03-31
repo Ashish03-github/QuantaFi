@@ -12,15 +12,13 @@ import { btnOpacity } from '../../../theme/variables'
 import useGoalsStore from '../../../zustang/store/goalStore'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
+import { current } from '@reduxjs/toolkit'
 
 interface IActiveGoalCardProps {
     item: IActiveGoals['values'];
     isDeletable?: boolean;
     state:IActiveGoals,
     setState:React.Dispatch<React.SetStateAction<IActiveGoals>>
-    // setEditable:React.Dispatch<React.SetStateAction<boolean>>;
-    // setActiveBottomSheet: React.Dispatch<React.SetStateAction<"" | "AddGoals" | "EditGoals">>
-    // setSelectedGoals:React.Dispatch<React.SetStateAction<IGoalStateProps>>
 }
 
 const GoalsCard: React.FC<IActiveGoalCardProps> = ({ 
@@ -34,19 +32,19 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     const { styles } = useSavingStyle()
     const { Colors } = useTheme()   
 
-    // const progressValue = parseFloat(item.percentage.replace('%', '')) / 100 || 0;
-    const progressValue =  0;
+    const progressValue = parseFloat(item?.percentage.replace('%', '')) / 100 || 0;
     const { 
         setCurrentBottomSheet, 
         setSelectedGoals, 
     } = useGoalsStore();
 
     const onEditGoalPress = () => {
+        setCurrentBottomSheet('EditGoal');
         setState({
             values:{
-                id: item?.id,
+                _id: item?._id,
                 name: item?.name,
-                targetAmount: formatCurrency(item.targetAmount),
+                targetAmount: formatCurrency(item?.targetAmount),
                 currentAmount: item?.currentAmount,
                 percentage: item?.percentage || "0.00%",
                 targetMonth: item?.targetMonth || "January",
@@ -57,17 +55,16 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                 ...state.errors
             }
         })
-        setCurrentBottomSheet('EditGoal');
     };
 
     const onDeleteGoalPress = async () => {
         setCurrentBottomSheet('DeleteGoal')
         let currentGoal = {
             values:{
-                id: item?.id,
+                _id: item?._id,
                 name: item?.name,
-                targetAmount: formatCurrency(item.targetAmount),
-                currentAmount: '0',
+                targetAmount: formatCurrency(item?.targetAmount),
+                currentAmount: item?.currentAmount,
                 percentage: item?.percentage || "0.00%",
                 targetMonth: item?.targetMonth || "January",
                 targetYear: item?.targetYear || "2030",
@@ -77,11 +74,12 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                 ...state.errors
             }
         }
+        setState(currentGoal)
         setSelectedGoals(currentGoal);
     };
 
     const onCardPress = () =>{
-        navigation.navigate("GoalDetails",{data:item})
+        navigation.navigate("GoalDetails",{id:item._id})
     }
     
     
@@ -100,14 +98,14 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                 </View>
                 <View style={styles.goalsDetailsContainer}>
                     <TouchableOpacity activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalsMessageContainer}>
-                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item?.name}</Text>
+                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item?.name || "Abc"}</Text>
                     </TouchableOpacity>
 
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>
                             <Text style={styles.regularAmountText}>
-                                ${formatCurrency(item.currentAmount)}
-                                <Text style={styles.goalsMessageText}>/${formatCurrency(item.targetAmount)}</Text>
+                                ${formatCurrency(item?.currentAmount || 0)}
+                                <Text style={styles.goalsMessageText}>/${formatCurrency(item?.targetAmount || 0)}</Text>
                             </Text>
                         </View>
                         <View style={styles.editAndDeleteContainer}>

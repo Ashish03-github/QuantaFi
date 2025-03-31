@@ -56,7 +56,7 @@ export type RootDrawerParamList = {
   Bills?: undefined;
   AddBill: {data?: IBills};
   Savings:undefined;
-  GoalDetails:{ data?: IActiveGoals };
+  GoalDetails:{ id?: string };
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;

@@ -50,7 +50,8 @@ const Savings = () => {
     const [refreshGoals, setRefreshGoals] = useState(false);
     const [state, setState] = useState<IActiveGoals>(initialGoalState)
     
-    const { saveGoals } = useSaveGoals(state?.values?.id)
+    // hooks
+    const { saveGoals } = useSaveGoals(state?.values?._id)
 
     // useEffect
     useEffect(() => {
@@ -76,89 +77,97 @@ const Savings = () => {
     const onEditGoalPress = async () => {
         let { newState, valid} = validateSaveGoalsDetails(state)
         setState(newState)
-        if(valid){
-            let goal = {
-                values:{
-                    id: '',
-                    name: '',
-                    percentage: '',
-                    currentAmount: '',
-                    targetAmount: state.values.targetAmount,
-                    category: state.values.category,
-                    targetMonth: state.values.targetMonth,
-                    targetYear: state.values.targetYear,
-                },
-                errors:{
-                    id: '',
-                    name: '',
-                    targetAmount: '0',
-                    currentAmount: '0',
-                    percentage: '',
-                    targetMonth: '',
-                    targetYear: '',
-                    category: ''
+        try {
+            setLoading(true)
+            if(valid){
+                let goal = {
+                    values:{
+                        id: '',
+                        name: '',
+                        percentage: '',
+                        currentAmount: '',
+                        targetAmount: state.values.targetAmount,
+                        category: state.values.category,
+                        targetMonth: state.values.targetMonth,
+                        targetYear: state.values.targetYear,
+                    },
+                    errors:{
+                        id: '',
+                        name: '',
+                        targetAmount: '0',
+                        currentAmount: '0',
+                        percentage: '',
+                        targetMonth: '',
+                        targetYear: '',
+                        category: ''
+                    }
                 }
+                await saveGoals(goal)
             }
-            await saveGoals(goal)
-            triggerRefreshGoals()
+        } catch (error) {
+            console.log("Failed to edit goal",error)
+        } finally{
+            setLoading(false)
             setCurrentBottomSheet('')
         }
+        
     };
 
     const onDeleteGoalPress = async () => {
         try {
             setLoading(true);
-            let { newState, valid} = validateSaveGoalsDetails(state)
+            let { newState } = validateSaveGoalsDetails(state)
             setState(newState)
-            let { isDeletingInProgress } = await deleteGoal(selectedGoals?.values.id);
-            setLoading(isDeletingInProgress);
+            await deleteGoal(selectedGoals?.values._id);
             setCurrentBottomSheet('');
-            triggerRefreshGoals(); 
         } catch (error) {
             console.error("Failed to delete goal:", error);
         } finally {
             setLoading(false);
+            setCurrentBottomSheet('');
         }
     };
 
     const onSaveGoals = async () =>{
-        console.log("Final Sate ===>",state)
         let { newState, valid} = validateSaveGoalsDetails(state)
+        console.log("New state ==>",newState)
         setState(newState)
-        if(valid){
-            let goal = {
-                values:{
-                    id: '',
-                    name: '',
-                    percentage: '',
-                    currentAmount: '',
-                    targetAmount: state.values.targetAmount,
-                    category: state.values.category,
-                    targetMonth: state.values.targetMonth,
-                    targetYear: state.values.targetYear,
-                },
-                errors:{
-                    id: '',
-                    name: '',
-                    targetAmount: '0',
-                    currentAmount: '0',
-                    percentage: '',
-                    targetMonth: '',
-                    targetYear: '',
-                    category: ''
+        try {
+            setLoading(true)
+            if(valid){
+                let goal = {
+                    values:{
+                        id: '',
+                        name: '',
+                        percentage: '',
+                        currentAmount: '',
+                        targetAmount: state.values.targetAmount,
+                        category: state.values.category,
+                        targetMonth: state.values.targetMonth,
+                        targetYear: state.values.targetYear,
+                    },
+                    errors:{
+                        id: '',
+                        name: '',
+                        targetAmount: '0',
+                        currentAmount: '0',
+                        percentage: '',
+                        targetMonth: '',
+                        targetYear: '',
+                        category: ''
+                    }
                 }
+                await saveGoals(goal)
             }
-            await saveGoals(goal)
-            triggerRefreshGoals()
+        } catch (error) {
+            console.log("Failed to save goals",error)
+        } finally {
+            setLoading(false)
             setCurrentBottomSheet('')
         }
+        
     }
-
-    const triggerRefreshGoals = useCallback(() => {
-        setRefreshGoals(prev => !prev);
-    }, []);
-
-
+    
     // UI
     const bottomSheetDetails = React.useMemo(() => {
         let returnValue = {
@@ -177,13 +186,12 @@ const Savings = () => {
                 returnValue.text = "Let’s create your saving goal!";
                 returnValue.content = (
                     <GoalBottomSheet 
-                        // setLoading={setLoading}
                         type='Add'
+                        isLoading={loading}
                         state={state}
                         setState={setState}
-                        setRefreshGoals={setRefreshGoals} 
                         dropDownCategories={dropDownCategories} 
-                        onSave={onSaveGoals}
+                        onPress={onSaveGoals}
                     />
                 );
                 break;
@@ -194,83 +202,22 @@ const Savings = () => {
                         type='Edit'
                         state={state}
                         setState={setState}
-                        setRefreshGoals={setRefreshGoals}  
-                        dropDownCategories={dropDownCategories} 
-                        onSave={onEditGoalPress}
+                        dropDownCategories={dropDownCategories}
+                        onPress={onEditGoalPress}
                     />
                 );
                 break;
             case "DeleteGoal":
                 returnValue.text = "Are you sure to delete this saving goal?";
                 returnValue.content = (
-                    <>
-                        <View style={styles.activeGoalsCardContainer}>
-                            {
-                                loading ? (
-                                    <BillScreenSkeleton 
-                                        card={1} 
-                                        cardWidth={scale(SCREEN_WIDTH) - scale(80)} 
-                                        cardHeight={scale(72)} 
-                                        style={{marginTop:0,borderRadius:scale(20)}}
-                                    />
-                                ) :(
-                                    <View style={styles.goalCardContainer}>
-                                        <View style={styles.circularGraphContainer}>
-                                            <CircularProgress
-                                                size={50}
-                                                strokeWidth={scale(8)}
-                                                progress={0}
-                                                duration={700}
-                                                color={Colors.primaryColor}
-                                                bgColor={Colors.grey}
-                                            />
-                                        </View>
-                                        <View style={styles.goalsDetailsContainer}>
-                                            <View style={styles.goalsMessageContainer}>
-                                                <Text numberOfLines={1} style={styles.goalsMessageText}>{"Selected Goal Name"}</Text>
-                                            </View>
-
-                                            <View style={styles.priceEditAndDeleteContainer}>
-                                                <View style={styles.goalPriceContainer}>
-                                                    <Text style={styles.regularAmountText}>
-                                                        ${formatCurrency(0)}
-                                                        <Text style={styles.goalsMessageText}>/${formatCurrency(selectedGoals?.values.currentAmount)}</Text>
-                                                    </Text>
-                                                </View>
-                                            </View>
-                                        </View>
-                                    </View>
-                                )
-                            }
-                        </View>
-                        <View style={styles.deleteBottomsheetButtonsContainer}>
-                            {
-                                loading ? (
-                                    <BillScreenSkeleton 
-                                        card={1} 
-                                        cardWidth={scale(140)} 
-                                        cardHeight={scale(50)}
-                                        style={{marginTop:0}}
-                                    />
-                                ) : (
-                                    <>
-                                        <Button 
-                                            label='Yes, delete'
-                                            withGradient={false}
-                                            onPress={onDeleteGoalPress}
-                                            textStyle={{color:Colors.backgroundColor}}
-                                            style={styles.cancelConfirmationButton}
-                                        />
-
-                                        <TouchableOpacity style={{alignSelf:"center"}} onPress={()=>setCurrentBottomSheet('')} activeOpacity={btnOpacity}>
-                                            <Text style={styles.cancelDeleteText}>Cancel</Text>
-                                        </TouchableOpacity>
-                                    </>
-
-                                )
-                            }
-                        </View>
-                    </>
+                    <GoalBottomSheet
+                        type='Delete'
+                        state={state}
+                        isLoading={loading}
+                        setState={setState}
+                        onPress={onDeleteGoalPress}
+                        dropDownCategories={[]}
+                    />
                 );
                 returnValue.contentHeight = scale(260)
                 break;
@@ -280,7 +227,7 @@ const Savings = () => {
         }
 
         return returnValue;
-    }, [currentBottomSheet, editable, selectedGoals, state, dropDownCategories,loading,refreshGoals]);
+    }, [currentBottomSheet, selectedGoals, state, dropDownCategories,loading,refreshGoals]);
     
 
     return (
@@ -302,7 +249,7 @@ const Savings = () => {
                 />
 
                 {/* Goals History */}
-                <GoalsHistory />
+                <GoalsHistory isLoading={loading} />
             </View>
         </Content>
     )

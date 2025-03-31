@@ -9,14 +9,19 @@ import {GoalsHistorySkeleton} from './index'
 import useGetGoalsHistory from '../../../hooks/useGetGoalsHistory'
 import { formatCurrency } from '../../../utils/formattedText'
 
-const GoalsHistory:React.FC = () => {
+interface IGoalsHistory{
+    isLoading: boolean
+}
+const GoalsHistory:React.FC<IGoalsHistory> = ({
+    isLoading
+}) => {
     const { styles } = useSavingStyle()
     const [ status, setStatus] = useState(filterHistoryDropdown[1].value)
     const { goalsHistory, isGoalsHistoryLoading, getGoalsHistory } = useGetGoalsHistory(status)
 
     useEffect(()=>{
         getGoalsHistory()
-    },[status])
+    },[status,isLoading])
 
     return (
         <>

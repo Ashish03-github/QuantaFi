@@ -15,13 +15,7 @@ const useSaveGoals = (id?: string) => {
         const { response, error } = await makeApiCall<IActiveGoals["values"], ISaveGoalsRes>(data.values);
 
         if (response?.success) {
-            if (id) {
-                console.log("Success Toast for Edit:", response);
-                showToast('success', `${response.goal.name}`);
-            } else {
-                // console.log("Success Toast for New Goal:", response.message);
-                showToast('success', response.message);
-            }
+            showToast('success', response.message);
             return response;
         }
 

@@ -232,26 +232,19 @@ export interface IPastBillsRes {
 }
 
 // Saving Screen Props
-
-// export interface IGoalsData{
-//   "targetAmount": string | number,
-//   "category": string,
-//   "targetMonth": string,
-//   "targetYear": string
-// }
 export interface IActiveGoals{
   values:{
-    "id"?: string,
+    "_id"?: string,
     "name"?: string,
     "targetAmount": string,
     "currentAmount": string,
-    "percentage"?: string,
+    "percentage": string,
     category: string,
     targetMonth?: string,
     targetYear?:string
   },
   errors:{
-    "id"?: string,
+    "_id"?: string,
     "name"?: string,
     "targetAmount"?: string,
     "currentAmount"?: string,

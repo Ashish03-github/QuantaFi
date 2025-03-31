@@ -8,20 +8,17 @@ import { IActiveGoals, IActiveGoalsRes } from './index.type';
 import useGoalsStore from '../zustang/store/goalStore';
 
 
-const useGetActiveGoals = () => {
+const useGetActiveGoals = (id?:string) => {
   const [activeGoals, setActiveGoals] = React.useState<IActiveGoals[]>([]);
   const {loading:isActiveGoalsLoading , makeApiCall} = useApi({
-    url: '/auth/savings-goals/active',
+    url: id? `/auth/savings-goals/${id}` : '/auth/savings-goals/active',
     method: 'GET',
   });
   const {showToast} = useToast();
   // const { setRefreshGoals} = useGoalsStore()
   // setRefreshGoals(isActiveGoalsLoading)
-
-
   const getActiveGoals = async () => {
-    const {response, error} = await makeApiCall<[], IActiveGoalsRes>();
-
+    const {response, error} = await makeApiCall<IActiveGoals, IActiveGoalsRes>();
     if (response?.success) {
         setActiveGoals(response.goals);
     }

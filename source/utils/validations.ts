@@ -172,12 +172,12 @@ export const validateSaveGoalsDetails = (state: IActiveGoals) => {
   }
 
   // Target Amount
-  if (!state.values.currentAmount || state.values.currentAmount === "0") {
-    newState.errors.currentAmount = "Saved Amount should be greater than 0";
-    valid = false;
-  } else {
-    newState.errors.currentAmount = "";
-  }
+  // if (!state.values.currentAmount || state.values.currentAmount === "0") {
+  //   newState.errors.currentAmount = "Saved Amount should be greater than 0";
+  //   valid = false;
+  // } else {
+  //   newState.errors.currentAmount = "";
+  // }
 
   // Category
   if (!state.values.category) {

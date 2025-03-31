@@ -1,6 +1,6 @@
-import { View, Text, TouchableOpacity, StyleProp, ViewStyle } from 'react-native'
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native'
 import React, { useCallback, useEffect, useState } from 'react'
-import { Content } from '../../common'
+import { Content, CustomizableSkeleton } from '../../common'
 import useSavingStyle from './useSavingStyle'
 import { EditIcon } from '../../../../assets/icons'
 import { scale } from '../../../theme/scale'
@@ -9,34 +9,13 @@ import GoalBottomSheet from '../../common/GoalBottomSheet'
 import useGoalsStore, { initialGoalState } from '../../../zustang/store/goalStore'
 import { BillCategories } from '../Bills/AddBills'
 import useSaveGoals from '../../../hooks/useSaveGoals'
-import { validateSaveGoalsDetails } from '../../../utils/validations'
-import { RouteProp, useRoute } from '@react-navigation/native'
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native'
 import { IActiveGoals } from '../../../hooks/index.type'
 import { formatCurrency } from '../../../utils/formattedText'
 import { SCREEN_HEIGHT } from '../../../theme/layout'
-
-
-
-interface IGraphLine {
-    count: number,
-    height: number
-}
-// Graph Line 
-const GraphLine = ({
-    count = 25,
-    height
-}:IGraphLine) =>{
-    const { styles } = useSavingStyle()
-    return(
-        <>
-            {
-                new Array(count).fill(0).map((_,i)=>(
-                    <View key={i} style={[{height:scale(height)},styles.graphLineStyle]}/>
-                ))
-            }
-        </>
-    )
-}
+import useGetGoalById from '../../../hooks/useGetGoalById'
+import useGoalProgress from '../../../hooks/useGoalProgress'
+import GoalsDetailsChart from './GoalsDetailsChart'
 
 const GoalDetails = () => {
     const { styles } = useSavingStyle()
@@ -50,66 +29,34 @@ const GoalDetails = () => {
 
     
     // state
+    const route:RouteProp<{params:{id:string}}> = useRoute()
+    let { id } = route.params
+    const { goal,isGoalLoading,getGoalById } = useGetGoalById(id)
+    const [state, setState] = useState<IActiveGoals>(initialGoalState)
     const [dropDownCategories] = useState<BillCategories[]>([]);
     const [refreshGoals, setRefreshGoals] = useState(false);
-    const [state, setState] = useState<IActiveGoals>(initialGoalState)
-    const route:RouteProp<{params:{data:IActiveGoals}}> = useRoute()
-    let { data }:{data:IActiveGoals} = route.params
+    const [loading, setLoding] = useState(false)
     
     // Hooks
-    const { saveGoals } = useSaveGoals(state?.values.id)
+    const { updateGoalProgress } = useGoalProgress(id)
 
 
     // useEffect
     useEffect(()=>{
-        let selectedGoalData = {
-            values:{
-                id: data.id,
-                name: data.name,
-                targetAmount: data.targetAmount,
-                currentAmount: data.currentAmount,
-                percentage: data.percentage,
-                targetMonth: data.targetMonth,
-                targetYear: data.targetYear,
-                category: data.category
-            },
-            errors:{
-                ...state.errors
-            }
-        }
-        setState(selectedGoalData)
-    },[data])
+        getGoalById()
+    },[id,loading])
+
 
     // Logics
-    const hightBasedOnProgress = useCallback(()=>(
-        (parseFloat("50%".replace("%",''))/100 || 0)*216
-    ),[route])
-
-    const triggerRefreshGoals = useCallback(() => {
-        setRefreshGoals(prev => !prev);
-    }, []);
-
     const onEditGoalPress = async () => {
-        let { newState, valid} = validateSaveGoalsDetails(state)
-        setState(newState)
-        if(valid){
-            let goal = {
-                values:{
-                    id: '',
-                    name: '',
-                    percentage: '',
-                    currentAmount: '',
-                    targetAmount: data?.values.targetAmount,
-                    category:data?.values.category,
-                    targetMonth:data?.values.targetMonth,
-                    targetYear:data?.values.targetYear,
-                },
-                errors:{
-                    ...data.errors
-                }
-            }
-            await saveGoals(goal)
-            triggerRefreshGoals()
+        setLoding(true);
+        try {
+            let payload = { amount: parseFloat(state.values.currentAmount) };
+            await updateGoalProgress(payload);
+        } catch (error) {
+            console.error("Error updating goal progress:", error);
+        } finally {
+            setLoding(false);
             setCurrentBottomSheet('')
         }
     };
@@ -118,7 +65,7 @@ const GoalDetails = () => {
         let returnValue = {
             text: '',
             content: <></>,
-            contentHeight: scale(SCREEN_HEIGHT*0.53),
+            contentHeight: scale(SCREEN_HEIGHT*0.3),
             handleClose: () => {
                 resetSelectedGoals()
                 setCurrentBottomSheet('')
@@ -127,15 +74,15 @@ const GoalDetails = () => {
 
         switch (currentBottomSheet) {
             case "EditGoal":
-                returnValue.text = "Let’s edit your saving goal details!";
+                returnValue.text = "Let’s update your saved amount!";
                 returnValue.content = (
                     <GoalBottomSheet 
                         state={state}
                         type="Edit Goal Details"
+                        isLoading={loading}
                         setState={setState}
-                        setRefreshGoals={setRefreshGoals}  
                         dropDownCategories={dropDownCategories} 
-                        onSave={onEditGoalPress}
+                        onPress={onEditGoalPress}
                     />
                 );
                 break;
@@ -144,7 +91,32 @@ const GoalDetails = () => {
         }
 
         return returnValue;
-    }, [currentBottomSheet,state]);    
+    }, [currentBottomSheet,state,loading]);   
+    
+    // Skeleton UI
+    const renderGoalsDetailsSkeleton = () =>{
+        return(
+            <>
+                <CustomizableSkeleton 
+                    card={2} 
+                    cardHeight={20}
+                    style={{
+                        width:scale(200),
+                        marginTop:scale(10)
+                    }}
+                />
+                <CustomizableSkeleton 
+                    card={1} 
+                    cardHeight={70}
+                    style={{
+                        width:scale(200),
+                        marginTop:scale(30)
+                    }}
+                />
+            </> 
+        )
+    }
+    
 
     return (
         <Content
@@ -156,56 +128,34 @@ const GoalDetails = () => {
             headerText='Goal Details'
         >
             <View style={styles.container}>
-
-                <View style={styles.goalNameAndEditButtonContainer}>
-                    <View style={styles.goalNameContainer}>
-                        <Text numberOfLines={2} style={styles.goalNameText}>{state.values?.name}</Text>
+                { !isGoalLoading ? 
+                    <>
+                    <View style={styles.goalNameAndEditButtonContainer}>
+                        <View style={styles.goalNameContainer}>
+                            <Text numberOfLines={2} style={styles.goalNameText}>{goal?.name}</Text>
+                        </View>
+                        <View style={styles.editButtonContainer}>
+                            <TouchableOpacity 
+                                activeOpacity={btnOpacity} 
+                                style={styles.goalsDetailsEditButton}
+                                onPress={()=>{
+                                    setCurrentBottomSheet("EditGoal")
+                                }}
+                            >
+                                <EditIcon width={25} height={25} />
+                            </TouchableOpacity>
+                        </View>
                     </View>
 
-                    <View style={styles.editButtonContainer}>
-                        <TouchableOpacity 
-                            activeOpacity={btnOpacity} 
-                            style={styles.goalsDetailsEditButton}
-                            onPress={()=>{
-                                setCurrentBottomSheet("EditGoal")
-                            }}
-                        >
-                            <EditIcon width={25} height={25} />
-                        </TouchableOpacity>
-                    </View>
-
-                </View>
-
-                <Text style={styles.remainingText}>Remaining amount to be saved by June</Text>
-                <Text style={styles.remainingAmountText}>
-                    $ {formatCurrency(parseFloat(data.targetAmount) - parseFloat(data.currentAmount))}
-                </Text>
+                    <Text style={styles.remainingText}>Remaining amount to be saved by {goal?.targetMonth}</Text>
+                    <Text style={styles.remainingAmountText}>
+                        $ {formatCurrency(parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount))}
+                    </Text>
+                </>
+                : renderGoalsDetailsSkeleton()}
 
                 {/* Chart */}
-                <View style={{marginTop:scale(15),height:scale(251)}}>
-                    <View style={styles.goalTextAmountContainer}>
-                        <Text style={styles.goalAmountText}>GOAL AMOUNT</Text>
-                        <Text style={styles.goalAmount}>${formatCurrency(data.targetAmount)}</Text>
-                    </View>
-
-                    <View style={styles.graphContainer}>
-                        <View style={styles.savedAmountGraphContainer}>
-                            <View style={styles.savedTextAndAmountContainer}>
-                                <Text style={styles.savedText}>SAVED</Text>
-                                <Text style={styles.savedAmountText}>$ {data.currentAmount}</Text>
-                            </View>
-
-                            <View style={styles.savedAmountLiningContainer}>                               
-                                <GraphLine count={25} height={hightBasedOnProgress()} />
-                            </View>
-                        </View>
-
-
-                        <View style={styles.remainingAmountGraphContainer}>
-                            <GraphLine count={25} height={216}  />
-                        </View>
-                    </View>
-                </View>
+                <GoalsDetailsChart loading={isGoalLoading} goal={goal} />
             </View>
         </Content>
     )

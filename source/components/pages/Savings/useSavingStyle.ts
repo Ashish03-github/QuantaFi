@@ -134,6 +134,7 @@ const styleFn = (
     },
     dollarIconText:{
         ...Fonts.sz40,
+        ...Fonts.font600,
         color:Colors.white
         
     },
