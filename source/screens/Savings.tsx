@@ -104,11 +104,11 @@ const Savings = () => {
                 }
                 await saveGoals(goal)
             }
+            setCurrentBottomSheet('')
         } catch (error) {
             console.log("Failed to edit goal",error)
         } finally{
             setLoading(false)
-            setCurrentBottomSheet('')
         }
         
     };
@@ -130,7 +130,6 @@ const Savings = () => {
 
     const onSaveGoals = async () =>{
         let { newState, valid} = validateSaveGoalsDetails(state)
-        console.log("New state ==>",newState)
         setState(newState)
         try {
             setLoading(true)
@@ -158,12 +157,12 @@ const Savings = () => {
                     }
                 }
                 await saveGoals(goal)
+                setCurrentBottomSheet('')
             }
         } catch (error) {
             console.log("Failed to save goals",error)
         } finally {
             setLoading(false)
-            setCurrentBottomSheet('')
         }
         
     }
@@ -175,8 +174,6 @@ const Savings = () => {
             content: <></>,
             contentHeight: scale(450),
             handleClose: () => {
-                resetSelectedGoals();
-                setState(initialGoalState);
                 setCurrentBottomSheet('');
             },
         };
@@ -227,7 +224,12 @@ const Savings = () => {
         }
 
         return returnValue;
-    }, [currentBottomSheet, selectedGoals, state, dropDownCategories,loading,refreshGoals]);
+    }, [ 
+        state, 
+        loading,
+        currentBottomSheet, 
+        dropDownCategories,
+    ]);
     
 
     return (

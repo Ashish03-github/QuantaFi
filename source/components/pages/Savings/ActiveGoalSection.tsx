@@ -61,7 +61,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
                         borderRadius={20} 
                         cardHeight={72} 
                         style={{marginTop:scale(14)}}
-                        />
+                     />
                 )
             }
 

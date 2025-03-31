@@ -27,50 +27,50 @@ const GoalsHistory:React.FC<IGoalsHistory> = ({
         <>
         {
             !isGoalsHistoryLoading ? 
-            <View style={styles.goalHistoryContainer}>
-                <View style={styles.history_dropdownContainer}>
-                    <Text style={styles.historyText}>History</Text>
-                    <Dropdown
-                        data={filterHistoryDropdown}
-                        placeholder={filterHistoryDropdown[1].label}
-                        value={status}
-                        onChange={item => {
-                            setStatus(item.value)
-                        }}
-                        errorTextStyle={styles.dropdownErrorText}
-                        selectedTextStyle={styles.dropdownCategoriesText}
-                        placeholderTextStyle={styles.dropdownCategoriesText}
-                        dropDownStyle={{ width: scale(133), marginLeft: scale(-20) }}
-                        renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                        style={styles.historyDropdownContainer}
+                <View style={styles.goalHistoryContainer}>
+                    <View style={styles.history_dropdownContainer}>
+                        <Text style={styles.historyText}>History</Text>
+                        <Dropdown
+                            data={filterHistoryDropdown}
+                            placeholder={filterHistoryDropdown[1].label}
+                            value={status}
+                            onChange={item => {
+                                setStatus(item.value)
+                            }}
+                            errorTextStyle={styles.dropdownErrorText}
+                            selectedTextStyle={styles.dropdownCategoriesText}
+                            placeholderTextStyle={styles.dropdownCategoriesText}
+                            dropDownStyle={{ width: scale(133), marginLeft: scale(-20) }}
+                            renderRightIcon={() => <DropdownIcon width={12} height={12} />}
+                            style={styles.historyDropdownContainer}
+                        />
+                    </View>
+
+                    <View style={styles.goal_amountContainer}>
+                        <Text style={styles.historyText}>Goal</Text>
+                        <Text style={styles.historyText}>Amount</Text>
+                    </View>
+
+
+                    <FlatList
+                        data={goalsHistory}
+                        showsVerticalScrollIndicator={false}
+                        renderItem={({item})=>(
+                            <View style={styles.historyItemContainer}>
+                                <View style={{flex:0.7,justifyContent:"center"}}>
+                                    <Text numberOfLines={1} style={styles.itemHistoryMessageText}>{item?.name}</Text>
+                                </View>
+                                <View style={{flex:0.3,justifyContent:"center",alignItems:"flex-end"}}>
+                                    <Text style={styles.itemHistoryAmountText}>
+                                        $ {formatCurrency(item?.currentAmount)}
+                                        <Text style={styles.goalsMessageText}>/${formatCurrency(item?.targetAmount)}</Text>
+                                    </Text>
+                                </View>
+                            </View>
+                        )}
                     />
+                    
                 </View>
-
-                <View style={styles.goal_amountContainer}>
-                    <Text style={styles.historyText}>Goal</Text>
-                    <Text style={styles.historyText}>Amount</Text>
-                </View>
-
-
-                <FlatList
-                    data={goalsHistory}
-                    showsVerticalScrollIndicator={false}
-                    renderItem={({item})=>(
-                        <View style={styles.historyItemContainer}>
-                            <View style={{flex:0.7,justifyContent:"center"}}>
-                                <Text numberOfLines={1} style={styles.itemHistoryMessageText}>{item?.name}</Text>
-                            </View>
-                            <View style={{flex:0.3,justifyContent:"center",alignItems:"flex-end"}}>
-                                <Text style={styles.itemHistoryAmountText}>
-                                    $ {formatCurrency(item?.currentAmount)}
-                                    <Text style={styles.goalsMessageText}>/${formatCurrency(item?.targetAmount)}</Text>
-                                </Text>
-                            </View>
-                        </View>
-                    )}
-                />
-                
-            </View>
             :  (<GoalsHistorySkeleton/>)
         }
         </>

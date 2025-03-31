@@ -23,21 +23,21 @@ const GoalBottomSheetSkeleton:React.FC<IGoalBottomSheetSkeleton> = ({
         
         {/* Category Dropdown */}
         { 
-            type!== "Edit Goals Details" && <>
-            (
-                <View style={styles.dropdownItemContainer}>
-                    <CustomizableSkeleton card={1} style={styles.categoryDropdownSkeletonContainer} />
-                </View>
-
-                {/* Month & Year Dropdown */}
-                <View style={styles.dropdownItemContainer}>
-                    <View style={styles.monthYearDropdownContainer}>
-                        <CustomizableSkeleton card={1} style={styles.monthDropdwonSkeleton} />
-                        <CustomizableSkeleton card={1} style={styles.yearDropdownSkeleton} />
+            type !== "Edit Goals Details" && (
+                <>
+                    <View style={styles.dropdownItemContainer}>
+                        <CustomizableSkeleton card={1} style={styles.categoryDropdownSkeletonContainer} />
                     </View>
-                </View>
+
+                    {/* Month & Year Dropdown */}
+                    <View style={styles.dropdownItemContainer}>
+                        <View style={styles.monthYearDropdownContainer}>
+                            <CustomizableSkeleton card={1} style={styles.monthDropdwonSkeleton} />
+                            <CustomizableSkeleton card={1} style={styles.yearDropdownSkeleton} />
+                        </View>
+                    </View>
+                </>
             )
-        </>
         }
 
         {/* Save Button */}
