@@ -3,6 +3,7 @@ import {NavigationContainer} from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
   BudgetTrackingScreen,
+  DebtManagement,
   ExpensesScreen,
   ForgotPasswordScreen,
   HomeScreen,
@@ -33,7 +34,7 @@ import {useRefreshToken} from '../hooks';
 import {RootState} from '../redux/store';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
-import {IActiveGoals, IBills} from '../hooks/index.type';
+import { IBills} from '../hooks/index.type';
 import Savings from '../screens/Savings';
 import { GoalDetails } from '../components/pages/Savings';
 
@@ -88,7 +89,7 @@ function Root() {
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
-      <Drawer.Screen name="Debt" component={HomeScreen} />
+      <Drawer.Screen name="Debt" component={DebtManagement} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
       <Drawer.Screen name="MyProfile" component={HomeScreen} />
       <Drawer.Screen name="Savings" component={Savings} />
