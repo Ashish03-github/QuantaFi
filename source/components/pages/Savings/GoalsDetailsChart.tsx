@@ -42,7 +42,7 @@ const GoalsDetailsChart:React.FC<IGoalsDetailsChart> = ({
     let { styles } = useSavingStyle()
 
     const hightBasedOnProgress = useCallback(()=>(
-        (parseFloat("50%".replace("%",''))/100 || 0)*216
+        (parseFloat(goal.percentage.replace("%",''))/100 || 0)*216
     ),[goal])
 
     return (

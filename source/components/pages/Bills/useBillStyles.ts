@@ -24,7 +24,7 @@ const stylesFn = (
     addBillButton: {
       backgroundColor: Colors.primaryColor,
       ...Layout.colCenter,
-      borderRadius: scale(50),
+      borderRadius: scale(20),
       paddingHorizontal: scale(16),
       paddingVertical: scale(6),
       ...Layout.selfEnd,

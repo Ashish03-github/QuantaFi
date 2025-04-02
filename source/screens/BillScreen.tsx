@@ -178,7 +178,6 @@ const BillScreen = () => {
   };
 
   const updateUsersPaymentStatus = async (item:IBills) => {
-    console.log("Item ===>",item)
     let data = {
       "name": item.name,
       "amount": item.amount,

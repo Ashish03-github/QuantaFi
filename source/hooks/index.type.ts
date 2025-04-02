@@ -280,3 +280,61 @@ export interface ISaveGoalsRes{
     __v: number;
   };
 }
+
+
+// Debt Management
+
+export interface Debt {
+  _id: string;
+  name: string;
+  initialAmount: number;
+  interestRate: number;
+  minimumPayment: number;
+  status: string;
+  dueDate: string; // ISO string format
+  createdAt: string; // ISO string format
+  updatedAt: string; // ISO string format
+  user: string;
+  __v: number;
+}
+
+export interface DebtsResponse {
+  success: boolean;
+  message: string;
+  strategy: string;
+  debts: Debt[];
+}
+
+
+export interface DebtMethod {
+  totalInterestPaid: string;
+}
+
+export interface DebtSummary {
+  totalRemainingDebt: string;
+  estimatedDebtFreeTime: string;
+  methods: {
+      snowball: DebtMethod;
+      avalanche: DebtMethod;
+  };
+}
+
+export interface DebtSummaryResponse {
+  success: boolean;
+  message: string;
+  summary: DebtSummary;
+}
+
+
+export interface PaymentSchedule {
+  debtName: string;
+  interest: string;
+  month: string;
+  principal: string;
+}
+
+export interface PaymentScheduleResponse {
+  success: boolean;
+  message: string;
+  schedule: PaymentSchedule[];
+}

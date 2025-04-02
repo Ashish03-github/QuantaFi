@@ -365,7 +365,7 @@ const styleFn = (
     // Goals Details Graph Container
     graphContainer:{
         ...Layout.row,
-        marginTop:scale(5)
+        marginTop:scale(50)
     },
     savedAmountGraphContainer:{
         height:scale(216),
