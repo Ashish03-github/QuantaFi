@@ -313,6 +313,7 @@ export interface DebtMethod {
 export interface DebtSummary {
   totalRemainingDebt: string;
   estimatedDebtFreeTime: string;
+  totalInterestSaved:string;
   methods: {
       snowball: DebtMethod;
       avalanche: DebtMethod;

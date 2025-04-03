@@ -15,9 +15,7 @@ const useGetPaymentSchedule = () => {
 
     const getPaymentSchedule = async () => {
         const {response, error} = await makeApiCall<undefined,PaymentScheduleResponse>();
-
-        console.log("Payment Schedule ==>",response)
-
+        
         if (response?.success) {
             setSchedules(response.schedule);
         }

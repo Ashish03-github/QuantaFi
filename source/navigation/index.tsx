@@ -37,6 +37,7 @@ import AddBills from '../components/pages/Bills/AddBills';
 import { IBills} from '../hooks/index.type';
 import Savings from '../screens/Savings';
 import { GoalDetails } from '../components/pages/Savings';
+import AddDebt from '../components/pages/Debt/AddDebt';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -58,6 +59,8 @@ export type RootDrawerParamList = {
   AddBill: {data?: IBills};
   Savings:undefined;
   GoalDetails:{ id?: string };
+
+  AddDebt:undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -90,6 +93,7 @@ function Root() {
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Debt" component={DebtManagement} />
+      <Drawer.Screen name="AddDebt" component={AddDebt} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
       <Drawer.Screen name="MyProfile" component={HomeScreen} />
       <Drawer.Screen name="Savings" component={Savings} />

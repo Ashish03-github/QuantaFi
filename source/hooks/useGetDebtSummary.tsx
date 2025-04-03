@@ -17,7 +17,7 @@ const useGetDebtSummary = () => {
         let { response, loading, error } = await makeApiCall<undefined,DebtSummaryResponse>()
 
         if (response?.success) {
-            console.log("response summary ==>",response)
+            // console.log("response summary ==>",response)
             setSummary(response.summary);
           }
       

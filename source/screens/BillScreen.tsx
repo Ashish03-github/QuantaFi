@@ -21,6 +21,7 @@ import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import { IBillDetails } from '../hooks/useUpdatePaymentStatus';
 import useApi from '../hooks/useApi';
+import { scale } from '../theme/scale';
 
 export interface IfilterState {
   startDate: string;
@@ -59,6 +60,7 @@ const BillScreen = () => {
         },
       ],
       textStyle: {
+        fontSize:scale(12),
         color:
           selectedTab === 'Upcoming Bills' ? Colors.primaryColor : Colors.white,
       },
@@ -67,7 +69,7 @@ const BillScreen = () => {
     {
       label: 'Past Bills',
       withGradient: false,
-      containerStyle: {width: '45%'},
+      containerStyle: {width: '46%'},
       style: [
         styles.button,
         {
@@ -80,6 +82,7 @@ const BillScreen = () => {
         },
       ],
       textStyle: {
+        fontSize:scale(12),
         color:
           selectedTab === 'Past Bills' ? Colors.primaryColor : Colors.white,
       },

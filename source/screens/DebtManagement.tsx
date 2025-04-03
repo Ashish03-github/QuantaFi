@@ -1,27 +1,26 @@
-import {View, Text, FlatList} from 'react-native';
+import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 
 import {Button, Content, CustomizableSkeleton} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
-import {BillCategories} from '../components/pages/Bills/AddBills';
-import SingleDatePicker from '../components/common/SingleDatePicker';
 import {IBills, ISaveBillRes} from '../hooks/index.type';
 import {
-  useTheme, 
-  useToast,
-  useGetCategory, 
-  useGetActiveDebt, 
+  useGetActiveDebt,
   useGetDebtSummary,
-  useGetPaymentSchedule, 
+  useGetPaymentSchedule,
+  useTheme, 
 } from '../hooks';
-import useGetPastBills from '../hooks/useGetPastBills';
-import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import { SCREEN_HEIGHT } from '../theme/layout';
 import useDebtStyle from '../components/pages/Debt/useDebtStyle';
 import { scale } from '../theme/scale';
-import { DebtCard, PaymentScheduleItem } from '../components/pages/Debt';
+import { 
+  ActiveDebts, 
+  DebtSummary, 
+  PaymentSchedule, 
+} from '../components/pages/Debt';
+import DebtChart from '../components/pages/Debt/DebtChart';
 
 export interface IfilterState {
   startDate: string;
@@ -32,6 +31,13 @@ export interface IfilterState {
   sortOrder:'asc' | 'desc' | ''
 }
 
+export interface LoaderProps{
+  loading:boolean,
+  skeletonStyle:StyleProp<ViewStyle>,
+  children:React.ReactNode,
+  card?:number
+}
+
 const DebtManagement = () => {
   // ============================== Logics Section =============================
   const navigation = useNavigation<DrawerNavigation>();
@@ -40,6 +46,17 @@ const DebtManagement = () => {
   const [selectedTab, setSelectedTab] = useState<
     'Snowball Method' | 'Avalanche Method'
   >('Snowball Method');
+
+
+  // hooks
+  const { isActiveDebtLoading } = useGetActiveDebt()
+  const { isDebtSummaryLoading } = useGetDebtSummary()
+  const { isPaymentScheduleLoading } = useGetPaymentSchedule()
+
+  const [filterDates, setfilterDates] = React.useState<{
+    startDate: string;
+    endDate: string;
+  }>({startDate: '', endDate: ''});
 
   const buttons: ButtonProps[] = [
     {
@@ -94,40 +111,12 @@ const DebtManagement = () => {
     'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate' | ''
   >('');
 
-  const [dropDownCategories, setDropDownCategories] = useState<
-    BillCategories[]
-  >([]);
-
-  const { isDebtSummaryLoading,summary } = useGetDebtSummary()
-  const { activeDebt, isActiveDebtLoading } = useGetActiveDebt()
-  const { schedules } = useGetPaymentSchedule()
-  const {categories} = useGetCategory();
-
-
-  React.useEffect(() => {
-    let temCategories: BillCategories[] = [];
-    if (categories?.categories.length) {
-      temCategories = categories?.categories.map(cat => {
-        return {
-          label: cat,
-          value: cat,
-        };
-      });
-    }
-    setDropDownCategories(temCategories);
-  }, [categories]);
-
   const handleTabChange = (tab: 'Snowball Method' | 'Avalanche Method') => {
     setSelectedTab(tab);
     setCurrentBottomSheet('');
   };
 
-  const navigateToUpdateBills = (item: IBills) => {
-    navigation.navigate('AddBill', {data: item});
-  };
-
-  // ============================= UI Section =============================
-
+  // UI Section 
   const getBottomSheetDetails = () => {
     const returnValue = {
       text: '',
@@ -185,22 +174,9 @@ const DebtManagement = () => {
     }
     return returnValue;
   };
-  
-  const renderActiveDebts = () => {
-    let data = 
-      selectedTab === 'Snowball Method' 
-        ? summary?.methods.snowball 
-        : summary?.methods.avalanche;
 
-    return (
-      <View style={{height:scale(310)}}>
-        <FlatList
-          data={activeDebt}
-          showsVerticalScrollIndicator={false}
-          renderItem={({item})=><DebtCard item={item} />}
-        />
-      </View>
-    );
+  const LoadingOrContent = ({ loading, skeletonStyle, children }:LoaderProps) => {
+    return loading ? <CustomizableSkeleton card={1} style={skeletonStyle} /> : children;
   };
 
   return (
@@ -212,97 +188,48 @@ const DebtManagement = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{height: SCREEN_HEIGHT}}>
-        <Button
-          onPress={() => navigation.navigate('AddBill', {data: undefined})}
-          withGradient={false}
-          style={styles.addDebtButton}
-          label={'Add a Debt +'}
-          textStyle={styles.addDebtText}
-        />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{height:SCREEN_HEIGHT - scale(190)}}
+      >
+
+        <LoadingOrContent loading={ isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading} skeletonStyle={styles.addDebtButtonSkeleton}>
+          <Button
+            onPress={() => navigation.navigate('AddDebt')}
+            withGradient={false}
+            style={styles.addDebtButton}
+            label={'Add a Debt +'}
+            textStyle={styles.addDebtText}
+          />
+        </LoadingOrContent>
 
         {/* tabs */}
-        <View style={styles.tabContainer}>
-          {' '}
-          {buttons.map(button => (
-            <Button key={button.label} {...button} />
-          ))}
-        </View>
+        <LoadingOrContent loading={ isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading} skeletonStyle={styles.tabContainerSkeleton}>
+          <View style={styles.tabContainer}>
+            {buttons.map(button => (
+              <Button key={button.label} {...button} />
+            ))}
+          </View>
+        </LoadingOrContent>
 
         {/* Remaining Debt And Interest */}
-        <View style={styles.alltypeOfSortingContainer}>
-          <View style={styles.remainingDebtAndInterestContainer}>
-            <View style={styles.remainingDebtAndInterestItem}>
-              <Text style={styles.remainingDebtText}>Total remaining debt</Text>
-              <Text style={styles.remainingAmountText}>{summary?.totalRemainingDebt}</Text>
-            </View>
-            <View style={styles.remainingDebtAndInterestItem}>
-              <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
-              <Text style={styles.remainingAmountText}>{summary?.totalRemainingDebt}</Text>
-            </View>
-          </View>
+        <DebtSummary />
 
-          <Text style={styles.estimatedTimeText}>
-            Estimated time to become debt-free is 
-            <Text style={styles.monthAndSavedAmountText}> {summary?.estimatedDebtFreeTime}</Text>
-          </Text>
-
-          <Text style={styles.savedInterestText}>
-            Total Interest Saved 
-            <Text style={styles.monthAndSavedAmountText}> {summary?.methods.avalanche.totalInterestPaid}</Text>
-          </Text>
-        </View>
-
-        {/* Bills List */}
-        { 
-          isDebtSummaryLoading || isActiveDebtLoading 
-          ? (
-              <View style={{height:scale(310)}}>
-                <CustomizableSkeleton 
-                  card={3} 
-                  cardHeight={90} 
-                  style={{marginTop:scale(10)}} 
-                />
-              </View>
-            ) 
-            : activeDebt?.length !== 0 ? (
-              renderActiveDebts()
-            ) : (
-                <View style={styles.noItemFountContainer}>
-                  <Text
-                    style={
-                      styles.messageText
-                    }>Not Found</Text>
-                </View>
-            )}
+        {/* Active Debts List */}
+        <ActiveDebts />
 
         {/* Payment Schedule */}
-        <View style={{height:scale(160)}}>
-          <Text style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
+        <PaymentSchedule />
 
-          <FlatList
-            data={schedules}
-            showsVerticalScrollIndicator={false}
-            ListHeaderComponent={
-              <View style={styles.headingContainer}>
-                <View style={styles.monthHeadingContainer}>
-                  <Text style={styles.tableHeadingText}>Month</Text>
-                </View>
-                <View style={styles.principleAndInterestContainer}>
-                  <View style={styles.principleContainer}>
-                    <Text style={styles.tableHeadingText}>Principal</Text>
-                  </View>
-                  <View style={styles.principleContainer}>
-                    <Text style={styles.tableHeadingText}>Interest</Text>
-                  </View>
-                </View>
-              </View>
-            }
-            renderItem={({item})=>(<PaymentScheduleItem item={item} />)}
+        <View style={{height:scale(300),marginTop:scale(10)}}>
+          <DebtChart
+            filterDates={filterDates}
+            setfilterDates={setfilterDates}
+            handleCustomFilter={() => setCurrentBottomSheet('calendar')}
           />
-
         </View>
-      </View>
+
+      </ScrollView>
     </Content>
   );
 };

@@ -18,12 +18,12 @@ const PaymentScheduleItem = ({
         </View>
         <View style={styles.principleAndInterestContainer}>
             <View style={styles.principleContainer}>
-            {/* <Text style={styles.paymentSheduleText}>$ {item.principal || "40.00"}</Text> */}
-            <Text style={styles.paymentSheduleText}>$ {"40.00"}</Text>
+            <Text style={styles.paymentSheduleText}>$ {item.principal}</Text>
+            {/* <Text style={styles.paymentSheduleText}>$ {"40.00"}</Text> */}
             </View>
             <View style={styles.principleContainer}>
-            {/* <Text style={styles.paymentSheduleText}>$ {item.interest || "40.00"}</Text> */}
-            <Text style={styles.paymentSheduleText}>$ {"98.00"}</Text>
+            <Text style={styles.paymentSheduleText}>$ {item.interest}</Text>
+            {/* <Text style={styles.paymentSheduleText}>$ {"98.00"}</Text> */}
             </View>
         </View>
     </View>

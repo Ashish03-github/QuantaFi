@@ -29,6 +29,11 @@ const stylesFn = (
       paddingVertical: scale(6),
       ...Layout.selfEnd,
     },
+    addDebtButtonSkeleton:{
+      width:scale(130),
+      height:scale(38),
+      ...Layout.selfEnd,
+    },
     addDebtText: {
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
@@ -44,6 +49,13 @@ const stylesFn = (
       ...Layout.justifyContentAround,
       ...Layout.alignItemsCenter,
     },
+    tabContainerSkeleton:{
+      ...Layout.fullWidth,
+      ...Layout.row,
+      height: scale(53),
+      marginTop: scale(16),
+      borderRadius: scale(20),
+    },
     tabItemStyle: {
       paddingVertical: 8,
       paddingHorizontal: scale(64),
@@ -55,8 +67,20 @@ const stylesFn = (
       paddingVertical: scale(6),
       borderWidth: 1,
     },
-    remainingDebtAndInterestContainer:{flexDirection:"row",justifyContent:"space-between",alignItems:"center"},
+    remainingDebtAndInterestContainer:{
+      flexDirection:"row",
+      justifyContent:"space-between",
+      alignItems:"center"
+    },
     remainingDebtAndInterestItem:{
+      width:"47%",
+      height:scale(68),
+      backgroundColor:Colors.backgroundColor2,
+      borderRadius:scale(20),
+      justifyContent:"center",
+      paddingLeft:scale(14)
+    },
+    remainingDebtAndInterestItemSkeleted:{
       width:"47%",
       height:scale(68),
       backgroundColor:Colors.backgroundColor2,
@@ -81,11 +105,21 @@ const stylesFn = (
       marginTop:scale(6),
       ...Fonts.font500Italic
     },
+    estimatedTimeTextSkeleton:{
+      width:scale(300),
+      height:scale(16),
+      marginTop:scale(12)
+    },
     savedInterestText:{
       ...Fonts.sz11,
       ...Fonts.font500Italic,
       color: Colors['#BBBBBB'],
       marginTop:scale(6)
+    },
+    savedInterestTextSkeleton:{
+      width:scale(250),
+      height:scale(16),
+      marginTop:scale(10)
     },
     monthAndSavedAmountText:{
       color:Colors.primaryColor,
@@ -126,7 +160,7 @@ const stylesFn = (
       ...Fonts.font500,
       color: Colors.white,
     },
-    alltypeOfSortingContainer: {
+    remainingDebtAndInterestItemContainer: {
       marginTop: scale(14),
       borderBottomWidth:1,
       borderBottomColor:Colors.backgroundColor2,
