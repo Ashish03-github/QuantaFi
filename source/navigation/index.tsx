@@ -8,6 +8,7 @@ import {
   HomeScreen,
   LoginScreen,
   RegisterScreen,
+  SavingScreen,
   SetupBudgetScreen,
   StartScreen,
   WelcomeScreen,
@@ -32,7 +33,9 @@ import {useRefreshToken} from '../hooks';
 import {RootState} from '../redux/store';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
-import {IBills} from '../hooks/index.type';
+import {IActiveGoals, IBills} from '../hooks/index.type';
+import Savings from '../screens/Savings';
+import { GoalDetails } from '../components/pages/Savings';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -52,6 +55,8 @@ export type RootDrawerParamList = {
   MyProfile?: undefined;
   Bills?: undefined;
   AddBill: {data?: IBills};
+  Savings:undefined;
+  GoalDetails:{ id?: string };
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -86,9 +91,11 @@ function Root() {
       <Drawer.Screen name="Debt" component={HomeScreen} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
       <Drawer.Screen name="MyProfile" component={HomeScreen} />
-
+      <Drawer.Screen name="Savings" component={Savings} />
       <Drawer.Screen name="Bills" component={BillScreen} />
       <Drawer.Screen name="AddBill" component={AddBills} />
+
+      <Drawer.Screen name="GoalDetails" component={GoalDetails} />
     </Drawer.Navigator>
   );
 }

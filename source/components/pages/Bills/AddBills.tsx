@@ -37,10 +37,7 @@ import SingleDatePicker from '../../common/SingleDatePicker';
 import {IBills} from '../../../hooks/index.type';
 import {
   DrawerNavigation,
-  DrawerProps,
-  RootDrawerParamList,
 } from '../../../navigation';
-import {DrawerScreenProps} from '@react-navigation/drawer';
 import RecurrenceSection from './RecurrenceSection';
 import NotificationPreferencesSection from './NotificationPreferencesSection';
 
@@ -62,8 +59,6 @@ const AddBills = () => {
   );
 
   const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
-
-  const date = new Date();
 
   const [dropDownCategories, setDropDownCategories] = useState<
     BillCategories[]

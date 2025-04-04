@@ -147,6 +147,9 @@ export default function (Colors: ThemeColors) {
     fullHeight: {
       height: '100%',
     },
+    halfHeight:{
+      height:"50%"
+    },
     minFullHeight: {
       minHeight: '100%',
     },

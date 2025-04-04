@@ -139,22 +139,22 @@ export default function (Colors: ThemeColors) {
       fontSize: 10,
     },
     sz11: {
-      fontSize: 11,
+      fontSize: moderateScale(11),
     },
     sz12: {
       fontSize: 12,
     },
     sz13: {
-      fontSize: 13,
+      fontSize: moderateScale(13),
     },
     sz14: {
       fontSize: 14,
     },
     sz15: {
-      fontSize: 15,
+      fontSize: moderateScale(15),
     },
     sz16: {
-      fontSize: 16,
+      fontSize: moderateScale(16),
     },
     sz17: {
       fontSize: 17,
@@ -166,7 +166,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 19,
     },
     sz20: {
-      fontSize: 20,
+      fontSize: moderateScale(20),
     },
     sz21: {
       fontSize: 21,
@@ -178,7 +178,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 23,
     },
     sz24: {
-      fontSize: 24,
+      fontSize: moderateScale(24),
     },
     sz25: {
       fontSize: 25,
@@ -226,7 +226,7 @@ export default function (Colors: ThemeColors) {
       fontSize: 39,
     },
     sz40: {
-      fontSize: 40,
+      fontSize: moderateScale(40),
     },
   });
 }

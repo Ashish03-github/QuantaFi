@@ -23,3 +23,5 @@ export {default as useRegisterAccount} from './useRegisterAccount';
 export {default as useGetExpensesChart} from './useGetExpensesChart';
 export {default as useBudgetSummaryTable} from './useBudgetSummaryTable';
 export {default as useGetExpensesAgainstBudget} from './useGetExpensesAgainstBudget';
+export {default as useGetActiveGoals} from './useGetActiveGoals';
+

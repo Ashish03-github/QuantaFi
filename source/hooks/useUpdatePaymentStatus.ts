@@ -19,26 +19,33 @@ export interface IBillDetails {
   type: string;
 }
 
-  export const updatePaymentStatus = async (formData: IBillDetails, billId?: string) => {
-  const { showToast } = useToast();
-    const { makeApiCall } = useApi({
+export const useUpdatePaymentStatus = (billId:string) =>{
+    const {loading:updatingPaymentInProgress, makeApiCall } = useApi({
       url: `/auth/bills/${billId}`,
       method: 'PUT',
     });
-    const { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(formData);
+    console.log("Bill Id ===>",billId)
+    const updatePaymentStatus = async (formData: IBillDetails) => {
+      const { showToast } = useToast();
+      const { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(formData);
+  
+      console.log("response",response)
+  
+      if (response?.success) {
+        showToast('success', response.message);
+        return response;
+      }
+  
+      if (!response?.success && response?.message) {
+        showToast('error', response.message);
+        return response;
+      }
+  
+      if (error) {
+        showToast('error', error.message);
+      }
+    };
 
-    if (response?.success) {
-      showToast('success', response.message);
-      return response;
-    }
-
-    if (!response?.success && response?.message) {
-      showToast('error', response.message);
-      return response;
-    }
-
-    if (error) {
-      showToast('error', error.message);
-    }
-  };
+    return { updatePaymentStatus }
+}
 

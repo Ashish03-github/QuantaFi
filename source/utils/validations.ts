@@ -1,3 +1,6 @@
+import moment from "moment";
+import { IActiveGoals } from "../hooks/index.type";
+
 export const validateOnlyChacters = (name: string) => {
   const re = /^[a-zA-Z \s]+$/;
   return re.test(name);
@@ -150,5 +153,70 @@ export const validateForm = (state: any) => {
   }
 
   return { isValid, newState };
+};
+
+
+export const validateSaveGoalsDetails = (state: IActiveGoals) => {
+  let valid = true;
+  const newState = { ...state };
+
+  // Reset errors
+  newState.errors = { ...state.errors };
+
+  // Target Amount
+  if (!state.values.targetAmount || state.values.targetAmount === "0") {
+    newState.errors.targetAmount = "Goal Amount should be greater than 0";
+    valid = false;
+  } else {
+    newState.errors.targetAmount = "";
+  }
+
+  // Target Amount
+  // if (!state.values.currentAmount || state.values.currentAmount === "0") {
+  //   newState.errors.currentAmount = "Saved Amount should be greater than 0";
+  //   valid = false;
+  // } else {
+  //   newState.errors.currentAmount = "";
+  // }
+
+  // Category
+  if (!state.values.category) {
+    newState.errors.category = "Category is required";
+    valid = false;
+  } else {
+    newState.errors.category = "";
+  }
+
+  // Month
+  if (!state.values.targetMonth) {
+    newState.errors.targetMonth = "Month is required";
+    valid = false;
+  } else {
+    newState.errors.targetMonth = "";
+  }
+
+  // Year
+  if (!state.values.targetYear) {
+    newState.errors.targetYear = "Year is required";
+    valid = false;
+  } else {
+    newState.errors.targetYear = "";
+  }
+
+  // Date Logic (month + year cannot be in the past)
+  if (state.values.targetMonth && state.values.targetYear) {
+    const selectedDate = moment(`${state.values.targetYear}-${state.values.targetMonth}-01`);
+    const now = moment().startOf("month");
+    if (selectedDate.isBefore(now)) {
+      newState.errors.targetMonth = "Cannot select past month";
+      newState.errors.targetYear = "Cannot select past year";
+      valid = false;
+    } else {
+      newState.errors.targetMonth = "";
+      newState.errors.targetYear = "";
+    }
+  }
+
+  return { valid, newState };
 };
 

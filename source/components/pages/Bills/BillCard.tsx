@@ -12,20 +12,47 @@ import {IBills} from '../../../hooks/index.type';
 import {formatDate} from './config';
 import {EditIcon} from '../../../../assets/icons';
 import {btnOpacity} from '../../../theme/variables';
+import { useUpdatePaymentStatus } from '../../../hooks/useUpdatePaymentStatus';
 
 interface BillCardProps {
   item: IBills;
   onEditPress?: (event: GestureResponderEvent) => void;
-  onMarkPaidPress?: (event: GestureResponderEvent) => void;
+  onMarkPaidPress?: () => void;
 }
 
-const BillCard: React.FC<BillCardProps> = ({
+const BillCard = ({
   item,
   onEditPress,
   onMarkPaidPress,
-}) => {
+}:BillCardProps) => {
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
+
+  const { updatePaymentStatus } = useUpdatePaymentStatus(item?._id)
+
+
+  const updateUsersPaymentStatus = async () => {
+    let data = {
+      "name": item.name,
+      "amount": item.amount,
+      "dueDate": item.dueDate,
+      "recurrence": item.recurrence,
+      "category": item.category,
+      "paymentMethod": item.paymentMethod,
+      "notes": item.notes,
+      "status": "Paid",
+      "daysBefore": item.daysBefore,
+      "timeOfDay": item.timeOfDay,
+      "type": "Email"
+    }
+    try {
+      await updatePaymentStatus(data)
+    } catch (error) {
+      console.log("Error :",error)
+    } finally {
+
+    }
+  };
   return (
     <View style={styles.billItemContainer}>
       <View style={styles.billHeadingContainer}>
@@ -72,7 +99,7 @@ const BillCard: React.FC<BillCardProps> = ({
           <TouchableOpacity
             activeOpacity={btnOpacity}
             // onPress={() => updatePaymentStatus(item)}
-            onPress={onMarkPaidPress}
+            onPress={updateUsersPaymentStatus}
             style={[styles.editIconButton, {backgroundColor: Colors.green}]}>
             <Text style={styles.markAsPaidText}>Mark as paid</Text>
           </TouchableOpacity>

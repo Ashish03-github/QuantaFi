@@ -1,4 +1,5 @@
 import {Address} from '../redux/reducers/user/index.types';
+import moment from "moment"
 
 export const formatAddress = (address: Address) => {
   const addressWoZip = [
@@ -83,3 +84,39 @@ export function removeDups(names: string[]) {
   }
   return unique_array;
 }
+
+export const generateMonths = () => {
+  const months = [];
+  const now = moment();
+  for (let i = 0; i < 12; i++) {
+      const month = now.clone().add(i, 'months');
+      months.push({
+          label: month.format('MMMM'),
+          value: month.format('M'),
+          year: month.format('YYYY'),
+      });
+  }
+  return months;
+};
+
+export const generateYears = () => {
+  const years = [];
+    const currentYear = moment().year();
+    for (let i = 0; i < 100; i++) {
+        const year = currentYear + i;
+        years.push({ label: `${year}`, value: `${year}` });
+    }
+    return years;
+};
+
+// Format Current in 1,000 or 50,000 in this format
+export const formatCurrency = (value: string | number): string => {
+  const numeric = typeof value === 'string' ? value.replace(/[^0-9]/g, '') : value.toString();
+  if (!numeric) return '0';
+  return parseInt(numeric, 10).toLocaleString('en-US');
+};
+
+// Removes formatting and returns plain numeric string.
+export const unformatCurrency = (value: string): string => {
+  return value.replace(/[^0-9]/g, '');
+};
