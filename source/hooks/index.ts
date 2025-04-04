@@ -28,4 +28,5 @@ export {default as useGetDebtSummary} from './useGetDebtSummary';
 export {default as useGetActiveDebt} from './useGetActiveDebt';
 export {default as useGetPaymentSchedule} from './useGetPaymentSchedule';
 export {default as useSaveDebt} from './useSaveDebt';
+export {default as useUpdatePaymentStatusNew} from './useUpdatePaymentStatusNew';
 

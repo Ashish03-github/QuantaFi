@@ -14,14 +14,23 @@ import {
   BillScreenSkeleton,
 } from '../components/pages/Bills';
 
-import {IBills, ISaveBillRes} from '../hooks/index.type';
+import {IBillDetails, IBills, ISaveBillRes} from '../hooks/index.type';
 import {SCREEN_HEIGHT} from '../theme/layout';
-import {useGetCategory, useTheme, useToast} from '../hooks';
+import {
+  useGetCategory,
+  useTheme,
+  useToast,
+  useUpdatePaymentStatusNew,
+} from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
-import { IBillDetails } from '../hooks/useUpdatePaymentStatus';
+// import { IBillDetails } from '../hooks/useUpdatePaymentStatus';
 import useApi from '../hooks/useApi';
 import { scale } from '../theme/scale';
+// import useUpdatePaymentStatus, {
+//   IBillDetails,
+// } from '../hooks/useUpdatePaymentStatus';
+// import useApi from '../hooks/useApi';
 
 export interface IfilterState {
   startDate: string;
@@ -29,7 +38,7 @@ export interface IfilterState {
   status: string;
   category: string;
   recurrence: string;
-  sortOrder:'asc' | 'desc' | ''
+  sortOrder: 'asc' | 'desc' | '';
 }
 
 const BillScreen = () => {
@@ -97,6 +106,7 @@ const BillScreen = () => {
   const [dropDownCategories, setDropDownCategories] = useState<
     BillCategories[]
   >([]);
+  const [selectedBill, setSelectedBill] = React.useState<IBills>();
 
   const initialFilterState: IfilterState = {
     startDate: '',
@@ -104,23 +114,24 @@ const BillScreen = () => {
     status: '',
     category: '',
     recurrence: '',
-    sortOrder: ''
+    sortOrder: '',
   };
-
   const [filterState, setFilterState] = useState<IfilterState>({
     startDate: '',
     endDate: '',
     status: '',
     category: '',
     recurrence: '',
-    sortOrder:''
+    sortOrder: '',
   });
 
-  const {isUpcomingBillsLoading, upcomingBills} = useGetUpcomingBills(filterState);
+  const {isUpcomingBillsLoading, upcomingBills} =
+    useGetUpcomingBills(filterState);
   const {isPastBillsLoading, pastBills} = useGetPastBills(filterState);
   const {categories} = useGetCategory();
-  const [isSortingVisible, setIsSortingVisible] = useState(false)
-
+  const {updatePaymentStatusLoading, updatePaymentStatus} =
+    useUpdatePaymentStatusNew(selectedBill?._id);
+  const [isSortingVisible, setIsSortingVisible] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -130,7 +141,7 @@ const BillScreen = () => {
         status: '',
         category: '',
         recurrence: '',
-        sortOrder:''
+        sortOrder: '',
       });
     }, []),
   );
@@ -158,50 +169,16 @@ const BillScreen = () => {
     navigation.navigate('AddBill', {data: item});
   };
 
-  const updatePaymentStatus = async (formData: IBillDetails, billId?: string) => {
-    const { makeApiCall } = useApi({
-      url: `/auth/bills/${billId}`,
-      method: 'PUT',
-    });
-      const { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(formData);
-  
-      if (response?.success) {
-        // showToast('success', response.message);
-        return response;
-      }
-  
-      if (!response?.success && response?.message) {
-        // showToast('error', response.message);
-        return response;
-      }
-  
-      if (error) {
-        // showToast('error', error.message);
-      }
-  };
-
-  const updateUsersPaymentStatus = async (item:IBills) => {
-    let data = {
-      "name": item.name,
-      "amount": item.amount,
-      "dueDate": item.dueDate,
-      "recurrence": item.recurrence,
-      "category": item.category,
-      "paymentMethod": item.paymentMethod,
-      "notes": item.notes,
-      "status": "Paid",
-      "daysBefore": item.daysBefore,
-      "timeOfDay": item.timeOfDay,
-      "type": "Email"
+  React.useEffect(() => {
+    if (selectedBill?._id) {
+      let data = {
+        ...selectedBill,
+        status: 'Paid',
+        type: 'email',
+      };
+      updatePaymentStatus(data);
     }
-    try {
-      await updatePaymentStatus(data,item?._id)
-    } catch (error) {
-      console.log("Error :",error)
-    } finally {
-
-    }
-  };
+  }, [selectedBill]);
 
   const onSortPress = () => {
     setIsSortingVisible(prev => !prev);
@@ -264,14 +241,13 @@ const BillScreen = () => {
     }
     return returnValue;
   };
-  
 
   const renderBillItem = ({item}: {item: IBills}) => {
     return (
       <BillCard
         item={item}
         onEditPress={() => navigateToUpdateBills(item)}
-        onMarkPaidPress={()=>updateUsersPaymentStatus(item)}
+        onMarkPaidPress={() => setSelectedBill(item)}
       />
     );
   };
@@ -321,7 +297,7 @@ const BillScreen = () => {
           setCurrentBottomSheet={setCurrentBottomSheet}
           onSortPress={onSortPress}
           isSortingVisible={isSortingVisible}
-          setIsSortingVisible={()=>setIsSortingVisible(false)}
+          setIsSortingVisible={() => setIsSortingVisible(false)}
         />
 
         {/* Bills List */}
