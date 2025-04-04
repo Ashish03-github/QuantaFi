@@ -75,6 +75,19 @@ export interface IPaymentCategoriesRes {
   message: string;
 }
 
+export interface IBillDetails {
+  name: string;
+  amount: string | number;
+  dueDate: string;
+  recurrence: string;
+  category: string;
+  paymentMethod: any;
+  notes: string;
+  status: string;
+  daysBefore: string;
+  timeOfDay: string;
+  type: string;
+}
 export interface ISaveBillRes {
   success: boolean;
   message: string;
@@ -232,36 +245,36 @@ export interface IPastBillsRes {
 }
 
 // Saving Screen Props
-export interface IActiveGoals{
-  values:{
-    "_id"?: string,
-    "name"?: string,
-    "targetAmount": string,
-    "currentAmount": string,
-    "percentage": string,
-    category: string,
-    targetMonth?: string,
-    targetYear?:string
-  },
-  errors:{
-    "_id"?: string,
-    "name"?: string,
-    "targetAmount"?: string,
-    "currentAmount"?: string,
-    "percentage"?: string,
-    category?: string,
-    targetMonth?: string,
-    targetYear?:string
-  }
+export interface IActiveGoals {
+  values: {
+    _id?: string;
+    name?: string;
+    targetAmount: string;
+    currentAmount: string;
+    percentage: string;
+    category: string;
+    targetMonth?: string;
+    targetYear?: string;
+  };
+  errors: {
+    _id?: string;
+    name?: string;
+    targetAmount?: string;
+    currentAmount?: string;
+    percentage?: string;
+    category?: string;
+    targetMonth?: string;
+    targetYear?: string;
+  };
 }
 
-export interface IActiveGoalsRes{
-  success: boolean,
-  message:string;
-  goals: IActiveGoals[]
+export interface IActiveGoalsRes {
+  success: boolean;
+  message: string;
+  goals: IActiveGoals[];
 }
 
-export interface ISaveGoalsRes{
+export interface ISaveGoalsRes {
   success: boolean;
   message: string;
   goal: {
@@ -271,8 +284,8 @@ export interface ISaveGoalsRes{
     currentAmount: number;
     targetDate: string; // ISO date string
     category: string;
-    status: "in-progress" | "completed" | "paused";
-    paymentFrequency: "Monthly" | "Weekly" | "Bi-Weekly" | "One-Time";
+    status: 'in-progress' | 'completed' | 'paused';
+    paymentFrequency: 'Monthly' | 'Weekly' | 'Bi-Weekly' | 'One-Time';
     _id: string;
     milestones: any[]; // If you have a structure for milestones, you can replace `any`
     createdAt: string; // ISO date string
