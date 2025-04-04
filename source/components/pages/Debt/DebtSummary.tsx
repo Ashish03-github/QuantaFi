@@ -18,6 +18,7 @@ const DebtSummary = () => {
 
     // hooks
     const { isDebtSummaryLoading,summary } = useGetDebtSummary()
+     console.log("summary ==>",summary)
     const { isActiveDebtLoading } = useGetActiveDebt()
     const {isPaymentScheduleLoading} = useGetPaymentSchedule()
 
@@ -30,7 +31,7 @@ const DebtSummary = () => {
         <View style={styles.remainingDebtAndInterestItemContainer}>
             <View style={styles.remainingDebtAndInterestContainer}>
                 <LoaderOrContent 
-                    loading={isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading } 
+                    loading={isActiveDebtLoading || isPaymentScheduleLoading } 
                     skeletonStyle={styles.remainingDebtAndInterestItem} 
                 >
                     <View style={styles.remainingDebtAndInterestItem}>
@@ -40,7 +41,7 @@ const DebtSummary = () => {
                 </LoaderOrContent>
 
                 <LoaderOrContent 
-                    loading={isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading } 
+                    loading={isActiveDebtLoading || isPaymentScheduleLoading } 
                     skeletonStyle={styles.remainingDebtAndInterestItem}
                 >
                     <View style={styles.remainingDebtAndInterestItem}>
@@ -51,7 +52,7 @@ const DebtSummary = () => {
             </View>
 
             <LoaderOrContent 
-                loading={isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading } 
+                loading={isActiveDebtLoading || isPaymentScheduleLoading } 
                 skeletonStyle={styles.estimatedTimeTextSkeleton}
             >
                 <Text style={styles.estimatedTimeText}>
@@ -61,7 +62,7 @@ const DebtSummary = () => {
             </LoaderOrContent>
 
             <LoaderOrContent 
-                loading={isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading } 
+                loading={isActiveDebtLoading || isPaymentScheduleLoading} 
                 skeletonStyle={styles.savedInterestTextSkeleton}
             >
                 <Text style={styles.savedInterestText}>

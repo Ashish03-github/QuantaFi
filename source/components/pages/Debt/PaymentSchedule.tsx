@@ -18,6 +18,7 @@ const PaymentSchedule = () => {
         isDebtSummaryLoading ||
         isActiveDebtLoading || 
         isPaymentScheduleLoading
+        // false
     ) {
         return (
             <View style={{ height: scale(140),marginTop:scale(10) }}>

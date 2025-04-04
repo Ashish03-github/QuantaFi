@@ -27,4 +27,5 @@ export {default as useGetActiveGoals} from './useGetActiveGoals';
 export {default as useGetDebtSummary} from './useGetDebtSummary';
 export {default as useGetActiveDebt} from './useGetActiveDebt';
 export {default as useGetPaymentSchedule} from './useGetPaymentSchedule';
+export {default as useSaveDebt} from './useSaveDebt';
 

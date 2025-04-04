@@ -7,17 +7,17 @@ import { DebtSummary, DebtSummaryResponse } from './index.type'
 
 const useGetDebtSummary = () => {
     const [summary, setSummary] = useState<DebtSummary>()
-    const { showToast } = useToast()
     const { loading:isDebtSummaryLoading, makeApiCall } = useApi({
         url:"/auth/debt/summary",
         method:"GET"
     })
+    const { showToast } = useToast()
 
     const getDebtSummary = async () =>{
-        let { response, loading, error } = await makeApiCall<undefined,DebtSummaryResponse>()
+        let { response, error } = await makeApiCall<undefined,DebtSummaryResponse>()
 
+        console.log("response summary ==>",response)
         if (response?.success) {
-            // console.log("response summary ==>",response)
             setSummary(response.summary);
           }
       

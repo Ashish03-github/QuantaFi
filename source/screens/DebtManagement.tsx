@@ -193,7 +193,7 @@ const DebtManagement = () => {
         style={{height:SCREEN_HEIGHT - scale(190)}}
       >
 
-        <LoadingOrContent loading={ isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading} skeletonStyle={styles.addDebtButtonSkeleton}>
+        <LoadingOrContent loading={ false } skeletonStyle={styles.addDebtButtonSkeleton}>
           <Button
             onPress={() => navigation.navigate('AddDebt')}
             withGradient={false}
@@ -204,7 +204,7 @@ const DebtManagement = () => {
         </LoadingOrContent>
 
         {/* tabs */}
-        <LoadingOrContent loading={ isActiveDebtLoading || isDebtSummaryLoading || isPaymentScheduleLoading} skeletonStyle={styles.tabContainerSkeleton}>
+        <LoadingOrContent loading={ false } skeletonStyle={styles.tabContainerSkeleton}>
           <View style={styles.tabContainer}>
             {buttons.map(button => (
               <Button key={button.label} {...button} />

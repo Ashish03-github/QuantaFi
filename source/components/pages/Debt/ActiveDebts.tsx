@@ -6,18 +6,19 @@ import DebtCard from './DebtCard';
 import { CustomizableSkeleton } from '../../common';
 import useDebtStyle from './useDebtStyle';
 import { LoaderProps } from '../../../screens/DebtManagement';
+import { useFocusEffect } from '@react-navigation/native';
 
 const ActiveDebts = () => {
 
     const {  styles } = useDebtStyle()
-    const { activeDebt, isActiveDebtLoading } = useGetActiveDebt();
+    const { activeDebt, isActiveDebtLoading,getActiveDebts } = useGetActiveDebt();
     const { isDebtSummaryLoading } = useGetDebtSummary()
     const {isPaymentScheduleLoading} = useGetPaymentSchedule()
+    // console.log("Active debt: =>",  isActiveDebtLoading)
+
 
     if(
-        isActiveDebtLoading ||
-        isDebtSummaryLoading || 
-        isPaymentScheduleLoading
+        isActiveDebtLoading
     ) {
         return (
             <View style={{ height: scale(310) }}>

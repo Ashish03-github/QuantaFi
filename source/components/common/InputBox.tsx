@@ -25,6 +25,7 @@ interface InputBoxProps extends TextInputProps {
   containerStyle?: StyleProp<ViewStyle>;
   subContainerStyle?: StyleProp<ViewStyle>;
   showCurrencyIcon?: boolean;
+  labelStyle?: StyleProp<TextStyle>;
 }
 
 const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
@@ -52,7 +53,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               ? '70%'
               : '80%',
           }}>
-          <Text style={[styles.label, {color: primaryColor}]}>
+          <Text style={[styles.label, {color: primaryColor}, props.labelStyle]}>
             {props.label}
           </Text>
           <View style={props.showCurrencyIcon? {flexDirection:"row"}:{}}>

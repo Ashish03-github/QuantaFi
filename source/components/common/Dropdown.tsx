@@ -25,6 +25,7 @@ type DropdownProps = PropsWithChildren<{
   selectedTextStyle?:StyleProp<TextStyle>
   renderRightIcon?: (visible?: boolean) => React.ReactElement | null;
   label?:string,
+  labelStyle?:StyleProp<TextStyle>
   renderCustomRightIcon?: string | JSX.Element,
   isSpecialDropdown?: boolean,
   errorTextStyle?: StyleProp<TextStyle>
@@ -48,7 +49,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
               props.label && 
               <Text 
                 style={[
-                  props.error?{...styles.labelStyle,color:Colors.lightRed}:styles.labelStyle
+                  props.error?{...styles.labelStyle,color:Colors.lightRed}:styles.labelStyle,props.labelStyle
               ]}>
                   {props.label}
               </Text>
@@ -121,7 +122,7 @@ const stylesFn = (
     labelStyle:{
       ...Fonts.font600,
       ...Fonts.sz13,
-      marginTop:scale(-4),
+      // marginTop:scale(-4),
       color:Colors.primaryColor,
     },
     dropdownContainerWidth:{width:"85%"},

@@ -1,19 +1,14 @@
-import {View, Text, ScrollView, StyleSheet} from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
+import {View, ScrollView, StyleSheet} from 'react-native';
+import React, {useCallback, useState} from 'react';
 import {
   Button,
   Content,
-  CustomDateRange,
-  Dropdown,
   InputBox,
 } from '../../common';
-import Animated from 'react-native-reanimated';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useGetCategory, useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {FontSize} from '../../../theme/variables';
 import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
-import {ButtonProps} from '../../common/Button';
 import Calander from '../../../../assets/icons/Calander';
 import Dollar from '../../../../assets/icons/Dollar';
 import BillCheck from '../../../../assets/icons/BillCheck';
@@ -29,7 +24,6 @@ import {
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
-import {getMonthName} from '../../../utils/datetime';
 import {validateForm} from '../../../utils/validations';
 import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
 import useSaveBills from '../../../hooks/useSaveBills';

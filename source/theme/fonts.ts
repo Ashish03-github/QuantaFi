@@ -105,7 +105,7 @@ export default function (Colors: ThemeColors) {
     extraSmallFontSize: {fontSize: moderateScale(10)},
     smallFontSize: {fontSize: moderateScale(12)},
     defaultFontSize: {fontSize: moderateScale(14)},
-    mediumFontSize: {fontSize: moderateScale(16)},
+    mediumFontSize: {fontSize: moderateScale(15)},
     bigFontSize: {fontSize: moderateScale(18)},
     hugeFontSize: {fontSize: moderateScale(25)},
     sz1: {
