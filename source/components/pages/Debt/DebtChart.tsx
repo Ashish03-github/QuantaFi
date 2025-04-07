@@ -12,6 +12,7 @@ import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
 import { scale } from '../../../theme/scale';
+import useGetDebtChartData from '../../../hooks/useGetDebtChartData';
 
 interface BudgetChartProps {
   filterDates: {
@@ -41,6 +42,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, chartData} =
     useGetExpensesAgainstBudget(filterDates);
+  // const { debtChartData } = useGetDebtChartData()
 
   const activeCategories = [
     {label: 'Last 30 days', value: '30days'},

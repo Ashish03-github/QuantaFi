@@ -14,9 +14,8 @@ const useGetDebtSummary = () => {
     const { showToast } = useToast()
 
     const getDebtSummary = async () =>{
-        let { response, error } = await makeApiCall<undefined,DebtSummaryResponse>()
-
-        console.log("response summary ==>",response)
+        let { response, error } = await makeApiCall<DebtSummary,DebtSummaryResponse>()
+        // console.log("response summary ==>",response)
         if (response?.success) {
             setSummary(response.summary);
           }

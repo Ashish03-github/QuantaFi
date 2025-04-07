@@ -1,11 +1,10 @@
 import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
-import React, {useCallback, useState} from 'react';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import React, { useState} from 'react';
+import { useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 
 import {Button, Content, CustomizableSkeleton} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
-import {IBills, ISaveBillRes} from '../hooks/index.type';
 import {
   useGetActiveDebt,
   useGetDebtSummary,
@@ -21,6 +20,7 @@ import {
   PaymentSchedule, 
 } from '../components/pages/Debt';
 import DebtChart from '../components/pages/Debt/DebtChart';
+import axios from 'axios';
 
 export interface IfilterState {
   startDate: string;
@@ -189,14 +189,15 @@ const DebtManagement = () => {
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
+        nestedScrollEnabled={false}
         showsVerticalScrollIndicator={false}
         style={{height:SCREEN_HEIGHT - scale(190)}}
       >
 
-        <LoadingOrContent loading={ false } skeletonStyle={styles.addDebtButtonSkeleton}>
+        <LoadingOrContent loading={ isActiveDebtLoading || isPaymentScheduleLoading } skeletonStyle={styles.addDebtButtonSkeleton}>
           <Button
-            onPress={() => navigation.navigate('AddDebt')}
-            withGradient={false}
+            onPress={() => navigation.navigate('AddDebt',{id:undefined})}
+            withGradient={ false }
             style={styles.addDebtButton}
             label={'Add a Debt +'}
             textStyle={styles.addDebtText}
@@ -204,7 +205,7 @@ const DebtManagement = () => {
         </LoadingOrContent>
 
         {/* tabs */}
-        <LoadingOrContent loading={ false } skeletonStyle={styles.tabContainerSkeleton}>
+        <LoadingOrContent loading={ isActiveDebtLoading || isPaymentScheduleLoading } skeletonStyle={styles.tabContainerSkeleton}>
           <View style={styles.tabContainer}>
             {buttons.map(button => (
               <Button key={button.label} {...button} />

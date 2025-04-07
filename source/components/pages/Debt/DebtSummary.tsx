@@ -18,7 +18,6 @@ const DebtSummary = () => {
 
     // hooks
     const { isDebtSummaryLoading,summary } = useGetDebtSummary()
-     console.log("summary ==>",summary)
     const { isActiveDebtLoading } = useGetActiveDebt()
     const {isPaymentScheduleLoading} = useGetPaymentSchedule()
 

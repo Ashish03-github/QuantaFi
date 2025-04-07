@@ -3,7 +3,7 @@ import React from 'react';
 import useApi from './useApi';
 import useToast from './useToast';
 import {BillCategories} from '../components/pages/Bills/AddBills';
-import {IBills, ISaveBillRes} from './index.type';
+import {DebtsResponse, IBills, ISaveBillRes} from './index.type';
 
 interface DebtPayload {
     name: string;
@@ -18,14 +18,14 @@ interface DebtPayload {
 
 const useSaveDebt = (debtId?: string) => {
   const {loading, makeApiCall} = useApi({
-    url: debtId ? `/auth/bills/${debtId}` : '/auth/add-debt',
+    url: debtId ? `/auth/debts/update/${debtId}` : '/auth/add-debt',
     method: debtId ? 'PUT' : 'POST',
   });
 
   const {showToast} = useToast();
 
   const saveDebt = async (formData: DebtPayload) => {
-    let {response, error} = await makeApiCall<DebtPayload, ISaveBillRes>(
+    let {response, error} = await makeApiCall<DebtPayload, DebtsResponse>(
       formData,
     );
 

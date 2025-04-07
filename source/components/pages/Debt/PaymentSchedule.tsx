@@ -15,10 +15,8 @@ const PaymentSchedule = () => {
     const {isPaymentScheduleLoading,schedules} = useGetPaymentSchedule()
 
     if(
-        isDebtSummaryLoading ||
         isActiveDebtLoading || 
         isPaymentScheduleLoading
-        // false
     ) {
         return (
             <View style={{ height: scale(140),marginTop:scale(10) }}>
@@ -34,6 +32,7 @@ const PaymentSchedule = () => {
             <FlatList
                 data={schedules}
                 showsVerticalScrollIndicator={false}
+                nestedScrollEnabled={true}
                 ListHeaderComponent={
                     <View style={styles.headingContainer}>
                     <View style={styles.monthHeadingContainer}>

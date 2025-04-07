@@ -9,3 +9,4 @@ export {default as ForgotPasswordScreen} from './ForgotPassword';
 export {default as BudgetTrackingScreen} from './BudgetTracking';
 export {default as SavingScreen } from './Savings'
 export {default as DebtManagement } from './DebtManagement'
+export {default as MyProfile } from './MyProfile'

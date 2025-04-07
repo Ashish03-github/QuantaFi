@@ -16,15 +16,18 @@ import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Dollar from '../../../assets/icons/Dollar';
 import { scale } from '../../theme/scale';
+import Info from '../../../assets/icons/Info';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
+  isInfoIconVisible?:boolean,
   icon?: string | JSX.Element;
   error?: string;
   style?: StyleProp<TextStyle>;
   containerStyle?: StyleProp<ViewStyle>;
   subContainerStyle?: StyleProp<ViewStyle>;
   showCurrencyIcon?: boolean;
+  showPercentageIcon?: boolean;
   labelStyle?: StyleProp<TextStyle>;
 }
 
@@ -53,9 +56,15 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               ? '70%'
               : '80%',
           }}>
-          <Text style={[styles.label, {color: primaryColor}, props.labelStyle]}>
-            {props.label}
-          </Text>
+          {!props.isInfoIconVisible? (
+            <Text style={[styles.label, {color: primaryColor}, props.labelStyle]}>
+              {props.label}
+            </Text>
+          ) : (
+            <Text style={[styles.label, {color: primaryColor}, props.labelStyle]}>
+              {props.label} {" "} <Info />
+            </Text>
+          )}
           <View style={props.showCurrencyIcon? {flexDirection:"row"}:{}}>
             {
               props.showCurrencyIcon && <Text style={styles.dollarTextStyle}>$</Text>
@@ -67,6 +76,9 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               style={[styles.textInput, props.style, {color: whiteColor}]}
               placeholderTextColor={Colors.lightGrey}
             />
+            {
+              props.showPercentageIcon && <Text style={styles.dollarTextStyle}>%</Text>
+            }
           </View>
         </View>
         <View style={[Layout.row, Layout.alignItemsCenter]}>
@@ -134,7 +146,7 @@ const stylesFn = (
     dollarTextStyle:{
       ...Fonts.mediumFontSize,
       color:Colors.grey,
-      ...Fonts.font600,
+      ...Fonts.font800,
       marginTop:scale(5),
       marginRight:scale(5)
     },

@@ -1,5 +1,5 @@
 import {View, ScrollView, StyleSheet} from 'react-native';
-import React, {useCallback, useState} from 'react';
+import React from 'react';
 import {
   Button,
   Content,
@@ -17,47 +17,28 @@ import {scale} from '../../../theme/scale';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
 import {
   RouteProp,
-  useFocusEffect,
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
-import {validateAddDebtForm, validateForm} from '../../../utils/validations';
-import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
-import useSaveBills from '../../../hooks/useSaveBills';
+import {validateAddDebtForm} from '../../../utils/validations';
 import SingleDatePicker from '../../common/SingleDatePicker';
-import {IBills} from '../../../hooks/index.type';
 import {
   DrawerNavigation,
 } from '../../../navigation';
 import NotificationPreferencesSection from '../Bills/NotificationPreferencesSection';
 import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
-
-export type BillCategories = {
-  label: string;
-  value: string;
-};
-
-export type PaymentCategories = {
-  label: string;
-  value: string;
-};
+import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
+import { formatCurrency } from '../../../utils/formattedText';
 
 const AddDebt = () => {
+
   const {Colors, Fonts, Layout} = useTheme();
+  const navigation = useNavigation<DrawerNavigation>();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
-
-  // const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
-
-  // const [dropDownCategories, setDropDownCategories] = useState<
-  //   BillCategories[]
-  // >([]);
-  // const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<
-  //   PaymentCategories[]
-  // >([]);
 
   const initialState = {
     name: {value: '', error: ''},
@@ -70,76 +51,41 @@ const AddDebt = () => {
     type: {value: 'email', error: ''},
   }
 
-  const [state, setState] = useState(initialState);
-
-  // const {categories} = useGetCategory();
-  // const {paymentCategories} = useGetPaymentCategories();
+  const [state, setState] = React.useState(initialState);
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
     'addEdit' | 'calendar' | ''
   >('');
 
-  // Edit Bills Details
-  // const route = useRoute<AddBillRouteProps['route']>();
-  const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
-  const {data: EditBillData} = route.params || {};
+  const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
+  const { id } = route.params || {};
+  // hooks
+  const { saveDebt } = useSaveDebt(id)
+  const { debt, getDebtById } = useGetDebtDetailsById(id)
+  // console.log("debt.interestRate =>")
 
-  const { saveDebt } = useSaveDebt()
-
-
-  // useFocusEffect(
-  //   useCallback(()=>{
-  //     setState(initialState)
-  //   },[EditBillData])
-  // )
-
-  React.useEffect(() => {
-    if (EditBillData) {
-      setState({
-        name: {value: EditBillData.name || '', error: ''},
-        initialAmount: {
-          value: EditBillData.amount ? `${EditBillData.amount}` : '',
-          numericValue: EditBillData.amount ? `${EditBillData.amount}` : '',
-          error: '',
-        },
-        dueDate: {value: EditBillData.dueDate.split('T')[0] || '', error: ''},
-        interestRate: {value: EditBillData.paymentMethod || '', error: ''},
-        minimumPayment: {value: EditBillData.recurrence || '', error: '', numericValue:''},
-        daysBefore: {value: EditBillData.daysBefore || '1', error: ''},
-        timeOfDay: {value: EditBillData.timeOfDay || '11:00 AM', error: ''},
-        type: {value: EditBillData.type || 'email', error: ''},
-      });
+  React.useEffect(()=>{
+    if(id){
+      getDebtById()
     }
-  }, [EditBillData]);
+  },[id])
 
-  // React.useEffect(() => {
-  //   let temCategories: BillCategories[] = [];
-  //   if (categories?.categories.length) {
-  //     temCategories = categories?.categories.map(cat => {
-  //       return {
-  //         label: cat,
-  //         value: cat,
-  //       };
-  //     });
-  //   }
-  //   setDropDownCategories(temCategories);
-  // }, [categories]);
-
-  // React.useEffect(() => {
-  //   let temCategories: PaymentCategories[] = [];
-  //   if (paymentCategories?.paymentMethods.length) {
-  //     temCategories = paymentCategories?.paymentMethods.map(cat => {
-  //       return {
-  //         label: cat,
-  //         value: cat,
-  //       };
-  //     });
-  //     setDropDownPaymentMethods(temCategories);
-  //   }
-  // }, [paymentCategories]);
+  React.useEffect(()=>{
+    if(id){
+      setState({
+        name: {value: debt.name, error: ''},
+        initialAmount: {value: debt.initialAmount.toString(), error: '', numericValue: debt.initialAmount},
+        interestRate: {value:debt.interestRate.toString(),error: ''},
+        minimumPayment: {value: debt.minimumPayment.toFixed(1), error: '', numericValue: debt.minimumPayment},
+        dueDate: {value: debt.dueDate, error: ''},
+        daysBefore: {value: '1', error: ''},
+        timeOfDay: {value: '11:00 AM', error: ''},
+        type: {value: 'email', error: ''},
+      })
+    }
+  },[debt])
 
   const submitDebtForm = async () => {
     let {isValid, newState} = validateAddDebtForm(state);
-    // setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
       let data = {
@@ -147,7 +93,7 @@ const AddDebt = () => {
         initialAmount: state.initialAmount.numericValue,
         dueDate: state.dueDate.value,
         interestRate: state.interestRate.value,
-        minimumPayment: state.minimumPayment.value,
+        minimumPayment: state.minimumPayment.numericValue,
         daysBefore: state.daysBefore.value,
         timeOfDay: state.timeOfDay.value,
         type: state.type.value,
@@ -155,16 +101,16 @@ const AddDebt = () => {
       // @ts-ignore
       try {
         await saveDebt(data);
-        setState(initialState)
-        navigation.navigate("Debt")
       } catch (error) {
         console.log("Add Debt Failed", error)
+      } finally{
+        setState(initialState)
+        navigation.navigate("Debt")
       }
     }
   };
 
   // ====================== UI =========================
-
   const getBottomSheetDetails = () => {
     const returnValue = {
       text: '',
@@ -198,21 +144,20 @@ const AddDebt = () => {
     return returnValue;
   };
 
-  const navigation = useNavigation<DrawerNavigation>();
-
   return (
     <Content
-      headerText={EditBillData?._id ? 'Edit debt' : 'Add a debt'}
+      headerText={id ? 'Edit debt' : 'Add a debt'}
       bottomSheetTitle={getBottomSheetDetails().text}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
-        style={{height: SCREEN_HEIGHT - scale(120)}}
+        nestedScrollEnabled={false}
+        style={{height: SCREEN_HEIGHT - scale(100)}}
         showsVerticalScrollIndicator={false}>
 
-        <View style={{height:SCREEN_HEIGHT/1.38}}>
+        <View style={{height:SCREEN_HEIGHT/1.32}}>
           <InputBox
             label="Debt name"
             value={state.name.value}
@@ -234,7 +179,7 @@ const AddDebt = () => {
             label="Initial debt amount"
             keyboardType="number-pad"
             showCurrencyIcon={true}
-            value={state.initialAmount.value}
+            value={formatCurrency(state.initialAmount.value)}
             error={state.initialAmount.error}
             placeholder={"Enter initial amount"}
             style={{...Layout.fullWidth}}
@@ -259,19 +204,18 @@ const AddDebt = () => {
 
           <InputBox
             label="Interest rate (APR)"
-            keyboardType="number-pad"
+            isInfoIconVisible={true}
             showCurrencyIcon={true}
-            value={state.interestRate.value}
+            keyboardType="number-pad"
+            value={formatCurrency(state.interestRate.value)}
             error={state.interestRate.error}
             placeholder={"Enter interest rate"}
-            style={{...Layout.fullWidth}}
+            style={{...Layout.fill}}
             labelStyle={styles.inputLabelStyle}
             containerStyle={styles.containerStyle}
             subContainerStyle={styles.subContainerStyle}
             onChangeText={value => {
-              let numericValue = value.replace(/[^0-9.]/g, '0');
-              let formattedValue =
-                parseFloat(numericValue).toLocaleString('en-US');
+              let formattedValue = formatCurrency(value)
               setState(prevVal => ({
                 ...prevVal,
                 interestRate: {
@@ -290,20 +234,20 @@ const AddDebt = () => {
             value={state.minimumPayment.value}
             error={state.minimumPayment.error}
             placeholder={"Enter monthly payment"}
-            style={{...Layout.fullWidth}}
+            style={{...Layout.fill}}
             labelStyle={styles.inputLabelStyle}
             containerStyle={styles.containerStyle}
             subContainerStyle={styles.subContainerStyle}
             onChangeText={value => {
-              let numericValue = value.replace(/[^0-9.]/g, '0');
-              let formattedValue =
-                parseFloat(numericValue).toLocaleString('en-US');
+              // let numericValue = value.replace(/[^0-9.]/g, '0');
+              // let formattedValue =
+              //   parseFloat(numericValue).toLocaleString('en-US');
               setState(prevVal => ({
                 ...prevVal,
                 minimumPayment: {
-                  value: formattedValue,
+                  value: value,
                   error: '',
-                  numericValue:numericValue
+                  numericValue:value
                 },
               }));
             }}
@@ -316,7 +260,7 @@ const AddDebt = () => {
             error={state.dueDate.error}
             label="Payment due date"
             placeholder={
-              state.dueDate.value ? state.dueDate.value : 'Select due date'
+              state.dueDate.value ? state.dueDate.value.split('T')[0].split('-').reverse().join('-') : 'Select due date'
             }
             onChange={() => {}}
             onFocus={() => setCurrentBottomSheet('calendar')}

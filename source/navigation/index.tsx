@@ -8,6 +8,7 @@ import {
   ForgotPasswordScreen,
   HomeScreen,
   LoginScreen,
+  MyProfile,
   RegisterScreen,
   SavingScreen,
   SetupBudgetScreen,
@@ -53,6 +54,7 @@ export type RootDrawerParamList = {
   Budget: undefined;
   Expenses: undefined;
   Debt?: undefined;
+  AddDebt:{ id?: string };
   Notifications?: undefined;
   MyProfile?: undefined;
   Bills?: undefined;
@@ -60,7 +62,6 @@ export type RootDrawerParamList = {
   Savings:undefined;
   GoalDetails:{ id?: string };
 
-  AddDebt:undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -95,7 +96,7 @@ function Root() {
       <Drawer.Screen name="Debt" component={DebtManagement} />
       <Drawer.Screen name="AddDebt" component={AddDebt} />
       <Drawer.Screen name="Notifications" component={HomeScreen} />
-      <Drawer.Screen name="MyProfile" component={HomeScreen} />
+      <Drawer.Screen name="MyProfile" component={MyProfile} />
       <Drawer.Screen name="Savings" component={Savings} />
       <Drawer.Screen name="Bills" component={BillScreen} />
       <Drawer.Screen name="AddBill" component={AddBills} />

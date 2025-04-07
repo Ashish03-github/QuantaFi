@@ -111,7 +111,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
                 </Text>
               </>
             )}
-            onPress={() => props.navigation.navigate('Debt')}
+            onPress={() => props.navigation.navigate('MyProfile')}
           />
         </View>
       </View>

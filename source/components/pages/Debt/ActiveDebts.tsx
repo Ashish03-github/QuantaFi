@@ -6,15 +6,17 @@ import DebtCard from './DebtCard';
 import { CustomizableSkeleton } from '../../common';
 import useDebtStyle from './useDebtStyle';
 import { LoaderProps } from '../../../screens/DebtManagement';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 const ActiveDebts = () => {
 
     const {  styles } = useDebtStyle()
+    const navigation = useNavigation()
+
+    //hooks
     const { activeDebt, isActiveDebtLoading,getActiveDebts } = useGetActiveDebt();
     const { isDebtSummaryLoading } = useGetDebtSummary()
     const {isPaymentScheduleLoading} = useGetPaymentSchedule()
-    // console.log("Active debt: =>",  isActiveDebtLoading)
 
 
     if(
@@ -38,8 +40,15 @@ const ActiveDebts = () => {
                     data={activeDebt}
                     keyExtractor={(item) => item._id}
                     showsVerticalScrollIndicator={false}
+                    nestedScrollEnabled={true}
                     renderItem={({ item }) => <DebtCard item={item} />}
                 />
+                // <>
+                //     {
+                //         activeDebt?.map((item) =><DebtCard item={item} />)
+                //     }
+                // </>
+                
             ) : (
                 <View style={styles.noItemFountContainer}>
                     <Text style={styles.messageText}>Not Found</Text>

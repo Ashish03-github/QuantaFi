@@ -5,9 +5,11 @@ import { EditIcon } from '../../../../assets/icons'
 import { btnOpacity } from '../../../theme/variables'
 import { useTheme } from '../../../hooks'
 import { Debt } from '../../../hooks/index.type'
+import { useNavigation } from '@react-navigation/native'
+import { DrawerNavigation } from '../../../navigation'
 
 interface DebtCardProps {
-    item:Debt
+    item:Debt,
 }
 
 const DebtCard = ({
@@ -15,6 +17,12 @@ const DebtCard = ({
 }:DebtCardProps) => {
     const { styles } = useDebtStyle()
     const { Colors } = useTheme()
+
+    const navigation = useNavigation<DrawerNavigation>()
+    const navigateToAddDebt = (debt: Debt) => {
+        navigation.navigate('AddDebt',{id:debt._id})
+    }
+
     return (
         <View style={styles.debtItemContainer}>
             <View style={styles.billHeadingContainer}>
@@ -43,8 +51,7 @@ const DebtCard = ({
                 <View style={styles.editAndMarkAsPaidContainer}>
                 <TouchableOpacity
                     activeOpacity={btnOpacity}
-                    // onPress={() => navigateToUpdateBills(item)}
-                    // onPress={onEditPress}
+                    onPress={() => navigateToAddDebt(item)}
                     style={styles.editIconButton}>
                     <EditIcon />
                 </TouchableOpacity>
