@@ -351,3 +351,22 @@ export interface PaymentScheduleResponse {
   message: string;
   schedule: PaymentSchedule[];
 }
+
+// Profile
+
+export interface UserProfileResponse {
+  message: string;
+  success: boolean;
+  userProfile: UserProfile;
+}
+
+export interface UserProfile {
+  _id: string;
+  createdAt: string; // ISO date string
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  password: string;
+  notificationMethods: string[];
+}

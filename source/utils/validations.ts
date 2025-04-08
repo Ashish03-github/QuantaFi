@@ -275,3 +275,43 @@ export const validateSaveGoalsDetails = (state: IActiveGoals) => {
   return { valid, newState };
 };
 
+
+export const validateEditProfileForm = (state:any) =>{
+  let isValid = true;
+  const newState = {...state};
+
+  // First Name validation
+  if (!state.fname.value.trim()) {
+      newState.fname.error = 'First name is required';
+      isValid = false;
+  } else {
+      newState.fname.error = '';
+  }
+
+  // Last Name validation
+  if (!state.lname.value.trim()) {
+      newState.lname.error = 'Last name is required';
+      isValid = false;
+  } else {
+      newState.lname.error = '';
+  }
+
+  // Phone validation (basic: 10-digit number)
+  const phoneRegex = /^[0-9]{10}$/;
+  if (!phoneRegex.test(state.phone.value)) {
+      newState.phone.error = 'Invalid phone number';
+      isValid = false;
+  } else {
+      newState.phone.error = '';
+  }
+
+  // Date of Birth validation (basic: must not be empty)
+  if (!state.dob.value.trim()) {
+      newState.dob.error = 'Date of birth is required';
+      isValid = false;
+  } else {
+      newState.dob.error = '';
+  }
+
+  return { isValid, newState };
+} 

@@ -79,6 +79,7 @@ const Content: FC<ContentProps> = props => {
     }, [loginReducer]),
   );
 
+
   return (
     <View style={[styles.container]}>
       <Image
@@ -126,18 +127,18 @@ const Content: FC<ContentProps> = props => {
           <VerifyEmail />
         </BottomSheet>
       ) : !loggedInUser.loading &&
-        !(
-          loggedInUser.user?.userProfile.firstName ||
-          loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
-        ) ? (
-        <BottomSheet
-          open={false}
-          height={480}
-          title="Save your profile details">
-          <SavePersonalInfo />
-        </BottomSheet>
-      ) : props.showBottomSheet && props.bottomSheetTitle ? (
+      !(
+        loggedInUser.user?.userProfile.firstName ||
+        loggedInUser.user?.userProfile.lastName ||
+        loggedInUser.user?.userProfile.phoneNumber
+      ) ? (
+      <BottomSheet
+        open={true}
+        height={480}
+        title="Save your profile details">
+        <SavePersonalInfo />
+      </BottomSheet>
+    )  : props.showBottomSheet && props.bottomSheetTitle ? (
         <BottomSheet
           open={props.showBottomSheet}
           onClose={props.onCloseBottomSheet}

@@ -2,7 +2,7 @@ import { View, Text, StyleSheet } from 'react-native'
 import React, { useCallback } from 'react'
 import { useTheme } from '../../../hooks'
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
-import { SCREEN_HEIGHT } from '../../../theme/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../theme/layout'
 import { scale } from '../../../theme/scale'
 
 const useProfileStyle = () => {
@@ -30,12 +30,136 @@ const styleFn = (
         height:SCREEN_HEIGHT * 0.3,
         ...Layout.colCenter
     },
+    userIconContainer:{
+        width:scale(86),
+        height:scale(86),
+        borderRadius:scale(86),
+        borderWidth:1,
+        backgroundColor:Colors.backgroundColor2,
+        borderColor:Colors.primaryColor,
+        ...Layout.colCenter
+    },
+    usernameText:{
+        ...Fonts.font600,
+        ...Fonts.sz16,
+        color:Colors.white,
+        marginTop:scale(10)
+    },
+    emailText:{
+        ...Fonts.font500,
+        ...Fonts.sz13,
+        color:Colors.white,
+        // marginTop:scale(10)
+    },
+    editButton:{
+        width:scale(120),
+        height:scale(36),
+        borderRadius:scale(40),
+        marginTop:scale(15),
+        backgroundColor:Colors.primaryColor,
+        ...Layout.colCenter,
+    },
+    editButtonText:{
+        ...Fonts.font500,
+        ...Fonts.sz15,
+        color:Colors.black,
+    },
     profileServicesDetailsContainer:{
         height:SCREEN_HEIGHT * 0.7,
         borderTopWidth:scale(1),
-        borderTopColor:Colors.backgroundColor2,
+        borderTopColor:Colors.grey,
         paddingTop:scale(10)
-    }
+    },
+    notificationPreferenceHeadingText:{
+        ...Fonts.font500,
+        ...Fonts.defaultFontSize,
+        color:Colors.white
+    },
+    notificationPreferenceBodyText:{
+        ...Fonts.font500Italic,
+        ...Fonts.sz10,
+        color:Colors.white
+    },
+    notificationContainer:{
+        ...Layout.row,
+    },
+    notificationItemContainer:{
+        flex:0.8,
+        ...Layout.justifyContentCenter
+    },
+    toogleButtonContainer:{
+        flex:0.2,
+        ...Layout.alignItemsCenter
+    },
+    toggleButtonOuterContainer:{
+        width: 33,
+        height: 20,
+        borderRadius: 25,
+    },
+    toggleButtonCircle:{
+        width: 16,
+        height: 16,
+        borderRadius: 20,
+    },
+    editDetailsInputFieldContainer:{
+        marginTop:scale(10),
+        backgroundColor:Colors.backgroundColor2
+    },
+    dropdownItemContainerStyle: {
+        width: Layout.screenWidth.width - 60,
+        marginLeft: scale(-20),
+        // height:scale(200)
+      },
+      errorText: {
+        ...Fonts.font500,
+        ...Fonts.defaultFontSize,
+        color: Colors.lightRed,
+        marginTop: 10,
+        marginHorizontal: scale(25),
+      },
+    containerStyle: {
+        ...Layout.alignItemSelfCenter,
+        marginTop: 14,
+        borderRadius: scale(20),
+      },
+      subContainerStyle: {
+        backgroundColor: Colors.backgroundColor2,
+        height: SCREEN_HEIGHT * 0.07,
+        width: Layout.screenWidth.width - 60,
+        borderRadius: scale(20),
+        borderWidth: 0,
+        ...Layout.alignItemSelfCenter,
+      },
+    durationFontText: {
+        ...Fonts.sz10,
+      },
+      durationButtonStyle: {
+        marginHorizontal: 4,
+        paddingVertical: 6,
+        paddingHorizontal: 16,
+      },
+      placeholderTextStyle: {
+        ...Fonts.font500,
+        ...Fonts.mediumFontSize,
+        color: Colors.lightGrey,
+      },
+    saveProfileDetailsButtonsContainer:{
+        width: SCREEN_WIDTH - scale(60),
+        marginTop:scale(20),
+        ...Layout.row,
+        ...Layout.justifyContentBetween
+    },
+    saveProfileDetailsButton:{
+        width:scale(127),
+        height:scale(50),
+        borderRadius:scale(1000),
+        backgroundColor:Colors.primaryColor,
+    },
+    cancelDeleteText:{
+        ...Fonts.sz16,
+        ...Fonts.font600,
+        color:Colors.white,
+    },
 })
 
 export default useProfileStyle
