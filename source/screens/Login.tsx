@@ -37,6 +37,8 @@ const LoginScreen = () => {
   const [state, setState] = React.useState({
     email: {value: 'anjani@the-algo.com', error: ''},
     password: {value: 'Test@123', error: ''},
+    // email: {value: 'ashish.y@the-algo.com', error: ''},
+    // password: {value: 'Test@123', error: ''},
   });
 
   const {styles} = usePreAuthStyles();

@@ -1,10 +1,11 @@
 import { View, Text, StyleProp, ViewStyle } from 'react-native'
 import React from 'react'
 import useDebtStyle from './useDebtStyle';
-import { useGetActiveDebt, useGetDebtSummary, useGetPaymentSchedule } from '../../../hooks';
+import { useGetActiveDebt, useGetDebtComparision, useGetPaymentSchedule } from '../../../hooks';
 import { CustomizableSkeleton } from '../../common';
 import { scale } from '../../../theme/scale';
 import DebtSummarySkeleton from './DebtSummarySkeleton';
+import { DebtComparisonResponse, DebtMethodInfo } from '../../../hooks/index.type';
 
 
 interface LoaderProps{
@@ -12,14 +13,28 @@ interface LoaderProps{
     skeletonStyle?: StyleProp<ViewStyle>,
     children?: React.ReactNode
 }
-const DebtSummary = () => {
+
+interface IDebtSummary {
+    activeTab:"snowballMethod" | "avalancheMethod"
+}
+const DebtSummary = ({
+    activeTab
+}:IDebtSummary) => {
 
     const {  styles } = useDebtStyle()
+    const [data, setData] = React.useState<DebtMethodInfo>()
 
     // hooks
-    const { isDebtSummaryLoading,summary } = useGetDebtSummary()
+    const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
     const { isActiveDebtLoading } = useGetActiveDebt()
     const {isPaymentScheduleLoading} = useGetPaymentSchedule()
+
+    React.useEffect(()=>{
+        if(comparisonData){
+            setData(comparisonData[activeTab])
+        }
+    },[activeTab])
+
 
     // Loader
     const LoaderOrContent = ({loading, skeletonStyle, children}:LoaderProps) =>{
@@ -35,7 +50,7 @@ const DebtSummary = () => {
                 >
                     <View style={styles.remainingDebtAndInterestItem}>
                         <Text style={styles.remainingDebtText}>Total remaining debt</Text>
-                        <Text style={styles.remainingAmountText}>{summary?.totalRemainingDebt}</Text>
+                        <Text style={styles.remainingAmountText}>{comparisonData?.totalRemainingDebt}</Text>
                     </View>
                 </LoaderOrContent>
 
@@ -45,7 +60,7 @@ const DebtSummary = () => {
                 >
                     <View style={styles.remainingDebtAndInterestItem}>
                         <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
-                        <Text style={styles.remainingAmountText}>{summary?.totalRemainingDebt}</Text>
+                        <Text style={styles.remainingAmountText}>{data?.totalInterestPaid}</Text>
                     </View>
                 </LoaderOrContent>
             </View>
@@ -56,7 +71,7 @@ const DebtSummary = () => {
             >
                 <Text style={styles.estimatedTimeText}>
                     Estimated time to become debt-free is 
-                    <Text style={styles.monthAndSavedAmountText}> {summary?.estimatedDebtFreeTime}</Text>
+                    <Text style={styles.monthAndSavedAmountText}> {data?.estimatedTimeToDebtFree}</Text>
                 </Text>
             </LoaderOrContent>
 
@@ -66,7 +81,7 @@ const DebtSummary = () => {
             >
                 <Text style={styles.savedInterestText}>
                     Total Interest Saved 
-                    <Text style={styles.monthAndSavedAmountText}> {summary?.totalInterestSaved}</Text>
+                    <Text style={styles.monthAndSavedAmountText}> {data?.totalInterestSaved}</Text>
                 </Text>
             </LoaderOrContent>
         </View>

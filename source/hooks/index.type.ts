@@ -31,6 +31,7 @@ export interface IForgotPasswordRes {
 export interface ISaveProfileReq {
   firstName?: string;
   lastName?: string;
+  dob?:string;
   phoneNumber?: string;
   password?: string;
 }
@@ -317,7 +318,6 @@ export interface DebtsResponse {
   debts: Debt[];
 }
 
-
 export interface DebtMethod {
   totalInterestPaid: string;
 }
@@ -338,6 +338,19 @@ export interface DebtSummaryResponse {
   summary: DebtSummary;
 }
 
+export interface DebtComparisonResponse {
+  success: boolean;
+  message: string;
+  totalRemainingDebt: string;
+  snowballMethod: DebtMethodInfo;
+  avalancheMethod: DebtMethodInfo;
+}
+
+export interface DebtMethodInfo {
+  totalInterestPaid: string;
+  estimatedTimeToDebtFree: string;
+  totalInterestSaved: string;
+}
 
 export interface PaymentSchedule {
   debtName: string;
@@ -352,8 +365,21 @@ export interface PaymentScheduleResponse {
   schedule: PaymentSchedule[];
 }
 
-// Profile
+export interface DebtProgressDataset {
+  label: string;
+  data: number[];
+  borderColor: string;
+  backgroundColor: string;
+  tension: number;
+}
+export interface DebtProgressResponse {
+  success: boolean;
+  message: string;
+  labels: string[];
+  datasets: DebtProgressDataset[];
+}
 
+// Profile
 export interface UserProfileResponse {
   message: string;
   success: boolean;
@@ -369,4 +395,17 @@ export interface UserProfile {
   phoneNumber: string;
   password: string;
   notificationMethods: string[];
+}
+export interface IUser {
+  _id: string;
+  email: string;
+  notificationMethods: string[];
+  firstName: string;
+  lastName: string;
+}
+
+export interface INotificationPreferenceResponse {
+  success: boolean;
+  message: string;
+  user: IUser;
 }

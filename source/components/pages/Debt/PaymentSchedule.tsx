@@ -2,7 +2,7 @@ import { View, Text, FlatList } from 'react-native'
 import React from 'react'
 import useDebtStyle from './useDebtStyle'
 import { scale } from '../../../theme/scale'
-import { useGetActiveDebt, useGetDebtSummary, useGetPaymentSchedule } from '../../../hooks'
+import { useGetActiveDebt, useGetDebtComparision, useGetPaymentSchedule } from '../../../hooks'
 import PaymentScheduleItem from './PaymentScheduleItem'
 import { CustomizableSkeleton } from '../../common'
 
@@ -10,7 +10,7 @@ const PaymentSchedule = () => {
 
     const { styles } = useDebtStyle()
     // hooks
-    const { isDebtSummaryLoading,summary } = useGetDebtSummary()
+    const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
     const { isActiveDebtLoading } = useGetActiveDebt()
     const {isPaymentScheduleLoading,schedules} = useGetPaymentSchedule()
 

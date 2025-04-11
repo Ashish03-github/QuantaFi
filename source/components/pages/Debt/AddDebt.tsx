@@ -61,7 +61,6 @@ const AddDebt = () => {
   // hooks
   const { saveDebt } = useSaveDebt(id)
   const { debt, getDebtById } = useGetDebtDetailsById(id)
-  // console.log("debt.interestRate =>")
 
   React.useEffect(()=>{
     if(id){
@@ -231,7 +230,7 @@ const AddDebt = () => {
             label="Minimum monthly payment"
             keyboardType="number-pad"
             showCurrencyIcon={true}
-            value={state.minimumPayment.value}
+            value={formatCurrency(state.minimumPayment.value)}
             error={state.minimumPayment.error}
             placeholder={"Enter monthly payment"}
             style={{...Layout.fill}}

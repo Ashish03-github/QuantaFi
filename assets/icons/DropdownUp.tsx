@@ -2,7 +2,7 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import Svg, { Path } from 'react-native-svg'
 
-const DropdownIcon2 = () => {
+const DropdownUp = () => {
   return (
     <Svg width="18" height="18" viewBox="0 0 18 18" fill="none">
         <Path 
@@ -16,4 +16,4 @@ const DropdownIcon2 = () => {
   )
 }
 
-export default DropdownIcon2
+export default DropdownUp

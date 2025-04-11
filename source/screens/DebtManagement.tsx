@@ -7,7 +7,7 @@ import {Button, Content, CustomizableSkeleton} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
   useGetActiveDebt,
-  useGetDebtSummary,
+  useGetDebtComparision,
   useGetPaymentSchedule,
   useTheme, 
 } from '../hooks';
@@ -20,7 +20,6 @@ import {
   PaymentSchedule, 
 } from '../components/pages/Debt';
 import DebtChart from '../components/pages/Debt/DebtChart';
-import axios from 'axios';
 
 export interface IfilterState {
   startDate: string;
@@ -44,13 +43,13 @@ const DebtManagement = () => {
   const {Colors,Fonts} = useTheme();
   const {styles} = useDebtStyle();
   const [selectedTab, setSelectedTab] = useState<
-    'Snowball Method' | 'Avalanche Method'
-  >('Snowball Method');
+    'snowballMethod' | 'avalancheMethod'
+  >('snowballMethod');
 
 
   // hooks
   const { isActiveDebtLoading } = useGetActiveDebt()
-  const { isDebtSummaryLoading } = useGetDebtSummary()
+  const { isDebtComparisionLoading } = useGetDebtComparision()
   const { isPaymentScheduleLoading } = useGetPaymentSchedule()
 
   const [filterDates, setfilterDates] = React.useState<{
@@ -66,11 +65,11 @@ const DebtManagement = () => {
         styles.button,
         {
           backgroundColor:
-            selectedTab === 'Snowball Method'
+            selectedTab === 'snowballMethod'
               ? Colors.backgroundColor2
               : Colors.black,
           borderColor:
-            selectedTab === 'Snowball Method'
+            selectedTab === 'snowballMethod'
               ? Colors.primaryColor
               : Colors.grey,
         },
@@ -78,11 +77,11 @@ const DebtManagement = () => {
       textStyle: {
         ...Fonts.sz12,
         color:
-          selectedTab === 'Snowball Method' 
+          selectedTab === 'snowballMethod' 
             ? Colors.primaryColor 
             : Colors.white,
       },
-      onPress: () => handleTabChange('Snowball Method'),
+      onPress: () => handleTabChange('snowballMethod'),
     },
     {
       label: 'Avalanche Method',
@@ -91,19 +90,19 @@ const DebtManagement = () => {
         styles.button,
         {
           backgroundColor:
-            selectedTab === 'Avalanche Method'
+            selectedTab === 'avalancheMethod'
               ? Colors.backgroundColor2
               : Colors.black,
           borderColor:
-            selectedTab === 'Avalanche Method' ? Colors.primaryColor : Colors.grey,
+            selectedTab === 'avalancheMethod' ? Colors.primaryColor : Colors.grey,
         },
       ],
       textStyle: {
         ...Fonts.sz12,
         color:
-          selectedTab === 'Avalanche Method' ? Colors.primaryColor : Colors.white,
+          selectedTab === 'avalancheMethod' ? Colors.primaryColor : Colors.white,
       },
-      onPress: () => handleTabChange('Avalanche Method'),
+      onPress: () => handleTabChange('avalancheMethod'),
     },
   ];
 
@@ -111,7 +110,7 @@ const DebtManagement = () => {
     'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate' | ''
   >('');
 
-  const handleTabChange = (tab: 'Snowball Method' | 'Avalanche Method') => {
+  const handleTabChange = (tab: 'snowballMethod' | 'avalancheMethod') => {
     setSelectedTab(tab);
     setCurrentBottomSheet('');
   };
@@ -194,7 +193,13 @@ const DebtManagement = () => {
         style={{height:SCREEN_HEIGHT - scale(190)}}
       >
 
-        <LoadingOrContent loading={ isActiveDebtLoading || isPaymentScheduleLoading } skeletonStyle={styles.addDebtButtonSkeleton}>
+        <LoadingOrContent 
+          loading={ 
+            isActiveDebtLoading || 
+            isDebtComparisionLoading  ||
+            isPaymentScheduleLoading
+          } 
+          skeletonStyle={styles.addDebtButtonSkeleton}>
           <Button
             onPress={() => navigation.navigate('AddDebt',{id:undefined})}
             withGradient={ false }
@@ -205,21 +210,24 @@ const DebtManagement = () => {
         </LoadingOrContent>
 
         {/* tabs */}
-        <LoadingOrContent loading={ isActiveDebtLoading || isPaymentScheduleLoading } skeletonStyle={styles.tabContainerSkeleton}>
-          <View style={styles.tabContainer}>
-            {buttons.map(button => (
-              <Button key={button.label} {...button} />
-            ))}
-          </View>
+        <LoadingOrContent 
+          loading={  
+            isActiveDebtLoading || 
+            isDebtComparisionLoading  ||
+            isPaymentScheduleLoading 
+          } 
+          skeletonStyle={styles.tabContainerSkeleton}>
+            <View style={styles.tabContainer}>
+              {buttons.map(button => (
+                <Button key={button.label} {...button} />
+              ))}
+            </View>
         </LoadingOrContent>
 
-        {/* Remaining Debt And Interest */}
-        <DebtSummary />
+        <DebtSummary activeTab={selectedTab} />
 
-        {/* Active Debts List */}
         <ActiveDebts />
 
-        {/* Payment Schedule */}
         <PaymentSchedule />
 
         <View style={{height:scale(300),marginTop:scale(10)}}>

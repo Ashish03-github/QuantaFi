@@ -42,7 +42,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, chartData} =
     useGetExpensesAgainstBudget(filterDates);
-  // const { debtChartData } = useGetDebtChartData()
+  const { debtChartData,labels } = useGetDebtChartData()
 
   const activeCategories = [
     {label: 'Last 30 days', value: '30days'},
@@ -67,9 +67,9 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   };
 
   React.useEffect(() => {
-    if (chartData) {
+    if (debtChartData) {
       const datasets: LineDataset[] = [];
-      chartData.datasets.forEach(dataset => {
+      debtChartData.datasets.forEach(dataset => {
         const data = {
           ...dataset,
           config: {
@@ -83,7 +83,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
       setChartDatasets(datasets);
     }
-  }, [chartData]);
+  }, [debtChartData]);
 
   const datasets: LineDataset[] = [
     {

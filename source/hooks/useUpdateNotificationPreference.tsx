@@ -1,10 +1,14 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useApi from './useApi';
-import {ISaveBudgetReq, IRegisterAccountRes} from './index.type';
+import {ISaveBudgetReq, IRegisterAccountRes, INotificationPreferenceResponse} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
+
+interface IPayload {
+  notificationMethods : string[]
+}
 const useUpdateNotificationPreference = () => {
 
   const {loading: updatePreferenceLoading, makeApiCall} = useApi({
@@ -13,12 +17,8 @@ const useUpdateNotificationPreference = () => {
   });
   const {showToast} = useToast();
 
-  const updateNotificationPreference = async (data: Array<string>) => {
-
-    const {response, error} = await makeApiCall<
-      string[],
-      IRegisterAccountRes
-    >(data);
+  const updateNotificationPreference = async (data:IPayload) => {
+    const {response, error} = await makeApiCall<IPayload, INotificationPreferenceResponse>(data);
 
     if (response?.success) {
       showToast('success', response.message);

@@ -15,5 +15,6 @@ export {default as SavingsIcon} from './Savings';
 export {default as ExpensesIcon} from './Expenses';
 export {default as DashboardIcon} from './Dashboard';
 export {default as DropdownIcon} from './DropdownIcon';
-export {default as DropdownIcon2} from './DropdownIcon2';
+export {default as DropdownUp} from './DropdownUp';
 export {default as UserIcon2} from './UserIcon';
+export {default as DropdownDown} from './DropdownDown';

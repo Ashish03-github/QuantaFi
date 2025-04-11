@@ -1,50 +1,35 @@
-import React, { useEffect } from 'react'
-import { 
-    View, 
-    Text, 
-    ScrollView, 
-    TouchableOpacity,
-    Switch
-} from 'react-native'
-import { 
-    BellIcon, 
-    DropdownIcon, 
-    LockIcon, 
-    LogoutIcon, 
-    UserIcon 
-} from '../../assets/icons'
-import { 
-    Button, 
-    Content, 
-    CustomDateRange,
-    InputBox
-} from '../components/common'
-import { SCREEN_HEIGHT } from '../theme/layout'
-import { useProfileStyle } from '../components/pages/Profile'
-import { btnOpacity } from '../theme/variables'
-import ExpandableCard from '../components/common/ExpandableCard'
+import React from 'react'
+import { View, ScrollView } from 'react-native'
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { scale } from '../theme/scale'
-import SwitchToggle from "react-native-switch-toggle"
-import { useGetProfileInfo, useTheme } from '../hooks'
-import { SavePersonalInfo } from '../components/pages/Home'
-import Calander from '../../assets/icons/Calander'
-import DropdownComponent from '../components/common/Dropdown'
+import { Content } from '../components/common'
+import ExpandableCard from '../components/common/ExpandableCard'
+import { LogoutIcon, UserIcon} from '../../assets/icons'
 import SingleDatePicker from '../components/common/SingleDatePicker'
-import { validateEditProfileForm } from '../utils/validations'
+import { useDeleteMyAccount, useGetProfileInfo, useSaveProfileInfo, useTheme } from '../hooks'
 import useUpdateNotificationPreference from '../hooks/useUpdateNotificationPreference'
+import { checkAndValidatePassword, validateEditProfileForm } from '../utils/validations'
+import { Deletesheet, Logoutsheet, ServiceSectionSkeleton, UpdateUserInfo, useProfileStyle, UserDetailsCard } from '../components/pages/Profile'
+import NotificationPreferenceExpandableCard from '../components/pages/Profile/NotificationPreferenceExpandableCard'
+import { useDispatch } from 'react-redux'
+import ChangePasswordExpandableCard from '../components/pages/Profile/ChangePasswordExpandableCard'
+import { logoutUser } from '../redux/reducers/login/index.action';
+import { SCREEN_HEIGHT } from '../theme/layout';
+import useUpdatePassword from '../hooks/useUpdatePassword';
 
 const MyProfile = () => {
 
+    const {Colors, Layout} = useTheme();
     const { styles } =  useProfileStyle()
-     const {Colors, Layout} = useTheme();
 
     // hooks
-    const { profileInfo } = useGetProfileInfo()
-    console.log(profileInfo)
-    const { updateNotificationPreference } = useUpdateNotificationPreference()
-    
+    const { updatePassword } = useUpdatePassword()
+    const { deleteMyAccount, isDeletingInProgress } = useDeleteMyAccount()
+    const { saveProfileInfo, saveProfileLoading } = useSaveProfileInfo()
+    const { profileInfo,isProfileLoading, getProfileInfo } = useGetProfileInfo()
+
     // state
-    const [ notificationPref, setNotificationPref ] = React.useState<string[]>(profileInfo?.notificationMethods || [''])
+    const dispatch = useDispatch()
     const [isFormValid, setIsFormValid] = React.useState(true)
 
     const initialState = {
@@ -61,28 +46,60 @@ const MyProfile = () => {
         dob:{value:'',error:''}
     });
 
+    const [password, setPassword] = React.useState({
+        current_pass: { value:'', error:''},
+        new_pass: { value:'', error:''}
+    })
+
     const [ currentButtomSheet, setCurrentBottomSheet ] = React.useState<
     'edit'| 'logout' | 'delete'| 'calendar' |''>('')
 
 
-    // 
-    useEffect(()=>{
-        
-    },[profileInfo?.notificationMethods])
-
-
     // function
-    const handleSubmitProfileDetails = () =>{
-        // setCurrentBottomSheet('')
+
+    React.useEffect(()=>{
+        getProfileInfo()
+    },[saveProfileLoading])
+    
+    const handleSubmitProfileDetails = async () =>{
         let { isValid,newState } = validateEditProfileForm(state)
         setIsFormValid(isValid)
         setState(newState)
+        if(isValid){
+            let payload = {
+                firstName: state.fname.value,
+                lastName:state.lname.value,
+                dob:state.dob.value,
+            }
+            await saveProfileInfo(payload)
+            setCurrentBottomSheet('')
+        }
     }
 
-    const updateNotificationPreferenceFun = async () =>{
-        await updateNotificationPreference(notificationPref)
+    const updateUserPassword = async () =>{
+        const { isValid, newState} = checkAndValidatePassword(password)
+        setPassword(newState)
+        if(isValid){
+            let payload = {
+                currentPassword:password.current_pass.value,
+                newPassword:password.new_pass.value
+            }
+            let { isPasswordChanged } = await updatePassword(payload)
+            if(isPasswordChanged) {
+                dispatch(logoutUser())
+            }
+        }
+    } 
+
+    const handleDeleteAccountPress = async () =>{
+        // console.log("Delete Account")
+        let { isDeleted } =  await deleteMyAccount()
+        if(isDeleted){
+            dispatch(logoutUser())
+        }
     }
 
+    // UI
     const bottomSheet = () =>{
         let returnValue = {
             text: '',
@@ -94,120 +111,43 @@ const MyProfile = () => {
         switch(currentButtomSheet){
             case "edit" :
                 returnValue.text = "Edit your profile details"
-                // returnValue.handleClose = () => setCurrentBottomSheet('')
                 returnValue.content = (
-                    <View style={{alignItems:"center"}}>
-                        <InputBox 
-                            label='First name'
-                            placeholder='Enter first name'
-                            value={state.fname.value}
-                            error={state.fname.error}
-                            onChangeText={text =>{
-                                setState(preVal =>({
-                                    ...preVal,
-                                    fname:{value:text, error:''}
-                                }))
-                            }}
-                            subContainerStyle={styles.editDetailsInputFieldContainer}
-                            icon={
-                                <UserIcon
-                                    color={state.lname.error ? Colors.lightRed : Colors.primaryColor}
-                                />
-                            }
-                        />
-
-                        <InputBox 
-                            label='Last name'
-                            placeholder='Enter last name'
-                            value={state.lname.value}
-                            error={state.lname.error}
-                            onChangeText={text =>{
-                                setState(preVal =>({
-                                    ...preVal,
-                                    lname:{value:text, error:''}
-                                }))
-                            }}
-                            subContainerStyle={styles.editDetailsInputFieldContainer}
-                            icon={
-                                <UserIcon
-                                    color={state.lname.error ? Colors.lightRed : Colors.primaryColor}
-                                />
-                            }
-                        />
-
-                        <DropdownComponent
-                            data={[]}
-                            value={state.dob.value}
-                            error={state.dob.error}
-                            label="Due Date"
-                            placeholder={
-                                state.dob.value ? state.dob.value : 'Select due date'
-                            }
-                            onChange={() => {}}
-                            onFocus={() => setCurrentBottomSheet('calendar')}
-                            selectedTextStyle={
-                                state.dob.error
-                                ? {...styles.placeholderTextStyle, color: Colors.lightRed}
-                                : styles.placeholderTextStyle
-                            }
-                            dropDownStyle={[styles.dropdownItemContainerStyle]}
-                            placeholderTextStyle={styles.placeholderTextStyle}
-                            containerStyle={styles.containerStyle}
-                            style={styles.subContainerStyle}
-                            isSpecialDropdown={true}
-                            renderRightIcon={() => <DropdownIcon width={14} height={14} />}
-                            errorTextStyle={styles.errorText}
-                            renderCustomRightIcon={<Calander color={state.lname.error ? Colors.lightRed : Colors.primaryColor} />}
-                        />
-
-
-                        <View style={styles.saveProfileDetailsButtonsContainer}>
-                            <Button 
-                                label='Save'
-                                withGradient={false}
-                                onPress={handleSubmitProfileDetails}
-                                textStyle={{color:Colors.backgroundColor}}
-                                style={styles.saveProfileDetailsButton}
-                            />
-
-                            <TouchableOpacity 
-                                style={{alignSelf:"center"}} 
-                                onPress={()=>{
-                                    setIsFormValid(true)
-                                    setState(initialState)
-                                    setCurrentBottomSheet('')
-                                }}  
-                                activeOpacity={btnOpacity}
-                            >
-                                <Text style={styles.cancelDeleteText}>Cancel</Text>
-                            </TouchableOpacity>
-
-                        </View>
-                    </View>
+                    <UpdateUserInfo
+                        state={state}
+                        setState={setState}
+                        initialState={initialState}
+                        setIsFormValid={setIsFormValid}
+                        setCurrentBottomSheet={setCurrentBottomSheet}
+                        handleSubmitProfileDetails={handleSubmitProfileDetails}
+                    />
                 )
-                returnValue.contentHeight = isFormValid ? 450 : 550
+                returnValue.contentHeight = state.fname.error || state.lname.error || state.dob.error ? 550 : 450
+
                 break;
             case 'delete' :
-                returnValue.text = "Edit your profile details"
-                // returnValue.handleClose = () => setCurrentBottomSheet('')
+                returnValue.text = "Delete account from QuantaFi?"
                 returnValue.content = (
-                    <View>
-                        <InputBox label='full name' />
-                        <InputBox label='last name' />
-                        <InputBox label='date of birth' />
-                    </View>
+                    <Deletesheet
+                        setState={setState}
+                        initialState={initialState}
+                        onPress={handleDeleteAccountPress}
+                        setIsFormValid={setIsFormValid}
+                        setCurrentBottomSheet={setCurrentBottomSheet}
+                    />
                 )
-                returnValue.contentHeight = 400
+                returnValue.contentHeight = scale(210)
                 break;
             case 'logout' :
-                returnValue.text = "Edit your profile details"
-                // returnValue.handleClose = () => setCurrentBottomSheet('')
+                returnValue.text = "Log out from QuantaFi?"
                 returnValue.content = (
-                    <View>
-
-                    </View>
+                    <Logoutsheet 
+                        setState={setState}
+                        initialState={initialState}
+                        setIsFormValid={setIsFormValid}
+                        setCurrentBottomSheet={setCurrentBottomSheet}
+                    />
                 )
-                returnValue.contentHeight = 400
+                returnValue.contentHeight = scale(167)
                 break;
             case 'calendar':
                 returnValue.text = 'Select bill due date:';
@@ -235,8 +175,6 @@ const MyProfile = () => {
         return returnValue
     }
 
-   
-    
     return (
         <Content
             headerText='Profile & Settings'
@@ -246,135 +184,45 @@ const MyProfile = () => {
             bottomSheetContent={bottomSheet().content}
             onCloseBottomSheet={bottomSheet().handleClose}
         >
-            <View
-                style={{ height:SCREEN_HEIGHT - scale(185)}}
-            >
+            <ScrollView showsVerticalScrollIndicator={false} style={{height:SCREEN_HEIGHT}} >
 
-                <View style={styles.userDetailsContainer}>
-                    <View style={styles.userIconContainer}>
-                        <UserIcon height={44} color='#88E1FA' />
+                <UserDetailsCard 
+                    setCurrentBottomSheet={setCurrentBottomSheet} 
+                    loading={ isProfileLoading || saveProfileLoading } 
+                />
+
+                {
+                   !isProfileLoading ? (
+                    <View style={styles.profileServicesDetailsContainer}>
+                        <NotificationPreferenceExpandableCard />
+
+                        <ChangePasswordExpandableCard
+                            password={password}
+                            setPassword={setPassword}
+                            onPress={updateUserPassword}
+                        />
+
+                        <ExpandableCard
+                            header={"Logout"}
+                            isExpandable={false}
+                            onPress={()=> setCurrentBottomSheet('logout')}
+                            leftIcon={<LogoutIcon color='white' width={19} height={19}/>}
+                        />
+
+                        <ExpandableCard
+                            isExpandable={false}
+                            headerColor={Colors.black}
+                            cardColor={Colors.lightRed}
+                            header={"Delete my account"}
+                            onPress={()=> setCurrentBottomSheet('delete')}
+                            leftIcon={<UserIcon color={Colors.black} height={19} />}
+                        />    
                     </View>
-                    <Text style={styles.usernameText}>{profileInfo?.firstName}</Text>
-                    <Text style={styles.emailText}>{profileInfo?.email}</Text>
-                    <Text style={styles.emailText}>{profileInfo?.phoneNumber}</Text>
+                   ) : <ServiceSectionSkeleton/>
+                }
+                
 
-                    <TouchableOpacity
-                        style={styles.editButton}
-                        activeOpacity={btnOpacity}
-                        onPress={()=>setCurrentBottomSheet('edit')}
-                    >
-                       <Text style={styles.editButtonText}>Edit Profile</Text> 
-                    </TouchableOpacity>
-                </View>
-
-                <View style={styles.profileServicesDetailsContainer}>
-
-                    <ExpandableCard header={"Notification Preferences"} leftIcon={<BellIcon width={19} height={19}/>}>
-
-                        <View style={styles.notificationContainer}>
-                           <View style={styles.notificationItemContainer}>
-                                <Text style={styles.notificationPreferenceHeadingText}>Email notifications</Text>
-                                <Text style={styles.notificationPreferenceBodyText}>Ut enim ad minima veniam, quis nostrum {"\n"}exercitationem</Text>
-                           </View>
-                           <View style={styles.toogleButtonContainer}>
-                                <SwitchToggle
-                                    switchOn={notificationPref.includes('email')}
-                                    onPress={() =>{
-                                            setNotificationPref(preVal => {
-                                            if (preVal.includes('email')) {
-                                                    return preVal.filter(type=> type!== 'email')
-                                                } else {
-                                                    return [...preVal, 'email']
-                                            }
-                                            })
-                                            updateNotificationPreferenceFun()
-                                        }
-                                    }
-                                    circleColorOff='#002C38'
-                                    circleColorOn='#002C38'
-                                    backgroundColorOn='#88E1FA'
-                                    backgroundColorOff='#6C6C6C'
-                                    containerStyle={{
-                                        width: 33,
-                                        height: 20,
-                                        borderRadius: 25,
-                                        padding: notificationPref.includes('email') ? 5: 0,
-                                    }}
-                                    circleStyle={styles.toggleButtonCircle}
-                                />
-                            </View>
-                        </View>
-
-                        <View style={[
-                            styles.notificationContainer,
-                            {marginTop:scale(10)}
-                        ]}>
-                           <View style={styles.notificationItemContainer}>
-                                <Text style={styles.notificationPreferenceHeadingText}>Push notifications</Text>
-                                <Text style={styles.notificationPreferenceBodyText}>Ut enim ad minima veniam, quis nostrum {"\n"}exercitationem</Text>
-                           </View>
-                           <View style={styles.toogleButtonContainer}>
-                                <SwitchToggle
-                                    switchOn={notificationPref.includes('push')}
-                                    onPress={() =>{
-                                            setNotificationPref(preVal =>{
-                                            if (preVal.includes('push')) {
-                                                return preVal.filter(type=> type!=='push')
-                                            }else{
-                                                return [...preVal,'push']
-                                            }
-                                            })
-                                            updateNotificationPreferenceFun()
-                                        }
-                                    }
-                                    circleColorOff='#002C38'
-                                    circleColorOn='#002C38'
-                                    backgroundColorOn='#88E1FA'
-                                    backgroundColorOff='#6C6C6C'
-                                    containerStyle={{
-                                        width: 33,
-                                        height: 20,
-                                        borderRadius: 25,
-                                        padding: notificationPref.includes('push') ? 5: 0,
-                                    }}
-                                    circleStyle={styles.toggleButtonCircle}
-                                />
-                            </View>
-                        </View>
-                    </ExpandableCard>
-
-                    <ExpandableCard
-                        header={"Change Password"}
-                        leftIcon={<LockIcon color='white' width={19} height={19}/>}
-                    >
-                            <Text>Amount: $200</Text>
-                            <Text>Date: April 5, 2025</Text>
-                            <Text>Status: Unpaid</Text>
-                    </ExpandableCard>
-
-                    <ExpandableCard
-                        header={"Logout"}
-                        leftIcon={<LogoutIcon color='white' width={19} height={19}/>}
-                    >
-                        <Text>Amount: $200</Text>
-                        <Text>Date: April 5, 2025</Text>
-                        <Text>Status: Unpaid</Text>
-                    </ExpandableCard>
-
-                    <ExpandableCard
-                        header={"Delete my account"}
-                        leftIcon={<UserIcon color='white' height={19}/>}
-                        cardColor={"#FFAA9B"}
-                    >
-                        <View>
-                            <Text>Amount: $200</Text>
-                            <Text>Date: April 5, 2025</Text>
-                            <Text>Status: Unpaid</Text>
-                        </View>
-                    </ExpandableCard>
-                </View>
-
-            </View>
+            </ScrollView>
         </Content>
     )
 }

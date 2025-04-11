@@ -55,7 +55,7 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           Authorization: userDetails?.accessToken ? `Bearer ${userDetails.accessToken}` : '',
         },
       };
-
+      // console.log("Token ===>",userDetails?.accessToken)
       try {
         const response = await axios(config);
         return { response: response.data, loading: false, error: undefined };

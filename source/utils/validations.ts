@@ -297,13 +297,13 @@ export const validateEditProfileForm = (state:any) =>{
   }
 
   // Phone validation (basic: 10-digit number)
-  const phoneRegex = /^[0-9]{10}$/;
-  if (!phoneRegex.test(state.phone.value)) {
-      newState.phone.error = 'Invalid phone number';
-      isValid = false;
-  } else {
-      newState.phone.error = '';
-  }
+  // const phoneRegex = /^[0-9]{10}$/;
+  // if (!phoneRegex.test(state.phone.value)) {
+  //     newState.phone.error = 'Invalid phone number';
+  //     isValid = false;
+  // } else {
+  //     newState.phone.error = '';
+  // }
 
   // Date of Birth validation (basic: must not be empty)
   if (!state.dob.value.trim()) {
@@ -315,3 +315,25 @@ export const validateEditProfileForm = (state:any) =>{
 
   return { isValid, newState };
 } 
+
+export const checkAndValidatePassword = (password:any) =>{
+  let isValid = true;
+  let newState = { ...password }
+
+  if(!password.current_pass.value.trim()){
+    newState.current_pass.error = 'please enter current password.'
+    isValid = false
+  } else{
+    newState.current_pass.error = ''
+  }
+
+  if(!password.current_pass.value.trim()){
+    newState.new_pass.error = 'please enter current password.'
+    isValid = false
+  } else{
+    newState.new_pass.error = ''
+  }
+
+
+  return { isValid, newState }
+}

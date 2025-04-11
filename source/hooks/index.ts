@@ -20,8 +20,9 @@ export {default as useRefreshToken} from './useRefreshToken';
 export {default as useUpdateBudget} from './useUpdateBudget';
 export {default as useGetActiveDebt} from './useGetActiveDebt';
 export {default as useGetProfileInfo} from './useGetProfileInfo';
-export {default as useGetDebtSummary} from './useGetDebtSummary';
+export {default as useGetDebtComparision} from './useGetDebtComparision';
 export {default as useGetActiveGoals} from './useGetActiveGoals';
+export {default as useDeleteMyAccount} from './useDeleteMyAccount';
 export {default as useGetOrSaveBudget} from './useGetOrSaveBudget';
 export {default as useSaveProfileInfo} from './useSaveProfileInfo';
 export {default as useRegisterAccount} from './useRegisterAccount';
@@ -30,4 +31,5 @@ export {default as useBudgetSummaryTable} from './useBudgetSummaryTable';
 export {default as useGetExpensesAgainstBudget} from './useGetExpensesAgainstBudget';
 export {default as useGetPaymentSchedule} from './useGetPaymentSchedule';
 export {default as useUpdatePaymentStatusNew} from './useUpdatePaymentStatusNew';
+export {default as useUpdateNotificationPreference} from './useUpdateNotificationPreference';
 

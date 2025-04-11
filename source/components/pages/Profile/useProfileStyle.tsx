@@ -102,7 +102,7 @@ const styleFn = (
         borderRadius: 20,
     },
     editDetailsInputFieldContainer:{
-        marginTop:scale(10),
+        marginTop:scale(14),
         backgroundColor:Colors.backgroundColor2
     },
     dropdownItemContainerStyle: {
@@ -160,6 +160,12 @@ const styleFn = (
         ...Fonts.font600,
         color:Colors.white,
     },
+    deleteWaringText:{
+        ...Fonts.sz13,
+        ...Fonts.font600,
+        color:Colors.lightRed,
+        ...Fonts.textCenter
+    }
 })
 
 export default useProfileStyle

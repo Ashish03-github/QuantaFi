@@ -12,7 +12,7 @@ import {
   ViewStyle,
   StyleProp,
 } from 'react-native';
-import { BellIcon, DropdownIcon, DropdownIcon2 } from '../../../assets/icons';
+import { DropdownUp, DropdownDown } from '../../../assets/icons';
 import { scale } from '../../theme/scale';
 import { useTheme } from '../../hooks';
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
@@ -22,21 +22,27 @@ if (Platform.OS === 'android') {
 }
 
 interface IExpandableCard {
+    isExpandable?:boolean,
     leftIcon?:React.ReactNode,
     iconWidth?:number,
     iconHeight?:number,
     header:string,
     children?: React.ReactNode,
     cardColor?:string,
+    onPress?:()=>void,
+    headerColor?:string
 }
 
-const ExpandableCard:React.FC<IExpandableCard> = ({ 
+const ExpandableCard:React.FC<IExpandableCard> = ({
+    isExpandable = true,
     header, 
     children,
     leftIcon,
     iconWidth,
     iconHeight,
-    cardColor = "#005871"
+    cardColor = "#005871",
+    headerColor = "#FFFFFF",
+    onPress
   
 }) => {
   const [expanded, setExpanded] = useState(false);
@@ -55,27 +61,28 @@ const ExpandableCard:React.FC<IExpandableCard> = ({
   return (
     <TouchableOpacity
       activeOpacity={0.9}
-      onPress={toggleExpand}
+      onPress={isExpandable ? toggleExpand : onPress }
       style={[styles.container,{backgroundColor:cardColor}]}
     >
-        <View>
-            <View style={styles.card}>
-                <View style={styles.iconContainer}>
-                    {leftIcon}
-                </View>
-                <View style={styles.cardHeaderTextContainer}>
-                    <Text style={styles.cardHeaderText}>{header}</Text>
-                </View>
-                <View style={{flex:0.1,justifyContent:"center",alignItems:"center"}}>
-                    <DropdownIcon2 />
-                </View>
+      <View>
+          <View style={styles.card}>
+            <View style={styles.iconContainer}>
+                {leftIcon}
             </View>
-            {expanded && (
-                <View style={styles.content}>
-                    {children}
-                </View>
-            )}
-        </View>
+            <View style={styles.cardHeaderTextContainer}>
+                <Text style={[styles.cardHeaderText,{color:headerColor}]}>{header}</Text>
+            </View>
+            <View style={styles.dropdownIconContainer}>
+              { isExpandable && !expanded && <DropdownDown />}
+              { isExpandable && expanded && <DropdownUp />}  
+            </View>
+          </View>
+          {isExpandable && expanded && (
+            <View style={styles.content}>
+                {children}
+            </View>
+          )}
+      </View>
     </TouchableOpacity>
   );
 };
@@ -106,7 +113,6 @@ const styleFn = (
   cardHeaderText:{
     ...Fonts.font500,
     ...Fonts.sz14,
-    color:Colors.white,
   },
   content: {
     // marginTop: 10,
@@ -116,6 +122,10 @@ const styleFn = (
     paddingHorizontal:scale(16),
     paddingBottom:scale(10)
   },
+  dropdownIconContainer:{
+    flex:0.1,
+    ...Layout.colCenter
+  }
 });
 
 export default ExpandableCard;
