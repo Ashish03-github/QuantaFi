@@ -10,6 +10,7 @@ import {
   LoginScreen,
   MyProfile,
   RegisterScreen,
+  Reporting,
   SavingScreen,
   SetupBudgetScreen,
   StartScreen,
@@ -61,6 +62,7 @@ export type RootDrawerParamList = {
   AddBill: {data?: IBills};
   Savings:undefined;
   GoalDetails:{ id?: string };
+  Reporting:undefined
 
 };
 
@@ -83,25 +85,27 @@ function Root() {
         headerShown: false,
       }}
       initialRouteName={'Start'}>
-      <Drawer.Screen name="Start" component={StartScreen} />
-      <Drawer.Screen name="Login" component={LoginScreen} />
-      <Drawer.Screen name="Register" component={RegisterScreen} />
-      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-      <Drawer.Screen name="Welcome" component={WelcomeScreen} />
-      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
-
-      <Drawer.Screen name="Home" component={HomeScreen} />
-      <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
-      <Drawer.Screen name="Expenses" component={ExpensesScreen} />
-      <Drawer.Screen name="Debt" component={DebtManagement} />
-      <Drawer.Screen name="AddDebt" component={AddDebt} />
-      <Drawer.Screen name="Notifications" component={HomeScreen} />
-      <Drawer.Screen name="MyProfile" component={MyProfile} />
       <Drawer.Screen name="Savings" component={Savings} />
+      <Drawer.Screen name="Home" component={HomeScreen} />
+      <Drawer.Screen name="AddDebt" component={AddDebt} />
       <Drawer.Screen name="Bills" component={BillScreen} />
       <Drawer.Screen name="AddBill" component={AddBills} />
-
+      <Drawer.Screen name="Start" component={StartScreen} />
+      <Drawer.Screen name="Login" component={LoginScreen} />
+      <Drawer.Screen name='Reporting' component={Reporting} />
+      <Drawer.Screen name="MyProfile" component={MyProfile} />
+      <Drawer.Screen name="Debt" component={DebtManagement} />
+      <Drawer.Screen name="Welcome" component={WelcomeScreen} />
+      <Drawer.Screen name="Register" component={RegisterScreen} />
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
+      <Drawer.Screen name="Expenses" component={ExpensesScreen} />
+      <Drawer.Screen name="Notifications" component={HomeScreen} />
+      <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
+      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
+      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+
+
+
     </Drawer.Navigator>
   );
 }

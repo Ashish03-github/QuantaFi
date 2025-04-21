@@ -52,6 +52,7 @@ const Content: FC<ContentProps> = props => {
     "Savings",
     'Expenses', 
     'MyProfile',
+    'Reporting',
     "GoalDetails"
   ];
 
@@ -133,7 +134,7 @@ const Content: FC<ContentProps> = props => {
         loggedInUser.user?.userProfile.phoneNumber
       ) ? (
       <BottomSheet
-        open={true}
+        open={false} // uncomment it
         height={480}
         title="Save your profile details">
         <SavePersonalInfo />

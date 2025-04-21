@@ -17,8 +17,6 @@ const useGetDebtChartData = () => {
   const getDebtChartData = async () => {
     const {response, error} = await makeApiCall<DebtProgressDataset,DebtProgressResponse>();
 
-    console.log("Progress =>",response);
-
     if (response?.success) {
       setLabels(response.labels)
       setDebtChartData(response);

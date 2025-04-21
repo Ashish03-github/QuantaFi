@@ -14,6 +14,18 @@ interface Props {
   useTimeZone?: boolean;
 }
 
+type ApiResponse<R> = {
+  response: R | undefined;
+  loading: boolean;
+  error:
+    | {
+        message: string;
+        success: boolean;
+        error: any;
+      }
+    | undefined;
+};
+
 export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
   const dispatch = useDispatch();
   const { userDetails } = useSelector(loginSliceValue);
@@ -28,9 +40,9 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
     });
     return unsubscribe;
   }, []);
-
+  
   const makeApiCall = useCallback(
-    async <T, R>(input?: T, overrideUrl?: string) => {
+    async <T, R>(input?: T, overrideUrl?: string): Promise<ApiResponse<R>> => {
       if (!reachable) {
         return {
           response: undefined,
@@ -42,8 +54,9 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           },
         };
       }
-
+  
       setLoading(true);
+  
       const config = {
         url: `${BASE_URL + (overrideUrl || url)}`,
         method,
@@ -55,21 +68,25 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           Authorization: userDetails?.accessToken ? `Bearer ${userDetails.accessToken}` : '',
         },
       };
-      // console.log("Token ===>",userDetails?.accessToken)
+  
       try {
         const response = await axios(config);
-        return { response: response.data, loading: false, error: undefined };
+        return {
+          response: response.data as R,
+          loading: false,
+          error: undefined,
+        };
       } catch (error: any) {
         traceCallback('useApi Catch error', {
           message: error.message,
           stack: error.stack,
           config: error.config,
         });
-
+  
         if (error.response?.status === 401) {
           dispatch(logoutUser());
         }
-
+  
         return {
           response: undefined,
           loading: false,
@@ -85,6 +102,7 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
     },
     [loading, method, url, useTimeZone, loggedInUser?.user, userDetails]
   );
+  
 
   return { loading, makeApiCall };
 }

@@ -409,3 +409,27 @@ export interface INotificationPreferenceResponse {
   message: string;
   user: IUser;
 }
+
+// Reporting 
+export interface BudgetTrendResponse {
+  success: boolean;
+  message: string;
+  xAxisData: string[];
+  datasets: BudgetDataset[];
+}
+
+export interface BudgetDataset {
+  label: string;
+  values: number[];
+  config: BudgetDatasetConfig;
+}
+
+export interface BudgetDatasetConfig {
+  borderColor?: string;
+  backgroundColor?: string;
+  fill?: boolean;
+  tension?: number;
+  pointRadius?: number;
+  pointHoverRadius?: number;
+  [key: string]: any; // optional catch-all for any other config keys
+}
