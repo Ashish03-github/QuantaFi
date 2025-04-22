@@ -1,9 +1,7 @@
 import { View, Text } from 'react-native'
 import React from 'react'
 import { Content } from '../components/common'
-import { BudgetTrendChart, useReportingStyle } from '../components/pages/Reporting'
-import { ButtonProps } from '../components/common/Button'
-import { useTheme } from '../hooks'
+import { ActualVsProjectedExpenses, BudgetTrendChart, useReportingStyle } from '../components/pages/Reporting'
 
 const Reporting = () => {
   
@@ -11,6 +9,8 @@ const Reporting = () => {
     <Content headerText='Reporting'>
 
       <BudgetTrendChart />
+
+      <ActualVsProjectedExpenses/>
 
     </Content>
   )

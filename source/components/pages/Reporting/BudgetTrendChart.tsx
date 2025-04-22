@@ -222,9 +222,12 @@ const BudgetTrendChart: React.FC = () => {
             <BudgetChartSkeleton />
         ) : chartDatasets.length ? (
             <Chart
-            datasets={chartDatasets}
-            xAxisData={expenseChartData?.xAxisData}
-            style={{height: SCREEN_HEIGHT / 4}}
+                datasets={chartDatasets}
+                xAxisData={expenseChartData?.xAxisData}
+                style={{height: SCREEN_HEIGHT / 4}}
+                drawGridLines = {false} 
+                drawAxisLine =  {true}
+                drawLabels= { true}
             />
         ) : null}
     </View>
