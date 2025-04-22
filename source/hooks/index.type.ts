@@ -433,3 +433,32 @@ export interface BudgetDatasetConfig {
   pointHoverRadius?: number;
   [key: string]: any; // optional catch-all for any other config keys
 }
+
+
+export interface ExpenseDataItem {
+  month: string;
+  budgeted: number;
+  spent: number;
+}
+
+export interface ChartDataset {
+  label: string;
+  data: number[];
+  backgroundColor?: string;
+  borderColor?: string;
+  fill?: boolean;
+  [key: string]: any; // To allow other chart.js dataset props
+}
+
+export interface ChartConfig {
+  datasets: ChartDataset[];
+  xAxisData: string[];
+}
+
+export interface CategoryExpenseResponse {
+  category: string;
+  chartConfig: ChartConfig;
+  message: string;
+  success: boolean;
+  data: ExpenseDataItem[];
+}

@@ -99,7 +99,7 @@ const Chart: React.FC<ChartProps> = props => {
 const styles = StyleSheet.create({
   chart: {
     height: SCREEN_HEIGHT / 2,
-    marginBottom: 20,
+    marginBottom: 10,
   },
 });
 

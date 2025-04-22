@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native'
 import React from 'react'
 import { useTheme } from '../../../hooks'
-import layout from '../../../theme/layout'
+import layout, { SCREEN_WIDTH } from '../../../theme/layout'
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
 import { scale } from '../../../theme/scale'
 
@@ -53,7 +53,43 @@ const styleFn = (
         ...Fonts.font600,
         ...Fonts.sz10,
         color:Colors.white
+    },
+    reportSummaryContainer:{
+        flexDirection:"row",
+        justifyContent:"space-between",
+        alignItems:"center",
+        marginTop:scale(15)
+    },
+    summaryItemHeadingContainer:{
+        height:30,
+        justifyContent:"space-between",
+        flexDirection:"row",
+        marginTop:10,
+        borderBottomWidth:1,
+        borderBottomColor:Colors.backgroundColor2
+    },
+    summaryItemContainer:{
+        flexDirection:"row",
+        justifyContent:"space-between",
+        alignItems:"center",
+        height:scale(40),
+        borderBottomWidth:1,
+        borderBottomColor:Colors.backgroundColor2
+    },
+    summaryItemText:{
+        ...Fonts.font500,
+        ...Fonts.sz13,
+        color:Colors.white
+    },
+
+
+    barCharContainer:{
+        width:SCREEN_WIDTH - scale(40), 
+        height:175,
+        marginTop:scale(5) 
     }
+    
+
 })
 
 export default useReportingStyle

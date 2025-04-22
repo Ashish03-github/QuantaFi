@@ -14,6 +14,7 @@ import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
 import { scale } from '../../../theme/scale';
 import useGetDebtChartData from '../../../hooks/useGetDebtChartData';
 import Button, { ButtonProps } from '../../common/Button';
+import useReportingStyle from './useReportingStyle';
 
 interface BudgetChartProps {
   filterDates: {
@@ -39,6 +40,7 @@ const BudgetTrendChart: React.FC = () => {
     // hooks
     const {Colors, Layout} = useTheme();
     const {styles} = useBudgetStyles();
+    const { styles:reportingStyle } = useReportingStyle()
     const { expenseChartData,isExpenseChartLoading,getExpenseChartData } = useGetBudgetTrends(currentExpenses.toLowerCase())
 
     // 
@@ -201,7 +203,7 @@ const BudgetTrendChart: React.FC = () => {
 
         <View style={styles.dropdown}>
             <View>
-                <Text style={[styles.heading,{fontSize:scale(12)}]}>Budget trends</Text>
+                <Text style={reportingStyle.actualVsProjectedChartHeadingText}>Budget trends</Text>
             </View>
 
             <View style={{alignItems:"flex-end",flexDirection:"row"}}>

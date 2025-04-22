@@ -68,7 +68,7 @@ const stylesFn = (
       marginHorizontal: 10,
     },
 
-    chartContainer: {marginBottom: 20},
+    chartContainer: {marginBottom: 10},
     heading: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,

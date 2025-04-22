@@ -33,4 +33,5 @@ export {default as useGetDebtComparision} from './useGetDebtComparision';
 export {default as useUpdatePaymentStatusNew} from './useUpdatePaymentStatusNew';
 export {default as useGetExpensesAgainstBudget} from './useGetExpensesAgainstBudget';
 export {default as useUpdateNotificationPreference} from './useUpdateNotificationPreference';
+export {default as useGetActualVsProjectedChartData} from './useGetActualVsProjectedChartData';
 

@@ -7,7 +7,7 @@ import {
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {useGetActualVsProjectedChartData, useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
@@ -22,8 +22,8 @@ const ActualVsProjectedExpenses = () => {
 
     const { Layout,Colors } = useTheme()
     const {styles} = useReportingStyle()
-    const [currentChartData, setCurrentChartData] =
-      React.useState<string>('All category');
+    const [currentChartData, setCurrentChartData] = React.useState<string>('All category');
+    const { actualVsProjectedExpenseChartLoading } = useGetActualVsProjectedChartData()
     
 
     const activeCategories = [
@@ -32,10 +32,11 @@ const ActualVsProjectedExpenses = () => {
       {label: 'Last 1 year', value: '1year'},
       {label: 'Custom Date', value: 'custom'},
     ];
+    
     return(
-      <View>
+      <View style={{marginTop:20}}>
         {
-          !false ? (
+          !actualVsProjectedExpenseChartLoading ? (
             <>
               <View>
                 <Text style={styles.actualVsProjectedChartHeadingText}>Actual vs projected expenses</Text>
@@ -49,8 +50,9 @@ const ActualVsProjectedExpenses = () => {
                     placeholderTextStyle={{fontSize:12}}
                     onChange={item => setCurrentChartData(item.value)}
                     isSpecialDropdown={true}
-                    containerStyle={{width:scale(120)}}
-                    style={{paddingVertical: 5,paddingHorizontal:10}}
+                    dropDownStyle={{width:scale(130)}}
+                    containerStyle={{width:scale(130)}}
+                    style={{paddingVertical: 5,paddingHorizontal:10,paddingRight:0}}
                     renderRightIcon={() => <DropdownIcon />}
                   />
                   <View>
@@ -66,9 +68,7 @@ const ActualVsProjectedExpenses = () => {
                 </View>
               </View>
 
-              <View style={{height:scale(255)}}>
-                <ActualVsProjectedExpensesChart />
-              </View>
+              <ActualVsProjectedExpensesChart />
             </>
           ) : (
             <ActualVsProjectedExpensesChartSkeleton/>
