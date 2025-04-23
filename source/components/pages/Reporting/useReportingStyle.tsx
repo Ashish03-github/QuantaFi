@@ -81,6 +81,7 @@ const styleFn = (
         ...Fonts.sz13,
         color:Colors.white
     },
+    sumaryTableItem:{flex:0.3,justifyContent:"center"},
 
 
     barCharContainer:{

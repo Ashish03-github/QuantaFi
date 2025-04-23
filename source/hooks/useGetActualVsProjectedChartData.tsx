@@ -18,7 +18,6 @@ const useGetActualVsProjectedChartData = (category:string = 'Transportation') =>
 
     const getActualVsProjectedExpenseChartData = async () =>{
         let { response, error } = await makeApiCall<undefined, CategoryExpenseResponse>()
-        console.log("res =>",response)
         if(response?.success) {
             setxAxisData(response.chartConfig.xAxisData)
             setActualVsProjectedExpenseChartData(response)

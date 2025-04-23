@@ -1,16 +1,7 @@
 import {View, Text, processColor} from 'react-native';
 import React, {useCallback} from 'react';
-import { useBudgetStyles } from '../BudgetTracking';
-import {
-  LineDataset,
-  LineDatasetConfig,
-  LineValue,
-} from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetActualVsProjectedChartData, useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
-import {SCREEN_HEIGHT} from '../../../theme/layout';
-import {useFocusEffect} from '@react-navigation/native';
-import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
+import {useGetActualVsProjectedChartData, useGetCategory, useGetExpensesAgainstBudget, useGetExpensesCategories, useTheme} from '../../../hooks';
 import { scale } from '../../../theme/scale';
 import { DropdownIcon } from '../../../../assets/icons';
 import useReportingStyle from './useReportingStyle';
@@ -18,21 +9,35 @@ import ActualVsProjectedExpensesChart from './ActualVsProjectedExpensesChart';
 import ActualVsProjectedExpensesChartSkeleton from './ActualVsProjectedExpensesChartSkeleton';
 
 
+
 const ActualVsProjectedExpenses = () => {
 
+  const [categories, setCategories] = 
+  React.useState<{ label:string, value:string}[]>([])
+  
+  const [currentCategory, setCurrentCategory] = 
+  React.useState<string>('Transportation');
+  
     const { Layout,Colors } = useTheme()
     const {styles} = useReportingStyle()
-    const [currentChartData, setCurrentChartData] = React.useState<string>('All category');
-    const { actualVsProjectedExpenseChartLoading } = useGetActualVsProjectedChartData()
-    
+    const { expenseCategories } = useGetExpensesCategories()
+    const { actualVsProjectedExpenseChartLoading, getActualVsProjectedExpenseChartData } = 
+      useGetActualVsProjectedChartData(currentCategory)
 
-    const activeCategories = [
-      {label: 'Last 30 days', value: '30days'},
-      {label: 'Last 6 months', value: '6months'},
-      {label: 'Last 1 year', value: '1year'},
-      {label: 'Custom Date', value: 'custom'},
-    ];
-    
+    React.useEffect(()=>{
+      let dropdwonData = expenseCategories.map(category => {
+        return {
+          label:category,
+          value:category
+        }
+      })
+      setCategories(dropdwonData)
+    },[expenseCategories])
+
+    React.useEffect(()=>{
+      getActualVsProjectedExpenseChartData()
+    },[currentCategory])
+
     return(
       <View style={{marginTop:20}}>
         {
@@ -42,13 +47,13 @@ const ActualVsProjectedExpenses = () => {
                 <Text style={styles.actualVsProjectedChartHeadingText}>Actual vs projected expenses</Text>
                 <View style={styles.dropdownAndIndicatorContainer}>
                   <Dropdown
-                    data={activeCategories}
+                    data={categories}
                     dropdownPosition="top"
-                    value={currentChartData}
+                    value={currentCategory}
                     placeholder="All category"
                     selectedTextStyle={{fontSize:12}}
                     placeholderTextStyle={{fontSize:12}}
-                    onChange={item => setCurrentChartData(item.value)}
+                    onChange={item => setCurrentCategory(item.value)}
                     isSpecialDropdown={true}
                     dropDownStyle={{width:scale(130)}}
                     containerStyle={{width:scale(130)}}

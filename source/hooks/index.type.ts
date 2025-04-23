@@ -462,3 +462,21 @@ export interface CategoryExpenseResponse {
   success: boolean;
   data: ExpenseDataItem[];
 }
+
+export interface MonthlySummary {
+  month: string;
+  savings: string; // e.g. "$0.00"
+  remainingBudget: string; // e.g. "$-3332.00"
+}
+
+export interface ReportingSummaryResponse {
+  success: boolean;
+  message: string;
+  summary: MonthlySummary[];
+}
+
+export interface ExpenseCategoriesResponse {
+  success: boolean;
+  message: string;
+  categories: string[];
+}

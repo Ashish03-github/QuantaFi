@@ -1,10 +1,8 @@
 import { View, Text, processColor } from 'react-native'
 import React from 'react'
-import { BarChart, BarDataset, LineDatasetConfig } from 'react-native-charts-wrapper';
-import { SCREEN_WIDTH } from '../../../theme/layout';
-import { scale } from '../../../theme/scale';
-import { useGetActualVsProjectedChartData, useTheme } from '../../../hooks';
 import useReportingStyle from './useReportingStyle';
+import { useGetActualVsProjectedChartData, useTheme } from '../../../hooks';
+import { BarChart, BarDataset, LineDatasetConfig } from 'react-native-charts-wrapper';
 
 const ActualVsProjectedExpensesChart = () => {
 
@@ -162,6 +160,7 @@ const ActualVsProjectedExpensesChart = () => {
           <BarChart
             style={{ flex: 1 }}
             data={dataset}
+            // data={{dataSets:chartDatasets,config:barConfig}}
             xAxis={xAxisConfig}
             yAxis={yAxisConfig}
             legend={{ enabled: false, textSize: 14, form: 'SQUARE'}}
