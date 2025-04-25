@@ -1,18 +1,34 @@
-import {View, Text, TouchableOpacity} from 'react-native';
+import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 import {Button, Content} from '../components/common';
+import { DebtStatusSection, MonthlyBudgetAndExpensesList, RecentExpensesSection, UpcomingBillSection, useDashboardStyle, Welcome } from '../components/pages/Home';
+import BudgetSection from '../components/pages/Home/BudgetSection';
 
 const HomeScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
+  const { styles } = useDashboardStyle()
 
   return (
-    <Content>
-      <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-        <Text style={{color: 'white'}}>HomeScreen</Text>
-        <Button label='Reporting' onPress={()=>navigation.navigate('Reporting')} />
-      </TouchableOpacity>
+    <Content containerPadding={1} >
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+
+        <Welcome />
+
+        <MonthlyBudgetAndExpensesList />
+
+        <BudgetSection />
+
+        <DebtStatusSection />
+
+        <UpcomingBillSection />
+
+        <RecentExpensesSection />
+
+        <Button label='Reporting' style={{marginTop:20, marginHorizontal:20}} onPress={()=>navigation.navigate('Reporting')} />
+        
+      </ScrollView>
     </Content>
   );
 };

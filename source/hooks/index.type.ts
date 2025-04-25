@@ -480,3 +480,29 @@ export interface ExpenseCategoriesResponse {
   message: string;
   categories: string[];
 }
+
+// Dashboard Screen
+
+export interface Last12MonthSavingsData {
+  month: string;
+  budget: number;
+  spent: number;
+  savings: number;
+}
+
+export interface Last12MonthSavingsResponse {
+  success: boolean;
+  message: string;
+  data: Last12MonthSavingsData[];
+}
+
+export interface MonthlyBudgetData {
+  month: string;
+  totalBudget: number;
+  totalExpenses: number;
+}
+
+export interface MonthlyBudgetResponse {
+  success: boolean;
+  data: MonthlyBudgetData[];
+}

@@ -24,15 +24,16 @@ type ContentProps = PropsWithChildren<{
   loading?: boolean;
   noBottom?: boolean;
   headerText?: string;
+  containerPadding?:number;
+  onBackPress?: () => void;
   bottomSheetTitle?: string;
   bottomSheetHeight?: number;
   showBottomSheet?: boolean;
   bottomButtonLabel?: string;
   bottomButtonLoading?: boolean;
-  bottomButtonOnPress?: (event: GestureResponderEvent) => void;
   onCloseBottomSheet?: () => void;
-  onBackPress?: () => void;
   bottomSheetContent?: JSX.Element | JSX.Element[];
+  bottomButtonOnPress?: (event: GestureResponderEvent) => void;
 }>;
 
 const Content: FC<ContentProps> = props => {
@@ -94,7 +95,7 @@ const Content: FC<ContentProps> = props => {
 
       <View
         style={{
-          paddingHorizontal: 20,
+          paddingHorizontal: props.containerPadding ? props.containerPadding :  20,
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel

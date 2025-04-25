@@ -18,3 +18,6 @@ export {default as DropdownIcon} from './DropdownIcon';
 export {default as DropdownUp} from './DropdownUp';
 export {default as UserIcon2} from './UserIcon';
 export {default as DropdownDown} from './DropdownDown';
+export {default as Home} from './Home';
+export {default as Spoon} from './Spoon';
+export {default as Wrench} from './Wrench';

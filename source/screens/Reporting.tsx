@@ -16,8 +16,8 @@ const Reporting = () => {
         <ActualVsProjectedExpenses/>
 
         <SummaryReport />
-      </ScrollView>
 
+      </ScrollView>
     </Content>
   )
 }
