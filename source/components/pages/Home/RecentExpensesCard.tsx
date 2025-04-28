@@ -3,8 +3,13 @@ import React from 'react'
 import useDashboardStyle from './useDashboardStyle'
 import { Wrench } from '../../../../assets/icons'
 import { useTheme } from '../../../hooks'
+import { RecentExpense } from '../../../hooks/index.type'
 
-const RecentExpensesCard = () => {
+interface IRecentExpensesCard extends RecentExpense {
+
+}
+
+const RecentExpensesCard = ({data}:{data:IRecentExpensesCard}) => {
 
     const { styles } = useDashboardStyle()
     const { Colors } = useTheme()
@@ -17,12 +22,12 @@ const RecentExpensesCard = () => {
             </View>
 
             <View style={styles.expensesDetailsContainer}>
-                <Text style={styles.recentExpencesText}>Monthly Subscriptions</Text>
-                <Text style={styles.recentExpense}>Apple Store, Netflix,...</Text>
+                <Text style={styles.recentExpencesText}>{data.category}</Text>
+                <Text style={styles.recentExpense}>{data.source}</Text>
             </View>
 
             <View style={styles.recentExpenseAmountContainer}>
-                <Text style={styles.recentExpensesAmountText}>- $120</Text>
+                <Text style={styles.recentExpensesAmountText}>- ${data.amount}</Text>
             </View>
         </View>
     )

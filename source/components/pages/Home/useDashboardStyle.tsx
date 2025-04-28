@@ -233,9 +233,14 @@ const styleFn = (
         ...Fonts.font500Italic,
         marginBottom:5
       },
+      remainingAmountTextSkeleton:{
+        width:scale(150),
+        height:scale(30),
+      },
       estimatedTimeTextSkeleton:{
         width:scale(300),
         height:scale(16),
+        marginBottom:scale(10)
       },
 
       // Upcoming Bills
@@ -335,7 +340,8 @@ const styleFn = (
   recentExpensesSectionContainer:{
     marginTop:scale(20),
     marginHorizontal:20,
-    // height:scale(170),
+    height:scale(155),
+    marginBottom:scale(30)
   },
   recentExpensesItemContainer:{
     ...Layout.row,

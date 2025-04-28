@@ -3,7 +3,12 @@ import React, { useCallback, useState } from 'react'
 import useApi from './useApi'
 import { useFocusEffect } from '@react-navigation/native'
 import useToast from './useToast'
-import { DebtComparisonResponse, DebtMethodInfo, DebtSummary, DebtSummaryResponse } from './index.type'
+import { 
+    DebtSummary,
+    DebtMethodInfo, 
+    DebtSummaryResponse,
+    DebtComparisonResponse,
+} from './index.type'
 
 const useGetDebtComparision = () => {
     const [comparisonData, setComparisionData] = useState<DebtComparisonResponse>()

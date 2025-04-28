@@ -506,3 +506,77 @@ export interface MonthlyBudgetResponse {
   success: boolean;
   data: MonthlyBudgetData[];
 }
+
+
+export interface RecentExpense {
+  _id: string;
+  userId: string;
+  amount: number;
+  category: string;
+  date: string; // ISO string format
+  isCustomCategory: boolean;
+  source: string;
+  __v: number;
+}
+
+export interface RecentExpensesResponse {
+  success: boolean;
+  message: string;
+  expenses: RecentExpense[];
+}
+
+export interface NextUpcomingBill {
+  _id: string;
+  user: string;
+  name: string;
+  amount: number;
+  dueDate: string; // ISO string format
+  recurrence: string;
+  category: string;
+  paymentMethod: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+  __v: number;
+}
+
+export interface NextUpcomingBillResponse {
+  success: boolean;
+  message: string;
+  count: number;
+  upcomingBills: NextUpcomingBill[];
+}
+
+export interface DebtRepaymentMethod {
+  totalInterestPaid: string; // e.g., "$41282.97"
+}
+
+export interface DebtStatus {
+  totalRemainingDebt: string;
+  estimatedDebtFreeTime: string;
+  methods: {
+    snowball: DebtRepaymentMethod;
+    avalanche: DebtRepaymentMethod;
+  };
+  totalInterestSaved: string;
+}
+
+export interface DebtStatusResponse {
+  success: boolean;
+  message: string;
+  summary: DebtStatus;
+}
+
+export interface CategoryExpenditure {
+  category: string;
+  categoryId: string;
+  budgeted: number;
+  totalSpent: number;
+  ids: string[];
+}
+
+export interface CategoryExpenditureResponse {
+  success: boolean;
+  message: string;
+  data: CategoryExpenditure[];
+}

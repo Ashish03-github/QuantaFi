@@ -6,15 +6,18 @@ import useDashboardStyle from './useDashboardStyle'
 import { CustomizableSkeleton, Dropdown } from '../../common'
 import { DropdownIcon, Wrench } from '../../../../assets/icons'
 import { Spoon, Home,  } from '../../../../assets/icons'
-import { useTheme } from '../../../hooks'
+import { useGetBudgetSummary, useTheme } from '../../../hooks'
 import BudgetSectionSkeleton from './BudgetSectionSkeleton'
 
 const BudgetSection = () => {
+    const currentMonth = new Date().toLocaleString('default', { month: 'long' });
+    const [dropdownMonths, setDropdownMonths] = React.useState<string>(currentMonth);
 
-    const { Colors } = useTheme()
-    const { styles } = useDashboardStyle()
+    const { Colors } = useTheme();
+    const { styles } = useDashboardStyle();
+    const { budgetSummary, isBudgetSummaryLoading } = useGetBudgetSummary(dropdownMonths);
 
-    let months = [
+    const months = [
         { label: "January", value: "January" },
         { label: "February", value: "February" },
         { label: "March", value: "March" },
@@ -29,31 +32,23 @@ const BudgetSection = () => {
         { label: "December", value: "December" }
     ];
 
-    const [dropdownMonths, setDropdownMonths] = 
-    React.useState<string>('')
-    
-    const [currentCategory, setCurrentCategory] = 
-    React.useState<string>('Transportation');
-
     return (
         <View style={styles.budgetSectionContainer}>
-
             {
-                true ? (
+                !isBudgetSummaryLoading ? (
                     <>
                         <View style={styles.budgetSectionHeadingAndDropdownContainer}>
                             <Text style={styles.sectionHeadingText}>Budget</Text>
-
                             <Dropdown
                                 data={months}
-                                placeholder="January"
-                                dropdownPosition="bottom"
                                 value={dropdownMonths}
+                                placeholder={currentMonth}
+                                dropdownPosition="bottom"
                                 isSpecialDropdown={true}
                                 style={styles.dropdownStyle}
-                                selectedTextStyle={{fontSize:12}}
-                                dropDownStyle={{width:scale(100)}}
-                                placeholderTextStyle={{fontSize:12}}
+                                selectedTextStyle={{ fontSize: 12 }}
+                                dropDownStyle={{ width: scale(100) }}
+                                placeholderTextStyle={{ fontSize: 12 }}
                                 renderRightIcon={() => <DropdownIcon />}
                                 containerStyle={styles.dropdownContainerStyle}
                                 onChange={item => setDropdownMonths(item.value)}
@@ -61,36 +56,26 @@ const BudgetSection = () => {
                         </View>
 
                         <View style={styles.budgetGraphSectionContainer}>
-                            <View style={{flex:0.5}}>
-                                <BudgetCircularChart />
+                            <View style={{ flex: 0.5 }}>
+                                <BudgetCircularChart data={budgetSummary} />
                             </View>
                             <View style={styles.graphItemsContainer}>
-                                <View>
-                                    <Text style={styles.graphItemHeading}>Food</Text>
-                                    <Text style={styles.graphItemAmount}>$130</Text>
-                                    <View style={[styles.iconContainer,{backgroundColor:Colors.darkOrange}]}>
-                                        <Spoon />
+                                {[0, 1, 2].map(i => (
+                                    <View key={i}>
+                                        <Text style={styles.graphItemHeading}>{budgetSummary[i]?.category}</Text>
+                                        <Text style={styles.graphItemAmount}>${budgetSummary[i]?.totalSpent}</Text>
+                                        <View style={[
+                                            styles.iconContainer,
+                                            { backgroundColor: [Colors.darkOrange, Colors.darkGreen, Colors.darkGreen][i] }
+                                        ]}>
+                                            {[<Spoon />, <Home />, <Wrench />][i]}
+                                        </View>
                                     </View>
-                                </View>
-                                <View>
-                                    <Text style={styles.graphItemHeading}>Rent</Text>
-                                    <Text style={styles.graphItemAmount}>$550</Text>
-                                    <View style={[styles.iconContainer,{backgroundColor:Colors.darkGreen}]}>
-                                        <Home />
-                                    </View>
-                                </View>
-                                <View>
-                                <Text style={styles.graphItemHeading}>Utilities</Text>
-                                    <Text style={styles.graphItemAmount}>$112</Text>
-                                    <View style={[styles.iconContainer,{backgroundColor:Colors.darkGreen}]}>
-                                        <Wrench />
-                                    </View>
-                                </View>
+                                ))}
                             </View>
                         </View>
-                    
                     </>
-                ) : (<BudgetSectionSkeleton />)
+                ) : (<BudgetSectionSkeleton /> )
             }
         </View>
     )

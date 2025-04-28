@@ -4,10 +4,12 @@ import useDashboardStyle from './useDashboardStyle'
 import { scale } from '../../../theme/scale'
 import { CustomizableSkeleton } from '../../common'
 import { LoaderProps } from '../../../screens/DebtManagement'
+import useGetDebtStatus from '../../../hooks/useGetDebtStatus'
 
 const DebtStatusSection = () => {
 
     const { styles } = useDashboardStyle()
+    const { debtStatus, isDebtStatusLoading } = useGetDebtStatus()
 
     const LoaderOrContent = ({loading, skeletonStyle, children}:LoaderProps) =>{
         return  loading ? <CustomizableSkeleton card={1} style={skeletonStyle} /> : children
@@ -21,38 +23,28 @@ const DebtStatusSection = () => {
 
             <View>
                 <Text style={styles.remainingDebtHeadingText}>Total remaining debt</Text>
-                <Text style={styles.remainingDebtAmountText}>$15,219.00</Text>
-                <LoaderOrContent 
-                    loading={false } 
-                    skeletonStyle={styles.estimatedTimeTextSkeleton}
-                >
-                    <Text style={styles.estimatedTimeText}>
-                        Estimated time to become debt-free is 
-                        <Text style={styles.monthAndSavedAmountText}> 2 Months</Text>
-                    </Text>
+                <LoaderOrContent loading = { isDebtStatusLoading } skeletonStyle={styles.remainingAmountTextSkeleton}>
+                    <Text style={styles.remainingDebtAmountText}>{debtStatus?.summary.totalRemainingDebt}</Text>
                 </LoaderOrContent>
+                <Text style={styles.estimatedTimeText}> Estimated time to become debt-free is 
+                    <Text style={styles.monthAndSavedAmountText}> {debtStatus?.summary.estimatedDebtFreeTime}</Text>
+                </Text>
             </View>
 
             <View style={styles.remainingDebtAndInterestContainer}>
-                <LoaderOrContent 
-                    loading={false} 
-                    skeletonStyle={styles.remainingDebtAndInterestItem} 
-                >
+                <LoaderOrContent loading={isDebtStatusLoading} skeletonStyle={styles.remainingDebtAndInterestItem}>
                     <View style={styles.remainingDebtAndInterestItem}>
                         <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
                         <Text style={styles.remainingDebtText}>(Avalanche Method)</Text>
-                        <Text style={styles.remainingAmountText}>$8,730.00</Text>
+                        <Text style={styles.remainingAmountText}>{debtStatus?.summary.methods.avalanche.totalInterestPaid}</Text>
                     </View>
                 </LoaderOrContent>
 
-                <LoaderOrContent 
-                    loading={false } 
-                    skeletonStyle={styles.remainingDebtAndInterestItem}
-                >
+                <LoaderOrContent loading={isDebtStatusLoading } skeletonStyle={styles.remainingDebtAndInterestItem} >
                     <View style={styles.remainingDebtAndInterestItem}>
                         <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
                         <Text style={styles.remainingDebtText}>(Snowball Method)</Text>
-                        <Text style={styles.remainingAmountText}>$6,190.00</Text>
+                        <Text style={styles.remainingAmountText}>{debtStatus?.summary.methods.snowball.totalInterestPaid}</Text>
                     </View>
                 </LoaderOrContent>
             </View>
