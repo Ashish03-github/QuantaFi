@@ -7,17 +7,21 @@ import { EditIcon } from '../../../../assets/icons'
 import { btnOpacity } from '../../../theme/variables'
 import { CustomizableSkeleton } from '../../common'
 import { scale } from '../../../theme/scale'
+import { useNavigation } from '@react-navigation/native'
+import { DrawerNavigation } from '../../../navigation'
 
 const UpcomingBillSection = () => {
 
     const {  Colors } = useTheme()
     const { styles } = useDashboardStyle()
+    const navigation = useNavigation<DrawerNavigation>()
     const { comingBill,isComingBillLoading } = useGetNextUpcomingBills()
+
     return (
         <View style={styles.upcomingBillSectionContainer}>
             <View style={{flexDirection:"row",justifyContent:"space-between"}}>
                 <Text style={styles.sectionHeadingText}>Upcoming Bills</Text>
-                <Text style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
+                <Text onPress={()=>navigation.navigate("Bills")} style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
             </View>
 
             { !isComingBillLoading ? (

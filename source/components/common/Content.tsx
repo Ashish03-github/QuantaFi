@@ -54,7 +54,8 @@ const Content: FC<ContentProps> = props => {
     'Expenses', 
     'MyProfile',
     'Reporting',
-    "GoalDetails"
+    "GoalDetails",,
+    "Notifications"
   ];
 
   const dispatch = useDispatch();

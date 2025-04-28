@@ -70,7 +70,7 @@ const Header: React.FC<HeaderProps> = props => {
         <View style={Layout.rowHCenter}>
           <TouchableOpacity
             activeOpacity={btnOpacity}
-            // onPress={() => navigation.navigate('Notifications')}
+            onPress={() => navigation.navigate('Notifications')}
           >
             <BellIcon color={Colors.white} />
           </TouchableOpacity>

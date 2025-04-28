@@ -580,3 +580,28 @@ export interface CategoryExpenditureResponse {
   message: string;
   data: CategoryExpenditure[];
 }
+
+// Notifications
+
+export interface Notification {
+  _id: string;
+  userId: string;
+  message: string;
+  type: string;
+  read: boolean;
+  createdAt: string;
+  __v: number;
+}
+
+export interface NotificationGroup {
+  date: string;
+  notifications: Notification[];
+}
+
+export interface NotificationsResponse {
+  success: boolean;
+  currentPage: number;
+  totalPages: number;
+  totalNotifications: number;
+  data: NotificationGroup[];
+}

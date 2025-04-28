@@ -26,6 +26,7 @@ export {default as useGetOrSaveBudget} from './useGetOrSaveBudget';
 export {default as useSaveProfileInfo} from './useSaveProfileInfo';
 export {default as useGetBudgetTrends} from './useGetBudgetTrends';
 export {default as useRegisterAccount} from './useRegisterAccount';
+export {default as useGetNotifications} from './useGetNotifications';
 export {default as useGetBudgetSummary} from './useGetBudgetSummary';
 export {default as useGetExpensesChart} from './useGetExpensesChart';
 export {default as useBudgetSummaryTable} from './useBudgetSummaryTable';

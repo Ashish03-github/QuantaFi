@@ -5,11 +5,15 @@ import { scale } from '../../../theme/scale'
 import { CustomizableSkeleton } from '../../common'
 import { LoaderProps } from '../../../screens/DebtManagement'
 import useGetDebtStatus from '../../../hooks/useGetDebtStatus'
+import { useNavigation } from '@react-navigation/native'
+import { DrawerNavigation } from '../../../navigation'
 
 const DebtStatusSection = () => {
 
     const { styles } = useDashboardStyle()
     const { debtStatus, isDebtStatusLoading } = useGetDebtStatus()
+    
+    const navigation = useNavigation<DrawerNavigation>()
 
     const LoaderOrContent = ({loading, skeletonStyle, children}:LoaderProps) =>{
         return  loading ? <CustomizableSkeleton card={1} style={skeletonStyle} /> : children
@@ -18,7 +22,7 @@ const DebtStatusSection = () => {
         <View style={styles.debtSectionContainer}>
             <View style={{flexDirection:"row",justifyContent:"space-between"}}>
                 <Text style={styles.sectionHeadingText}>Debt status</Text>
-                <Text style={styles.sectionHeadingUnderlineText}>View All Loans</Text>
+                <Text onPress={()=>navigation.navigate("Debt")} style={styles.sectionHeadingUnderlineText}>View All Loans</Text>
             </View>
 
             <View>

@@ -7,16 +7,20 @@ import { useTheme } from '../../../hooks'
 import RecentExpensesCard from './RecentExpensesCard'
 import useGetRecentExpenses from '../../../hooks/useGetRecentExpenses'
 import { CustomizableSkeleton } from '../../common'
+import { useNavigation } from '@react-navigation/native'
+import { DrawerNavigation } from '../../../navigation'
 
 const RecentExpensesSection = () => {
     const { Colors } = useTheme()
     const { styles } = useDashboardStyle()
+    const navigation = useNavigation<DrawerNavigation>()
     const { recentExpenses, isRecentExpenseLoading } = useGetRecentExpenses()
+
     return (
         <View style={styles.recentExpensesSectionContainer}>
             <View style={{flexDirection:"row",justifyContent:"space-between"}}>
                 <Text style={styles.sectionHeadingText}>Recent Expenses</Text>
-                <Text style={styles.sectionHeadingUnderlineText}>View Details</Text>
+                <Text onPress={()=>navigation.navigate("Expenses")} style={styles.sectionHeadingUnderlineText}>View Details</Text>
             </View>
 
             {

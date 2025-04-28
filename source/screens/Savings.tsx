@@ -18,9 +18,6 @@ import useGoalsStore, { initialGoalState } from '../zustang/store/goalStore'
 import { 
     GoalsHistory
 } from '../components/pages/Savings/index'
-import CircularProgress from '../components/common/CircleProgress'
-import { BillScreenSkeleton } from '../components/pages/Bills'
-import { SCREEN_WIDTH } from '../theme/layout'
 import useDeleteGoal from '../hooks/useDeleteGoal'
 import { IActiveGoals } from '../hooks/index.type'
 
@@ -29,7 +26,6 @@ const Savings = () => {
 
     // Styles
     const { styles } = useSavingStyle();
-    const { Colors } = useTheme()
 
     // Hooks
     const { categories } = useGetSavingGoalsCategories();
@@ -39,7 +35,6 @@ const Savings = () => {
     const {
         currentBottomSheet,
         setCurrentBottomSheet,
-        editable,
         selectedGoals,
         resetSelectedGoals,
     } = useGoalsStore();
