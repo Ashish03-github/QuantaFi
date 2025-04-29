@@ -10,17 +10,19 @@ const NotificationList = ({notification}:{notification:NotificationGroup}) => {
 
     const { styles } = useNotificationStyle()
     const { notifications, isNotificationsLoading, getNotifications } = useGetNotifications()
+
     return (
         <FlatList
             data={notifications}
             keyExtractor={(_,index)=>index.toString()}
             renderItem={({item})=>{
-            return(
+              return(
                 <View style={{marginTop:scale(10)}}>
-                    <Text style={styles.cardDateText}>{item.date}</Text>
-                    { item.notifications.map(notification =><NotificationCard data={notification}/>) }
+                  <Text style={styles.cardDateText}>{item.date}</Text>
+                  { item.notifications.map(notification =><NotificationCard data={notification}/>) }
                 </View>
-            )
+    
+              )
             }}
         />
     )
