@@ -184,7 +184,7 @@ const MyProfile = () => {
             bottomSheetContent={bottomSheet().content}
             onCloseBottomSheet={bottomSheet().handleClose}
         >
-            <ScrollView showsVerticalScrollIndicator={false} style={{height:SCREEN_HEIGHT}} >
+            <ScrollView showsVerticalScrollIndicator={false} style={{height:SCREEN_HEIGHT - 180}} >
 
                 <UserDetailsCard 
                     setCurrentBottomSheet={setCurrentBottomSheet} 

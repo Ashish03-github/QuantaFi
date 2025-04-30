@@ -239,10 +239,10 @@ const Savings = () => {
             <View style={styles.container}>
                 {/* Active Goals Section */}
                 <ActiveGoalSection 
-                    refresh={refreshGoals}  
-                    isLoading={loading}
                     state={state}
+                    isLoading={loading}
                     setState={setState}
+                    refresh={refreshGoals}  
                 />
 
                 {/* Goals History */}

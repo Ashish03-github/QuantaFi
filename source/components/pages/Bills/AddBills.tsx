@@ -1,39 +1,28 @@
 import {View, ScrollView, StyleSheet} from 'react-native';
 import React, {useCallback, useState} from 'react';
-import {
-  Button,
-  Content,
-  InputBox,
-} from '../../common';
-import {SCREEN_HEIGHT} from '../../../theme/layout';
-import {useGetCategory, useTheme} from '../../../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
-import Calander from '../../../../assets/icons/Calander';
-import Dollar from '../../../../assets/icons/Dollar';
-import BillCheck from '../../../../assets/icons/BillCheck';
-import Material from '../../../../assets/icons/Material';
-import Payment from '../../../../assets/icons/Payment';
-import Note from '../../../../assets/icons/Note';
-import DropdownComponent from '../../common/Dropdown';
 import {scale} from '../../../theme/scale';
-import DropdownIcon from '../../../../assets/icons/DropdownIcon';
-import {
-  RouteProp,
-  useFocusEffect,
-  useNavigation,
-  useRoute,
-} from '@react-navigation/native';
-import {validateForm} from '../../../utils/validations';
-import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
-import useSaveBills from '../../../hooks/useSaveBills';
-import SingleDatePicker from '../../common/SingleDatePicker';
 import {IBills} from '../../../hooks/index.type';
-import {
-  DrawerNavigation,
-} from '../../../navigation';
+import Note from '../../../../assets/icons/Note';
+import {SCREEN_HEIGHT} from '../../../theme/layout';
 import RecurrenceSection from './RecurrenceSection';
+import Dollar from '../../../../assets/icons/Dollar';
+import DropdownComponent from '../../common/Dropdown';
+import Payment from '../../../../assets/icons/Payment';
+import useSaveBills from '../../../hooks/useSaveBills';
+import {useGetCategory, useTheme} from '../../../hooks';
+import { DrawerNavigation } from '../../../navigation';
+import {validateForm} from '../../../utils/validations';
+import { Button, Content, InputBox } from '../../common';
+import Calander from '../../../../assets/icons/Calander';
+import Material from '../../../../assets/icons/Material';
+import BillCheck from '../../../../assets/icons/BillCheck';
+import SingleDatePicker from '../../common/SingleDatePicker';
+import DropdownIcon from '../../../../assets/icons/DropdownIcon';
+import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
+import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
 import NotificationPreferencesSection from './NotificationPreferencesSection';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 
 export type BillCategories = {
   label: string;
@@ -81,7 +70,7 @@ const AddBills = () => {
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
-    category: {value: '', error: ''},
+    category: { value: 'Rent', error: ''},
     paymentMethod: {value: '', error: ''},
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
@@ -91,8 +80,8 @@ const AddBills = () => {
     type: {value: 'email', error: ''},
   });
 
-  const {categories} = useGetCategory();
-  const {paymentCategories} = useGetPaymentCategories();
+  const { categories } = useGetCategory();
+  const { paymentCategories } = useGetPaymentCategories();
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
     'addEdit' | 'calendar' | ''
   >('');
@@ -102,7 +91,7 @@ const AddBills = () => {
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
 
-  const {saveBill} = useSaveBills(EditBillData?._id);
+  const { saveBill } = useSaveBills(EditBillData?._id);
 
 
   useFocusEffect(
@@ -161,7 +150,8 @@ const AddBills = () => {
   }, [paymentCategories]);
 
   const submitBill = async () => {
-    let {isValid, newState} = validateForm(state);
+    let { isValid, newState } = validateForm(state);
+    console.log("New State ==>",newState)
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {

@@ -57,23 +57,23 @@ const UpcomingBillSection = () => {
                             Due date: {formatDate(comingBill?.dueDate)}
                         </Text>
                         </View>
-                        <View style={styles.editAndMarkAsPaidContainer}>
-                        <TouchableOpacity
-                            activeOpacity={btnOpacity}
-                            // onPress={() => navigateToUpdateBills(item)}
-                            // onPress={onEditPress}
-                            style={styles.editIconButton}>
-                            <EditIcon />
-                        </TouchableOpacity>
+                        {/* <View style={styles.editAndMarkAsPaidContainer}>
+                            <TouchableOpacity
+                                activeOpacity={btnOpacity}
+                                // onPress={() => navigateToUpdateBills(item)}
+                                // onPress={onEditPress}
+                                style={styles.editIconButton}>
+                                <EditIcon />
+                            </TouchableOpacity>
 
-                        <TouchableOpacity
-                            activeOpacity={btnOpacity}
-                            // onPress={() => updatePaymentStatus(item)}
-                            // onPress={onMarkPaidPress}
-                            style={[styles.editIconButton, {backgroundColor: Colors.green}]}>
-                            <Text style={styles.markAsPaidText}>Mark as paid</Text>
-                        </TouchableOpacity>
-                        </View>
+                            <TouchableOpacity
+                                activeOpacity={btnOpacity}
+                                // onPress={() => updatePaymentStatus(item)}
+                                // onPress={onMarkPaidPress}
+                                style={[styles.editIconButton, {backgroundColor: Colors.green}]}>
+                                <Text style={styles.markAsPaidText}>Mark as paid</Text>
+                            </TouchableOpacity>
+                        </View> */}
                     </View>
                 </View>
             ) : (

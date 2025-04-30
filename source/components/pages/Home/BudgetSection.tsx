@@ -61,8 +61,8 @@ const BudgetSection = () => {
                             </View>
                             <View style={styles.graphItemsContainer}>
                                 {[0, 1, 2].map(i => (
-                                    <View key={i}>
-                                        <Text style={styles.graphItemHeading}>{budgetSummary[i]?.category}</Text>
+                                    <View style={{width:scale(55),marginRight:scale(10)}} key={i}>
+                                        <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemHeading}>{budgetSummary[i]?.category}</Text>
                                         <Text style={styles.graphItemAmount}>${budgetSummary[i]?.totalSpent}</Text>
                                         <View style={[
                                             styles.iconContainer,

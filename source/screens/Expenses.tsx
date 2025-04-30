@@ -68,6 +68,7 @@ const ExpensesScreen = () => {
     }
   }, [categories]);
 
+
   const buttons: ButtonProps[] = [
     {
       label: 'Monthly',

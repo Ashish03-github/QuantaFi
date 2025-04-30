@@ -5,6 +5,7 @@ import { NotificationCard, SkeletonList, useNotificationStyle } from '../compone
 import { useGetNotifications } from '../hooks'
 import { scale } from '../theme/scale'
 import { useFocusEffect } from '@react-navigation/native'
+import { SCREEN_HEIGHT } from '../theme/layout'
 
 const NotificationScreen = () => {
 
@@ -16,26 +17,27 @@ const NotificationScreen = () => {
     <Content
       headerText='Notifications'
     >
-
-      {
-        !isNotificationsLoading ? (
-          <FlatList
-            data={notifications}
-            keyExtractor={(_,index)=>index.toString()}
-            renderItem={({item})=>{
-              return(
-                <View style={{marginTop:scale(10)}}>
-                  <Text style={styles.cardDateText}>{item.date}</Text>
-                  { item.notifications.map(notification =><NotificationCard data={notification}/>) }
-                </View>
-    
-              )
-            }}
-          />
-        ) : (
-          <SkeletonList/>
-        )
-      }
+      <View style={{height:SCREEN_HEIGHT}}>
+        {
+          !isNotificationsLoading ? (
+            <FlatList
+              data={notifications}
+              keyExtractor={(_,index)=>index.toString()}
+              renderItem={({item})=>{
+                return(
+                  <View style={{marginTop:scale(10)}}>
+                    <Text style={styles.cardDateText}>{item.date}</Text>
+                    { item.notifications.map(notification =><NotificationCard data={notification}/>) }
+                  </View>
+      
+                )
+              }}
+            />
+          ) : (
+            <SkeletonList/>
+          )
+        }
+      </View>
     </Content>
   )
 }

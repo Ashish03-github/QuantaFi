@@ -31,18 +31,22 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
   const { userDetails } = useSelector(loginSliceValue);
   const loggedInUser = useSelector(loggedInUserSliceValue);
 
-  const [reachable, setReachable] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [reachable, setReachable] = useState(true);
+
+  const checkConnectivity = async () => {
+    const state = await NetInfo.fetch();
+    const reachable = state.isConnected === true
+    setReachable(reachable);
+  };
 
   useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener(state => {
-      setReachable(state.isInternetReachable ?? true);
-    });
-    return unsubscribe;
+    checkConnectivity();
   }, []);
   
   const makeApiCall = useCallback(
     async <T, R>(input?: T, overrideUrl?: string): Promise<ApiResponse<R>> => {
+
       if (!reachable) {
         return {
           response: undefined,

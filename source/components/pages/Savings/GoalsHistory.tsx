@@ -55,6 +55,7 @@ const GoalsHistory:React.FC<IGoalsHistory> = ({
                     <FlatList
                         data={goalsHistory}
                         showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{paddingBottom:scale(70)}}
                         renderItem={({item})=>(
                             <View style={styles.historyItemContainer}>
                                 <View style={{flex:0.7,justifyContent:"center"}}>

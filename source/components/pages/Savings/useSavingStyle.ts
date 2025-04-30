@@ -249,7 +249,7 @@ const styleFn = (
         color:Colors.white,
     },
     goalHistoryContainer:{
-        ...Layout.fullWidth,
+        width:SCREEN_WIDTH - scale(40),
         height:scale(330),
     },
     history_dropdownContainer:{
