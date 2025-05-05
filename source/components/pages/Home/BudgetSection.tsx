@@ -9,13 +9,20 @@ import { Spoon, Home,  } from '../../../../assets/icons'
 import { useGetBudgetSummary, useTheme } from '../../../hooks'
 import BudgetSectionSkeleton from './BudgetSectionSkeleton'
 
-const BudgetSection = () => {
+interface IBudgetSection {
+    loading:boolean
+}
+
+const BudgetSection:React.FC<IBudgetSection> = ({
+    loading
+}) => {
     const currentMonth = new Date().toLocaleString('default', { month: 'long' });
     const [dropdownMonths, setDropdownMonths] = React.useState<string>(currentMonth);
 
     const { Colors } = useTheme();
     const { styles } = useDashboardStyle();
-    const { budgetSummary, isBudgetSummaryLoading } = useGetBudgetSummary(dropdownMonths);
+    const { budgetSummary } = useGetBudgetSummary(dropdownMonths);
+    console.log("Summary =>",budgetSummary)
 
     const months = [
         { label: "January", value: "January" },
@@ -35,7 +42,7 @@ const BudgetSection = () => {
     return (
         <View style={styles.budgetSectionContainer}>
             {
-                !isBudgetSummaryLoading ? (
+                !loading ? (
                     <>
                         <View style={styles.budgetSectionHeadingAndDropdownContainer}>
                             <Text style={styles.sectionHeadingText}>Budget</Text>
@@ -60,10 +67,10 @@ const BudgetSection = () => {
                                 <BudgetCircularChart data={budgetSummary} />
                             </View>
                             <View style={styles.graphItemsContainer}>
-                                {[0, 1, 2].map(i => (
+                                {budgetSummary.slice(0,3).map((item,i) => (
                                     <View style={{width:scale(55),marginRight:scale(10)}} key={i}>
-                                        <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemHeading}>{budgetSummary[i]?.category}</Text>
-                                        <Text style={styles.graphItemAmount}>${budgetSummary[i]?.totalSpent}</Text>
+                                        <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemHeading}>{item?.category}</Text>
+                                        <Text style={styles.graphItemAmount}>${item?.totalSpent}</Text>
                                         <View style={[
                                             styles.iconContainer,
                                             { backgroundColor: [Colors.darkOrange, Colors.darkGreen, Colors.darkGreen][i] }

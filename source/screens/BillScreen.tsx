@@ -14,23 +14,16 @@ import {
   BillScreenSkeleton,
 } from '../components/pages/Bills';
 
-import {IBillDetails, IBills, ISaveBillRes} from '../hooks/index.type';
+import { IBills} from '../hooks/index.type';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {
   useGetCategory,
   useTheme,
-  useToast,
   useUpdatePaymentStatusNew,
 } from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
-// import { IBillDetails } from '../hooks/useUpdatePaymentStatus';
-import useApi from '../hooks/useApi';
 import { scale } from '../theme/scale';
-// import useUpdatePaymentStatus, {
-//   IBillDetails,
-// } from '../hooks/useUpdatePaymentStatus';
-// import useApi from '../hooks/useApi';
 
 export interface IfilterState {
   startDate: string;
@@ -103,10 +96,9 @@ const BillScreen = () => {
     'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate' | ''
   >('');
 
-  const [dropDownCategories, setDropDownCategories] = useState<
-    BillCategories[]
-  >([]);
-  const [selectedBill, setSelectedBill] = React.useState<IBills>();
+  const [isSortingVisible, setIsSortingVisible] = useState(false);
+  const [ selectedBill, setSelectedBill  ] = React.useState<IBills>();
+  const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
 
   const initialFilterState: IfilterState = {
     startDate: '',
@@ -116,6 +108,7 @@ const BillScreen = () => {
     recurrence: '',
     sortOrder: '',
   };
+
   const [filterState, setFilterState] = useState<IfilterState>({
     startDate: '',
     endDate: '',
@@ -125,13 +118,10 @@ const BillScreen = () => {
     sortOrder: '',
   });
 
-  const {isUpcomingBillsLoading, upcomingBills} =
-    useGetUpcomingBills(filterState);
-  const {isPastBillsLoading, pastBills} = useGetPastBills(filterState);
-  const {categories} = useGetCategory();
-  const {updatePaymentStatusLoading, updatePaymentStatus} =
-    useUpdatePaymentStatusNew(selectedBill?._id);
-  const [isSortingVisible, setIsSortingVisible] = useState(false);
+  const { categories } = useGetCategory();
+  const { isPastBillsLoading, pastBills, getPastBills } = useGetPastBills(filterState);
+  const {isUpcomingBillsLoading, upcomingBills, getUpcomingBills} = useGetUpcomingBills(filterState);
+  const { updatePaymentStatusLoading, updatePaymentStatus } = useUpdatePaymentStatusNew(selectedBill?._id);
 
   useFocusEffect(
     useCallback(() => {
@@ -158,17 +148,7 @@ const BillScreen = () => {
     }
     setDropDownCategories(temCategories);
   }, [categories]);
-
-  const handleTabChange = (tab: 'Upcoming Bills' | 'Past Bills') => {
-    setSelectedTab(tab);
-    setFilterState(initialFilterState);
-    setCurrentBottomSheet('');
-  };
-
-  const navigateToUpdateBills = (item: IBills) => {
-    navigation.navigate('AddBill', {data: item});
-  };
-
+  
   React.useEffect(() => {
     if (selectedBill?._id) {
       let data = {
@@ -177,8 +157,21 @@ const BillScreen = () => {
         type: 'email',
       };
       updatePaymentStatus(data);
+      getUpcomingBills()
+      getPastBills()
     }
   }, [selectedBill]);
+  
+  const handleTabChange = (tab: 'Upcoming Bills' | 'Past Bills') => {
+    setSelectedTab(tab);
+    setCurrentBottomSheet('');
+    setFilterState(initialFilterState);
+  };
+
+  const navigateToUpdateBills = (item: IBills) => {
+    navigation.navigate('AddBill', {data: item});
+  };
+
 
   const onSortPress = () => {
     setIsSortingVisible(prev => !prev);
@@ -242,26 +235,20 @@ const BillScreen = () => {
     return returnValue;
   };
 
-  const renderBillItem = ({item}: {item: IBills}) => {
-    return (
-      <BillCard
-        item={item}
-        onEditPress={() => navigateToUpdateBills(item)}
-        onMarkPaidPress={() => setSelectedBill(item)}
-      />
-    );
-  };
-
   const renderBillList = () => {
     let data = selectedTab === 'Upcoming Bills' ? upcomingBills : pastBills;
     return (
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        renderItem={renderBillItem}
+        renderItem={({item})=>(
+          <BillCard item={item}
+            onEditPress={() => navigateToUpdateBills(item)}
+            onMarkPaidPress={() => setSelectedBill(item)}
+          />
+        )}
       />
-    );
-  };
+  )};
 
   return (
     <Content
@@ -272,13 +259,14 @@ const BillScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{height: SCREEN_HEIGHT - 200}}>
+      <View style={{height: SCREEN_HEIGHT - 193}}>
+
         <Button
-          onPress={() => navigation.navigate('AddBill', {data: undefined})}
-          withGradient={false}
-          style={styles.addBillButton}
           label={'Add Bill +'}
+          withGradient={ false }
+          style={styles.addBillButton}
           textStyle={styles.addBillText}
+          onPress={() => navigation.navigate('AddBill', {data: undefined})}
         />
 
         {/* tabs */}
@@ -291,26 +279,23 @@ const BillScreen = () => {
 
         {/* Sorting And Filters */}
         <FilterSection
-          dropDownCategories={dropDownCategories}
           filterState={filterState}
-          setFilterState={setFilterState}
-          setCurrentBottomSheet={setCurrentBottomSheet}
           onSortPress={onSortPress}
+          setFilterState={setFilterState}
           isSortingVisible={isSortingVisible}
+          dropDownCategories={dropDownCategories}
+          setCurrentBottomSheet={setCurrentBottomSheet}
           setIsSortingVisible={() => setIsSortingVisible(false)}
         />
 
         {/* Bills List */}
-        {isUpcomingBillsLoading || isPastBillsLoading ? (
+        { isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />
-        ) : upcomingBills?.length !== 0 ? (
+        ) : upcomingBills?.length !== 0 || pastBills?.length ? (
           renderBillList()
         ) : (
           <View style={styles.noItemFountContainer}>
-            <Text
-              style={
-                styles.messageText
-              }>{`No ${selectedTab.toLowerCase()} found`}</Text>
+            <Text style={styles.messageText}>{`No ${selectedTab.toLowerCase()} found`}</Text>
           </View>
         )}
       </View>

@@ -29,7 +29,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
     const { refreshGoals, editable,setCurrentBottomSheet } = useGoalsStore();
 
     // Fetching Active Goals
-    useEffect(() => {
+    React.useEffect(() => {
         getActiveGoals();
     }, [refresh,isLoading]);
 

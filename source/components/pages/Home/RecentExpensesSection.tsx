@@ -10,11 +10,19 @@ import { CustomizableSkeleton } from '../../common'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
 
-const RecentExpensesSection = () => {
+
+interface IRecentExpensesSection {
+    loading:boolean
+}
+
+
+const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
+    loading
+}) => {
     const { Colors } = useTheme()
     const { styles } = useDashboardStyle()
     const navigation = useNavigation<DrawerNavigation>()
-    const { recentExpenses, isRecentExpenseLoading } = useGetRecentExpenses()
+    const { recentExpenses } = useGetRecentExpenses()
 
     return (
         <View style={styles.recentExpensesSectionContainer}>
@@ -24,7 +32,7 @@ const RecentExpensesSection = () => {
             </View>
 
             {
-                !isRecentExpenseLoading ? (
+                !loading ? (
                     <View style={{marginTop:scale(10)}}>
                         <FlatList
                             data={recentExpenses}

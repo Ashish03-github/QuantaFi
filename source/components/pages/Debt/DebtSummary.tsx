@@ -21,19 +21,19 @@ const DebtSummary = ({
     activeTab
 }:IDebtSummary) => {
 
-    const {  styles } = useDebtStyle()
+    const { styles } = useDebtStyle()
     const [data, setData] = React.useState<DebtMethodInfo>()
 
     // hooks
-    const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
     const { isActiveDebtLoading } = useGetActiveDebt()
-    const {isPaymentScheduleLoading} = useGetPaymentSchedule()
+    const { isPaymentScheduleLoading } = useGetPaymentSchedule()
+    const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
 
-    React.useEffect(()=>{
-        if(comparisonData){
-            setData(comparisonData[activeTab])
+    React.useEffect(() => {
+        if (comparisonData) {
+            setData(comparisonData[activeTab]);
         }
-    },[activeTab])
+    }, [activeTab, comparisonData]);
 
 
     // Loader
@@ -45,7 +45,7 @@ const DebtSummary = ({
         <View style={styles.remainingDebtAndInterestItemContainer}>
             <View style={styles.remainingDebtAndInterestContainer}>
                 <LoaderOrContent 
-                    loading={isActiveDebtLoading || isPaymentScheduleLoading } 
+                    loading={isActiveDebtLoading || isPaymentScheduleLoading || isDebtComparisionLoading } 
                     skeletonStyle={styles.remainingDebtAndInterestItem} 
                 >
                     <View style={styles.remainingDebtAndInterestItem}>

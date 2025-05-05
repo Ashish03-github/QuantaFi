@@ -24,6 +24,7 @@ import { returnOnlyNumber } from '../../utils/validations';
 interface IGoalBottomSheet {
     onPress: () => void;
     onDeletePress?: () => void
+    onClose?: () => void
     type:"Add" | "Edit" | "Delete" | "Edit Goal Details";
     state:IActiveGoals,
     dropDownCategories: BillCategories[];
@@ -34,6 +35,7 @@ interface IGoalBottomSheet {
 const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ 
     dropDownCategories,
     onPress,
+    onClose,
     type="Add",
     setState,
     state,
@@ -43,36 +45,36 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
     const { Colors } = useTheme()
     const Months = React.useMemo(() => generateMonths(), []);
     const Years = React.useMemo(() => generateYears(), []);
+    const progressValue = parseFloat(state?.values?.percentage.replace('%', '')) / 100 || 0;
 
-    // const {
-    //     setPartialState,
-    //     editable,
-    // } = useGoalsStore();
-
-
-    // useFocusEffect(
-    //     useCallback(() => {
-    //         if (!editable) {
-    //             setPartialState({
-    //                 _id: '',
-    //                 name: '',
-    //                 targetAmount: '0',
-    //                 currentAmount: '0',
-    //                 percentage: '',
-    //                 targetMonth: '',
-    //                 targetYear: '',
-    //                 category: ''
-    //             });
-    //         }
-    //     }, [editable])
-    // );
-
-    useEffect(() => {
+    React.useEffect(() => {
         if (state) {
             setState(state);
         }
     }, [state])
 
+
+    const onDecrementPress = () => {
+        const current = Number(state.values.targetAmount) || 0;
+        const newAmount = Math.max(current - 100, 0); // never go below 0
+        setState(prev => ({
+            ...prev,
+            values: {
+                ...prev.values,
+                targetAmount: newAmount.toString(),
+            },
+        }));
+    };
+    
+    const onIncrementPress = () => {
+        setState(prevVal => ({
+            ...prevVal,
+            values: {
+                ...prevVal.values,
+                targetAmount: returnOnlyNumber((Number(prevVal.values.targetAmount || 0) + 100).toString()),
+            },
+        }))
+    };
 
     const deleteGoalSheet = () =>{
         return(
@@ -91,16 +93,16 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                 <View style={styles.circularGraphContainer}>
                                     <CircularProgress
                                         size={50}
-                                        strokeWidth={scale(8)}
-                                        progress={0}
                                         duration={700}
-                                        color={Colors.primaryColor}
                                         bgColor={Colors.grey}
+                                        strokeWidth={scale(8)}
+                                        progress={progressValue}
+                                        color={Colors.primaryColor}
                                     />
                                 </View>
                                 <View style={styles.goalsDetailsContainer}>
                                     <View style={styles.goalsMessageContainer}>
-                                        <Text numberOfLines={1} style={styles.goalsMessageText}>{"Selected Goal Name"}</Text>
+                                        <Text numberOfLines={1} style={styles.goalsMessageText}>{state.values.name}</Text>
                                     </View>
 
                                     <View style={styles.priceEditAndDeleteContainer}>
@@ -135,7 +137,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                     style={styles.cancelConfirmationButton}
                                 />
 
-                                <TouchableOpacity style={{alignSelf:"center"}}  activeOpacity={btnOpacity}>
+                                <TouchableOpacity onPress={onClose} style={{alignSelf:"center"}}  activeOpacity={btnOpacity}>
                                     <Text style={styles.cancelDeleteText}>Cancel</Text>
                                 </TouchableOpacity>
                             </>
@@ -206,43 +208,22 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                 { !isLoading ? (
                     <View style={styles.bottomSheetContainer}>
                         {/* Amount Section */}
-                        <View style={styles.amountContainer}>
-                            <TouchableOpacity
-                                activeOpacity={btnOpacity}
-                                style={styles.increaseAndDecreaseButton}
-                                onPress={() => console.log("Decrease")}
-                            >
-                                <Text style={styles.minusText}>-</Text>
-                            </TouchableOpacity>
-
-                            <View style={styles.inputContainer}>
-                            <Text style={styles.dollarIconText}>$</Text>
-                                <TextInput
-                                    style={styles.inputStyle}
-                                    verticalAlign="middle"
-                                    value={formatCurrency(state.values?.targetAmount)}
-                                    placeholderTextColor={"white"}
-                                    placeholder={"0"}
-                                    keyboardType="numeric"
-                                    onChangeText={(text) => {
-                                        const numericValue = unformatCurrency(text);
-                                        setState((prev) => ({
-                                        ...prev,
-                                        values: { ...prev.values, targetAmount: numericValue },
-                                        errors: { ...prev.errors, targetAmount: "" },
-                                        }));
-                                    }}
-                                />
-                            </View>
-
-                            <TouchableOpacity
-                                activeOpacity={btnOpacity}
-                                style={styles.increaseAndDecreaseButton}
-                                onPress={() => console.log("Increase")}
-                            >
-                                <Text style={styles.plusText}>+</Text>
-                            </TouchableOpacity>
-                        </View>
+                        <IncDecInputBox 
+                            placeholder="0"
+                            value={formatCurrency(state.values.targetAmount)}
+                            keyboardType="number-pad"
+                            onChangeText={(data) =>
+                                setState(prevVal => ({
+                                    ...prevVal,
+                                    values: {
+                                        ...prevVal.values,
+                                        targetAmount: returnOnlyNumber((Number(data) * 1).toString()),
+                                    },
+                                }))
+                            }
+                            onIncrement={onIncrementPress}
+                            onDecrement={onDecrementPress}
+                        />
                         <Text style={styles.amountErrorText}>{state.errors?.targetAmount}</Text>
 
                         {/* Category Dropdown */}

@@ -72,7 +72,7 @@ const UpdateUserInfo = ({
 
             <DropdownComponent
                 data={[]}
-                label="Due Date"
+                label="Date of Birth"
                 onChange={() => {}}
                 value={state.dob.value}
                 error={state.dob.error}
@@ -84,7 +84,7 @@ const UpdateUserInfo = ({
                 dropDownStyle={[styles.dropdownItemContainerStyle]}
                 placeholderTextStyle={styles.placeholderTextStyle}
                 renderRightIcon={ () => <DropdownIcon width={14} height={14} /> }
-                placeholder={ state.dob.value ? state.dob.value : 'Select due date' }
+                placeholder={ state.dob.value ? state.dob.value : 'Select date of birth' }
                 renderCustomRightIcon={ <Calander color={state.lname.error ? Colors.lightRed : Colors.primaryColor} /> }
                 selectedTextStyle={ state.dob.error ? {...styles.placeholderTextStyle, color: Colors.lightRed} : styles.placeholderTextStyle
                 }

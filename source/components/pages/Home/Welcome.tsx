@@ -1,15 +1,23 @@
 import { View, Text } from 'react-native'
 import React from 'react'
 import useDashboardStyle from './useDashboardStyle'
+import { useGetProfileInfo } from '../../../hooks'
 
-const Welcome = () => {
+interface IWelcome {
+    loading:boolean
+}
+const Welcome:React.FC<IWelcome> = ({
+    loading
+}) => {
 
     const { styles } = useDashboardStyle()
+    const { profileInfo } = useGetProfileInfo()
+
     return (
         <View style={styles.welcomeSection}>
             <View style={styles.nameContainer}>
                 <Text style={styles.welcomeText}>Welcome</Text>
-                <Text style={styles.nameText}>John Smith</Text>
+                <Text numberOfLines={1} style={styles.nameText}>{profileInfo?.firstName} {profileInfo?.lastName}</Text>
             </View>
             <View style={styles.trendIndicatiorContainer}>
                 <View style={styles.trendIndicatior}>

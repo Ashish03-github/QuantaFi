@@ -49,7 +49,7 @@ const Savings = () => {
     const { saveGoals } = useSaveGoals(state?.values?._id)
 
     // useEffect
-    useEffect(() => {
+    React.useEffect(() => {
         let temCategories: BillCategories[] = [];
         if (categories?.categories.length) {
             temCategories = categories?.categories.map(cat => ({
@@ -60,7 +60,7 @@ const Savings = () => {
         setDropDownCategories(temCategories);
     }, [categories]);
 
-    useEffect(() => {
+    React.useEffect(() => {
         if (!currentBottomSheet) {
             setState(initialGoalState);
         }
@@ -208,6 +208,7 @@ const Savings = () => {
                         isLoading={loading}
                         setState={setState}
                         onPress={onDeleteGoalPress}
+                        onClose={()=>setCurrentBottomSheet('')}
                         dropDownCategories={[]}
                     />
                 );

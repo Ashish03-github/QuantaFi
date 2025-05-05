@@ -32,7 +32,10 @@ const Logoutsheet = ({
             <Button
                 label='Yes, log me out!'
                 withGradient={false}
-                onPress={()=> dispatch(logoutUser())}
+                onPress={()=> {
+                    dispatch(logoutUser())
+                    setCurrentBottomSheet('')
+                }}
                 textStyle={{color:Colors.backgroundColor}}
                 style={{
                     width:scale(177),

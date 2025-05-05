@@ -8,9 +8,8 @@ import { IfilterState } from '../screens/BillScreen';
 
 const useGetUpcomingBills = (filterState:IfilterState) => {
   const [upcomingBills, setUpcomingBills] = React.useState<IBills[] | undefined>([]);
-
   const {loading: isUpcomingBillsLoading, makeApiCall} = useApi({
-    url: `/auth/bills?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sortBy=dueDate&order=${filterState.sortOrder}`,
+    url: `/auth/bills/upcoming?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sort=${filterState.sortOrder}`,
     method: 'GET',
   });
 
@@ -18,10 +17,9 @@ const useGetUpcomingBills = (filterState:IfilterState) => {
 
   const getUpcomingBills = async () => {
     const {response, error} = await makeApiCall<undefined, IAllBillsRes>();
-    // console.log(response, error);
 
     if (response?.success) {
-      setUpcomingBills(response.bills);
+      setUpcomingBills(response.upcomingBills);
     }
 
     if (!response?.success && response?.message) {

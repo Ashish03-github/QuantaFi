@@ -92,7 +92,6 @@ const MyProfile = () => {
     } 
 
     const handleDeleteAccountPress = async () =>{
-        // console.log("Delete Account")
         let { isDeleted } =  await deleteMyAccount()
         if(isDeleted){
             dispatch(logoutUser())
@@ -150,11 +149,11 @@ const MyProfile = () => {
                 returnValue.contentHeight = scale(167)
                 break;
             case 'calendar':
-                returnValue.text = 'Select bill due date:';
+                returnValue.text = 'Select date of birth';
                 returnValue.handleClose = () => setCurrentBottomSheet('edit');
                 returnValue.content = (
                     <SingleDatePicker
-                        minDate={Date.now()}
+                        maxDate={Date.now()}
                         allowRangeSelection={false}
                         handleSubmit={date => {
                             setState(preVal => ({

@@ -5,26 +5,54 @@ import {DrawerNavigation} from '../navigation';
 import {Button, Content} from '../components/common';
 import { DebtStatusSection, MonthlyBudgetAndExpensesList, RecentExpensesSection, UpcomingBillSection, useDashboardStyle, Welcome } from '../components/pages/Home';
 import BudgetSection from '../components/pages/Home/BudgetSection';
+import { useGetBudgetSummary, useGetBudgetVsExpenses, useGetNextUpcomingBills, useGetProfileInfo } from '../hooks';
+import useGetDebtStatus from '../hooks/useGetDebtStatus';
+import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
 
 const HomeScreen = () => {
-  const navigation = useNavigation<DrawerNavigation>();
   const { styles } = useDashboardStyle()
+  const navigation = useNavigation<DrawerNavigation>();
+
+  const { isProfileLoading } = useGetProfileInfo();
+  const {  isDebtStatusLoading } = useGetDebtStatus();
+  const { isBudgetSummaryLoading } = useGetBudgetSummary();
+  const { isComingBillLoading } = useGetNextUpcomingBills();
+  const { isRecentExpenseLoading } = useGetRecentExpenses();
+  const { isBudgetVsExpensesLoading } = useGetBudgetVsExpenses();
+
+  const isLoading = React.useMemo(() => {
+    return (
+      isProfileLoading ||
+      isBudgetVsExpensesLoading ||
+      isBudgetSummaryLoading ||
+      isDebtStatusLoading ||
+      isComingBillLoading ||
+      isRecentExpenseLoading
+    );
+  }, [
+    isProfileLoading,
+    isBudgetVsExpensesLoading,
+    isBudgetSummaryLoading,
+    isDebtStatusLoading,
+    isComingBillLoading,
+    isRecentExpenseLoading
+  ]);
 
   return (
     <Content containerPadding={1} >
       <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
 
-        <Welcome />
+        <Welcome loading={isLoading} />
 
-        <MonthlyBudgetAndExpensesList />
+        <MonthlyBudgetAndExpensesList loading={isLoading} />
 
-        <BudgetSection />
+        <BudgetSection loading={isLoading} />
 
-        <DebtStatusSection />
+        <DebtStatusSection loading={isLoading} />
 
-        <UpcomingBillSection />
+        <UpcomingBillSection loading={isLoading} />
 
-        <RecentExpensesSection />
+        <RecentExpensesSection loading={isLoading} />
 
         <Button label='Reporting' style={{marginTop:20, marginHorizontal:20}} onPress={()=>navigation.navigate('Reporting')} />
         

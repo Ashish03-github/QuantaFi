@@ -5,12 +5,13 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import React from 'react';
-import {useTheme} from '../../../hooks';
+import {useTheme, useToast} from '../../../hooks';
 import useBillStyles from './useBillStyles';
 import {IBills} from '../../../hooks/index.type';
 import {formatDate} from './config';
 import {EditIcon} from '../../../../assets/icons';
 import {btnOpacity} from '../../../theme/variables';
+import { formatCurrency } from '../../../utils/formattedText';
 
 interface BillCardProps {
   item: IBills;
@@ -19,8 +20,14 @@ interface BillCardProps {
 }
 
 const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
+  const { showToast } = useToast()
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
+  
+  let paymentStatus = item.status === "Unpaid" ? "Mark as Paid" : item.status
+  const showAlert = () =>{
+    showToast("error",`${item.name} bill is already paid.`)
+  }
 
   return (
     <View style={styles.billItemContainer}>
@@ -46,7 +53,7 @@ const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
         <View style={styles.priceAndDueDateContainer}>
           <Text style={styles.priceText}>
             {'$'}
-            {item?.amount}{' '}
+            {formatCurrency(item?.amount)}{' '}
             <Text style={{fontSize: 8, color: Colors.primaryColor}}>
               {item?.recurrence}
             </Text>
@@ -67,9 +74,9 @@ const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
           <TouchableOpacity
             activeOpacity={btnOpacity}
             // onPress={() => updatePaymentStatus(item)}
-            onPress={onMarkPaidPress}
+            onPress={item.status === "Unpaid" ? onMarkPaidPress : showAlert}
             style={[styles.editIconButton, {backgroundColor: Colors.green}]}>
-            <Text style={styles.markAsPaidText}>Mark as paid</Text>
+            <Text style={styles.markAsPaidText}>{paymentStatus}</Text>
           </TouchableOpacity>
         </View>
       </View>

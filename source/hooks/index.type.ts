@@ -220,7 +220,7 @@ export interface IAllBillsRes {
   limit: number;
   sortBy: string;
   order: 'asc' | 'desc';
-  bills: IBills[];
+  upcomingBills : IBills[];
 }
 
 export interface IPastBill {

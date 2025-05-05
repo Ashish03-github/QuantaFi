@@ -23,6 +23,7 @@ import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
 import NotificationPreferencesSection from './NotificationPreferencesSection';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import { formatCurrency } from '../../../utils/formattedText';
 
 export type BillCategories = {
   label: string;
@@ -36,6 +37,7 @@ export type PaymentCategories = {
 
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
+
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -43,13 +45,9 @@ const AddBills = () => {
 
   const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
 
-  const [dropDownCategories, setDropDownCategories] = useState<
-    BillCategories[]
-  >([]);
-  const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<
-    PaymentCategories[]
-  >([]);
-
+  const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
+  const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<PaymentCategories[]>([]);
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<'addEdit' | 'calendar' | ''>('');
   const [billDuration, setBillDuration] = React.useState<"Monthly" | "Quaterly" | "Yearly" | "One-Time" | string>('');
 
   const initialState = {
@@ -82,17 +80,12 @@ const AddBills = () => {
 
   const { categories } = useGetCategory();
   const { paymentCategories } = useGetPaymentCategories();
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'addEdit' | 'calendar' | ''
-  >('');
 
   // Edit Bills Details
-  // const route = useRoute<AddBillRouteProps['route']>();
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
 
   const { saveBill } = useSaveBills(EditBillData?._id);
-
 
   useFocusEffect(
     useCallback(()=>{
@@ -151,7 +144,6 @@ const AddBills = () => {
 
   const submitBill = async () => {
     let { isValid, newState } = validateForm(state);
-    console.log("New State ==>",newState)
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
@@ -169,7 +161,10 @@ const AddBills = () => {
         type: state.type.value,
       };
       // // @ts-ignore
-      await saveBill(data);
+      let { response } = await saveBill(data);
+      if(response?.success){
+        navigation.navigate("Bills")
+      }
     }
   };
 
@@ -208,29 +203,31 @@ const AddBills = () => {
     return returnValue;
   };
 
+  const formateAmount = (value:string) =>{
+    const rawValue = value.replace(/\D/g, '');
+    const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
+    setState(prevVal => ({
+      ...prevVal,
+      amount: {
+        value: formattedValue,
+        error: '',
+        numericValue: rawValue,
+      },
+    }));
+  }
+
   const navigation = useNavigation<DrawerNavigation>();
 
   return (
     <Content
-      // onBackPress={() =>
-      //   navigation.canGoBack()
-      //     ? console.log(navigation.getState())
-      //     : navigation.navigate('Bills')
-      // }
       headerText={EditBillData?._id ? 'Edit Bill' : 'Add Bill'}
       bottomSheetTitle={getBottomSheetDetails().text}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        // contentContainerStyle={
-        //   isFormInvalid
-        //     ? {height: SCREEN_HEIGHT}
-        //     : {height: SCREEN_HEIGHT + scale(200)}
-        // }
-        style={{height: SCREEN_HEIGHT - scale(120)}}
-        showsVerticalScrollIndicator={false}>
+      <ScrollView style={{height: SCREEN_HEIGHT - scale(120)}} showsVerticalScrollIndicator={false}>
+
         <InputBox
           label="Bill Name"
           value={state.name.value}
@@ -249,53 +246,39 @@ const AddBills = () => {
 
         <InputBox
           label="Amount"
-          keyboardType="number-pad"
+          icon={<Dollar />}
           showCurrencyIcon={true}
-          value={state.amount.value}
+          keyboardType="number-pad"
           error={state.amount.error}
           placeholder={config.amount}
           style={{...Layout.fullWidth}}
           containerStyle={styles.containerStyle}
-          subContainerStyle={styles.subContainerStyle}
-          onChangeText={value => {
-            let numericValue = value.replace(/[^0-9.]/g, '0');
-            let formattedValue =
-              parseFloat(numericValue).toLocaleString('en-US');
-            setState(prevVal => ({
-              ...prevVal,
-              amount: {
-                value: formattedValue,
-                error: '',
-                numericValue: numericValue,
-              },
-            }));
-          }}
-          icon={<Dollar />}
+          onChangeText={value => formateAmount(value)}
+          subContainerStyle={ styles.subContainerStyle }
+          value={state.amount.value == "" ? state.amount.value : formatCurrency(state.amount.value)}
         />
 
         <DropdownComponent
           data={[]}
+          label="Due Date"
           value={state.dueDate.value}
           error={state.dueDate.error}
-          label="Due Date"
-          placeholder={
-            state.dueDate.value ? state.dueDate.value : 'Select due date'
-          }
           onChange={() => {}}
+          isSpecialDropdown={true}
+          style={styles.subContainerStyle}
+          errorTextStyle={styles.errorText}
+          renderCustomRightIcon={<Calander />}
+          containerStyle={styles.containerStyle}
           onFocus={() => setCurrentBottomSheet('calendar')}
+          placeholderTextStyle={styles.placeholderTextStyle}
+          dropDownStyle={[styles.dropdownItemContainerStyle]}
+          renderRightIcon={() => <DropdownIcon width={14} height={14} />}
+          placeholder={ state.dueDate.value ? state.dueDate.value : 'Select due date' }
           selectedTextStyle={
             state.dueDate.error
               ? {...styles.placeholderTextStyle, color: Colors.lightRed}
               : styles.placeholderTextStyle
           }
-          dropDownStyle={[styles.dropdownItemContainerStyle]}
-          placeholderTextStyle={styles.placeholderTextStyle}
-          containerStyle={styles.containerStyle}
-          style={styles.subContainerStyle}
-          isSpecialDropdown={true}
-          renderRightIcon={() => <DropdownIcon width={14} height={14} />}
-          errorTextStyle={styles.errorText}
-          renderCustomRightIcon={<Calander />}
         />
 
         {/* Recurrence Section  */}
@@ -310,11 +293,11 @@ const AddBills = () => {
         />
 
         <DropdownComponent
+          label="Category"
           data={dropDownCategories}
           value={state.category.value}
           error={state.category.error}
           placeholder="Select Category"
-          label="Category"
           onChange={item =>
             setState(preVal => ({
               ...preVal,

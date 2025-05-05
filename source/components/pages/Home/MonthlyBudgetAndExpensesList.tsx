@@ -6,18 +6,23 @@ import { useGetBudgetVsExpenses } from '../../../hooks'
 import { MonthlyBudgetData } from '../../../hooks/index.type'
 import { CustomizableSkeleton } from '../../common'
 
+
+interface IMonthlyBudgetAndExpensesList {
+  loading:boolean
+}
 interface CardData extends MonthlyBudgetData {
   color: string
 }
 
-const MonthlyBudgetAndExpensesList = () => {
+const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
+  loading
+}) => {
   const [listData, setListData] = useState<CardData[]>([])
   const [refreshing, setRefreshing] = useState(false)
 
   const {
     getBudgetVsExpenses,
     budgetVsExpensesData,
-    isBudgetVsExpensesLoading,
   } = useGetBudgetVsExpenses()
 
   const generateColoredList = useCallback((data: MonthlyBudgetData[]) => {
@@ -47,7 +52,7 @@ const MonthlyBudgetAndExpensesList = () => {
 
   return (
     <View style={{ marginTop: scale(10) }}>
-      {!isBudgetVsExpensesLoading ? (
+      {!loading ? (
         <FlatList
           horizontal
           data={listData}

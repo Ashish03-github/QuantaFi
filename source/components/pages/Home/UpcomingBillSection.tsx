@@ -3,19 +3,24 @@ import React from 'react'
 import useDashboardStyle from './useDashboardStyle'
 import { useGetNextUpcomingBills, useTheme } from '../../../hooks'
 import { formatDate } from '../Bills/config'
-import { EditIcon } from '../../../../assets/icons'
-import { btnOpacity } from '../../../theme/variables'
 import { CustomizableSkeleton } from '../../common'
 import { scale } from '../../../theme/scale'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
+import { formatCurrency } from '../../../utils/formattedText'
 
-const UpcomingBillSection = () => {
+interface IUpcomingBillSection {
+    loading:boolean
+}
+
+const UpcomingBillSection:React.FC<IUpcomingBillSection> = ({
+    loading
+}) => {
 
     const {  Colors } = useTheme()
     const { styles } = useDashboardStyle()
     const navigation = useNavigation<DrawerNavigation>()
-    const { comingBill,isComingBillLoading } = useGetNextUpcomingBills()
+    const { comingBill } = useGetNextUpcomingBills()
 
     return (
         <View style={styles.upcomingBillSectionContainer}>
@@ -24,7 +29,7 @@ const UpcomingBillSection = () => {
                 <Text onPress={()=>navigation.navigate("Bills")} style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
             </View>
 
-            { !isComingBillLoading ? (
+            { !loading ? (
                 <View style={styles.billItemContainer}>
                     <View style={styles.billHeadingContainer}>
                         <Text style={styles.billHeadingText}>{comingBill?.name} </Text>
@@ -47,8 +52,7 @@ const UpcomingBillSection = () => {
                     <View style={styles.billPriceContainer}>
                         <View style={styles.priceAndDueDateContainer}>
                         <Text style={styles.priceText}>
-                            {'$'}
-                            {comingBill?.amount}{' '}
+                            {formatCurrency(comingBill?.amount)}{' '}
                             <Text style={{fontSize: 8, color: Colors.primaryColor}}>
                             {comingBill?.recurrence}
                             </Text>
