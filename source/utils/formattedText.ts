@@ -117,8 +117,16 @@ export const formatCurrency = (value: string | number | undefined): string => {
 
   if (isNaN(numeric)) return '0';
 
-  return numeric.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const hasDecimal = numeric % 1 !== 0;
+
+  return numeric.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: hasDecimal ? 2 : 0,
+    maximumFractionDigits: hasDecimal ? 2 : 0,
+  });
 };
+
 
 
 // Removes formatting and returns plain numeric string.

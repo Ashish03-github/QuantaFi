@@ -63,8 +63,8 @@ const GoalsHistory:React.FC<IGoalsHistory> = ({
                                 </View>
                                 <View style={{flex:0.3,justifyContent:"center",alignItems:"flex-end"}}>
                                     <Text style={styles.itemHistoryAmountText}>
-                                        $ {formatCurrency(item?.currentAmount)}
-                                        <Text style={styles.goalsMessageText}>/${formatCurrency(item?.targetAmount)}</Text>
+                                         {formatCurrency(item?.currentAmount)}
+                                        <Text style={styles.goalsMessageText}>/{formatCurrency(item?.targetAmount)}</Text>
                                     </Text>
                                 </View>
                             </View>

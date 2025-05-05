@@ -52,7 +52,6 @@ const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
       <View style={styles.billPriceContainer}>
         <View style={styles.priceAndDueDateContainer}>
           <Text style={styles.priceText}>
-            {'$'}
             {formatCurrency(item?.amount)}{' '}
             <Text style={{fontSize: 8, color: Colors.primaryColor}}>
               {item?.recurrence}

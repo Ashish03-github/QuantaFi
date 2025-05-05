@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, GestureResponderEvent, ScrollView } from 'react-native';
 import { btnOpacity } from '../../theme/variables';
 import useSavingStyle from '../pages/Savings/useSavingStyle';
-import { formatCurrency, generateMonths, generateYears, unformatCurrency } from '../../utils/formattedText';
+import { formatCurrency, generateMonths, generateYears } from '../../utils/formattedText';
 import DropdownComponent from './Dropdown';
 import { scale } from '../../theme/scale';
 import { DropdownIcon } from '../../../assets/icons';
@@ -108,8 +108,8 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                     <View style={styles.priceEditAndDeleteContainer}>
                                         <View style={styles.goalPriceContainer}>
                                             <Text style={styles.regularAmountText}>
-                                                ${formatCurrency(state.values.currentAmount)}
-                                                <Text style={styles.goalsMessageText}>/${formatCurrency(state?.values.targetAmount)}</Text>
+                                                {formatCurrency(state.values.currentAmount)}
+                                                <Text style={styles.goalsMessageText}>/{formatCurrency(state?.values.targetAmount)}</Text>
                                             </Text>
                                         </View>
                                     </View>
@@ -253,7 +253,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                         {/* Month & Year Dropdown */}
                         <View style={styles.dropdownItemContainer}>
                             <Text style={styles.categoryText}>
-                                You will save ${formatCurrency(state.values?.targetAmount) || '0'} by
+                                You will save {formatCurrency(state.values?.targetAmount) || '0'} by
                             </Text>
                             <View style={styles.bottomDropdownContainer}>
                                 <DropdownComponent
