@@ -191,7 +191,7 @@ const DebtManagement = () => {
       <ScrollView
         nestedScrollEnabled={false}
         showsVerticalScrollIndicator={false}
-        style={{height:SCREEN_HEIGHT - scale(190)}}
+        style={{height:SCREEN_HEIGHT - scale(230)}}
       >
 
         <LoadingOrContent 

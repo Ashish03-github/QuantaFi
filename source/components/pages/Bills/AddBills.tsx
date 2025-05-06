@@ -255,7 +255,7 @@ const AddBills = () => {
           containerStyle={styles.containerStyle}
           onChangeText={value => formateAmount(value)}
           subContainerStyle={ styles.subContainerStyle }
-          value={state.amount.value == "" ? state.amount.value : formatCurrency(state.amount.value)}
+          value={state.amount.value == "" ? state.amount.value : formatCurrency(state.amount.value, false)}
         />
 
         <DropdownComponent

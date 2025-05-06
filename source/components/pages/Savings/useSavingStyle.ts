@@ -96,16 +96,16 @@ const styleFn = (
         ...Layout.row,
     },
     editButton:{
-        width:scale(30),
-        height:scale(18),
+        width:scale(35),
+        height:scale(22),
         ...Layout.colCenter,
         backgroundColor:Colors.primaryColor,
         borderRadius:scale(20),
         marginHorizontal:scale(3)
     },
     deleteButton:{
-        width:scale(30),
-        height:scale(18),
+        width:scale(35),
+        height:scale(22),
         ...Layout.colCenter,
         backgroundColor:Colors.lightRed,
         borderRadius:scale(20),
@@ -309,7 +309,7 @@ const styleFn = (
         ...Layout.row,
     },
     goalNameContainer:{
-        flex:0.5,
+        flex:0.7,
         ...Layout.justifyContentCenter
     },
     goalNameText:{
@@ -318,7 +318,8 @@ const styleFn = (
         color:Colors.white
     },
     editButtonContainer:{
-        flex:0.5,
+        flex:0.3,
+        ...Layout.justifyContentCenter,
         ...Layout.alignItemsEnd
     },
     goalsDetailsEditButton:{
@@ -372,7 +373,7 @@ const styleFn = (
         ...Layout.justifyContentEnd,
     },
     savedTextAndAmountContainer:{
-        marginBottom:scale(5),
+        // marginBottom:scale(5),
         borderBottomWidth:1,
         borderBottomColor:Colors.white,
         ...Layout.row,
