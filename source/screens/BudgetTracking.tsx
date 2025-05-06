@@ -2,7 +2,9 @@ import React, {useCallback} from 'react';
 import {Content, CustomDateRange} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
+  useBudgetSummaryTable,
   useGetCategory,
+  useGetExpensesAgainstBudget,
   useGetOrSaveBudget,
   useTheme,
   useUpdateBudget,
@@ -59,10 +61,10 @@ const BudgetTrackingScreen = () => {
     endDate: string;
   }>({startDate: '', endDate: ''});
 
-    const [calendarDate, setCalendarDate] = React.useState<{
-      startDate: string;
-      endDate: string;
-    }>({startDate: '', endDate: ''});
+  const [calendarDate, setCalendarDate] = React.useState<{
+    startDate: string;
+    endDate: string;
+  }>({startDate: '', endDate: ''});
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -75,6 +77,10 @@ const BudgetTrackingScreen = () => {
   const {updateBudgetLoading, updateBudget} = useUpdateBudget({
     budgetId: budgetData?.budget._id,
   });
+  const {getChartDataLoading, getChartData, chartData} =
+    useGetExpensesAgainstBudget(filterDates);
+  const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
+    useBudgetSummaryTable();
 
   React.useEffect(() => {
     const tempCat: ICategory[] = [];
@@ -206,6 +212,9 @@ const BudgetTrackingScreen = () => {
           month: getMonthName(currentMonth),
           year: currentYear,
         });
+        await getChartData();
+        await getSummaryTable();
+
         handleCloseAddEditBottomSheet();
         if (currentBudgetItem.category === 'addNew') await getCategories();
       }
@@ -347,8 +356,13 @@ const BudgetTrackingScreen = () => {
           filterDates={filterDates}
           setfilterDates={setfilterDates}
           handleCustomFilter={() => setCurrentBottomSheet('calendar')}
+          getChartDataLoading={getChartDataLoading}
+          chartData={chartData}
         />
-        <BudgetTable />
+        <BudgetTable
+          getSummaryTableLoading={getSummaryTableLoading}
+          summaryTableDataFormatted={summaryTableDataFormatted}
+        />
       </ScrollView>
     </Content>
   );

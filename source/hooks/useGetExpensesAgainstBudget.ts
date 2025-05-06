@@ -1,7 +1,7 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useApi from './useApi';
-import {IChartDataRes} from './index.type';
+import {IBudgetChartDataRes} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
@@ -12,7 +12,7 @@ const useGetExpensesAgainstBudget = ({
   startDate: string;
   endDate: string;
 }) => {
-  const [chartData, setChartData] = React.useState<IChartDataRes>();
+  const [chartData, setChartData] = React.useState<IBudgetChartDataRes>();
   const {loading: getChartDataLoading, makeApiCall} = useApi({
     url: `/auth/budget/getExpensesVsBudget?startDate=${startDate}&endDate=${endDate}`,
     method: 'GET',
@@ -20,7 +20,10 @@ const useGetExpensesAgainstBudget = ({
   const {showToast} = useToast();
 
   const getChartData = async () => {
-    const {response, error} = await makeApiCall<undefined, IChartDataRes>();
+    const {response, error} = await makeApiCall<
+      undefined,
+      IBudgetChartDataRes
+    >();
     // console.log('startDate', startDate);
     // console.log('endDate', endDate);
     // console.log(response);

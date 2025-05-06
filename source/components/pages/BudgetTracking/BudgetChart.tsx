@@ -11,8 +11,11 @@ import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
+import {IBudgetChartDataRes} from '../../../hooks/index.type';
 
 interface BudgetChartProps {
+  chartData?: IBudgetChartDataRes;
+  getChartDataLoading?: boolean;
   filterDates: {
     startDate: string;
     endDate: string;
@@ -27,9 +30,11 @@ interface BudgetChartProps {
 }
 
 const BudgetChart: React.FC<BudgetChartProps> = ({
+  chartData,
   filterDates,
   setfilterDates,
   handleCustomFilter,
+  getChartDataLoading,
 }) => {
   const [currentChartData, setCurrentChartData] =
     React.useState<string>('6months');
@@ -38,8 +43,6 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
 
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getChartDataLoading, chartData} =
-    useGetExpensesAgainstBudget(filterDates);
 
   const activeCategories = [
     {label: 'Last 30 days', value: '30days'},
@@ -81,28 +84,6 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
       setChartDatasets(datasets);
     }
   }, [chartData]);
-  
-  const datasets: LineDataset[] = [
-    {
-      values: [{y: 10, marker: 'afsd'}, {y: 15}, {y: 10}, {y: 25}],
-      label: '',
-      config: {
-        ...staticConfig,
-        color: processColor(Colors.primaryColor),
-        circleColor: processColor(Colors.primaryColor),
-      },
-    },
-    {
-      values: [{y: 15}, {y: 25}, {y: 5}, {y: 35}],
-      label: '',
-      config: {
-        ...staticConfig,
-        color: processColor(Colors.green),
-        circleColor: processColor(Colors.green),
-      },
-    },
-  ];
-  const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25'];
 
   useFocusEffect(
     useCallback(() => {
@@ -169,6 +150,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
               placeholder="Select Category"
               onChange={item => setCurrentChartData(item.value)}
               containerStyle={{width: Layout.screenWidth.width / 2}}
+              dropDownStyle={{width: Layout.screenWidth.width / 3}}
               style={{paddingVertical: 5}}
             />
             {currentChartData === 'custom' ? (

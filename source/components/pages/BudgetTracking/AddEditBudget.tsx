@@ -84,6 +84,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
           // dropdownPosition="auto"
           dropdownPosition="top"
           containerStyle={{width: Layout.screenWidth.width / 2}}
+          dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
           value={currentBudgetItem.category}
           placeholder="Select Category"
           onChange={item =>

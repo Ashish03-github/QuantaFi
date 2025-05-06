@@ -1,4 +1,4 @@
-import {CombinedData} from 'react-native-charts-wrapper';
+import {CombinedData, LineValue} from 'react-native-charts-wrapper';
 
 export interface dropDownProps {
   label: string;
@@ -31,7 +31,7 @@ export interface IForgotPasswordRes {
 export interface ISaveProfileReq {
   firstName?: string;
   lastName?: string;
-  dob?:string;
+  dob?: string;
   phoneNumber?: string;
   password?: string;
 }
@@ -117,6 +117,16 @@ export interface IBudgetSummartTableRes {
   data: {budget: 0; month: 'Mar 2024'; savings: 0; spent: 0}[];
   success: boolean;
   message: string;
+}
+export interface IBudgetChartDataRes {
+  success: boolean;
+  message: string;
+  xAxisData: string[];
+  datasets: {
+    config: {circleColor: string; color: string};
+    label: string;
+    values?: Array<number | LineValue>;
+  }[];
 }
 export interface IChartDataRes {
   success: boolean;
@@ -220,7 +230,7 @@ export interface IAllBillsRes {
   limit: number;
   sortBy: string;
   order: 'asc' | 'desc';
-  upcomingBills : IBills[];
+  upcomingBills: IBills[];
 }
 
 export interface IPastBill {
@@ -295,7 +305,6 @@ export interface ISaveGoalsRes {
   };
 }
 
-
 // Debt Management
 export interface Debt {
   _id: string;
@@ -325,10 +334,10 @@ export interface DebtMethod {
 export interface DebtSummary {
   totalRemainingDebt: string;
   estimatedDebtFreeTime: string;
-  totalInterestSaved:string;
+  totalInterestSaved: string;
   methods: {
-      snowball: DebtMethod;
-      avalanche: DebtMethod;
+    snowball: DebtMethod;
+    avalanche: DebtMethod;
   };
 }
 
@@ -410,7 +419,7 @@ export interface INotificationPreferenceResponse {
   user: IUser;
 }
 
-// Reporting 
+// Reporting
 export interface BudgetTrendResponse {
   success: boolean;
   message: string;
@@ -433,7 +442,6 @@ export interface BudgetDatasetConfig {
   pointHoverRadius?: number;
   [key: string]: any; // optional catch-all for any other config keys
 }
-
 
 export interface ExpenseDataItem {
   month: string;
@@ -506,7 +514,6 @@ export interface MonthlyBudgetResponse {
   success: boolean;
   data: MonthlyBudgetData[];
 }
-
 
 export interface RecentExpense {
   _id: string;
