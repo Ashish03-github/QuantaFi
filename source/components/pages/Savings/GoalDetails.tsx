@@ -65,7 +65,7 @@ const GoalDetails = () => {
         let returnValue = {
             text: '',
             content: <></>,
-            contentHeight: scale(SCREEN_HEIGHT*0.3),
+            contentHeight: scale(SCREEN_HEIGHT*0.32),
             handleClose: () => {
                 resetSelectedGoals()
                 setCurrentBottomSheet('')

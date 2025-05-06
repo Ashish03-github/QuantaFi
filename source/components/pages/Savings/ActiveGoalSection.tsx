@@ -62,7 +62,10 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
     )
 
     return (
-        <View style={styles.activeGoalsContainer}>
+        <View style={[
+            styles.activeGoalsContainer,
+            ( refreshGoals || !isActiveGoalsLoading && activeGoals.length) === 0 && { height:scale(400)} 
+        ]}>
             {/* Heading */}
             <View style={styles.activeAndAddGoalsContainer}>
                 <Text style={styles.activeText}>Active Goals</Text>

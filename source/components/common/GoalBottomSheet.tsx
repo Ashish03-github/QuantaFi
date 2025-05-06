@@ -156,7 +156,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                     <ScrollView showsVerticalScrollIndicator={false} style={styles.bottomSheetContainer}>
                         <IncDecInputBox 
                             placeholder="0"
-                            value={formatCurrency(state.values.currentAmount)}
+                            value={formatCurrency(state.values.currentAmount, false)}
                             keyboardType="number-pad"
                             onChangeText={(data) =>
                                 setState(prevVal => ({
@@ -210,7 +210,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                         {/* Amount Section */}
                         <IncDecInputBox 
                             placeholder="0"
-                            value={formatCurrency(state.values.targetAmount)}
+                            value={formatCurrency(state.values.targetAmount, false)}
                             keyboardType="number-pad"
                             onChangeText={(data) =>
                                 setState(prevVal => ({
@@ -231,6 +231,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                             <Text style={styles.categoryText}>Category</Text>
                             <DropdownComponent
                                 data={dropDownCategories}
+                                dropdownPosition="top"
                                 placeholder="Category"
                                 error={state.errors.category}
                                 value={state.values?.category}
@@ -290,7 +291,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                         }))
                                     }}
                                     errorTextStyle={styles.dropdownErrorText}
-                                    dropDownStyle={{ width: scale(85), marginLeft: scale(-20) }}
+                                    dropDownStyle={{ width: scale(100), marginLeft: scale(-20) }}
                                     selectedTextStyle={styles.dropdownCategoriesText}
                                     placeholderTextStyle={styles.dropdownCategoriesText}
                                     renderRightIcon={() => <DropdownIcon width={12} height={12} />}

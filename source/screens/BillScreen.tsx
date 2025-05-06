@@ -271,7 +271,7 @@ const BillScreen = () => {
 
         {/* tabs */}
         <View style={styles.tabContainer}>
-          {' '}
+          <Text>{' '}</Text>
           {buttons.map(button => (
             <Button key={button.label} {...button} />
           ))}

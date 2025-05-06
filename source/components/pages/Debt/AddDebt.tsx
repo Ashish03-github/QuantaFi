@@ -57,7 +57,7 @@ const AddDebt = () => {
   >('');
 
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
-  const { id } = route.params || {};
+  const { id } = route.params || { id:"123456" };
   // hooks
   const { saveDebt } = useSaveDebt(id)
   const { debt, getDebtById } = useGetDebtDetailsById(id)
@@ -153,10 +153,8 @@ const AddDebt = () => {
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
         nestedScrollEnabled={false}
-        style={{height: SCREEN_HEIGHT - scale(100)}}
         showsVerticalScrollIndicator={false}>
 
-        <View style={{height:SCREEN_HEIGHT/1.32}}>
           <InputBox
             label="Debt name"
             value={state.name.value}
@@ -178,7 +176,7 @@ const AddDebt = () => {
             label="Initial debt amount"
             keyboardType="number-pad"
             showCurrencyIcon={true}
-            value={formatCurrency(state.initialAmount.value)}
+            value={formatCurrency(state.initialAmount.value,false)}
             error={state.initialAmount.error}
             placeholder={"Enter initial amount"}
             style={{...Layout.fullWidth}}
@@ -206,7 +204,7 @@ const AddDebt = () => {
             isInfoIconVisible={true}
             showCurrencyIcon={true}
             keyboardType="number-pad"
-            value={formatCurrency(state.interestRate.value)}
+            value={formatCurrency(state.interestRate.value,false)}
             error={state.interestRate.error}
             placeholder={"Enter interest rate"}
             style={{...Layout.fill}}
@@ -214,7 +212,9 @@ const AddDebt = () => {
             containerStyle={styles.containerStyle}
             subContainerStyle={styles.subContainerStyle}
             onChangeText={value => {
-              let formattedValue = formatCurrency(value)
+              let numericValue = value.replace(/[^0-9.]/g, '0');
+              let formattedValue =
+                parseFloat(numericValue).toLocaleString('en-US');
               setState(prevVal => ({
                 ...prevVal,
                 interestRate: {
@@ -230,7 +230,7 @@ const AddDebt = () => {
             label="Minimum monthly payment"
             keyboardType="number-pad"
             showCurrencyIcon={true}
-            value={formatCurrency(state.minimumPayment.value)}
+            value={formatCurrency(state.minimumPayment.value,false)}
             error={state.minimumPayment.error}
             placeholder={"Enter monthly payment"}
             style={{...Layout.fill}}
@@ -238,13 +238,13 @@ const AddDebt = () => {
             containerStyle={styles.containerStyle}
             subContainerStyle={styles.subContainerStyle}
             onChangeText={value => {
-              // let numericValue = value.replace(/[^0-9.]/g, '0');
-              // let formattedValue =
-              //   parseFloat(numericValue).toLocaleString('en-US');
+              let numericValue = value.replace(/[^0-9.]/g, '0');
+              let formattedValue =
+                parseFloat(numericValue).toLocaleString('en-US');
               setState(prevVal => ({
                 ...prevVal,
                 minimumPayment: {
-                  value: value,
+                  value: numericValue,
                   error: '',
                   numericValue:value
                 },
@@ -281,7 +281,6 @@ const AddDebt = () => {
 
           <View style={styles.sepratorLineStyle} />
 
-
           <NotificationPreferencesSection
             state={state}
             setState={setState}
@@ -289,16 +288,13 @@ const AddDebt = () => {
             generateTimeSlots={generateTimeSlots}
           />
 
-        </View>
-        <View style={{flex:0.3}}>
-          <Button
-            label="Save"
-            withGradient={false}
-            onPress={submitDebtForm}
-            textStyle={styles.saveButtonTextStyle}
-            style={styles.saveButtonStyle}
-          />
-        </View>
+        <Button
+          label="Save"
+          withGradient={false}
+          onPress={submitDebtForm}
+          style={styles.saveButtonStyle}
+          textStyle={styles.saveButtonTextStyle}
+        />
       </ScrollView>
     </Content>
   );

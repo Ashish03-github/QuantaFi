@@ -7,7 +7,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import { IfilterState } from '../screens/BillScreen';
 
 const useGetNotifications = () => {
-    const [notifications, setNotifications] = React.useState<NotificationGroup[]>();
+    const [notifications, setNotifications] = React.useState<NotificationGroup[]>([]);
 
     const {loading: isNotificationsLoading, makeApiCall} = useApi({
         url: `/auth/notifications`,
@@ -24,11 +24,11 @@ const useGetNotifications = () => {
         }
 
         if (!response?.success && response?.message) {
-            setNotifications(undefined);
+            setNotifications([]);
         }
 
         if (error) {
-            setNotifications(undefined);
+            setNotifications([]);
         }
     };
 

@@ -158,7 +158,6 @@ export const validateForm = (state: any) => {
 
 export const validateAddDebtForm = (state:any) =>{
   const newState = { ...state };
-  console.log("new state ==>",state)
   let isValid = true;
   
   // Validation logic for each field
@@ -172,7 +171,7 @@ export const validateAddDebtForm = (state:any) =>{
   if (state.initialAmount.numericValue === undefined || state.initialAmount.numericValue === null) {
     newState.initialAmount.error = 'Initial amount is required';
     isValid = false;
-  } else if (isNaN(state.initialAmount.numericValue)) {
+  } else if (isNaN(parseInt(state.initialAmount.numericValue))) {
     newState.initialAmount.error = 'Initial amount must be a number';
     isValid = false;
   } else {
@@ -182,7 +181,9 @@ export const validateAddDebtForm = (state:any) =>{
   if (!state.interestRate.value.trim()) {
     newState.interestRate.error = 'Interest rate is required';
     isValid = false;
-  } else if (isNaN(state.interestRate.value)) {
+  } else if (isNaN(parseInt(state.interestRate.value))) {
+    console.log(state.interestRate.value);
+    
     newState.interestRate.error = 'Interest rate must be a number';
     isValid = false;
   } else {
@@ -192,7 +193,7 @@ export const validateAddDebtForm = (state:any) =>{
   if (state.minimumPayment.numericValue === undefined || state.minimumPayment.numericValue === null) {
     newState.minimumPayment.error = 'Minimum payment is required';
     isValid = false;
-  } else if (isNaN(state.minimumPayment.numericValue)) {
+  } else if (isNaN(parseInt(state.minimumPayment.numericValue))) {
     newState.minimumPayment.error = 'Minimum payment must be a number';
     isValid = false;
   } else {

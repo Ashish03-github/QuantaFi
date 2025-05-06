@@ -382,7 +382,7 @@ const styleFn = (
     color:Colors.white
   },
   noRecentExpensesContainer : {
-    height:scale(100),
+    height:scale(160),
     justifyContent:"center",
     alignItems:"center"
   },

@@ -129,7 +129,7 @@ const styleFn = (
         ...Fonts.font700,
     },
     bottomSheetContainer:{
-        ...Layout.fullWidth
+        ...Layout.fullWidth,
     },
     dollarIconText:{
         ...Fonts.sz40,
@@ -179,7 +179,7 @@ const styleFn = (
         paddingVertical:scale(5)
     },
     yearDropdownContainer:{
-        width: scale(85),
+        width: scale(100),
         height: scale(33),
         ...Layout.alignItemSelfCenter,
         paddingVertical:scale(5)
@@ -248,8 +248,9 @@ const styleFn = (
         color:Colors.white,
     },
     goalHistoryContainer:{
-        width:SCREEN_WIDTH - scale(40),
+        width:SCREEN_WIDTH - scale(60),
         height:scale(200),
+        ...Layout.alignItemSelfCenter
     },
     history_dropdownContainer:{
         height:scale(60),
@@ -401,7 +402,7 @@ const styleFn = (
         color:Colors.white
     }, 
     noGoalsHistoryContainer:{
-        height:100,
+        height:scale(100),
         ...Layout.justifyContentCenter,
         ...Layout.alignItemsCenter
     },

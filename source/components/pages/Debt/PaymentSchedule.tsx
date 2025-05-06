@@ -10,7 +10,6 @@ const PaymentSchedule = () => {
 
     const { styles } = useDebtStyle()
     // hooks
-    const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
     const { isActiveDebtLoading } = useGetActiveDebt()
     const {isPaymentScheduleLoading,schedules} = useGetPaymentSchedule()
 
@@ -26,15 +25,12 @@ const PaymentSchedule = () => {
     }
 
     return (
-        <View style={{height:scale(160)}}>
-            <Text style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
-
-            <FlatList
-                data={schedules}
-                showsVerticalScrollIndicator={false}
-                nestedScrollEnabled={true}
-                ListHeaderComponent={
-                    <View style={styles.headingContainer}>
+        <>
+            { schedules?.length > 0 ? (
+            <View style={{marginBottom:scale(20)}}>
+                <Text style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
+            
+                <View style={styles.headingContainer}>
                     <View style={styles.monthHeadingContainer}>
                         <Text style={styles.tableHeadingText}>Month</Text>
                     </View>
@@ -46,11 +42,42 @@ const PaymentSchedule = () => {
                         <Text style={styles.tableHeadingText}>Interest</Text>
                         </View>
                     </View>
-                    </View>
+                </View>
+                {
+                    schedules.map((item,index) =>(<PaymentScheduleItem key={index} item={item} />))
                 }
-                renderItem={({item})=>(<PaymentScheduleItem item={item} />)}
-            />
-        </View>
+            </View>
+            ) :  null }
+        </>
+        // <View style={{height:scale(220)}}>
+        //     <Text style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
+            
+        //     <View style={styles.headingContainer}>
+        //         <View style={styles.monthHeadingContainer}>
+        //             <Text style={styles.tableHeadingText}>Month</Text>
+        //         </View>
+        //         <View style={styles.principleAndInterestContainer}>
+        //             <View style={styles.principleContainer}>
+        //             <Text style={styles.tableHeadingText}>Principal</Text>
+        //             </View>
+        //             <View style={styles.principleContainer}>
+        //             <Text style={styles.tableHeadingText}>Interest</Text>
+        //             </View>
+        //         </View>
+        //     </View>
+        //     { schedules?.length > 0 ? (
+        //         <FlatList
+        //             data={schedules}
+        //             nestedScrollEnabled={true}
+        //             showsVerticalScrollIndicator={false}
+        //             renderItem={({item})=>(<PaymentScheduleItem item={item} />)}
+        //         />
+        //     ) : (
+        //         <View style={styles.noPaymentScheduleContainer}>
+        //             <Text style={styles.noPaymentScheduleText}>No montly payment scheduled.</Text>
+        //         </View>
+        //     ) }
+        // </View>
     )
 }
 
