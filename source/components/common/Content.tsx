@@ -24,7 +24,7 @@ type ContentProps = PropsWithChildren<{
   loading?: boolean;
   noBottom?: boolean;
   headerText?: string;
-  containerPadding?:number;
+  containerPadding?: number;
   onBackPress?: () => void;
   bottomSheetTitle?: string;
   bottomSheetHeight?: number;
@@ -47,15 +47,16 @@ const Content: FC<ContentProps> = props => {
 
   const bottomTabs = [
     'Home',
-    "Debt", 
-    "Bills",
-    'Budget', 
-    "Savings",
-    'Expenses', 
+    'Debt',
+    'Bills',
+    'Budget',
+    'Savings',
+    'Expenses',
     'MyProfile',
     'Reporting',
-    "GoalDetails",,
-    "Notifications"
+    'GoalDetails',
+    ,
+    'Notifications',
   ];
 
   const dispatch = useDispatch();
@@ -82,7 +83,6 @@ const Content: FC<ContentProps> = props => {
     }, [loginReducer]),
   );
 
-
   return (
     <View style={[styles.container]}>
       <Image
@@ -96,7 +96,9 @@ const Content: FC<ContentProps> = props => {
 
       <View
         style={{
-          paddingHorizontal: props.containerPadding ? props.containerPadding :  20,
+          paddingHorizontal: props.containerPadding
+            ? props.containerPadding
+            : 20,
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
@@ -125,31 +127,35 @@ const Content: FC<ContentProps> = props => {
         />
       ) : null}
 
-      {!loginReducer.userDetails?.emailVerified ? (
-        <BottomSheet open height={340} title="Verfiy your email">
-          <VerifyEmail />
-        </BottomSheet>
-      ) : !loggedInUser.loading &&
-      !(
-        loggedInUser.user?.userProfile.firstName ||
-        loggedInUser.user?.userProfile.lastName ||
-        loggedInUser.user?.userProfile.phoneNumber
-      ) ? (
-      <BottomSheet
-        open={true}
-        height={480}
-        title="Save your profile details">
-        <SavePersonalInfo />
-      </BottomSheet>
-    )  : props.showBottomSheet && props.bottomSheetTitle ? (
-        <BottomSheet
-          open={props.showBottomSheet}
-          onClose={props.onCloseBottomSheet}
-          height={props.bottomSheetHeight}
-          title={props.bottomSheetTitle}>
-          {props.bottomSheetContent}
-        </BottomSheet>
-      ) : null}
+      {!loginReducer.loading ? null : (
+        <>
+          {!loginReducer.userDetails?.emailVerified ? (
+            <BottomSheet open height={340} title="Verfiy your email">
+              <VerifyEmail />
+            </BottomSheet>
+          ) : !loggedInUser.loading &&
+            !(
+              loggedInUser.user?.userProfile.firstName ||
+              loggedInUser.user?.userProfile.lastName ||
+              loggedInUser.user?.userProfile.phoneNumber
+            ) ? (
+            <BottomSheet
+              open={true}
+              height={480}
+              title="Save your profile details">
+              <SavePersonalInfo />
+            </BottomSheet>
+          ) : props.showBottomSheet && props.bottomSheetTitle ? (
+            <BottomSheet
+              open={props.showBottomSheet}
+              onClose={props.onCloseBottomSheet}
+              height={props.bottomSheetHeight}
+              title={props.bottomSheetTitle}>
+              {props.bottomSheetContent}
+            </BottomSheet>
+          ) : null}
+        </>
+      )}
     </View>
   );
 };
