@@ -6,7 +6,7 @@ import useApi from './useApi';
 import { ICategoriesRes } from './index.type';
 
 
-interface IGoalsData {
+export interface IGoalsData {
   "_id":string,
   "name": string,
   "targetAmount":  number,

@@ -56,7 +56,7 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
       {!loading && listData.length > 0 ? (
         <FlatList
           horizontal
-          data={listData}
+          data={listData.reverse()}
           keyExtractor={(_, index) => index.toString()}
           contentContainerStyle={{ paddingHorizontal: 20 }}
           renderItem={({ item }) => <MonthlyCard cardData={item} />}

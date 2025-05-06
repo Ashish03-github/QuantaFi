@@ -140,7 +140,7 @@ const Content: FC<ContentProps> = props => {
               loggedInUser.user?.userProfile.phoneNumber
             ) ? (
             <BottomSheet
-              open={true}
+              open={false}
               height={480}
               title="Save your profile details">
               <SavePersonalInfo />

@@ -40,6 +40,7 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
     setReachable(reachable);
   };
 
+
   useEffect(() => {
     checkConnectivity();
   }, []);

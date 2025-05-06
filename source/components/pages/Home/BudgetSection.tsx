@@ -69,7 +69,7 @@ const BudgetSection:React.FC<IBudgetSection> = ({
                                 {budgetSummary.slice(0,3).map((item,i) => (
                                     <View style={{width:scale(55),marginRight:scale(10)}} key={i}>
                                         <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemHeading}>{item?.category}</Text>
-                                        <Text style={styles.graphItemAmount}>${item?.totalSpent}</Text>
+                                        <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemAmount}>${item?.budgeted}</Text>
                                         <View style={[
                                             styles.iconContainer,
                                             { backgroundColor: [Colors.darkOrange, Colors.darkGreen, Colors.darkGreen][i] }

@@ -25,8 +25,7 @@ const styleFn = (
 ) => StyleSheet.create({
     container:{
         width:SCREEN_WIDTH - scale(40),
-        height: SCREEN_HEIGHT - scale(185),
-        // ...Layout.alignItemsCenter
+        height: SCREEN_HEIGHT - scale(120),
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,
@@ -250,7 +249,7 @@ const styleFn = (
     },
     goalHistoryContainer:{
         width:SCREEN_WIDTH - scale(40),
-        height:scale(330),
+        height:scale(200),
     },
     history_dropdownContainer:{
         height:scale(60),
@@ -401,6 +400,16 @@ const styleFn = (
         ...Fonts.font500,
         color:Colors.white
     }, 
+    noGoalsHistoryContainer:{
+        height:100,
+        ...Layout.justifyContentCenter,
+        ...Layout.alignItemsCenter
+    },
+    noGoalsHistoryText:{
+        ...Fonts.sz12,
+        ...Fonts.font500,
+        color:Colors.white
+    },
 
     // Edit Goals Details Sheet
     editGoalsDetailsSheetInputContainer:{

@@ -232,7 +232,7 @@ const Savings = () => {
             onCloseBottomSheet={bottomSheetDetails.handleClose}
             headerText="Savings"
         >
-            <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+            <View style={styles.container}>
                 {/* Active Goals Section */}
                 <ActiveGoalSection 
                     state={state}
@@ -243,7 +243,7 @@ const Savings = () => {
 
                 {/* Goals History */}
                 <GoalsHistory isLoading={loading} />
-            </ScrollView>
+            </View>
         </Content>
     )
 }
