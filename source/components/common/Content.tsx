@@ -127,6 +127,7 @@ const Content: FC<ContentProps> = props => {
         />
       ) : null}
 
+<<<<<<< HEAD
       {!loginReducer.loading ? null : (
         <>
           {!loginReducer.userDetails?.emailVerified ? (
@@ -156,6 +157,41 @@ const Content: FC<ContentProps> = props => {
           ) : null}
         </>
       )}
+=======
+      {!loginReducer.userDetails?.emailVerified ? (
+        <BottomSheet open height={340} title="Verfiy your email">
+          <VerifyEmail />
+        </BottomSheet>
+      ) : !loggedInUser.loading &&
+        !(
+          loggedInUser.user?.userProfile.firstName ||
+          loggedInUser.user?.userProfile.lastName ||
+          loggedInUser.user?.userProfile.phoneNumber
+        ) ? (
+        <BottomSheet
+<<<<<<< HEAD
+<<<<<<< HEAD
+          open={false} // uncomment it
+=======
+          open={true} // uncomment it
+>>>>>>> 932f68b (changes)
+=======
+          open={true} // uncomment it
+>>>>>>> d18849a (changes)
+          height={480}
+          title="Save your profile details">
+          <SavePersonalInfo />
+        </BottomSheet>
+      ) : props.showBottomSheet && props.bottomSheetTitle ? (
+        <BottomSheet
+          open={props.showBottomSheet}
+          onClose={props.onCloseBottomSheet}
+          height={props.bottomSheetHeight}
+          title={props.bottomSheetTitle}>
+          {props.bottomSheetContent}
+        </BottomSheet>
+      ) : null}
+>>>>>>> 8a8bbf1 (changes)
     </View>
   );
 };
