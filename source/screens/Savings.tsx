@@ -1,15 +1,10 @@
-import { View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Button, Content } from '../components/common'
 import useSavingStyle from '../components/pages/Savings/useSavingStyle'
 import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection'
 import { scale } from '../theme/scale'
-import { Text } from 'react-native'
-import { TouchableOpacity } from 'react-native'
-import { useTheme } from '../hooks'
 import { BillCategories } from '../components/pages/Bills/AddBills'
-import { formatCurrency } from '../utils/formattedText'
-import { btnOpacity } from '../theme/variables'
 import useSaveGoals from '../hooks/useSaveGoals'
 import { validateSaveGoalsDetails } from '../utils/validations'
 import GoalBottomSheet from '../components/common/GoalBottomSheet'
@@ -18,9 +13,6 @@ import useGoalsStore, { initialGoalState } from '../zustang/store/goalStore'
 import { 
     GoalsHistory
 } from '../components/pages/Savings/index'
-import CircularProgress from '../components/common/CircleProgress'
-import { BillScreenSkeleton } from '../components/pages/Bills'
-import { SCREEN_WIDTH } from '../theme/layout'
 import useDeleteGoal from '../hooks/useDeleteGoal'
 import { IActiveGoals } from '../hooks/index.type'
 
@@ -29,7 +21,6 @@ const Savings = () => {
 
     // Styles
     const { styles } = useSavingStyle();
-    const { Colors } = useTheme()
 
     // Hooks
     const { categories } = useGetSavingGoalsCategories();
@@ -39,7 +30,6 @@ const Savings = () => {
     const {
         currentBottomSheet,
         setCurrentBottomSheet,
-        editable,
         selectedGoals,
         resetSelectedGoals,
     } = useGoalsStore();
@@ -54,7 +44,7 @@ const Savings = () => {
     const { saveGoals } = useSaveGoals(state?.values?._id)
 
     // useEffect
-    useEffect(() => {
+    React.useEffect(() => {
         let temCategories: BillCategories[] = [];
         if (categories?.categories.length) {
             temCategories = categories?.categories.map(cat => ({
@@ -65,7 +55,7 @@ const Savings = () => {
         setDropDownCategories(temCategories);
     }, [categories]);
 
-    useEffect(() => {
+    React.useEffect(() => {
         if (!currentBottomSheet) {
             setState(initialGoalState);
         }
@@ -213,6 +203,7 @@ const Savings = () => {
                         isLoading={loading}
                         setState={setState}
                         onPress={onDeleteGoalPress}
+                        onClose={()=>setCurrentBottomSheet('')}
                         dropDownCategories={[]}
                     />
                 );
@@ -241,18 +232,18 @@ const Savings = () => {
             onCloseBottomSheet={bottomSheetDetails.handleClose}
             headerText="Savings"
         >
-            <View style={styles.container}>
+            <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
                 {/* Active Goals Section */}
                 <ActiveGoalSection 
-                    refresh={refreshGoals}  
-                    isLoading={loading}
                     state={state}
+                    isLoading={loading}
                     setState={setState}
+                    refresh={refreshGoals}  
                 />
 
                 {/* Goals History */}
                 <GoalsHistory isLoading={loading} />
-            </View>
+            </ScrollView>
         </Content>
     )
 }

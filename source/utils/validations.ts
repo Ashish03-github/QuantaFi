@@ -156,6 +156,61 @@ export const validateForm = (state: any) => {
 };
 
 
+export const validateAddDebtForm = (state:any) =>{
+  const newState = { ...state };
+  console.log("new state ==>",state)
+  let isValid = true;
+  
+  // Validation logic for each field
+  if (!state.name.value.trim()) {
+    newState.name.error = 'Debt name is required';
+    isValid = false;
+  } else {
+    newState.name.error = '';
+  }
+
+  if (state.initialAmount.numericValue === undefined || state.initialAmount.numericValue === null) {
+    newState.initialAmount.error = 'Initial amount is required';
+    isValid = false;
+  } else if (isNaN(state.initialAmount.numericValue)) {
+    newState.initialAmount.error = 'Initial amount must be a number';
+    isValid = false;
+  } else {
+    newState.initialAmount.error = '';
+  }
+
+  if (!state.interestRate.value.trim()) {
+    newState.interestRate.error = 'Interest rate is required';
+    isValid = false;
+  } else if (isNaN(state.interestRate.value)) {
+    newState.interestRate.error = 'Interest rate must be a number';
+    isValid = false;
+  } else {
+    newState.interestRate.error = '';
+  }
+
+  if (state.minimumPayment.numericValue === undefined || state.minimumPayment.numericValue === null) {
+    newState.minimumPayment.error = 'Minimum payment is required';
+    isValid = false;
+  } else if (isNaN(state.minimumPayment.numericValue)) {
+    newState.minimumPayment.error = 'Minimum payment must be a number';
+    isValid = false;
+  } else {
+    newState.minimumPayment.error = '';
+  }
+
+  if (!state.dueDate.value.trim()) {
+    newState.dueDate.error = 'Due date is required';
+    isValid = false;
+  } else {
+    newState.dueDate.error = '';
+  }
+
+  return { isValid, newState}
+
+}
+
+
 export const validateSaveGoalsDetails = (state: IActiveGoals) => {
   let valid = true;
   const newState = { ...state };
@@ -220,3 +275,65 @@ export const validateSaveGoalsDetails = (state: IActiveGoals) => {
   return { valid, newState };
 };
 
+
+export const validateEditProfileForm = (state:any) =>{
+  let isValid = true;
+  const newState = {...state};
+
+  // First Name validation
+  if (!state.fname.value.trim()) {
+      newState.fname.error = 'First name is required';
+      isValid = false;
+  } else {
+      newState.fname.error = '';
+  }
+
+  // Last Name validation
+  if (!state.lname.value.trim()) {
+      newState.lname.error = 'Last name is required';
+      isValid = false;
+  } else {
+      newState.lname.error = '';
+  }
+
+  // Phone validation (basic: 10-digit number)
+  // const phoneRegex = /^[0-9]{10}$/;
+  // if (!phoneRegex.test(state.phone.value)) {
+  //     newState.phone.error = 'Invalid phone number';
+  //     isValid = false;
+  // } else {
+  //     newState.phone.error = '';
+  // }
+
+  // Date of Birth validation (basic: must not be empty)
+  if (!state.dob.value.trim()) {
+      newState.dob.error = 'Date of birth is required';
+      isValid = false;
+  } else {
+      newState.dob.error = '';
+  }
+
+  return { isValid, newState };
+} 
+
+export const checkAndValidatePassword = (password:any) =>{
+  let isValid = true;
+  let newState = { ...password }
+
+  if(!password.current_pass.value.trim()){
+    newState.current_pass.error = 'please enter current password.'
+    isValid = false
+  } else{
+    newState.current_pass.error = ''
+  }
+
+  if(!password.current_pass.value.trim()){
+    newState.new_pass.error = 'please enter current password.'
+    isValid = false
+  } else{
+    newState.new_pass.error = ''
+  }
+
+
+  return { isValid, newState }
+}

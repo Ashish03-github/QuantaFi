@@ -2,7 +2,6 @@ import React from 'react';
 import useApi from './useApi';
 import {ISaveBillRes, IBills} from './index.type';
 import useToast from './useToast';
-import {useFocusEffect} from '@react-navigation/native';
 
 const useUpdatePaymentStatusNew = (billId?: string) => {
   const {loading: updatePaymentStatusLoading, makeApiCall} = useApi({
@@ -12,8 +11,6 @@ const useUpdatePaymentStatusNew = (billId?: string) => {
   const {showToast} = useToast();
 
   const updatePaymentStatus = async (formData: IBills) => {
-    console.log(billId, formData);
-
     const {response, error} = await makeApiCall<IBills, ISaveBillRes>(formData);
 
     if (response?.success) {

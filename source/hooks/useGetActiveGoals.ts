@@ -20,7 +20,7 @@ const useGetActiveGoals = (id?:string) => {
   const getActiveGoals = async () => {
     const {response, error} = await makeApiCall<IActiveGoals, IActiveGoalsRes>();
     if (response?.success) {
-        setActiveGoals(response.goals);
+        setActiveGoals([]);
     }
 
     if (!response?.success && response?.message) {

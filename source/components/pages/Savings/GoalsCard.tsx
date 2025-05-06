@@ -104,8 +104,8 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>
                             <Text style={styles.regularAmountText}>
-                                ${formatCurrency(item?.currentAmount || 0)}
-                                <Text style={styles.goalsMessageText}>/${formatCurrency(item?.targetAmount || 0)}</Text>
+                                {formatCurrency(item?.currentAmount || 0)}
+                                <Text style={styles.goalsMessageText}>/{formatCurrency(item?.targetAmount || 0)}</Text>
                             </Text>
                         </View>
                         <View style={styles.editAndDeleteContainer}>

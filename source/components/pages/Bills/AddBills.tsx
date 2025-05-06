@@ -1,45 +1,29 @@
-import {View, Text, ScrollView, StyleSheet} from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
-import {
-  Button,
-  Content,
-  CustomDateRange,
-  Dropdown,
-  InputBox,
-} from '../../common';
-import Animated from 'react-native-reanimated';
-import {SCREEN_HEIGHT} from '../../../theme/layout';
-import {useGetCategory, useTheme} from '../../../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {FontSize} from '../../../theme/variables';
-import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
-import {ButtonProps} from '../../common/Button';
-import Calander from '../../../../assets/icons/Calander';
-import Dollar from '../../../../assets/icons/Dollar';
-import BillCheck from '../../../../assets/icons/BillCheck';
-import Material from '../../../../assets/icons/Material';
-import Payment from '../../../../assets/icons/Payment';
-import Note from '../../../../assets/icons/Note';
-import DropdownComponent from '../../common/Dropdown';
+import {View, ScrollView, StyleSheet} from 'react-native';
+import React, {useCallback, useState} from 'react';
 import {scale} from '../../../theme/scale';
-import DropdownIcon from '../../../../assets/icons/DropdownIcon';
-import {
-  RouteProp,
-  useFocusEffect,
-  useNavigation,
-  useRoute,
-} from '@react-navigation/native';
-import {getMonthName} from '../../../utils/datetime';
-import {validateForm} from '../../../utils/validations';
-import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
-import useSaveBills from '../../../hooks/useSaveBills';
-import SingleDatePicker from '../../common/SingleDatePicker';
 import {IBills} from '../../../hooks/index.type';
-import {
-  DrawerNavigation,
-} from '../../../navigation';
+import Note from '../../../../assets/icons/Note';
+import {SCREEN_HEIGHT} from '../../../theme/layout';
 import RecurrenceSection from './RecurrenceSection';
+import Dollar from '../../../../assets/icons/Dollar';
+import DropdownComponent from '../../common/Dropdown';
+import Payment from '../../../../assets/icons/Payment';
+import useSaveBills from '../../../hooks/useSaveBills';
+import {useGetCategory, useTheme} from '../../../hooks';
+import { DrawerNavigation } from '../../../navigation';
+import {validateForm} from '../../../utils/validations';
+import { Button, Content, InputBox } from '../../common';
+import Calander from '../../../../assets/icons/Calander';
+import Material from '../../../../assets/icons/Material';
+import BillCheck from '../../../../assets/icons/BillCheck';
+import SingleDatePicker from '../../common/SingleDatePicker';
+import DropdownIcon from '../../../../assets/icons/DropdownIcon';
+import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
+import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
 import NotificationPreferencesSection from './NotificationPreferencesSection';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import { formatCurrency } from '../../../utils/formattedText';
 
 export type BillCategories = {
   label: string;
@@ -53,6 +37,7 @@ export type PaymentCategories = {
 
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
+
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -60,13 +45,9 @@ const AddBills = () => {
 
   const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
 
-  const [dropDownCategories, setDropDownCategories] = useState<
-    BillCategories[]
-  >([]);
-  const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<
-    PaymentCategories[]
-  >([]);
-
+  const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
+  const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<PaymentCategories[]>([]);
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<'addEdit' | 'calendar' | ''>('');
   const [billDuration, setBillDuration] = React.useState<"Monthly" | "Quaterly" | "Yearly" | "One-Time" | string>('');
 
   const initialState = {
@@ -87,7 +68,7 @@ const AddBills = () => {
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
-    category: {value: '', error: ''},
+    category: { value: 'Rent', error: ''},
     paymentMethod: {value: '', error: ''},
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
@@ -97,19 +78,14 @@ const AddBills = () => {
     type: {value: 'email', error: ''},
   });
 
-  const {categories} = useGetCategory();
-  const {paymentCategories} = useGetPaymentCategories();
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'addEdit' | 'calendar' | ''
-  >('');
+  const { categories } = useGetCategory();
+  const { paymentCategories } = useGetPaymentCategories();
 
   // Edit Bills Details
-  // const route = useRoute<AddBillRouteProps['route']>();
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
 
-  const {saveBill} = useSaveBills(EditBillData?._id);
-
+  const { saveBill } = useSaveBills(EditBillData?._id);
 
   useFocusEffect(
     useCallback(()=>{
@@ -167,7 +143,7 @@ const AddBills = () => {
   }, [paymentCategories]);
 
   const submitBill = async () => {
-    let {isValid, newState} = validateForm(state);
+    let { isValid, newState } = validateForm(state);
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
@@ -185,7 +161,10 @@ const AddBills = () => {
         type: state.type.value,
       };
       // // @ts-ignore
-      await saveBill(data);
+      let { response } = await saveBill(data);
+      if(response?.success){
+        navigation.navigate("Bills")
+      }
     }
   };
 
@@ -224,29 +203,31 @@ const AddBills = () => {
     return returnValue;
   };
 
+  const formateAmount = (value:string) =>{
+    const rawValue = value.replace(/\D/g, '');
+    const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
+    setState(prevVal => ({
+      ...prevVal,
+      amount: {
+        value: formattedValue,
+        error: '',
+        numericValue: rawValue,
+      },
+    }));
+  }
+
   const navigation = useNavigation<DrawerNavigation>();
 
   return (
     <Content
-      // onBackPress={() =>
-      //   navigation.canGoBack()
-      //     ? console.log(navigation.getState())
-      //     : navigation.navigate('Bills')
-      // }
       headerText={EditBillData?._id ? 'Edit Bill' : 'Add Bill'}
       bottomSheetTitle={getBottomSheetDetails().text}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        // contentContainerStyle={
-        //   isFormInvalid
-        //     ? {height: SCREEN_HEIGHT}
-        //     : {height: SCREEN_HEIGHT + scale(200)}
-        // }
-        style={{height: SCREEN_HEIGHT - scale(120)}}
-        showsVerticalScrollIndicator={false}>
+      <ScrollView style={{height: SCREEN_HEIGHT - scale(120)}} showsVerticalScrollIndicator={false}>
+
         <InputBox
           label="Bill Name"
           value={state.name.value}
@@ -265,53 +246,39 @@ const AddBills = () => {
 
         <InputBox
           label="Amount"
-          keyboardType="number-pad"
+          icon={<Dollar />}
           showCurrencyIcon={true}
-          value={state.amount.value}
+          keyboardType="number-pad"
           error={state.amount.error}
           placeholder={config.amount}
           style={{...Layout.fullWidth}}
           containerStyle={styles.containerStyle}
-          subContainerStyle={styles.subContainerStyle}
-          onChangeText={value => {
-            let numericValue = value.replace(/[^0-9.]/g, '0');
-            let formattedValue =
-              parseFloat(numericValue).toLocaleString('en-US');
-            setState(prevVal => ({
-              ...prevVal,
-              amount: {
-                value: formattedValue,
-                error: '',
-                numericValue: numericValue,
-              },
-            }));
-          }}
-          icon={<Dollar />}
+          onChangeText={value => formateAmount(value)}
+          subContainerStyle={ styles.subContainerStyle }
+          value={state.amount.value == "" ? state.amount.value : formatCurrency(state.amount.value)}
         />
 
         <DropdownComponent
           data={[]}
+          label="Due Date"
           value={state.dueDate.value}
           error={state.dueDate.error}
-          label="Due Date"
-          placeholder={
-            state.dueDate.value ? state.dueDate.value : 'Select due date'
-          }
           onChange={() => {}}
+          isSpecialDropdown={true}
+          style={styles.subContainerStyle}
+          errorTextStyle={styles.errorText}
+          renderCustomRightIcon={<Calander />}
+          containerStyle={styles.containerStyle}
           onFocus={() => setCurrentBottomSheet('calendar')}
+          placeholderTextStyle={styles.placeholderTextStyle}
+          dropDownStyle={[styles.dropdownItemContainerStyle]}
+          renderRightIcon={() => <DropdownIcon width={14} height={14} />}
+          placeholder={ state.dueDate.value ? state.dueDate.value : 'Select due date' }
           selectedTextStyle={
             state.dueDate.error
               ? {...styles.placeholderTextStyle, color: Colors.lightRed}
               : styles.placeholderTextStyle
           }
-          dropDownStyle={[styles.dropdownItemContainerStyle]}
-          placeholderTextStyle={styles.placeholderTextStyle}
-          containerStyle={styles.containerStyle}
-          style={styles.subContainerStyle}
-          isSpecialDropdown={true}
-          renderRightIcon={() => <DropdownIcon width={14} height={14} />}
-          errorTextStyle={styles.errorText}
-          renderCustomRightIcon={<Calander />}
         />
 
         {/* Recurrence Section  */}
@@ -326,11 +293,11 @@ const AddBills = () => {
         />
 
         <DropdownComponent
+          label="Category"
           data={dropDownCategories}
           value={state.category.value}
           error={state.category.error}
           placeholder="Select Category"
-          label="Category"
           onChange={item =>
             setState(preVal => ({
               ...preVal,

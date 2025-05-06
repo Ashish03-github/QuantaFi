@@ -31,6 +31,7 @@ export interface IForgotPasswordRes {
 export interface ISaveProfileReq {
   firstName?: string;
   lastName?: string;
+  dob?:string;
   phoneNumber?: string;
   password?: string;
 }
@@ -219,7 +220,7 @@ export interface IAllBillsRes {
   limit: number;
   sortBy: string;
   order: 'asc' | 'desc';
-  bills: IBills[];
+  upcomingBills : IBills[];
 }
 
 export interface IPastBill {
@@ -292,4 +293,315 @@ export interface ISaveGoalsRes {
     updatedAt: string; // ISO date string
     __v: number;
   };
+}
+
+
+// Debt Management
+export interface Debt {
+  _id: string;
+  name: string;
+  initialAmount: number;
+  interestRate: number;
+  minimumPayment: number;
+  status: string;
+  dueDate: string; // ISO string format
+  createdAt: string; // ISO string format
+  updatedAt: string; // ISO string format
+  user: string;
+  __v: number;
+}
+
+export interface DebtsResponse {
+  success: boolean;
+  message: string;
+  strategy: string;
+  debts: Debt[];
+}
+
+export interface DebtMethod {
+  totalInterestPaid: string;
+}
+
+export interface DebtSummary {
+  totalRemainingDebt: string;
+  estimatedDebtFreeTime: string;
+  totalInterestSaved:string;
+  methods: {
+      snowball: DebtMethod;
+      avalanche: DebtMethod;
+  };
+}
+
+export interface DebtSummaryResponse {
+  success: boolean;
+  message: string;
+  summary: DebtSummary;
+}
+
+export interface DebtComparisonResponse {
+  success: boolean;
+  message: string;
+  totalRemainingDebt: string;
+  snowballMethod: DebtMethodInfo;
+  avalancheMethod: DebtMethodInfo;
+}
+
+export interface DebtMethodInfo {
+  totalInterestPaid: string;
+  estimatedTimeToDebtFree: string;
+  totalInterestSaved: string;
+}
+
+export interface PaymentSchedule {
+  debtName: string;
+  interest: string;
+  month: string;
+  principal: string;
+}
+
+export interface PaymentScheduleResponse {
+  success: boolean;
+  message: string;
+  schedule: PaymentSchedule[];
+}
+
+export interface DebtProgressDataset {
+  label: string;
+  data: number[];
+  borderColor: string;
+  backgroundColor: string;
+  tension: number;
+}
+export interface DebtProgressResponse {
+  success: boolean;
+  message: string;
+  labels: string[];
+  datasets: DebtProgressDataset[];
+}
+
+// Profile
+export interface UserProfileResponse {
+  message: string;
+  success: boolean;
+  userProfile: UserProfile;
+}
+
+export interface UserProfile {
+  _id: string;
+  createdAt: string; // ISO date string
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  password: string;
+  notificationMethods: string[];
+}
+export interface IUser {
+  _id: string;
+  email: string;
+  notificationMethods: string[];
+  firstName: string;
+  lastName: string;
+}
+
+export interface INotificationPreferenceResponse {
+  success: boolean;
+  message: string;
+  user: IUser;
+}
+
+// Reporting 
+export interface BudgetTrendResponse {
+  success: boolean;
+  message: string;
+  xAxisData: string[];
+  datasets: BudgetDataset[];
+}
+
+export interface BudgetDataset {
+  label: string;
+  values: number[];
+  config: BudgetDatasetConfig;
+}
+
+export interface BudgetDatasetConfig {
+  borderColor?: string;
+  backgroundColor?: string;
+  fill?: boolean;
+  tension?: number;
+  pointRadius?: number;
+  pointHoverRadius?: number;
+  [key: string]: any; // optional catch-all for any other config keys
+}
+
+
+export interface ExpenseDataItem {
+  month: string;
+  budgeted: number;
+  spent: number;
+}
+
+export interface ChartDataset {
+  label: string;
+  data: number[];
+  backgroundColor?: string;
+  borderColor?: string;
+  fill?: boolean;
+  [key: string]: any; // To allow other chart.js dataset props
+}
+
+export interface ChartConfig {
+  datasets: ChartDataset[];
+  xAxisData: string[];
+}
+
+export interface CategoryExpenseResponse {
+  category: string;
+  chartConfig: ChartConfig;
+  message: string;
+  success: boolean;
+  data: ExpenseDataItem[];
+}
+
+export interface MonthlySummary {
+  month: string;
+  savings: string; // e.g. "$0.00"
+  remainingBudget: string; // e.g. "$-3332.00"
+}
+
+export interface ReportingSummaryResponse {
+  success: boolean;
+  message: string;
+  summary: MonthlySummary[];
+}
+
+export interface ExpenseCategoriesResponse {
+  success: boolean;
+  message: string;
+  categories: string[];
+}
+
+// Dashboard Screen
+
+export interface Last12MonthSavingsData {
+  month: string;
+  budget: number;
+  spent: number;
+  savings: number;
+}
+
+export interface Last12MonthSavingsResponse {
+  success: boolean;
+  message: string;
+  data: Last12MonthSavingsData[];
+}
+
+export interface MonthlyBudgetData {
+  month: string;
+  totalBudget: number;
+  totalExpenses: number;
+}
+
+export interface MonthlyBudgetResponse {
+  success: boolean;
+  data: MonthlyBudgetData[];
+}
+
+
+export interface RecentExpense {
+  _id: string;
+  userId: string;
+  amount: number;
+  category: string;
+  date: string; // ISO string format
+  isCustomCategory: boolean;
+  source: string;
+  __v: number;
+}
+
+export interface RecentExpensesResponse {
+  success: boolean;
+  message: string;
+  expenses: RecentExpense[];
+}
+
+export interface NextUpcomingBill {
+  _id: string;
+  user: string;
+  name: string;
+  amount: number;
+  dueDate: string; // ISO string format
+  recurrence: string;
+  category: string;
+  paymentMethod: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+  __v: number;
+}
+
+export interface NextUpcomingBillResponse {
+  success: boolean;
+  message: string;
+  count: number;
+  upcomingBills: NextUpcomingBill[];
+}
+
+export interface DebtRepaymentMethod {
+  totalInterestPaid: string; // e.g., "$41282.97"
+}
+
+export interface DebtStatus {
+  totalRemainingDebt: string;
+  estimatedDebtFreeTime: string;
+  methods: {
+    snowball: DebtRepaymentMethod;
+    avalanche: DebtRepaymentMethod;
+  };
+  totalInterestSaved: string;
+}
+
+export interface DebtStatusResponse {
+  success: boolean;
+  message: string;
+  summary: DebtStatus;
+}
+
+export interface CategoryExpenditure {
+  category: string;
+  categoryId: string;
+  budgeted: number;
+  totalSpent: number;
+  ids: string[];
+}
+
+export interface CategoryExpenditureResponse {
+  success: boolean;
+  message: string;
+  data: CategoryExpenditure[];
+}
+
+// Notifications
+
+export interface Notification {
+  _id: string;
+  userId: string;
+  message: string;
+  type: string;
+  read: boolean;
+  createdAt: string;
+  __v: number;
+}
+
+export interface NotificationGroup {
+  date: string;
+  notifications: Notification[];
+}
+
+export interface NotificationsResponse {
+  success: boolean;
+  currentPage: number;
+  totalPages: number;
+  totalNotifications: number;
+  data: NotificationGroup[];
 }

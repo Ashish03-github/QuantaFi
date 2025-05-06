@@ -23,7 +23,7 @@ const useGetExpensesChart = ({
     const {response, error} = await makeApiCall<undefined, IChartDataRes>();
     // console.log('startDate', startDate);
     // console.log('endDate', endDate);
-    console.log(response);
+    // console.log("Expenses Chart =>",response);
 
     if (response?.success) {
       // setChartData(response);

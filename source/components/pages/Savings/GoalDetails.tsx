@@ -149,7 +149,7 @@ const GoalDetails = () => {
 
                     <Text style={styles.remainingText}>Remaining amount to be saved by {goal?.targetMonth}</Text>
                     <Text style={styles.remainingAmountText}>
-                        $ {formatCurrency(parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount))}
+                        {formatCurrency(parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount))}
                     </Text>
                 </>
                 : renderGoalsDetailsSkeleton()}

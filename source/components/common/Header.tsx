@@ -5,6 +5,7 @@ import {
   Pressable,
   StatusBar,
   Image,
+  TouchableOpacity,
 } from 'react-native';
 import React from 'react';
 import {useRoute} from '@react-navigation/native';
@@ -14,7 +15,6 @@ import {DrawerNavigation, StackNavigation} from '../../navigation';
 
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {useTheme} from '../../hooks';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 import {BellIcon, MenuIcon} from '../../../assets/icons';
 import {btnOpacity} from '../../theme/variables';
 
@@ -68,12 +68,13 @@ const Header: React.FC<HeaderProps> = props => {
           )}
         </View>
         <View style={Layout.rowHCenter}>
-          <TouchableOpacity
-            activeOpacity={btnOpacity}
-            // onPress={() => navigation.navigate('Notifications')}
-          >
-            <BellIcon color={Colors.white} />
-          </TouchableOpacity>
+          {route.name !== 'Notifications' && (
+            <TouchableOpacity
+              activeOpacity={btnOpacity}
+              onPress={() => navigation.navigate('Notifications')}>
+              <BellIcon color={Colors.white} />
+            </TouchableOpacity>
+          )}
         </View>
       </View>
     </>

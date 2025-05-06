@@ -4,7 +4,7 @@ import useBillStyles from './useBillStyles';
 import {useTheme} from '../../../hooks';
 import {DropdownIcon, SortIcon} from '../../../../assets/icons';
 import {Dropdown} from '../../common';
-import {paymentStatus} from './config';
+import { paymentStatus } from './config';
 import {scale} from '../../../theme/scale';
 import {IfilterState} from '../../../screens/BillScreen';
 import {BillCategories} from './AddBills';

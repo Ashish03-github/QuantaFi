@@ -4,8 +4,8 @@ import Dropdown from '../../common/Dropdown'; // adjust path if needed
 import { useTheme } from '../../../hooks';
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type';
 import { scale } from '../../../theme/scale';
-import { SCREEN_HEIGHT } from '../../../theme/layout';
 import config from './config';
+import DropdownComponent from '../../common/Dropdown';
 
 interface NotificationPreferencesSectionProps {
   state: {

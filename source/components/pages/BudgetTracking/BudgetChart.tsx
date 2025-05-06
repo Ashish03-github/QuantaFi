@@ -81,6 +81,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
       setChartDatasets(datasets);
     }
   }, [chartData]);
+  
   const datasets: LineDataset[] = [
     {
       values: [{y: 10, marker: 'afsd'}, {y: 15}, {y: 10}, {y: 25}],

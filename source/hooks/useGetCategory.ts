@@ -16,8 +16,6 @@ const useGetCategory = () => {
   const getCategories = async () => {
     const {response, error} = await makeApiCall<undefined, ICategoriesRes>();
 
-    // console.log(response, error);
-
     if (response?.success) {
       setCategories(response);
     }

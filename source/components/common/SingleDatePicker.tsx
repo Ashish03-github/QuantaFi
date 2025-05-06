@@ -17,7 +17,6 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = props => {
   const handleDateChange = (date: any) => {
     const formattedDate = date.toISOString().split('T')[0];
     setSelectedDate(formattedDate);
-    // console.log('Date Selected ===>', formattedDate);
   };
 
   return (

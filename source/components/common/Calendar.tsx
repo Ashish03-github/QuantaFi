@@ -23,16 +23,15 @@ const Calendar: React.FC<CalendarProps> = (props:CalendarProps) => {
       <CalendarPicker
         {...props}
         scrollable
-        // allowRangeSelection
+        textStyle={styles.textStyle}
+        onDateChange={props.onDateChange}
+        width={Layout.screenWidth.width - 20}
+        selectedDayColor={Colors.backgroundColor2}
+        selectedDayTextColor={Colors.primaryColor}
+        disabledDatesTextStyle={{color: Colors.grey}}
+        todayBackgroundColor={Colors.backgroundColor2}
         allowRangeSelection={props.allowRangeSelection}
         allowBackwardRangeSelect={props.allowBackwardRangeSelect}
-        onDateChange={props.onDateChange}
-        selectedDayTextColor={Colors.primaryColor}
-        selectedDayColor={Colors.backgroundColor2}
-        todayBackgroundColor={Colors.backgroundColor2}
-        textStyle={styles.textStyle}
-        width={Layout.screenWidth.width - 20}
-        disabledDatesTextStyle={{color: Colors.grey}}
       />
     </View>
   );

@@ -249,7 +249,7 @@ const styleFn = (
         color:Colors.white,
     },
     goalHistoryContainer:{
-        ...Layout.fullWidth,
+        width:SCREEN_WIDTH - scale(40),
         height:scale(330),
     },
     history_dropdownContainer:{
@@ -365,7 +365,7 @@ const styleFn = (
     // Goals Details Graph Container
     graphContainer:{
         ...Layout.row,
-        marginTop:scale(5)
+        marginTop:scale(50)
     },
     savedAmountGraphContainer:{
         height:scale(216),

@@ -55,6 +55,7 @@ const GoalsHistory:React.FC<IGoalsHistory> = ({
                     <FlatList
                         data={goalsHistory}
                         showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{paddingBottom:scale(70)}}
                         renderItem={({item})=>(
                             <View style={styles.historyItemContainer}>
                                 <View style={{flex:0.7,justifyContent:"center"}}>
@@ -62,8 +63,8 @@ const GoalsHistory:React.FC<IGoalsHistory> = ({
                                 </View>
                                 <View style={{flex:0.3,justifyContent:"center",alignItems:"flex-end"}}>
                                     <Text style={styles.itemHistoryAmountText}>
-                                        $ {formatCurrency(item?.currentAmount)}
-                                        <Text style={styles.goalsMessageText}>/${formatCurrency(item?.targetAmount)}</Text>
+                                         {formatCurrency(item?.currentAmount)}
+                                        <Text style={styles.goalsMessageText}>/{formatCurrency(item?.targetAmount)}</Text>
                                     </Text>
                                 </View>
                             </View>

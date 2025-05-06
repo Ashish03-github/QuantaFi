@@ -24,15 +24,16 @@ type ContentProps = PropsWithChildren<{
   loading?: boolean;
   noBottom?: boolean;
   headerText?: string;
+  containerPadding?:number;
+  onBackPress?: () => void;
   bottomSheetTitle?: string;
   bottomSheetHeight?: number;
   showBottomSheet?: boolean;
   bottomButtonLabel?: string;
   bottomButtonLoading?: boolean;
-  bottomButtonOnPress?: (event: GestureResponderEvent) => void;
   onCloseBottomSheet?: () => void;
-  onBackPress?: () => void;
   bottomSheetContent?: JSX.Element | JSX.Element[];
+  bottomButtonOnPress?: (event: GestureResponderEvent) => void;
 }>;
 
 const Content: FC<ContentProps> = props => {
@@ -44,7 +45,18 @@ const Content: FC<ContentProps> = props => {
     [Colors, Fonts, Layout],
   );
 
-  const bottomTabs = ['Home', 'Budget', 'Expenses', 'MyProfile', "Bills","Savings","GoalDetails"];
+  const bottomTabs = [
+    'Home',
+    "Debt", 
+    "Bills",
+    'Budget', 
+    "Savings",
+    'Expenses', 
+    'MyProfile',
+    'Reporting',
+    "GoalDetails",,
+    "Notifications"
+  ];
 
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
@@ -70,6 +82,7 @@ const Content: FC<ContentProps> = props => {
     }, [loginReducer]),
   );
 
+
   return (
     <View style={[styles.container]}>
       <Image
@@ -83,7 +96,7 @@ const Content: FC<ContentProps> = props => {
 
       <View
         style={{
-          paddingHorizontal: 20,
+          paddingHorizontal: props.containerPadding ? props.containerPadding :  20,
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
@@ -117,18 +130,18 @@ const Content: FC<ContentProps> = props => {
           <VerifyEmail />
         </BottomSheet>
       ) : !loggedInUser.loading &&
-        !(
-          loggedInUser.user?.userProfile.firstName ||
-          loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
-        ) ? (
-        <BottomSheet
-          open={false}
-          height={480}
-          title="Save your profile details">
-          <SavePersonalInfo />
-        </BottomSheet>
-      ) : props.showBottomSheet && props.bottomSheetTitle ? (
+      !(
+        loggedInUser.user?.userProfile.firstName ||
+        loggedInUser.user?.userProfile.lastName ||
+        loggedInUser.user?.userProfile.phoneNumber
+      ) ? (
+      <BottomSheet
+        open={true}
+        height={480}
+        title="Save your profile details">
+        <SavePersonalInfo />
+      </BottomSheet>
+    )  : props.showBottomSheet && props.bottomSheetTitle ? (
         <BottomSheet
           open={props.showBottomSheet}
           onClose={props.onCloseBottomSheet}

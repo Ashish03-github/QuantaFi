@@ -1,0 +1,66 @@
+import { View, Text, StyleSheet } from 'react-native'
+import React from 'react'
+import { useTheme } from '../../../hooks'
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
+import { scale } from '../../../theme/scale'
+
+const useNotificationStyle = () => {
+
+    let { Colors, Fonts, Layout } = useTheme()
+    let styles = React.useMemo(()=>(
+      styleFn(Colors, Fonts, Layout)
+    ),[Colors,Fonts,Layout])
+    return { styles }
+}
+
+const styleFn = (
+  Colors:ThemeColors,
+  Fonts:ThemeFonts,
+  Layout:ThemeLayout
+) =>StyleSheet.create({
+  container:{
+    
+  },
+  cardDateText:{
+    ...Fonts.sz13,
+    ...Fonts.font600,
+    color:Colors.white,
+  },
+  cardContainer:{
+    ...Layout.row,
+    height:scale(75),
+    marginTop:scale(10),
+    borderRadius:scale(20),
+    backgroundColor:Colors.backgroundColor2
+  },
+  cardIconContainer:{
+    flex:0.2,
+    ...Layout.justifyContentCenter,
+    ...Layout.alignItemsCenter
+  },
+  cardIcon:{
+    width:scale(51),
+    height:scale(51),
+    borderRadius:scale(51),
+    ...Layout.justifyContentCenter,
+    ...Layout.alignItemsCenter,
+    backgroundColor:Colors.backgroundColor
+  },
+  cardIconText:{
+    ...Fonts.sz24,
+    ...Fonts.font700,
+    color:Colors.white
+  },
+  notificationTextContainer:{
+    flex:0.8,
+    paddingRight:scale(5),
+    ...Layout.justifyContentCenter
+  },
+  notificationText:{
+    ...Fonts.sz13,
+    ...Fonts.font600,
+    color:Colors.white
+  }
+})
+
+export default useNotificationStyle

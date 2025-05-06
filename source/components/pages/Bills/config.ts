@@ -165,15 +165,15 @@ export const generateTimeSlots = () => {
 export const paymentStatus = [
     {
         label:"Paid",
-        valeu:"Paid"
+        value:"Paid"
     },
     {
         label:"Unpaid",
-        valeu:"Unpaid"
+        value:"Unpaid"
     },
     {
         label:"Overdue",
-        valeu:"Overdue"
+        value:"Overdue"
     }
 ]
 

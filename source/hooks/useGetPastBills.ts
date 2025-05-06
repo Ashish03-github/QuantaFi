@@ -9,15 +9,13 @@ import {IfilterState} from '../screens/BillScreen';
 const useGetPastBills = (filterState: IfilterState) => {
   const [pastBills, setPastBills] = React.useState<IBills[] | undefined>([]);
   const {loading: isPastBillsLoading, makeApiCall} = useApi({
-    url: `/auth/bill/past?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sortBy=dueDate&order=asc`,
+    url: `/auth/bill/past?page=1&limit=10&category=${filterState.category}&status=${filterState.status}&recurrence=${filterState.recurrence}&startDate=${filterState.startDate}&endDate=${filterState.endDate}&sort=${filterState.sortOrder}`,
     method: 'GET',
   });
   const {showToast} = useToast();
 
   const getPastBills = async () => {
     const {response, error} = await makeApiCall<undefined, IPastBillsRes>();
-
-    // console.log(response, error);
 
     if (response?.success) {
       setPastBills(response.pastBills);
