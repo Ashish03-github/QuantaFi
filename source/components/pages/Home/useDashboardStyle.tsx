@@ -23,7 +23,7 @@ const styleFn = (
 ) => StyleSheet.create({
 
     container:{
-        height:SCREEN_HEIGHT - scale(120)
+      height:SCREEN_HEIGHT - scale(210)
     },
     welcomeSection:{
         height:scale(70),
@@ -340,8 +340,6 @@ const styleFn = (
   recentExpensesSectionContainer:{
     marginTop:scale(20),
     marginHorizontal:20,
-    height:scale(155),
-    marginBottom:scale(30)
   },
   recentExpensesItemContainer:{
     ...Layout.row,
@@ -381,6 +379,16 @@ const styleFn = (
   recentExpensesAmountText:{
     ...Fonts.sz12,
     ...Fonts.font500,
+    color:Colors.white
+  },
+  noRecentExpensesContainer : {
+    height:scale(100),
+    justifyContent:"center",
+    alignItems:"center"
+  },
+  noRecentExpenseText:{
+    ...Fonts.font500,
+    ...Fonts.sz14,
     color:Colors.white
   }
 })

@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
+import {ScrollView} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
@@ -8,6 +8,7 @@ import BudgetSection from '../components/pages/Home/BudgetSection';
 import { useGetBudgetSummary, useGetBudgetVsExpenses, useGetNextUpcomingBills, useGetProfileInfo } from '../hooks';
 import useGetDebtStatus from '../hooks/useGetDebtStatus';
 import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
+import { scale } from '../theme/scale';
 
 const HomeScreen = () => {
   const { styles } = useDashboardStyle()
@@ -40,7 +41,11 @@ const HomeScreen = () => {
 
   return (
     <Content containerPadding={1} >
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+      <ScrollView 
+        style={styles.container}
+        showsVerticalScrollIndicator={false} 
+        contentContainerStyle={{paddingBottom:scale(40)}}
+      >
 
         <Welcome loading={isLoading} />
 
@@ -54,7 +59,11 @@ const HomeScreen = () => {
 
         <RecentExpensesSection loading={isLoading} />
 
-        <Button label='Reporting' style={{marginTop:20, marginHorizontal:20}} onPress={()=>navigation.navigate('Reporting')} />
+        <Button 
+          label='Reporting' 
+          style={{marginTop:20, marginHorizontal:20}} 
+          onPress={()=>navigation.navigate('Reporting')} 
+        />
         
       </ScrollView>
     </Content>

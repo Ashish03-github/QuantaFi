@@ -1,12 +1,10 @@
-import { View, Text } from 'react-native'
 import React, { useCallback } from 'react'
 import useApi from './useApi'
-import { BudgetDataset, BudgetTrendResponse, CategoryExpenditure, CategoryExpenditureResponse } from './index.type'
+import { CategoryExpenditure, CategoryExpenditureResponse } from './index.type'
 import useToast from './useToast'
 import { useFocusEffect } from '@react-navigation/native'
 
-const useGetBudgetSummary = (month = 'monthly', year = new Date().getFullYear()) => {
-
+const useGetBudgetSummary = (month = new Date().toLocaleString('default', { month: 'long' }), year = new Date().getFullYear()) => {   
     const [ budgetSummary, setBudgetSummary] = React.useState<CategoryExpenditure[]>([])
     const { loading:isBudgetSummaryLoading, makeApiCall } = useApi({
         url:`/auth/category-wise-spent?month=${month}&year=${year}`,

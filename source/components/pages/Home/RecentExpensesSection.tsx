@@ -9,6 +9,7 @@ import useGetRecentExpenses from '../../../hooks/useGetRecentExpenses'
 import { CustomizableSkeleton } from '../../common'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
+import { RecentExpense } from '../../../hooks/index.type'
 
 
 interface IRecentExpensesSection {
@@ -24,6 +25,23 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
     const navigation = useNavigation<DrawerNavigation>()
     const { recentExpenses } = useGetRecentExpenses()
 
+
+    const recentExpensesList = (recentExpenses:RecentExpense[]) =>(
+        <View style={{marginTop:scale(10)}}>
+            { recentExpenses?.map((item,index)=><RecentExpensesCard key={index} data={item} />  )}
+        </View>
+    )
+
+    const renderNoDataAvailable = () =>(
+        <View style={styles.noRecentExpensesContainer}>
+          <Text style={styles.noRecentExpenseText}> No recent expenses found.</Text>
+        </View>
+    )
+
+    const renderSkeletonLoader = () =>(
+        <CustomizableSkeleton card={1} cardHeight={140} style={{marginTop:scale(10)}} />
+    )
+
     return (
         <View style={styles.recentExpensesSectionContainer}>
             <View style={{flexDirection:"row",justifyContent:"space-between"}}>
@@ -32,22 +50,7 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
             </View>
 
             {
-                !loading ? (
-                    <View style={{marginTop:scale(10)}}>
-                        <FlatList
-                            data={recentExpenses}
-                            nestedScrollEnabled={true}
-                            showsVerticalScrollIndicator={false}
-                            renderItem={({item})=><RecentExpensesCard data={item} />}  
-                        />
-                    </View>
-                ) : (
-                    <CustomizableSkeleton 
-                        card={1} 
-                        cardHeight={140} 
-                        style={{marginTop:scale(10)}} 
-                    />
-                )
+                !loading && recentExpenses.length > 0 ? recentExpensesList(recentExpenses) : !loading && recentExpenses.length === 0 ? renderNoDataAvailable() : renderSkeletonLoader()
             }
         </View>
     )

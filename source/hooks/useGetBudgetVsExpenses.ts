@@ -14,19 +14,18 @@ const useGetBudgetVsExpenses = () => {
     const { showToast } = useToast()
 
     const getBudgetVsExpenses = async () =>{
-        let { response, error } = await makeApiCall<undefined, MonthlyBudgetResponse>()
-
-        if (response?.success) {
+        let { response, error } = await makeApiCall<undefined, MonthlyBudgetResponse>()                 
+          if (response?.success) {
             setBudgetVsExpensesData(response.data);
           }
       
           if (!response?.success && response?.message) {
-            showToast('error', response.message);
+            // showToast('error', response.message);
       
             setBudgetVsExpensesData([]);
           }
           if (error) {
-            showToast('error', error.message);
+            // showToast('error', error.message);
             setBudgetVsExpensesData([]);
           }
     }

@@ -19,7 +19,7 @@ interface IGoalsHistoryRes{
 }
 
 const useGetGoalsHistory = (status:string = "in-progress") => {
-    const [goalsHistory, setGoalsHistory] = React.useState<IGoalsData>();
+    const [goalsHistory, setGoalsHistory] = React.useState<IGoalsData[]>([]);
     const {loading: isGoalsHistoryLoading, makeApiCall} = useApi({
       url: `/auth/savings-goals/status?status=${status}`,
       method: 'GET',
@@ -28,18 +28,17 @@ const useGetGoalsHistory = (status:string = "in-progress") => {
   
     const getGoalsHistory = async () => {
       const {response, error} = await makeApiCall<undefined, IGoalsHistoryRes>();
-    
       if (response?.success) {
         setGoalsHistory(response.goals);
       }
   
       if (!response?.success) {  
-        setGoalsHistory(undefined);
+        setGoalsHistory([]);
       }
 
       if (error) {
         showToast('error', error.message);
-        setGoalsHistory(undefined);
+        setGoalsHistory([]);
       }
     };
   

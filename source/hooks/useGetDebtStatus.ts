@@ -27,11 +27,11 @@ const useGetDebtStatus = () => {
           }
       
         if (!response?.success && response?.message) {
-            showToast('error', response.message);
+            // showToast('error', response.message);
             setDebtStatus(undefined);
         }
         if (error) {
-            showToast('error', error.message);
+            // showToast('error', error.message);
             setDebtStatus(undefined);
         }
     }

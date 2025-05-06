@@ -17,7 +17,7 @@ const BudgetSectionSkeleton = () => {
 
             <View style={styles.budgetGraphSectionContainer}>
                 <View style={{flex:0.5}}>
-                    <CustomizableSkeleton card={1} borderRadius={200} style={{ width:scale(140),height:scale(140) }} />
+                    <CustomizableSkeleton card={1} borderRadius={200} style={{ width:scale(130),height:scale(130) }} />
                 </View>
                 <View style={styles.graphItemsContainer}>
                     <CustomizableSkeleton card={3} borderRadius={10} cardWidth={50} cardHeight={80} />

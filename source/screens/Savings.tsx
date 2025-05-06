@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Button, Content } from '../components/common'
 import useSavingStyle from '../components/pages/Savings/useSavingStyle'
@@ -232,7 +232,7 @@ const Savings = () => {
             onCloseBottomSheet={bottomSheetDetails.handleClose}
             headerText="Savings"
         >
-            <View style={styles.container}>
+            <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
                 {/* Active Goals Section */}
                 <ActiveGoalSection 
                     state={state}
@@ -243,7 +243,7 @@ const Savings = () => {
 
                 {/* Goals History */}
                 <GoalsHistory isLoading={loading} />
-            </View>
+            </ScrollView>
         </Content>
     )
 }

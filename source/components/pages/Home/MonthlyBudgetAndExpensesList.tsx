@@ -1,10 +1,11 @@
-import { View, FlatList, RefreshControl } from 'react-native'
+import { View, FlatList, RefreshControl, Text } from 'react-native'
 import React, { useEffect, useState, useCallback } from 'react'
 import MonthlyCard from './MonthlyCard'
 import { scale } from '../../../theme/scale'
 import { useGetBudgetVsExpenses } from '../../../hooks'
 import { MonthlyBudgetData } from '../../../hooks/index.type'
 import { CustomizableSkeleton } from '../../common'
+import { getPastYearMonthRange } from '../../../utils/helper'
 
 
 interface IMonthlyBudgetAndExpensesList {
@@ -17,8 +18,8 @@ interface CardData extends MonthlyBudgetData {
 const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
   loading
 }) => {
-  const [listData, setListData] = useState<CardData[]>([])
-  const [refreshing, setRefreshing] = useState(false)
+  const [refreshing, setRefreshing] = React.useState(false)
+  const [listData, setListData] = React.useState<CardData[]>([])
 
   const {
     getBudgetVsExpenses,
@@ -52,7 +53,7 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
 
   return (
     <View style={{ marginTop: scale(10) }}>
-      {!loading ? (
+      {!loading && listData.length > 0 ? (
         <FlatList
           horizontal
           data={listData}
@@ -60,6 +61,16 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
           contentContainerStyle={{ paddingHorizontal: 20 }}
           renderItem={({ item }) => <MonthlyCard cardData={item} />}
           showsHorizontalScrollIndicator={false}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshData} />}
+        />
+      ) : !loading && Array.isArray(listData) && listData.length <= 0 ? (
+        <FlatList
+          horizontal
+          data={ getPastYearMonthRange() }
+          showsHorizontalScrollIndicator = { false }
+          keyExtractor={(_, index) => index.toString()}
+          contentContainerStyle={{ paddingHorizontal: 20 }}
+          renderItem={({ item, index }) => <MonthlyCard key={index} cardData={item} />}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshData} />}
         />
       ) : (

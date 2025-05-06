@@ -2,7 +2,11 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import useApi from './useApi'
 import useToast from './useToast'
-import { useFocusEffect } from '@react-navigation/native'
+
+interface IDeleteResponse {
+  message:string
+  success: boolean
+}
 
 
 const useDeleteMyAccount = () => {
@@ -14,8 +18,7 @@ const useDeleteMyAccount = () => {
     const { showToast } = useToast()
 
     const deleteMyAccount = async () =>{
-      const { response, error } = await makeApiCall();
-
+      const { response, error } = await makeApiCall<undefined,IDeleteResponse>();
       if (response?.success) {
         isDeleted = true
         showToast('success', response.message);

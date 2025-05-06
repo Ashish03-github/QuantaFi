@@ -26,6 +26,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 }) => {
     let { styles } = useSavingStyle()
     let { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
+    console.log("Active Goals =>",activeGoals)
     const { refreshGoals, editable,setCurrentBottomSheet } = useGoalsStore();
 
     // Fetching Active Goals
@@ -34,9 +35,34 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
     }, [refresh,isLoading]);
 
 
+    const renderNoActiveGoals = () =>(
+        <View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
+           <Text style={{color:"white"}}>No Active Goals Found.</Text>
+        </View>
+    )
+
+    const renderSkeletonLoader = () =>(
+        <CustomizableSkeleton 
+            card={4} 
+            cardWidth={SCREEN_WIDTH} 
+            borderRadius={20} 
+            cardHeight={72} 
+            style={{marginTop:scale(14)}}
+        />
+
+    )
+
+    const renderActiveGoalsList = () =>(
+        <FlatList
+            data={activeGoals}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(_,index)=>index.toString()}
+            renderItem={({item}:{item:IActiveGoals})=>(<GoalsCard state={state} setState={setState} item={item} />)}
+        />
+    )
+
     return (
         <View style={styles.activeGoalsContainer}>
-
             {/* Heading */}
             <View style={styles.activeAndAddGoalsContainer}>
                 <Text style={styles.activeText}>Active Goals</Text>
@@ -45,24 +71,12 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
                 </TouchableOpacity>
             </View>
 
-
             {/* Active Goals Card Listing  */}
             { 
-                refreshGoals || !isActiveGoalsLoading ? (
-                    <FlatList
-                        data={activeGoals}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={(_,index)=>index.toString()}
-                        renderItem={({item}:{item:IActiveGoals})=>(<GoalsCard state={state} setState={setState} item={item} />)}
-                    />
-                ) : (<CustomizableSkeleton 
-                        card={4} 
-                        cardWidth={SCREEN_WIDTH} 
-                        borderRadius={20} 
-                        cardHeight={72} 
-                        style={{marginTop:scale(14)}}
-                     />
-                )
+                ( refreshGoals || !isActiveGoalsLoading ) && activeGoals.length > 0 ? 
+                    renderActiveGoalsList() : 
+                       refreshGoals || !isActiveGoalsLoading && activeGoals.length === 0 ? 
+                           renderNoActiveGoals() : renderSkeletonLoader()
             }
 
         </View>

@@ -22,8 +22,7 @@ const BudgetSection:React.FC<IBudgetSection> = ({
     const { Colors } = useTheme();
     const { styles } = useDashboardStyle();
     const { budgetSummary } = useGetBudgetSummary(dropdownMonths);
-    console.log("Summary =>",budgetSummary)
-
+    
     const months = [
         { label: "January", value: "January" },
         { label: "February", value: "February" },
@@ -42,7 +41,7 @@ const BudgetSection:React.FC<IBudgetSection> = ({
     return (
         <View style={styles.budgetSectionContainer}>
             {
-                !loading ? (
+                !loading? (
                     <>
                         <View style={styles.budgetSectionHeadingAndDropdownContainer}>
                             <Text style={styles.sectionHeadingText}>Budget</Text>
@@ -82,9 +81,9 @@ const BudgetSection:React.FC<IBudgetSection> = ({
                             </View>
                         </View>
                     </>
-                ) : (<BudgetSectionSkeleton /> )
+                ) :(<BudgetSectionSkeleton /> )
             }
-        </View>
+        </View> 
     )
 }
 
