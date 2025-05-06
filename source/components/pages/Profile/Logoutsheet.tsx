@@ -39,8 +39,10 @@ const Logoutsheet = ({
                 textStyle={{color:Colors.backgroundColor}}
                 style={{
                     width:scale(177),
+                    borderRadius:100,
+                    paddingVertical:scale(10),
+                    paddingHorizontal:scale(10),
                     backgroundColor:Colors.primaryColor,
-                    borderRadius:100
                 }}
             />
 

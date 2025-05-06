@@ -60,6 +60,16 @@ const styleFn = (
     ...Fonts.sz13,
     ...Fonts.font600,
     color:Colors.white
+  },
+  noNotificationContainer:{
+    flex:1,
+    justifyContent:"center",
+    alignItems:"center"
+  },
+  noNotificationText:{
+    ...Fonts.sz12,
+    ...Fonts.font500,
+    color:Colors.white
   }
 })
 

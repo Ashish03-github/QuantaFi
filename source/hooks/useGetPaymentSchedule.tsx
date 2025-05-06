@@ -6,7 +6,7 @@ import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetPaymentSchedule = () => {
-  const [schedules, setSchedules] = React.useState<PaymentSchedule[]>();
+  const [schedules, setSchedules] = React.useState<PaymentSchedule[]>([]);
   const {loading: isPaymentScheduleLoading, makeApiCall} = useApi({
     url: '/auth/payment-schedule',
     method: 'GET',
@@ -20,13 +20,10 @@ const useGetPaymentSchedule = () => {
         }
 
         if (!response?.success && response?.message) {
-            showToast('error', response.message);
-
-            setSchedules(undefined);
+            setSchedules([]);
         }
         if (error) {
-            showToast('error', error.message);
-            setSchedules(undefined);
+            setSchedules([]);
         }
     };
 

@@ -46,6 +46,8 @@ const Savings = () => {
     // useEffect
     React.useEffect(() => {
         let temCategories: BillCategories[] = [];
+        // console.log("Goal Categories =>",categories);
+        
         if (categories?.categories.length) {
             temCategories = categories?.categories.map(cat => ({
                 label: cat,
@@ -72,10 +74,7 @@ const Savings = () => {
             if(valid){
                 let goal = {
                     values:{
-                        id: '',
-                        name: '',
-                        percentage: '',
-                        currentAmount: '',
+                        ...state.values,
                         targetAmount: state.values.targetAmount,
                         category: state.values.category,
                         targetMonth: state.values.targetMonth,
@@ -162,7 +161,7 @@ const Savings = () => {
         let returnValue = {
             text: '',
             content: <></>,
-            contentHeight: scale(450),
+            contentHeight: scale(460),
             handleClose: () => {
                 setCurrentBottomSheet('');
             },
@@ -174,8 +173,8 @@ const Savings = () => {
                 returnValue.content = (
                     <GoalBottomSheet 
                         type='Add'
-                        isLoading={loading}
                         state={state}
+                        isLoading={loading}
                         setState={setState}
                         dropDownCategories={dropDownCategories} 
                         onPress={onSaveGoals}

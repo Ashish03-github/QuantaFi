@@ -86,20 +86,15 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
                 };
 
                 const getBgColor = () => {
-                  switch (category) {
-                    case 'Rent':
-                      return Colors.darkGreen;
-                    case 'Groceries':
-                      return Colors.darkOrange;
-                    case 'Utilities':
-                      return Colors.darkGreen;
-                    case 'Entertainment':
-                      return Colors.purple;
-                    case 'Transportation':
-                      return Colors.blue;
-                    default:
-                      return Colors.gray;
+                  const colors = ['#006D32', '#B84B38', '#002C38']
+                  let color = colors[0]
+                  if (item.totalSpent > item.budgeted) {
+                    color = colors[1]
+                  } else if (item.totalSpent === item.budgeted) {
+                    color = colors[2]
                   }
+
+                  return color
                 };
 
                 return (

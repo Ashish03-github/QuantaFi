@@ -92,12 +92,15 @@ const SkeletonList = () => {
     return (
         <FlatList
             data={dummydata}
+            showsVerticalScrollIndicator={false}
             keyExtractor={(_,index)=>index.toString()}
-            renderItem={({item})=>{
+            renderItem={({item,index})=>{
             return(
                 <View style={{marginTop:scale(10)}}>
                     <Text style={styles.cardDateText}>{item.date}</Text>
-                        { item.notifications.map(notification =>(<CustomizableSkeleton card={1} cardHeight={75} borderRadius={20} style={{marginTop:scale(8)}} />))}
+                    {item.notifications.map((notification, i) => (
+                      <CustomizableSkeleton key={`${item.date}-${i}`} card={1} cardHeight={75} borderRadius={20} style={{marginTop:scale(8)}} />
+                    ))}
                 </View>
             )
             }}

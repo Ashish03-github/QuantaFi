@@ -87,8 +87,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
   const datasets: LineDataset[] = [
     {
-      values: [{y: 10, marker: 'afsd'}, {y: 15}, {y: 10}, {y: 25}],
-      label: '',
+      values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
+      label: 'avalanche',
       config: {
         ...staticConfig,
         color: processColor(Colors.primaryColor),
@@ -96,8 +96,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
       },
     },
     {
-      values: [{y: 15}, {y: 25}, {y: 5}, {y: 35}],
-      label: '',
+      values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
+      label: 'snowball',
       config: {
         ...staticConfig,
         color: processColor(Colors.green),
@@ -158,9 +158,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
   return (
     <View style={styles.chartContainer}>
-
       <View style={styles.dropdown}>
-        {getChartDataLoading ? (
+        { getChartDataLoading ? (
           <DropdownSkeleton />
         ) : (
           <View>
@@ -190,13 +189,19 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
       {getChartDataLoading ? (
         <BudgetChartSkeleton />
-      ) : chartDatasets.length ? (
+      ) : chartDatasets.length > 0 ? (
         <Chart
           datasets={chartDatasets}
           xAxisData={chartData?.xAxisData}
           style={{height: SCREEN_HEIGHT / 4}}
         />
-      ) : null}
+      ) : (
+        <Chart
+          datasets={datasets}
+          xAxisData={chartData?.xAxisData}
+          style={{height: SCREEN_HEIGHT / 4}}
+        />
+      )}
     </View>
   );
 };

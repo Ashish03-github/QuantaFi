@@ -6,12 +6,11 @@ import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetActiveDebt = () => {
-  const [activeDebt, setActiveDebt] = React.useState<Debt[]>();
+  const [activeDebt, setActiveDebt] = React.useState<Debt[]>([]);
   const {loading: isActiveDebtLoading, makeApiCall} = useApi({
     url: '/auth/debts/active',
     method: 'GET',
   });
-  const {showToast} = useToast();
 
     const getActiveDebts = async () => {
         const {response, error} = await makeApiCall<undefined,DebtsResponse>();
@@ -21,13 +20,10 @@ const useGetActiveDebt = () => {
         }
 
         if (!response?.success && response?.message) {
-            showToast('error', response.message);
-
-            setActiveDebt(undefined);
+            setActiveDebt([]);
         }
         if (error) {
-            showToast('error', error.message);
-            setActiveDebt(undefined);
+            setActiveDebt([]);
         }
     };
 

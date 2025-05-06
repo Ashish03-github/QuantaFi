@@ -355,6 +355,16 @@ const stylesFn = (
       ...Fonts.smallFontSize,
       ...Fonts.font500
     },
+    noPaymentScheduleContainer:{
+      height:scale(160),
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsCenter
+    },
+    noPaymentScheduleText:{
+      ...Fonts.sz12,
+      ...Fonts.font500,
+      color:Colors.white
+    }
   });
 
 export default useDebtStyle;
