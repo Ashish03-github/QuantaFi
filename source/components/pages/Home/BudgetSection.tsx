@@ -66,18 +66,58 @@ const BudgetSection:React.FC<IBudgetSection> = ({
                                 <BudgetCircularChart data={budgetSummary} />
                             </View>
                             <View style={styles.graphItemsContainer}>
-                                {budgetSummary.slice(0,3).map((item,i) => (
-                                    <View style={{width:scale(55),marginRight:scale(10)}} key={i}>
-                                        <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemHeading}>{item?.category}</Text>
-                                        <Text ellipsizeMode='tail' numberOfLines={1} style={styles.graphItemAmount}>${item?.budgeted}</Text>
-                                        <View style={[
-                                            styles.iconContainer,
-                                            { backgroundColor: [Colors.darkOrange, Colors.darkGreen, Colors.darkGreen][i] }
-                                        ]}>
-                                            {[<Spoon />, <Home />, <Wrench />][i]}
-                                        </View>
-                                    </View>
-                                ))}
+                                {budgetSummary.slice(0, 3).map((item, i) => {
+                                    const category = item?.category;
+
+                                    const renderIcon = () => {
+                                        switch (category) {
+                                        case 'Rent':
+                                            return <Home width={20} height={20} color="white" />;
+                                        case 'Groceries':
+                                            return <Spoon width={20} height={20} color="white" />;
+                                        case 'Utilities':
+                                            return <Wrench width={20} height={20} color="white" />;
+                                            
+                                        // case 'Entertainment':
+                                        //     return <MusicNote width={20} height={20} color="white" />; // If you have this
+                                        // case 'Transportation':
+                                        //     return <Car width={20} height={20} color="white" />; // If you have this
+                                        // default:
+                                        //     return <CustomIcon width={20} height={20} color="white" />; // fallback for custom categories
+                                        }
+                                    };
+
+                                        const getBgColor = () => {
+                                            switch (category) {
+                                            case 'Rent':
+                                                return Colors.darkGreen;
+                                            case 'Groceries':
+                                                return Colors.darkOrange;
+                                            case 'Utilities':
+                                                return Colors.darkGreen;
+                                            case 'Entertainment':
+                                                return Colors.purple;
+                                            case 'Transportation':
+                                                return Colors.blue;
+                                            default:
+                                                return Colors.gray;
+                                            }
+                                        };
+
+                                        return (
+                                            <View style={{ width: scale(55), marginRight: scale(10) }} key={i}>
+                                            <Text ellipsizeMode="tail" numberOfLines={1} style={styles.graphItemHeading}>
+                                                {category}
+                                            </Text>
+                                            <Text ellipsizeMode="tail" numberOfLines={1} style={styles.graphItemAmount}>
+                                                ${item?.budgeted}
+                                            </Text>
+                                            <View style={[styles.iconContainer, { backgroundColor: getBgColor() }]}>
+                                                {renderIcon()}
+                                            </View>
+                                            </View>
+                                        );
+                                })}
                             </View>
                         </View>
                     </>

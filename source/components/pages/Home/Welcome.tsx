@@ -1,7 +1,9 @@
-import { View, Text } from 'react-native'
+import { View, Text, TouchableOpacity } from 'react-native'
 import React from 'react'
 import useDashboardStyle from './useDashboardStyle'
 import { useGetProfileInfo } from '../../../hooks'
+import { useNavigation } from '@react-navigation/native'
+import { DrawerNavigation } from '../../../navigation'
 
 interface IWelcome {
     loading:boolean
@@ -12,6 +14,7 @@ const Welcome:React.FC<IWelcome> = ({
 
     const { styles } = useDashboardStyle()
     const { profileInfo } = useGetProfileInfo()
+    const navigation = useNavigation<DrawerNavigation>();
 
     return (
         <View style={styles.welcomeSection}>
@@ -20,9 +23,9 @@ const Welcome:React.FC<IWelcome> = ({
                 <Text numberOfLines={1} style={styles.nameText}>{profileInfo?.firstName} {profileInfo?.lastName}</Text>
             </View>
             <View style={styles.trendIndicatiorContainer}>
-                <View style={styles.trendIndicatior}>
+                <TouchableOpacity onPress={() => navigation.navigate('Reporting')} style={styles.trendIndicatior}>
                     <Text style={styles.trendIndicatorText}>All trends and reports</Text>
-                </View>
+                </TouchableOpacity>
             </View>
         </View>
     )
