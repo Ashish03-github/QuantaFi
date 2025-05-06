@@ -26,7 +26,6 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 }) => {
     let { styles } = useSavingStyle()
     let { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
-    console.log("Active Goals =>",activeGoals)
     const { refreshGoals, editable,setCurrentBottomSheet } = useGoalsStore();
 
     // Fetching Active Goals
@@ -37,7 +36,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 
     const renderNoActiveGoals = () =>(
         <View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
-           <Text style={{color:"white"}}>No Active Goals Found.</Text>
+           <Text style={styles.noGoalsHistoryText}>No Active Goals Found.</Text>
         </View>
     )
 
@@ -55,6 +54,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
     const renderActiveGoalsList = () =>(
         <FlatList
             data={activeGoals}
+            nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
             keyExtractor={(_,index)=>index.toString()}
             renderItem={({item}:{item:IActiveGoals})=>(<GoalsCard state={state} setState={setState} item={item} />)}

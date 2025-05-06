@@ -132,7 +132,7 @@ const GoalDetails = () => {
                     <>
                     <View style={styles.goalNameAndEditButtonContainer}>
                         <View style={styles.goalNameContainer}>
-                            <Text numberOfLines={2} style={styles.goalNameText}>{goal?.name}</Text>
+                            <Text numberOfLines={2} style={styles.goalNameText}>{goal?.name ?? "Not Available"}</Text>
                         </View>
                         <View style={styles.editButtonContainer}>
                             <TouchableOpacity 
@@ -149,7 +149,7 @@ const GoalDetails = () => {
 
                     <Text style={styles.remainingText}>Remaining amount to be saved by {goal?.targetMonth}</Text>
                     <Text style={styles.remainingAmountText}>
-                        {formatCurrency(parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount))}
+                        {formatCurrency(parseFloat(goal.targetAmount ?? 0) - parseFloat(goal.currentAmount ?? 0))}
                     </Text>
                 </>
                 : renderGoalsDetailsSkeleton()}

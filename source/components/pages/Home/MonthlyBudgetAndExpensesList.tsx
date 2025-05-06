@@ -28,11 +28,23 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
 
   const generateColoredList = useCallback((data: MonthlyBudgetData[]) => {
     const colors = ['#006D32', '#B84B38', '#002C38']
-    return data.map((item, index) => ({
-      ...item,
-      color: colors[index % colors.length],
-    }))
+  
+    return data.map((item) => {
+      let color = colors[0]
+  
+      if (item.totalExpenses > item.totalBudget) {
+        color = colors[1]
+      } else if (item.totalExpenses === item.totalBudget) {
+        color = colors[2]
+      }
+  
+      return {
+        ...item,
+        color,
+      }
+    })
   }, [])
+  
 
   const refreshData = useCallback(async () => {
     setRefreshing(true)
@@ -56,7 +68,7 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
       {!loading && listData.length > 0 ? (
         <FlatList
           horizontal
-          data={listData}
+          data={listData.reverse()}
           keyExtractor={(_, index) => index.toString()}
           contentContainerStyle={{ paddingHorizontal: 20 }}
           renderItem={({ item }) => <MonthlyCard cardData={item} />}

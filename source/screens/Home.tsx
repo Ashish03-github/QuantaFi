@@ -12,7 +12,6 @@ import { scale } from '../theme/scale';
 
 const HomeScreen = () => {
   const { styles } = useDashboardStyle()
-  const navigation = useNavigation<DrawerNavigation>();
 
   const { isProfileLoading } = useGetProfileInfo();
   const {  isDebtStatusLoading } = useGetDebtStatus();
@@ -58,12 +57,6 @@ const HomeScreen = () => {
         <UpcomingBillSection loading={isLoading} />
 
         <RecentExpensesSection loading={isLoading} />
-
-        <Button 
-          label='Reporting' 
-          style={{marginTop:20, marginHorizontal:20}} 
-          onPress={()=>navigation.navigate('Reporting')} 
-        />
         
       </ScrollView>
     </Content>
