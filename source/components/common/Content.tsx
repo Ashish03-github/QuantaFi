@@ -137,10 +137,7 @@ const Content: FC<ContentProps> = props => {
           loggedInUser.user?.userProfile.lastName ||
           loggedInUser.user?.userProfile.phoneNumber
         ) ? (
-        <BottomSheet
-          open={true}
-          height={480}
-          title="Save your profile details">
+        <BottomSheet open={true} height={480} title="Save your profile details">
           <SavePersonalInfo />
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
