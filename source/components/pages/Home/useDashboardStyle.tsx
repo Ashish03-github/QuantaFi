@@ -388,7 +388,7 @@ const styleFn = (
   },
   noRecentExpenseText:{
     ...Fonts.font500,
-    ...Fonts.sz14,
+    ...Fonts.sz12,
     color:Colors.white
   }
 })

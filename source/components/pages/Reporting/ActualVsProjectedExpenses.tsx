@@ -39,7 +39,7 @@ const ActualVsProjectedExpenses = () => {
     },[currentCategory])
 
     return(
-      <View style={{marginTop:20}}>
+      <View>
         {
           !actualVsProjectedExpenseChartLoading ? (
             <>

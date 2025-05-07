@@ -301,7 +301,7 @@ const BudgetTrackingScreen = () => {
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
-        style={{height: SCREEN_HEIGHT - 200}}
+        style={{height: SCREEN_HEIGHT - 230}}
         showsVerticalScrollIndicator={false}>
         <BudgetData
           loading={

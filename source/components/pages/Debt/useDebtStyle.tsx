@@ -158,6 +158,7 @@ const stylesFn = (
       ...Layout.colCenter,
     },
     messageText: {
+      ...Fonts.sz12,
       ...Fonts.font500,
       color: Colors.white,
     },

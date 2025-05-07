@@ -106,13 +106,9 @@ const SummaryReport = () => {
                             />
                         </View>
 
-                        <View>
-                            <FlatList
-                                data={sumaryData}
-                                nestedScrollEnabled={true}
-                                renderItem={({item}:{item:MonthlySummary})=><ListBody item={item}/>}
-                                ListHeaderComponent={<ListHeader/>}
-                            />
+                        <View style={{paddingBottom:scale(40)}}>
+                            <ListHeader />
+                            { sumaryData?.map((item,index) => <ListBody key={index} item={item}/>) }
                         </View>
                     </View>
                 ) : (

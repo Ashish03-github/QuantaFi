@@ -3,6 +3,7 @@ export {default as VerifyEmail} from './VerifyEmail';
 export {default as SavePersonalInfo} from './SavePersonalInfo';
 export {default as useDashboardStyle} from './useDashboardStyle';
 export {default as DebtStatusSection} from './DebtStatusSection';
+export {default as BudgetCategoryItem} from './BudgetCategoryItem';
 export {default as RecentExpensesCard} from './RecentExpensesCard';
 export {default as BudgetCircularChart} from './BudgetCircularChart';
 export {default as UpcomingBillSection } from './UpcomingBillSection';

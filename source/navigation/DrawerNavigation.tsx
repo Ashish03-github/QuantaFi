@@ -6,23 +6,32 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import React from 'react';
+import React, { useCallback } from 'react';
 import {
   DrawerItem,
   DrawerContentComponentProps,
 } from '@react-navigation/drawer';
-import {useTheme} from '../hooks';
+import {useGetProfileInfo, useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
 import {useDispatch} from 'react-redux';
 import {logoutUser} from '../redux/reducers/login/index.action';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
+  const navigation = useNavigation()
   const {Colors, Fonts, Layout} = useTheme();
+  const { profileInfo, getProfileInfo } = useGetProfileInfo()
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
+  );
+
+  useFocusEffect(
+    React.useCallback(() => {
+      getProfileInfo();
+    }, [navigation])
   );
 
   return (
@@ -30,8 +39,8 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
       <View>
         <View style={styles.logoContainer}>
           <Image source={Colors.logo} style={styles.logo} />
-          <Text style={styles.userName}>John Smith</Text>
-          <Text style={styles.userEmail}>johnsmith@example.com</Text>
+          <Text style={styles.userName}>{`${profileInfo?.firstName ?? "Guest"} ${profileInfo?.lastName ?? ""}`}</Text>
+          <Text style={styles.userEmail}>{`${profileInfo?.email ?? "guestuser@gmail.com"}`}</Text>
         </View>
 
         <View style={styles.navItems}>
