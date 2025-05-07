@@ -17,6 +17,7 @@ import Loader from '../BudgetTracking/Loader';
 
 interface ExpensesDataProps {
   loading?: boolean;
+  showAddBtn?: boolean;
   headingText: string;
   expensesData?: IGetExpensesRes;
   buttons: ButtonProps[];
@@ -28,6 +29,7 @@ interface ExpensesDataProps {
 
 const ExpensesData: React.FC<ExpensesDataProps> = ({
   loading,
+  showAddBtn = true,
   headingText,
   buttons,
   expensesData,
@@ -72,14 +74,16 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                     <TouchableOpacity
                       style={[Layout.rowHCenter]}
                       activeOpacity={0.8}
-                      onPress={() => handleEdit(item)}>
+                      onPress={() => showAddBtn && handleEdit(item)}>
                       <Text style={styles.budgetItemText}>${item.amount}</Text>
-                      <Icon
-                        name="pencil-outline"
-                        color={Colors.white}
-                        size={13}
-                        style={{marginLeft: 5}}
-                      />
+                      {showAddBtn ? (
+                        <Icon
+                          name="pencil-outline"
+                          color={Colors.white}
+                          size={13}
+                          style={{marginLeft: 5}}
+                        />
+                      ) : null}
                     </TouchableOpacity>
                   </View>
                 ))
@@ -97,15 +101,17 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
         </View>
 
         <View style={{marginHorizontal: 35}}>
-          <SimpleButton
-            label="Add More +"
-            style={[Layout.selfEnd, {marginVertical: 15}]}
-            labelStyle={{
-              color: Colors.primaryColor,
-            }}
-            disabled={false}
-            onPress={onAddMore}
-          />
+          {showAddBtn ? (
+            <SimpleButton
+              label="Add More +"
+              style={[Layout.selfEnd, {marginVertical: 15}]}
+              labelStyle={{
+                color: Colors.primaryColor,
+              }}
+              disabled={false}
+              onPress={onAddMore}
+            />
+          ) : null}
           {expensesData?.expenses.length ? (
             <View style={[styles.budgetItem, {marginBottom: 0}]}>
               <Text style={styles.budgetItemText}>Total Budget</Text>

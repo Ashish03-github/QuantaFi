@@ -83,15 +83,22 @@ const BudgetTrackingScreen = () => {
     useBudgetSummaryTable();
 
   React.useEffect(() => {
-    const tempCat: ICategory[] = [];
+    let tempCat: ICategory[] = [];
     if (categories?.categories.length) {
       categories.categories.map(cat => {
         tempCat.push({label: cat, value: cat});
       });
       tempCat.push({label: 'Add New +', value: 'addNew'});
+
+      if (budgetData?.budget.categories.length) {
+        budgetData?.budget.categories.forEach(category => {
+          tempCat = tempCat.filter(item => item.value !== category.name);
+        });
+      }
+
       setActiveCategories(tempCat);
     }
-  }, [categories]);
+  }, [categories, budgetData]);
 
   useFocusEffect(
     useCallback(() => {
@@ -156,9 +163,6 @@ const BudgetTrackingScreen = () => {
         error: 'Please enter category name',
       }));
     } else {
-      const date = new Date();
-      const currentMonth = date.getMonth();
-      const currentYear = date.getFullYear();
       let totalBudget = 0;
       const budCat = budgetData?.budget.categories.length
         ? budgetData.budget.categories
@@ -200,7 +204,7 @@ const BudgetTrackingScreen = () => {
 
       const formData = {
         period: currentBudget,
-        month: getMonthName(currentMonth),
+        month: currentMonth,
         year: currentYear,
         totalBudget,
         categories,
@@ -209,7 +213,7 @@ const BudgetTrackingScreen = () => {
       if (data?.success) {
         await getOrSaveBudget({
           period: currentBudget,
-          month: getMonthName(currentMonth),
+          month: currentMonth,
           year: currentYear,
         });
         await getChartData();
@@ -230,13 +234,17 @@ const BudgetTrackingScreen = () => {
     };
     switch (currentButtomSheet) {
       case 'addEdit':
-        returnValue.text = 'Set a budget';
+        returnValue.text = currentBudgetItem._id
+          ? `Update budget for ${currentBudgetItem.category}`
+          : 'Set a budget';
         returnValue.handleClose = handleCloseAddEditBottomSheet;
         returnValue.contentHeight =
           currentBudgetItem.category === 'addNew'
             ? customCategoryName.error
               ? 440
               : 400
+            : currentBudgetItem._id
+            ? 280
             : 320;
         returnValue.content = (
           <AddEditBudget
@@ -310,6 +318,7 @@ const BudgetTrackingScreen = () => {
             updateBudgetLoading
           }
           buttons={buttons}
+          showAddBtn={currentBudget === 'Monthly'}
           onAddMore={() => setCurrentBottomSheet('addEdit')}
           budgetData={budgetData}
           headingText={

@@ -17,7 +17,6 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
       ISaveBudgetReq,
       IRegisterAccountRes
     >(formData);
-    console.log(response, error);
 
     if (response?.success) {
       showToast('success', response.message);

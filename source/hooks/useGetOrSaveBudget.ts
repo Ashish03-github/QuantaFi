@@ -25,12 +25,12 @@ const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
     }
 
     if (!response?.success && response?.message) {
-      showToast('error', response.message);
+      noToast ? null : showToast('error', response.message);
       setBudgetData(undefined);
       return response;
     }
     if (error) {
-      showToast('error', error.message);
+      noToast ? null : showToast('error', error.message);
       setBudgetData(undefined);
     }
   };
