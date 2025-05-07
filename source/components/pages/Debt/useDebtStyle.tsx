@@ -3,6 +3,7 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {StyleSheet} from 'react-native';
 import {scale} from '../../../theme/scale';
+import { SCREEN_HEIGHT } from '../../../theme/layout';
 
 const useDebtStyle = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -153,10 +154,11 @@ const stylesFn = (
       ...Fonts.sz10,
     },
     noItemFountContainer: {
-      ...Layout.fill,
+      height:SCREEN_HEIGHT * 0.6,
       ...Layout.colCenter,
     },
     messageText: {
+      ...Fonts.sz12,
       ...Fonts.font500,
       color: Colors.white,
     },

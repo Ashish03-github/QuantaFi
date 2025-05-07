@@ -6,6 +6,8 @@ import {getMonthIndex, getMonthName} from '../utils/datetime';
 import {
   useGetCategory,
   useGetExpenses,
+  useGetExpensesCategories,
+  useGetExpensesChart,
   useSaveExpense,
   useTheme,
 } from '../hooks';
@@ -45,10 +47,17 @@ const ExpensesScreen = () => {
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
+  const [filterDates, setfilterDates] = React.useState<{
+    startDate: string;
+    endDate: string;
+  }>({startDate: '', endDate: ''});
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getCategoriesLoading, categories} = useGetCategory();
+  const {getChartDataLoading, getChartData, chartData} =
+    useGetExpensesChart(filterDates);
+  const {getExpenseCategoriesLoading, expenseCategories} =
+    useGetExpensesCategories();
   const {getOrSaveExpenseLoading, saveExpense} = useSaveExpense({
     id: currentExpenseItem._id,
   });
@@ -59,15 +68,21 @@ const ExpensesScreen = () => {
   });
 
   React.useEffect(() => {
-    const tempCat: ICategory[] = [];
-    if (categories?.categories.length) {
-      categories.categories.map(cat => {
+    let tempCat: ICategory[] = [];
+    if (expenseCategories.length) {
+      expenseCategories.map(cat => {
         tempCat.push({label: cat, value: cat});
       });
+
+      if (expenses?.expenses.length) {
+        expenses?.expenses.forEach(category => {
+          tempCat = tempCat.filter(item => item.value !== category.category);
+        });
+      }
+
       setActiveCategories(tempCat);
     }
-  }, [categories]);
-
+  }, [expenseCategories, expenses]);
 
   const buttons: ButtonProps[] = [
     {
@@ -123,6 +138,7 @@ const ExpensesScreen = () => {
     const data = await saveExpense(formData);
     if (data?.success) {
       await getExpenses();
+      await getChartData();
       handleCloseBottomSheet();
     }
   };
@@ -130,7 +146,11 @@ const ExpensesScreen = () => {
   return (
     <Content
       headerText="Expenses"
-      bottomSheetTitle="Add Expense"
+      bottomSheetTitle={
+        currentExpenseItem._id
+          ? `Update expenses for ${currentExpenseItem.category}`
+          : 'Add Expense'
+      }
       bottomSheetContent={
         <AddEditExpense
           activeCategories={activeCategories}
@@ -143,7 +163,7 @@ const ExpensesScreen = () => {
           }
         />
       }
-      bottomSheetHeight={320}
+      bottomSheetHeight={currentExpenseItem._id ? 280 : 320}
       showBottomSheet={showExpenseBottomSheet}
       onCloseBottomSheet={handleCloseBottomSheet}>
       <ScrollView
@@ -151,13 +171,14 @@ const ExpensesScreen = () => {
         showsVerticalScrollIndicator={false}>
         <ExpensesData
           loading={
-            getCategoriesLoading ||
+            getExpenseCategoriesLoading ||
             getExpensesLoading ||
             getOrSaveExpenseLoading
           }
           buttons={buttons}
           onAddMore={() => setShowExpenseBottomSheet(true)}
           expensesData={expenses}
+          showAddBtn={currentExpenseType === 'monthly'}
           headingText={
             currentExpenseType === 'monthly'
               ? currentMonth + ' ' + currentYear
@@ -198,7 +219,11 @@ const ExpensesScreen = () => {
             }
           }}
         />
-        <ExpenseChart />
+        <ExpenseChart
+          chartData={chartData}
+          setfilterDates={setfilterDates}
+          getChartDataLoading={getChartDataLoading}
+        />
       </ScrollView>
     </Content>
   );

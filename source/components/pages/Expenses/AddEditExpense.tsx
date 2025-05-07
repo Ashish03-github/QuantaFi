@@ -9,11 +9,13 @@ import {LockIcon} from '../../../../assets/icons';
 interface AddEditExpenseProps {
   disabled?: boolean;
   currentExpenseItem: {
+    _id?: string;
     category: string;
     expense: string;
   };
   setCurrentExpenseItem: React.Dispatch<
     React.SetStateAction<{
+      _id?: string;
       category: string;
       expense: string;
     }>
@@ -66,23 +68,28 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
         }
       />
       <View style={styles.dropdown}>
-        <Text style={styles.dropdownLabel}>Category</Text>
-        <Dropdown
-          data={activeCategories}
-          // dropdownPosition="auto"
-          dropdownPosition="top"
-          containerStyle={{width: Layout.screenWidth.width / 2}}
-          value={currentExpenseItem.category}
-          placeholder="Select Category"
-          onChange={item =>
-            setCurrentExpenseItem(prevVal => ({
-              ...prevVal,
-              category: item.value,
-            }))
-          }
-          // style={styles.textBox}
-          // textStyle={{marginRight: 10, width: 80}}
-        />
+        {currentExpenseItem._id ? null : (
+          <>
+            <Text style={styles.dropdownLabel}>Category</Text>
+            <Dropdown
+              data={activeCategories}
+              // dropdownPosition="auto"
+              dropdownPosition="top"
+              containerStyle={{width: Layout.screenWidth.width / 2}}
+              dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
+              value={currentExpenseItem.category}
+              placeholder="Select Category"
+              onChange={item =>
+                setCurrentExpenseItem(prevVal => ({
+                  ...prevVal,
+                  category: item.value,
+                }))
+              }
+              // style={styles.textBox}
+              // textStyle={{marginRight: 10, width: 80}}
+            />
+          </>
+        )}
       </View>
 
       <Button

@@ -69,7 +69,7 @@ const stylesFn = (
       marginHorizontal: 10,
     },
 
-    chartContainer: {paddingBottom: scale(50)},
+    chartContainer: {paddingBottom: scale(20)},
     heading: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
@@ -103,6 +103,7 @@ const stylesFn = (
 
     tavleContainer: {
       marginTop: 15,
+      paddingBottom:scale(10)
     },
     rowBox: {
       borderBottomWidth: 1,

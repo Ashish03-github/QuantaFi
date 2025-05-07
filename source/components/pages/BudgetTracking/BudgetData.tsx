@@ -17,6 +17,7 @@ import Loader from './Loader';
 
 interface BudgetDataProps {
   loading?: boolean;
+  showAddBtn?: boolean;
   headingText: string;
   budgetData?: ISaveBudgetRes;
   buttons: ButtonProps[];
@@ -33,6 +34,7 @@ const BudgetData: React.FC<BudgetDataProps> = ({
   budgetData,
   onAddMore,
   handlePrevious,
+  showAddBtn = true,
   handleNext,
   handleEdit,
 }) => {
@@ -68,22 +70,24 @@ const BudgetData: React.FC<BudgetDataProps> = ({
               exiting={SlideOutLeft.duration(500)}>
               {budgetData?.budget.categories.length ? (
                 budgetData?.budget.categories.map((item, ind) => (
-                  <View key={item._id} style={styles.budgetItem}>
+                  <View key={item._id || ind} style={styles.budgetItem}>
                     <Text style={styles.budgetItemText}>{item.name}</Text>
                     <View style={styles.budgetItemLine}></View>
                     <TouchableOpacity
                       style={[Layout.rowHCenter]}
                       activeOpacity={0.8}
-                      onPress={() => handleEdit(item)}>
+                      onPress={() => showAddBtn && handleEdit(item)}>
                       <Text style={styles.budgetItemText}>
                         ${item.budgetedAmount}
                       </Text>
-                      <Icon
-                        name="pencil-outline"
-                        color={Colors.white}
-                        size={13}
-                        style={{marginLeft: 5}}
-                      />
+                      {showAddBtn ? (
+                        <Icon
+                          name="pencil-outline"
+                          color={Colors.white}
+                          size={13}
+                          style={{marginLeft: 5}}
+                        />
+                      ) : null}
                     </TouchableOpacity>
                   </View>
                 ))
@@ -101,15 +105,17 @@ const BudgetData: React.FC<BudgetDataProps> = ({
         </View>
 
         <View style={{marginHorizontal: 35}}>
-          <SimpleButton
-            label="Add More +"
-            style={[Layout.selfEnd, {marginVertical: 15}]}
-            labelStyle={{
-              color: Colors.primaryColor,
-            }}
-            disabled={false}
-            onPress={onAddMore}
-          />
+          {showAddBtn ? (
+            <SimpleButton
+              label="Add More +"
+              style={[Layout.selfEnd, {marginVertical: 15}]}
+              labelStyle={{
+                color: Colors.primaryColor,
+              }}
+              disabled={false}
+              onPress={onAddMore}
+            />
+          ) : null}
           {budgetData?.budget.categories.length ? (
             <View style={[styles.budgetItem, {marginBottom: 0}]}>
               <Text style={styles.budgetItemText}>Total Budget</Text>

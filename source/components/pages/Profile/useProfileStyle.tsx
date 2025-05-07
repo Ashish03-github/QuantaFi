@@ -165,6 +165,9 @@ const styleFn = (
         ...Fonts.font600,
         color:Colors.lightRed,
         ...Fonts.textCenter
+    },
+    cancelButton:{
+        ...Layout.alignItemSelfCenter
     }
 })
 

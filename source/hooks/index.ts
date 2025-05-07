@@ -36,6 +36,7 @@ export {default as useGetBudgetVsExpenses } from './useGetBudgetVsExpenses';
 export {default as useGetNextUpcomingBills } from './useGetNextUpcomingBills';
 export {default as useGetExpensesCategories} from './useGetExpensesCategories';
 export {default as useUpdatePaymentStatusNew} from './useUpdatePaymentStatusNew';
+export {default as useUpdateDebtPaymentStatus} from './useUpdateDebtPaymentStatus';
 export {default as useGetExpensesAgainstBudget} from './useGetExpensesAgainstBudget';
 export {default as useGetReportingSumaryTableData} from './useGetReportingSumaryTableData';
 export {default as useUpdateNotificationPreference} from './useUpdateNotificationPreference';

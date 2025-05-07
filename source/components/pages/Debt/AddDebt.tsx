@@ -58,6 +58,7 @@ const AddDebt = () => {
 
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
   const { id } = route.params || { id:"123456" };
+
   // hooks
   const { saveDebt } = useSaveDebt(id)
   const { debt, getDebtById } = useGetDebtDetailsById(id)
@@ -83,33 +84,46 @@ const AddDebt = () => {
     }
   },[debt])
 
+
+  // Logic
+
+  const formateAmount = (value:string, filed:string) =>{
+    const rawValue = value.replace(/\D/g, '');
+    // const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
+    setState(prevVal => ({
+      ...prevVal,
+      [filed]: {
+        value: rawValue,
+        error: '',
+        numericValue: rawValue,
+      },
+    }));
+  }
+
   const submitDebtForm = async () => {
     let {isValid, newState} = validateAddDebtForm(state);
     setState(newState);
     if (isValid) {
       let data = {
         name: state.name.value,
-        initialAmount: state.initialAmount.numericValue,
-        dueDate: state.dueDate.value,
-        interestRate: state.interestRate.value,
-        minimumPayment: state.minimumPayment.numericValue,
-        daysBefore: state.daysBefore.value,
-        timeOfDay: state.timeOfDay.value,
         type: state.type.value,
+        dueDate: state.dueDate.value,
+        timeOfDay: state.timeOfDay.value,
+        daysBefore: state.daysBefore.value,
+        interestRate: state.interestRate.value,
+        initialAmount: state.initialAmount.numericValue,
+        minimumPayment: state.minimumPayment.numericValue,
       };
-      // @ts-ignore
-      try {
-        await saveDebt(data);
-      } catch (error) {
-        console.log("Add Debt Failed", error)
-      } finally{
+
+      let  { response }  = await saveDebt(data);
+      if(response?.success){
         setState(initialState)
         navigation.navigate("Debt")
       }
     }
   };
 
-  // ====================== UI =========================
+  // Ui
   const getBottomSheetDetails = () => {
     const returnValue = {
       text: '',
@@ -145,24 +159,26 @@ const AddDebt = () => {
 
   return (
     <Content
+      showBottomSheet={currentButtomSheet !== ''}
       headerText={id ? 'Edit debt' : 'Add a debt'}
       bottomSheetTitle={getBottomSheetDetails().text}
-      bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
-      showBottomSheet={currentButtomSheet !== ''}
+      bottomSheetHeight={getBottomSheetDetails().contentHeight}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
-        nestedScrollEnabled={false}
-        showsVerticalScrollIndicator={false}>
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{height:SCREEN_HEIGHT}}
+      >
 
           <InputBox
             label="Debt name"
             value={state.name.value}
             error={state.name.error}
+            style={{...Layout.fullWidth}}
             placeholder={"Enter debt name"}
             labelStyle={styles.inputLabelStyle}
             containerStyle={styles.containerStyle}
-            subContainerStyle={styles.subContainerStyle}
+            subContainerStyle={styles.inputContainerStyle}
             onChangeText={value => {
               setState(prevVal => ({
                 ...prevVal,
@@ -173,110 +189,93 @@ const AddDebt = () => {
           />
 
           <InputBox
-            label="Initial debt amount"
-            keyboardType="number-pad"
-            showCurrencyIcon={true}
-            value={formatCurrency(state.initialAmount.value,false)}
-            error={state.initialAmount.error}
-            placeholder={"Enter initial amount"}
-            style={{...Layout.fullWidth}}
-            labelStyle={styles.inputLabelStyle}
-            containerStyle={styles.containerStyle}
-            subContainerStyle={styles.subContainerStyle}
-            onChangeText={value => {
-              let numericValue = value.replace(/[^0-9.]/g, '0');
-              let formattedValue =
-                parseFloat(numericValue).toLocaleString('en-US');
-              setState(prevVal => ({
-                ...prevVal,
-                initialAmount: {
-                  value: formattedValue,
-                  error: '',
-                  numericValue: numericValue,
-                },
-              }));
-            }}
             icon={<Dollar />}
+            showCurrencyIcon={true}
+            keyboardType="number-pad"
+            label="Initial debt amount"
+            style={{...Layout.fullWidth}}
+            error={state.initialAmount.error}
+            labelStyle={styles.inputLabelStyle}
+            placeholder={"Enter initial amount"}
+            containerStyle={styles.containerStyle}
+            subContainerStyle={styles.inputContainerStyle}
+            onChangeText={value => formateAmount(value,"initialAmount")}
+            value={state.initialAmount.value == "" ? 
+                              state.initialAmount.value 
+                              : formatCurrency(state.initialAmount.value, false)}
           />
 
           <InputBox
-            label="Interest rate (APR)"
+            icon={<Material />}
+            showCurrencyIcon={false}
             isInfoIconVisible={true}
-            showCurrencyIcon={true}
+            showPercentageIcon={true}
+            // style={{...Layout.fill}
             keyboardType="number-pad"
-            value={formatCurrency(state.interestRate.value,false)}
+            label="Interest rate (APR)"
             error={state.interestRate.error}
+            value={ state.interestRate.value }
             placeholder={"Enter interest rate"}
-            style={{...Layout.fill}}
-            labelStyle={styles.inputLabelStyle}
-            containerStyle={styles.containerStyle}
-            subContainerStyle={styles.subContainerStyle}
+            labelStyle={ styles.inputLabelStyle }
+            containerStyle={ styles.containerStyle }
+            subContainerStyle={styles.inputContainerStyle}
             onChangeText={value => {
-              let numericValue = value.replace(/[^0-9.]/g, '0');
-              let formattedValue =
-                parseFloat(numericValue).toLocaleString('en-US');
+              let numericValue = value.replace(/[^\d.]/g, '');
+              const parts = numericValue.split('.');
+              if (parts.length > 2) {
+                numericValue = parts[0] + '.' + parts[1];
+              }
               setState(prevVal => ({
                 ...prevVal,
                 interestRate: {
-                  value: formattedValue,
+                  value: numericValue,
                   error: '',
                 },
               }));
             }}
-            icon={<Material />}
           />
 
           <InputBox
-            label="Minimum monthly payment"
-            keyboardType="number-pad"
+            icon={<Payment />}
             showCurrencyIcon={true}
-            value={formatCurrency(state.minimumPayment.value,false)}
-            error={state.minimumPayment.error}
-            placeholder={"Enter monthly payment"}
             style={{...Layout.fill}}
+            keyboardType="number-pad"
+            label="Minimum monthly payment"
+            error={state.minimumPayment.error}
+            placeholder="Enter initial amount"
             labelStyle={styles.inputLabelStyle}
             containerStyle={styles.containerStyle}
-            subContainerStyle={styles.subContainerStyle}
-            onChangeText={value => {
-              let numericValue = value.replace(/[^0-9.]/g, '0');
-              let formattedValue =
-                parseFloat(numericValue).toLocaleString('en-US');
-              setState(prevVal => ({
-                ...prevVal,
-                minimumPayment: {
-                  value: numericValue,
-                  error: '',
-                  numericValue:value
-                },
-              }));
-            }}
-            icon={<Payment />}
+            subContainerStyle={styles.inputContainerStyle}
+            onChangeText={value => formateAmount(value,"minimumPayment")}
+            value={state.minimumPayment.value == "" ? 
+                              state.minimumPayment.value 
+                              : formatCurrency(state.minimumPayment.value, false)}
           />
 
           <DropdownComponent
             data={[]}
+            onChange={() => {}}
+            label="Payment due date"
+            isSpecialDropdown={true}
             value={state.dueDate.value}
             error={state.dueDate.error}
-            label="Payment due date"
+            style={styles.subContainerStyle}
+            errorTextStyle={styles.errorText}
+            labelStyle={styles.inputLabelStyle}
+            renderCustomRightIcon={<Calander />}
+            containerStyle={styles.containerStyle}
+            onFocus={() => setCurrentBottomSheet('calendar')}
+            placeholderTextStyle={styles.placeholderTextStyle}
+            dropDownStyle={[styles.dropdownItemContainerStyle]}
+            renderRightIcon={() => <DropdownIcon width={14} height={14} />}
             placeholder={
               state.dueDate.value ? state.dueDate.value.split('T')[0].split('-').reverse().join('-') : 'Select due date'
             }
-            onChange={() => {}}
-            onFocus={() => setCurrentBottomSheet('calendar')}
-            labelStyle={styles.inputLabelStyle}
             selectedTextStyle={
               state.dueDate.error
                 ? {...styles.placeholderTextStyle, color: Colors.lightRed}
                 : styles.placeholderTextStyle
             }
-            dropDownStyle={[styles.dropdownItemContainerStyle]}
-            placeholderTextStyle={styles.placeholderTextStyle}
-            containerStyle={styles.containerStyle}
-            style={styles.subContainerStyle}
-            isSpecialDropdown={true}
-            renderRightIcon={() => <DropdownIcon width={14} height={14} />}
-            errorTextStyle={styles.errorText}
-            renderCustomRightIcon={<Calander />}
           />
 
           <View style={styles.sepratorLineStyle} />
@@ -288,13 +287,13 @@ const AddDebt = () => {
             generateTimeSlots={generateTimeSlots}
           />
 
-        <Button
-          label="Save"
-          withGradient={false}
-          onPress={submitDebtForm}
-          style={styles.saveButtonStyle}
-          textStyle={styles.saveButtonTextStyle}
-        />
+          <Button
+            label="Save"
+            withGradient={false}
+            onPress={submitDebtForm}
+            style={styles.saveButtonStyle}
+            textStyle={styles.saveButtonTextStyle}
+          />
       </ScrollView>
     </Content>
   );
@@ -306,6 +305,14 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Layout.alignItemSelfCenter,
       marginTop: 14,
       borderRadius: scale(20),
+    },
+    inputContainerStyle:{
+      backgroundColor: Colors.backgroundColor2,
+      height: SCREEN_HEIGHT * 0.075,
+      width: Layout.screenWidth.width - 60,
+      borderRadius: scale(20),
+      borderWidth: 0,
+      ...Layout.alignItemSelfCenter,
     },
     subContainerStyle: {
       backgroundColor: Colors.backgroundColor2,
@@ -394,10 +401,11 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       marginHorizontal: scale(25),
     },
     saveButtonStyle: {
+      height: scale(72),
+      marginTop: scale(30),
+      borderRadius: scale(100),
       backgroundColor: Colors.backgroundColor2,
-      height: 72,
-      borderRadius: 100,
-      marginTop: 30,
+      bottom:scale(-50)
     },
     saveButtonTextStyle: {
       ...Fonts.sz20,

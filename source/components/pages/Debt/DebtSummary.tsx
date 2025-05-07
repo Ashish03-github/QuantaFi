@@ -15,19 +15,24 @@ interface LoaderProps{
 }
 
 interface IDebtSummary {
-    activeTab:"snowballMethod" | "avalancheMethod"
+    activeTab:"snowballMethod" | "avalancheMethod",
+    loading:boolean
 }
 const DebtSummary = ({
-    activeTab
+    activeTab,
+    loading
 }:IDebtSummary) => {
 
     const { styles } = useDebtStyle()
     const [data, setData] = React.useState<DebtMethodInfo>()
 
     // hooks
-    const { isActiveDebtLoading } = useGetActiveDebt()
-    const { isPaymentScheduleLoading } = useGetPaymentSchedule()
-    const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
+    const { activeDebt, getActiveDebts } = useGetActiveDebt()
+    const { comparisonData } = useGetDebtComparision()
+
+    React.useEffect(()=>{
+      getActiveDebts()
+    },[loading])
 
     React.useEffect(() => {
         if (comparisonData) {
@@ -43,12 +48,12 @@ const DebtSummary = ({
 
     return (
         <>
-           { data?.estimatedTimeToDebtFree && data.totalInterestPaid && data.totalInterestSaved ? 
+           { activeDebt.length > 0 && data?.estimatedTimeToDebtFree && data.totalInterestPaid && data.totalInterestSaved ? 
             (
                 <View style={styles.remainingDebtAndInterestItemContainer}>
                     <View style={styles.remainingDebtAndInterestContainer}>
                         <LoaderOrContent 
-                            loading={isActiveDebtLoading || isPaymentScheduleLoading || isDebtComparisionLoading } 
+                            loading={ loading } 
                             skeletonStyle={styles.remainingDebtAndInterestItem} 
                         >
                             <View style={styles.remainingDebtAndInterestItem}>
@@ -58,7 +63,7 @@ const DebtSummary = ({
                         </LoaderOrContent>
 
                         <LoaderOrContent 
-                            loading={isActiveDebtLoading || isPaymentScheduleLoading } 
+                            loading={loading} 
                             skeletonStyle={styles.remainingDebtAndInterestItem}
                         >
                             <View style={styles.remainingDebtAndInterestItem}>
@@ -69,7 +74,7 @@ const DebtSummary = ({
                     </View>
 
                     <LoaderOrContent 
-                        loading={isActiveDebtLoading || isPaymentScheduleLoading } 
+                        loading={loading} 
                         skeletonStyle={styles.estimatedTimeTextSkeleton}
                     >
                         <Text style={styles.estimatedTimeText}>
@@ -79,7 +84,7 @@ const DebtSummary = ({
                     </LoaderOrContent>
 
                     <LoaderOrContent 
-                        loading={isActiveDebtLoading || isPaymentScheduleLoading} 
+                        loading={loading} 
                         skeletonStyle={styles.savedInterestTextSkeleton}
                     >
                         <Text style={styles.savedInterestText}>

@@ -88,6 +88,7 @@ const stylesFn = (
     },
     messageText: {
       ...Fonts.font500,
+      ...Fonts.sz12,
       color: Colors.white,
     },
     alltypeOfSortingContainer: {

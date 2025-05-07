@@ -97,7 +97,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
       if (currentChartData) {
         switch (currentChartData) {
           case '6months':
-            fromDate.setDate(today.getDate() - 180);
+            fromDate.setDate(today.getDate() - 150);
             toDate.setDate(today.getDate());
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
