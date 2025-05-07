@@ -124,7 +124,7 @@ const styleFn = (
       },
       subContainerStyle: {
         backgroundColor: Colors.backgroundColor2,
-        height: SCREEN_HEIGHT * 0.07,
+        height: SCREEN_HEIGHT * 0.085,
         width: Layout.screenWidth.width - 60,
         borderRadius: scale(20),
         borderWidth: 0,
@@ -156,7 +156,7 @@ const styleFn = (
         backgroundColor:Colors.primaryColor,
     },
     cancelDeleteText:{
-        ...Fonts.sz16,
+        ...Fonts.sz14,
         ...Fonts.font600,
         color:Colors.white,
     },

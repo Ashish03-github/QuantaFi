@@ -49,7 +49,8 @@ const DebtManagement = () => {
 
   // hooks
   const { isActiveDebtLoading } = useGetActiveDebt()
-  const { isDebtComparisionLoading } = useGetDebtComparision()
+  const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
+  console.log("Comparision =>",comparisonData)
   const { isPaymentScheduleLoading } = useGetPaymentSchedule()
 
   const [filterDates, setfilterDates] = React.useState<{
@@ -190,7 +191,7 @@ const DebtManagement = () => {
       <ScrollView
         nestedScrollEnabled={false}
         showsVerticalScrollIndicator={false}
-        style={{height:SCREEN_HEIGHT - scale(190)}}
+        style={{height:SCREEN_HEIGHT - scale(230)}}
       >
 
         <LoadingOrContent 
@@ -230,13 +231,11 @@ const DebtManagement = () => {
 
         <PaymentSchedule />
 
-        <View style={{height:scale(300),marginTop:scale(10)}}>
-          <DebtChart
-            filterDates={filterDates}
-            setfilterDates={setfilterDates}
-            handleCustomFilter={() => setCurrentBottomSheet('calendar')}
-          />
-        </View>
+        <DebtChart
+          filterDates={filterDates}
+          setfilterDates={setfilterDates}
+          handleCustomFilter={() => setCurrentBottomSheet('calendar')}
+        />
 
       </ScrollView>
     </Content>

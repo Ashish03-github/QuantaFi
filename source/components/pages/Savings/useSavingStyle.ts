@@ -96,16 +96,16 @@ const styleFn = (
         ...Layout.row,
     },
     editButton:{
-        width:scale(30),
-        height:scale(18),
+        width:scale(35),
+        height:scale(22),
         ...Layout.colCenter,
         backgroundColor:Colors.primaryColor,
         borderRadius:scale(20),
         marginHorizontal:scale(3)
     },
     deleteButton:{
-        width:scale(30),
-        height:scale(18),
+        width:scale(35),
+        height:scale(22),
         ...Layout.colCenter,
         backgroundColor:Colors.lightRed,
         borderRadius:scale(20),
@@ -129,7 +129,7 @@ const styleFn = (
         ...Fonts.font700,
     },
     bottomSheetContainer:{
-        ...Layout.fullWidth
+        ...Layout.fullWidth,
     },
     dollarIconText:{
         ...Fonts.sz40,
@@ -179,7 +179,7 @@ const styleFn = (
         paddingVertical:scale(5)
     },
     yearDropdownContainer:{
-        width: scale(85),
+        width: scale(100),
         height: scale(33),
         ...Layout.alignItemSelfCenter,
         paddingVertical:scale(5)
@@ -248,8 +248,9 @@ const styleFn = (
         color:Colors.white,
     },
     goalHistoryContainer:{
-        width:SCREEN_WIDTH - scale(40),
+        width:SCREEN_WIDTH - scale(60),
         height:scale(200),
+        ...Layout.alignItemSelfCenter
     },
     history_dropdownContainer:{
         height:scale(60),
@@ -308,7 +309,7 @@ const styleFn = (
         ...Layout.row,
     },
     goalNameContainer:{
-        flex:0.5,
+        flex:0.7,
         ...Layout.justifyContentCenter
     },
     goalNameText:{
@@ -317,7 +318,8 @@ const styleFn = (
         color:Colors.white
     },
     editButtonContainer:{
-        flex:0.5,
+        flex:0.3,
+        ...Layout.justifyContentCenter,
         ...Layout.alignItemsEnd
     },
     goalsDetailsEditButton:{
@@ -371,7 +373,7 @@ const styleFn = (
         ...Layout.justifyContentEnd,
     },
     savedTextAndAmountContainer:{
-        marginBottom:scale(5),
+        // marginBottom:scale(5),
         borderBottomWidth:1,
         borderBottomColor:Colors.white,
         ...Layout.row,
@@ -401,7 +403,7 @@ const styleFn = (
         color:Colors.white
     }, 
     noGoalsHistoryContainer:{
-        height:100,
+        height:scale(100),
         ...Layout.justifyContentCenter,
         ...Layout.alignItemsCenter
     },

@@ -11,49 +11,33 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 const ActiveDebts = () => {
 
     const {  styles } = useDebtStyle()
-    const navigation = useNavigation()
 
     //hooks
-    const { activeDebt, isActiveDebtLoading,getActiveDebts } = useGetActiveDebt();
-    const { isDebtComparisionLoading } = useGetDebtComparision()
-    const {isPaymentScheduleLoading} = useGetPaymentSchedule()
+    const { activeDebt, isActiveDebtLoading, getActiveDebts } = useGetActiveDebt();
 
-
-    if(
-        isActiveDebtLoading
-    ) {
+    if(isActiveDebtLoading) {
         return (
-            <View style={{ height: scale(310) }}>
+            <View style={[!isActiveDebtLoading && activeDebt?.length === 0? {height:scale(220)} : { height: scale(310) }]}>
                 <CustomizableSkeleton card={3} cardHeight={90} style={{ marginTop: scale(12) }} />
             </View>
         );
     }
 
-    // const LoaderOrContent = ({ loading, skeletonStyle, children, card}:LoaderProps) =>{
-    //     return loading ? <CustomizableSkeleton card={card} style={skeletonStyle} /> : children;
-    // }
 
     return (
-        <View style={{height:scale(310)}}>
+        <View style={{marginBottom:scale(10)}}>
             { activeDebt?.length > 0 ? (
-                <FlatList
-                    data={activeDebt}
-                    keyExtractor={(item) => item._id}
-                    showsVerticalScrollIndicator={false}
-                    nestedScrollEnabled={true}
-                    renderItem={({ item }) => <DebtCard item={item} />}
-                />
-                // <>
-                //     {
-                //         activeDebt?.map((item) =><DebtCard item={item} />)
-                //     }
-                // </>
+                <>
+                    {
+                        activeDebt?.map((item,index) =><DebtCard key={index} item={item} />)
+                    }
+                </>
                 
-            ) : (
+            ) : !isActiveDebtLoading && activeDebt?.length === 0 ? (
                 <View style={styles.noItemFountContainer}>
-                    <Text style={styles.messageText}>Not Found</Text>
+                    <Text style={styles.messageText}>No active debt found.</Text>
                 </View>
-            )}
+            ) : null}
         </View>
     );
 };

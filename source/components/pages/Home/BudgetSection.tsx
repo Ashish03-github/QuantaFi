@@ -4,7 +4,7 @@ import BudgetCircularChart from './BudgetCircularChart';
 import {scale} from '../../../theme/scale';
 import useDashboardStyle from './useDashboardStyle';
 import {CustomizableSkeleton, Dropdown} from '../../common';
-import {DropdownIcon, Wrench} from '../../../../assets/icons';
+import {Car, CustomIcon, DropdownIcon, Music, Wrench} from '../../../../assets/icons';
 import {Spoon, Home} from '../../../../assets/icons';
 import {useGetBudgetSummary, useTheme} from '../../../hooks';
 import BudgetSectionSkeleton from './BudgetSectionSkeleton';
@@ -75,31 +75,25 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
                       return <Spoon width={20} height={20} color="white" />;
                     case 'Utilities':
                       return <Wrench width={20} height={20} color="white" />;
-
-                    // case 'Entertainment':
-                    //     return <MusicNote width={20} height={20} color="white" />; // If you have this
-                    // case 'Transportation':
-                    //     return <Car width={20} height={20} color="white" />; // If you have this
-                    // default:
-                    //     return <CustomIcon width={20} height={20} color="white" />; // fallback for custom categories
+                    case 'Entertainment':
+                        return <Music width={20} height={20} color="white" />;
+                    case 'Transportation':
+                        return <Car width={20} height={20} color="white" />;
+                    default:
+                        return <CustomIcon width={20} height={20} color="white" />;
                   }
                 };
 
                 const getBgColor = () => {
-                  switch (category) {
-                    case 'Rent':
-                      return Colors.darkGreen;
-                    case 'Groceries':
-                      return Colors.darkOrange;
-                    case 'Utilities':
-                      return Colors.darkGreen;
-                    case 'Entertainment':
-                      return Colors.purple;
-                    case 'Transportation':
-                      return Colors.blue;
-                    default:
-                      return Colors.gray;
+                  const colors = ['#006D32', '#B84B38', '#002C38']
+                  let color = colors[0]
+                  if (item.totalSpent > item.budgeted) {
+                    color = colors[1]
+                  } else if (item.totalSpent === item.budgeted) {
+                    color = colors[2]
                   }
+
+                  return color
                 };
 
                 return (

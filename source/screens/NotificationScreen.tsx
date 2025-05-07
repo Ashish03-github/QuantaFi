@@ -22,7 +22,7 @@ const NotificationScreen = () => {
     <Content headerText="Notifications">
       <View style={{ height: SCREEN_HEIGHT - 194 }}>
         {
-          !isNotificationsLoading ? (
+          !isNotificationsLoading && notifications?.length > 0 ? (
             <FlatList
               data={notifications}
               showsVerticalScrollIndicator={false}
@@ -30,12 +30,16 @@ const NotificationScreen = () => {
               renderItem={({ item }) => (
                 <View style={{ marginTop: scale(10) }}>
                   <Text style={styles.cardDateText}>{item.date}</Text>
-                  {item.notifications.map((notification,i) => (
-                    <NotificationCard key={i} data={notification} />
+                  {item.notifications.map((notification) => (
+                    <NotificationCard key={notification._id} data={notification} />
                   ))}
                 </View>
               )}
             />
+          ) : !isNotificationsLoading && notifications?.length === 0 ? (
+            <View style={styles.noNotificationContainer}>
+              <Text style={styles.noNotificationText}>No notification available.</Text>
+            </View>
           ) : (
             <SkeletonList />
           )

@@ -2,6 +2,7 @@ import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
+import { scale } from '../../../theme/scale';
 
 const useBudgetStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -68,7 +69,7 @@ const stylesFn = (
       marginHorizontal: 10,
     },
 
-    chartContainer: {marginBottom: 10},
+    chartContainer: {paddingBottom: scale(50)},
     heading: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,

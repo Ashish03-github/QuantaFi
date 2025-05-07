@@ -25,11 +25,9 @@ const useGetDebtComparision = () => {
           }
       
         if (!response?.success && response?.message) {
-            showToast('error', response.message);
             setComparisionData(undefined);
         }
         if (error) {
-            showToast('error', error.message);
             setComparisionData(undefined);
         }
     }

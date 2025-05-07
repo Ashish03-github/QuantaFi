@@ -34,12 +34,9 @@ const useGetDebtDetailsById = (id?:string) => {
     }
 
     if (!response?.success && response?.message) {
-      showToast('error', response.message);
-
       setDebt(initialGoalState);
     }
     if (error) {
-      showToast('error', error?.message);
       setDebt(initialGoalState);
     }
   };

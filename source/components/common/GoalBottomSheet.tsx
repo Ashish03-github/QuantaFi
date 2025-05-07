@@ -55,8 +55,8 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
 
 
     const onDecrementPress = () => {
-        const current = Number(state.values.targetAmount) || 0;
-        const newAmount = Math.max(current - 100, 0); // never go below 0
+        const current = Number(returnOnlyNumber(state.values.targetAmount)) || 0;
+        const newAmount = Math.max(current - 100, 0);
         setState(prev => ({
             ...prev,
             values: {
@@ -67,14 +67,17 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
     };
     
     const onIncrementPress = () => {
+        const current = Number(returnOnlyNumber(state.values.targetAmount)) || 0; // Ensure it's a number
+        const newAmount = current + 100; // Increase by 100
         setState(prevVal => ({
             ...prevVal,
             values: {
                 ...prevVal.values,
-                targetAmount: returnOnlyNumber((Number(prevVal.values.targetAmount || 0) + 100).toString()),
+                targetAmount: newAmount.toString(),
             },
-        }))
+        }));
     };
+    
 
     const deleteGoalSheet = () =>{
         return(
@@ -154,41 +157,52 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
             <>
                 {!isLoading ? (
                     <ScrollView showsVerticalScrollIndicator={false} style={styles.bottomSheetContainer}>
-                        <IncDecInputBox 
+                        <IncDecInputBox
                             placeholder="0"
-                            value={formatCurrency(state.values.currentAmount)}
+                            value={formatCurrency(state.values.currentAmount, false)}
                             keyboardType="number-pad"
-                            onChangeText={(data) =>
+                            onChangeText={(data) => {
+                                console.log("Number ==>", data);
+                                let cleaned = data.replace(/\D/g, '');
+
+                                if (cleaned.length > 1) {
+                                    cleaned = cleaned.replace(/^0+/, '');
+                                }
+
                                 setState(prevVal => ({
                                     ...prevVal,
                                     values: {
                                         ...prevVal.values,
-                                        currentAmount: returnOnlyNumber((Number(data) * 1).toString()),
+                                        currentAmount: cleaned || '0',
                                     },
-                                }))
-                            }
+                                }));
+                            }}
                             onIncrement={() =>
-                                setState(prevVal => ({
-                                    ...prevVal,
-                                    values: {
-                                        ...prevVal.values,
-                                        currentAmount: returnOnlyNumber((Number(prevVal.values.currentAmount || 0) + 100).toString()),
-                                    },
-                                }))
+                                setState(prevVal => {
+                                    const curr = Number(prevVal.values.currentAmount || 0) + 100;
+                                    return {
+                                        ...prevVal,
+                                        values: {
+                                            ...prevVal.values,
+                                            currentAmount: curr.toString(),
+                                        },
+                                    };
+                                })
                             }
                             onDecrement={() =>
-                                setState(prevVal => ({
-                                    ...prevVal,
-                                    values: {
-                                        ...prevVal.values,
-                                        currentAmount:
-                                            Number(prevVal.values.currentAmount) >= 100
-                                                ? (Number(prevVal.values.currentAmount) - 100).toString()
-                                                : '0',
-                                    },
-                                }))
+                                setState(prevVal => {
+                                    const curr = Math.max(Number(prevVal.values.currentAmount || 0) - 100, 0);
+                                    return {
+                                        ...prevVal,
+                                        values: {
+                                            ...prevVal.values,
+                                            currentAmount: curr.toString(),
+                                        },
+                                    };
+                                })
                             }
                         />
+
                         <Button
                             label="Save"
                             withGradient={false}
@@ -210,17 +224,19 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                         {/* Amount Section */}
                         <IncDecInputBox 
                             placeholder="0"
-                            value={formatCurrency(state.values.targetAmount)}
+                            value={formatCurrency(state.values.targetAmount,false)}
                             keyboardType="number-pad"
-                            onChangeText={(data) =>
-                                setState(prevVal => ({
-                                    ...prevVal,
+                            onChangeText={(data) =>{
+                                const digitsOnly = data.replace(/\D/g, '');
+
+                                setState(prev => ({
+                                    ...prev,
                                     values: {
-                                        ...prevVal.values,
-                                        targetAmount: returnOnlyNumber((Number(data) * 1).toString()),
-                                    },
-                                }))
-                            }
+                                        ...prev.values,
+                                        targetAmount: digitsOnly.replace(/^0+/, '') || '0',
+                                    }
+                                }));
+                            }}
                             onIncrement={onIncrementPress}
                             onDecrement={onDecrementPress}
                         />
@@ -231,6 +247,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                             <Text style={styles.categoryText}>Category</Text>
                             <DropdownComponent
                                 data={dropDownCategories}
+                                dropdownPosition="top"
                                 placeholder="Category"
                                 error={state.errors.category}
                                 value={state.values?.category}
@@ -290,7 +307,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                         }))
                                     }}
                                     errorTextStyle={styles.dropdownErrorText}
-                                    dropDownStyle={{ width: scale(85), marginLeft: scale(-20) }}
+                                    dropDownStyle={{ width: scale(100), marginLeft: scale(-20) }}
                                     selectedTextStyle={styles.dropdownCategoriesText}
                                     placeholderTextStyle={styles.dropdownCategoriesText}
                                     renderRightIcon={() => <DropdownIcon width={12} height={12} />}

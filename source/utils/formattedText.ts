@@ -110,7 +110,10 @@ export const generateYears = () => {
 };
 
 // Format Current in 1,000 or 50,000 in this format
-export const formatCurrency = (value: string | number | undefined): string => {
+export const formatCurrency = (
+  value: string | number | undefined,
+  withSymbol: boolean = true
+): string => {
   const numeric = typeof value === 'string'
     ? parseFloat(value.replace(/[^0-9.-]/g, ''))
     : Number(value);
@@ -119,13 +122,21 @@ export const formatCurrency = (value: string | number | undefined): string => {
 
   const hasDecimal = numeric % 1 !== 0;
 
-  return numeric.toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: hasDecimal ? 2 : 0,
-    maximumFractionDigits: hasDecimal ? 2 : 0,
-  });
+  if (withSymbol) {
+    return numeric.toLocaleString('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: hasDecimal ? 2 : 0,
+      maximumFractionDigits: hasDecimal ? 2 : 0,
+    });
+  } else {
+    return numeric.toLocaleString('en-US', {
+      minimumFractionDigits: hasDecimal ? 2 : 0,
+      maximumFractionDigits: hasDecimal ? 2 : 0,
+    });
+  }
 };
+
 
 
 
