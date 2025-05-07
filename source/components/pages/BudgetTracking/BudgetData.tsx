@@ -76,16 +76,18 @@ const BudgetData: React.FC<BudgetDataProps> = ({
                     <TouchableOpacity
                       style={[Layout.rowHCenter]}
                       activeOpacity={0.8}
-                      onPress={() => handleEdit(item)}>
+                      onPress={() => showAddBtn && handleEdit(item)}>
                       <Text style={styles.budgetItemText}>
                         ${item.budgetedAmount}
                       </Text>
-                      <Icon
-                        name="pencil-outline"
-                        color={Colors.white}
-                        size={13}
-                        style={{marginLeft: 5}}
-                      />
+                      {showAddBtn ? (
+                        <Icon
+                          name="pencil-outline"
+                          color={Colors.white}
+                          size={13}
+                          style={{marginLeft: 5}}
+                        />
+                      ) : null}
                     </TouchableOpacity>
                   </View>
                 ))

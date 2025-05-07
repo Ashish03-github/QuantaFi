@@ -6,27 +6,37 @@ import {
   CombinedData,
   LineDataset,
   LineDatasetConfig,
-  LineValue,
 } from 'react-native-charts-wrapper';
-import {Chart, CombinedChart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetExpensesChart, useTheme} from '../../../hooks';
+import {CombinedChart, Dropdown, DropdownSkeleton} from '../../common';
+import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
+import {IChartDataRes} from '../../../hooks/index.type';
 
-const ExpenseChart = () => {
+interface ExpenseChartProps {
+  getChartDataLoading: boolean;
+  chartData?: IChartDataRes;
+  setfilterDates: React.Dispatch<
+    React.SetStateAction<{
+      startDate: string;
+      endDate: string;
+    }>
+  >;
+}
+
+const ExpenseChart: React.FC<ExpenseChartProps> = ({
+  setfilterDates,
+  chartData,
+  getChartDataLoading,
+}) => {
   const [currentChartData, setCurrentChartData] =
     React.useState<string>('6months');
-  const [filterDates, setfilterDates] = React.useState<{
-    startDate: string;
-    endDate: string;
-  }>({startDate: '', endDate: ''});
   const [chartDataFormatted, setChartDataFormatted] =
     React.useState<CombinedData>({});
 
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getChartDataLoading, chartData} = useGetExpensesChart(filterDates);
 
   const activeCategories = [
     {label: 'Last 30 days', value: '30days'},
@@ -171,6 +181,7 @@ const ExpenseChart = () => {
             placeholder="Select Category"
             onChange={item => setCurrentChartData(item.value)}
             containerStyle={{width: Layout.screenWidth.width / 2}}
+            dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
             style={{paddingVertical: 5}}
           />
         )}
@@ -180,7 +191,7 @@ const ExpenseChart = () => {
             <View
               style={[
                 styles.legendBox,
-                {backgroundColor: Colors.green},
+                {backgroundColor: Colors.backgroundColor2},
               ]}></View>
             <Text style={styles.legendText}>Budget</Text>
           </View>
