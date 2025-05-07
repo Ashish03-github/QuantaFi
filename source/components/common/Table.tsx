@@ -6,6 +6,7 @@ import TableSkeleton from './TableSkeleton';
 
 interface TableProps {
   loading?: boolean;
+  noDataText?: string;
   tableHead: string[];
   tableBody: (string | number)[][];
   containerStyle?: StyleProp<ViewStyle>;
@@ -15,6 +16,7 @@ const Table: React.FC<TableProps> = ({
   loading,
   tableBody,
   tableHead,
+  noDataText,
   containerStyle,
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -49,7 +51,13 @@ const Table: React.FC<TableProps> = ({
             ))}
           </View>
         ))
-      ) : null}
+      ) : (
+        <View style={styles.no_data_container}>
+          <Text style={styles.nodataText}>
+            {noDataText ? noDataText : 'No data found'}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -86,6 +94,16 @@ const stylesFn = (
       ...Fonts.font600,
       ...Fonts.defaultFontSize,
       color: Colors.white,
+    },
+    no_data_container: {
+      ...Layout.fullWidth,
+      ...Layout.center,
+      height: 50,
+    },
+    nodataText: {
+      ...Fonts.font500,
+      ...Fonts.smallFontSize,
+      color: Colors.lightGrey,
     },
   });
 
