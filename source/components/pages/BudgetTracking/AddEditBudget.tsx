@@ -19,11 +19,13 @@ interface AddEditBudgetProps {
     }>
   >;
   currentBudgetItem: {
+    _id?: string;
     category: string;
     budget: string;
   };
   setCurrentBudgetItem: React.Dispatch<
     React.SetStateAction<{
+      _id?: string;
       category: string;
       budget: string;
     }>
@@ -78,24 +80,28 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
         }
       />
       <View style={styles.dropdown}>
-        <Text style={styles.dropdownLabel}>Category</Text>
-        <Dropdown
-          data={activeCategories}
-          // dropdownPosition="auto"
-          dropdownPosition="top"
-          containerStyle={{width: Layout.screenWidth.width / 2}}
-          dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
-          value={currentBudgetItem.category}
-          placeholder="Select Category"
-          onChange={item =>
-            setCurrentBudgetItem(prevVal => ({
-              ...prevVal,
-              category: item.value,
-            }))
-          }
-          // style={styles.textBox}
-          // textStyle={{marginRight: 10, width: 80}}
-        />
+        {currentBudgetItem._id ? null : (
+          <>
+            <Text style={styles.dropdownLabel}>Category</Text>
+            <Dropdown
+              data={activeCategories}
+              // dropdownPosition="auto"
+              dropdownPosition="top"
+              containerStyle={{width: Layout.screenWidth.width / 2}}
+              dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
+              value={currentBudgetItem.category}
+              placeholder="Select Category"
+              onChange={item =>
+                setCurrentBudgetItem(prevVal => ({
+                  ...prevVal,
+                  category: item.value,
+                }))
+              }
+              // style={styles.textBox}
+              // textStyle={{marginRight: 10, width: 80}}
+            />
+          </>
+        )}
       </View>
 
       {currentBudgetItem.category === 'addNew' && (
