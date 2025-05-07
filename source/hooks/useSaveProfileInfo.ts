@@ -16,20 +16,18 @@ const useSaveProfileInfo = () => {
       ISaveProfileReq,
       IForgotPasswordRes
     >(formData);
-
     if (response?.success) {
       showToast('success', response.message);
-      return response;
     }
 
     if (!response?.success && response?.message) {
       showToast('error', response.message);
-
-      return response;
     }
     if (error) {
       showToast('error', error.message);
     }
+
+    return { response }
   };
   return {saveProfileLoading, saveProfileInfo};
 };

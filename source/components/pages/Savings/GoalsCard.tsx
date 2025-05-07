@@ -85,7 +85,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     
     return (
         <View style={styles.activeGoalsCardContainer}>
-            <View style={styles.goalCardContainer}>
+            <TouchableOpacity activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalCardContainer}>
                 <View style={styles.circularGraphContainer}>
                     <CircularProgress
                         size={50}
@@ -97,9 +97,9 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                     />
                 </View>
                 <View style={styles.goalsDetailsContainer}>
-                    <TouchableOpacity activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalsMessageContainer}>
-                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item?.name || "Abc"}</Text>
-                    </TouchableOpacity>
+                    <View style={styles.goalsMessageContainer}>
+                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item?.name || "Name not found"}</Text>
+                    </View>
 
                     <View style={styles.priceEditAndDeleteContainer}>
                         <View style={styles.goalPriceContainer}>
@@ -114,19 +114,19 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                                 activeOpacity={btnOpacity} 
                                 style={styles.editButton}
                             >
-                                <Edit />
+                                <Edit width={16} height={16} />
                             </TouchableOpacity>
                             <TouchableOpacity
                                 onPress={onDeleteGoalPress}
                                 activeOpacity={btnOpacity} 
                                 style={styles.deleteButton}
                             >
-                                <Delete />
+                                <Delete width={16} height={16} />
                             </TouchableOpacity>
                         </View>
                     </View>
                 </View>
-            </View>
+            </TouchableOpacity>
         </View>
     )
 }

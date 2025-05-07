@@ -157,52 +157,47 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   );
 
   return (
-    <View style={styles.chartContainer}>
-      <View style={styles.dropdown}>
-        { getChartDataLoading ? (
-          <DropdownSkeleton />
-        ) : (
-          <View>
-            <Text style={[styles.heading,{fontSize:scale(12)}]}>Overall progress towards {"\n"} becoming debt-free</Text>
-          </View>
-        )}
 
-        <View style={{alignItems:"flex-end"}}>
-          <View style={styles.legend}>
-            <View
-              style={[
-                styles.legendBox,
-                {backgroundColor: Colors.green},
-              ]}></View>
-            <Text style={styles.legendText}>Snowball</Text>
-          </View>
-          <View style={styles.legend}>
-            <View
-              style={[
-                styles.legendBox,
-                {backgroundColor: Colors.primaryColor},
-              ]}></View>
-            <Text style={styles.legendText}>Avalanche</Text>
-          </View>
-        </View>
-      </View>
+    <>
+    
+    {!getChartDataLoading && 0 > 0 ? 
+        <View style={styles.chartContainer}>
+          <View style={styles.dropdown}>
+            <View>
+              <Text style={[styles.heading,{fontSize:scale(12)}]}>Overall progress towards {"\n"} becoming debt-free</Text>
+            </View>
 
-      {getChartDataLoading ? (
-        <BudgetChartSkeleton />
-      ) : chartDatasets.length > 0 ? (
-        <Chart
-          datasets={chartDatasets}
-          xAxisData={chartData?.xAxisData}
-          style={{height: SCREEN_HEIGHT / 4}}
-        />
-      ) : (
-        <Chart
-          datasets={datasets}
-          xAxisData={chartData?.xAxisData}
-          style={{height: SCREEN_HEIGHT / 4}}
-        />
-      )}
-    </View>
+            <View style={{alignItems:"flex-end"}}>
+              <View style={styles.legend}>
+                <View
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.green},
+                  ]}></View>
+                <Text style={styles.legendText}>Snowball</Text>
+              </View>
+              <View style={styles.legend}>
+                <View
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.primaryColor},
+                  ]}></View>
+                <Text style={styles.legendText}>Avalanche</Text>
+              </View>
+            </View>
+          </View>
+
+          {getChartDataLoading ? (
+            <BudgetChartSkeleton />
+          ) : 0 > 0 ? (
+            <Chart
+              datasets={chartDatasets}
+              xAxisData={chartData?.xAxisData}
+              style={{height: SCREEN_HEIGHT / 4}}
+            />
+          ) : null}
+        </View> : null }
+    </>
   );
 };
 

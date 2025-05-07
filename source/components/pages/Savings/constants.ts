@@ -6,9 +6,5 @@ export const filterHistoryDropdown = [
     {
         label:"In Progress",
         value:"in-progress"
-    },
-    {
-        label:"Canceled",
-        value:"canceled"
     }
 ]

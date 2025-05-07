@@ -71,8 +71,11 @@ const MyProfile = () => {
                 lastName:state.lname.value,
                 dob:state.dob.value,
             }
-            await saveProfileInfo(payload)
-            setCurrentBottomSheet('')
+            let { response } = await saveProfileInfo(payload)
+            if(response?.success){
+                setState(initialState)
+                setCurrentBottomSheet('')
+            }
         }
     }
 
@@ -104,7 +107,7 @@ const MyProfile = () => {
             text: '',
             content: <></>,
             contentHeight: 500,
-            handleClose: () => {},
+            handleClose: () => { setCurrentBottomSheet('')},
         }
 
         switch(currentButtomSheet){

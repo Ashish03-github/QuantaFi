@@ -25,7 +25,11 @@ const GoalsHistory:React.FC<IGoalsHistory> = ({
 
     const noGoalsHistory = () =>(
         <View style={styles.noGoalsHistoryContainer}>
-           <Text style={styles.noGoalsHistoryText}>No goal history found.</Text>
+            {
+                status === "in-progress" ? 
+                <Text style={styles.noGoalsHistoryText}>No goal is in progress.</Text> 
+                : <Text style={styles.noGoalsHistoryText}>No goal completed yet.</Text> 
+            }
         </View>
     )
 
