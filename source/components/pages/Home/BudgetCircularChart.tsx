@@ -22,7 +22,6 @@ const props = {
 const BudgetCircularChart = ({data}:{data:CategoryExpenditure[]}) => {
 
     const { Colors } = useTheme()
-
     const getBgColor = (data:CategoryExpenditure, index:number) => {
         const colors = ['#006D32', '#B84B38', '#002C38']
         let color = colors[0]
@@ -34,30 +33,35 @@ const BudgetCircularChart = ({data}:{data:CategoryExpenditure[]}) => {
         return color
     };
 
-    return (
-        <CircularProgressBase
-            {...props}
-            value={calculateProgress(data[0]?.totalSpent, data[0]?.budgeted)}
-            radius={70}
-            activeStrokeColor={getBgColor(data[0],0)}
+    const renderCircle = (
+        dataItem: CategoryExpenditure,
+        index: number,
+        radius: number,
+        children?: React.ReactNode
+      ) => {
+        const progress = calculateProgress(dataItem?.totalSpent, dataItem?.budgeted);
+        const hasValidBudget = dataItem?.budgeted && dataItem?.budgeted > 0;
+      
+        return (
+          <CircularProgressBase
+            value={ progress ?  progress : 0.1}
+            radius={radius}
+            activeStrokeWidth={hasValidBudget ? 25 : 10}
+            inActiveStrokeWidth={25}
+            inActiveStrokeOpacity={0.2}
             inActiveStrokeColor={Colors.backgroundColor2}
-        >
-            <CircularProgressBase
-                {...props}
-                value={calculateProgress(data[1]?.totalSpent, data[1]?.budgeted)}
-                radius={45}
-                activeStrokeColor={getBgColor(data[1],1)}
-                inActiveStrokeColor={Colors.backgroundColor2}
-            >
-                <CircularProgressBase
-                {...props}
-                value={calculateProgress(data[2]?.totalSpent, data[2]?.budgeted)}
-                radius={20}
-                activeStrokeColor={getBgColor(data[2],2)}
-                inActiveStrokeColor={Colors.backgroundColor2}
-                />
-            </CircularProgressBase>
-        </CircularProgressBase>
+            activeStrokeColor={hasValidBudget ? getBgColor(dataItem, index) : 'transparent'}
+          >
+            {children}
+          </CircularProgressBase>
+        );
+    };
+      
+
+    return (
+        renderCircle(data[0], 0, 70,
+        renderCircle(data[1], 1, 45,
+        renderCircle(data[2], 2, 20)))
     )
 }
 

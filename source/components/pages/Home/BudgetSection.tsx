@@ -33,10 +33,10 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
       <Text style={styles.sectionHeadingText}>Budget</Text>
       <Dropdown
         data={months}
+        isSpecialDropdown
         value={selectedMonth}
         placeholder={currentMonth}
         dropdownPosition="bottom"
-        isSpecialDropdown
         style={styles.dropdownStyle}
         selectedTextStyle={{fontSize: 12}}
         dropDownStyle={{width: scale(100)}}
