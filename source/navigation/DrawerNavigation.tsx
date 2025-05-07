@@ -9,38 +9,51 @@ import {
 import React, { useCallback } from 'react';
 import {
   DrawerItem,
+  useDrawerStatus,
   DrawerContentComponentProps,
 } from '@react-navigation/drawer';
 import {useGetProfileInfo, useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {logoutUser} from '../redux/reducers/login/index.action';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
-  const navigation = useNavigation()
+  const drawerStatus = useDrawerStatus();
   const {Colors, Fonts, Layout} = useTheme();
-  const { profileInfo, getProfileInfo } = useGetProfileInfo()
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
 
-  useFocusEffect(
-    React.useCallback(() => {
+  // hook
+  const { profileInfo, getProfileInfo, isProfileLoading } = useGetProfileInfo()
+
+  React.useEffect(() => {
+    if (drawerStatus === 'open') {
       getProfileInfo();
-    }, [navigation])
-  );
+    }
+  }, [drawerStatus]);
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View>
         <View style={styles.logoContainer}>
           <Image source={Colors.logo} style={styles.logo} />
-          <Text style={styles.userName}>{`${profileInfo?.firstName ?? "Guest"} ${profileInfo?.lastName ?? ""}`}</Text>
-          <Text style={styles.userEmail}>{`${profileInfo?.email ?? "guestuser@gmail.com"}`}</Text>
+          {
+            !isProfileLoading ? (
+              <>
+                <Text style={styles.userName}>{`${profileInfo?.firstName} ${profileInfo?.lastName}`}</Text>
+                <Text style={styles.userEmail}>{`${profileInfo?.email}`}</Text>
+              </>
+            ) : (
+              <>
+              <Text style={styles.userName}>loading ...</Text>
+              <Text style={styles.userEmail}>loading ...</Text>
+            </>
+            )
+          }
         </View>
 
         <View style={styles.navItems}>

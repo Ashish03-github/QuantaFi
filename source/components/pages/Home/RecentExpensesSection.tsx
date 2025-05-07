@@ -25,7 +25,6 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
     const navigation = useNavigation<DrawerNavigation>()
     const { recentExpenses } = useGetRecentExpenses()
 
-
     const recentExpensesList = (recentExpenses:RecentExpense[]) =>(
         <View style={{marginTop:scale(10)}}>
             { recentExpenses?.map((item,index)=><RecentExpensesCard key={index} data={item} />  )}
