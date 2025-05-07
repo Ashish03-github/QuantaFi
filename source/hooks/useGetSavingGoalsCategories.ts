@@ -8,8 +8,8 @@ import {useFocusEffect} from '@react-navigation/native';
 const useGetSavingGoalsCategories = () => {
   const [categories, setCategories] = React.useState<ICategoriesRes>();
   const {loading: getCategoriesLoading, makeApiCall} = useApi({
-    // url: '/auth/savings-goals/categories', use this 
-    url: '/auth/categories',
+    url: '/auth/savings-goals/categories',
+    // url: '/auth/categories',
     method: 'GET',
   });
   const {showToast} = useToast();

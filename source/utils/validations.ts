@@ -182,7 +182,6 @@ export const validateAddDebtForm = (state:any) =>{
     newState.interestRate.error = 'Interest rate is required';
     isValid = false;
   } else if (isNaN(parseInt(state.interestRate.value))) {
-    console.log(state.interestRate.value);
     
     newState.interestRate.error = 'Interest rate must be a number';
     isValid = false;

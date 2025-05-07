@@ -65,7 +65,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               {props.label} {" "} <Info />
             </Text>
           )}
-          <View style={props.showCurrencyIcon? {flexDirection:"row"}:{}}>
+          <View style={{flexDirection:"row"}}>
             {
               props.showCurrencyIcon && <Text style={styles.dollarTextStyle}>$</Text>
             }
@@ -77,7 +77,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               placeholderTextColor={Colors.lightGrey}
             />
             {
-              props.showPercentageIcon && <Text style={styles.dollarTextStyle}>%</Text>
+              props.showPercentageIcon && props.value?.length > 0 && <Text style={styles.percentageIcon}>%</Text>
             }
           </View>
         </View>
@@ -147,6 +147,13 @@ const stylesFn = (
       ...Fonts.mediumFontSize,
       color:Colors.grey,
       ...Fonts.font800,
+      marginTop:scale(5),
+      marginRight:scale(5)
+    },
+    percentageIcon:{
+      ...Fonts.mediumFontSize,
+      color:Colors.white,
+      ...Fonts.font500,
       marginTop:scale(5),
       marginRight:scale(5)
     },

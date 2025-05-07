@@ -207,10 +207,7 @@ const BudgetTrendChart: React.FC = () => {
             </View>
 
             <View style={{alignItems:"flex-end",flexDirection:"row"}}>
-                {isExpenseChartLoading ? (
-                        <DropdownSkeleton /> 
-                    )
-                    : 
+                {isExpenseChartLoading ? (<DropdownSkeleton />) : 
                     <>
                         { buttons.map(button=>
                             <Button label={button.label} {...button} />

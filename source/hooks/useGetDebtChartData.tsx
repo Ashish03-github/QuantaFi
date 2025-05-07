@@ -6,7 +6,7 @@ import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetDebtChartData = () => {
-  const [debtChartData, setDebtChartData] = React.useState<DebtProgressDataset>();
+  const [debtChartData, setDebtChartData] = React.useState<DebtProgressResponse>();
   const [labels, setLabels] = useState<string[]>()
   const {loading:isDebtChartDataLoading , makeApiCall} = useApi({
     url: '/auth/debts/progress',
@@ -18,17 +18,15 @@ const useGetDebtChartData = () => {
     const {response, error} = await makeApiCall<DebtProgressDataset,DebtProgressResponse>();
 
     if (response?.success) {
-      setLabels(response.labels)
+      setLabels(response.xAxisData)
       setDebtChartData(response);
     }
 
     if (!response?.success && response?.message) {
-      showToast('error', response.message);
       setLabels(undefined)
       setDebtChartData(undefined);
     }
     if (error) {
-      showToast('error', error.message);
       setLabels(undefined)
       setDebtChartData(undefined);
     }

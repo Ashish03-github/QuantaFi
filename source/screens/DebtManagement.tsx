@@ -1,5 +1,5 @@
 import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
-import React, { useState} from 'react';
+import React, { useCallback, useState} from 'react';
 import { useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 
@@ -9,7 +9,8 @@ import {
   useGetActiveDebt,
   useGetDebtComparision,
   useGetPaymentSchedule,
-  useTheme, 
+  useTheme,
+  useUpdateDebtPaymentStatus, 
 } from '../hooks';
 import { SCREEN_HEIGHT } from '../theme/layout';
 import useDebtStyle from '../components/pages/Debt/useDebtStyle';
@@ -20,6 +21,8 @@ import {
   PaymentSchedule, 
 } from '../components/pages/Debt';
 import DebtChart from '../components/pages/Debt/DebtChart';
+import { IBills } from '../hooks/index.type';
+import useGetDebtChartData from '../hooks/useGetDebtChartData';
 
 export interface IfilterState {
   startDate: string;
@@ -38,20 +41,69 @@ export interface LoaderProps{
 }
 
 const DebtManagement = () => {
-  // ============================== Logics Section =============================
-  const navigation = useNavigation<DrawerNavigation>();
-  const {Colors,Fonts} = useTheme();
+
+
+  // Logics Section
   const {styles} = useDebtStyle();
-  const [selectedTab, setSelectedTab] = useState<
-    'snowballMethod' | 'avalancheMethod'
-  >('snowballMethod');
+  const {Colors,Fonts} = useTheme();
+  const navigation = useNavigation<DrawerNavigation>();
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [selectedTab, setSelectedTab] = useState<'snowballMethod' | 'avalancheMethod'>('snowballMethod');
 
 
   // hooks
-  const { isActiveDebtLoading } = useGetActiveDebt()
-  const { isDebtComparisionLoading, comparisonData } = useGetDebtComparision()
-  console.log("Comparision =>",comparisonData)
-  const { isPaymentScheduleLoading } = useGetPaymentSchedule()
+  // const { isActiveDebtLoading } = useGetActiveDebt()
+  const { updatePaymentStatusLoading } = useUpdateDebtPaymentStatus()
+  const { isDebtChartDataLoading, getDebtChartData } = useGetDebtChartData()
+  const { isPaymentScheduleLoading, getPaymentSchedule } = useGetPaymentSchedule()
+  const { isDebtComparisionLoading, getDebtComparision } = useGetDebtComparision()
+  const { activeDebt, isActiveDebtLoading, getActiveDebts } = useGetActiveDebt();
+
+  const [selectedBill, setSelectedBill] = useState<IBills | null>(null);
+  const { updateDebtPaymentStatus } = useUpdateDebtPaymentStatus(selectedBill?._id);
+
+
+  // useFocusEffect(()=>{
+  //     getDebtComparision(),
+  //     getDebtChartData(),
+  //     getActiveDebts(),
+  //     getPaymentSchedule()
+  // })
+
+  React.useEffect(() => {
+    if (selectedBill?._id) {
+      const updateAndRefresh = async () => {
+        const payload = {
+          ...selectedBill,
+          status: 'Paid',
+          type: 'email',
+        };
+        await updateDebtPaymentStatus(payload);
+        setSelectedBill(null);
+        await getActiveDebts();
+        // await getDebtChartData()
+        // await getDebtComparision()
+      };
+
+      updateAndRefresh();
+    }
+  }, [selectedBill]);
+
+  const loadingStatus = React.useMemo(() => {
+    setIsLoading (
+      isActiveDebtLoading ||
+      isPaymentScheduleLoading ||
+      isDebtComparisionLoading || 
+      updatePaymentStatusLoading || 
+      isDebtChartDataLoading
+    );
+  }, [
+      isActiveDebtLoading,
+      isPaymentScheduleLoading,
+      isDebtComparisionLoading,
+      updatePaymentStatusLoading,
+      isDebtChartDataLoading
+  ]);
 
   const [filterDates, setfilterDates] = React.useState<{
     startDate: string;
@@ -195,11 +247,7 @@ const DebtManagement = () => {
       >
 
         <LoadingOrContent 
-          loading={ 
-            isActiveDebtLoading || 
-            isDebtComparisionLoading  ||
-            isPaymentScheduleLoading
-          } 
+          loading={isLoading} 
           skeletonStyle={styles.addDebtButtonSkeleton}>
           <Button
             onPress={() => navigation.navigate('AddDebt',{id:undefined})}
@@ -212,11 +260,7 @@ const DebtManagement = () => {
 
         {/* tabs */}
         <LoadingOrContent 
-          loading={  
-            isActiveDebtLoading || 
-            isDebtComparisionLoading  ||
-            isPaymentScheduleLoading 
-          } 
+          loading={isLoading}
           skeletonStyle={styles.tabContainerSkeleton}>
             <View style={styles.tabContainer}>
               {buttons.map(button => (
@@ -225,13 +269,21 @@ const DebtManagement = () => {
             </View>
         </LoadingOrContent>
 
-        <DebtSummary activeTab={selectedTab} />
+        <DebtSummary loading={isLoading} activeTab={selectedTab} />
 
-        <ActiveDebts />
+        <ActiveDebts 
+          loading={isLoading} 
+          activeDebt={activeDebt} 
+          onMarkPaid={(bill) => {
+            setSelectedBill(bill)
+            getActiveDebts()
+          }} 
+        />
 
-        <PaymentSchedule />
+        <PaymentSchedule loading={isLoading} />
 
         <DebtChart
+          loading={isLoading}
           filterDates={filterDates}
           setfilterDates={setfilterDates}
           handleCustomFilter={() => setCurrentBottomSheet('calendar')}

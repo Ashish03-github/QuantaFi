@@ -89,10 +89,9 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
                   let color = colors[0]
                   if (item.totalSpent > item.budgeted) {
                     color = colors[1]
-                  } else if (item.totalSpent === item.budgeted) {
-                    color = colors[2]
+                  } else if (item.totalSpent <= item.budgeted) {
+                    color = colors[0]
                   }
-
                   return color
                 };
 
