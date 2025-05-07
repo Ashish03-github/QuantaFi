@@ -179,6 +179,28 @@ export interface ISaveExpensesReq {
   date: string;
 }
 
+export interface HExpense {
+  _id: string;
+  userId: string;
+  amount: number;
+  category: string;
+  date: string;
+  isCustomCategory: boolean;
+  source: string;
+  linkedId?: string; // Optional since "Groceries" doesn't have it
+  __v: number;
+  monthYear: string;
+}
+
+export interface IFilteredExpensesResponse {
+  success: boolean;
+  message: string;
+  startDate: string;
+  endDate: string;
+  totalExpenses: number;
+  expenses: HExpense[];
+}
+
 // const data = {
 //   success: true,
 //   message: 'Expenses vs Budget data retrieved successfully.',

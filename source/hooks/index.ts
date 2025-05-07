@@ -29,6 +29,7 @@ export {default as useRegisterAccount} from './useRegisterAccount';
 export {default as useGetNotifications} from './useGetNotifications';
 export {default as useGetBudgetSummary} from './useGetBudgetSummary';
 export {default as useGetExpensesChart} from './useGetExpensesChart';
+export {default as useGetExpenseHistory} from './useGetExpenseHistory';
 export {default as useBudgetSummaryTable} from './useBudgetSummaryTable';
 export {default as useGetPaymentSchedule} from './useGetPaymentSchedule';
 export {default as useGetDebtComparision} from './useGetDebtComparision';

@@ -4,18 +4,21 @@ import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {getMonthIndex, getMonthName} from '../utils/datetime';
 import {
+  useBudgetSummaryTable,
   useGetCategory,
+  useGetExpenseHistory,
   useGetExpenses,
   useGetExpensesCategories,
   useGetExpensesChart,
   useSaveExpense,
   useTheme,
 } from '../hooks';
-import {useBudgetStyles} from '../components/pages/BudgetTracking';
+import {BudgetTable, useBudgetStyles} from '../components/pages/BudgetTracking';
 import {
   AddEditExpense,
   ExpenseChart,
   ExpensesData,
+  ExpenseTable,
 } from '../components/pages/Expenses';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
@@ -52,6 +55,10 @@ const ExpensesScreen = () => {
     endDate: string;
   }>({startDate: '', endDate: ''});
 
+  const [selectedCategory, setSelectedCategory] = React.useState<string>('All');
+  const [selectedRange, setSelectedRange] = React.useState<string>('6months');
+
+  // hook
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, getChartData, chartData} =
@@ -66,6 +73,29 @@ const ExpensesScreen = () => {
     month: currentMonth,
     year: currentYear,
   });
+
+
+  const getDateRange = (range: string) => {
+    const endDate = new Date();
+    const startDate = new Date();
+  
+    if (range === '30days') {
+      startDate.setDate(endDate.getDate() - 30);
+    } else if (range === '6months') {
+      startDate.setMonth(endDate.getMonth() - 6);
+    } else if (range === '1year') {
+      startDate.setFullYear(endDate.getFullYear() - 1);
+    }
+  
+    return {
+      startDate: startDate.toISOString().split('T')[0],
+      endDate: endDate.toISOString().split('T')[0],
+    };
+  };
+  const { startDate, endDate } = getDateRange(selectedRange);
+  const { getExpensesHistoryLoading, summaryTableDataFormatted } =
+  useGetExpenseHistory(
+  selectedCategory === 'All' ? '' : selectedCategory,startDate,endDate);
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
@@ -123,7 +153,7 @@ const ExpensesScreen = () => {
       onPress: () => setCurrentExpenseType('yearly'),
     },
   ];
-
+  
   const handleCloseBottomSheet = () => {
     setShowExpenseBottomSheet(false);
     setCurrentExpenseItem({category: '', expense: ''});
@@ -223,6 +253,16 @@ const ExpensesScreen = () => {
           chartData={chartData}
           setfilterDates={setfilterDates}
           getChartDataLoading={getChartDataLoading}
+        />
+
+        <ExpenseTable
+          selectedRange={selectedRange}
+          selectedCategory={selectedCategory}
+          setSelectedRange={setSelectedRange}
+          expenseCategories={expenseCategories}
+          setSelectedCategory={setSelectedCategory}
+          getSummaryTableLoading={getExpensesHistoryLoading}
+          summaryTableDataFormatted={summaryTableDataFormatted}
         />
       </ScrollView>
     </Content>

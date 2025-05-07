@@ -1,0 +1,93 @@
+import {View, Text} from 'react-native';
+import React from 'react';
+import {useTheme} from '../../../hooks';
+import { useBudgetStyles } from '../BudgetTracking';
+import {CustomizableSkeleton, Dropdown, DropdownSkeleton, SimpleButton, Table} from '../../common';
+
+interface BudgetTableProps {
+  expenseCategories: string[];
+  getSummaryTableLoading?: boolean;
+  summaryTableDataFormatted: (string | number)[][];
+  selectedCategory: string;
+  setSelectedCategory: (value: string) => void;
+  selectedRange: string;
+  setSelectedRange: (value: string) => void;
+}
+const ExpenseTable: React.FC<BudgetTableProps> = ({
+  expenseCategories,
+  getSummaryTableLoading,
+  summaryTableDataFormatted,
+  selectedCategory,
+  setSelectedCategory,
+  selectedRange,
+  setSelectedRange,
+}) => {
+  const {Colors, Layout, Fonts} = useTheme();
+  const {styles} = useBudgetStyles();
+
+  const formattedCategories = React.useMemo(() => {
+    let tempCategories = expenseCategories.map(cat => ({
+      label: cat,
+      value: cat,
+    }));
+    
+    return [ { label: "All", value: "all"}, ...tempCategories ]
+  }, [expenseCategories]);
+
+  const activeCategories = [
+    {label: 'Last 30 days', value: '30days'},
+    {label: 'Last 6 months', value: '6months'},
+    {label: 'Last 1 year', value: '1year'},
+  ];
+
+  return (
+    <View>
+      <View style={[Layout.row, Layout.scrollSpaceBetween, Layout.alignItemsCenter]}>
+        <Text style={styles.heading}>Expense history</Text>
+        {getSummaryTableLoading ? (
+          <>
+            <CustomizableSkeleton card={1} cardWidth={60} cardHeight={25} />
+            <CustomizableSkeleton card={1} cardWidth={120}  cardHeight={25}  />
+          </>
+        ) : (
+          <>
+            <Dropdown
+              data={formattedCategories}
+              value={selectedCategory}
+              placeholder={selectedCategory}
+              dropdownPosition="top"
+              selectedTextStyle={{...Fonts.sz11}}
+              placeholderTextStyle={{...Fonts.sz11,}}
+              onChange={item => setSelectedCategory(item.value)}
+              dropDownStyle={{width: Layout.screenWidth.width / 4}}
+              containerStyle={{width: Layout.screenWidth.width / 5}}
+              style={{paddingVertical: 4,paddingHorizontal:10}}
+            />
+          
+          <Dropdown
+            data={activeCategories}
+            dropdownPosition="top"
+            value={selectedRange}
+            placeholder="Select Category"
+            onChange={item => setSelectedRange(item.value)}
+            containerStyle={{width: Layout.screenWidth.width / 3.2}}
+            dropDownStyle={{width: Layout.screenWidth.width / 3.5}}
+            selectedTextStyle={{...Fonts.sz11}}
+            placeholderTextStyle={{...Fonts.sz11}}
+            style={{paddingVertical: 4,paddingHorizontal:10}}
+          />
+          </>
+        )}
+
+      </View>
+
+      <Table
+        loading={getSummaryTableLoading}
+        tableHead={['Date', 'Category', 'Amount']}
+        tableBody={summaryTableDataFormatted}
+        containerStyle={styles.tavleContainer}></Table>
+    </View>
+  );
+};
+
+export default ExpenseTable;
