@@ -16,13 +16,14 @@ const ActualVsProjectedExpenses = () => {
   React.useState<{ label:string, value:string}[]>([])
   
   const [currentCategory, setCurrentCategory] = 
-  React.useState<string>('Transportation');
+  React.useState<string>('transportation');
   
     const { Layout,Colors } = useTheme()
     const {styles} = useReportingStyle()
     const { expenseCategories } = useGetExpensesCategories()
-    const { actualVsProjectedExpenseChartLoading, getActualVsProjectedExpenseChartData } = 
+    const { actualVsProjectedExpenseChartLoading, actualVsProjectedExpenseChartData, getActualVsProjectedExpenseChartData } = 
       useGetActualVsProjectedChartData(currentCategory)
+    console.log("Bar cart ==>",actualVsProjectedExpenseChartData);
 
     React.useEffect(()=>{
       let dropdwonData = expenseCategories.map(category => {
