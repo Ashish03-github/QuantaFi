@@ -36,9 +36,9 @@ import {useRefreshToken} from '../hooks';
 import {RootState} from '../redux/store';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
-import { IBills} from '../hooks/index.type';
+import {IBills} from '../hooks/index.type';
 import Savings from '../screens/Savings';
-import { GoalDetails } from '../components/pages/Savings';
+import {GoalDetails} from '../components/pages/Savings';
 import AddDebt from '../components/pages/Debt/AddDebt';
 import NotificationScreen from '../screens/NotificationScreen';
 import HomeStack from './stacks/HomeStack';
@@ -51,6 +51,8 @@ import BudgetStack from './stacks/BudgetStack';
 import ExpensesStack from './stacks/ExpensesStack';
 import ReportingStack from './stacks/ReportingStack';
 import NotificationStack from './stacks/NotificationStack';
+
+import BootSplash from 'react-native-bootsplash';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -66,15 +68,15 @@ export type RootDrawerParamList = {
   Budget: undefined;
   Expenses: undefined;
   Debt?: undefined;
-  AddDebt:{ id?: string };
+  AddDebt: {id?: string};
   Notifications?: undefined;
   MyProfile?: undefined;
   Bills?: undefined;
   AddBill: {data?: IBills};
-  Savings:undefined;
-  GoalDetails:{ id?: string };
-  Reporting:undefined
-  Notification:undefined
+  Savings: undefined;
+  GoalDetails: {id?: string};
+  Reporting: undefined;
+  Notification: undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -125,7 +127,6 @@ function Root() {
       <Drawer.Screen name="Expenses" component={ExpensesStack} />
       <Drawer.Screen name="Reporting" component={ReportingStack} />
       <Drawer.Screen name="Notifications" component={NotificationStack} />
-
     </Drawer.Navigator>
   );
 }
@@ -191,7 +192,7 @@ function RootStack() {
 
 export default function App() {
   return (
-    <NavigationContainer>
+    <NavigationContainer onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
     </NavigationContainer>
   );
