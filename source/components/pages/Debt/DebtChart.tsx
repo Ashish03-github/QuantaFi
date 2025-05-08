@@ -1,21 +1,25 @@
 import {View, Text, processColor} from 'react-native';
 import React, {useCallback} from 'react';
-import { useBudgetStyles } from '../BudgetTracking';
+import {useBudgetStyles} from '../BudgetTracking';
 import {
   LineDataset,
   LineDatasetConfig,
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetActiveDebt, useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {
+  useGetActiveDebt,
+  useGetExpensesAgainstBudget,
+  useTheme,
+} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
-import { scale } from '../../../theme/scale';
+import {scale} from '../../../theme/scale';
 import useGetDebtChartData from '../../../hooks/useGetDebtChartData';
 
 interface BudgetChartProps {
-  loading:boolean,
+  loading: boolean;
   filterDates: {
     startDate: string;
     endDate: string;
@@ -44,8 +48,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, chartData} =
     useGetExpensesAgainstBudget(filterDates);
-  const { getActiveDebts, activeDebt } = useGetActiveDebt()  
-  const { debtChartData,labels } = useGetDebtChartData()
+  const {getActiveDebts, activeDebt} = useGetActiveDebt();
+  const {debtChartData, labels} = useGetDebtChartData();
 
   const activeCategories = [
     {label: 'Last 30 days', value: '30days'},
@@ -69,12 +73,11 @@ const DebtChart: React.FC<BudgetChartProps> = ({
     valueTextSize: 15,
   };
 
+  React.useEffect(() => {
+    getActiveDebts();
+  }, [loading]);
 
-  React.useEffect(()=>{
-      getActiveDebts()
-  },[loading])
-
-  React.useEffect(() => {    
+  React.useEffect(() => {
     if (debtChartData) {
       const datasets: LineDataset[] = [];
       debtChartData.datasets.forEach(dataset => {
@@ -88,6 +91,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
         };
         datasets.push(data);
       });
+      console.log(datasets);
 
       setChartDatasets(datasets);
     }
@@ -165,14 +169,16 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   );
 
   return (
-
     <>
-    
-    {!getChartDataLoading && chartDatasets.length > 0 && activeDebt.length > 0 ? 
+      {!getChartDataLoading &&
+      chartDatasets.length > 0 &&
+      activeDebt.length > 0 ? (
         <View style={styles.chartContainer}>
           <View style={styles.dropdown}>
             <View>
-              <Text style={[styles.heading,{fontSize:scale(12)}]}>Overall progress towards {"\n"} becoming debt-free</Text>
+              <Text style={[styles.heading, {fontSize: scale(12)}]}>
+                Overall progress towards {'\n'} becoming debt-free
+              </Text>
             </View>
 
             <View>
@@ -204,7 +210,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
               style={{height: SCREEN_HEIGHT / 4}}
             />
           ) : null}
-        </View> : null }
+        </View>
+      ) : null}
     </>
   );
 };
