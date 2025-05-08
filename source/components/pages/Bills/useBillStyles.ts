@@ -136,6 +136,10 @@ const stylesFn = (
       marginTop: 0,
       right: 0,
     },
+    dropdownStyle:{
+      width: scale(140),
+      left:"60%"
+    },
     categoryContainer: {
       flex: 0.47,
       height: 40,
@@ -146,7 +150,7 @@ const stylesFn = (
     billItemContainer: {
       width: '100%',
       marginTop: scale(10),
-      height: scale(118),
+      height: scale(125),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
       paddingHorizontal: scale(16),
@@ -172,9 +176,9 @@ const stylesFn = (
       marginHorizontal: scale(3),
     },
     billTypeText: {
-      color: Colors.white,
-      fontSize: scale(8),
+      ...Fonts.sz10,
       ...Fonts.font500,
+      color: Colors.white,
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
       paddingVertical: scale(2),
@@ -184,15 +188,16 @@ const stylesFn = (
     billDetailsTextContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
-      height: scale(28),
+      height: scale(32),
     },
     billDetailsText: {
+      ...Fonts.sz11,
       ...Fonts.font500Italic,
-      ...Fonts.extraSmallFontSize,
       color: Colors.mediumGrey,
     },
     billPriceContainer: {
       flexDirection: 'row',
+      marginTop:scale(5)
     },
     priceAndDueDateContainer: {
       flex: 0.5,
@@ -205,7 +210,7 @@ const stylesFn = (
       color: 'white',
     },
     dateText: {
-      ...Fonts.sz8,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
     },
@@ -213,17 +218,18 @@ const stylesFn = (
       flex: 0.5,
       ...Layout.row,
       ...Layout.center,
-      ...Layout.justifyContentEvenly,
+      ...Layout.justifyContentEnd,
     },
     editIconButton: {
-      height: scale(20),
-      paddingHorizontal: scale(12),
       ...Layout.center,
+      paddingVertical:scale(4),
       borderRadius: scale(20),
+      marginHorizontal:scale(5),
+      paddingHorizontal: scale(12),
       backgroundColor: Colors.primaryColor,
     },
     markAsPaidText: {
-      ...Fonts.extraSmallFontSize,
+      ...Fonts.sz10,
       ...Fonts.font500,
     },
     sortingDropdwonContainer:{

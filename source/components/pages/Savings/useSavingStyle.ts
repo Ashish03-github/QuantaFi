@@ -24,12 +24,10 @@ const styleFn = (
     Layout:ThemeLayout
 ) => StyleSheet.create({
     container:{
-        width:SCREEN_WIDTH - scale(40),
-        // height: SCREEN_HEIGHT - scale(120),
+        width:SCREEN_WIDTH - scale(40)
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,
-        height:scale(404),
         borderRadius:scale(20),
         backgroundColor:Colors.black,
         paddingVertical:scale(16),
@@ -173,14 +171,20 @@ const styleFn = (
         width:"40%",
     },
     categoryDropdownContainer: {
-        width: scale(130),
-        height: scale(33),
+        width: scale(170),
+        height: scale(35),
         ...Layout.alignItemSelfCenter,
-        paddingVertical:scale(5)
+        paddingVertical:scale(6)
+    },
+    monthDropdwonContainer:{
+        width: scale(140),
+        height: scale(35),
+        ...Layout.alignItemSelfCenter,
+        paddingVertical:scale(6)
     },
     yearDropdownContainer:{
         width: scale(100),
-        height: scale(33),
+        height: scale(35),
         ...Layout.alignItemSelfCenter,
         paddingVertical:scale(5)
     },
@@ -243,13 +247,12 @@ const styleFn = (
         backgroundColor:Colors.lightRed,
     },
     cancelDeleteText:{
-        ...Fonts.sz16,
+        ...Fonts.sz14,
         ...Fonts.font600,
         color:Colors.white,
     },
     goalHistoryContainer:{
-        width:SCREEN_WIDTH - scale(60),
-        height:scale(275),
+        width:SCREEN_WIDTH - scale(40),
         ...Layout.alignItemSelfCenter
     },
     history_dropdownContainer:{
@@ -298,7 +301,7 @@ const styleFn = (
         color:Colors.white
     },
     itemHistoryAmountText:{
-        ...Fonts.sz16,
+        ...Fonts.sz14,
         ...Fonts.font600,
         color:Colors.white
     },

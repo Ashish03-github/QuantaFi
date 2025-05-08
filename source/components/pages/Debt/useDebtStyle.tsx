@@ -102,20 +102,19 @@ const stylesFn = (
     estimatedTimeText:{
       ...Fonts.sz11,
       ...Fonts.font500,
-      color: Colors['#BBBBBB'],
+      color:Colors.white,
       marginTop:scale(6),
       ...Fonts.font500Italic
     },
     estimatedTimeTextSkeleton:{
       width:scale(300),
       height:scale(16),
-      marginTop:scale(12)
+      marginTop:scale(12),
     },
     savedInterestText:{
       ...Fonts.sz11,
       ...Fonts.font500Italic,
-      color: Colors['#BBBBBB'],
-      marginTop:scale(6)
+      color:Colors.white,
     },
     savedInterestTextSkeleton:{
       width:scale(250),

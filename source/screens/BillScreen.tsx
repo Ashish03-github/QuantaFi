@@ -241,9 +241,11 @@ const BillScreen = () => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom:scale(70)}}
+        contentContainerStyle={{paddingBottom:scale(60)}}
         renderItem={({item})=>(
-          <BillCard item={item}
+          <BillCard 
+            item={item}
+            selectedTab={selectedTab}
             onEditPress={() => navigateToUpdateBills(item)}
             onMarkPaidPress={() => setSelectedBill(item)}
           />

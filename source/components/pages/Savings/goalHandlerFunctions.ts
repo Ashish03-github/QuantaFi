@@ -2,11 +2,39 @@ import { useState, useCallback } from 'react';
 import { validateSaveGoalsDetails } from '../../../utils/validations';
 import useSaveGoals from '../../../hooks/useSaveGoals';
 import useDeleteGoal from '../../../hooks/useDeleteGoal';
-import { initialGoalState } from '../../../zustang/store/goalStore';
+// import { initialGoalState } from '../../../zustang/store/goalStore';
 import useGoalsStore from '../../../zustang/store/goalStore';
+import { IActiveGoals } from '../../../hooks/index.type';
+
+
+
 
 export const goalHandlerFunctions = () => {
-  const [state, setState] = useState(initialGoalState);
+
+  const initialGoalState: IActiveGoals = {
+    values: {
+      _id: '',
+      name: '',
+      category: '',
+      percentage:'',
+      targetYear:'',
+      targetAmount: '',
+      targetMonth: '',
+      currentAmount:'',
+    },
+    errors: {
+      _id: '',
+      name: '',
+      category: '',
+      percentage:'',
+      targetYear:'',
+      targetAmount: '',
+      targetMonth: '',
+      currentAmount:'',
+    }
+  };
+
+  const [state, setState] = useState<IActiveGoals>(initialGoalState);
   const [loading, setLoading] = useState(false);
   const { saveGoals } = useSaveGoals(state?.values?._id);
   const { deleteGoal } = useDeleteGoal();
@@ -56,6 +84,10 @@ export const goalHandlerFunctions = () => {
     }
   }, [selectedGoals]);
 
+  // const handleAddNewGoal = () => {
+  //   setState(initialGoalState);
+  // };
+
   return {
     state,
     setState,
@@ -63,5 +95,6 @@ export const goalHandlerFunctions = () => {
     handleSave,
     handleEdit,
     handleDelete,
+    // handleAddNewGoal
   };
 };
