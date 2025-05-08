@@ -15,12 +15,12 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Dollar from '../../../assets/icons/Dollar';
-import { scale } from '../../theme/scale';
+import {scale} from '../../theme/scale';
 import Info from '../../../assets/icons/Info';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
-  isInfoIconVisible?:boolean,
+  isInfoIconVisible?: boolean;
   icon?: string | JSX.Element;
   error?: string;
   style?: StyleProp<TextStyle>;
@@ -37,15 +37,15 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
   );
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout),
-    [Colors, Fonts, Layout],
+    () => stylesFn(Colors, Fonts, Layout, props.showPercentageIcon),
+    [Colors, Fonts, Layout, props.showPercentageIcon],
   );
   const primaryColor = props.error ? Colors.lightRed : Colors.primaryColor;
   const whiteColor = props.error ? Colors.lightRed : Colors.white;
 
   return (
     <View style={[props.containerStyle]}>
-      <View style={[styles.container,props.subContainerStyle]}>
+      <View style={[styles.container, props.subContainerStyle]}>
         <View
           style={{
             width: editable
@@ -56,19 +56,21 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               ? '70%'
               : '80%',
           }}>
-          {!props.isInfoIconVisible? (
-            <Text style={[styles.label, {color: primaryColor}, props.labelStyle]}>
+          {!props.isInfoIconVisible ? (
+            <Text
+              style={[styles.label, {color: primaryColor}, props.labelStyle]}>
               {props.label}
             </Text>
           ) : (
-            <Text style={[styles.label, {color: primaryColor}, props.labelStyle]}>
-              {props.label} {" "} <Info />
+            <Text
+              style={[styles.label, {color: primaryColor}, props.labelStyle]}>
+              {props.label} <Info />
             </Text>
           )}
-          <View style={{flexDirection:"row"}}>
-            {
-              props.showCurrencyIcon && <Text style={styles.dollarTextStyle}>$</Text>
-            }
+          <View style={{flexDirection: 'row'}}>
+            {props.showCurrencyIcon && (
+              <Text style={styles.dollarTextStyle}>$</Text>
+            )}
             <TextInput
               {...props}
               editable={editable}
@@ -76,9 +78,11 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               style={[styles.textInput, props.style, {color: whiteColor}]}
               placeholderTextColor={Colors.lightGrey}
             />
-            {
-              props.showPercentageIcon && props.value?.length > 0 && <Text style={styles.percentageIcon}>%</Text>
-            }
+            {props.showPercentageIcon &&
+              props.value &&
+              props.value.length > 0 && (
+                <Text style={styles.percentageIcon}>%</Text>
+              )}
           </View>
         </View>
         <View style={[Layout.row, Layout.alignItemsCenter]}>
@@ -130,6 +134,7 @@ const stylesFn = (
   Colors: ThemeColors,
   Fonts: ThemeFonts,
   Layout: ThemeLayout,
+  showPercentageIcon?: boolean,
 ) =>
   StyleSheet.create({
     container: {
@@ -143,19 +148,19 @@ const stylesFn = (
       paddingHorizontal: 20,
       borderRadius: 20,
     },
-    dollarTextStyle:{
+    dollarTextStyle: {
       ...Fonts.mediumFontSize,
-      color:Colors.grey,
+      color: Colors.grey,
       ...Fonts.font800,
-      marginTop:scale(5),
-      marginRight:scale(5)
+      marginTop: scale(5),
+      marginRight: scale(5),
     },
-    percentageIcon:{
+    percentageIcon: {
       ...Fonts.mediumFontSize,
-      color:Colors.white,
+      color: Colors.white,
       ...Fonts.font500,
-      marginTop:scale(5),
-      marginRight:scale(5)
+      marginTop: scale(5),
+      marginRight: scale(5),
     },
     label: {
       ...Fonts.font600,
@@ -166,6 +171,7 @@ const stylesFn = (
       ...Fonts.mediumFontSize,
       marginTop: -5,
       paddingLeft: -10,
+      width: showPercentageIcon ? 'auto' : '100%',
     },
     errorText: {
       ...Fonts.font500,

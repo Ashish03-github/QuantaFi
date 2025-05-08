@@ -1,15 +1,14 @@
 import React from 'react';
-import { Logoutsheet, Deletesheet, UpdateUserInfo } from './index';
+import {Logoutsheet, Deletesheet, UpdateUserInfo} from './index';
 import SingleDatePicker from '../../common/SingleDatePicker';
-import { scale } from '../../../theme/scale';
-import { BottomSheetType } from '../../../screens/MyProfile';
+import {scale} from '../../../theme/scale';
+import {BottomSheetType, IState} from '../../../screens/MyProfile';
 
 interface Props {
   currentBottomSheet: string;
-  state: any;
-  setState: any;
-  initialState: any;
-  setIsFormValid: React.Dispatch<React.SetStateAction<boolean>>;
+  state: IState;
+  setState: React.Dispatch<React.SetStateAction<IState>>;
+  initialState: IState;
   setCurrentBottomSheet: React.Dispatch<React.SetStateAction<BottomSheetType>>;
   handleSubmitProfileDetails: () => void;
   handleDeleteAccountPress: () => void;
@@ -20,7 +19,6 @@ const ProfileCombinedSheet = ({
   state,
   setState,
   initialState,
-  setIsFormValid,
   setCurrentBottomSheet,
   handleSubmitProfileDetails,
   handleDeleteAccountPress,
@@ -34,13 +32,14 @@ const ProfileCombinedSheet = ({
             state={state}
             setState={setState}
             initialState={initialState}
-            setIsFormValid={setIsFormValid}
             setCurrentBottomSheet={setCurrentBottomSheet}
             handleSubmitProfileDetails={handleSubmitProfileDetails}
           />
         ),
         contentHeight:
-          state.fname.error || state.lname.error || state.dob.error ? 550 : 450,
+          state.fname.error || state.lname.error || state.phone.error
+            ? 550
+            : 450,
       };
     case 'delete':
       return {
@@ -50,7 +49,6 @@ const ProfileCombinedSheet = ({
             setState={setState}
             initialState={initialState}
             onPress={handleDeleteAccountPress}
-            setIsFormValid={setIsFormValid}
             setCurrentBottomSheet={setCurrentBottomSheet}
           />
         ),
@@ -63,7 +61,6 @@ const ProfileCombinedSheet = ({
           <Logoutsheet
             setState={setState}
             initialState={initialState}
-            setIsFormValid={setIsFormValid}
             setCurrentBottomSheet={setCurrentBottomSheet}
           />
         ),
@@ -78,9 +75,9 @@ const ProfileCombinedSheet = ({
             maxDate={Date.now()}
             allowRangeSelection={false}
             handleSubmit={date => {
-              setState((prev:any) => ({
+              setState((prev: any) => ({
                 ...prev,
-                dob: { value: date, error: '' },
+                dob: {value: date, error: ''},
               }));
               setCurrentBottomSheet('edit');
             }}
@@ -89,7 +86,7 @@ const ProfileCombinedSheet = ({
         contentHeight: 500,
       };
     default:
-      return { text: '', content: <></>, contentHeight: 0 };
+      return {text: '', content: <></>, contentHeight: 0};
   }
 };
 

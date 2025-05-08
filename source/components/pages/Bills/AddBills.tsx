@@ -10,9 +10,9 @@ import DropdownComponent from '../../common/Dropdown';
 import Payment from '../../../../assets/icons/Payment';
 import useSaveBills from '../../../hooks/useSaveBills';
 import {useGetCategory, useTheme} from '../../../hooks';
-import { DrawerNavigation } from '../../../navigation';
+import {DrawerNavigation} from '../../../navigation';
 import {validateForm} from '../../../utils/validations';
-import { Button, Content, InputBox } from '../../common';
+import {Button, Content, InputBox} from '../../common';
 import Calander from '../../../../assets/icons/Calander';
 import Material from '../../../../assets/icons/Material';
 import BillCheck from '../../../../assets/icons/BillCheck';
@@ -22,8 +22,13 @@ import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
 import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
 import NotificationPreferencesSection from './NotificationPreferencesSection';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
-import { formatCurrency } from '../../../utils/formattedText';
+import {
+  RouteProp,
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import {formatCurrency} from '../../../utils/formattedText';
 
 export type BillCategories = {
   label: string;
@@ -45,10 +50,18 @@ const AddBills = () => {
 
   const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
 
-  const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
-  const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<PaymentCategories[]>([]);
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<'addEdit' | 'calendar' | ''>('');
-  const [billDuration, setBillDuration] = React.useState<"Monthly" | "Quaterly" | "Yearly" | "One-Time" | string>('');
+  const [dropDownCategories, setDropDownCategories] = useState<
+    BillCategories[]
+  >([]);
+  const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<
+    PaymentCategories[]
+  >([]);
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
+    'addEdit' | 'calendar' | ''
+  >('');
+  const [billDuration, setBillDuration] = React.useState<
+    'Monthly' | 'Quaterly' | 'Yearly' | 'One-Time' | string
+  >('');
 
   const initialState = {
     name: {value: '', error: ''},
@@ -62,13 +75,13 @@ const AddBills = () => {
     daysBefore: {value: '1', error: ''},
     timeOfDay: {value: '11:00 AM', error: ''},
     type: {value: 'email', error: ''},
-  }
+  };
 
   const [state, setState] = useState({
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
-    category: { value: 'Rent', error: ''},
+    category: {value: 'Rent', error: ''},
     paymentMethod: {value: '', error: ''},
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
@@ -78,20 +91,20 @@ const AddBills = () => {
     type: {value: 'email', error: ''},
   });
 
-  const { categories } = useGetCategory();
-  const { paymentCategories } = useGetPaymentCategories();
+  const {categories} = useGetCategory();
+  const {paymentCategories} = useGetPaymentCategories();
 
   // Edit Bills Details
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
 
-  const { saveBill } = useSaveBills(EditBillData?._id);
+  const {saveBill} = useSaveBills(EditBillData?._id);
 
   useFocusEffect(
-    useCallback(()=>{
-      setState(initialState)
-    },[EditBillData])
-  )
+    useCallback(() => {
+      setState(initialState);
+    }, [EditBillData]),
+  );
 
   React.useEffect(() => {
     if (EditBillData) {
@@ -143,7 +156,7 @@ const AddBills = () => {
   }, [paymentCategories]);
 
   const submitBill = async () => {
-    let { isValid, newState } = validateForm(state);
+    let {isValid, newState} = validateForm(state);
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
@@ -161,9 +174,9 @@ const AddBills = () => {
         type: state.type.value,
       };
       // // @ts-ignore
-      let { response } = await saveBill(data);
-      if(response?.success){
-        navigation.navigate("Bills")
+      let {response} = await saveBill(data);
+      if (response?.success) {
+        navigation.navigate('Bills');
       }
     }
   };
@@ -184,6 +197,8 @@ const AddBills = () => {
         returnValue.content = (
           <SingleDatePicker
             minDate={Date.now()}
+            initialDate={new Date(state.dueDate.value)}
+            selectedDayColor={Colors.primaryColor}
             allowRangeSelection={false}
             handleSubmit={date => {
               setState(preVal => ({
@@ -203,9 +218,11 @@ const AddBills = () => {
     return returnValue;
   };
 
-  const formateAmount = (value:string) =>{
+  const formateAmount = (value: string) => {
     const rawValue = value.replace(/\D/g, '');
-    const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
+    const formattedValue = rawValue
+      ? parseInt(rawValue, 10).toLocaleString('en-US')
+      : '';
     setState(prevVal => ({
       ...prevVal,
       amount: {
@@ -214,7 +231,7 @@ const AddBills = () => {
         numericValue: rawValue,
       },
     }));
-  }
+  };
 
   const navigation = useNavigation<DrawerNavigation>();
 
@@ -226,8 +243,9 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView contentContainerStyle={{height: SCREEN_HEIGHT + 120 }} showsVerticalScrollIndicator={false}>
-
+      <ScrollView
+        contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
+        showsVerticalScrollIndicator={false}>
         <InputBox
           label="Bill Name"
           value={state.name.value}
@@ -254,8 +272,12 @@ const AddBills = () => {
           style={{...Layout.fullWidth}}
           containerStyle={styles.containerStyle}
           onChangeText={value => formateAmount(value)}
-          subContainerStyle={ styles.subContainerStyle }
-          value={state.amount.value == "" ? state.amount.value : formatCurrency(state.amount.value, false)}
+          subContainerStyle={styles.subContainerStyle}
+          value={
+            state.amount.value == ''
+              ? state.amount.value
+              : formatCurrency(state.amount.value, false)
+          }
         />
 
         <DropdownComponent
@@ -273,7 +295,9 @@ const AddBills = () => {
           placeholderTextStyle={styles.placeholderTextStyle}
           dropDownStyle={[styles.dropdownItemContainerStyle]}
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
-          placeholder={ state.dueDate.value ? state.dueDate.value : 'Select due date' }
+          placeholder={
+            state.dueDate.value ? state.dueDate.value : 'Select due date'
+          }
           selectedTextStyle={
             state.dueDate.error
               ? {...styles.placeholderTextStyle, color: Colors.lightRed}
@@ -282,14 +306,14 @@ const AddBills = () => {
         />
 
         {/* Recurrence Section  */}
-        <RecurrenceSection  
+        <RecurrenceSection
           billDuration={state.recurrence.value}
-          setBillDuration={(value) =>
+          setBillDuration={value =>
             setState(prev => ({
               ...prev,
-              recurrence: { value: value, error: '' }
+              recurrence: {value: value, error: ''},
             }))
-          } 
+          }
         />
 
         <DropdownComponent
@@ -359,7 +383,6 @@ const AddBills = () => {
 
         <View style={styles.sepratorLineStyle} />
 
-
         {/* Notification Preference Section  */}
         <NotificationPreferencesSection
           state={state}
@@ -395,7 +418,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       borderWidth: 0,
       ...Layout.alignItemSelfCenter,
     },
-    dropdownContainer:{
+    dropdownContainer: {
       backgroundColor: Colors.backgroundColor2,
       height: SCREEN_HEIGHT * 0.08,
       width: Layout.screenWidth.width - 40,
@@ -406,7 +429,6 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     noteContainerStyle: {
       marginTop: 12,
       ...Layout.alignItemSelfCenter,
-      
     },
     noteSubContainerStyle: {
       ...Layout.alignItemsStart,
@@ -489,6 +511,6 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.sz20,
       ...Fonts.font700,
     },
-});
+  });
 
 export default AddBills;
