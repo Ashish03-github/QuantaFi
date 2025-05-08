@@ -1,38 +1,27 @@
 import {View, ScrollView, StyleSheet} from 'react-native';
 import React from 'react';
-import {
-  Button,
-  Content,
-  InputBox,
-} from '../../common';
+import {Button, Content, InputBox} from '../../common';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useGetCategory, useSaveDebt, useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import config, {DaysBeforeDueDate, generateTimeSlots } from '../Bills/config';
+import config, {DaysBeforeDueDate, generateTimeSlots} from '../Bills/config';
 import Calander from '../../../../assets/icons/Calander';
 import Dollar from '../../../../assets/icons/Dollar';
 import BillCheck from '../../../../assets/icons/BillCheck';
 import DropdownComponent from '../../common/Dropdown';
 import {scale} from '../../../theme/scale';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
-import {
-  RouteProp,
-  useNavigation,
-  useRoute,
-} from '@react-navigation/native';
+import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {validateAddDebtForm} from '../../../utils/validations';
 import SingleDatePicker from '../../common/SingleDatePicker';
-import {
-  DrawerNavigation,
-} from '../../../navigation';
+import {DrawerNavigation} from '../../../navigation';
 import NotificationPreferencesSection from '../Bills/NotificationPreferencesSection';
 import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
 import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
-import { formatCurrency } from '../../../utils/formattedText';
+import {formatCurrency} from '../../../utils/formattedText';
 
 const AddDebt = () => {
-
   const {Colors, Fonts, Layout} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
   const styles = React.useMemo(
@@ -49,7 +38,7 @@ const AddDebt = () => {
     daysBefore: {value: '1', error: ''},
     timeOfDay: {value: '11:00 AM', error: ''},
     type: {value: 'email', error: ''},
-  }
+  };
 
   const [state, setState] = React.useState(initialState);
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
@@ -57,37 +46,44 @@ const AddDebt = () => {
   >('');
 
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
-  const { id } = route.params || { id:"123456" };
+  const {id} = route.params || {id: '123456'};
 
   // hooks
-  const { saveDebt } = useSaveDebt(id)
-  const { debt, getDebtById } = useGetDebtDetailsById(id)
+  const {saveDebt} = useSaveDebt(id);
+  const {debt, getDebtById} = useGetDebtDetailsById(id);
 
-  React.useEffect(()=>{
-    if(id){
-      getDebtById()
+  React.useEffect(() => {
+    if (id) {
+      getDebtById();
     }
-  },[id])
+  }, [id]);
 
-  React.useEffect(()=>{
-    if(id){
+  React.useEffect(() => {
+    if (id && debt) {
       setState({
         name: {value: debt.name, error: ''},
-        initialAmount: {value: debt.initialAmount.toString(), error: '', numericValue: debt.initialAmount},
-        interestRate: {value:debt.interestRate.toString(),error: ''},
-        minimumPayment: {value: debt.minimumPayment.toFixed(1), error: '', numericValue: debt.minimumPayment},
+        initialAmount: {
+          value: debt.initialAmount.toString(),
+          error: '',
+          numericValue: debt.initialAmount,
+        },
+        interestRate: {value: debt.interestRate.toString(), error: ''},
+        minimumPayment: {
+          value: debt.minimumPayment.toFixed(1),
+          error: '',
+          numericValue: debt.minimumPayment,
+        },
         dueDate: {value: debt.dueDate, error: ''},
         daysBefore: {value: '1', error: ''},
         timeOfDay: {value: '11:00 AM', error: ''},
         type: {value: 'email', error: ''},
-      })
-    }
-  },[debt])
-
+      });
+    } else setState(initialState);
+  }, [debt, id]);
 
   // Logic
 
-  const formateAmount = (value:string, filed:string) =>{
+  const formateAmount = (value: string, filed: string) => {
     const rawValue = value.replace(/\D/g, '');
     // const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
     setState(prevVal => ({
@@ -98,7 +94,7 @@ const AddDebt = () => {
         numericValue: rawValue,
       },
     }));
-  }
+  };
 
   const submitDebtForm = async () => {
     let {isValid, newState} = validateAddDebtForm(state);
@@ -115,10 +111,10 @@ const AddDebt = () => {
         minimumPayment: state.minimumPayment.numericValue,
       };
 
-      let  { response }  = await saveDebt(data);
-      if(response?.success){
-        setState(initialState)
-        navigation.navigate("Debt")
+      let {response} = await saveDebt(data);
+      if (response?.success) {
+        setState(initialState);
+        navigation.navigate('Debt');
       }
     }
   };
@@ -167,133 +163,137 @@ const AddDebt = () => {
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{height:SCREEN_HEIGHT}}
-      >
+        contentContainerStyle={{height: SCREEN_HEIGHT}}>
+        <InputBox
+          label="Debt name"
+          value={state.name.value}
+          error={state.name.error}
+          style={{...Layout.fullWidth}}
+          placeholder={'Enter debt name'}
+          labelStyle={styles.inputLabelStyle}
+          containerStyle={styles.containerStyle}
+          subContainerStyle={styles.inputContainerStyle}
+          onChangeText={value => {
+            setState(prevVal => ({
+              ...prevVal,
+              name: {value, error: ''},
+            }));
+          }}
+          icon={<BillCheck />}
+        />
 
-          <InputBox
-            label="Debt name"
-            value={state.name.value}
-            error={state.name.error}
-            style={{...Layout.fullWidth}}
-            placeholder={"Enter debt name"}
-            labelStyle={styles.inputLabelStyle}
-            containerStyle={styles.containerStyle}
-            subContainerStyle={styles.inputContainerStyle}
-            onChangeText={value => {
-              setState(prevVal => ({
-                ...prevVal,
-                name: {value, error: ''},
-              }));
-            }}
-            icon={<BillCheck />}
-          />
+        <InputBox
+          icon={<Dollar />}
+          showCurrencyIcon={true}
+          keyboardType="number-pad"
+          label="Initial debt amount"
+          style={{...Layout.fullWidth}}
+          error={state.initialAmount.error}
+          labelStyle={styles.inputLabelStyle}
+          placeholder={'Enter initial amount'}
+          containerStyle={styles.containerStyle}
+          subContainerStyle={styles.inputContainerStyle}
+          onChangeText={value => formateAmount(value, 'initialAmount')}
+          value={
+            state.initialAmount.value == ''
+              ? state.initialAmount.value
+              : formatCurrency(state.initialAmount.value, false)
+          }
+        />
 
-          <InputBox
-            icon={<Dollar />}
-            showCurrencyIcon={true}
-            keyboardType="number-pad"
-            label="Initial debt amount"
-            style={{...Layout.fullWidth}}
-            error={state.initialAmount.error}
-            labelStyle={styles.inputLabelStyle}
-            placeholder={"Enter initial amount"}
-            containerStyle={styles.containerStyle}
-            subContainerStyle={styles.inputContainerStyle}
-            onChangeText={value => formateAmount(value,"initialAmount")}
-            value={state.initialAmount.value == "" ? 
-                              state.initialAmount.value 
-                              : formatCurrency(state.initialAmount.value, false)}
-          />
-
-          <InputBox
-            icon={<Material />}
-            showCurrencyIcon={false}
-            isInfoIconVisible={true}
-            showPercentageIcon={true}
-            // style={{...Layout.fill}
-            keyboardType="number-pad"
-            label="Interest rate (APR)"
-            error={state.interestRate.error}
-            value={ state.interestRate.value }
-            placeholder={"Enter interest rate"}
-            labelStyle={ styles.inputLabelStyle }
-            containerStyle={ styles.containerStyle }
-            subContainerStyle={styles.inputContainerStyle}
-            onChangeText={value => {
-              let numericValue = value.replace(/[^\d.]/g, '');
-              const parts = numericValue.split('.');
-              if (parts.length > 2) {
-                numericValue = parts[0] + '.' + parts[1];
-              }
-              setState(prevVal => ({
-                ...prevVal,
-                interestRate: {
-                  value: numericValue,
-                  error: '',
-                },
-              }));
-            }}
-          />
-
-          <InputBox
-            icon={<Payment />}
-            showCurrencyIcon={true}
-            style={{...Layout.fill}}
-            keyboardType="number-pad"
-            label="Minimum monthly payment"
-            error={state.minimumPayment.error}
-            placeholder="Enter initial amount"
-            labelStyle={styles.inputLabelStyle}
-            containerStyle={styles.containerStyle}
-            subContainerStyle={styles.inputContainerStyle}
-            onChangeText={value => formateAmount(value,"minimumPayment")}
-            value={state.minimumPayment.value == "" ? 
-                              state.minimumPayment.value 
-                              : formatCurrency(state.minimumPayment.value, false)}
-          />
-
-          <DropdownComponent
-            data={[]}
-            onChange={() => {}}
-            label="Payment due date"
-            isSpecialDropdown={true}
-            value={state.dueDate.value}
-            error={state.dueDate.error}
-            style={styles.subContainerStyle}
-            errorTextStyle={styles.errorText}
-            labelStyle={styles.inputLabelStyle}
-            renderCustomRightIcon={<Calander />}
-            containerStyle={styles.containerStyle}
-            onFocus={() => setCurrentBottomSheet('calendar')}
-            placeholderTextStyle={styles.placeholderTextStyle}
-            dropDownStyle={[styles.dropdownItemContainerStyle]}
-            renderRightIcon={() => <DropdownIcon width={14} height={14} />}
-            placeholder={
-              state.dueDate.value ? state.dueDate.value.split('T')[0].split('-').reverse().join('-') : 'Select due date'
+        <InputBox
+          icon={<Material />}
+          showCurrencyIcon={false}
+          isInfoIconVisible={true}
+          showPercentageIcon={true}
+          // style={{...Layout.fill}
+          keyboardType="number-pad"
+          label="Interest rate (APR)"
+          error={state.interestRate.error}
+          value={state.interestRate.value}
+          placeholder={'Enter interest rate'}
+          labelStyle={styles.inputLabelStyle}
+          containerStyle={styles.containerStyle}
+          subContainerStyle={styles.inputContainerStyle}
+          onChangeText={value => {
+            let numericValue = value.replace(/[^\d.]/g, '');
+            const parts = numericValue.split('.');
+            if (parts.length > 2) {
+              numericValue = parts[0] + '.' + parts[1];
             }
-            selectedTextStyle={
-              state.dueDate.error
-                ? {...styles.placeholderTextStyle, color: Colors.lightRed}
-                : styles.placeholderTextStyle
-            }
-          />
+            setState(prevVal => ({
+              ...prevVal,
+              interestRate: {
+                value: numericValue,
+                error: '',
+              },
+            }));
+          }}
+        />
 
-          <View style={styles.sepratorLineStyle} />
+        <InputBox
+          icon={<Payment />}
+          showCurrencyIcon={true}
+          style={{...Layout.fill}}
+          keyboardType="number-pad"
+          label="Minimum monthly payment"
+          error={state.minimumPayment.error}
+          placeholder="Enter initial amount"
+          labelStyle={styles.inputLabelStyle}
+          containerStyle={styles.containerStyle}
+          subContainerStyle={styles.inputContainerStyle}
+          onChangeText={value => formateAmount(value, 'minimumPayment')}
+          value={
+            state.minimumPayment.value == ''
+              ? state.minimumPayment.value
+              : formatCurrency(state.minimumPayment.value, false)
+          }
+        />
 
-          <NotificationPreferencesSection
-            state={state}
-            setState={setState}
-            DaysBeforeDueDate={DaysBeforeDueDate}
-            generateTimeSlots={generateTimeSlots}
-          />
+        <DropdownComponent
+          data={[]}
+          onChange={() => {}}
+          label="Payment due date"
+          isSpecialDropdown={true}
+          value={state.dueDate.value}
+          error={state.dueDate.error}
+          style={styles.subContainerStyle}
+          errorTextStyle={styles.errorText}
+          labelStyle={styles.inputLabelStyle}
+          renderCustomRightIcon={<Calander />}
+          containerStyle={styles.containerStyle}
+          onFocus={() => setCurrentBottomSheet('calendar')}
+          placeholderTextStyle={styles.placeholderTextStyle}
+          dropDownStyle={[styles.dropdownItemContainerStyle]}
+          renderRightIcon={() => <DropdownIcon width={14} height={14} />}
+          placeholder={
+            state.dueDate.value
+              ? state.dueDate.value.split('T')[0].split('-').reverse().join('-')
+              : 'Select due date'
+          }
+          selectedTextStyle={
+            state.dueDate.error
+              ? {...styles.placeholderTextStyle, color: Colors.lightRed}
+              : styles.placeholderTextStyle
+          }
+        />
 
-          <Button
-            label="Save"
-            withGradient={false}
-            onPress={submitDebtForm}
-            style={styles.saveButtonStyle}
-            textStyle={styles.saveButtonTextStyle}
-          />
+        <View style={styles.sepratorLineStyle} />
+
+        <NotificationPreferencesSection
+          state={state}
+          setState={setState}
+          DaysBeforeDueDate={DaysBeforeDueDate}
+          generateTimeSlots={generateTimeSlots}
+        />
+
+        <Button
+          label="Save"
+          withGradient={false}
+          onPress={submitDebtForm}
+          style={styles.saveButtonStyle}
+          textStyle={styles.saveButtonTextStyle}
+        />
       </ScrollView>
     </Content>
   );
@@ -306,7 +306,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       marginTop: 14,
       borderRadius: scale(20),
     },
-    inputContainerStyle:{
+    inputContainerStyle: {
       backgroundColor: Colors.backgroundColor2,
       height: SCREEN_HEIGHT * 0.075,
       width: Layout.screenWidth.width - 60,
@@ -322,9 +322,9 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       borderWidth: 0,
       ...Layout.alignItemSelfCenter,
     },
-    inputLabelStyle:{
+    inputLabelStyle: {
       ...Fonts.sz12,
-      ...Fonts.font500
+      ...Fonts.font500,
     },
     noteContainerStyle: {
       ...Layout.alignItemSelfCenter,
@@ -405,12 +405,12 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       marginTop: scale(30),
       borderRadius: scale(100),
       backgroundColor: Colors.backgroundColor2,
-      bottom:scale(-50)
+      bottom: scale(-50),
     },
     saveButtonTextStyle: {
       ...Fonts.sz20,
       ...Fonts.font700,
     },
-});
+  });
 
 export default AddDebt;

@@ -4,11 +4,11 @@ import useBillStyles from './useBillStyles';
 import {useTheme} from '../../../hooks';
 import {DropdownIcon, SortIcon} from '../../../../assets/icons';
 import {Dropdown} from '../../common';
-import { paymentStatus } from './config';
+import {paymentStatus} from './config';
 import {scale} from '../../../theme/scale';
 import {IfilterState} from '../../../screens/BillScreen';
 import {BillCategories} from './AddBills';
-import { btnOpacity } from '../../../theme/variables';
+import {btnOpacity} from '../../../theme/variables';
 
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
@@ -21,7 +21,7 @@ interface FilterSectionProps {
   ) => void;
   onSortPress: () => void;
   isSortingVisible: boolean;
-  setIsSortingVisible:()=>void
+  setIsSortingVisible: () => void;
 }
 
 const FilterSection: React.FC<FilterSectionProps> = ({
@@ -31,8 +31,9 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   setCurrentBottomSheet,
   onSortPress,
   isSortingVisible,
-  setIsSortingVisible
+  setIsSortingVisible,
 }) => {
+  const [filterText, setFilterText] = React.useState('Filter By');
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
 
@@ -45,6 +46,15 @@ const FilterSection: React.FC<FilterSectionProps> = ({
     sortOrder: '',
   };
 
+  React.useEffect(() => {
+    let hasFilter = false;
+    Object.keys(filterState).forEach(key => {
+      if (filterState[key]) hasFilter = true;
+    });
+    if (hasFilter) setFilterText('Clear Filter');
+    else setFilterText('Filter By');
+  }, [filterState]);
+
   const renderSortDropdown = () => (
     <View style={styles.sortingDropdwonContainer}>
       <View>
@@ -54,9 +64,9 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           onPress={() => {
             setFilterState(prev => ({
               ...prev,
-              sortOrder: prev.sortOrder === 'asc' ? '' : 'asc', 
+              sortOrder: prev.sortOrder === 'asc' ? '' : 'asc',
             }));
-            setIsSortingVisible()
+            setIsSortingVisible();
           }}
           style={[
             {
@@ -91,9 +101,9 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           onPress={() => {
             setFilterState(prev => ({
               ...prev,
-              sortOrder: prev.sortOrder === 'desc' ? '' : 'desc', 
+              sortOrder: prev.sortOrder === 'desc' ? '' : 'desc',
             }));
-            setIsSortingVisible()
+            setIsSortingVisible();
           }}
           style={[
             {
@@ -140,9 +150,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({
 
         <TouchableOpacity
           activeOpacity={btnOpacity}
-          onPress={()=>setFilterState(initialFilterState)}
-        >
-          <Text style={styles.sortText}>Clear Filter</Text>
+          onPress={() => setFilterState(initialFilterState)}>
+          <Text style={styles.sortText}>{filterText}</Text>
         </TouchableOpacity>
       </View>
 
@@ -204,7 +213,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           <View style={styles.categoryContainer}>
             <Dropdown
               placeholder="All"
-              dropdownPosition='bottom'
+              dropdownPosition="bottom"
               data={dropDownCategories}
               value={filterState.category}
               onChange={item =>
