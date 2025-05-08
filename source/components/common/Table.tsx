@@ -28,13 +28,22 @@ const Table: React.FC<TableProps> = ({
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={styles.tableHead}>
-        {tableHead.length
-          ? tableHead.map((head, ind) => (
-              <Text key={head + ind} style={styles.tableHeading}>
-                {head}
-              </Text>
-            ))
-          : null}
+        {tableHead.map((head, ind) => (
+          <View
+            key={head + ind}
+            style={[
+              styles.tableCell,
+              ind === tableHead.length - 1 && styles.lastCell,
+            ]}>
+            <Text
+              style={[
+                styles.tableHeading,
+                ind === tableHead.length - 1 && styles.lastText,
+              ]}>
+              {head}
+            </Text>
+          </View>
+        ))}
       </View>
 
       {loading ? (
@@ -43,11 +52,20 @@ const Table: React.FC<TableProps> = ({
         tableBody.map((body, index) => (
           <View key={index} style={styles.tableBody}>
             {body.map((item, ind) => (
-              <Text
+              <View
                 key={item.toString() + ind + index}
-                style={styles.tableBodyText}>
-                {item}
-              </Text>
+                style={[
+                  styles.tableCell,
+                  ind === body.length - 1 && styles.lastCell,
+                ]}>
+                <Text
+                  style={[
+                    styles.tableBodyText,
+                    ind === body.length - 1 && styles.lastText,
+                  ]}>
+                  {item}
+                </Text>
+              </View>
             ))}
           </View>
         ))
@@ -71,29 +89,40 @@ const stylesFn = (
     container: {},
     tableHead: {
       ...Layout.row,
-      ...Layout.scrollSpaceBetween,
       borderBottomWidth: 1,
       borderBottomColor: Colors.backgroundColor2,
       marginBottom: 8,
       paddingBottom: 8,
+    },
+    tableBody: {
+      ...Layout.row,
+      borderBottomWidth: 1,
+      borderBottomColor: Colors.backgroundColor2,
+      marginBottom: 8,
+      paddingBottom: 8,
+    },
+    tableCell: {
+      ...Layout.fill,
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsStart
+    },
+    lastCell: {
+      ...Layout.alignItemsEnd,
     },
     tableHeading: {
       ...Fonts.font600,
       ...Fonts.mediumFontSize,
       color: Colors.lightGrey,
-    },
-    tableBody: {
-      ...Layout.row,
-      ...Layout.scrollSpaceBetween,
-      borderBottomWidth: 1,
-      borderBottomColor: Colors.backgroundColor2,
-      marginBottom: 8,
-      paddingBottom: 8,
+      ...Fonts.textCenter
     },
     tableBodyText: {
-      ...Fonts.font600,
-      ...Fonts.defaultFontSize,
+      ...Fonts.sz13,
+      ...Fonts.font400,
       color: Colors.white,
+      ...Fonts.textCenter
+    },
+    lastText: {
+      textAlign: 'right',
     },
     no_data_container: {
       ...Layout.fullWidth,

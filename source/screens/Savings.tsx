@@ -1,250 +1,81 @@
-import { ScrollView, View } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
-import { Button, Content } from '../components/common'
-import useSavingStyle from '../components/pages/Savings/useSavingStyle'
-import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection'
-import { scale } from '../theme/scale'
-import { BillCategories } from '../components/pages/Bills/AddBills'
-import useSaveGoals from '../hooks/useSaveGoals'
-import { validateSaveGoalsDetails } from '../utils/validations'
-import GoalBottomSheet from '../components/common/GoalBottomSheet'
-import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories'
-import useGoalsStore, { initialGoalState } from '../zustang/store/goalStore'
-import { 
-    GoalsHistory
-} from '../components/pages/Savings/index'
-import useDeleteGoal from '../hooks/useDeleteGoal'
-import { IActiveGoals } from '../hooks/index.type'
+import React, { useEffect, useMemo, useState } from 'react';
+import { View } from 'react-native';
+import { Content } from '../components/common';
+import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection';
+import GoalsHistory from '../components/pages/Savings/GoalsHistory';
+import useSavingStyle from '../components/pages/Savings/useSavingStyle';
+import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories';
+import { goalHandlerFunctions, GoalBottomSheetManager } from '../components/pages/Savings';
+import useGoalsStore from '../zustang/store/goalStore';
 
+
+export type SavingsCategories = {
+    label: string;
+    value: string;
+};
 
 const Savings = () => {
+  const { styles } = useSavingStyle();
+  const { categories } = useGetSavingGoalsCategories();
+  const { resetSelectedGoals, currentBottomSheet } = useGoalsStore();
 
-    // Styles
-    const { styles } = useSavingStyle();
+  const {
+    state,
+    setState,
+    loading,
+    handleSave,
+    handleEdit,
+    handleDelete,
+  } = goalHandlerFunctions();
 
-    // Hooks
-    const { categories } = useGetSavingGoalsCategories();
-    const { deleteGoal } = useDeleteGoal()
+  const [dropDownCategories, setDropDownCategories] = React.useState<SavingsCategories[]>([]);
 
-    // Zustang States and Functions
-    const {
-        currentBottomSheet,
-        setCurrentBottomSheet,
-        selectedGoals,
-        resetSelectedGoals,
-    } = useGoalsStore();
-
-    
-    const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
-    const [loading, setLoading] = useState<boolean>(false)
-    const [refreshGoals, setRefreshGoals] = useState(false);
-    const [state, setState] = useState<IActiveGoals>(initialGoalState)
-    
-    // hooks
-    const { saveGoals } = useSaveGoals(state?.values?._id)
-
-    // useEffect
-    React.useEffect(() => {
-        let temCategories: BillCategories[] = [];
-        // console.log("Goal Categories =>",categories);
-        
-        if (categories?.categories.length) {
-            temCategories = categories?.categories.map(cat => ({
-                label: cat,
-                value: cat,
-            }));
-        }
-        setDropDownCategories(temCategories);
-    }, [categories]);
-
-    React.useEffect(() => {
-        if (!currentBottomSheet) {
-            setState(initialGoalState);
-        }
-    }, [currentBottomSheet]);
-
-
-
-    // Logics
-    const onEditGoalPress = async () => {
-        let { newState, valid} = validateSaveGoalsDetails(state)
-        setState(newState)
-        try {
-            setLoading(true)
-            if(valid){
-                let goal = {
-                    values:{
-                        ...state.values,
-                        targetAmount: state.values.targetAmount,
-                        category: state.values.category,
-                        targetMonth: state.values.targetMonth,
-                        targetYear: state.values.targetYear,
-                    },
-                    errors:{
-                        id: '',
-                        name: '',
-                        targetAmount: '0',
-                        currentAmount: '0',
-                        percentage: '',
-                        targetMonth: '',
-                        targetYear: '',
-                        category: ''
-                    }
-                }
-                await saveGoals(goal)
-            }
-            setCurrentBottomSheet('')
-        } catch (error) {
-            console.log("Failed to edit goal",error)
-        } finally{
-            setLoading(false)
-        }
-        
-    };
-
-    const onDeleteGoalPress = async () => {
-        try {
-            setLoading(true);
-            let { newState } = validateSaveGoalsDetails(state)
-            setState(newState)
-            await deleteGoal(selectedGoals?.values._id);
-            setCurrentBottomSheet('');
-        } catch (error) {
-            console.error("Failed to delete goal:", error);
-        } finally {
-            setLoading(false);
-            setCurrentBottomSheet('');
-        }
-    };
-
-    const onSaveGoals = async () =>{
-        let { newState, valid} = validateSaveGoalsDetails(state)
-        setState(newState)
-        try {
-            setLoading(true)
-            if(valid){
-                let goal = {
-                    values:{
-                        id: '',
-                        name: '',
-                        percentage: '',
-                        currentAmount: '',
-                        targetAmount: state.values.targetAmount,
-                        category: state.values.category,
-                        targetMonth: state.values.targetMonth,
-                        targetYear: state.values.targetYear,
-                    },
-                    errors:{
-                        id: '',
-                        name: '',
-                        targetAmount: '0',
-                        currentAmount: '0',
-                        percentage: '',
-                        targetMonth: '',
-                        targetYear: '',
-                        category: ''
-                    }
-                }
-                await saveGoals(goal)
-                setCurrentBottomSheet('')
-            }
-        } catch (error) {
-            console.log("Failed to save goals",error)
-        } finally {
-            setLoading(false)
-        }
-        
+  React.useEffect(() => {
+    if (categories?.categories?.length) {
+      setDropDownCategories(
+        categories.categories.map((cat) => ({
+          label: cat,
+          value: cat,
+        }))
+      );
     }
-    
-    // UI
-    const bottomSheetDetails = React.useMemo(() => {
-        let returnValue = {
-            text: '',
-            content: <></>,
-            contentHeight: scale(460),
-            handleClose: () => {
-                setCurrentBottomSheet('');
-            },
-        };
+  }, [categories]);
 
-        switch (currentBottomSheet) {
-            case "AddGoal":
-                returnValue.text = "Let’s create your saving goal!";
-                returnValue.content = (
-                    <GoalBottomSheet 
-                        type='Add'
-                        state={state}
-                        isLoading={loading}
-                        setState={setState}
-                        dropDownCategories={dropDownCategories} 
-                        onPress={onSaveGoals}
-                    />
-                );
-                break;
-            case "EditGoal":
-                returnValue.text = "Let’s edit your saving goal!";
-                returnValue.content = (
-                    <GoalBottomSheet 
-                        type='Edit'
-                        state={state}
-                        setState={setState}
-                        dropDownCategories={dropDownCategories}
-                        onPress={onEditGoalPress}
-                    />
-                );
-                break;
-            case "DeleteGoal":
-                returnValue.text = "Are you sure to delete this saving goal?";
-                returnValue.content = (
-                    <GoalBottomSheet
-                        type='Delete'
-                        state={state}
-                        isLoading={loading}
-                        setState={setState}
-                        onPress={onDeleteGoalPress}
-                        onClose={()=>setCurrentBottomSheet('')}
-                        dropDownCategories={[]}
-                    />
-                );
-                returnValue.contentHeight = scale(260)
-                break;
-            
-            default:
-                break;
-        }
+  React.useEffect(() => {
+    if (!currentBottomSheet) {
+      resetSelectedGoals();
+    }
+  }, [currentBottomSheet]);
 
-        return returnValue;
-    }, [ 
-        state, 
-        loading,
-        currentBottomSheet, 
-        dropDownCategories,
-    ]);
-    
+  const bottomSheet = GoalBottomSheetManager({
+    state,
+    setState,
+    dropDownCategories,
+    onSaveGoals: handleSave,
+    onEditGoalPress: handleEdit,
+    onDeleteGoalPress: handleDelete,
+    loading,
+  });
 
-    return (
-        <Content
-            bottomSheetTitle={bottomSheetDetails.text}
-            bottomSheetHeight={bottomSheetDetails.contentHeight}
-            bottomSheetContent={bottomSheetDetails.content}
-            showBottomSheet={currentBottomSheet !== ''}
-            onCloseBottomSheet={bottomSheetDetails.handleClose}
-            headerText="Savings"
-        >
-            <View style={styles.container}>
-                {/* Active Goals Section */}
-                <ActiveGoalSection 
-                    state={state}
-                    isLoading={loading}
-                    setState={setState}
-                    refresh={refreshGoals}  
-                />
+  return (
+    <Content
+      headerText="Savings"
+      showBottomSheet={bottomSheet.show}
+      bottomSheetTitle={bottomSheet.title}
+      bottomSheetHeight={bottomSheet.height}
+      bottomSheetContent={bottomSheet.content}
+      onCloseBottomSheet={bottomSheet.handleClose}
+    >
+      <View style={styles.container}>
+        <ActiveGoalSection
+          state={state}
+          setState={setState}
+          isLoading={loading}
+        />
+        <GoalsHistory isLoading={loading} />
+      </View>
+    </Content>
+  );
+};
 
-                {/* Goals History */}
-                <GoalsHistory isLoading={loading} />
-            </View>
-        </Content>
-    )
-}
-
-export default Savings
+export default Savings;

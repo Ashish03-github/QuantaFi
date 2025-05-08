@@ -70,6 +70,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
           ...dataset,
           config: {
             ...dataset.config,
+            drawValues:false,
             color: processColor(dataset.config.color),
             highlightColor: processColor(dataset.config.highlightColor),
           },
