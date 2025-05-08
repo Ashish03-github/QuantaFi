@@ -70,7 +70,7 @@ const UpdateUserInfo = ({
                 }
             />
 
-            <DropdownComponent
+            {/* <DropdownComponent
                 data={[]}
                 label="Date of Birth"
                 onChange={() => {}}
@@ -88,8 +88,26 @@ const UpdateUserInfo = ({
                 renderCustomRightIcon={ <Calander color={state.lname.error ? Colors.lightRed : Colors.primaryColor} /> }
                 selectedTextStyle={ state.dob.error ? {...styles.placeholderTextStyle, color: Colors.lightRed} : styles.placeholderTextStyle
                 }
-            />
+            /> */}
 
+                <InputBox
+                label='Phone Number'
+                placeholder='Enter phone number'
+                value={state.phone.value}
+                error={state.phone.error}
+                onChangeText={text => {
+                    setState(preVal => ({
+                    ...preVal,
+                    phone: { value: text, error: '' },
+                    }));
+                }}
+                subContainerStyle={styles.editDetailsInputFieldContainer}
+                icon={
+                    <UserIcon
+                    color={state.phone.error ? Colors.lightRed : Colors.primaryColor}
+                    />
+                }
+                />
 
             <View style={styles.saveProfileDetailsButtonsContainer}>
                 <Button
