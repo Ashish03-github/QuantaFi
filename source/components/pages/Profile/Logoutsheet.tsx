@@ -13,7 +13,6 @@ import {resetLoggedInData} from '../../../redux/reducers/user';
 interface ILogoutsheet {
   setState: any;
   initialState: any;
-  setIsFormValid: React.Dispatch<React.SetStateAction<boolean>>;
   setCurrentBottomSheet: React.Dispatch<
     React.SetStateAction<'' | 'delete' | 'logout' | 'edit' | 'calendar'>
   >;
@@ -22,7 +21,6 @@ interface ILogoutsheet {
 const Logoutsheet = ({
   setState,
   initialState,
-  setIsFormValid,
   setCurrentBottomSheet,
 }: ILogoutsheet) => {
   const {Colors} = useTheme();
@@ -36,7 +34,6 @@ const Logoutsheet = ({
   };
 
   const handleCancel = () => {
-    setIsFormValid(true);
     setState(initialState);
     setCurrentBottomSheet('');
   };
