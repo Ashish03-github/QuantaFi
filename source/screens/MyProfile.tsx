@@ -142,6 +142,7 @@ const MyProfile = () => {
         showsVerticalScrollIndicator={false}
         style={{height: SCREEN_HEIGHT - scale(180)}}>
         <UserDetailsCard
+          setState={setState}
           setCurrentBottomSheet={setCurrentBottomSheet}
           loading={isProfileLoading || saveProfileLoading}
         />

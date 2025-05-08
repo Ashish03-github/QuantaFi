@@ -10,9 +10,11 @@ import UserDetailsCardSkeleton from './UserDetailsCardSkeleton'
 interface IUserDetailsCard {
     loading:boolean,
     setCurrentBottomSheet:React.Dispatch<React.SetStateAction<"" | "edit" | "logout" | "delete" | "calendar">>
+    setState: React.Dispatch<React.SetStateAction<any>>; 
 }
 const UserDetailsCard = ({
     loading,
+    setState,
     setCurrentBottomSheet
 }:IUserDetailsCard) => {
 
@@ -41,7 +43,16 @@ const UserDetailsCard = ({
                 <TouchableOpacity
                     style={styles.editButton}
                     activeOpacity={btnOpacity}
-                    onPress={()=>setCurrentBottomSheet('edit')}
+                    onPress={() => {
+                        if (profileInfo) {
+                          setState({
+                            fname: { value: profileInfo.firstName || '', error: '' },
+                            lname: { value: profileInfo.lastName || '', error: '' },
+                            phone: { value: profileInfo.phoneNumber || '', error: '' },
+                        });
+                        }
+                        setCurrentBottomSheet('edit');
+                    }}
                 >
                     <Text style={styles.editButtonText}>Edit Profile</Text> 
                 </TouchableOpacity>
