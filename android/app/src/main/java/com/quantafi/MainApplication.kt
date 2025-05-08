@@ -1,4 +1,4 @@
-package com.quantafi
+package com.thealgo.quantafi
 
 import android.app.Application
 import com.facebook.react.PackageList

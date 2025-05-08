@@ -78,9 +78,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.quantafi"
+    namespace "com.thealgo.quantafi"
     defaultConfig {
-        applicationId "com.quantafi"
+        applicationId "com.thealgo.quantafi"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
