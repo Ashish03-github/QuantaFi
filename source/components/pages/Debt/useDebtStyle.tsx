@@ -3,7 +3,7 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {StyleSheet} from 'react-native';
 import {scale} from '../../../theme/scale';
-import { SCREEN_HEIGHT } from '../../../theme/layout';
+import {SCREEN_HEIGHT} from '../../../theme/layout';
 
 const useDebtStyle = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -30,9 +30,9 @@ const stylesFn = (
       paddingVertical: scale(6),
       ...Layout.selfEnd,
     },
-    addDebtButtonSkeleton:{
-      width:scale(130),
-      height:scale(38),
+    addDebtButtonSkeleton: {
+      width: scale(130),
+      height: scale(38),
       ...Layout.selfEnd,
     },
     addDebtText: {
@@ -50,7 +50,7 @@ const stylesFn = (
       ...Layout.justifyContentAround,
       ...Layout.alignItemsCenter,
     },
-    tabContainerSkeleton:{
+    tabContainerSkeleton: {
       ...Layout.fullWidth,
       ...Layout.row,
       height: scale(53),
@@ -68,62 +68,62 @@ const stylesFn = (
       paddingVertical: scale(6),
       borderWidth: 1,
     },
-    remainingDebtAndInterestContainer:{
-      flexDirection:"row",
-      justifyContent:"space-between",
-      alignItems:"center"
+    remainingDebtAndInterestContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
     },
-    remainingDebtAndInterestItem:{
-      width:"47%",
-      height:scale(68),
-      backgroundColor:Colors.backgroundColor2,
-      borderRadius:scale(20),
-      justifyContent:"center",
-      paddingLeft:scale(14)
+    remainingDebtAndInterestItem: {
+      width: '47%',
+      height: scale(68),
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(20),
+      justifyContent: 'center',
+      paddingLeft: scale(14),
     },
-    remainingDebtAndInterestItemSkeleted:{
-      width:"47%",
-      height:scale(68),
-      backgroundColor:Colors.backgroundColor2,
-      borderRadius:scale(20),
-      justifyContent:"center",
-      paddingLeft:scale(14)
+    remainingDebtAndInterestItemSkeleted: {
+      width: '47%',
+      height: scale(68),
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(20),
+      justifyContent: 'center',
+      paddingLeft: scale(14),
     },
-    remainingDebtText:{
+    remainingDebtText: {
       ...Fonts.sz11,
       ...Fonts.font500,
-      color:Colors.white,
+      color: Colors.white,
     },
-    remainingAmountText:{
+    remainingAmountText: {
       ...Fonts.sz20,
       ...Fonts.font600,
       color: Colors.white,
     },
-    estimatedTimeText:{
+    estimatedTimeText: {
       ...Fonts.sz11,
       ...Fonts.font500,
-      color:Colors.white,
-      marginTop:scale(6),
-      ...Fonts.font500Italic
+      color: Colors.white,
+      marginTop: scale(6),
+      ...Fonts.font500Italic,
     },
-    estimatedTimeTextSkeleton:{
-      width:scale(300),
-      height:scale(16),
-      marginTop:scale(12),
+    estimatedTimeTextSkeleton: {
+      width: scale(300),
+      height: scale(16),
+      marginTop: scale(12),
     },
-    savedInterestText:{
+    savedInterestText: {
       ...Fonts.sz11,
       ...Fonts.font500Italic,
-      color:Colors.white,
+      color: Colors.white,
     },
-    savedInterestTextSkeleton:{
-      width:scale(250),
-      height:scale(16),
-      marginTop:scale(10)
+    savedInterestTextSkeleton: {
+      width: scale(250),
+      height: scale(16),
+      marginTop: scale(10),
     },
-    monthAndSavedAmountText:{
-      color:Colors.primaryColor,
-      fontSize:scale(15),
+    monthAndSavedAmountText: {
+      color: Colors.primaryColor,
+      fontSize: scale(15),
     },
     sortAndFilterContainer: {
       ...Layout.row,
@@ -153,7 +153,7 @@ const stylesFn = (
       ...Fonts.sz10,
     },
     noItemFountContainer: {
-      height:SCREEN_HEIGHT * 0.6,
+      height: SCREEN_HEIGHT * 0.6,
       ...Layout.colCenter,
     },
     messageText: {
@@ -163,10 +163,10 @@ const stylesFn = (
     },
     remainingDebtAndInterestItemContainer: {
       marginTop: scale(14),
-      borderBottomWidth:1,
-      borderBottomColor:Colors.backgroundColor2,
-      paddingBottom:scale(10),
-      marginBottom:scale(10)
+      borderBottomWidth: 1,
+      borderBottomColor: Colors.backgroundColor2,
+      paddingBottom: scale(10),
+      marginBottom: scale(10),
     },
     dueAndPaidContainer: {
       width: '100%',
@@ -226,50 +226,50 @@ const stylesFn = (
       paddingHorizontal: scale(16),
       paddingVertical: scale(10),
     },
-    monthlyHeadingText:{
+    monthlyHeadingText: {
       color: Colors.white,
       ...Fonts.sz15,
       ...Fonts.font600,
-      marginTop:scale(10)
+      marginTop: scale(10),
     },
-    tableHeadingText:{
+    tableHeadingText: {
       color: Colors.textGrey,
       ...Fonts.sz15,
       ...Fonts.font600,
     },
-    headingContainer:{
+    headingContainer: {
       ...Layout.row,
-      height:scale(32),
-      marginTop:scale(10),
-      borderBottomWidth:1,
-      borderBottomColor:Colors.backgroundColor2
+      height: scale(32),
+      marginTop: scale(10),
+      borderBottomWidth: 1,
+      borderBottomColor: Colors.backgroundColor2,
     },
-    monthHeadingContainer:{
-      flex:0.5,
-      ...Layout.justifyContentCenter
+    monthHeadingContainer: {
+      flex: 0.5,
+      ...Layout.justifyContentCenter,
     },
-    principleAndInterestContainer:{
-      flex:0.5,
-      ...Layout.row
+    principleAndInterestContainer: {
+      flex: 0.5,
+      ...Layout.row,
     },
-    principleContainer:{
-      flex:0.5,
-      ...Layout.colCenter
+    principleContainer: {
+      flex: 0.5,
+      ...Layout.colCenter,
     },
-    paymentSheduleTextName:{
+    paymentSheduleTextName: {
       color: Colors.white,
       ...Fonts.sz13,
       // ...Fonts.font600,
     },
-    paymentSheduleText:{
+    paymentSheduleText: {
       ...Fonts.sz13,
       ...Fonts.font400,
-      color:Colors.white
+      color: Colors.white,
     },
     billHeadingContainer: {
       // flex:0.2,
       ...Layout.row,
-      ...Layout.alignItemsCenter
+      ...Layout.alignItemsCenter,
     },
     billHeadingText: {
       color: Colors.white,
@@ -286,9 +286,17 @@ const stylesFn = (
       marginHorizontal: scale(3),
     },
     billTypeText: {
-      color: Colors.white,
-      fontSize: scale(8),
+      // color: Colors.white,
+      // fontSize: scale(8),
+      // ...Fonts.font500,
+      // backgroundColor: Colors.black50,
+      // paddingHorizontal: scale(12),
+      // paddingVertical: scale(2),
+      // borderRadius: scale(20),
+      // marginHorizontal: scale(3),
+      ...Fonts.sz10,
       ...Fonts.font500,
+      color: Colors.white,
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
       paddingVertical: scale(2),
@@ -330,42 +338,49 @@ const stylesFn = (
       ...Layout.justifyContentEvenly,
     },
     editIconButton: {
-      height: scale(20),
-      paddingHorizontal: scale(12),
+      // height: scale(20),
+      // paddingHorizontal: scale(12),
+      // ...Layout.center,
+      // borderRadius: scale(20),
+      // backgroundColor: Colors.primaryColor,
+
       ...Layout.center,
+      paddingVertical: scale(4),
       borderRadius: scale(20),
+      // marginHorizontal: scale(5),
+      paddingHorizontal: scale(12),
       backgroundColor: Colors.primaryColor,
     },
     markAsPaidText: {
       ...Fonts.extraSmallFontSize,
       ...Fonts.font500,
     },
-    sortingDropdwonContainer:{
-      position: "absolute",
+    sortingDropdwonContainer: {
+      position: 'absolute',
       marginTop: scale(20),
       zIndex: 10,
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
-      width:scale(120),
-      height:scale(80),
+      width: scale(120),
+      height: scale(80),
     },
     sortOptionButton: {
-      flex:1,
+      flex: 1,
     },
     sortOptionText: {
       ...Fonts.smallFontSize,
-      ...Fonts.font500
+      ...Fonts.font500,
     },
-    noPaymentScheduleContainer:{
-      height:scale(160),
+    noPaymentScheduleContainer: {
+      height: scale(160),
       ...Layout.justifyContentCenter,
-      ...Layout.alignItemsCenter
+      ...Layout.alignItemsCenter,
     },
-    noPaymentScheduleText:{
+    noPaymentScheduleText: {
       ...Fonts.sz12,
       ...Fonts.font500,
-      color:Colors.white
-    }
+      color: Colors.white,
+    },
   });
 
 export default useDebtStyle;

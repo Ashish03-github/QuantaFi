@@ -1,61 +1,77 @@
-import React, { useEffect, useState, useMemo, useCallback } from 'react'
-import { View, Text } from 'react-native'
-import useSavingStyle from './useSavingStyle'
-import { Dropdown } from '../../common'
-import { filterHistoryDropdown } from './constants'
-import { scale } from '../../../theme/scale'
-import { DropdownIcon } from '../../../../assets/icons'
-import { GoalsHistorySkeleton } from './index'
-import useGetGoalsHistory from '../../../hooks/useGetGoalsHistory'
-import { formatCurrency } from '../../../utils/formattedText'
+import React, {useEffect, useState, useMemo, useCallback} from 'react';
+import {View, Text} from 'react-native';
+import useSavingStyle from './useSavingStyle';
+import {Dropdown} from '../../common';
+import {filterHistoryDropdown} from './constants';
+import {scale} from '../../../theme/scale';
+import {DropdownIcon} from '../../../../assets/icons';
+import {GoalsHistorySkeleton} from './index';
+import useGetGoalsHistory from '../../../hooks/useGetGoalsHistory';
+import {formatCurrency} from '../../../utils/formattedText';
 
 interface IGoalsHistory {
-  isLoading: boolean
+  isLoading: boolean;
 }
 
-const GoalsHistory: React.FC<IGoalsHistory> = ({ isLoading }) => {
-  const { styles } = useSavingStyle()
-  const [status, setStatus] = useState(filterHistoryDropdown[1].value)
-  const { goalsHistory, isGoalsHistoryLoading, getGoalsHistory } = useGetGoalsHistory(status)
+const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
+  const {styles} = useSavingStyle();
+  const [status, setStatus] = useState(filterHistoryDropdown[1].value);
+  const {goalsHistory, isGoalsHistoryLoading, getGoalsHistory} =
+    useGetGoalsHistory(status);
 
   useEffect(() => {
-    getGoalsHistory()
-  }, [status, isLoading])
+    getGoalsHistory();
+  }, [status, isLoading]);
 
-  const noData = !isGoalsHistoryLoading && goalsHistory.length === 0
+  const noData = !isGoalsHistoryLoading && goalsHistory.length === 0;
 
   const handleStatusChange = useCallback(
-    (item: { value: string }) => setStatus(item.value),
-    []
-  )
+    (item: {value: string}) => setStatus(item.value),
+    [],
+  );
 
   const renderHistoryItems = useMemo(
-    () => goalsHistory.map((item, index) => (
-      <View key={index} style={styles.historyItemContainer}>
-        <View style={{ flex: 0.7, justifyContent: "center" }}>
-          <Text numberOfLines={1} style={styles.itemHistoryMessageText}>{item.name}</Text>
+    () =>
+      goalsHistory.map((item, index) => (
+        <View key={index} style={styles.historyItemContainer}>
+          <View style={{flex: 0.6, justifyContent: 'center'}}>
+            <Text numberOfLines={1} style={styles.itemHistoryMessageText}>
+              {item.name}
+            </Text>
+          </View>
+          <View
+            style={{
+              flex: 0.4,
+              justifyContent: 'center',
+              alignItems: 'flex-end',
+            }}>
+            <Text numberOfLines={1} style={styles.itemHistoryAmountText}>
+              {formatCurrency(item.currentAmount)}
+              <Text style={styles.goalsMessageText}>
+                /{formatCurrency(item.targetAmount)}
+              </Text>
+            </Text>
+          </View>
         </View>
-        <View style={{ flex: 0.3, justifyContent: "center", alignItems: "flex-end" }}>
-          <Text numberOfLines={1} style={styles.itemHistoryAmountText}>
-            {formatCurrency(item.currentAmount)}
-            <Text style={styles.goalsMessageText}>/{formatCurrency(item.targetAmount)}</Text>
-          </Text>
-        </View>
-      </View>
-    )),
-    [goalsHistory, styles]
-  )
+      )),
+    [goalsHistory, styles],
+  );
 
-  const renderNoHistoryText = useMemo(() => (
-    <Text style={styles.noGoalsHistoryText}>
-      {status === "in-progress" ? "No goal is in progress." : "No goal completed yet."}
-    </Text>
-  ), [status, styles.noGoalsHistoryText])
+  const renderNoHistoryText = useMemo(
+    () => (
+      <Text style={styles.noGoalsHistoryText}>
+        {status === 'in-progress'
+          ? 'No goal is in progress.'
+          : 'No goal completed yet.'}
+      </Text>
+    ),
+    [status, styles.noGoalsHistoryText],
+  );
 
-  if (isGoalsHistoryLoading) return <GoalsHistorySkeleton />
+  if (isGoalsHistoryLoading) return <GoalsHistorySkeleton />;
 
   return (
-    <View style={[styles.goalHistoryContainer, noData && { height: scale(200) }]}>
+    <View style={[styles.goalHistoryContainer, noData && {height: scale(200)}]}>
       {/* Header and Filter */}
       <View style={styles.history_dropdownContainer}>
         <Text style={styles.historyText}>History</Text>
@@ -67,7 +83,7 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({ isLoading }) => {
           errorTextStyle={styles.dropdownErrorText}
           selectedTextStyle={styles.dropdownCategoriesText}
           placeholderTextStyle={styles.dropdownCategoriesText}
-          dropDownStyle={{ width: scale(133), marginLeft: scale(-20) }}
+          dropDownStyle={{width: scale(133), marginLeft: scale(-20)}}
           renderRightIcon={() => <DropdownIcon width={12} height={12} />}
           style={styles.historyDropdownContainer}
         />
@@ -81,12 +97,14 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({ isLoading }) => {
 
       {/* Content */}
       {noData ? (
-        <View style={styles.noGoalsHistoryContainer}>{renderNoHistoryText}</View>
+        <View style={styles.noGoalsHistoryContainer}>
+          {renderNoHistoryText}
+        </View>
       ) : (
         <View>{renderHistoryItems}</View>
       )}
     </View>
-  )
-}
+  );
+};
 
-export default React.memo(GoalsHistory)
+export default React.memo(GoalsHistory);
