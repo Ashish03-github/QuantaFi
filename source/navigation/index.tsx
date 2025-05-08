@@ -86,29 +86,53 @@ function Root() {
         headerShown: false,
       }}
       initialRouteName={'Start'}>
-      <Drawer.Screen name="Savings" component={Savings} />
-      <Drawer.Screen name="Home" component={HomeScreen} />
-      <Drawer.Screen name="AddDebt" component={AddDebt} />
-      <Drawer.Screen name="Bills" component={BillScreen} />
-      <Drawer.Screen name="AddBill" component={AddBills} />
       <Drawer.Screen name="Start" component={StartScreen} />
       <Drawer.Screen name="Login" component={LoginScreen} />
+      <Drawer.Screen name="Welcome" component={WelcomeScreen} />
+      <Drawer.Screen name="Register" component={RegisterScreen} />
+      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
+      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+
+      <Drawer.Screen name="Home" component={HomeScreen} />
+      <Drawer.Screen name="Savings" component={Savings} />
+      <Drawer.Screen name="Bills" component={BillScreen} />
+      <Drawer.Screen name="AddBill" component={AddBills} />
       <Drawer.Screen name="Reporting" component={Reporting} />
       <Drawer.Screen name="MyProfile" component={MyProfile} />
       <Drawer.Screen name="Debt" component={DebtManagement} />
-      <Drawer.Screen name="Welcome" component={WelcomeScreen} />
-      <Drawer.Screen name="Register" component={RegisterScreen} />
+      <Drawer.Screen name="AddDebt" component={AddDebt} />
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
-      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
       <Drawer.Screen name="Notifications" component={NotificationScreen} />
-      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
     </Drawer.Navigator>
   );
 }
 
 function RootStack() {
+  return (
+    <>
+      <Stack.Navigator
+        screenOptions={{
+          ...TransitionPresets.SlideFromRightIOS,
+          headerShown: false,
+        }}
+        initialRouteName={'Root'}>
+        {/* <Stack.Screen name="Start" component={StartScreen} />
+      <Stack.Screen name="Login" component={LoginScreen} />
+      <Stack.Screen name="Register" component={RegisterScreen} />
+      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+      <Stack.Screen name="Welcome" component={WelcomeScreen} />
+      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} /> */}
+
+        <Stack.Screen name="Root" component={Root} />
+        {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
+      </Stack.Navigator>
+    </>
+  );
+}
+
+export default function App() {
   const dispatch = useDispatch();
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
 
@@ -126,27 +150,10 @@ function RootStack() {
     getUserData();
   }, [dispatch]);
 
-  return (
-    <Stack.Navigator
-      screenOptions={{
-        ...TransitionPresets.SlideFromRightIOS,
-        headerShown: false,
-      }}
-      initialRouteName={'Root'}>
-      {/* <Stack.Screen name="Start" component={StartScreen} />
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="Register" component={RegisterScreen} />
-      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-      <Stack.Screen name="Welcome" component={WelcomeScreen} />
-      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} /> */}
+  // React.useEffect(() => {
+  //   console.log(dataLoading);
+  // }, [dataLoading]);
 
-      <Stack.Screen name="Root" component={Root} />
-      {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
-    </Stack.Navigator>
-  );
-}
-
-export default function App() {
   return (
     <NavigationContainer onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />

@@ -3,22 +3,34 @@ import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 import {Button, Content} from '../components/common';
-import { DebtStatusSection, MonthlyBudgetAndExpensesList, RecentExpensesSection, UpcomingBillSection, useDashboardStyle, Welcome } from '../components/pages/Home';
+import {
+  DebtStatusSection,
+  MonthlyBudgetAndExpensesList,
+  RecentExpensesSection,
+  UpcomingBillSection,
+  useDashboardStyle,
+  Welcome,
+} from '../components/pages/Home';
 import BudgetSection from '../components/pages/Home/BudgetSection';
-import { useGetBudgetSummary, useGetBudgetVsExpenses, useGetNextUpcomingBills, useGetProfileInfo } from '../hooks';
+import {
+  useGetBudgetSummary,
+  useGetBudgetVsExpenses,
+  useGetNextUpcomingBills,
+  useGetProfileInfo,
+} from '../hooks';
 import useGetDebtStatus from '../hooks/useGetDebtStatus';
 import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
-import { scale } from '../theme/scale';
+import {scale} from '../theme/scale';
 
 const HomeScreen = () => {
-  const { styles } = useDashboardStyle()
+  const {styles} = useDashboardStyle();
 
-  const { isProfileLoading } = useGetProfileInfo();
-  const {  isDebtStatusLoading } = useGetDebtStatus();
-  const { isBudgetSummaryLoading } = useGetBudgetSummary();
-  const { isComingBillLoading } = useGetNextUpcomingBills();
-  const { isRecentExpenseLoading } = useGetRecentExpenses();
-  const { isBudgetVsExpensesLoading } = useGetBudgetVsExpenses();
+  const {isProfileLoading} = useGetProfileInfo();
+  const {isDebtStatusLoading} = useGetDebtStatus();
+  const {isBudgetSummaryLoading} = useGetBudgetSummary();
+  const {isComingBillLoading} = useGetNextUpcomingBills();
+  const {isRecentExpenseLoading} = useGetRecentExpenses();
+  const {isBudgetVsExpensesLoading} = useGetBudgetVsExpenses();
 
   const isLoading = React.useMemo(() => {
     return (
@@ -35,18 +47,16 @@ const HomeScreen = () => {
     isBudgetSummaryLoading,
     isDebtStatusLoading,
     isComingBillLoading,
-    isRecentExpenseLoading
+    isRecentExpenseLoading,
   ]);
 
   return (
-    <Content containerPadding={1} >
-      <ScrollView 
+    <Content containerPadding={1}>
+      <ScrollView
         style={styles.container}
-        showsVerticalScrollIndicator={false} 
-        contentContainerStyle={{paddingBottom:scale(40)}}
-      >
-
-        <Welcome loading={isLoading} />
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom: scale(40)}}>
+        <Welcome />
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />
 
@@ -57,7 +67,6 @@ const HomeScreen = () => {
         <UpcomingBillSection loading={isLoading} />
 
         <RecentExpensesSection loading={isLoading} />
-        
       </ScrollView>
     </Content>
   );

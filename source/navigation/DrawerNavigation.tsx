@@ -16,7 +16,10 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
 import {useDispatch, useSelector} from 'react-redux';
 import {logoutUser} from '../redux/reducers/login/index.action';
-import {loggedInUserSliceValue} from '../redux/reducers/user';
+import {
+  loggedInUserSliceValue,
+  resetLoggedInData,
+} from '../redux/reducers/user';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
@@ -160,7 +163,10 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
               </Text>
             </>
           )}
-          onPress={() => dispatch(logoutUser())}
+          onPress={() => [
+            dispatch(logoutUser()),
+            dispatch(resetLoggedInData()),
+          ]}
         />
       </View>
     </ScrollView>
