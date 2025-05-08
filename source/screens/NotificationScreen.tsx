@@ -1,49 +1,59 @@
+import React, { useEffect, useCallback } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import React, { useCallback } from 'react';
-import { Content } from '../components/common';
-import { NotificationCard, SkeletonList, useNotificationStyle } from '../components/pages/Notification';
-import { scale } from '../theme/scale';
-import { useGetNotifications } from '../hooks';
-import { SCREEN_HEIGHT } from '../theme/layout';
 import { useNavigation } from '@react-navigation/native';
+
+import { scale } from '../theme/scale';
+import { SCREEN_HEIGHT } from '../theme/layout';
+import { Content } from '../components/common';
+import { SkeletonList } from '../components/pages/Notification';
+import { useGetNotifications } from '../hooks';
+import { useNotificationStyle } from '../components/pages/Notification';
+import { NotificationCard } from '../components/pages/Notification';
+import { NotificationGroup } from '../hooks/index.type';
 
 const NotificationScreen = () => {
   const { styles } = useNotificationStyle();
-  const navigation = useNavigation()
+  const navigation = useNavigation();
   const { notifications, isNotificationsLoading, getNotifications } = useGetNotifications();
 
+  useEffect(() => {
+    getNotifications();
+  }, [navigation]);
 
-  React.useEffect(()=>{
-    getNotifications()
-  },[navigation])
+  const renderNotificationGroup = useCallback(({ item }:{item:NotificationGroup}) => (
+    <View style={{ marginTop: scale(10) }}>
+      <Text style={styles.cardDateText}>{item.date}</Text>
+      {item.notifications.map((notification) => (
+        <NotificationCard key={notification._id} data={notification} />
+      ))}
+    </View>
+  ), [styles]);
 
+  if (isNotificationsLoading) return (
+    <Content headerText="Notifications">
+      <View style={{ height: SCREEN_HEIGHT - 194 }}>
+        <SkeletonList />
+      </View>
+    </Content>
+  );
+
+  if (!notifications?.length) return (
+    <Content headerText="Notifications">
+      <View style={styles.noNotificationContainer}>
+        <Text style={styles.noNotificationText}>No notification available.</Text>
+      </View>
+    </Content>
+  );
 
   return (
     <Content headerText="Notifications">
       <View style={{ height: SCREEN_HEIGHT - 194 }}>
-        {
-          !isNotificationsLoading && notifications?.length > 0 ? (
-            <FlatList
-              data={notifications}
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(_, index) => index.toString()}
-              renderItem={({ item }) => (
-                <View style={{ marginTop: scale(10) }}>
-                  <Text style={styles.cardDateText}>{item.date}</Text>
-                  {item.notifications.map((notification) => (
-                    <NotificationCard key={notification._id} data={notification} />
-                  ))}
-                </View>
-              )}
-            />
-          ) : !isNotificationsLoading && notifications?.length === 0 ? (
-            <View style={styles.noNotificationContainer}>
-              <Text style={styles.noNotificationText}>No notification available.</Text>
-            </View>
-          ) : (
-            <SkeletonList />
-          )
-        }
+        <FlatList
+          data={notifications}
+          keyExtractor={(_, index) => index.toString()}
+          showsVerticalScrollIndicator={false}
+          renderItem={renderNotificationGroup}
+        />
       </View>
     </Content>
   );

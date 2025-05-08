@@ -41,6 +41,16 @@ import Savings from '../screens/Savings';
 import { GoalDetails } from '../components/pages/Savings';
 import AddDebt from '../components/pages/Debt/AddDebt';
 import NotificationScreen from '../screens/NotificationScreen';
+import HomeStack from './stacks/HomeStack';
+import SavingsStack from './stacks/SavingsStack';
+import DebtStack from './stacks/DebtStack';
+import BillsStack from './stacks/BillsStack';
+import ProfileStack from './stacks/ProfileStack';
+import AuthStack from './stacks/AuthStack';
+import BudgetStack from './stacks/BudgetStack';
+import ExpensesStack from './stacks/ExpensesStack';
+import ReportingStack from './stacks/ReportingStack';
+import NotificationStack from './stacks/NotificationStack';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -86,8 +96,8 @@ function Root() {
         headerShown: false,
       }}
       initialRouteName={'Start'}>
+      {/* <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Savings" component={Savings} />
-      <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="AddDebt" component={AddDebt} />
       <Drawer.Screen name="Bills" component={BillScreen} />
       <Drawer.Screen name="AddBill" component={AddBills} />
@@ -103,9 +113,18 @@ function Root() {
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
       <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
       <Drawer.Screen name="Notifications" component={NotificationScreen} />
-      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} /> */}
 
-
+      <Drawer.Screen name="Home" component={HomeStack} />
+      <Drawer.Screen name="Savings" component={SavingsStack} />
+      <Drawer.Screen name="Debt" component={DebtStack} />
+      <Drawer.Screen name="Bills" component={BillsStack} />
+      <Drawer.Screen name="MyProfile" component={ProfileStack} />
+      <Drawer.Screen name="Start" component={AuthStack} />
+      <Drawer.Screen name="Budget" component={BudgetStack} />
+      <Drawer.Screen name="Expenses" component={ExpensesStack} />
+      <Drawer.Screen name="Reporting" component={ReportingStack} />
+      <Drawer.Screen name="Notifications" component={NotificationStack} />
 
     </Drawer.Navigator>
   );

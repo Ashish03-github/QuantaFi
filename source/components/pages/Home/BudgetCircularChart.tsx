@@ -7,30 +7,19 @@ import { CategoryExpenditure } from '../../../hooks/index.type';
 
 
 const calculateProgress = (spent: number, budgeted: number) => {
-    // console.log(spent, budgeted);
-    
-    if (!budgeted || budgeted === 0) return 0;
-    return Math.min((spent / budgeted) * 100, 100);
+  if (!budgeted || budgeted <= 0) return 0;
+  const rawProgress = (spent / budgeted) * 100;
+  return Math.min(Math.max(rawProgress, 0), 100);
 };
 
-const props = {
-    activeStrokeWidth: 25,
-    inActiveStrokeWidth: 25,
-    inActiveStrokeOpacity: 0.2
-};
 
 const BudgetCircularChart = ({data}:{data:CategoryExpenditure[]}) => {
 
     const { Colors } = useTheme()
+
     const getBgColor = (data:CategoryExpenditure, index:number) => {
-        const colors = ['#006D32', '#B84B38', '#002C38']
-        let color = colors[0]
-        if (data?.totalSpent > data?.budgeted) {
-          color = colors[1]
-        } else if (data?.totalSpent <= data?.budgeted) {
-          color = colors[0]
-        }
-        return color
+        const colors = [ Colors.darkGreen, Colors.darkOrange, Colors.backgroundColor2]
+        return colors[index]
     };
 
     const renderCircle = (
