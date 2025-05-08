@@ -55,7 +55,7 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
       </View>
       <View style={styles.graphItemsContainer}>
         {budgetSummary.slice(0, 3).map((item, index) => (
-          <BudgetCategoryItem key={index} item={item} />
+          <BudgetCategoryItem key={index} item={item} index={index} />
         ))}
       </View>
     </View>

@@ -55,9 +55,9 @@ const Content: FC<ContentProps> = props => {
     'MyProfile',
     'Reporting',
     'GoalDetails',
-    ,
     'Notifications',
   ];
+const showBottomTab = bottomTabStacks.includes(route.name);
 
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();

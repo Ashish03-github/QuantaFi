@@ -74,7 +74,6 @@ const ExpensesScreen = () => {
     year: currentYear,
   });
 
-
   const getDateRange = (range: string) => {
     const endDate = new Date();
     const startDate = new Date();
