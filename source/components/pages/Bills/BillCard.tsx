@@ -15,13 +15,19 @@ import { formatCurrency } from '../../../utils/formattedText';
 
 interface BillCardProps {
   item: IBills;
+  selectedTab?:"Upcoming Bills" | "Past Bills";
   onEditPress?: (event: GestureResponderEvent) => void;
   onMarkPaidPress?: () => void;
 }
 
-const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
+const BillCard = ({
+  item,
+  selectedTab, 
+  onEditPress, 
+  onMarkPaidPress
+}: BillCardProps) => {
   const { showToast } = useToast()
-  const {Colors} = useTheme();
+  const {Colors, Fonts} = useTheme();
   const {styles} = useBillStyles();
   
   let paymentStatus = item.status === "Unpaid" ? "Mark as Paid" : item.status
@@ -41,19 +47,18 @@ const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
       </View>
 
       <View style={styles.billDetailsTextContainer}>
-        <View style={{flex: 0.8}}>
+        <View style={{flex: 1}}>
           <Text ellipsizeMode="tail" style={styles.billDetailsText}>
             {item?.notes}
           </Text>
         </View>
-        <View style={{flex: 0.2}} />
       </View>
 
       <View style={styles.billPriceContainer}>
         <View style={styles.priceAndDueDateContainer}>
           <Text style={styles.priceText}>
             {formatCurrency(item?.amount)}{' '}
-            <Text style={{fontSize: 8, color: Colors.primaryColor}}>
+            <Text style={{...Fonts.sz12, color: Colors.primaryColor}}>
               {item?.recurrence}
             </Text>
           </Text>
@@ -62,13 +67,16 @@ const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
           </Text>
         </View>
         <View style={styles.editAndMarkAsPaidContainer}>
-          <TouchableOpacity
-            activeOpacity={btnOpacity}
-            // onPress={() => navigateToUpdateBills(item)}
-            onPress={onEditPress}
-            style={styles.editIconButton}>
-            <EditIcon />
-          </TouchableOpacity>
+
+          { selectedTab === "Upcoming Bills" ? (
+            <TouchableOpacity
+              activeOpacity={btnOpacity}
+              // onPress={() => navigateToUpdateBills(item)}
+              onPress={onEditPress}
+              style={styles.editIconButton}>
+              <EditIcon width={16} height={16}/>
+            </TouchableOpacity>
+          ) :null }
 
           <TouchableOpacity
             activeOpacity={btnOpacity}

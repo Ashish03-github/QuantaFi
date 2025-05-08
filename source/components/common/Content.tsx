@@ -102,7 +102,7 @@ const Content: FC<ContentProps> = props => {
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-            ? 250
+            ? 190
             : props.bottomButtonLabel
             ? 250
             : 20,

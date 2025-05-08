@@ -226,7 +226,7 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView style={{height: SCREEN_HEIGHT - scale(120)}} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{height: SCREEN_HEIGHT + 120 }} showsVerticalScrollIndicator={false}>
 
         <InputBox
           label="Bill Name"
@@ -265,7 +265,7 @@ const AddBills = () => {
           error={state.dueDate.error}
           onChange={() => {}}
           isSpecialDropdown={true}
-          style={styles.subContainerStyle}
+          style={styles.dropdownContainer}
           errorTextStyle={styles.errorText}
           renderCustomRightIcon={<Calander />}
           containerStyle={styles.containerStyle}
@@ -308,7 +308,7 @@ const AddBills = () => {
           selectedTextStyle={styles.placeholderTextStyle}
           placeholderTextStyle={styles.placeholderTextStyle}
           containerStyle={styles.containerStyle}
-          style={styles.subContainerStyle}
+          style={styles.dropdownContainer}
           isSpecialDropdown={true}
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
           renderCustomRightIcon={<Material />}
@@ -332,7 +332,7 @@ const AddBills = () => {
           placeholderTextStyle={styles.placeholderTextStyle}
           containerStyle={styles.containerStyle}
           dropDownStyle={[styles.dropdownItemContainerStyle]}
-          style={styles.subContainerStyle}
+          style={styles.dropdownContainer}
           isSpecialDropdown={true}
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
           renderCustomRightIcon={<Payment />}
@@ -389,19 +389,29 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     },
     subContainerStyle: {
       backgroundColor: Colors.backgroundColor2,
-      height: SCREEN_HEIGHT * 0.07,
-      width: Layout.screenWidth.width - 60,
+      height: SCREEN_HEIGHT * 0.08,
+      width: Layout.screenWidth.width - 40,
+      borderRadius: scale(20),
+      borderWidth: 0,
+      ...Layout.alignItemSelfCenter,
+    },
+    dropdownContainer:{
+      backgroundColor: Colors.backgroundColor2,
+      height: SCREEN_HEIGHT * 0.08,
+      width: Layout.screenWidth.width - 40,
       borderRadius: scale(20),
       borderWidth: 0,
       ...Layout.alignItemSelfCenter,
     },
     noteContainerStyle: {
-      ...Layout.alignItemSelfCenter,
       marginTop: 12,
+      ...Layout.alignItemSelfCenter,
+      
     },
     noteSubContainerStyle: {
-      height: SCREEN_HEIGHT * 0.13,
       ...Layout.alignItemsStart,
+      height: SCREEN_HEIGHT * 0.13,
+      width: Layout.screenWidth.width - 40,
       backgroundColor: Colors.backgroundColor2,
     },
     durationFontText: {

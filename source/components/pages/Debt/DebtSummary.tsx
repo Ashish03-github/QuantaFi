@@ -6,6 +6,7 @@ import { CustomizableSkeleton } from '../../common';
 import { scale } from '../../../theme/scale';
 import DebtSummarySkeleton from './DebtSummarySkeleton';
 import { DebtComparisonResponse, DebtMethodInfo } from '../../../hooks/index.type';
+import { formatCurrency } from '../../../utils/formattedText';
 
 
 interface LoaderProps{
@@ -58,7 +59,7 @@ const DebtSummary = ({
                         >
                             <View style={styles.remainingDebtAndInterestItem}>
                                 <Text style={styles.remainingDebtText}>Total remaining debt</Text>
-                                <Text style={styles.remainingAmountText}>{comparisonData?.totalRemainingDebt}</Text>
+                                <Text style={styles.remainingAmountText}>{formatCurrency(comparisonData?.totalRemainingDebt.replace("$",""))}</Text>
                             </View>
                         </LoaderOrContent>
 
@@ -68,7 +69,7 @@ const DebtSummary = ({
                         >
                             <View style={styles.remainingDebtAndInterestItem}>
                                 <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
-                                <Text style={styles.remainingAmountText}>{data?.totalInterestPaid}</Text>
+                                <Text style={styles.remainingAmountText}>{formatCurrency(data?.totalInterestPaid.replace("$",""))}</Text>
                             </View>
                         </LoaderOrContent>
                     </View>

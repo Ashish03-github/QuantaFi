@@ -36,6 +36,15 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
 
+  const initialFilterState: IfilterState = {
+    startDate: '',
+    endDate: '',
+    status: '',
+    category: '',
+    recurrence: '',
+    sortOrder: '',
+  };
+
   const renderSortDropdown = () => (
     <View style={styles.sortingDropdwonContainer}>
       <View>
@@ -129,9 +138,12 @@ const FilterSection: React.FC<FilterSectionProps> = ({
 
         {isSortingVisible && renderSortDropdown()}
 
-        <View>
-          <Text style={styles.sortText}>Filter By</Text>
-        </View>
+        <TouchableOpacity
+          activeOpacity={btnOpacity}
+          onPress={()=>setFilterState(initialFilterState)}
+        >
+          <Text style={styles.sortText}>Clear Filter</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.dueAndPaidContainer}>
@@ -191,8 +203,9 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           </View>
           <View style={styles.categoryContainer}>
             <Dropdown
-              data={dropDownCategories}
               placeholder="All"
+              dropdownPosition='bottom'
+              data={dropDownCategories}
               value={filterState.category}
               onChange={item =>
                 setFilterState(preVal => ({
@@ -203,6 +216,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
               selectedTextStyle={{fontSize: 10}}
               placeholderTextStyle={{fontSize: 10}}
               renderRightIcon={() => <DropdownIcon />}
+              dropDownStyle={styles.dropdownStyle}
               style={styles.paidDropDownStyle}
             />
             <Text style={styles.secondDropdownContainerText}>Category</Text>

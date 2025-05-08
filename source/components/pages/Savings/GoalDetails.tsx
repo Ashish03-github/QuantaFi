@@ -8,14 +8,14 @@ import { btnOpacity } from '../../../theme/variables'
 import GoalBottomSheet from '../../common/GoalBottomSheet'
 import useGoalsStore, { initialGoalState } from '../../../zustang/store/goalStore'
 import { BillCategories } from '../Bills/AddBills'
-import useSaveGoals from '../../../hooks/useSaveGoals'
-import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native'
+import { RouteProp, useRoute } from '@react-navigation/native'
 import { IActiveGoals } from '../../../hooks/index.type'
 import { formatCurrency } from '../../../utils/formattedText'
 import { SCREEN_HEIGHT } from '../../../theme/layout'
 import useGetGoalById from '../../../hooks/useGetGoalById'
 import useGoalProgress from '../../../hooks/useGoalProgress'
 import GoalsDetailsChart from './GoalsDetailsChart'
+import Icon from 'react-native-vector-icons/AntDesign';
 
 const GoalDetails = () => {
     const { styles } = useSavingStyle()
@@ -47,6 +47,19 @@ const GoalDetails = () => {
     },[id,loading])
 
 
+    useEffect(() => {
+        if (currentBottomSheet === "EditGoal") {
+            setState(prev => ({
+                ...prev,
+                values: {
+                    ...prev.values,
+                    currentAmount: "0",
+                }
+            }));
+        }
+    }, [currentBottomSheet]);
+
+
     // Logics
     const onEditGoalPress = async () => {
         setLoding(true);
@@ -74,7 +87,7 @@ const GoalDetails = () => {
 
         switch (currentBottomSheet) {
             case "EditGoal":
-                returnValue.text = "Let’s update your saved amount!";
+                returnValue.text = "Update your goal amount!";
                 returnValue.content = (
                     <GoalBottomSheet 
                         state={state}
@@ -142,7 +155,7 @@ const GoalDetails = () => {
                                     setCurrentBottomSheet("EditGoal")
                                 }}
                             >
-                                <EditIcon width={25} height={25} />
+                               <Icon name='plus' size={18} />
                             </TouchableOpacity>
                         </View>
                     </View>

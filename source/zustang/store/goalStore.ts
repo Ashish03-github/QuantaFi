@@ -3,7 +3,7 @@ import { IActiveGoals } from '../../hooks/index.type';
 
 export const initialGoalState:IActiveGoals ={
     values:{
-        id: '',
+        _id: '',
         name: '',
         targetAmount: '0',
         currentAmount: '0',
@@ -13,7 +13,7 @@ export const initialGoalState:IActiveGoals ={
         category: ''
     },
     errors:{
-        id: '',
+        _id: '',
         name: '',
         targetAmount: '',
         currentAmount: '',
