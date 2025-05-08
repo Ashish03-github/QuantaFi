@@ -1,34 +1,34 @@
-import { View, Text, TouchableOpacity } from 'react-native'
-import React from 'react'
-import useDashboardStyle from './useDashboardStyle'
-import { useGetProfileInfo } from '../../../hooks'
-import { useNavigation } from '@react-navigation/native'
-import { DrawerNavigation } from '../../../navigation'
+import {View, Text, TouchableOpacity} from 'react-native';
+import React from 'react';
+import useDashboardStyle from './useDashboardStyle';
+import {useNavigation} from '@react-navigation/native';
+import {DrawerNavigation} from '../../../navigation';
+import {useSelector} from 'react-redux';
+import {RootState} from '../../../redux/store';
 
-interface IWelcome {
-    loading:boolean
-}
-const Welcome:React.FC<IWelcome> = ({
-    loading
-}) => {
+const Welcome = () => {
+  const {styles} = useDashboardStyle();
+  const navigation = useNavigation<DrawerNavigation>();
+  const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
 
-    const { styles } = useDashboardStyle()
-    const { profileInfo } = useGetProfileInfo()
-    const navigation = useNavigation<DrawerNavigation>();
+  return (
+    <View style={styles.welcomeSection}>
+      <View style={styles.nameContainer}>
+        <Text style={styles.welcomeText}>Welcome</Text>
+        <Text numberOfLines={1} style={styles.nameText}>
+          {loggedInUser.user?.userProfile?.firstName}{' '}
+          {loggedInUser.user?.userProfile?.lastName}
+        </Text>
+      </View>
+      <View style={styles.trendIndicatiorContainer}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Reporting')}
+          style={styles.trendIndicatior}>
+          <Text style={styles.trendIndicatorText}>All trends and reports</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
 
-    return (
-        <View style={styles.welcomeSection}>
-            <View style={styles.nameContainer}>
-                <Text style={styles.welcomeText}>Welcome</Text>
-                <Text numberOfLines={1} style={styles.nameText}>{profileInfo?.firstName} {profileInfo?.lastName}</Text>
-            </View>
-            <View style={styles.trendIndicatiorContainer}>
-                <TouchableOpacity onPress={() => navigation.navigate('Reporting')} style={styles.trendIndicatior}>
-                    <Text style={styles.trendIndicatorText}>All trends and reports</Text>
-                </TouchableOpacity>
-            </View>
-        </View>
-    )
-}
-
-export default Welcome
+export default Welcome;

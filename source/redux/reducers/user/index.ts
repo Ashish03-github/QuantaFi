@@ -39,9 +39,12 @@ const userSlice = createSlice({
       state.user = action.payload;
       console.log('Fetched logged in user data from storage');
     },
-    reset: state => {
+    resetLoggedInData: state => {
       // traceStoreReducer('User.reset');
-      Object.assign(state, initialState);
+      // Object.assign(state, initialState);
+      state.loading = false;
+      state.error = undefined;
+      state.user = undefined;
     },
     fail: (state, action: PayloadAction<APIErrorResp>) => {
       state.loading = false;
@@ -52,8 +55,13 @@ const userSlice = createSlice({
   },
 });
 
-export const {fail, request, success, fetchLoggedInUserData, reset} =
-  userSlice.actions;
+export const {
+  fail,
+  request,
+  success,
+  fetchLoggedInUserData,
+  resetLoggedInData,
+} = userSlice.actions;
 
 export const loggedInUserSliceValue = (state: RootState) => state.loggedInUser;
 
