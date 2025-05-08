@@ -1,103 +1,87 @@
-import { View, Text, processColor } from 'react-native';
+import {View, processColor} from 'react-native';
 import React from 'react';
+import {CombinedChart} from '../../common';
 import useReportingStyle from './useReportingStyle';
-import { useGetActualVsProjectedChartData, useTheme } from '../../../hooks';
-import { BarChart, BarDataset, LineDatasetConfig } from 'react-native-charts-wrapper';
+import {useTheme} from '../../../hooks';
+import {CategoryExpenseResponse} from '../../../hooks/index.type';
+import {
+  BarDataset,
+  CombinedData,
+  LineDataset,
+  LineDatasetConfig,
+} from 'react-native-charts-wrapper';
 
-const ActualVsProjectedExpensesChart = () => {
+interface ChartProps {
+  xAxisData: string[];
+  actualVsProjectedExpenseChartData?: CategoryExpenseResponse;
+}
 
-    const { Colors, Fonts } = useTheme();
-    const { styles } = useReportingStyle();
-    const { xAxisData, actualVsProjectedExpenseChartData } = useGetActualVsProjectedChartData();
-    const [chartDatasets, setChartDatasets] = React.useState<BarDataset[]>();
+const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
+  xAxisData,
+  actualVsProjectedExpenseChartData,
+}) => {
+  const [chartDataFormatted, setChartDataFormatted] =
+    React.useState<CombinedData>({});
+  const [xAxisDataFormatted, setXAxisDataFormatted] = React.useState<string[]>(
+    [],
+  );
 
-    const petrel = 'rgb(59, 145, 153)';
-    const staticConfig: LineDatasetConfig = {
-        mode: 'CUBIC_BEZIER',
-        drawValues: false,
-        lineWidth: 2,
-        drawCircles: true,
-        circleColor: processColor(petrel),
-        drawCircleHole: false,
-        circleRadius: 5,
-        highlightColor: processColor('transparent'),
-        color: processColor(petrel),
-        valueTextSize: 15,
-    };
+  const {styles} = useReportingStyle();
 
-    React.useEffect(() => {
-        if (actualVsProjectedExpenseChartData) {
-            const datasets: BarDataset[] = [];
-            actualVsProjectedExpenseChartData.chartConfig?.datasets.forEach(dataset => {
-                const data = {
-                    ...dataset,
-                    config: {
-                        ...staticConfig,
-                        color: processColor(dataset.config.color),
-                        circleColor: processColor(dataset.config.circleColor),
-                    },
-                };
-                datasets.push(data);
-            });
-            setChartDatasets(datasets);
-        }
-    }, [actualVsProjectedExpenseChartData]);
-    
-    const yAxisConfig = {
-        left: {
-            axisMinimum: 100,
-            axisMaximum: 1000,
-            labelCount: 4,
-            granularity: 200,
-            granularityEnabled: true,
-            drawGridLines: false,
-            drawAxisLine: true,
-            drawLabels: true,
-            textColor: processColor('white'),
-            textSize: 12,
+  React.useEffect(() => {
+    const chartDataFormattedTemp: CombinedData = {};
+    const barData: BarDataset[] = [];
+
+    if (
+      actualVsProjectedExpenseChartData &&
+      Object.keys(actualVsProjectedExpenseChartData.data).length
+    ) {
+      actualVsProjectedExpenseChartData.chartConfig.datasets.forEach(
+        dataset => {
+          barData.push({
+            ...dataset,
+            config: {
+              ...dataset.config,
+              drawValues: false,
+              color: processColor(dataset.config.color),
+              highlightColor: processColor(dataset.config.color),
+            },
+          });
         },
-        right: {
-            enabled: false,  // Disable the right axis
-        },
-    };
+      );
 
-    const barConfig = {
-        barWidth: 0.3,
-        group: {
+      chartDataFormattedTemp.barData = {
+        dataSets: barData,
+        config: {
+          barWidth: 0.2,
+          group: {
             fromX: 0,
-            groupSpace: 0.25,
-            barSpace: 0.08,
+            groupSpace: 0,
+            barSpace: 0.05,
+          },
         },
-    };
+      };
+      setChartDataFormatted(chartDataFormattedTemp);
+    }
+  }, [actualVsProjectedExpenseChartData]);
 
-    const xAxisConfig = {
-        valueFormatter: xAxisData,
-        position: 'BOTTOM',
-        granularityEnabled: true,
-        granularity: 1,
-        axisMinimum: 0,
-        axisMaximum: 5,
-        centerAxisLabels: true,
-        drawGridLines: false,
-        drawAxisLine: true,
-        drawLabels: true,
-        textColor: processColor('white'),
-        textSize: 12,
-    };
+  React.useEffect(() => {
+    const xAxisDataTemp: string[] = [];
+    if (xAxisData) {
+      xAxisData.forEach(item => xAxisDataTemp.push(''));
+    }
+    setXAxisDataFormatted(xAxisDataTemp);
+  }, [xAxisData]);
 
-    return (
-        <View style={styles.barCharContainer}>
-            <BarChart
-              style={{ flex: 1 }}
-              data={{ dataSets: chartDatasets, config: barConfig }}
-              xAxis={xAxisConfig}
-              yAxis={yAxisConfig}
-              legend={{ enabled: false, textSize: 14, form: 'SQUARE' }}
-              chartDescription={{ text: '' }}
-              animation={{ durationX: 500 }}
-            />
-        </View>
-    );
+  return (
+    <View style={styles.barCharContainer}>
+      <CombinedChart
+        data={chartDataFormatted}
+        xAxisData={xAxisDataFormatted}
+        style={{height: styles.barCharContainer.height}}
+      />
+    </View>
+  );
 };
 
 export default ActualVsProjectedExpensesChart;
