@@ -77,7 +77,7 @@ const ExpensesScreen = () => {
   const getDateRange = (range: string) => {
     const endDate = new Date();
     const startDate = new Date();
-  
+
     if (range === '30days') {
       startDate.setDate(endDate.getDate() - 30);
     } else if (range === '6months') {
@@ -85,16 +85,22 @@ const ExpensesScreen = () => {
     } else if (range === '1year') {
       startDate.setFullYear(endDate.getFullYear() - 1);
     }
-  
+
     return {
       startDate: startDate.toISOString().split('T')[0],
       endDate: endDate.toISOString().split('T')[0],
     };
   };
-  const { startDate, endDate } = getDateRange(selectedRange);
-  const { getExpensesHistoryLoading, summaryTableDataFormatted } =
-  useGetExpenseHistory(
-  selectedCategory === 'All' ? '' : selectedCategory,startDate,endDate);
+  const {startDate, endDate} = getDateRange(selectedRange);
+  const {
+    getExpensesHistoryLoading,
+    getExpensesHistory,
+    summaryTableDataFormatted,
+  } = useGetExpenseHistory(
+    selectedCategory === 'All' ? '' : selectedCategory,
+    startDate,
+    endDate,
+  );
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
@@ -152,7 +158,7 @@ const ExpensesScreen = () => {
       onPress: () => setCurrentExpenseType('yearly'),
     },
   ];
-  
+
   const handleCloseBottomSheet = () => {
     setShowExpenseBottomSheet(false);
     setCurrentExpenseItem({category: '', expense: ''});
@@ -168,6 +174,7 @@ const ExpensesScreen = () => {
     if (data?.success) {
       await getExpenses();
       await getChartData();
+      await getExpensesHistory();
       handleCloseBottomSheet();
     }
   };
