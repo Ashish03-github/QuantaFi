@@ -23,8 +23,6 @@ const useGetExpenses = ({
   const getExpenses = async () => {
     const {response, error} = await makeApiCall<undefined, IGetExpensesRes>();
 
-    console.log(response, error);
-
     if (response?.success) {
       setExpenses(response);
     }

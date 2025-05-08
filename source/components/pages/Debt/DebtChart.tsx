@@ -7,7 +7,7 @@ import {
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {useGetActiveDebt, useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
@@ -15,6 +15,7 @@ import { scale } from '../../../theme/scale';
 import useGetDebtChartData from '../../../hooks/useGetDebtChartData';
 
 interface BudgetChartProps {
+  loading:boolean,
   filterDates: {
     startDate: string;
     endDate: string;
@@ -29,6 +30,7 @@ interface BudgetChartProps {
 }
 
 const DebtChart: React.FC<BudgetChartProps> = ({
+  loading,
   filterDates,
   setfilterDates,
   handleCustomFilter,
@@ -42,6 +44,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, chartData} =
     useGetExpensesAgainstBudget(filterDates);
+  const { getActiveDebts, activeDebt } = useGetActiveDebt()  
   const { debtChartData,labels } = useGetDebtChartData()
 
   const activeCategories = [
@@ -66,7 +69,12 @@ const DebtChart: React.FC<BudgetChartProps> = ({
     valueTextSize: 15,
   };
 
-  React.useEffect(() => {
+
+  React.useEffect(()=>{
+      getActiveDebts()
+  },[loading])
+
+  React.useEffect(() => {    
     if (debtChartData) {
       const datasets: LineDataset[] = [];
       debtChartData.datasets.forEach(dataset => {
@@ -85,27 +93,27 @@ const DebtChart: React.FC<BudgetChartProps> = ({
     }
   }, [debtChartData]);
 
-  const datasets: LineDataset[] = [
-    {
-      values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
-      label: 'avalanche',
-      config: {
-        ...staticConfig,
-        color: processColor(Colors.primaryColor),
-        circleColor: processColor(Colors.primaryColor),
-      },
-    },
-    {
-      values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
-      label: 'snowball',
-      config: {
-        ...staticConfig,
-        color: processColor(Colors.green),
-        circleColor: processColor(Colors.green),
-      },
-    },
-  ];
-  const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25'];
+  // const datasets: LineDataset[] = [
+  //   {
+  //     values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
+  //     label: 'avalanche',
+  //     config: {
+  //       ...staticConfig,
+  //       color: processColor(Colors.primaryColor),
+  //       circleColor: processColor(Colors.primaryColor),
+  //     },
+  //   },
+  //   {
+  //     values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
+  //     label: 'snowball',
+  //     config: {
+  //       ...staticConfig,
+  //       color: processColor(Colors.green),
+  //       circleColor: processColor(Colors.green),
+  //     },
+  //   },
+  // ];
+  // const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25'];
 
   useFocusEffect(
     useCallback(() => {
@@ -160,14 +168,14 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
     <>
     
-    {!getChartDataLoading && 0 > 0 ? 
+    {!getChartDataLoading && chartDatasets.length > 0 && activeDebt.length > 0 ? 
         <View style={styles.chartContainer}>
           <View style={styles.dropdown}>
             <View>
               <Text style={[styles.heading,{fontSize:scale(12)}]}>Overall progress towards {"\n"} becoming debt-free</Text>
             </View>
 
-            <View style={{alignItems:"flex-end"}}>
+            <View>
               <View style={styles.legend}>
                 <View
                   style={[
@@ -189,10 +197,10 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
           {getChartDataLoading ? (
             <BudgetChartSkeleton />
-          ) : 0 > 0 ? (
+          ) : chartDatasets.length > 0 ? (
             <Chart
               datasets={chartDatasets}
-              xAxisData={chartData?.xAxisData}
+              xAxisData={labels}
               style={{height: SCREEN_HEIGHT / 4}}
             />
           ) : null}

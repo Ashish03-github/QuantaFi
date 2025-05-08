@@ -241,6 +241,7 @@ const BillScreen = () => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom:scale(70)}}
         renderItem={({item})=>(
           <BillCard item={item}
             onEditPress={() => navigateToUpdateBills(item)}

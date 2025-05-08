@@ -6,17 +6,23 @@ import { useGetActiveDebt, useGetDebtComparision, useGetPaymentSchedule } from '
 import PaymentScheduleItem from './PaymentScheduleItem'
 import { CustomizableSkeleton } from '../../common'
 
-const PaymentSchedule = () => {
+interface IPaymentSchedule {
+    loading:boolean
+}
+const PaymentSchedule = ({
+    loading
+}:IPaymentSchedule) => {
 
     const { styles } = useDebtStyle()
     // hooks
-    const { isActiveDebtLoading } = useGetActiveDebt()
-    const {isPaymentScheduleLoading,schedules} = useGetPaymentSchedule()
+    const { activeDebt, getActiveDebts } = useGetActiveDebt()
+    const { schedules } = useGetPaymentSchedule()
 
-    if(
-        isActiveDebtLoading || 
-        isPaymentScheduleLoading
-    ) {
+    React.useEffect(()=>{
+        getActiveDebts()
+    },[loading])
+
+    if(loading) {
         return (
             <View style={{ height: scale(140),marginTop:scale(10) }}>
                 <CustomizableSkeleton card={1} cardHeight={140} />
@@ -26,7 +32,7 @@ const PaymentSchedule = () => {
 
     return (
         <>
-            { schedules?.length > 0 ? (
+            { schedules?.length > 0 && activeDebt.length > 0 ? (
             <View style={{marginBottom:scale(20)}}>
                 <Text style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
             

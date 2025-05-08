@@ -72,6 +72,7 @@ const BillCard = ({item, onEditPress, onMarkPaidPress}: BillCardProps) => {
 
           <TouchableOpacity
             activeOpacity={btnOpacity}
+            disabled={item.status === "Unpaid" ? false : true}
             // onPress={() => updatePaymentStatus(item)}
             onPress={item.status === "Unpaid" ? onMarkPaidPress : showAlert}
             style={[styles.editIconButton, {backgroundColor: Colors.green}]}>

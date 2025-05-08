@@ -25,7 +25,7 @@ const styleFn = (
 ) => StyleSheet.create({
     container:{
         width:SCREEN_WIDTH - scale(40),
-        height: SCREEN_HEIGHT - scale(120),
+        // height: SCREEN_HEIGHT - scale(120),
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,
@@ -249,7 +249,7 @@ const styleFn = (
     },
     goalHistoryContainer:{
         width:SCREEN_WIDTH - scale(60),
-        height:scale(200),
+        height:scale(275),
         ...Layout.alignItemSelfCenter
     },
     history_dropdownContainer:{

@@ -24,12 +24,9 @@ export const useUpdatePaymentStatus = (billId:string) =>{
       url: `/auth/bills/${billId}`,
       method: 'PUT',
     });
-    console.log("Bill Id ===>",billId)
     const updatePaymentStatus = async (formData: IBillDetails) => {
       const { showToast } = useToast();
       const { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(formData);
-  
-      console.log("response",response)
   
       if (response?.success) {
         showToast('success', response.message);

@@ -1,13 +1,13 @@
+import React, {useMemo, useState} from 'react';
 import {View, Text} from 'react-native';
-import React from 'react';
 import BudgetCircularChart from './BudgetCircularChart';
 import {scale} from '../../../theme/scale';
 import useDashboardStyle from './useDashboardStyle';
-import {CustomizableSkeleton, Dropdown} from '../../common';
-import {Car, CustomIcon, DropdownIcon, Music, Wrench} from '../../../../assets/icons';
-import {Spoon, Home} from '../../../../assets/icons';
+import {Dropdown} from '../../common';
+import {DropdownIcon} from '../../../../assets/icons';
 import {useGetBudgetSummary, useTheme} from '../../../hooks';
 import BudgetSectionSkeleton from './BudgetSectionSkeleton';
+import BudgetCategoryItem from './BudgetCategoryItem';
 
 interface IBudgetSection {
   loading: boolean;
@@ -15,118 +15,63 @@ interface IBudgetSection {
 
 const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
   const currentMonth = new Date().toLocaleString('default', {month: 'long'});
-  const [dropdownMonths, setDropdownMonths] =
-    React.useState<string>(currentMonth);
+  const [selectedMonth, setSelectedMonth] = useState<string>(currentMonth);
 
   const {Colors} = useTheme();
   const {styles} = useDashboardStyle();
-  const {budgetSummary} = useGetBudgetSummary(dropdownMonths);
+  const {budgetSummary} = useGetBudgetSummary(selectedMonth);
 
-  const months = [
-    {label: 'January', value: 'January'},
-    {label: 'February', value: 'February'},
-    {label: 'March', value: 'March'},
-    {label: 'April', value: 'April'},
-    {label: 'May', value: 'May'},
-    {label: 'June', value: 'June'},
-    {label: 'July', value: 'July'},
-    {label: 'August', value: 'August'},
-    {label: 'September', value: 'September'},
-    {label: 'October', value: 'October'},
-    {label: 'November', value: 'November'},
-    {label: 'December', value: 'December'},
-  ];
+  const months = useMemo(() => {
+    return Array.from({length: 12}, (_, i) => {
+      const month = new Date(0, i).toLocaleString('default', {month: 'long'});
+      return {label: month, value: month};
+    });
+  }, []);
+
+  const renderHeadingWithDropdown = () => (
+    <View style={styles.budgetSectionHeadingAndDropdownContainer}>
+      <Text style={styles.sectionHeadingText}>Budget</Text>
+      <Dropdown
+        data={months}
+        isSpecialDropdown
+        value={selectedMonth}
+        placeholder={currentMonth}
+        dropdownPosition="bottom"
+        style={styles.dropdownStyle}
+        selectedTextStyle={{fontSize: 12}}
+        dropDownStyle={{width: scale(100)}}
+        placeholderTextStyle={{fontSize: 12}}
+        renderRightIcon={() => <DropdownIcon />}
+        containerStyle={styles.dropdownContainerStyle}
+        onChange={item => setSelectedMonth(item.value)}
+      />
+    </View>
+  );
+
+  const renderGraphSection = () => (
+    <View style={styles.budgetGraphSectionContainer}>
+      <View style={{flex: 0.5}}>
+        <BudgetCircularChart data={budgetSummary} />
+      </View>
+      <View style={styles.graphItemsContainer}>
+        {budgetSummary.slice(0, 3).map((item, index) => (
+          <BudgetCategoryItem key={index} item={item} />
+        ))}
+      </View>
+    </View>
+  );
+
+  if (!budgetSummary.length) return null;
 
   return (
     <View style={styles.budgetSectionContainer}>
-      {!loading ? (
-        <>
-          <View style={styles.budgetSectionHeadingAndDropdownContainer}>
-            <Text style={styles.sectionHeadingText}>Budget</Text>
-            <Dropdown
-              data={months}
-              value={dropdownMonths}
-              placeholder={currentMonth}
-              dropdownPosition="bottom"
-              isSpecialDropdown={true}
-              style={styles.dropdownStyle}
-              selectedTextStyle={{fontSize: 12}}
-              dropDownStyle={{width: scale(100)}}
-              placeholderTextStyle={{fontSize: 12}}
-              renderRightIcon={() => <DropdownIcon />}
-              containerStyle={styles.dropdownContainerStyle}
-              onChange={item => setDropdownMonths(item.value)}
-            />
-          </View>
-
-          <View style={styles.budgetGraphSectionContainer}>
-            <View style={{flex: 0.5}}>
-              <BudgetCircularChart data={budgetSummary} />
-            </View>
-            <View style={styles.graphItemsContainer}>
-              {budgetSummary.slice(0, 3).map((item, i) => {
-                const category = item?.category;
-
-                const renderIcon = () => {
-                  switch (category) {
-                    case 'Rent':
-                      return <Home width={20} height={20} color="white" />;
-                    case 'Groceries':
-                      return <Spoon width={20} height={20} color="white" />;
-                    case 'Utilities':
-                      return <Wrench width={20} height={20} color="white" />;
-                    case 'Entertainment':
-                        return <Music width={20} height={20} color="white" />;
-                    case 'Transportation':
-                        return <Car width={20} height={20} color="white" />;
-                    default:
-                        return <CustomIcon width={20} height={20} color="white" />;
-                  }
-                };
-
-                const getBgColor = () => {
-                  const colors = ['#006D32', '#B84B38', '#002C38']
-                  let color = colors[0]
-                  if (item.totalSpent > item.budgeted) {
-                    color = colors[1]
-                  } else if (item.totalSpent === item.budgeted) {
-                    color = colors[2]
-                  }
-
-                  return color
-                };
-
-                return (
-                  <View
-                    style={{width: scale(55), marginRight: scale(10)}}
-                    key={i}>
-                    <Text
-                      ellipsizeMode="tail"
-                      numberOfLines={1}
-                      style={styles.graphItemHeading}>
-                      {category}
-                    </Text>
-                    <Text
-                      ellipsizeMode="tail"
-                      numberOfLines={1}
-                      style={styles.graphItemAmount}>
-                      ${item?.budgeted}
-                    </Text>
-                    <View
-                      style={[
-                        styles.iconContainer,
-                        {backgroundColor: getBgColor()},
-                      ]}>
-                      {renderIcon()}
-                    </View>
-                  </View>
-                );
-              })}
-            </View>
-          </View>
-        </>
-      ) : (
+      {loading ? (
         <BudgetSectionSkeleton />
+      ) : (
+        <>
+          {renderHeadingWithDropdown()}
+          {renderGraphSection()}
+        </>
       )}
     </View>
   );

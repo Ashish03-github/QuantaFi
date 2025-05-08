@@ -179,6 +179,28 @@ export interface ISaveExpensesReq {
   date: string;
 }
 
+export interface HExpense {
+  _id: string;
+  userId: string;
+  amount: number;
+  category: string;
+  date: string;
+  isCustomCategory: boolean;
+  source: string;
+  linkedId?: string; // Optional since "Groceries" doesn't have it
+  __v: number;
+  monthYear: string;
+}
+
+export interface IFilteredExpensesResponse {
+  success: boolean;
+  message: string;
+  startDate: string;
+  endDate: string;
+  totalExpenses: number;
+  expenses: HExpense[];
+}
+
 // const data = {
 //   success: true,
 //   message: 'Expenses vs Budget data retrieved successfully.',
@@ -374,9 +396,26 @@ export interface PaymentScheduleResponse {
   schedule: PaymentSchedule[];
 }
 
+
+interface DatasetConfig {
+  color: string;
+  circleColor: string;
+}
+
+interface DatasetValue {
+  date: string;
+  amount: number;
+}
+
+interface Dataset {
+  config: DatasetConfig;
+  label: string;
+  values: DatasetValue[];
+}
 export interface DebtProgressDataset {
   label: string;
   data: number[];
+  datasets:Dataset[],
   borderColor: string;
   backgroundColor: string;
   tension: number;
@@ -385,7 +424,8 @@ export interface DebtProgressResponse {
   success: boolean;
   message: string;
   labels: string[];
-  datasets: DebtProgressDataset[];
+  xAxisData:string[]
+  datasets: Dataset[];
 }
 
 // Profile

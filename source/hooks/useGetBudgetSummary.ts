@@ -19,12 +19,10 @@ const useGetBudgetSummary = (month = new Date().toLocaleString('default', { mont
         }
 
         if (!response?.success && response?.message) {
-            showToast('error', response.message);
             setBudgetSummary([]);
         }
 
         if (error) {
-            showToast('error', error.message);
             setBudgetSummary([]);
         }
     }

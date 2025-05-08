@@ -6,32 +6,54 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import React from 'react';
+import React, { useCallback } from 'react';
 import {
   DrawerItem,
+  useDrawerStatus,
   DrawerContentComponentProps,
 } from '@react-navigation/drawer';
-import {useTheme} from '../hooks';
+import {useGetProfileInfo, useTheme} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {logoutUser} from '../redux/reducers/login/index.action';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
+  const drawerStatus = useDrawerStatus();
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
 
+  // hook
+  const { profileInfo, getProfileInfo, isProfileLoading } = useGetProfileInfo()
+
+  React.useEffect(() => {
+    if (drawerStatus === 'open') {
+      getProfileInfo();
+    }
+  }, [drawerStatus]);
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View>
         <View style={styles.logoContainer}>
           <Image source={Colors.logo} style={styles.logo} />
-          <Text style={styles.userName}>John Smith</Text>
-          <Text style={styles.userEmail}>johnsmith@example.com</Text>
+          {
+            !isProfileLoading ? (
+              <>
+                <Text style={styles.userName}>{`${profileInfo?.firstName} ${profileInfo?.lastName}`}</Text>
+                <Text style={styles.userEmail}>{`${profileInfo?.email}`}</Text>
+              </>
+            ) : (
+              <>
+              <Text style={styles.userName}>loading ...</Text>
+              <Text style={styles.userEmail}>loading ...</Text>
+            </>
+            )
+          }
         </View>
 
         <View style={styles.navItems}>

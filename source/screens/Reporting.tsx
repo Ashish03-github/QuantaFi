@@ -9,7 +9,7 @@ const Reporting = () => {
   
   return (
     <Content headerText='Reporting'>
-      <ScrollView showsVerticalScrollIndicator={false} style={{ height:SCREEN_HEIGHT - scale(185) }} >
+      <ScrollView showsVerticalScrollIndicator={false} style={{ height:SCREEN_HEIGHT - scale(230) }} >
 
         <BudgetTrendChart />
 
