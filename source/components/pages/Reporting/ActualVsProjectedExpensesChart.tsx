@@ -10,7 +10,7 @@ const ActualVsProjectedExpensesChart = () => {
     const { styles } = useReportingStyle()
     const { xAxisData, actualVsProjectedExpenseChartData } = useGetActualVsProjectedChartData()
     const [chartDatasets, setChartDatasets] = React.useState<BarDataset[]>();
-
+    console.log(actualVsProjectedExpenseChartData)
     const petrel = 'rgb(59, 145, 153)';
     const staticConfig: LineDatasetConfig = {
     // mode: 'LINEAR',
@@ -44,75 +44,129 @@ const ActualVsProjectedExpensesChart = () => {
     }
     }, [actualVsProjectedExpenseChartData]);
 
-    let dataset = {
-        dataSets: [
-            {
-              "values": [
-                {
-                  "y": 500
-                },
-                {
-                  "y": 400
-                },
-                {
-                  "y": 600
-                },
-                {
-                  "y": 500
-                },
-                {
-                  "y": 600
-                },
-                {
-                  "y": 700
-                }
-              ],
-              "label": "Actual",
-              "config": {
-                "color": processColor("#005871"),
-                "circleColor": "#1E3A8A",
-                drawValues: false,
-              }
-            },
-            {
-              "values": [
-                {
-                  "y": 400
-                },
-                {
-                  "y": 350
-                },
-                {
-                  "y": 800
-                },
-                {
-                  "y": 600
-                },
-                {
-                  "y": 200
-                },
-                {
-                  "y": 700
-                }
-              ],
-              "label": "Projected",
-              "config": {
-                "color": processColor("#88E1FA"),
-                "circleColor": "#60A5FA",
-                drawValues: false,
-              }
-            }
-        ],
-        config: {
-          barWidth: 0.3,
-          barCornerRadius: 50,
-          group: {
-            fromX: 0,
-            groupSpace: 0.25,
-            barSpace: 0.08,
-          },
+    let data = {
+      "success": true,
+      "category": "All Categories",
+      "data": [
+        {
+          "month": "Dec 2024",
+          "budgeted": 0,
+          "spent": 0
         },
+        {
+          "month": "Jan 2025",
+          "budgeted": 0,
+          "spent": 0
+        },
+        {
+          "month": "Feb 2025",
+          "budgeted": 0,
+          "spent": 0
+        },
+        {
+          "month": "Mar 2025",
+          "budgeted": 0,
+          "spent": 0
+        },
+        {
+          "month": "Apr 2025",
+          "budgeted": 1050,
+          "spent": 0
+        },
+        {
+          "month": "May 2025",
+          "budgeted": 0,
+          "spent": 831521
+        }
+      ],
+      "chartConfig": {
+        "success": true,
+        "message": "Actual vs Projected expenses calculated successfully.",
+        "xAxisData": [
+          "Dec 2024",
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025",
+          "Apr 2025",
+          "May 2025"
+        ],
+        "datasets": [
+          {
+            "values": [
+              {
+                "y": 0,
+                "marker": "Actual - Dec 2024: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Actual - Jan 2025: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Actual - Feb 2025: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Actual - Mar 2025: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Actual - Apr 2025: $0"
+              },
+              {
+                "y": 831521,
+                "marker": "Actual - May 2025: $831521"
+              }
+            ],
+            "label": "Actual",
+            "config": {
+              "color": "#005871",
+              "circleColor": "#005871"
+            }
+          },
+          {
+            "values": [
+              {
+                "y": 0,
+                "marker": "Projected - Dec 2024: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Projected - Jan 2025: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Projected - Feb 2025: $0"
+              },
+              {
+                "y": 0,
+                "marker": "Projected - Mar 2025: $0"
+              },
+              {
+                "y": 1050,
+                "marker": "Projected - Apr 2025: $1050"
+              },
+              {
+                "y": 0,
+                "marker": "Projected - May 2025: $0"
+              }
+            ],
+            "label": "Projected",
+            "config": {
+              "color": "#88E1FA",
+              "circleColor": "#88E1FA"
+            }
+          }
+        ]
+      }
     }
+
+    const months = data.chartConfig.xAxisData;
+
+const actualData = data.chartConfig.datasets[0].values.map(item => ({ y: item.y }));
+const projectedData = data.chartConfig.datasets[1].values.map(item => ({ y: item.y }));
+
+const markers = data.chartConfig.datasets[0].values.map(item => item.marker);
 
     const barConfig = {
         barWidth: 0.3,
@@ -157,16 +211,84 @@ const ActualVsProjectedExpensesChart = () => {
 
     return (
         <View style={styles.barCharContainer}>
-          <BarChart
-            style={{ flex: 1 }}
-            data={dataset}
-            // data={{dataSets:chartDatasets,config:barConfig}}
-            xAxis={xAxisConfig}
-            yAxis={yAxisConfig}
-            legend={{ enabled: false, textSize: 14, form: 'SQUARE'}}
-            chartDescription={{ text: '' }}
-            animation={{ durationX: 500 }}
-          />
+           <BarChart
+    style={{ flex: 1 }}
+    data={{
+      dataSets: [
+        {
+          values: actualData,
+          label: 'Actual',
+          config: {
+            color: processColor('#005871'),
+            barShadowColor: processColor('#f0f0f0'),
+            highlightAlpha: 90,
+            highlightColor: processColor('#005871'),
+          },
+        },
+        {
+          values: projectedData,
+          label: 'Projected',
+          config: {
+            color: processColor('#88E1FA'),
+            barShadowColor: processColor('#f0f0f0'),
+            highlightAlpha: 90,
+            highlightColor: processColor('#88E1FA'),
+          },
+        },
+      ],
+      config: {
+        barWidth: 0.3,
+        group: {
+          fromX: 0,
+          groupSpace: 0.2,
+          barSpace: 0.1,
+        },
+      },
+    }}
+    xAxis={{
+      valueFormatter: months,
+      granularityEnabled: true,
+      granularity: 1,
+      drawLabels: true,
+      position: 'BOTTOM',
+    }}
+    yAxis={{
+      left: {
+        drawGridLines: false,
+      },
+      right: {
+        enabled: false,
+      },
+    }}
+    animation={{
+      durationX: 1000,
+    }}
+    legend={{
+      enabled: true,
+      textSize: 14,
+      form: 'SQUARE',
+      formSize: 14,
+      xEntrySpace: 10,
+    }}
+    marker={{
+      enabled: true,
+      markerColor: processColor('#F0C0FF8C'),
+      textColor: processColor('black'),
+      textSize: 14,
+      // You'll need to customize this further using native `MarkerView` if you want detailed formatting.
+    }}
+    drawValueAboveBar={false}
+    drawBarShadow={false}
+    highlightPerTapEnabled={true}
+    drawGridBackground={false}
+    chartDescription={{ text: '' }}
+    onSelect={(event) => {
+      const entry = event.nativeEvent;
+      if (entry && entry.data) {
+        console.log('Selected marker: ', entry);
+      }
+    }}
+  />
         </View>
     )
 }

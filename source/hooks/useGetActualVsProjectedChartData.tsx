@@ -5,7 +5,7 @@ import { BudgetDataset, BudgetTrendResponse, CategoryExpenseResponse } from './i
 import useToast from './useToast'
 import { useFocusEffect } from '@react-navigation/native'
 
-const useGetActualVsProjectedChartData = (category:string = 'Transportation') => {
+const useGetActualVsProjectedChartData = (category:string = "") => {
 
     const [actualVsProjectedExpenseChartData, setActualVsProjectedExpenseChartData] = React.useState<CategoryExpenseResponse>()
     const [xAxisData,setxAxisData] = useState<string[]>([])
@@ -18,6 +18,8 @@ const useGetActualVsProjectedChartData = (category:string = 'Transportation') =>
 
     const getActualVsProjectedExpenseChartData = async () =>{
         let { response, error } = await makeApiCall<undefined, CategoryExpenseResponse>()
+        console.log("Response =>",response);
+        
         if(response?.success) {
             setxAxisData(response.chartConfig.xAxisData)
             setActualVsProjectedExpenseChartData(response)
