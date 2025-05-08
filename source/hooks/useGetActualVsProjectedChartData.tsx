@@ -1,11 +1,45 @@
-import { View, Text } from 'react-native'
+import { View, Text, processColor } from 'react-native'
 import React, { useCallback, useState } from 'react'
 import useApi from './useApi'
 import { BudgetDataset, BudgetTrendResponse, CategoryExpenseResponse } from './index.type'
 import useToast from './useToast'
 import { useFocusEffect } from '@react-navigation/native'
 
-const useGetActualVsProjectedChartData = (category:string = "") => {
+
+const processChartData = (apiResponse:CategoryExpenseResponse) => {
+    const { xAxisData, datasets } = apiResponse.chartConfig;
+    const processedData = {
+      dataSets: datasets.map((dataset) => {
+        return {
+          values: dataset.values.map((value) => ({
+            y: value.y,
+          })),
+          label: dataset.label,
+          config: {
+            color: processColor(dataset.config.color),
+            circleColor: dataset.config.circleColor,
+            drawValues: false,
+          },
+        };
+      }),
+      config: {
+        barWidth: 0.3,
+        barCornerRadius: 50,
+        group: {
+          fromX: 0,
+          groupSpace: 0.25,
+          barSpace: 0.08,
+        },
+      },
+    };
+  
+    return {
+      xAxisData,  // You can use the xAxisData directly
+      dataset: processedData,
+    };
+  };
+
+const useGetActualVsProjectedChartData = (category:string = '') => {
 
     const [actualVsProjectedExpenseChartData, setActualVsProjectedExpenseChartData] = React.useState<CategoryExpenseResponse>()
     const [xAxisData,setxAxisData] = useState<string[]>([])
@@ -18,10 +52,11 @@ const useGetActualVsProjectedChartData = (category:string = "") => {
 
     const getActualVsProjectedExpenseChartData = async () =>{
         let { response, error } = await makeApiCall<undefined, CategoryExpenseResponse>()
-        console.log("Response =>",response);
         
         if(response?.success) {
-            setxAxisData(response.chartConfig.xAxisData)
+            setxAxisData(response.chartConfig.xAxisData) 
+            const formattedData = processChartData(response);
+            // console.log("Formated ==>",formattedData);
             setActualVsProjectedExpenseChartData(response)
         }
 
