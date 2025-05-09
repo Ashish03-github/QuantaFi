@@ -1,53 +1,58 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useState } from 'react'
-import useApi from './useApi'
-import { BudgetDataset, BudgetTrendResponse, CategoryExpenseResponse } from './index.type'
-import useToast from './useToast'
-import { useFocusEffect } from '@react-navigation/native'
+import React, {useCallback, useState} from 'react';
+import useApi from './useApi';
+import {CategoryExpenseResponse} from './index.type';
+import useToast from './useToast';
+import {useFocusEffect} from '@react-navigation/native';
 
-const useGetActualVsProjectedChartData = (category:string = 'Transportation') => {
+const useGetActualVsProjectedChartData = (category: string = '') => {
+  const [
+    actualVsProjectedExpenseChartData,
+    setActualVsProjectedExpenseChartData,
+  ] = React.useState<CategoryExpenseResponse>();
+  const [xAxisData, setxAxisData] = useState<string[]>([]);
+  const {loading: actualVsProjectedExpenseChartLoading, makeApiCall} = useApi({
+    url: `/auth/trends/actual-vs-projected?months=6&categories=${category}`,
+    method: 'GET',
+  });
 
-    const [actualVsProjectedExpenseChartData, setActualVsProjectedExpenseChartData] = React.useState<CategoryExpenseResponse>()
-    const [xAxisData,setxAxisData] = useState<string[]>([])
-    const { loading:actualVsProjectedExpenseChartLoading, makeApiCall } = useApi({
-        url:`/auth/trends/actual-vs-projected?months=6&categories=${category}`,
-        method:"GET"
-    })
+  const {showToast} = useToast();
 
-    const {showToast} = useToast();
+  const getActualVsProjectedExpenseChartData = async () => {
+    let {response, error} = await makeApiCall<
+      undefined,
+      CategoryExpenseResponse
+    >();
 
-    const getActualVsProjectedExpenseChartData = async () =>{
-        let { response, error } = await makeApiCall<undefined, CategoryExpenseResponse>()
-        if(response?.success) {
-            setxAxisData(response.chartConfig.xAxisData)
-            setActualVsProjectedExpenseChartData(response)
-        }
-
-        if (!response?.success && response?.message) {
-            showToast('error', response.message);
-            setxAxisData([])
-            setActualVsProjectedExpenseChartData(undefined);
-        }
-
-        if (error) {
-            showToast('error', error.message);
-            setxAxisData([])
-            setActualVsProjectedExpenseChartData(undefined);
-        }
+    if (response?.success) {
+      setxAxisData(response.chartConfig.xAxisData);
+      setActualVsProjectedExpenseChartData(response);
     }
 
-    useFocusEffect(
-        useCallback(()=>{
-            getActualVsProjectedExpenseChartData()
-        },[])
-    )
-  
-    return {
-        xAxisData,
-        actualVsProjectedExpenseChartData,
-        getActualVsProjectedExpenseChartData,
-        actualVsProjectedExpenseChartLoading,
+    if (!response?.success && response?.message) {
+      showToast('error', response.message);
+      setxAxisData([]);
+      setActualVsProjectedExpenseChartData(undefined);
     }
-}
 
-export default useGetActualVsProjectedChartData
+    if (error) {
+      showToast('error', error.message);
+      setxAxisData([]);
+      setActualVsProjectedExpenseChartData(undefined);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getActualVsProjectedExpenseChartData();
+    }, [category]),
+  );
+
+  return {
+    xAxisData,
+    actualVsProjectedExpenseChartData,
+    getActualVsProjectedExpenseChartData,
+    actualVsProjectedExpenseChartLoading,
+  };
+};
+
+export default useGetActualVsProjectedChartData;

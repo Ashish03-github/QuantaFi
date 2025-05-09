@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {View, Text} from 'react-native';
 import BudgetCircularChart from './BudgetCircularChart';
 import {scale} from '../../../theme/scale';
@@ -19,7 +19,7 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
 
   const {Colors} = useTheme();
   const {styles} = useDashboardStyle();
-  const {budgetSummary} = useGetBudgetSummary(selectedMonth);
+  const { budgetSummary, getBudgetSummary, isBudgetSummaryLoading} = useGetBudgetSummary(selectedMonth);
 
   const months = useMemo(() => {
     return Array.from({length: 12}, (_, i) => {
@@ -27,6 +27,16 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
       return {label: month, value: month};
     });
   }, []);
+
+  // useEffect(() => {
+  //   const fetchBudgetData = async () => {
+  //     setIsLocalLoading(true);
+  //     await getBudgetSummary(selectedMonth); // assume it returns a promise
+  //     setIsLocalLoading(false);
+  //   };
+
+  //   fetchBudgetData();
+  // }, [selectedMonth]);
 
   const renderHeadingWithDropdown = () => (
     <View style={styles.budgetSectionHeadingAndDropdownContainer}>
@@ -49,23 +59,33 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
   );
 
   const renderGraphSection = () => (
-    <View style={styles.budgetGraphSectionContainer}>
-      <View style={{flex: 0.5}}>
-        <BudgetCircularChart data={budgetSummary} />
-      </View>
-      <View style={styles.graphItemsContainer}>
-        {budgetSummary.slice(0, 3).map((item, index) => (
-          <BudgetCategoryItem key={index} item={item} />
-        ))}
-      </View>
-    </View>
+    <>
+      {
+        !budgetSummary.length && !isBudgetSummaryLoading ? (
+          <View style={{height:scale(150),justifyContent:"center",alignItems:"center"}}>
+            <Text style={styles.noRecentExpenseText}>No data available for this month.</Text>
+          </View>
+        ) : (
+          <View style={styles.budgetGraphSectionContainer}>
+            <View style={{flex: 0.5}}>
+              <BudgetCircularChart data={budgetSummary} />
+            </View>
+            <View style={styles.graphItemsContainer}>
+              {budgetSummary.slice(0, 3).map((item, index) => (
+                <BudgetCategoryItem key={index} item={item} index={index} />
+              ))}
+            </View>
+          </View>
+        )
+      }
+    
+    </>
   );
 
-  if (!budgetSummary.length) return null;
 
   return (
     <View style={styles.budgetSectionContainer}>
-      {loading ? (
+      {loading && isBudgetSummaryLoading ? (
         <BudgetSectionSkeleton />
       ) : (
         <>

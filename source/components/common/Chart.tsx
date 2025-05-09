@@ -18,6 +18,9 @@ export interface ChartProps {
   drawXGridLines?: boolean;
   drawYGridLines?: boolean;
   valueFormatter?: ValueFormatter;
+  drawGridLines?:boolean;
+  drawAxisLine?:boolean;
+  drawLabels?:boolean;
   style?: StyleProp<ViewStyle>;
 }
 

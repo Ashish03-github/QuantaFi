@@ -246,24 +246,24 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                         <View style={styles.dropdownItemContainer}>
                             <Text style={styles.categoryText}>Category</Text>
                             <DropdownComponent
-                                data={dropDownCategories}
-                                dropdownPosition="top"
                                 placeholder="Category"
+                                dropdownPosition="top"
+                                data={dropDownCategories}
                                 error={state.errors.category}
                                 value={state.values?.category}
-                                onChange={(item) => {
-                                setState((prev) => ({
-                                    ...prev,
-                                    values: { ...prev.values, category: item.value },
-                                    errors: { ...prev.errors, category: "" },
-                                }));
-                                }}
+                                style={styles.categoryDropdownContainer}
                                 errorTextStyle={styles.dropdownErrorText}
                                 selectedTextStyle={styles.dropdownCategoriesText}
                                 placeholderTextStyle={styles.dropdownCategoriesText}
-                                dropDownStyle={{ width: scale(133), marginLeft: scale(-20) }}
+                                dropDownStyle={{ width: scale(170), marginLeft: scale(-20) }}
                                 renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                                style={styles.categoryDropdownContainer}
+                                onChange={(item) => {
+                                    setState((prev) => ({
+                                        ...prev,
+                                        values: { ...prev.values, category: item.value },
+                                        errors: { ...prev.errors, category: "" },
+                                    }));
+                                }}
                             />
                         </View>
 
@@ -286,12 +286,12 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                             errors: { ...prev.errors, targetMonth: "" },
                                         }))
                                     }}
+                                    style={styles.monthDropdwonContainer}
                                     errorTextStyle={styles.dropdownErrorText}
                                     dropDownStyle={{ width: scale(133), marginLeft: scale(-20) }}
                                     selectedTextStyle={styles.dropdownCategoriesText}
                                     placeholderTextStyle={styles.dropdownCategoriesText}
                                     renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                                    style={styles.categoryDropdownContainer}
                                 />
                                 <DropdownComponent
                                     data={Years}

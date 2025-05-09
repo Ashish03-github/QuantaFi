@@ -396,7 +396,6 @@ export interface PaymentScheduleResponse {
   schedule: PaymentSchedule[];
 }
 
-
 interface DatasetConfig {
   color: string;
   circleColor: string;
@@ -415,7 +414,7 @@ interface Dataset {
 export interface DebtProgressDataset {
   label: string;
   data: number[];
-  datasets:Dataset[],
+  datasets: Dataset[];
   borderColor: string;
   backgroundColor: string;
   tension: number;
@@ -424,8 +423,13 @@ export interface DebtProgressResponse {
   success: boolean;
   message: string;
   labels: string[];
-  xAxisData:string[]
-  datasets: Dataset[];
+  xAxisData: string[];
+  // datasets: Dataset[];
+  datasets: {
+    config: {circleColor: string; color: string};
+    label: string;
+    values?: Array<number | LineValue>;
+  }[];
 }
 
 // Profile

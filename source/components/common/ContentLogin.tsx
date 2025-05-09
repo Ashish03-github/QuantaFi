@@ -17,6 +17,11 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
 
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
+  // const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+
+  // React.useEffect(() => {
+  //   console.log(loggedInUser);
+  // }, [loggedInUser]);
 
   useFocusEffect(
     React.useCallback(() => {

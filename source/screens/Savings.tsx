@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Content } from '../components/common';
 import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection';
 import GoalsHistory from '../components/pages/Savings/GoalsHistory';
@@ -26,6 +26,7 @@ const Savings = () => {
     handleSave,
     handleEdit,
     handleDelete,
+    // handleAddNewGoal
   } = goalHandlerFunctions();
 
   const [dropDownCategories, setDropDownCategories] = React.useState<SavingsCategories[]>([]);
@@ -49,12 +50,12 @@ const Savings = () => {
 
   const bottomSheet = GoalBottomSheetManager({
     state,
+    loading,
     setState,
     dropDownCategories,
     onSaveGoals: handleSave,
     onEditGoalPress: handleEdit,
     onDeleteGoalPress: handleDelete,
-    loading,
   });
 
   return (
@@ -66,14 +67,12 @@ const Savings = () => {
       bottomSheetContent={bottomSheet.content}
       onCloseBottomSheet={bottomSheet.handleClose}
     >
-      <View style={styles.container}>
-        <ActiveGoalSection
-          state={state}
-          setState={setState}
-          isLoading={loading}
-        />
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+
+        <ActiveGoalSection state={state} setState={setState} isLoading={loading} />
+
         <GoalsHistory isLoading={loading} />
-      </View>
+      </ScrollView>
     </Content>
   );
 };

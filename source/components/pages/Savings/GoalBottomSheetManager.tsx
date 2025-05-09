@@ -1,9 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { scale } from '../../../theme/scale';
 import GoalBottomSheet from '../../common/GoalBottomSheet';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import { IActiveGoals } from '../../../hooks/index.type';
 import { BillCategories } from '../Bills/AddBills';
+import { useFocusEffect } from '@react-navigation/native';
 
 interface GoalBottomSheetManagerProps {
   state: IActiveGoals;
@@ -17,14 +18,45 @@ interface GoalBottomSheetManagerProps {
 
 const GoalBottomSheetManager = ({
   state,
+  loading,
   setState,
-  dropDownCategories,
   onSaveGoals,
   onEditGoalPress,
   onDeleteGoalPress,
-  loading,
+  dropDownCategories,
 }: GoalBottomSheetManagerProps) => {
   const { currentBottomSheet, setCurrentBottomSheet } = useGoalsStore();
+
+  const initialGoalState: IActiveGoals = {
+    values: {
+      _id: '',
+      name: '',
+      category: '',
+      percentage:'',
+      targetYear:'',
+      targetAmount: '',
+      targetMonth: '',
+      currentAmount:'',
+    },
+    errors: {
+      _id: '',
+      name: '',
+      category: '',
+      percentage:'',
+      targetYear:'',
+      targetAmount: '',
+      targetMonth: '',
+      currentAmount:'',
+    }
+  };
+
+  useFocusEffect(
+    useCallback(()=>{
+      if (currentBottomSheet === "AddGoal") {
+        setState(initialGoalState);
+    }
+    },[currentBottomSheet])
+  )
 
   const bottomSheetProps = useMemo(() => {
     let content: JSX.Element | null = <></>;
@@ -42,8 +74,8 @@ const GoalBottomSheetManager = ({
             state={state}
             setState={setState}
             isLoading={loading}
-            dropDownCategories={dropDownCategories}
             onPress={onSaveGoals}
+            dropDownCategories={dropDownCategories}
           />
         );
         break;
@@ -54,8 +86,8 @@ const GoalBottomSheetManager = ({
             type="Edit"
             state={state}
             setState={setState}
-            dropDownCategories={dropDownCategories}
             onPress={onEditGoalPress}
+            dropDownCategories={dropDownCategories}
           />
         );
         break;
@@ -66,9 +98,10 @@ const GoalBottomSheetManager = ({
             type="Delete"
             state={state}
             setState={setState}
-            onPress={onDeleteGoalPress}
             isLoading={loading}
             dropDownCategories={[]}
+            onClose={handleClose}
+            onPress={onDeleteGoalPress}
           />
         );
         height = scale(260);

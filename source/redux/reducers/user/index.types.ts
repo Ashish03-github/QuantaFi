@@ -13,6 +13,7 @@ export interface IUser {
   lastName?: string;
   phoneNumber?: string;
   _id: string;
+  notificationMethods: string[];
 }
 
 export interface IUserResp {

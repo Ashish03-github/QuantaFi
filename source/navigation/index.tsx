@@ -30,17 +30,16 @@ import {
 } from '@react-navigation/drawer';
 import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
-import {useDispatch, useSelector} from 'react-redux';
+import {useDispatch} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
-import {useRefreshToken} from '../hooks';
-import {RootState} from '../redux/store';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
-import { IBills} from '../hooks/index.type';
+import {IBills} from '../hooks/index.type';
 import Savings from '../screens/Savings';
-import { GoalDetails } from '../components/pages/Savings';
+import {GoalDetails} from '../components/pages/Savings';
 import AddDebt from '../components/pages/Debt/AddDebt';
 import NotificationScreen from '../screens/NotificationScreen';
+import BootSplash from 'react-native-bootsplash';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -56,15 +55,15 @@ export type RootDrawerParamList = {
   Budget: undefined;
   Expenses: undefined;
   Debt?: undefined;
-  AddDebt:{ id?: string };
+  AddDebt: {id?: string};
   Notifications?: undefined;
   MyProfile?: undefined;
   Bills?: undefined;
   AddBill: {data?: IBills};
-  Savings:undefined;
-  GoalDetails:{ id?: string };
-  Reporting:undefined
-  Notification:undefined
+  Savings: undefined;
+  GoalDetails: {id?: string};
+  Reporting: undefined;
+  Notification: undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -81,42 +80,61 @@ function Root() {
       drawerContent={(props: DrawerContentComponentProps) => (
         <DrawerNavigation {...props} />
       )}
+      backBehavior="history"
       screenOptions={{
         ...TransitionPresets.SlideFromRightIOS,
         headerShown: false,
       }}
       initialRouteName={'Start'}>
-      <Drawer.Screen name="Savings" component={Savings} />
-      <Drawer.Screen name="Home" component={HomeScreen} />
-      <Drawer.Screen name="AddDebt" component={AddDebt} />
-      <Drawer.Screen name="Bills" component={BillScreen} />
-      <Drawer.Screen name="AddBill" component={AddBills} />
       <Drawer.Screen name="Start" component={StartScreen} />
       <Drawer.Screen name="Login" component={LoginScreen} />
-      <Drawer.Screen name='Reporting' component={Reporting} />
-      <Drawer.Screen name="MyProfile" component={MyProfile} />
-      <Drawer.Screen name="Debt" component={DebtManagement} />
       <Drawer.Screen name="Welcome" component={WelcomeScreen} />
       <Drawer.Screen name="Register" component={RegisterScreen} />
+      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
+      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+
+      <Drawer.Screen name="Home" component={HomeScreen} />
+      <Drawer.Screen name="Savings" component={Savings} />
+      <Drawer.Screen name="Bills" component={BillScreen} />
+      <Drawer.Screen name="AddBill" component={AddBills} />
+      <Drawer.Screen name="Reporting" component={Reporting} />
+      <Drawer.Screen name="MyProfile" component={MyProfile} />
+      <Drawer.Screen name="Debt" component={DebtManagement} />
+      <Drawer.Screen name="AddDebt" component={AddDebt} />
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
-      <Drawer.Screen name="SetupBudget" component={SetupBudgetScreen} />
       <Drawer.Screen name="Notifications" component={NotificationScreen} />
-      <Drawer.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-
-
-
     </Drawer.Navigator>
   );
 }
 
 function RootStack() {
+  return (
+    <>
+      <Stack.Navigator
+        screenOptions={{
+          ...TransitionPresets.SlideFromRightIOS,
+          headerShown: false,
+        }}
+        initialRouteName={'Root'}>
+        {/* <Stack.Screen name="Start" component={StartScreen} />
+      <Stack.Screen name="Login" component={LoginScreen} />
+      <Stack.Screen name="Register" component={RegisterScreen} />
+      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+      <Stack.Screen name="Welcome" component={WelcomeScreen} />
+      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} /> */}
+
+        <Stack.Screen name="Root" component={Root} />
+        {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
+      </Stack.Navigator>
+    </>
+  );
+}
+
+export default function App() {
   const dispatch = useDispatch();
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
-
-  const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  const {verifyingToken, verifyToken, isExpiredToken} = useRefreshToken();
 
   React.useEffect(() => {
     const getUserData = async () => {
@@ -124,55 +142,20 @@ function RootStack() {
       const data = await retrieveUserData();
 
       if (data?.success) {
-        // const data = await verifyToken(data.);
-        const isExpired = isExpiredToken(data.accessToken);
         const newData = {...data, newUser: false};
         dispatch(fetchLoginSuccess(newData));
-
-        // if (!isExpired) {
-        //   const newData = {...data, newUser: false};
-        //   dispatch(fetchLoginSuccess(newData));
-        // } else {
-        //   const respData = await verifyToken(data.refreshToken);
-        //   if (respData.success) {
-        //     const newData = {
-        //       ...data,
-        //       accessToken: respData.accessToken,
-        //       refreshToken: respData.refreshToken,
-        //       newUser: false,
-        //     };
-        //     dispatch(fetchLoginSuccess(newData));
-        //   }
-        // }
       }
       setDataLoading(false);
     };
     getUserData();
   }, [dispatch]);
 
-  return (
-    <Stack.Navigator
-      screenOptions={{
-        ...TransitionPresets.SlideFromRightIOS,
-        headerShown: false,
-      }}
-      initialRouteName={'Root'}>
-      {/* <Stack.Screen name="Start" component={StartScreen} />
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="Register" component={RegisterScreen} />
-      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-      <Stack.Screen name="Welcome" component={WelcomeScreen} />
-      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} /> */}
+  // React.useEffect(() => {
+  //   console.log(dataLoading);
+  // }, [dataLoading]);
 
-      <Stack.Screen name="Root" component={Root} />
-      {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
-    </Stack.Navigator>
-  );
-}
-
-export default function App() {
   return (
-    <NavigationContainer>
+    <NavigationContainer onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
     </NavigationContainer>
   );

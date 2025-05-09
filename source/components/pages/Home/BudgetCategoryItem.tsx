@@ -4,25 +4,33 @@ import useDashboardStyle from './useDashboardStyle';
 import { scale } from '../../../theme/scale';
 import { Car, CustomIcon, Home, Music, Spoon, Wrench } from '../../../../assets/icons';
 import { CategoryExpenditure } from '../../../hooks/index.type';
+import { useTheme } from '../../../hooks';
 
-const BudgetCategoryItem = ({ item }:{item:CategoryExpenditure}) => {
+type BudgetCategoryItemProps = {
+  item: CategoryExpenditure;
+  index: number; // <- Accept index from parent
+};
+
+const BudgetCategoryItem = ({ item, index }: BudgetCategoryItemProps) => {
   const category = item?.category;
+  const { Colors } = useTheme()
   const { styles } = useDashboardStyle()
+  const colors = [ Colors.darkGreen, Colors.darkOrange, Colors.backgroundColor2]
 
   const renderIcon = () => {
     switch (category) {
       case 'Rent':
-        return <Home width={20} height={20} color="white" />;
+        return <Home width={20} height={20} color={Colors.white} />;
       case 'Groceries':
-        return <Spoon width={20} height={20} color="white" />;
+        return <Spoon width={20} height={20} color={Colors.white} />;
       case 'Utilities':
-        return <Wrench width={20} height={20} color="white" />;
+        return <Wrench width={20} height={20} color={Colors.white} />;
       case 'Entertainment':
-        return <Music width={20} height={20} color="white" />;
+        return <Music width={20} height={20} color={Colors.white} />;
       case 'Transportation':
-        return <Car width={20} height={20} color="white" />;
+        return <Car width={20} height={20} color={Colors.white} />;
       default:
-        return <CustomIcon width={20} height={20} color="white" />;
+        return <CustomIcon width={20} height={20} color={Colors.white} />;
     }
   };
 
@@ -47,7 +55,7 @@ const BudgetCategoryItem = ({ item }:{item:CategoryExpenditure}) => {
       >
         ${item?.budgeted}
       </Text>
-      <View style={[styles.iconContainer, { backgroundColor: getBgColor() }]}>
+      <View style={[styles.iconContainer, { backgroundColor: colors[index] }]}>
         {renderIcon()}
       </View>
     </View>

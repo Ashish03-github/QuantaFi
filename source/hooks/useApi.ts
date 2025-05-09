@@ -1,12 +1,12 @@
-import React, { useCallback, useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { loginSliceValue } from '../redux/reducers/login/index.action';
+import React, {useCallback, useState, useEffect} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import {loginSliceValue} from '../redux/reducers/login/index.action';
 import axios from 'axios';
 import NetInfo from '@react-native-community/netinfo';
-import { recordError, traceCallback } from '../utils/log';
-import { loggedInUserSliceValue } from '../redux/reducers/user';
-import { BASE_URL } from '../theme/variables';
-import { logoutUser } from '../redux/reducers/login/index.action';
+import {recordError, traceCallback} from '../utils/log';
+import {loggedInUserSliceValue} from '../redux/reducers/user';
+import {BASE_URL} from '../theme/variables';
+import {logoutUser} from '../redux/reducers/login/index.action';
 
 interface Props {
   url: string;
@@ -26,9 +26,9 @@ type ApiResponse<R> = {
     | undefined;
 };
 
-export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
+export default function ({url, method = 'POST', useTimeZone = false}: Props) {
   const dispatch = useDispatch();
-  const { userDetails } = useSelector(loginSliceValue);
+  const {userDetails} = useSelector(loginSliceValue);
   const loggedInUser = useSelector(loggedInUserSliceValue);
 
   const [loading, setLoading] = useState(false);
@@ -36,18 +36,16 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
 
   const checkConnectivity = async () => {
     const state = await NetInfo.fetch();
-    const reachable = state.isConnected === true
+    const reachable = state.isConnected === true;
     setReachable(reachable);
   };
-
 
   useEffect(() => {
     checkConnectivity();
   }, []);
-  
+
   const makeApiCall = useCallback(
     async <T, R>(input?: T, overrideUrl?: string): Promise<ApiResponse<R>> => {
-
       if (!reachable) {
         return {
           response: undefined,
@@ -59,9 +57,9 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           },
         };
       }
-  
+
       setLoading(true);
-  
+
       const config = {
         url: `${BASE_URL + (overrideUrl || url)}`,
         method,
@@ -69,12 +67,16 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
         timeout: 10000,
         headers: {
           'Content-Type': 'application/json',
-          timezone: useTimeZone ? Intl.DateTimeFormat().resolvedOptions().timeZone : '',
-          Authorization: userDetails?.accessToken ? `Bearer ${userDetails.accessToken}` : '',
+          timezone: useTimeZone
+            ? Intl.DateTimeFormat().resolvedOptions().timeZone
+            : '',
+          Authorization: userDetails?.accessToken
+            ? `Bearer ${userDetails.accessToken}`
+            : '',
         },
       };
-      // console.log("Token =>",userDetails?.accessToken);
-      
+      // console.log('Token =>', userDetails?.accessToken);
+
       try {
         const response = await axios(config);
         return {
@@ -88,11 +90,11 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           stack: error.stack,
           config: error.config,
         });
-  
+
         if (error.response?.status === 401) {
           dispatch(logoutUser());
         }
-  
+
         return {
           response: undefined,
           loading: false,
@@ -106,9 +108,8 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
         setLoading(false);
       }
     },
-    [loading, method, url, useTimeZone, loggedInUser?.user, userDetails]
+    [loading, method, url, useTimeZone, loggedInUser?.user, userDetails],
   );
-  
 
-  return { loading, makeApiCall };
+  return {loading, makeApiCall};
 }

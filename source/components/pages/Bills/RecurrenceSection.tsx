@@ -114,7 +114,8 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       infoTextStyle: {
         alignSelf: 'flex-end',
         color: Colors.white,
-        ...Fonts.sz10,
+        ...Fonts.sz9,
+        ...Fonts.font400,
         marginTop: 8,
         lineHeight: 14,
       },
