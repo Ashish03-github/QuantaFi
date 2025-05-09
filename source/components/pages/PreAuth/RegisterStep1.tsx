@@ -93,18 +93,18 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       </View>
 
       <View style={styles.lineContent}>
-        <View style={styles.line}></View>
+        {/* <View style={styles.line}></View>
         <Text style={styles.lineText}>OR</Text>
-        <View style={styles.line}></View>
+        <View style={styles.line}></View> */}
       </View>
 
-      <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+      {/* <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
         <Button
           label="Sign in with Google"
           style={[styles.smallButton, {marginRight: 10}]}
         />
         <Button label="Sign in with Apple ID" style={styles.smallButton} />
-      </View>
+      </View> */}
       <SimpleButton
         label="Already have an account? Login Now"
         style={styles.bottomBtn}

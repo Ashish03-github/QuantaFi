@@ -11,11 +11,13 @@ export interface IRegisterAccountReq {
 export interface IRegisterAccountRes {
   success: boolean;
   message: string;
+  otp: string;
 }
 export interface IForgotPasswordReq {
   email?: string;
 }
 export interface IVerifyCodeReq {
+  email?: string;
   otp: string;
 }
 export interface IResetPasswordReq {
@@ -25,6 +27,7 @@ export interface IResetPasswordReq {
 
 export interface IForgotPasswordRes {
   data: boolean | {otp_code: number};
+  otp: string;
   message: string;
   success: boolean;
 }
@@ -507,12 +510,46 @@ export interface ChartConfig {
   xAxisData: string[];
 }
 
+// export interface CategoryExpenseResponse {
+//   category: string;
+//   chartConfig: ChartConfig;
+//   message: string;
+//   success: boolean;
+//   data: ExpenseDataItem[];
+// }
+
 export interface CategoryExpenseResponse {
-  category: string;
-  chartConfig: ChartConfig;
-  message: string;
   success: boolean;
-  data: ExpenseDataItem[];
+  message: string;
+  xAxisData: string[];
+  category: string;
+  monthwiseData: {
+    month: string;
+    budgeted: number;
+    spent: number;
+  }[];
+  data: {
+    barData: {
+      dataSets: {
+        values: number[];
+        label: string;
+        config: {
+          color: string;
+          highlightColor: string;
+        };
+      }[];
+    };
+    lineData: {
+      dataSets: {
+        values: number[];
+        label: string;
+        config: {
+          color: string;
+          circleColor: string;
+        };
+      }[];
+    };
+  };
 }
 
 export interface MonthlySummary {

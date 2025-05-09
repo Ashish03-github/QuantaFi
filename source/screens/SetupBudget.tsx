@@ -1,9 +1,14 @@
 import {View, Text, Image, StyleSheet} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {useGetCategory, useGetOrSaveBudget, useTheme} from '../hooks';
+import {
+  useGetCategory,
+  useGetOrSaveBudget,
+  useTheme,
+  useUpdateBudget,
+} from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_WIDTH} from '../theme/layout';
 import {
@@ -16,7 +21,7 @@ import {
 import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 import {getMonthName} from '../utils/datetime';
-import {ICategory} from '../hooks/index.type';
+import {ICategory, ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
 
 interface ICat {
   label: string;
@@ -48,9 +53,29 @@ const SetupBudgetScreen = () => {
   );
 
   const {getCategoriesLoading, categories} = useGetCategory();
-  const {getOrSaveBudgetLoading, getOrSaveBudget} = useGetOrSaveBudget({
-    noToast: true,
+  const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
+    useGetOrSaveBudget({
+      noToast: true,
+    });
+  const {updateBudgetLoading, updateBudget} = useUpdateBudget({
+    budgetId: budgetData?.budget._id,
   });
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const date = new Date();
+      const currentMonth = date.getMonth();
+      const currentYear = date.getFullYear();
+
+      const formData: ISaveBudgetReq = {
+        period: currentBudget,
+        month: getMonthName(currentMonth),
+        year: currentYear,
+      };
+
+      getOrSaveBudget(formData);
+    }, [currentBudget]),
+  );
 
   React.useEffect(() => {
     const tempCat: ICat[] = [];
@@ -81,24 +106,24 @@ const SetupBudgetScreen = () => {
       },
       onPress: () => setCurrentBudget('Monthly'),
     },
-    {
-      label: 'Yearly',
-      withGradient: false,
-      style: [
-        styles.button,
-        {
-          marginLeft: 5,
-          borderColor:
-            currentBudget === 'Yearly'
-              ? Colors.primaryColor
-              : Colors.backgroundColor2,
-        },
-      ],
-      textStyle: {
-        color: currentBudget === 'Yearly' ? Colors.primaryColor : Colors.white,
-      },
-      onPress: () => setCurrentBudget('Yearly'),
-    },
+    // {
+    //   label: 'Yearly',
+    //   withGradient: false,
+    //   style: [
+    //     styles.button,
+    //     {
+    //       marginLeft: 5,
+    //       borderColor:
+    //         currentBudget === 'Yearly'
+    //           ? Colors.primaryColor
+    //           : Colors.backgroundColor2,
+    //     },
+    //   ],
+    //   textStyle: {
+    //     color: currentBudget === 'Yearly' ? Colors.primaryColor : Colors.white,
+    //   },
+    //   onPress: () => setCurrentBudget('Yearly'),
+    // },
   ];
 
   const handleSaveBudget = async () => {
@@ -117,8 +142,9 @@ const SetupBudgetScreen = () => {
       totalBudget,
       categories: budgetItems,
     };
-    // console.log(formData);
-    const data = await getOrSaveBudget(formData);
+    console.log(formData);
+    // const data = await getOrSaveBudget(formData);
+    const data = await updateBudget(formData);
     if (data?.success) navigation.navigate('Home');
   };
 
@@ -193,6 +219,7 @@ const SetupBudgetScreen = () => {
             // dropdownPosition="auto"
             dropdownPosition="top"
             containerStyle={{width: Layout.screenWidth.width / 2}}
+            dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
             value={currentBudgetItem.category}
             placeholder="Select Category"
             onChange={item =>

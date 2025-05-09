@@ -24,7 +24,7 @@ const useGetActualVsProjectedChartData = (category: string = '') => {
     >();
 
     if (response?.success) {
-      setxAxisData(response.chartConfig.xAxisData);
+      setxAxisData(response.xAxisData);
       setActualVsProjectedExpenseChartData(response);
     }
 
