@@ -1,37 +1,66 @@
-import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
-import CalendarPicker, {
-  CalendarPickerProps,
-  DateChangedCallback,
-} from 'react-native-calendar-picker';
+import {View, StyleSheet} from 'react-native';
+import CalendarPicker from 'react-native-calendar-picker';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
-interface CalendarProps extends CalendarPickerProps {
-  onDateChange?: DateChangedCallback;
-  allowRangeSelection?:boolean
+interface CalendarProps {
+  onDateChange: (date: any) => void;
+  selectedStartDate: Date | string | null;
+  allowRangeSelection?: boolean;
+  allowBackwardRangeSelect: boolean;
+  minDate?: Date | string;
+  maxDate?: Date | string;
 }
 
-const Calendar: React.FC<CalendarProps> = (props:CalendarProps) => {
+const Calendar: React.FC<CalendarProps> = ({
+  onDateChange,
+  allowRangeSelection = false,
+  selectedStartDate,
+  allowBackwardRangeSelect,
+  minDate,
+  maxDate,
+}) => {
   const {Colors, Fonts, Layout} = useTheme();
+
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
+
+  const parsedSelectedDate =
+    selectedStartDate ? new Date(selectedStartDate) : new Date();
+
+  const disabledDates = (date: Date) => {
+    if (minDate && !maxDate) {
+      return new Date(date) < new Date(minDate);
+    } else if (maxDate && !minDate) {
+      return new Date(date) > new Date(maxDate);
+    }
+    return false;
+  };
+
   return (
-    <View>
+    <View style={styles.container}>
       <CalendarPicker
-        {...props}
-        scrollable
-        textStyle={styles.textStyle}
-        onDateChange={props.onDateChange}
-        width={Layout.screenWidth.width - 20}
-        selectedDayColor={Colors.backgroundColor2}
-        selectedDayTextColor={Colors.primaryColor}
+        onDateChange={onDateChange}
+        selectedStartDate={parsedSelectedDate}
+        initialDate={parsedSelectedDate}
+        allowRangeSelection={allowRangeSelection}
+        allowBackwardRangeSelect={allowBackwardRangeSelect}
+        minDate={minDate ? new Date(minDate) : undefined}
+        maxDate={maxDate ? new Date(maxDate) : undefined}
+        disabledDates={disabledDates}
         disabledDatesTextStyle={{color: Colors.grey}}
+        textStyle={styles.textStyle}
+        selectedDayTextColor={Colors.primaryColor}
+        selectedDayColor={Colors.backgroundColor2}
+        todayTextStyle={{color: Colors.primaryColor}}
         todayBackgroundColor={Colors.backgroundColor2}
-        allowRangeSelection={props.allowRangeSelection}
-        allowBackwardRangeSelect={props.allowBackwardRangeSelect}
+        monthTitleStyle={{color: Colors.white}}
+        yearTitleStyle={{color: Colors.white}}
+        previousTitleStyle={{color: Colors.white}}
+        nextTitleStyle={{color: Colors.white}}
       />
     </View>
   );
@@ -43,6 +72,9 @@ const stylesFn = (
   Layout: ThemeLayout,
 ) =>
   StyleSheet.create({
+    container: {
+      paddingHorizontal: 10,
+    },
     textStyle: {
       ...Fonts.font600,
       ...Fonts.defaultFontSize,

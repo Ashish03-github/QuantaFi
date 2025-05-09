@@ -17,7 +17,7 @@ const ForgotPasswordScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
   const [cuurentStep, setCurrentStep] = React.useState<number>(1);
   const [state, setState] = React.useState<IForgotPasswordState>({
-    email: {value: 'anjani@the-algo.com', error: ''},
+    email: {value: '', error: ''},
     code: {value: '', error: ''},
     password: {value: '', error: ''},
   });
@@ -40,6 +40,13 @@ const ForgotPasswordScreen = () => {
       const data = await checkEmail({email: state.email.value});
       if (data?.success) {
         setCurrentStep(prevVal => prevVal + 1);
+        setState(prevVal => ({
+          ...prevVal,
+          code: {
+            value: data.otp,
+            error: '',
+          },
+        }));
       }
     }
   };
@@ -53,7 +60,16 @@ const ForgotPasswordScreen = () => {
         },
       }));
     } else {
-      await resendCode({email: state.email.value});
+      const data = await resendCode({email: state.email.value});
+      if (data?.success) {
+        setState(prevVal => ({
+          ...prevVal,
+          code: {
+            value: data.otp,
+            error: '',
+          },
+        }));
+      }
     }
   };
 
@@ -81,6 +97,13 @@ const ForgotPasswordScreen = () => {
       });
       if (data?.success) {
         setCurrentStep(prevVal => prevVal + 1);
+        setState(prevVal => ({
+          ...prevVal,
+          code: {
+            value: data.otp,
+            error: '',
+          },
+        }));
       }
     }
   };

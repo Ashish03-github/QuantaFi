@@ -26,13 +26,15 @@ import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import { scale } from '../theme/scale';
 
 export interface IfilterState {
-  startDate: string;
-  endDate: string;
+  startDate: Date | string;
+  endDate: Date | string;
   status: string;
   category: string;
   recurrence: string;
   sortOrder: 'asc' | 'desc' | '';
 }
+
+type BottomSheetType = '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar';
 
 const BillScreen = () => {
   // ============================== Logics Section =============================
@@ -92,9 +94,7 @@ const BillScreen = () => {
     },
   ];
 
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate' | ''
-  >('');
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('');
 
   const [isSortingVisible, setIsSortingVisible] = useState(false);
   const [ selectedBill, setSelectedBill  ] = React.useState<IBills>();
@@ -110,13 +110,16 @@ const BillScreen = () => {
   };
 
   const [filterState, setFilterState] = useState<IfilterState>({
-    startDate: '',
-    endDate: '',
+    startDate: new Date(),
+    endDate: new Date(),
     status: '',
     category: '',
     recurrence: '',
     sortOrder: '',
   });
+
+  const [selectedStartDate, setSelectedStartDate] = React.useState<Date | string>('');
+  const [selectedEndDate, setSelectedEndDate] = React.useState<Date | string>('');
 
   const { categories } = useGetCategory();
   const { isPastBillsLoading, pastBills, getPastBills } = useGetPastBills(filterState);
@@ -161,6 +164,14 @@ const BillScreen = () => {
       getPastBills()
     }
   }, [selectedBill]);
+
+  React.useEffect(() => {
+    setSelectedStartDate(filterState.startDate);
+  }, [filterState.startDate]);
+
+  React.useEffect(() => {
+    setSelectedEndDate(filterState.endDate);
+  }, [filterState.endDate]);
   
   const handleTabChange = (tab: 'Upcoming Bills' | 'Past Bills') => {
     setSelectedTab(tab);
@@ -177,6 +188,21 @@ const BillScreen = () => {
     setIsSortingVisible(prev => !prev);
   };
 
+  const onClosePress = () =>{
+    if (currentButtomSheet === 'selectStartDate' && selectedStartDate) {
+      setFilterState(prev => ({
+        ...prev,
+        startDate: selectedStartDate,
+      }));
+    } else if (currentButtomSheet === 'selectEndDate' && selectedEndDate) {
+      setFilterState(prev => ({
+        ...prev,
+        endDate: selectedEndDate,
+      }));
+    }
+    setCurrentBottomSheet('');
+  }
+
   // ============================= UI Section =============================
 
   const getBottomSheetDetails = () => {
@@ -188,45 +214,46 @@ const BillScreen = () => {
     };
     switch (currentButtomSheet) {
       case 'selectStartDate':
-        returnValue.text = 'Select start date ';
-        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.text = 'Select start date';
+        returnValue.handleClose = () => onClosePress(),
         returnValue.content = (
           <SingleDatePicker
-            minDate={selectedTab === 'Upcoming Bills' ? Date.now() : ''}
-            maxDate={selectedTab === 'Past Bills' ? Date.now() : ''}
-            todayBackgroundColor={'black'}
+            type="start"
+            selectedDate={selectedStartDate}
+            setSelectedDate={setSelectedStartDate}
+            minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
+            maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+            allowBackwardRangeSelect={selectedTab === 'Past Bills'}
             handleSubmit={date => {
               setFilterState(prev => ({
                 ...prev,
-                startDate: prev.startDate === date ? '' : date,
-                endDate: prev.endDate,
+                startDate: date,
               }));
               setCurrentBottomSheet('');
             }}
           />
         );
-        returnValue.contentHeight = 500;
         break;
       case 'selectEndDate':
-        returnValue.text = 'Select end date ';
-        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.text = 'Select end date';
+        returnValue.handleClose = () => onClosePress();;
         returnValue.content = (
           <SingleDatePicker
-            minDate={
-              selectedTab === 'Upcoming Bills' ? filterState.startDate : ''
-            }
-            maxDate={selectedTab === 'Past Bills' ? Date.now() : ''}
+            type="end"
+            selectedDate={selectedEndDate}
+            setSelectedDate={setSelectedEndDate}
+            minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
+            maxDate={selectedTab === 'Past Bills' ? new Date(filterState.startDate) : undefined}
+            allowBackwardRangeSelect={selectedTab === 'Past Bills'}
             handleSubmit={date => {
               setFilterState(prev => ({
                 ...prev,
-                endDate: prev.endDate === date ? '' : date,
-                startDate: prev.startDate,
+                endDate: date,
               }));
               setCurrentBottomSheet('');
             }}
           />
         );
-        returnValue.contentHeight = 500;
         break;
       default:
         returnValue.text = '';

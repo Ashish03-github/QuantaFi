@@ -1,16 +1,27 @@
 import {View} from 'react-native';
-import React from 'react';
+import React, { SetStateAction } from 'react';
 import {Button, Calendar} from '.';
 import {useTheme} from '../../hooks';
 import {CalendarPickerProps} from 'react-native-calendar-picker';
 
 interface SingleDatePickerProps extends CalendarPickerProps {
-  handleSubmit: (date: string) => void;
-  allowBackwardRangeSelect?: boolean;
+  type?: "start" | "end"
+  selectedDate:Date | string,
+  setSelectedDate: React.Dispatch<SetStateAction<Date | string>>;
+  handleSubmit: (date: Date | string) => void;
+  allowBackwardRangeSelect: boolean;
 }
 
-const SingleDatePicker: React.FC<SingleDatePickerProps> = props => {
-  const [selectedDate, setSelectedDate] = React.useState<string>('');
+const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
+  type,
+  minDate,
+  maxDate,
+  selectedDate,
+  handleSubmit,
+  setSelectedDate,
+  allowBackwardRangeSelect,
+  ...props
+}) => {  
 
   const {Fonts} = useTheme();
 
@@ -19,13 +30,17 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = props => {
     setSelectedDate(formattedDate);
   };
 
+
   return (
     <View style={{width: '100%'}}>
       <Calendar
         {...props}
-        allowBackwardRangeSelect={props.allowBackwardRangeSelect}
         allowRangeSelection={false}
         onDateChange={handleDateChange}
+        selectedStartDate={selectedDate}
+        allowBackwardRangeSelect={allowBackwardRangeSelect}
+        minDate={typeof minDate === 'string' || minDate instanceof Date ? new Date(minDate) : undefined}
+        maxDate={typeof maxDate === 'string' || maxDate instanceof Date ? new Date(maxDate) : undefined}
       />
 
       <Button
@@ -34,9 +49,7 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = props => {
         style={{borderRadius: 100, marginTop: 10}}
         textStyle={Fonts.mediumFontSize}
         disabled={!selectedDate}
-        onPress={() => {
-          props.handleSubmit(selectedDate);
-        }}
+        onPress={() => handleSubmit(selectedDate)}
       />
     </View>
   );

@@ -92,7 +92,7 @@ const MyProfile = () => {
       const payload = {
         firstName: state.fname.value,
         lastName: state.lname.value,
-        phone: unMasking(state.phone.value),
+        phoneNumber: unMasking(state.phone.value),
       };
       const response = await saveProfileInfo(payload);
       if (response?.success) {

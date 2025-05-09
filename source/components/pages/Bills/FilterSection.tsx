@@ -10,15 +10,12 @@ import {IfilterState} from '../../../screens/BillScreen';
 import {BillCategories} from './AddBills';
 import {btnOpacity} from '../../../theme/variables';
 
+type BottomSheetType = '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar';
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
   filterState: IfilterState;
   setFilterState: (value: React.SetStateAction<IfilterState>) => void;
-  setCurrentBottomSheet: (
-    value: React.SetStateAction<
-      '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar'
-    >,
-  ) => void;
+  setCurrentBottomSheet: (value: React.SetStateAction<BottomSheetType>) => void;
   onSortPress: () => void;
   isSortingVisible: boolean;
   setIsSortingVisible: () => void;
@@ -163,10 +160,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           <View style={{marginHorizontal: scale(5)}}>
             <Dropdown
               data={[]}
-              placeholder={
-                filterState.startDate ? filterState.startDate : 'mm-dd-yyyy'
-              }
               value=""
+              placeholder={ filterState.startDate ? filterState.startDate.toString() : 'mm-dd-yyyy' }
               onChange={() => {}}
               onFocus={() => setCurrentBottomSheet('selectStartDate')}
               selectedTextStyle={styles.dropdownTextStyle}
@@ -178,16 +173,14 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           <View>
             <Dropdown
               data={[]}
-              placeholder={
-                filterState.endDate ? filterState.endDate : 'mm-dd-yyyy'
-              }
               value={''}
               onChange={() => {}}
-              onFocus={() => setCurrentBottomSheet('selectEndDate')}
+              style={styles.selectDateDropdownStyle}
+              renderRightIcon={() => <DropdownIcon />}
               selectedTextStyle={styles.dropdownTextStyle}
               placeholderTextStyle={styles.dropdownTextStyle}
-              renderRightIcon={() => <DropdownIcon />}
-              style={styles.selectDateDropdownStyle}
+              onFocus={() => setCurrentBottomSheet('selectEndDate')}
+              placeholder={ filterState.endDate ? filterState.endDate.toString() : 'mm-dd-yyyy' }
             />
           </View>
         </View>
