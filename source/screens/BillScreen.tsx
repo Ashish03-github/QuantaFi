@@ -34,6 +34,8 @@ export interface IfilterState {
   sortOrder: 'asc' | 'desc' | '';
 }
 
+type BottomSheetType = '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar';
+
 const BillScreen = () => {
   // ============================== Logics Section =============================
   const navigation = useNavigation<DrawerNavigation>();
@@ -92,9 +94,7 @@ const BillScreen = () => {
     },
   ];
 
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate' | ''
-  >('');
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('');
 
   const [isSortingVisible, setIsSortingVisible] = useState(false);
   const [ selectedBill, setSelectedBill  ] = React.useState<IBills>();
@@ -118,7 +118,6 @@ const BillScreen = () => {
     sortOrder: '',
   });
 
-  const [selectedDate, setSelectedDate] = React.useState<Date | string>(new Date().toISOString().split("T")[0]);
   const [selectedStartDate, setSelectedStartDate] = React.useState<Date | string>('');
   const [selectedEndDate, setSelectedEndDate] = React.useState<Date | string>('');
 
@@ -165,6 +164,14 @@ const BillScreen = () => {
       getPastBills()
     }
   }, [selectedBill]);
+
+  React.useEffect(() => {
+    setSelectedStartDate(filterState.startDate);
+  }, [filterState.startDate]);
+
+  React.useEffect(() => {
+    setSelectedEndDate(filterState.endDate);
+  }, [filterState.endDate]);
   
   const handleTabChange = (tab: 'Upcoming Bills' | 'Past Bills') => {
     setSelectedTab(tab);
@@ -181,6 +188,21 @@ const BillScreen = () => {
     setIsSortingVisible(prev => !prev);
   };
 
+  const onClosePress = () =>{
+    if (currentButtomSheet === 'selectStartDate' && selectedStartDate) {
+      setFilterState(prev => ({
+        ...prev,
+        startDate: selectedStartDate,
+      }));
+    } else if (currentButtomSheet === 'selectEndDate' && selectedEndDate) {
+      setFilterState(prev => ({
+        ...prev,
+        endDate: selectedEndDate,
+      }));
+    }
+    setCurrentBottomSheet('');
+  }
+
   // ============================= UI Section =============================
 
   const getBottomSheetDetails = () => {
@@ -193,7 +215,7 @@ const BillScreen = () => {
     switch (currentButtomSheet) {
       case 'selectStartDate':
         returnValue.text = 'Select start date';
-        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.handleClose = () => onClosePress(),
         returnValue.content = (
           <SingleDatePicker
             type="start"
@@ -214,7 +236,7 @@ const BillScreen = () => {
         break;
       case 'selectEndDate':
         returnValue.text = 'Select end date';
-        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.handleClose = () => onClosePress();;
         returnValue.content = (
           <SingleDatePicker
             type="end"

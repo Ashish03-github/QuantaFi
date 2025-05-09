@@ -100,8 +100,6 @@ const AddDebt = () => {
 
   const submitDebtForm = async () => {
     let {isValid, newState} = validateAddDebtForm(state);
-    console.log("Debt ==>",newState);
-    
     setState(newState);
     if (isValid) {
       let data = {

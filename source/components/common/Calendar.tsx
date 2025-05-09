@@ -6,7 +6,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface CalendarProps {
   onDateChange: (date: any) => void;
-  selectedStartDate: Date | string;
+  selectedStartDate: Date | string | null;
   allowRangeSelection?: boolean;
   allowBackwardRangeSelect: boolean;
   minDate?: Date | string;
@@ -28,8 +28,10 @@ const Calendar: React.FC<CalendarProps> = ({
     [Colors, Fonts, Layout],
   );
 
+  const parsedSelectedDate =
+    selectedStartDate ? new Date(selectedStartDate) : new Date();
+
   const disabledDates = (date: Date) => {
-    const today = new Date();
     if (minDate && !maxDate) {
       return new Date(date) < new Date(minDate);
     } else if (maxDate && !minDate) {
@@ -42,7 +44,8 @@ const Calendar: React.FC<CalendarProps> = ({
     <View style={styles.container}>
       <CalendarPicker
         onDateChange={onDateChange}
-        selectedStartDate={selectedStartDate}
+        selectedStartDate={parsedSelectedDate}
+        initialDate={parsedSelectedDate}
         allowRangeSelection={allowRangeSelection}
         allowBackwardRangeSelect={allowBackwardRangeSelect}
         minDate={minDate ? new Date(minDate) : undefined}

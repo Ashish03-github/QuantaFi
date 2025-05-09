@@ -10,15 +10,12 @@ import {IfilterState} from '../../../screens/BillScreen';
 import {BillCategories} from './AddBills';
 import {btnOpacity} from '../../../theme/variables';
 
+type BottomSheetType = '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar';
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
   filterState: IfilterState;
   setFilterState: (value: React.SetStateAction<IfilterState>) => void;
-  setCurrentBottomSheet: (
-    value: React.SetStateAction<
-      '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar'
-    >,
-  ) => void;
+  setCurrentBottomSheet: (value: React.SetStateAction<BottomSheetType>) => void;
   onSortPress: () => void;
   isSortingVisible: boolean;
   setIsSortingVisible: () => void;
