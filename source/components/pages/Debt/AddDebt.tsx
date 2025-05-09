@@ -44,6 +44,8 @@ const AddDebt = () => {
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
     'addEdit' | 'calendar' | ''
   >('');
+  const [selectedDate, setSelectedDate] = React.useState<Date | string>(new Date().toISOString().split("T")[0]);
+  
 
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
   const {id} = route.params || {id: '123456'};
@@ -98,6 +100,8 @@ const AddDebt = () => {
 
   const submitDebtForm = async () => {
     let {isValid, newState} = validateAddDebtForm(state);
+    console.log("Debt ==>",newState);
+    
     setState(newState);
     if (isValid) {
       let data = {
@@ -133,7 +137,11 @@ const AddDebt = () => {
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
           <SingleDatePicker
-            minDate={Date.now()}
+            minDate={new Date()}
+            selectedDate={selectedDate}
+            allowBackwardRangeSelect={false}
+            setSelectedDate={setSelectedDate}
+            selectedDayColor={Colors.primaryColor}
             allowRangeSelection={false}
             handleSubmit={date => {
               setState(preVal => ({
@@ -268,7 +276,7 @@ const AddDebt = () => {
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
           placeholder={
             state.dueDate.value
-              ? state.dueDate.value.split('T')[0].split('-').reverse().join('-')
+              ? state.dueDate.value.split('T')[0]
               : 'Select due date'
           }
           selectedTextStyle={
