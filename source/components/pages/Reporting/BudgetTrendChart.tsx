@@ -1,24 +1,28 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, processColor } from 'react-native';
-import { useBudgetStyles } from '../BudgetTracking';
-import { LineDataset, LineDatasetConfig } from 'react-native-charts-wrapper';
-import { Chart, DropdownSkeleton } from '../../common';
-import { useGetBudgetTrends, useTheme } from '../../../hooks';
-import { SCREEN_HEIGHT } from '../../../theme/layout';
+import React, {useEffect, useMemo, useState} from 'react';
+import {View, Text, processColor} from 'react-native';
+import {useBudgetStyles} from '../BudgetTracking';
+import {LineDataset, LineDatasetConfig} from 'react-native-charts-wrapper';
+import {Chart, DropdownSkeleton} from '../../common';
+import {useGetBudgetTrends, useTheme} from '../../../hooks';
+import {SCREEN_HEIGHT} from '../../../theme/layout';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
-import { scale } from '../../../theme/scale';
+import {scale} from '../../../theme/scale';
 import Button from '../../common/Button';
 import useReportingStyle from './useReportingStyle';
 
 const BudgetTrendChart: React.FC = () => {
-  const [currentChartData] = useState('6months'); // Still used if later extended
+  // const [currentChartData] = useState('6months'); // Still used if later extended
   const [chartDatasets, setChartDatasets] = useState<LineDataset[]>([]);
-  const [currentExpenses, setCurrentExpenses] = useState<'Monthly' | 'Yearly'>('Monthly');
+  const [currentExpenses, setCurrentExpenses] = useState<'Monthly' | 'Yearly'>(
+    'Monthly',
+  );
 
-  const { Colors } = useTheme();
-  const { styles } = useBudgetStyles();
-  const { styles: reportingStyle } = useReportingStyle();
-  const { expenseChartData, isExpenseChartLoading, getExpenseChartData } = useGetBudgetTrends(currentExpenses.toLowerCase());
+  const {Colors} = useTheme();
+  const {styles} = useBudgetStyles();
+  const {styles: reportingStyle} = useReportingStyle();
+  const {expenseChartData, isExpenseChartLoading} = useGetBudgetTrends(
+    currentExpenses.toLowerCase(),
+  );
 
   const petrel = 'rgb(59, 145, 153)';
   const staticConfig: LineDatasetConfig = {
@@ -35,10 +39,6 @@ const BudgetTrendChart: React.FC = () => {
   };
 
   useEffect(() => {
-    getExpenseChartData();
-  }, [currentExpenses]);
-
-  useEffect(() => {
     if (!expenseChartData) return;
 
     const datasets = expenseChartData.datasets.map(dataset => ({
@@ -53,49 +53,60 @@ const BudgetTrendChart: React.FC = () => {
     setChartDatasets(datasets);
   }, [expenseChartData]);
 
-  const buttons = useMemo(() => [
-    {
-      label: 'Monthly',
-      withGradient: false,
-      style: [
-        styles.button,
-        {
-          borderColor: currentExpenses === 'Monthly' ? Colors.primaryColor : Colors.backgroundColor2,
+  const buttons = useMemo(
+    () => [
+      {
+        label: 'Monthly',
+        withGradient: false,
+        style: [
+          styles.button,
+          {
+            borderColor:
+              currentExpenses === 'Monthly'
+                ? Colors.primaryColor
+                : Colors.backgroundColor2,
+          },
+        ],
+        textStyle: {
+          color:
+            currentExpenses === 'Monthly' ? Colors.primaryColor : Colors.white,
         },
-      ],
-      textStyle: {
-        color: currentExpenses === 'Monthly' ? Colors.primaryColor : Colors.white,
+        onPress: () => setCurrentExpenses('Monthly'),
       },
-      onPress: () => setCurrentExpenses('Monthly'),
-    },
-    {
-      label: 'Yearly',
-      withGradient: false,
-      style: [
-        styles.button,
-        {
-          marginLeft: scale(5),
-          borderColor: currentExpenses === 'Yearly' ? Colors.primaryColor : Colors.backgroundColor2,
+      {
+        label: 'Yearly',
+        withGradient: false,
+        style: [
+          styles.button,
+          {
+            marginLeft: scale(5),
+            borderColor:
+              currentExpenses === 'Yearly'
+                ? Colors.primaryColor
+                : Colors.backgroundColor2,
+          },
+        ],
+        textStyle: {
+          color:
+            currentExpenses === 'Yearly' ? Colors.primaryColor : Colors.white,
         },
-      ],
-      textStyle: {
-        color: currentExpenses === 'Yearly' ? Colors.primaryColor : Colors.white,
+        onPress: () => setCurrentExpenses('Yearly'),
       },
-      onPress: () => setCurrentExpenses('Yearly'),
-    },
-  ], [currentExpenses, Colors, styles.button]);
+    ],
+    [currentExpenses, Colors, styles.button],
+  );
 
   return (
     <View style={styles.chartContainer}>
       <View style={styles.dropdown}>
-        <Text style={reportingStyle.actualVsProjectedChartHeadingText}>Budget trends</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Text style={reportingStyle.actualVsProjectedChartHeadingText}>
+          Budget trends
+        </Text>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
           {isExpenseChartLoading ? (
             <DropdownSkeleton />
           ) : (
-            buttons.map(button => (
-              <Button key={button.label} {...button} />
-            ))
+            buttons.map(button => <Button key={button.label} {...button} />)
           )}
         </View>
       </View>
@@ -107,10 +118,10 @@ const BudgetTrendChart: React.FC = () => {
           <Chart
             datasets={chartDatasets}
             xAxisData={expenseChartData?.xAxisData}
-            style={{ height: SCREEN_HEIGHT / 4 }}
+            style={{height: SCREEN_HEIGHT / 4}}
             drawGridLines={false}
-            drawAxisLine = { true }
-            drawLabels = { true }
+            drawAxisLine={true}
+            drawLabels={true}
           />
         )
       )}

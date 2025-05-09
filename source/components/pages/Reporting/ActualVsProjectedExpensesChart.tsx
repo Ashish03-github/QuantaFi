@@ -22,9 +22,6 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
 }) => {
   const [chartDataFormatted, setChartDataFormatted] =
     React.useState<CombinedData>({});
-  const [xAxisDataFormatted, setXAxisDataFormatted] = React.useState<string[]>(
-    [],
-  );
 
   const {styles} = useReportingStyle();
 
@@ -120,14 +117,6 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   //     setChartDataFormatted(chartDataFormattedTemp);
   //   }
   // }, [actualVsProjectedExpenseChartData]);
-
-  React.useEffect(() => {
-    const xAxisDataTemp: string[] = [];
-    if (xAxisData) {
-      xAxisData.forEach(item => xAxisDataTemp.push(''));
-    }
-    setXAxisDataFormatted(xAxisDataTemp);
-  }, [xAxisData]);
 
   return (
     <View style={styles.barCharContainer}>
