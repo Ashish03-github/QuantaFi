@@ -507,12 +507,46 @@ export interface ChartConfig {
   xAxisData: string[];
 }
 
+// export interface CategoryExpenseResponse {
+//   category: string;
+//   chartConfig: ChartConfig;
+//   message: string;
+//   success: boolean;
+//   data: ExpenseDataItem[];
+// }
+
 export interface CategoryExpenseResponse {
-  category: string;
-  chartConfig: ChartConfig;
-  message: string;
   success: boolean;
-  data: ExpenseDataItem[];
+  message: string;
+  xAxisData: string[];
+  category: string;
+  monthwiseData: {
+    month: string;
+    budgeted: number;
+    spent: number;
+  }[];
+  data: {
+    barData: {
+      dataSets: {
+        values: number[];
+        label: string;
+        config: {
+          color: string;
+          highlightColor: string;
+        };
+      }[];
+    };
+    lineData: {
+      dataSets: {
+        values: number[];
+        label: string;
+        config: {
+          color: string;
+          circleColor: string;
+        };
+      }[];
+    };
+  };
 }
 
 export interface MonthlySummary {
