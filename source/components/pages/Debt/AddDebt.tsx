@@ -21,6 +21,17 @@ import Payment from '../../../../assets/icons/Payment';
 import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
 import {formatCurrency} from '../../../utils/formattedText';
 
+type DebtFormState = {
+  name: { value: string; error: string };
+  initialAmount: { value: string; error: string; numericValue: string };
+  interestRate: { value: string; error: string };
+  minimumPayment: { value: string; error: string; numericValue: string };
+  dueDate: { value: string; error: string };
+  daysBefore: { value: string; error: string };
+  timeOfDay: { value: string; error: string };
+  type: { value: string; error: string };
+};
+
 const AddDebt = () => {
   const {Colors, Fonts, Layout} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
@@ -40,7 +51,7 @@ const AddDebt = () => {
     type: {value: 'email', error: ''},
   };
 
-  const [state, setState] = React.useState(initialState);
+  const [state, setState] = React.useState<DebtFormState>(initialState);
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
     'addEdit' | 'calendar' | ''
   >('');
@@ -134,18 +145,20 @@ const AddDebt = () => {
         returnValue.text = 'Select bill due date:';
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
-          <SingleDatePicker
+        <SingleDatePicker
             minDate={new Date()}
-            selectedDate={selectedDate}
+            selectedDate={state.dueDate.value || new Date().toISOString().split('T')[0]}
             allowBackwardRangeSelect={false}
-            setSelectedDate={setSelectedDate}
-            selectedDayColor={Colors.primaryColor}
             allowRangeSelection={false}
-            handleSubmit={date => {
-              setState(preVal => ({
-                ...preVal,
-                dueDate: {value: date, error: ''},
+            selectedDayColor={Colors.primaryColor}
+            setSelectedDate={(date) => {
+              const formattedDate = new Date(date).toISOString().split('T')[0];
+              setState(prev => ({
+                ...prev,
+                dueDate: { value: formattedDate, error: '' },
               }));
+            }}
+            handleSubmit={(date) => {
               setCurrentBottomSheet('');
             }}
           />

@@ -40,6 +40,23 @@ export type PaymentCategories = {
   value: string;
 };
 
+type FormField = { value: string; error: string; };
+type AmountField = FormField & { numericValue: string };
+
+type FormData = {
+    name: FormField,
+    amount: AmountField,
+    dueDate: FormField,
+    category: FormField,
+    paymentMethod: FormField,
+    recurrence: FormField,
+    notes: FormField,
+    status: string,
+    daysBefore: FormField,
+    timeOfDay: FormField,
+    type: FormField,
+};
+
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
 
@@ -77,7 +94,7 @@ const AddBills = () => {
     type: {value: 'email', error: ''},
   };
 
-  const [state, setState] = useState({
+  const [state, setState] = React.useState<FormData>({
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
@@ -202,14 +219,16 @@ const AddBills = () => {
             minDate={new Date()}
             selectedDate={selectedDate}
             allowBackwardRangeSelect={false}
-            setSelectedDate={setSelectedDate}
-            selectedDayColor={Colors.primaryColor}
-            allowRangeSelection={false}
-            handleSubmit={date => {
+            setSelectedDate={date => {
+              setSelectedDate(date);
               setState(preVal => ({
                 ...preVal,
                 dueDate: {value: date, error: ''},
               }));
+            }}
+            selectedDayColor={Colors.primaryColor}
+            allowRangeSelection={false}
+            handleSubmit={() => {
               setCurrentBottomSheet('');
             }}
           />
