@@ -11,11 +11,13 @@ export interface IRegisterAccountReq {
 export interface IRegisterAccountRes {
   success: boolean;
   message: string;
+  otp: string;
 }
 export interface IForgotPasswordReq {
   email?: string;
 }
 export interface IVerifyCodeReq {
+  email?: string;
   otp: string;
 }
 export interface IResetPasswordReq {
@@ -25,6 +27,7 @@ export interface IResetPasswordReq {
 
 export interface IForgotPasswordRes {
   data: boolean | {otp_code: number};
+  otp: string;
   message: string;
   success: boolean;
 }
