@@ -146,56 +146,6 @@ const SetupBudgetScreen = () => {
     // const data = await getOrSaveBudget(formData);
     const data = await updateBudget(formData);
     if (data?.success) navigation.navigate('Home');
-    // let totalBudget = 0;
-    // const budCat = budgetData?.budget.categories.length
-    //   ? budgetData.budget.categories
-    //   : [];
-    // let categories: ISaveBudgetRes['budget']['categories'] = [];
-    // if (currentBudgetItem._id) {
-    //   budCat.length &&
-    //     budCat.forEach(cat => {
-    //       if (cat._id === currentBudgetItem._id) {
-    //         cat.name =
-    //           currentBudgetItem.category === 'addNew'
-    //             ? customCategoryName.value
-    //             : currentBudgetItem.category;
-    //         cat.budgetedAmount = Number(currentBudgetItem.budget);
-    //       }
-    //     });
-
-    //   categories = budCat;
-    //   budCat.forEach(item => {
-    //     totalBudget += Number(item.budgetedAmount);
-    //   });
-    // } else {
-    //   categories = [
-    //     ...budCat,
-    //     {
-    //       name:
-    //         currentBudgetItem.category === 'addNew'
-    //           ? customCategoryName.value
-    //           : currentBudgetItem.category,
-    //       budgetedAmount: Number(currentBudgetItem.budget),
-    //       actualSpent: 0,
-    //     },
-    //   ];
-
-    //   categories.forEach(item => {
-    //     totalBudget += Number(item.budgetedAmount);
-    //   });
-    // }
-
-    // const formData = {
-    //   period: currentBudget,
-    //   month: getMonthName(currentMonth),
-    //   year: currentYear,
-    //   totalBudget,
-    //   categories,
-    // };
-    // console.log(formData);
-
-    // const data = await updateBudget(formData);
-    // if (data?.success) navigation.navigate('Home');
   };
 
   return (
@@ -269,6 +219,7 @@ const SetupBudgetScreen = () => {
             // dropdownPosition="auto"
             dropdownPosition="top"
             containerStyle={{width: Layout.screenWidth.width / 2}}
+            dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
             value={currentBudgetItem.category}
             placeholder="Select Category"
             onChange={item =>
