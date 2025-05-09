@@ -91,6 +91,9 @@ const AddBills = () => {
     type: {value: 'email', error: ''},
   });
 
+  const [selectedDate, setSelectedDate] = React.useState<Date | string>(new Date().toISOString().split("T")[0]);
+  
+
   const {categories} = useGetCategory();
   const {paymentCategories} = useGetPaymentCategories();
 
@@ -196,8 +199,10 @@ const AddBills = () => {
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
           <SingleDatePicker
-            minDate={Date.now()}
-            initialDate={new Date(state.dueDate.value)}
+            minDate={new Date()}
+            selectedDate={selectedDate}
+            allowBackwardRangeSelect={false}
+            setSelectedDate={setSelectedDate}
             selectedDayColor={Colors.primaryColor}
             allowRangeSelection={false}
             handleSubmit={date => {

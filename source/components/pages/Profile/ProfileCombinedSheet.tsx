@@ -1,6 +1,5 @@
 import React from 'react';
 import {Logoutsheet, Deletesheet, UpdateUserInfo} from './index';
-import SingleDatePicker from '../../common/SingleDatePicker';
 import {scale} from '../../../theme/scale';
 import {BottomSheetType, IState} from '../../../screens/MyProfile';
 
@@ -66,27 +65,8 @@ const ProfileCombinedSheet = ({
         ),
         contentHeight: scale(167),
       };
-    case 'calendar':
-      return {
-        text: 'Select date of birth',
-        handleClose: () => setCurrentBottomSheet('edit'),
-        content: (
-          <SingleDatePicker
-            maxDate={Date.now()}
-            allowRangeSelection={false}
-            handleSubmit={date => {
-              setState((prev: any) => ({
-                ...prev,
-                dob: {value: date, error: ''},
-              }));
-              setCurrentBottomSheet('edit');
-            }}
-          />
-        ),
-        contentHeight: 500,
-      };
     default:
-      return {text: '', content: <></>, contentHeight: 0};
+      return {text: '', content: <></>, contentHeight: 0, handleClose:()=>setCurrentBottomSheet('')};
   }
 };
 
