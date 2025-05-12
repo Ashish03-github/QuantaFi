@@ -16,6 +16,7 @@ import {
   BudgetChart,
   BudgetData,
   BudgetTable,
+  DeleteBudget,
   useBudgetStyles,
 } from '../components/pages/BudgetTracking';
 import {ScrollView} from 'react-native';
@@ -24,6 +25,8 @@ import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
 import {getMonthIndex, getMonthName} from '../utils/datetime';
 import { ICategory as IBudgetCategory } from '../hooks/index.type';
+import { formatCurrency } from '../utils/formattedText';
+import { scale } from '../theme/scale';
 
 interface ICategory {
   label: string;
@@ -32,8 +35,13 @@ interface ICategory {
 
 interface IDeleteBudget {
   budgetId:string,
-  categoryId:string
+  categoryId:string,
+  text:string
 }
+
+export type BottomSheetType =
+ 'addEdit' | 'delete' | 'calendar' | ''
+  
 
 const BudgetTrackingScreen = () => {
   const [currentBudget, setCurrentBudget] = React.useState<
@@ -48,9 +56,7 @@ const BudgetTrackingScreen = () => {
     date.getFullYear(),
   );
 
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
-    'addEdit' | 'calendar' | ''
-  >('');
+  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('');
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
@@ -73,8 +79,8 @@ const BudgetTrackingScreen = () => {
     startDate: string;
     endDate: string;
   }>({startDate: '', endDate: ''});
-
-  const [ deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({ budgetId:'', categoryId:''})
+  
+  const [ deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({ budgetId:'', categoryId:'', text:''})
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -92,7 +98,8 @@ const BudgetTrackingScreen = () => {
   const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
     useBudgetSummaryTable();
   
-  const { isDeletingInProgress, deleteBudget } = useDeleteBudget(deletableBudget)
+  const { isDeletingInProgress, deleteBudget } = 
+  useDeleteBudget({budgetId:deletableBudget.budgetId, categoryId:deletableBudget.categoryId})
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
@@ -112,19 +119,19 @@ const BudgetTrackingScreen = () => {
     }
   }, [categories, budgetData]);
 
-  React.useEffect(()=>{
-    if(deletableBudget.budgetId && deletableBudget.categoryId){
-      deleteBudget()
-      const formData: ISaveBudgetReq = {
-        period: currentBudget,
-        month: currentMonth,
-        year: currentYear,
-      };
-      getOrSaveBudget(formData);
-      getChartData();
-      getSummaryTable();
-    }
-  },[deletableBudget])
+  // React.useEffect(()=>{
+  //   if(deletableBudget.budgetId && deletableBudget.categoryId){
+  //     deleteBudget()
+  //     const formData: ISaveBudgetReq = {
+  //       period: currentBudget,
+  //       month: currentMonth,
+  //       year: currentYear,
+  //     };
+  //     getOrSaveBudget(formData);
+  //     getChartData();
+  //     getSummaryTable();
+  //   }
+  // },[deletableBudget])
 
   useFocusEffect(
     useCallback(() => {
@@ -259,6 +266,30 @@ const BudgetTrackingScreen = () => {
   //     })
   //   }
   // }
+  const handleDelete = ({
+    budgetId,
+    categoryId,
+    text
+  }:IDeleteBudget) =>{
+    setCurrentBottomSheet('delete')
+    setDeletableBudget({ budgetId, categoryId, text })
+  }
+
+  const deleteSelectedBudget = async () =>{
+    let { response } = await deleteBudget()    
+    if(response?.success){
+      const formData: ISaveBudgetReq = {
+        period: currentBudget,
+        month: currentMonth,
+        year: currentYear,
+      };
+      getOrSaveBudget(formData);
+      getChartData();
+      getSummaryTable();
+      setDeletableBudget({budgetId:'', categoryId:'', text:''})
+      setCurrentBottomSheet('')
+    }
+  }
 
   const getBottomSheetDetails = () => {
     const returnValue = {
@@ -330,6 +361,20 @@ const BudgetTrackingScreen = () => {
         );
         returnValue.contentHeight = 500;
         break;
+      
+      case 'delete' :
+        returnValue.text = 'Delete Budget';
+        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.content = (
+          <DeleteBudget
+            text={deletableBudget.text}
+            onPress={deleteSelectedBudget}
+            setCurrentBottomSheet={setCurrentBottomSheet}
+          />
+        );
+        returnValue.contentHeight = scale(210);
+        break;
+      
       default:
         returnValue.text = '';
         break;
@@ -399,14 +444,17 @@ const BudgetTrackingScreen = () => {
             }
           }}
 
-          handlDelete = {(item:IBudgetCategory) =>{    
-              if(budgetData?.budget){
-                setDeletableBudget({
-                  budgetId:budgetData?.budget._id,
-                  categoryId:item._id || ''
-                })
-              }
-          }}
+          // handlDelete = {(item:IBudgetCategory) =>{
+          //     setCurrentBottomSheet('delete')  
+          //     if(budgetData?.budget){
+          //       setDeletableBudget({
+          //         categoryId:item._id || '',
+          //         budgetId:budgetData?.budget._id,
+          //         text:`Budget of ${formatCurrency(item.budgetedAmount)} in category ${item.name} will be deleted.`,
+          //       })
+          //     }
+          // }}
+          handleDelete = {handleDelete}
         />
         <BudgetChart
           filterDates={filterDates}

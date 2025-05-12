@@ -21,6 +21,7 @@ const useDeleteBudget = ({
     budgetId,
     categoryId
 }:IDeleteBudget) => {
+  // console.log({budgetId,categoryId})
   const { loading:isDeletingInProgress, makeApiCall } = useApi({
     url:`/auth/budgets/${budgetId}/categories/${categoryId}`,
     method:"DELETE"

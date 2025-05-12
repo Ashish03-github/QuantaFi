@@ -17,12 +17,14 @@ import {
 import {BudgetTable, useBudgetStyles} from '../components/pages/BudgetTracking';
 import {
   AddEditExpense,
+  DeleteExpenses,
   ExpenseChart,
   ExpensesData,
   ExpenseTable,
 } from '../components/pages/Expenses';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
+import { scale } from '../theme/scale';
 
 interface ICategory {
   label: string;
@@ -57,8 +59,9 @@ const ExpensesScreen = () => {
 
   const [selectedCategory, setSelectedCategory] = React.useState<string>('All');
   const [selectedRange, setSelectedRange] = React.useState<string>('6months');
-  const [ deletableExpense, setDeletableExpense ] = React.useState<string>('')
-  const [] = React.useState<BottomSheetType>('')
+  const [ deletableExpense, setDeletableExpense ] = React.useState<{
+    id:string,text:string}>({id:'',text:''})
+  const [ currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('')
 
   // hook
   const {Colors} = useTheme();
@@ -104,7 +107,7 @@ const ExpensesScreen = () => {
     endDate,
   );
 
-  const { deleteExpense, isDeletingInProgress } = useDeleteExpenses(deletableExpense)
+  const { deleteExpense, isDeletingInProgress } = useDeleteExpenses(deletableExpense.id)
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
@@ -118,19 +121,18 @@ const ExpensesScreen = () => {
           tempCat = tempCat.filter(item => item.value !== category.category);
         });
       }
-
       setActiveCategories(tempCat);
     }
   }, [expenseCategories, expenses]);
 
-  React.useEffect(()=>{
-    if(deletableExpense){
-      deleteExpense()
-      getExpenses()
-      getChartData()
-      getExpensesHistory()
-    }
-  },[deletableExpense])
+  // React.useEffect(()=>{
+  //   if(deletableExpense){
+  //     deleteExpense()
+  //     getExpenses()
+  //     getChartData()
+  //     getExpensesHistory()
+  //   }
+  // },[deletableExpense])
 
   const buttons: ButtonProps[] = [
     {
@@ -174,6 +176,7 @@ const ExpensesScreen = () => {
 
   const handleCloseBottomSheet = () => {
     setShowExpenseBottomSheet(false);
+    setCurrentBottomSheet('')
     setCurrentExpenseItem({category: '', expense: ''});
   };
 
@@ -192,8 +195,20 @@ const ExpensesScreen = () => {
     }
   };
 
-  const handleDelete = (expenseId:string) =>{
-    setDeletableExpense(expenseId)
+  const handleDelete = (expenseId:string,text:string) =>{
+    setCurrentBottomSheet('Delete')
+    setDeletableExpense({ id:expenseId, text })
+  }
+
+  const deleteSelectedExpense = async () =>{
+    let { response } = await deleteExpense()
+    if(response?.success){
+      getExpenses()
+      getChartData()
+      getExpensesHistory()
+      setDeletableExpense({id:'',text:''})
+      setCurrentBottomSheet('')
+    }
   }
 
   const bottomSheetContent = () =>{
@@ -201,33 +216,71 @@ const ExpensesScreen = () => {
       text:'',
       content:<></>,
       contentHeight:500,
-      handleClose: {}
+      handleClose: () => setCurrentBottomSheet('')
+    }
+
+    switch (currentButtomSheet) {
+      case "Add":
+        return {
+          text: "Add Expense",
+          contentHeight:320,
+          handleClose : () => setCurrentBottomSheet(''),
+          content: (
+            <AddEditExpense
+              activeCategories={activeCategories}
+              currentExpenseItem={currentExpenseItem}
+              setCurrentExpenseItem={setCurrentExpenseItem}
+              handleSaveExpense={handleAddExpense}
+              disabled={
+                !(currentExpenseItem.expense && currentExpenseItem.category) ||
+                currentExpenseItem.expense === '0'
+              }
+            />
+          )
+      }
+      case "Edit":
+      return {
+        text: `Update expenses for ${currentExpenseItem.category}`,
+        contentHeight:280,
+        handleClose : () => setCurrentBottomSheet(''),
+        content: (
+          <AddEditExpense
+            activeCategories={activeCategories}
+            currentExpenseItem={currentExpenseItem}
+            setCurrentExpenseItem={setCurrentExpenseItem}
+            handleSaveExpense={handleAddExpense}
+            disabled={
+              !(currentExpenseItem.expense && currentExpenseItem.category) ||
+              currentExpenseItem.expense === '0'
+            }
+          />
+        )
+      }
+      case "Delete":
+      return {
+        text : 'Delete Expense',
+        contentHeight : scale(210),
+        content : (
+          <DeleteExpenses
+            text={deletableExpense.text}
+            onPress={deleteSelectedExpense}
+            setCurrentBottomSheet={setCurrentBottomSheet}
+          />
+        )
+      }
+      default : returnValue
     }
   }
 
   return (
     <Content
       headerText="Expenses"
-      bottomSheetTitle={
-        currentExpenseItem._id
-          ? `Update expenses for ${currentExpenseItem.category}`
-          : 'Add Expense'
-      }
-      bottomSheetContent={
-        <AddEditExpense
-          activeCategories={activeCategories}
-          currentExpenseItem={currentExpenseItem}
-          setCurrentExpenseItem={setCurrentExpenseItem}
-          handleSaveExpense={handleAddExpense}
-          disabled={
-            !(currentExpenseItem.expense && currentExpenseItem.category) ||
-            currentExpenseItem.expense === '0'
-          }
-        />
-      }
-      bottomSheetHeight={currentExpenseItem._id ? 280 : 320}
-      showBottomSheet={showExpenseBottomSheet}
-      onCloseBottomSheet={handleCloseBottomSheet}>
+      bottomSheetTitle={bottomSheetContent()?.text}
+      bottomSheetContent={bottomSheetContent()?.content}
+      bottomSheetHeight={bottomSheetContent()?.contentHeight}
+      showBottomSheet={bottomSheetContent()?.text !== ''}
+      onCloseBottomSheet={handleCloseBottomSheet}
+    >
       <ScrollView
         style={{height: SCREEN_HEIGHT - 200}}
         showsVerticalScrollIndicator={false}>
@@ -239,7 +292,7 @@ const ExpensesScreen = () => {
             isDeletingInProgress
           }
           buttons={buttons}
-          onAddMore={() => setShowExpenseBottomSheet(true)}
+          onAddMore={() => setCurrentBottomSheet('Add')}
           expensesData={expenses}
           showAddBtn={currentExpenseType === 'monthly'}
           headingText={
@@ -248,7 +301,7 @@ const ExpensesScreen = () => {
               : currentYear.toString()
           }
           handleEdit={item => {
-            setShowExpenseBottomSheet(true);
+            setCurrentBottomSheet('Edit');
             setCurrentExpenseItem({
               _id: item._id,
               category: item.category,

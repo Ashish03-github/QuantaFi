@@ -15,6 +15,7 @@ import {IExpense, IGetExpensesRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import Loader from '../BudgetTracking/Loader';
 import { btnOpacity } from '../../../theme/variables';
+import { formatCurrency } from '../../../utils/formattedText';
 
 interface ExpensesDataProps {
   loading?: boolean;
@@ -26,7 +27,7 @@ interface ExpensesDataProps {
   onAddMore?: (event: GestureResponderEvent) => void;
   handlePrevious?: (event: GestureResponderEvent) => void;
   handleNext?: (event: GestureResponderEvent) => void;
-  handleDelete: (expenseId: string) => void
+  handleDelete: (expenseId: string, text:string) => void
 }
 
 const ExpensesData: React.FC<ExpensesDataProps> = ({
@@ -46,8 +47,6 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
 
   let totalBudget = 0;
   expensesData?.expenses.forEach(cat => (totalBudget += cat.amount));
-
-  console.log("Expense Data =>",expensesData)
 
   return (
     <View style={styles.budgetItemBox}>
@@ -91,7 +90,16 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                       ) : null}
                     </TouchableOpacity>
                     {showAddBtn ? (
-                    <TouchableOpacity onPress={()=>handleDelete(item._id)} activeOpacity={btnOpacity}>
+                    <TouchableOpacity 
+                    activeOpacity={btnOpacity}
+                      onPress={
+                        ()=>
+                          handleDelete(
+                            item._id,
+                            `Expense of ${formatCurrency(item.amount)} in category ${item.category} will be deleted.`
+                          )
+                      } 
+                    >
                         <Icon
                           name="delete-outline"
                           color={Colors.lightRed}

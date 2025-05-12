@@ -15,11 +15,13 @@ import {ICategory, ISaveBudgetRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import Loader from './Loader';
 import { btnOpacity } from '../../../theme/variables';
+import { formatCurrency } from '../../../utils/formattedText';
 
 
 interface IDeleteBudget {
   budgetId:string,
-  categoryId:string
+  categoryId:string,
+  text:string
 }
 
 interface BudgetDataProps {
@@ -32,7 +34,7 @@ interface BudgetDataProps {
   onAddMore?: (event: GestureResponderEvent) => void;
   handlePrevious?: (event: GestureResponderEvent) => void;
   handleNext?: (event: GestureResponderEvent) => void;
-  handlDelete: (item: ICategory) => void
+  handleDelete: ({ budgetId, categoryId, text }: IDeleteBudget) => void
 }
 
 const BudgetData: React.FC<BudgetDataProps> = ({
@@ -45,7 +47,7 @@ const BudgetData: React.FC<BudgetDataProps> = ({
   showAddBtn = true,
   handleNext,
   handleEdit,
-  handlDelete
+  handleDelete
 }) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
@@ -102,7 +104,13 @@ const BudgetData: React.FC<BudgetDataProps> = ({
                     { showAddBtn ? (
                         <TouchableOpacity 
                           activeOpacity={btnOpacity}
-                          onPress={()=>handlDelete(item)} 
+                          onPress={()=>{
+                            handleDelete({
+                              budgetId:budgetData.budget._id,
+                              categoryId:item._id || '',
+                              text:`Budget of ${formatCurrency(item.budgetedAmount)} in category ${item.name} will be deleted.`
+                            })
+                          }} 
                         >
                           <Icon
                             name="delete-outline"
