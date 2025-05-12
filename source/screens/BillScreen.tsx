@@ -217,21 +217,21 @@ const BillScreen = () => {
         returnValue.text = 'Select start date';
         returnValue.handleClose = () => onClosePress(),
         returnValue.content = (
-          <SingleDatePicker
-            type="start"
-            selectedDate={selectedStartDate}
-            setSelectedDate={setSelectedStartDate}
-            minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
-            maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
-            allowBackwardRangeSelect={selectedTab === 'Past Bills'}
-            handleSubmit={date => {
-              setFilterState(prev => ({
-                ...prev,
-                startDate: date,
-              }));
-              setCurrentBottomSheet('');
-            }}
-          />
+        <SingleDatePicker
+          type="start"
+          selectedDate={selectedStartDate}
+          setSelectedDate={setSelectedStartDate}
+          minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
+          maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+          allowBackwardRangeSelect={selectedTab === 'Past Bills'}
+          handleSubmit={date => {
+            setFilterState(prev => ({
+              ...prev,
+              startDate: date,
+            }));
+            setCurrentBottomSheet('');
+          }}
+        />
         );
         break;
       case 'selectEndDate':

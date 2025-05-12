@@ -5,6 +5,7 @@ import {ButtonProps} from '../components/common/Button';
 import {getMonthIndex, getMonthName} from '../utils/datetime';
 import {
   useBudgetSummaryTable,
+  useDeleteExpenses,
   useGetCategory,
   useGetExpenseHistory,
   useGetExpenses,
@@ -28,6 +29,7 @@ interface ICategory {
   value: string;
 }
 
+type BottomSheetType = "Add" |"Edit" | "Delete" | ''
 const ExpensesScreen = () => {
   const [currentExpenseType, setCurrentExpenseType] = React.useState<
     'monthly' | 'yearly'
@@ -47,9 +49,7 @@ const ExpensesScreen = () => {
     category: string;
     expense: string;
   }>({category: '', expense: ''});
-  const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
-    [],
-  );
+  const [activeCategories, setActiveCategories] = React.useState<ICategory[]>([]);
   const [filterDates, setfilterDates] = React.useState<{
     startDate: string;
     endDate: string;
@@ -57,6 +57,8 @@ const ExpensesScreen = () => {
 
   const [selectedCategory, setSelectedCategory] = React.useState<string>('All');
   const [selectedRange, setSelectedRange] = React.useState<string>('6months');
+  const [ deletableExpense, setDeletableExpense ] = React.useState<string>('')
+  const [] = React.useState<BottomSheetType>('')
 
   // hook
   const {Colors} = useTheme();
@@ -102,6 +104,8 @@ const ExpensesScreen = () => {
     endDate,
   );
 
+  const { deleteExpense, isDeletingInProgress } = useDeleteExpenses(deletableExpense)
+
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
     if (expenseCategories.length) {
@@ -118,6 +122,15 @@ const ExpensesScreen = () => {
       setActiveCategories(tempCat);
     }
   }, [expenseCategories, expenses]);
+
+  React.useEffect(()=>{
+    if(deletableExpense){
+      deleteExpense()
+      getExpenses()
+      getChartData()
+      getExpensesHistory()
+    }
+  },[deletableExpense])
 
   const buttons: ButtonProps[] = [
     {
@@ -179,6 +192,19 @@ const ExpensesScreen = () => {
     }
   };
 
+  const handleDelete = (expenseId:string) =>{
+    setDeletableExpense(expenseId)
+  }
+
+  const bottomSheetContent = () =>{
+    let returnValue = {
+      text:'',
+      content:<></>,
+      contentHeight:500,
+      handleClose: {}
+    }
+  }
+
   return (
     <Content
       headerText="Expenses"
@@ -209,7 +235,8 @@ const ExpensesScreen = () => {
           loading={
             getExpenseCategoriesLoading ||
             getExpensesLoading ||
-            getOrSaveExpenseLoading
+            getOrSaveExpenseLoading || 
+            isDeletingInProgress
           }
           buttons={buttons}
           onAddMore={() => setShowExpenseBottomSheet(true)}
@@ -254,6 +281,7 @@ const ExpensesScreen = () => {
               setCurrentYear(prevVal => prevVal - 1);
             }
           }}
+          handleDelete={handleDelete}
         />
         <ExpenseChart
           chartData={chartData}

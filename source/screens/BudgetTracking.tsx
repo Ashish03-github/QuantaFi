@@ -3,6 +3,8 @@ import {Content, CustomDateRange} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
   useBudgetSummaryTable,
+  useDeleteBudget,
+  useDeleteExpenses,
   useGetCategory,
   useGetExpensesAgainstBudget,
   useGetOrSaveBudget,
@@ -21,10 +23,16 @@ import {SCREEN_HEIGHT} from '../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
 import {getMonthIndex, getMonthName} from '../utils/datetime';
+import { ICategory as IBudgetCategory } from '../hooks/index.type';
 
 interface ICategory {
   label: string;
   value: string;
+}
+
+interface IDeleteBudget {
+  budgetId:string,
+  categoryId:string
 }
 
 const BudgetTrackingScreen = () => {
@@ -66,6 +74,8 @@ const BudgetTrackingScreen = () => {
     endDate: string;
   }>({startDate: '', endDate: ''});
 
+  const [ deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({ budgetId:'', categoryId:''})
+
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
@@ -81,6 +91,8 @@ const BudgetTrackingScreen = () => {
     useGetExpensesAgainstBudget(filterDates);
   const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
     useBudgetSummaryTable();
+  
+  const { isDeletingInProgress, deleteBudget } = useDeleteBudget(deletableBudget)
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
@@ -99,6 +111,20 @@ const BudgetTrackingScreen = () => {
       setActiveCategories(tempCat);
     }
   }, [categories, budgetData]);
+
+  React.useEffect(()=>{
+    if(deletableBudget.budgetId && deletableBudget.categoryId){
+      deleteBudget()
+      const formData: ISaveBudgetReq = {
+        period: currentBudget,
+        month: currentMonth,
+        year: currentYear,
+      };
+      getOrSaveBudget(formData);
+      getChartData();
+      getSummaryTable();
+    }
+  },[deletableBudget])
 
   useFocusEffect(
     useCallback(() => {
@@ -225,6 +251,15 @@ const BudgetTrackingScreen = () => {
     }
   };
 
+  // const handlDelete = (item:IBudgetCategory) =>{    
+  //   if(budgetData?.budget){
+  //     setDeletableBudget({
+  //       budgetId:budgetData?.budget._id,
+  //       categoryId:item._id || ''
+  //     })
+  //   }
+  // }
+
   const getBottomSheetDetails = () => {
     const returnValue = {
       text: '',
@@ -269,7 +304,9 @@ const BudgetTrackingScreen = () => {
         returnValue.content = (
           <CustomDateRange
             allowRangeSelection={true}
-            // maxDate={Date.now()}
+            allowBackwardRangeSelect={true}
+            minDate={new Date()}
+            maxDate={new Date()}
             onDateChange={(date, type) => {
               if (type === 'START_DATE')
                 setCalendarDate(prevVal => ({
@@ -315,7 +352,8 @@ const BudgetTrackingScreen = () => {
           loading={
             getCategoriesLoading ||
             getOrSaveBudgetLoading ||
-            updateBudgetLoading
+            updateBudgetLoading || 
+            isDeletingInProgress
           }
           buttons={buttons}
           showAddBtn={currentBudget === 'Monthly'}
@@ -359,6 +397,15 @@ const BudgetTrackingScreen = () => {
             } else {
               setCurrentYear(prevVal => prevVal - 1);
             }
+          }}
+
+          handlDelete = {(item:IBudgetCategory) =>{    
+              if(budgetData?.budget){
+                setDeletableBudget({
+                  budgetId:budgetData?.budget._id,
+                  categoryId:item._id || ''
+                })
+              }
           }}
         />
         <BudgetChart

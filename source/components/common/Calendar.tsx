@@ -5,38 +5,38 @@ import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface CalendarProps {
-  onDateChange: (date: any) => void;
-  selectedStartDate: Date | string | null;
+  onDateChange: (date: Date, type?: 'START_DATE' | 'END_DATE') => void;
+  selectedStartDate?: Date | string | null;
+  selectedEndDate?: Date | string | null;
   allowRangeSelection?: boolean;
   allowBackwardRangeSelect: boolean;
-  minDate?: Date | string;
-  maxDate?: Date | string;
+  minDate?: string | Date | null;
+  maxDate?: string | Date | null;
 }
 
 const Calendar: React.FC<CalendarProps> = ({
   onDateChange,
-  allowRangeSelection = false,
   selectedStartDate,
+  selectedEndDate,
+  allowRangeSelection = false,
   allowBackwardRangeSelect,
   minDate,
   maxDate,
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
-  const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout),
-    [Colors, Fonts, Layout],
-  );
-
-  const parsedSelectedDate =
-    selectedStartDate ? new Date(selectedStartDate) : new Date();
+  const parseDate = (date?: string | Date | null): Date | null => {
+    if (!date) return null;
+    const parsed = new Date(date);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  };
 
   const disabledDates = (date: Date) => {
-    if (minDate && !maxDate) {
-      return new Date(date) < new Date(minDate);
-    } else if (maxDate && !minDate) {
-      return new Date(date) > new Date(maxDate);
-    }
+    const min = parseDate(minDate);
+    const max = parseDate(maxDate);
+    if (min && date < min) return true;
+    if (max && date > max) return true;
     return false;
   };
 
@@ -44,12 +44,13 @@ const Calendar: React.FC<CalendarProps> = ({
     <View style={styles.container}>
       <CalendarPicker
         onDateChange={onDateChange}
-        selectedStartDate={parsedSelectedDate}
-        initialDate={parsedSelectedDate}
         allowRangeSelection={allowRangeSelection}
         allowBackwardRangeSelect={allowBackwardRangeSelect}
-        minDate={minDate ? new Date(minDate) : undefined}
-        maxDate={maxDate ? new Date(maxDate) : undefined}
+        selectedStartDate={parseDate(selectedStartDate)}
+        selectedEndDate={allowRangeSelection ? parseDate(selectedEndDate) : undefined}
+        initialDate={parseDate(selectedStartDate) || new Date()}
+        minDate={parseDate(minDate) || undefined}
+        maxDate={parseDate(maxDate) || undefined}
         disabledDates={disabledDates}
         disabledDatesTextStyle={{color: Colors.grey}}
         textStyle={styles.textStyle}

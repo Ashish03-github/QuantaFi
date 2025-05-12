@@ -75,7 +75,7 @@ export default function ({url, method = 'POST', useTimeZone = false}: Props) {
             : '',
         },
       };
-      // console.log('Token =>', userDetails?.accessToken);
+      console.log('Token =>', userDetails?.accessToken);
 
       try {
         const response = await axios(config);

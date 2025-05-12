@@ -14,6 +14,7 @@ import {ButtonProps} from '../../common/Button';
 import {IExpense, IGetExpensesRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import Loader from '../BudgetTracking/Loader';
+import { btnOpacity } from '../../../theme/variables';
 
 interface ExpensesDataProps {
   loading?: boolean;
@@ -25,6 +26,7 @@ interface ExpensesDataProps {
   onAddMore?: (event: GestureResponderEvent) => void;
   handlePrevious?: (event: GestureResponderEvent) => void;
   handleNext?: (event: GestureResponderEvent) => void;
+  handleDelete: (expenseId: string) => void
 }
 
 const ExpensesData: React.FC<ExpensesDataProps> = ({
@@ -37,12 +39,15 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
   handlePrevious,
   handleNext,
   handleEdit,
+  handleDelete
 }) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
 
   let totalBudget = 0;
   expensesData?.expenses.forEach(cat => (totalBudget += cat.amount));
+
+  console.log("Expense Data =>",expensesData)
 
   return (
     <View style={styles.budgetItemBox}>
@@ -80,11 +85,21 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                         <Icon
                           name="pencil-outline"
                           color={Colors.white}
-                          size={13}
+                          size={16}
                           style={{marginLeft: 5}}
                         />
                       ) : null}
                     </TouchableOpacity>
+                    {showAddBtn ? (
+                    <TouchableOpacity onPress={()=>handleDelete(item._id)} activeOpacity={btnOpacity}>
+                        <Icon
+                          name="delete-outline"
+                          color={Colors.lightRed}
+                          size={16}
+                          style={{marginLeft: 5}}
+                        />
+                    </TouchableOpacity>
+                    ):null}
                   </View>
                 ))
               ) : (
