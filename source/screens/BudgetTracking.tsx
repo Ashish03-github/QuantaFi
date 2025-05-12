@@ -336,8 +336,6 @@ const BudgetTrackingScreen = () => {
           <CustomDateRange
             allowRangeSelection={true}
             allowBackwardRangeSelect={true}
-            minDate={new Date()}
-            maxDate={new Date()}
             onDateChange={(date, type) => {
               if (type === 'START_DATE')
                 setCalendarDate(prevVal => ({
