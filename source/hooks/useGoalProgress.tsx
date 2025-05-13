@@ -29,7 +29,7 @@ const useGoalProgress = (id?: string) => {
     >(formData);
 
 
-    console.log("update goal progress ==>",response)
+    // console.log("update goal progress ==>",response)
 
     if (response?.success) {
       showToast('success', response.message);

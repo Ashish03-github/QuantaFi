@@ -7,13 +7,22 @@ import {
 } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {useTheme} from '../../../hooks';
+import {useDeleteExpenses, useTheme} from '../../../hooks';
 import useBudgetStyles from './useBudgetStyles';
 import {Button, SimpleButton} from '../../common';
 import {ButtonProps} from '../../common/Button';
 import {ICategory, ISaveBudgetRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import Loader from './Loader';
+import { btnOpacity } from '../../../theme/variables';
+import { formatCurrency } from '../../../utils/formattedText';
+
+
+interface IDeleteBudget {
+  budgetId:string,
+  categoryId:string,
+  text:string
+}
 
 interface BudgetDataProps {
   loading?: boolean;
@@ -25,6 +34,7 @@ interface BudgetDataProps {
   onAddMore?: (event: GestureResponderEvent) => void;
   handlePrevious?: (event: GestureResponderEvent) => void;
   handleNext?: (event: GestureResponderEvent) => void;
+  handleDelete: ({ budgetId, categoryId, text }: IDeleteBudget) => void
 }
 
 const BudgetData: React.FC<BudgetDataProps> = ({
@@ -37,6 +47,7 @@ const BudgetData: React.FC<BudgetDataProps> = ({
   showAddBtn = true,
   handleNext,
   handleEdit,
+  handleDelete
 }) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
@@ -84,11 +95,32 @@ const BudgetData: React.FC<BudgetDataProps> = ({
                         <Icon
                           name="pencil-outline"
                           color={Colors.white}
-                          size={13}
+                          size={16}
                           style={{marginLeft: 5}}
                         />
                       ) : null}
                     </TouchableOpacity>
+                    
+                    { showAddBtn ? (
+                        <TouchableOpacity 
+                          activeOpacity={btnOpacity}
+                          onPress={()=>{
+                            handleDelete({
+                              budgetId:budgetData.budget._id,
+                              categoryId:item._id || '',
+                              text:`Budget of ${formatCurrency(item.budgetedAmount)} in category ${item.name} will be deleted.`
+                            })
+                          }} 
+                        >
+                          <Icon
+                            name="delete-outline"
+                            color={Colors.lightRed}
+                            size={16}
+                            style={{marginLeft: 5}}
+                          />
+                        </TouchableOpacity>
+                      ) : null
+                    }
                   </View>
                 ))
               ) : (

@@ -131,6 +131,25 @@ export interface IBudgetChartDataRes {
     values?: Array<number | LineValue>;
   }[];
 }
+
+export interface IDeleteBudgetResponse {
+  success: boolean;
+  message: string;
+  budget: IDeleteBudget;
+}
+
+export interface IDeleteBudget {
+  _id: string;
+  userId: string;
+  period: 'Monthly' | 'Yearly' | string;
+  startDate: string;
+  endDate: string;
+  totalBudget: number;
+  totalSpent: number;
+  categories: ICategory[];
+  createdAt: string;
+  __v: number;
+}
 export interface IChartDataRes {
   success: boolean;
   message: string;

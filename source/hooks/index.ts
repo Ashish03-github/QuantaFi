@@ -21,6 +21,8 @@ export {default as useUpdateBudget} from './useUpdateBudget';
 export {default as useGetActiveDebt} from './useGetActiveDebt';
 export {default as useGetProfileInfo} from './useGetProfileInfo';
 export {default as useGetActiveGoals} from './useGetActiveGoals';
+export {default as useDeleteBudget} from './useDeleteBudget';
+export {default as useDeleteExpenses} from './useDeleteExpenses';
 export {default as useDeleteMyAccount} from './useDeleteMyAccount';
 export {default as useGetOrSaveBudget} from './useGetOrSaveBudget';
 export {default as useSaveProfileInfo} from './useSaveProfileInfo';
