@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "739922298425",
+    "project_id": "quantafi",
+    "storage_bucket": "quantafi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:739922298425:android:c33406b5e2eca4502fefe8",
+        "android_client_info": {
+          "package_name": "com.thealgo.quantafi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAD0pAF4lwEM6ob_hfs4tQSR9xctjJqOF0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

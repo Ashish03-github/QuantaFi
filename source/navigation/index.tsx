@@ -30,7 +30,7 @@ import {
 } from '@react-navigation/drawer';
 import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
@@ -40,6 +40,14 @@ import {GoalDetails} from '../components/pages/Savings';
 import AddDebt from '../components/pages/Debt/AddDebt';
 import NotificationScreen from '../screens/NotificationScreen';
 import BootSplash from 'react-native-bootsplash';
+import {RootState} from '../redux/store';
+
+import notifee, {EventType, AuthorizationStatus} from '@notifee/react-native';
+import {registerFCMToken} from '../utils/FCMService/FCMToken';
+import messaging from '@react-native-firebase/messaging';
+import DeviceInfo, {getUniqueId} from 'react-native-device-info';
+import {DeviceEventEmitter} from 'react-native';
+import {useUpdateDeviceToken} from '../hooks';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -135,6 +143,23 @@ function RootStack() {
 export default function App() {
   const dispatch = useDispatch();
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
+  const [isNotify, setIsNotify] = React.useState(false);
+  const [notifyData, setNotifyData] = React.useState<{
+    title?: string;
+    body?: string;
+    android: {
+      channelId: string;
+      smallIcon: string;
+    };
+  } | null>(null);
+
+  const loginReducer = useSelector((state: RootState) => state.loginReducer);
+  const {updateDeviceToken} = useUpdateDeviceToken();
+
+  React.useEffect(() => {
+    console.log('isNotify', isNotify);
+    console.log('notifyData', notifyData);
+  }, [isNotify, notifyData]);
 
   React.useEffect(() => {
     const getUserData = async () => {
@@ -153,6 +178,104 @@ export default function App() {
   // React.useEffect(() => {
   //   console.log(dataLoading);
   // }, [dataLoading]);
+
+  React.useEffect(() => {
+    (async function () {
+      if (loginReducer.userDetails?.success) {
+        await onNotification();
+      }
+    })();
+  }, [loginReducer]);
+
+  async function onNotification() {
+    // Request permissions (required for iOS)
+    const settings = await notifee.requestPermission();
+
+    if (settings.authorizationStatus < AuthorizationStatus.AUTHORIZED) {
+      setIsNotify(true);
+    }
+
+    let tokenData = await registerFCMToken();
+
+    const deviceId = await getUniqueId();
+    const formData = {
+      new_device_id: tokenData?.device_token,
+      unique_device_id: deviceId,
+      // unique_device_id: tokenData?.device_type,
+    };
+    await updateDeviceToken(formData);
+
+    messaging()
+      .subscribeToTopic('push-notification')
+      .then(() => console.log('Subscribed to topic:', 'QuantaFI Notification'))
+      .catch(e => {
+        console.log(e);
+      });
+
+    messaging().onMessage(remoteMessage => {
+      if (remoteMessage.notification) {
+        const notificationData = {
+          title: remoteMessage.notification.title,
+          body: remoteMessage.notification.body,
+          android: {
+            channelId: 'default',
+            smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+          },
+        };
+        setNotifyData(notificationData);
+        notifee.displayNotification(notificationData);
+        setIsNotify(true);
+        DeviceEventEmitter.emit('notificationReceived');
+      }
+    });
+
+    messaging().onNotificationOpenedApp(remoteMessage => {
+      // console.log(remoteMessage, 'remoteMessage 2');
+      if (remoteMessage.notification) {
+        const notificationData = {
+          title: remoteMessage.notification.title,
+          body: remoteMessage.notification.body,
+          android: {
+            channelId: 'default',
+            smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+          },
+        };
+        notifee.displayNotification(notificationData);
+        // if (remoteMessage.notification.notification_slug) {
+        //   navigation.navigate('Notifications');
+        // } else {
+        // }
+        setIsNotify(true);
+        setNotifyData(notificationData);
+      }
+    });
+
+    notifee.onForegroundEvent(({type, detail}) => {
+      // console.log(type, 'onForegroundEvent', EventType);
+      switch (type) {
+        case EventType.PRESS:
+          setIsNotify(true);
+          setNotifyData({
+            title: detail.notification?.title,
+            body: detail.notification?.body,
+            android: {
+              channelId: 'default',
+              smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+            },
+          });
+          // navigate('NotificationsScreen');
+          break;
+      }
+    });
+
+    // if (!isNotify) {
+    //   fetchNotifications();
+
+    //   DeviceEventEmitter.addListener('notificationReceived', async () => {
+    //     await fetchNotifications();
+    //   });
+    // }
+  }
 
   return (
     <NavigationContainer onReady={() => BootSplash.hide({fade: true})}>

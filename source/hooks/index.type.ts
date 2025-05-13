@@ -712,3 +712,20 @@ export interface NotificationsResponse {
   totalNotifications: number;
   data: NotificationGroup[];
 }
+export interface IGetAllNotificationsRes {
+  data: {
+    items: {
+      docs: [];
+      limit: number;
+      page: number;
+      pages: number;
+      total: number;
+    };
+  };
+  message: string;
+  success: boolean;
+}
+export interface IUpdateDeviceTokenReq {
+  unique_device_id?: string;
+  new_device_id?: string;
+}
