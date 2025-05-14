@@ -17,8 +17,8 @@ export async function registerFCMToken() {
     const token = await messaging().getToken();
 
     return {
-      device_token: token,
-      device_type: Platform.OS === 'ios' ? 'ios' : 'android',
+      fcmToken: token,
+      deviceType: Platform.OS === 'ios' ? 'ios' : 'android',
     };
   } catch (error) {
     console.log('registerFCMTokenError', error);

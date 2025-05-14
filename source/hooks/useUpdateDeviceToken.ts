@@ -1,18 +1,20 @@
 import useApi from './useApi';
-import {IUpdateDeviceTokenReq, IGetAllNotificationsRes} from './index.type';
+import {IUpdateDeviceTokenReq, IGetAllNotificationsRes, IUpdateDeviceTokenRes} from './index.type';
 
 const useUpdateDeviceToken = () => {
   const {loading: updateDeviceTokenLoading, makeApiCall} = useApi({
-    url: '/users/update-device-id',
+    url: '/auth/store-fcm-token',
     method: 'POST',
   });
 
   const updateDeviceToken = async (formData: IUpdateDeviceTokenReq) => {
     const {response, error} = await makeApiCall<
       IUpdateDeviceTokenReq,
-      IGetAllNotificationsRes
+      IUpdateDeviceTokenRes
     >(formData);
 
+    console.log("Token api response ==>",response);
+    
     if (response) return response;
 
     if (error) return error;

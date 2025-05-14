@@ -10,8 +10,11 @@ import {store} from './source/redux/store';
 import {Provider} from 'react-redux';
 import messaging from '@react-native-firebase/messaging';
 import notifee, {EventType} from '@notifee/react-native';
+import { createNotificationChannel } from './source/utils/FCMService/NotificationUtils';
+
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
+  await createNotificationChannel()
   await notifee.displayNotification({
     title: remoteMessage.notification.title,
     body: remoteMessage.notification.body,
@@ -20,6 +23,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
       smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
       largeIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
       circularLargeIcon: 'ic_launcher_round',
+      sound:"default"
       // pressAction is needed if you want the notification to open the app when pressed
     },
   });

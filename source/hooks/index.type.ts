@@ -357,18 +357,27 @@ export interface Debt {
   interestRate: number;
   minimumPayment: number;
   status: string;
-  dueDate: string; // ISO string format
-  createdAt: string; // ISO string format
-  updatedAt: string; // ISO string format
+  dueDate: string;
+  createdAt: string;
+  updatedAt: string;
   user: string;
+  timeOfDay:string;
+  daysBefore:string;
   __v: number;
+}
+
+export interface DebtsByIdResponse {
+  success: boolean;
+  message: string;
+  strategy: string;
+  debt: Debt;
 }
 
 export interface DebtsResponse {
   success: boolean;
   message: string;
   strategy: string;
-  debts: Debt[];
+  debt: Debt[];
 }
 
 export interface DebtMethod {
@@ -725,7 +734,13 @@ export interface IGetAllNotificationsRes {
   message: string;
   success: boolean;
 }
+
 export interface IUpdateDeviceTokenReq {
-  unique_device_id?: string;
-  new_device_id?: string;
+  fcmToken?: string;
+  deviceType?: string;
+}
+
+export interface IUpdateDeviceTokenRes {
+  message:string;
+  success:boolean
 }

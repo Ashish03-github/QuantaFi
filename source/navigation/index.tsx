@@ -154,7 +154,7 @@ export default function App() {
   } | null>(null);
 
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  const {updateDeviceToken} = useUpdateDeviceToken();
+  const { updateDeviceToken } = useUpdateDeviceToken();
 
   React.useEffect(() => {
     console.log('isNotify', isNotify);
@@ -190,19 +190,23 @@ export default function App() {
   async function onNotification() {
     // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
-
+    
     if (settings.authorizationStatus < AuthorizationStatus.AUTHORIZED) {
       setIsNotify(true);
     }
 
     let tokenData = await registerFCMToken();
-
+    // console.log("FCM Token =>",tokenData)
+    
     const deviceId = await getUniqueId();
     const formData = {
-      new_device_id: tokenData?.device_token,
-      unique_device_id: deviceId,
+      fcmToken: tokenData?.fcmToken,
+      deviceType: tokenData?.deviceType,
       // unique_device_id: tokenData?.device_type,
     };
+
+    // console.log("Updated Data =>", formData);
+    
     await updateDeviceToken(formData);
 
     messaging()
@@ -220,6 +224,7 @@ export default function App() {
           android: {
             channelId: 'default',
             smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+            sound:"default"
           },
         };
         setNotifyData(notificationData);

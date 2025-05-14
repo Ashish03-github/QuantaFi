@@ -47,7 +47,7 @@ const AddDebt = () => {
     minimumPayment: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
     daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   };
 
@@ -62,8 +62,8 @@ const AddDebt = () => {
   const {id} = route.params || {id: '123456'};
 
   // hooks
-  const {saveDebt} = useSaveDebt(id);
-  const {debt, getDebtById} = useGetDebtDetailsById(id);
+  const { saveDebt } = useSaveDebt(id);
+  const { debt, getDebtById } = useGetDebtDetailsById(id);
 
   React.useEffect(() => {
     if (id) {
@@ -73,6 +73,8 @@ const AddDebt = () => {
 
   React.useEffect(() => {
     if (id && debt) {
+      console.log("Debt =>",debt);
+      
       setState({
         name: {value: debt.name, error: ''},
         initialAmount: {
@@ -87,8 +89,8 @@ const AddDebt = () => {
           numericValue: debt.minimumPayment,
         },
         dueDate: {value: debt.dueDate, error: ''},
-        daysBefore: {value: '1', error: ''},
-        timeOfDay: {value: '11:00 AM', error: ''},
+        daysBefore: {value: debt.daysBefore, error: ''},
+        timeOfDay: {value: debt.timeOfDay, error: ''},
         type: {value: 'email', error: ''},
       });
     } else setState(initialState);

@@ -6,6 +6,7 @@ import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
 import { scale } from '../../../theme/scale';
 import config from './config';
 import DropdownComponent from '../../common/Dropdown';
+import { DaysBeforeDueDate as WeekList } from './config';
 
 interface NotificationPreferencesSectionProps {
   state: {
@@ -26,6 +27,15 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
   const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(() => styleFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
+  const timeOfTheDay = React.useMemo(() => {
+    const timeSlots = generateTimeSlots();
+    return timeSlots.find(item => item.value === state.timeOfDay.value) || { label: '', value: '' };
+  }, [state.timeOfDay.value, generateTimeSlots]);
+
+  const dayBeforeTheDueDate = React.useMemo(()=>{
+    return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || {label:'', value:''}
+  },[state.daysBefore.value, DaysBeforeDueDate])
+
   return (
     <View style={{ marginTop: 20 }}>
       <View>
@@ -36,7 +46,7 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
           <Text style={styles.userNotificationPreferenc}>{config.dayBeforeDate}</Text>
           <Dropdown
             value={state.daysBefore.value}
-            placeholder={state.daysBefore.value}
+            placeholder={dayBeforeTheDueDate.label}
             onChange={item =>
               setState(prev => ({
                 ...prev,
@@ -55,15 +65,15 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
           <Text style={styles.userNotificationPreferenc}>{config.timeForNotification}</Text>
           <Dropdown
             dropdownPosition="top"
-            value={state.timeOfDay.value}
-            placeholder={state.timeOfDay.value}
+            data={generateTimeSlots()}
+            value={state.timeOfDay.value ? timeOfTheDay.value : "11:00"}
+            placeholder={state.timeOfDay.value ? timeOfTheDay.label : "11:00 AM"}
             onChange={item =>
               setState(prev => ({
                 ...prev,
                 timeOfDay: { value: item.value, error: '' },
               }))
             }
-            data={generateTimeSlots()}
             placeholderTextStyle={styles.selectedTextStyle}
             selectedTextStyle={styles.selectedTextStyle}
             containerStyle={styles.dropDownContainerStyle}

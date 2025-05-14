@@ -154,8 +154,8 @@ export const generateTimeSlots = () => {
         const formattedMinute = minute.toString().padStart(2, '0');
         
         timeSlots.push({
-          value: `${hour}:${formattedMinute}`, // 24-hour format
-          label: `${formattedHour}:${formattedMinute} ${period}` // 12-hour format
+          value: `${hour}:${formattedMinute}`,
+          label: `${formattedHour}:${formattedMinute} ${period}`
         });
       }
     }

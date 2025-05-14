@@ -180,6 +180,8 @@ const BillScreen = () => {
   };
 
   const navigateToUpdateBills = (item: IBills) => {
+    console.log("Selected Data =>",item);
+    
     navigation.navigate('AddBill', {data: item});
   };
 

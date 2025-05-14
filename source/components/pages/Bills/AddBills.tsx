@@ -59,7 +59,7 @@ type FormData = {
 
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
-
+  const navigation = useNavigation<DrawerNavigation>();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -90,7 +90,7 @@ const AddBills = () => {
     notes: {value: '', error: ''},
     status: 'Unpaid',
     daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   };
 
@@ -104,7 +104,7 @@ const AddBills = () => {
     notes: {value: '', error: ''},
     status: 'Unpaid',
     daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   });
 
@@ -118,7 +118,7 @@ const AddBills = () => {
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
 
-  const {saveBill} = useSaveBills(EditBillData?._id);
+  const { saveBill } = useSaveBills(EditBillData?._id);
 
   useFocusEffect(
     useCallback(() => {
@@ -142,10 +142,13 @@ const AddBills = () => {
         notes: {value: EditBillData.notes || '', error: ''},
         status: EditBillData.status || 'Unpaid',
         daysBefore: {value: EditBillData.daysBefore || '1', error: ''},
-        timeOfDay: {value: EditBillData.timeOfDay || '11:00 AM', error: ''},
+        timeOfDay: {value: EditBillData.timeOfDay || '11:00', error: ''},
         type: {value: EditBillData.type || 'email', error: ''},
       });
       setBillDuration(EditBillData.recurrence || '');
+
+      console.log("Edit Data - ",EditBillData);
+      
     }
   }, [EditBillData]);
 
@@ -256,8 +259,6 @@ const AddBills = () => {
       },
     }));
   };
-
-  const navigation = useNavigation<DrawerNavigation>();
 
   return (
     <Content

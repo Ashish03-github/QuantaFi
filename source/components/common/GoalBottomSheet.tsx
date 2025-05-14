@@ -87,7 +87,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                         isLoading ? (
                             <CustomizableSkeleton 
                                 card={1} 
-                                cardWidth={scale(SCREEN_WIDTH) - scale(80)} 
+                                cardWidth={SCREEN_WIDTH - scale(80)} 
                                 cardHeight={scale(72)} 
                                 style={{marginTop:0,borderRadius:scale(20)}}
                             />
