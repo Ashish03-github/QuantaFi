@@ -14,21 +14,21 @@ import { createNotificationChannel } from './source/utils/FCMService/Notificatio
 
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
-  await createNotificationChannel()
-  await notifee.displayNotification({
-    title: remoteMessage.notification.title,
-    body: remoteMessage.notification.body,
-    android: {
-      channelId: 'default',
-      smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
-      largeIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
-      circularLargeIcon: 'ic_launcher_round',
-      sound:"default"
-      // pressAction is needed if you want the notification to open the app when pressed
-    },
-  });
+  if (remoteMessage.data?.title && remoteMessage.data?.body) {
+    await createNotificationChannel();
 
-  notifee.incrementBadgeCount(1);
+    await notifee.displayNotification({
+      title: remoteMessage.data.title,
+      body: remoteMessage.data.body,
+      android: {
+        channelId: 'default',
+        smallIcon: 'ic_launcher',
+        sound: 'default',
+      },
+    });
+
+    notifee.incrementBadgeCount(1);
+  }
 });
 
 // Background Event Listener

@@ -14,7 +14,7 @@ import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
 import { useFocusEffect } from '@react-navigation/native';
 import InputBox from './InputBox';
 import { IActiveGoals } from '../../hooks/index.type';
-import { CustomizableSkeleton, IncDecInputBox } from '.';
+import { CustomizableSkeleton, Dropdown, IncDecInputBox } from '.';
 import { useTheme } from '../../hooks';
 import { SCREEN_WIDTH } from '../../theme/layout';
 import CircularProgress from './CircleProgress';
@@ -293,7 +293,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                     placeholderTextStyle={styles.dropdownCategoriesText}
                                     renderRightIcon={() => <DropdownIcon width={12} height={12} />}
                                 />
-                                <DropdownComponent
+                                <Dropdown
                                     data={Years}
                                     dropdownPosition="top"
                                     placeholder="Year"
