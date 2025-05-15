@@ -48,6 +48,8 @@ import messaging from '@react-native-firebase/messaging';
 import DeviceInfo, {getUniqueId} from 'react-native-device-info';
 import {DeviceEventEmitter} from 'react-native';
 import {useUpdateDeviceToken} from '../hooks';
+import BottomSheet from '../components/common/BottomSheet';
+import { NotificationSheet } from '../components/common';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -206,7 +208,6 @@ export default function App() {
     };
 
     // console.log("Updated Data =>", formData);
-    
     await updateDeviceToken(formData);
 
     messaging()
@@ -272,7 +273,7 @@ export default function App() {
           break;
       }
     });
-
+    
     // if (!isNotify) {
     //   fetchNotifications();
 
@@ -285,6 +286,25 @@ export default function App() {
   return (
     <NavigationContainer onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
+
+      {notifyData && notifyData.title && (
+        <BottomSheet
+          open={isNotify}
+          height={240}
+          title={notifyData.title}
+          onClose={() => {
+              setIsNotify(false);
+              setNotifyData(null);
+            }}>
+          <NotificationSheet
+            content={notifyData.body}
+            onLogoutCancel={() => {
+              setIsNotify(false);
+              setNotifyData(null);
+            }}
+          />
+        </BottomSheet>
+      )}
     </NavigationContainer>
   );
 }

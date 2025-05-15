@@ -179,9 +179,7 @@ const BillScreen = () => {
     setFilterState(initialFilterState);
   };
 
-  const navigateToUpdateBills = (item: IBills) => {
-    console.log("Selected Data =>",item);
-    
+  const navigateToUpdateBills = (item: IBills) => {   
     navigation.navigate('AddBill', {data: item});
   };
 

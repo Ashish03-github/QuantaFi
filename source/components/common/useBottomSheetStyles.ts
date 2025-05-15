@@ -3,6 +3,7 @@ import React from 'react';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {SCREEN_WIDTH} from '../../theme/layout';
+import { scale } from '../../theme/scale';
 
 const useBottomSheetStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -41,6 +42,12 @@ const stylesFn = (
       ...Fonts.textCenter,
       color: Colors.darkGrey,
     },
+    notificationText:{
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      ...Fonts.textCenter,
+      color: Colors.white,
+    },
     subHeadingNormal: {
       ...Fonts.font500,
       ...Fonts.smallFontSize,
@@ -76,6 +83,14 @@ const stylesFn = (
       paddingVertical: 5,
       backgroundColor: 'transparent',
       borderColor: Colors.darkGrey,
+    },
+    cancelNotification:{
+      width:scale(100),
+      borderRadius:scale(100),
+      backgroundColor:Colors.lightRed
+    },
+    cancelNotificationText:{
+      color: Colors.backgroundColor2
     },
     cancelButtonText: {color: Colors.darkGrey},
     rowTextBox: {

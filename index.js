@@ -14,7 +14,7 @@ import { createNotificationChannel } from './source/utils/FCMService/Notificatio
 
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
-  if (remoteMessage.data?.title && remoteMessage.data?.body) {
+  if (remoteMessage.notification) {
     await createNotificationChannel();
 
     await notifee.displayNotification({
