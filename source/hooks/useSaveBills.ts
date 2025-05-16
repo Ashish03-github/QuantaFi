@@ -15,7 +15,7 @@ interface IBillDetails {
   notes: string;
   status: string;
   daysBefore: string;
-  timeOfDay: string;
+  // timeOfDay: string;
   type: string;
 }
 

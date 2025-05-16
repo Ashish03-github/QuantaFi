@@ -193,7 +193,7 @@ const AddBills = () => {
         notes: state.notes.value,
         status: state.status,
         daysBefore: state.daysBefore.value,
-        timeOfDay: state.timeOfDay.value,
+        // timeOfDay: state.timeOfDay.value,
         type: state.type.value,
       };
       // // @ts-ignore

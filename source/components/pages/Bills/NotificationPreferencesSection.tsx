@@ -11,7 +11,7 @@ import { DaysBeforeDueDate as WeekList } from './config';
 interface NotificationPreferencesSectionProps {
   state: {
     daysBefore: { value: string; error: string };
-    timeOfDay: { value: string; error: string };
+    // timeOfDay: { value: string; error: string };
   };
   setState: React.Dispatch<React.SetStateAction<any>>;
   DaysBeforeDueDate: Array<{ label: string; value: string }>;
@@ -27,10 +27,10 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
   const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(() => styleFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
-  const timeOfTheDay = React.useMemo(() => {
-    const timeSlots = generateTimeSlots();
-    return timeSlots.find(item => item.value === state.timeOfDay.value) || { label: '', value: '' };
-  }, [state.timeOfDay.value, generateTimeSlots]);
+  // const timeOfTheDay = React.useMemo(() => {
+  //   const timeSlots = generateTimeSlots();
+  //   return timeSlots.find(item => item.value === state.timeOfDay.value) || { label: '', value: '' };
+  // }, [state.timeOfDay.value, generateTimeSlots]);
 
   const dayBeforeTheDueDate = React.useMemo(()=>{
     return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || {label:'', value:''}
@@ -48,7 +48,7 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
             value={state.daysBefore.value}
             placeholder={dayBeforeTheDueDate.label}
             onChange={item =>
-              setState(prev => ({
+              setState((prev:NotificationPreferencesSectionProps['state']) => ({
                 ...prev,
                 daysBefore: { value: item.value, error: '' },
               }))
@@ -61,7 +61,7 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
             style={styles.dropDownStyle}
           />
         </View>
-        <View style={{ flex: 0.5 }}>
+        {/* <View style={{ flex: 0.5 }}>
           <Text style={styles.userNotificationPreferenc}>{config.timeForNotification}</Text>
           <Dropdown
             dropdownPosition="top"
@@ -79,7 +79,7 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
             containerStyle={styles.dropDownContainerStyle}
             style={styles.dropDownStyle}
           />
-        </View>
+        </View> */}
       </View>
     </View>
   );

@@ -7,12 +7,12 @@ import {DebtsResponse, IBills, ISaveBillRes} from './index.type';
 
 interface DebtPayload {
     name: string;
-    initialAmount: string;
-    interestRate: string;
-    minimumPayment: string;
+    initialAmount: string | number;
+    interestRate: string | number ;
+    minimumPayment: string | number;
     dueDate: string;
     daysBefore: string;
-    timeOfDay: string;
+    // timeOfDay: string;
     type: string;
   }
 
