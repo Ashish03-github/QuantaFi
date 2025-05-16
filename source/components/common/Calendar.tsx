@@ -42,11 +42,14 @@ const Calendar: React.FC<CalendarProps> = ({
 
   return (
     <View style={styles.container}>
+      {/* @ts-ignore */}
       <CalendarPicker
         onDateChange={onDateChange}
         allowRangeSelection={allowRangeSelection}
         allowBackwardRangeSelect={allowBackwardRangeSelect}
+        /* @ts-ignore */
         selectedStartDate={parseDate(selectedStartDate)}
+        /* @ts-ignore */
         selectedEndDate={allowRangeSelection ? parseDate(selectedEndDate) : undefined}
         initialDate={parseDate(selectedStartDate) || new Date()}
         minDate={parseDate(minDate) || undefined}

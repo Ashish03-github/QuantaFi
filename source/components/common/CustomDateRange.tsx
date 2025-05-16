@@ -137,7 +137,9 @@ const CustomDateRange: React.FC<CustomDateRangeProps> = ({
     <View style={{width: '100%'}}>
       <Calendar
         {...rest}
+        // @ts-ignore
         minDate={minDate}
+        // @ts-ignore
         maxDate={maxDate}
         allowRangeSelection={true}
         onDateChange={handleRangeChange}

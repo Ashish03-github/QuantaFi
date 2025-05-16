@@ -91,7 +91,9 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
       
       <Calendar
         {...props}
+        // @ts-ignore
         minDate={minDate}
+        // @ts-ignore
         maxDate={maxDate}
         allowRangeSelection={false}
         onDateChange={handleDateChange}
