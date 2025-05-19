@@ -161,23 +161,27 @@ export default function App() {
   const navigationRef:any = React.createRef()
   const [ navigateTo, setNavigateTo ] = React.useState<string>('')
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  const { updateDeviceToken } = useUpdateDeviceToken();  
+  const { updateDeviceToken } = useUpdateDeviceToken();
+
+  // const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  // console.log("user timezone =>",timeZone);
   
-  React.useEffect(() => {
-    const checkNotificationNavigation = async () => {
-      const shouldNavigate = await AsyncStorage.getItem('navigateFromNotification');
-      // console.log("Should navigate =>",shouldNavigate);
+  
+  // React.useEffect(() => {
+  //   const checkNotificationNavigation = async () => {
+  //     const shouldNavigate = await AsyncStorage.getItem('navigateFromNotification');
+  //     // console.log("Should navigate =>",shouldNavigate);
       
-      if (shouldNavigate === 'true') {
-        navigationRef.current?.navigate('Notifications');
+  //     if (shouldNavigate === 'true') {
+  //       navigationRef.current?.navigate('Notifications');
 
-        // Clear the flag
-        await AsyncStorage.removeItem('navigateFromNotification');
-      }
-    };
+  //       // Clear the flag
+  //       await AsyncStorage.removeItem('navigateFromNotification');
+  //     }
+  //   };
 
-    checkNotificationNavigation();
-  }, []);
+  //   checkNotificationNavigation();
+  // }, []);
 
   React.useEffect(() => {
     console.log('isNotify', isNotify);
