@@ -738,6 +738,7 @@ export interface IGetAllNotificationsRes {
 export interface IUpdateDeviceTokenReq {
   fcmToken?: string;
   deviceType?: string;
+  timeZone?:string;
 }
 
 export interface IUpdateDeviceTokenRes {

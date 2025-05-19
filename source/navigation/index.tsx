@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
+import {NavigationContainer, useNavigation} from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
   BudgetTrackingScreen,
@@ -50,6 +50,10 @@ import {DeviceEventEmitter} from 'react-native';
 import {useUpdateDeviceToken} from '../hooks';
 import BottomSheet from '../components/common/BottomSheet';
 import { NotificationSheet } from '../components/common';
+import { createNotificationChannel } from '../utils/FCMService/NotificationUtils';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { timeZone } from '../utils/datetime';
+// import { navigate, navigationRef } from '../utils/FCMService/NavigationServices';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -154,9 +158,26 @@ export default function App() {
       smallIcon: string;
     };
   } | null>(null);
-
+  const navigationRef:any = React.createRef()
+  const [ navigateTo, setNavigateTo ] = React.useState<string>('')
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  const { updateDeviceToken } = useUpdateDeviceToken();
+  const { updateDeviceToken } = useUpdateDeviceToken();  
+  
+  React.useEffect(() => {
+    const checkNotificationNavigation = async () => {
+      const shouldNavigate = await AsyncStorage.getItem('navigateFromNotification');
+      // console.log("Should navigate =>",shouldNavigate);
+      
+      if (shouldNavigate === 'true') {
+        navigationRef.current?.navigate('Notifications');
+
+        // Clear the flag
+        await AsyncStorage.removeItem('navigateFromNotification');
+      }
+    };
+
+    checkNotificationNavigation();
+  }, []);
 
   React.useEffect(() => {
     console.log('isNotify', isNotify);
@@ -189,6 +210,30 @@ export default function App() {
     })();
   }, [loginReducer]);
 
+  React.useEffect(() => {
+      const checkInitialNotification = async () => {
+        const initialNotification = await messaging().getInitialNotification();
+        console.log("getInitialNotification =>",initialNotification);
+        
+        if (initialNotification && initialNotification.notification) {
+          const notificationData = {
+            title: initialNotification.notification.title,
+            body: initialNotification.notification.body,
+            android: {
+              channelId: 'default',
+              smallIcon: 'ic_launcher',
+            },
+          };
+          notifee.displayNotification(notificationData)
+          setNotifyData(notificationData);
+          setIsNotify(true);
+          setNavigateTo("Notifications");
+        }
+      };
+
+      checkInitialNotification();
+  }, []);
+
   async function onNotification() {
     // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
@@ -204,6 +249,7 @@ export default function App() {
     const formData = {
       fcmToken: tokenData?.fcmToken,
       deviceType: tokenData?.deviceType,
+      timeZone:timeZone
       // unique_device_id: tokenData?.device_type,
     };
 
@@ -219,15 +265,21 @@ export default function App() {
 
     messaging().onMessage(remoteMessage => {
       if (remoteMessage.notification) {
+        console.log("onMessage",remoteMessage.notification)
         const notificationData = {
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           android: {
             channelId: 'default',
-            smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
-            sound:"default"
+            smallIcon: 'ic_launcher',
+            sound:"default",
+            pressAction:{
+              id:"default",
+              launchActivity:'default'
+            }
           },
         };
+        setNavigateTo("Notifications")
         setNotifyData(notificationData);
         notifee.displayNotification(notificationData);
         setIsNotify(true);
@@ -235,29 +287,31 @@ export default function App() {
       }
     });
 
+
     messaging().onNotificationOpenedApp(remoteMessage => {
-      // console.log(remoteMessage, 'remoteMessage 2');
       if (remoteMessage.notification) {
+        console.log("onNotificationOpenedApp =>",remoteMessage.notification)
         const notificationData = {
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           android: {
             channelId: 'default',
-            smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+            smallIcon: 'ic_launcher',
+            pressAction:{
+              id:"default",
+              launchActivity:'default'
+            }
           },
         };
         notifee.displayNotification(notificationData);
-        // if (remoteMessage.notification.notification_slug) {
-        //   navigation.navigate('Notifications');
-        // } else {
-        // }
-        setIsNotify(true);
+        setNavigateTo("Notifications");
         setNotifyData(notificationData);
+        setIsNotify(true);
       }
     });
 
     notifee.onForegroundEvent(({type, detail}) => {
-      // console.log(type, 'onForegroundEvent', EventType);
+      console.log("onForegroundEvent =>",detail)
       switch (type) {
         case EventType.PRESS:
           setIsNotify(true);
@@ -266,10 +320,10 @@ export default function App() {
             body: detail.notification?.body,
             android: {
               channelId: 'default',
-              smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+              smallIcon: 'ic_launcher',
             },
           });
-          // navigate('NotificationsScreen');
+          setNavigateTo('Notifications');
           break;
       }
     });
@@ -284,27 +338,28 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer onReady={() => BootSplash.hide({fade: true})}>
+    <NavigationContainer ref={navigationRef} onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
 
-      {notifyData && notifyData.title && (
+      {notifyData !== null ? (
         <BottomSheet
-          open={isNotify}
+          open={true}
           height={240}
-          title={notifyData.title}
-          onClose={() => {
-              setIsNotify(false);
-              setNotifyData(null);
-            }}>
+          title={notifyData?.title || 'New Notification'}>
           <NotificationSheet
-            content={notifyData.body}
+            content={notifyData?.body || "You have recieved message tap to check notification."}
             onLogoutCancel={() => {
               setIsNotify(false);
               setNotifyData(null);
             }}
+            onPress={()=>{
+              setIsNotify(false);
+              setNotifyData(null);
+              navigationRef.current.navigate(navigateTo)
+            }}
           />
         </BottomSheet>
-      )}
+      ) : null}
     </NavigationContainer>
   );
 }

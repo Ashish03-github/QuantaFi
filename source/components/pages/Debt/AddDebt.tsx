@@ -46,7 +46,7 @@ const AddDebt = () => {
     interestRate: {value: '', error: ''},
     minimumPayment: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
-    daysBefore: {value: '1', error: ''},
+    daysBefore: {value: '1 day', error: ''},
     // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   };

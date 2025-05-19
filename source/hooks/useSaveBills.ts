@@ -29,7 +29,7 @@ const useSaveBills = (billId?: string) => {
   const {showToast} = useToast();
 
   const saveBill = async (formData: IBillDetails) => {
-    console.log("FormData =>",formData)
+    // console.log("FormData =>",formData)
     let {response, error} = await makeApiCall<IBillDetails, ISaveBillRes>(
       formData,
     );

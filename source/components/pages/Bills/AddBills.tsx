@@ -53,7 +53,7 @@ type FormData = {
     notes: FormField,
     status: string,
     daysBefore: FormField,
-    timeOfDay: FormField,
+    // timeOfDay: FormField,
     type: FormField,
 };
 
@@ -89,8 +89,8 @@ const AddBills = () => {
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
     status: 'Unpaid',
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00', error: ''},
+    daysBefore: {value: '1 day', error: ''},
+    // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   };
 
@@ -103,8 +103,8 @@ const AddBills = () => {
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
     status: 'Unpaid',
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00', error: ''},
+    daysBefore: {value: '1 day', error: ''},
+    // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   });
 
@@ -142,13 +142,10 @@ const AddBills = () => {
         notes: {value: EditBillData.notes || '', error: ''},
         status: EditBillData.status || 'Unpaid',
         daysBefore: {value: EditBillData.daysBefore || '1', error: ''},
-        timeOfDay: {value: EditBillData.timeOfDay || '11:00', error: ''},
+        // timeOfDay: {value: EditBillData.timeOfDay || '11:00', error: ''},
         type: {value: EditBillData.type || 'email', error: ''},
       });
       setBillDuration(EditBillData.recurrence || '');
-
-      console.log("Edit Data - ",EditBillData);
-      
     }
   }, [EditBillData]);
 
@@ -180,6 +177,7 @@ const AddBills = () => {
 
   const submitBill = async () => {
     let {isValid, newState} = validateForm(state);
+    
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {

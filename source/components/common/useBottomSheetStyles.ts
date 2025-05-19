@@ -84,6 +84,12 @@ const stylesFn = (
       backgroundColor: 'transparent',
       borderColor: Colors.darkGrey,
     },
+    goToNotificationScreenButton:{
+      // paddingHorizontal:scale(10),
+      // paddingVertical:scale(8),
+      borderRadius:scale(100),
+      backgroundColor:Colors.primaryColor
+    },
     cancelNotification:{
       width:scale(100),
       borderRadius:scale(100),

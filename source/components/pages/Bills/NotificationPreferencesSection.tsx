@@ -45,6 +45,7 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
         <View style={{ flex: 0.5 }}>
           <Text style={styles.userNotificationPreferenc}>{config.dayBeforeDate}</Text>
           <Dropdown
+            data={DaysBeforeDueDate}
             value={state.daysBefore.value}
             placeholder={dayBeforeTheDueDate.label}
             onChange={item =>
@@ -54,7 +55,6 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
               }))
             }
             dropdownPosition="top"
-            data={DaysBeforeDueDate}
             placeholderTextStyle={styles.selectedTextStyle}
             selectedTextStyle={styles.selectedTextStyle}
             containerStyle={styles.dropDownContainerStyle}
