@@ -23,6 +23,8 @@ import {
   isSuccessResponse,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
+import { signInWithApple } from '../utils/SignInServices/appleSignInServices';
+import appleAuth from '@invertase/react-native-apple-authentication';
 
 GoogleSignin.configure();
 
@@ -116,6 +118,14 @@ const LoginScreen = () => {
       }
     }
   };
+
+  const appleSignIn = async () =>{
+    if(appleAuth.isSupported){
+      let appleAuthResponse = await signInWithApple()
+    } else {
+      console.log('============Apple sign-in not supported on this device=========');
+    }
+  }
 
   React.useEffect(() => {
     if (
@@ -213,7 +223,7 @@ const LoginScreen = () => {
             onPress={signIn}
             style={[styles.smallButton, {marginRight: 10}]}
           />
-          <Button label="Sign in with Apple ID" style={styles.smallButton} />
+          <Button label="Sign in with Apple ID" onPress={appleSignIn} style={styles.smallButton} />
         </View>
         <SimpleButton
           label="Don’t have an account? Register Now"
