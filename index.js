@@ -14,6 +14,8 @@ import { createNotificationChannel } from './source/utils/FCMService/Notificatio
 import { navigate } from './source/utils/FCMService/NavigationServices';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import React from 'react';
+import { configureGoogleSignIn } from './source/utils/SignInServices/googleSignInServices';
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
   if (remoteMessage.notification) {
@@ -51,6 +53,7 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
     notifee.decrementBadgeCount(1);
   }
 });
+
 const Main = () => {
   Text.defaultProps = Text.defaultProps || {};
   Text.defaultProps.allowFontScaling = false;
@@ -58,6 +61,10 @@ const Main = () => {
   TextInput.defaultProps.allowFontScaling = false;
 
 
+  // Google sign-in setup
+  // React.useEffect(()=>{
+  //   configureGoogleSignIn()
+  // },[])
 
   return (
     <Provider store={store}>

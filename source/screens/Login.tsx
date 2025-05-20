@@ -201,12 +201,12 @@ const LoginScreen = () => {
         </View>
 
         <View style={styles.lineContent}>
-          {/* <View style={styles.line}></View>
+          <View style={styles.line}></View>
           <Text style={styles.lineText}>OR</Text>
-          <View style={styles.line}></View> */}
+          <View style={styles.line}></View>
         </View>
 
-        {/* <View
+        <View
           style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
           <Button
             label="Sign in with Google"
@@ -214,7 +214,7 @@ const LoginScreen = () => {
             style={[styles.smallButton, {marginRight: 10}]}
           />
           <Button label="Sign in with Apple ID" style={styles.smallButton} />
-        </View> */}
+        </View>
         <SimpleButton
           label="Don’t have an account? Register Now"
           style={styles.bottomBtn}
