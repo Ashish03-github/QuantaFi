@@ -11,6 +11,8 @@ class AppDelegate: RCTAppDelegate {
     self.moduleName = "QuantaFI"
     self.dependencyProvider = RCTAppDependencyProvider()
     self.initialProps = [:]
+    
+    FirebaseApp.configure()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -25,13 +27,4 @@ class AppDelegate: RCTAppDelegate {
       return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
     #endif
   }
-}
-
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-  func application(_ application: UIApplication,
-     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    FirebaseApp.configure()
-    return true
-  }
-}
+} 

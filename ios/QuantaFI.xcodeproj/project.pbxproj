@@ -9,9 +9,9 @@
 /* Begin PBXBuildFile section */
 		039CE6247B544267B97471AB /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */; };
 		0B27F99734834D2E9CC15AB0 /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */; };
-		0C80B921A6F3F58F76C31292 /* libPods-QuantaFI.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-QuantaFI.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		211EEF0BFBC54082B5231D55 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */; };
+		3F8625C19D6C71AD24DC05D3 /* Pods_QuantaFI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45A17DE0CACF8C4E746A93B9 /* Pods_QuantaFI.framework */; };
 		3F9601D770A24AE9BE493790 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 232E7D513A65439C96E8E746 /* Colors.xcassets */; };
 		4E0AC27E3F4947BDBE85E768 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */; };
 		59DABB3E14B74C36BF5E19BF /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */; };
@@ -25,12 +25,14 @@
 		C07869B59C7B41FF87410D97 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */; };
 		C5740B3455B24EB7A08B66FE /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D3937511719046C29F42EA25 /* Poppins-Thin.ttf */; };
 		DAE545CE8DC546D0A436E4BF /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */; };
+		DD0D6FCC2DDF536300735618 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = DD0D6FCB2DDF536300735618 /* GoogleService-Info.plist */; };
 		DDBAC3402DDEF29900911760 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC33F2DDEF29900911760 /* Algorithms */; };
 		DDBAC3432DDEF3E400911760 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3422DDEF3E400911760 /* FirebaseAppCheck */; };
 		DDBAC3452DDEF3E400911760 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3442DDEF3E400911760 /* FirebaseAuth */; };
 		DDBAC3472DDEF3E400911760 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3462DDEF3E400911760 /* FirebaseInAppMessaging-Beta */; };
 		DDBAC3492DDEF3E400911760 /* FirebaseInstallations in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3482DDEF3E400911760 /* FirebaseInstallations */; };
 		DDBAC34B2DDEF3E400911760 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC34A2DDEF3E400911760 /* FirebaseMessaging */; };
+		DDCFFD702DDF542500187CE8 /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = DDCFFD6F2DDF542500187CE8 /* main.jsbundle */; };
 		E1844A2492E64931A222629B /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */; };
 		FC679D1A7D0348F1A3E82293 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */; };
 /* End PBXBuildFile section */
@@ -46,9 +48,9 @@
 		2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-QuantaFI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QuantaFI.debug.xcconfig"; path = "Target Support Files/Pods-QuantaFI/Pods-QuantaFI.debug.xcconfig"; sourceTree = "<group>"; };
 		3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		45A17DE0CACF8C4E746A93B9 /* Pods_QuantaFI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QuantaFI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5709B34CF0A7D63546082F79 /* Pods-QuantaFI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QuantaFI.release.xcconfig"; path = "Target Support Files/Pods-QuantaFI/Pods-QuantaFI.release.xcconfig"; sourceTree = "<group>"; };
 		5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-MediumItalic.ttf"; path = "../assets/fonts/Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-QuantaFI.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-QuantaFI.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = QuantaFI/AppDelegate.swift; sourceTree = "<group>"; };
 		79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
 		7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ThinItalic.ttf"; path = "../assets/fonts/Poppins-ThinItalic.ttf"; sourceTree = "<group>"; };
@@ -60,6 +62,8 @@
 		B914ACC1BFE547958DD2FFF1 /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = QuantaFI/BootSplash.storyboard; sourceTree = "<group>"; };
 		D3937511719046C29F42EA25 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Thin.ttf"; path = "../assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; };
 		D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; };
+		DD0D6FCB2DDF536300735618 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		DDCFFD6F2DDF542500187CE8 /* main.jsbundle */ = {isa = PBXFileReference; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -71,10 +75,10 @@
 				DDBAC3402DDEF29900911760 /* Algorithms in Frameworks */,
 				DDBAC3432DDEF3E400911760 /* FirebaseAppCheck in Frameworks */,
 				DDBAC34B2DDEF3E400911760 /* FirebaseMessaging in Frameworks */,
-				0C80B921A6F3F58F76C31292 /* libPods-QuantaFI.a in Frameworks */,
 				DDBAC3492DDEF3E400911760 /* FirebaseInstallations in Frameworks */,
 				DDBAC3452DDEF3E400911760 /* FirebaseAuth in Frameworks */,
 				DDBAC3472DDEF3E400911760 /* FirebaseInAppMessaging-Beta in Frameworks */,
+				3F8625C19D6C71AD24DC05D3 /* Pods_QuantaFI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +88,7 @@
 		13B07FAE1A68108700A75B9A /* QuantaFI */ = {
 			isa = PBXGroup;
 			children = (
+				DDCFFD6F2DDF542500187CE8 /* main.jsbundle */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -119,7 +124,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-QuantaFI.a */,
+				45A17DE0CACF8C4E746A93B9 /* Pods_QuantaFI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -134,6 +139,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				DD0D6FCB2DDF536300735618 /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* QuantaFI */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
@@ -234,10 +240,12 @@
 				DAE545CE8DC546D0A436E4BF /* Poppins-ExtraBold.ttf in Resources */,
 				59DABB3E14B74C36BF5E19BF /* Poppins-ExtraLight.ttf in Resources */,
 				0B27F99734834D2E9CC15AB0 /* Poppins-Italic.ttf in Resources */,
+				DDCFFD702DDF542500187CE8 /* main.jsbundle in Resources */,
 				BBBB85B129564107AC956922 /* Poppins-Light.ttf in Resources */,
 				211EEF0BFBC54082B5231D55 /* Poppins-LightItalic.ttf in Resources */,
 				4E0AC27E3F4947BDBE85E768 /* Poppins-Medium.ttf in Resources */,
 				039CE6247B544267B97471AB /* Poppins-MediumItalic.ttf in Resources */,
+				DD0D6FCC2DDF536300735618 /* GoogleService-Info.plist in Resources */,
 				FC679D1A7D0348F1A3E82293 /* Poppins-Regular.ttf in Resources */,
 				E1844A2492E64931A222629B /* Poppins-SemiBold.ttf in Resources */,
 				C5740B3455B24EB7A08B66FE /* Poppins-Thin.ttf in Resources */,
@@ -346,6 +354,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = QuantaFI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = QuantaFI;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -378,6 +387,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = QuantaFI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = QuantaFI;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -450,6 +460,17 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers/react/nativemodule/core",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-Fabric/React_Fabric.framework/Headers/react/renderer/components/view/platform/cxx",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-NativeModulesApple/React_NativeModulesApple.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers/react/renderer/graphics/platform/ios",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
@@ -470,10 +491,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -523,6 +541,17 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers/react/nativemodule/core",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-Fabric/React_Fabric.framework/Headers/react/renderer/components/view/platform/cxx",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-NativeModulesApple/React_NativeModulesApple.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers/react/renderer/graphics/platform/ios",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
@@ -542,10 +571,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
