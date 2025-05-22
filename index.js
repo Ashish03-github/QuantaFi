@@ -16,6 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { configureGoogleSignIn } from './source/utils/SignInServices/googleSignInServices';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
   if (remoteMessage.notification) {
@@ -54,6 +55,14 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
   }
 });
 
+GoogleSignin.configure({
+  scopes: ['email'],
+  webClientId: '739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com',
+  offlineAccess: true,
+  forceCodeForRefreshToken: true,
+  profileImageSize: 120
+});
+
 const Main = () => {
   Text.defaultProps = Text.defaultProps || {};
   Text.defaultProps.allowFontScaling = false;
@@ -63,7 +72,7 @@ const Main = () => {
 
   // Google sign-in setup
   // React.useEffect(()=>{
-  //   configureGoogleSignIn()
+    
   // },[])
 
   return (

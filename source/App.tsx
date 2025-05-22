@@ -6,6 +6,7 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 const App = () => {
   // const {currentTheme} = useTheme();
