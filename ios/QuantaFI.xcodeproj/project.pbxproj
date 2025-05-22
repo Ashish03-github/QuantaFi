@@ -7,64 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		039CE6247B544267B97471AB /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */; };
+		0B27F99734834D2E9CC15AB0 /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-QuantaFI.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-QuantaFI.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		72BB24B60A07443782253777 /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A37E255D822B44A492362E60 /* Poppins-Black.ttf */; };
-		C07869B59C7B41FF87410D97 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */; };
-		DAE545CE8DC546D0A436E4BF /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */; };
-		59DABB3E14B74C36BF5E19BF /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */; };
-		0B27F99734834D2E9CC15AB0 /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */; };
-		BBBB85B129564107AC956922 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 24B0CC287E524D6199EB4408 /* Poppins-Light.ttf */; };
 		211EEF0BFBC54082B5231D55 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */; };
-		4E0AC27E3F4947BDBE85E768 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */; };
-		039CE6247B544267B97471AB /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */; };
-		FC679D1A7D0348F1A3E82293 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */; };
-		E1844A2492E64931A222629B /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */; };
-		C5740B3455B24EB7A08B66FE /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D3937511719046C29F42EA25 /* Poppins-Thin.ttf */; };
-		7708D49F0E354FD7B1EC84BB /* Poppins-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */; };
-		9B6C3FE401BF48C1B37C321C /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B914ACC1BFE547958DD2FFF1 /* BootSplash.storyboard */; };
 		3F9601D770A24AE9BE493790 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 232E7D513A65439C96E8E746 /* Colors.xcassets */; };
+		4E0AC27E3F4947BDBE85E768 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */; };
+		59DABB3E14B74C36BF5E19BF /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */; };
+		5D3D8B2F4916BA737E432906 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		72BB24B60A07443782253777 /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A37E255D822B44A492362E60 /* Poppins-Black.ttf */; };
+		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		7708D49F0E354FD7B1EC84BB /* Poppins-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		9B6C3FE401BF48C1B37C321C /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B914ACC1BFE547958DD2FFF1 /* BootSplash.storyboard */; };
+		BBBB85B129564107AC956922 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 24B0CC287E524D6199EB4408 /* Poppins-Light.ttf */; };
+		C07869B59C7B41FF87410D97 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */; };
+		C5740B3455B24EB7A08B66FE /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D3937511719046C29F42EA25 /* Poppins-Thin.ttf */; };
+		DAE545CE8DC546D0A436E4BF /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */; };
+		DDBAC3402DDEF29900911760 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC33F2DDEF29900911760 /* Algorithms */; };
+		DDBAC3432DDEF3E400911760 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3422DDEF3E400911760 /* FirebaseAppCheck */; };
+		DDBAC3452DDEF3E400911760 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3442DDEF3E400911760 /* FirebaseAuth */; };
+		DDBAC3472DDEF3E400911760 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3462DDEF3E400911760 /* FirebaseInAppMessaging-Beta */; };
+		DDBAC3492DDEF3E400911760 /* FirebaseInstallations in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC3482DDEF3E400911760 /* FirebaseInstallations */; };
+		DDBAC34B2DDEF3E400911760 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = DDBAC34A2DDEF3E400911760 /* FirebaseMessaging */; };
+		E1844A2492E64931A222629B /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */; };
+		FC679D1A7D0348F1A3E82293 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		00E356F41AD99517003FC87E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
-			remoteInfo = QuantaFI;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* QuantaFI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuantaFI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = QuantaFI/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = QuantaFI/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = QuantaFI/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		232E7D513A65439C96E8E746 /* Colors.xcassets */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = folder.assetcatalog; name = Colors.xcassets; path = QuantaFI/Colors.xcassets; sourceTree = "<group>"; };
+		24B0CC287E524D6199EB4408 /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
+		2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-QuantaFI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QuantaFI.debug.xcconfig"; path = "Target Support Files/Pods-QuantaFI/Pods-QuantaFI.debug.xcconfig"; sourceTree = "<group>"; };
+		3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-QuantaFI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QuantaFI.release.xcconfig"; path = "Target Support Files/Pods-QuantaFI/Pods-QuantaFI.release.xcconfig"; sourceTree = "<group>"; };
+		5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-MediumItalic.ttf"; path = "../assets/fonts/Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-QuantaFI.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-QuantaFI.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = QuantaFI/AppDelegate.swift; sourceTree = "<group>"; };
+		79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
+		7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ThinItalic.ttf"; path = "../assets/fonts/Poppins-ThinItalic.ttf"; sourceTree = "<group>"; };
+		7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBold.ttf"; path = "../assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = QuantaFI/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraBold.ttf"; path = "../assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; };
+		A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLight.ttf"; path = "../assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
+		A37E255D822B44A492362E60 /* Poppins-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Black.ttf"; path = "../assets/fonts/Poppins-Black.ttf"; sourceTree = "<group>"; };
+		B914ACC1BFE547958DD2FFF1 /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = QuantaFI/BootSplash.storyboard; sourceTree = "<group>"; };
+		D3937511719046C29F42EA25 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Thin.ttf"; path = "../assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; };
+		D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		A37E255D822B44A492362E60 /* Poppins-Black.ttf */ = {isa = PBXFileReference; name = "Poppins-Black.ttf"; path = "../assets/fonts/Poppins-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraBold.ttf"; path = "../assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraLight.ttf"; path = "../assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */ = {isa = PBXFileReference; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		24B0CC287E524D6199EB4408 /* Poppins-Light.ttf */ = {isa = PBXFileReference; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; name = "Poppins-Medium.ttf"; path = "../assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-MediumItalic.ttf"; path = "../assets/fonts/Poppins-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; name = "Poppins-SemiBold.ttf"; path = "../assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		D3937511719046C29F42EA25 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; name = "Poppins-Thin.ttf"; path = "../assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-ThinItalic.ttf"; path = "../assets/fonts/Poppins-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B914ACC1BFE547958DD2FFF1 /* BootSplash.storyboard */ = {isa = PBXFileReference; name = "BootSplash.storyboard"; path = "QuantaFI/BootSplash.storyboard"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		232E7D513A65439C96E8E746 /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "QuantaFI/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,21 +68,19 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DDBAC3402DDEF29900911760 /* Algorithms in Frameworks */,
+				DDBAC3432DDEF3E400911760 /* FirebaseAppCheck in Frameworks */,
+				DDBAC34B2DDEF3E400911760 /* FirebaseMessaging in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-QuantaFI.a in Frameworks */,
+				DDBAC3492DDEF3E400911760 /* FirebaseInstallations in Frameworks */,
+				DDBAC3452DDEF3E400911760 /* FirebaseAuth in Frameworks */,
+				DDBAC3472DDEF3E400911760 /* FirebaseInAppMessaging-Beta in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356F01AD99517003FC87E /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				00E356F11AD99517003FC87E /* Info.plist */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
 		13B07FAE1A68108700A75B9A /* QuantaFI */ = {
 			isa = PBXGroup;
 			children = (
@@ -99,6 +93,26 @@
 				232E7D513A65439C96E8E746 /* Colors.xcassets */,
 			);
 			name = QuantaFI;
+			sourceTree = "<group>";
+		};
+		1B91ACA622044CD59D16A5EF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A37E255D822B44A492362E60 /* Poppins-Black.ttf */,
+				2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */,
+				9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */,
+				A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */,
+				D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */,
+				24B0CC287E524D6199EB4408 /* Poppins-Light.ttf */,
+				79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */,
+				3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */,
+				5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */,
+				17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */,
+				7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */,
+				D3937511719046C29F42EA25 /* Poppins-Thin.ttf */,
+				7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
@@ -149,27 +163,6 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
-		1B91ACA622044CD59D16A5EF /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				A37E255D822B44A492362E60 /* Poppins-Black.ttf */,
-				2A3D5DFDE9CD489CA6E6A178 /* Poppins-Bold.ttf */,
-				9FAB08743FE846F68D786242 /* Poppins-ExtraBold.ttf */,
-				A3235BF288A845299DBAEB03 /* Poppins-ExtraLight.ttf */,
-				D89C2504F9094B59B2BF875E /* Poppins-Italic.ttf */,
-				24B0CC287E524D6199EB4408 /* Poppins-Light.ttf */,
-				79D677E5C25F4E00B03CC4DB /* Poppins-LightItalic.ttf */,
-				3E480EC56C584C09B2BB72C3 /* Poppins-Medium.ttf */,
-				5D97F707E7184E3694264DAB /* Poppins-MediumItalic.ttf */,
-				17D6AE5804F44CE795D1F953 /* Poppins-Regular.ttf */,
-				7D73CB465EC043378529D41F /* Poppins-SemiBold.ttf */,
-				D3937511719046C29F42EA25 /* Poppins-Thin.ttf */,
-				7B5D52086BC649A288D8C4DA /* Poppins-ThinItalic.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -216,6 +209,10 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				DDBAC33E2DDEF29900911760 /* XCRemoteSwiftPackageReference "swift-algorithms" */,
+				DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -226,13 +223,6 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		00E356EC1AD99517003FC87E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		13B07F8E1A680F5B00A75B9A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -254,6 +244,7 @@
 				7708D49F0E354FD7B1EC84BB /* Poppins-ThinItalic.ttf in Resources */,
 				9B6C3FE401BF48C1B37C321C /* BootSplash.storyboard in Resources */,
 				3F9601D770A24AE9BE493790 /* Colors.xcassets in Resources */,
+				5D3D8B2F4916BA737E432906 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -262,7 +253,7 @@
 /* Begin PBXShellScriptBuildPhase section */
 		00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */ = {
 			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
+			buildActionMask = 12;
 			files = (
 			);
 			inputPaths = (
@@ -274,7 +265,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
+			shellScript = "set -e\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
 		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -345,14 +336,6 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		00E356F51AD99517003FC87E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 13B07F861A680F5B00A75B9A /* QuantaFI */;
-			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -376,8 +359,13 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = QuantaFI;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -403,7 +391,12 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = QuantaFI;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -477,7 +470,14 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -542,7 +542,13 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -569,6 +575,58 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		DDBAC33E2DDEF29900911760 /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-algorithms.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.1;
+			};
+		};
+		DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DDBAC33F2DDEF29900911760 /* Algorithms */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DDBAC33E2DDEF29900911760 /* XCRemoteSwiftPackageReference "swift-algorithms" */;
+			productName = Algorithms;
+		};
+		DDBAC3422DDEF3E400911760 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		DDBAC3442DDEF3E400911760 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		DDBAC3462DDEF3E400911760 /* FirebaseInAppMessaging-Beta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseInAppMessaging-Beta";
+		};
+		DDBAC3482DDEF3E400911760 /* FirebaseInstallations */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseInstallations;
+		};
+		DDBAC34A2DDEF3E400911760 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DDBAC3412DDEF3E400911760 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }
