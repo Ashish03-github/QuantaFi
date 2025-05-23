@@ -5,6 +5,7 @@ import {DrawerNavigation} from '../navigation';
 import {useTheme} from '../hooks';
 import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {Button, ContentLogin} from '../components/common';
+import { scale } from '../theme/scale';
 
 const StartScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
@@ -24,6 +25,7 @@ const StartScreen = () => {
         <Button
           icon="arrowright"
           containerStyle={{marginTop: 20, marginBottom: 40}}
+          style={{width:scale(71),height:scale(51),borderRadius:scale(20)}}
           onPress={() => navigation.navigate('Login')}
         />
       </View>

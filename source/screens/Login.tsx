@@ -35,10 +35,10 @@ const LoginScreen = () => {
   > = useRoute();
 
   const [state, setState] = React.useState({
-    email: {value: '', error: ''},
-    password: {value: '', error: ''},
-    // email: {value: 'ashish.y@the-algo.com', error: ''},
-    // password: {value: 'Test@123', error: ''},
+    // email: {value: '', error: ''},
+    // password: {value: '', error: ''},
+    email: {value: 'ashishyadav1261@gmail.com', error: ''},
+    password: {value: 'Test@1234', error: ''},
   });
 
   const {styles} = usePreAuthStyles();
