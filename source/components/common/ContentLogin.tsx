@@ -66,7 +66,7 @@ const stylesFn = (Layout: ThemeLayout) =>
     },
     loginContainer: {
       ...Layout.fill,
-      paddingBottom: 20,
+      paddingBottom: Platform.OS ==="ios"? 0 : 20,
       paddingHorizontal: Platform.OS ==="ios"? 0 : 25,
     },
     loginContainerInside: {
