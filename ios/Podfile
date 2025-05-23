@@ -19,6 +19,12 @@ target 'QuantaFI' do
 
   use_frameworks! :linkage => :static
   $RNFirebaseAsStaticFramework = true
+
+  #pod 'GoogleSignIn', '7.1.0' # Already pulls GTMSessionFetcher/Core (~> 3.3)
+  #pod 'GTMAppAuth', '4.1.1'   # Already pulls GTMSessionFetcher/Core (>= 3.3, < 4.0)
+
+  # 🔒 Explicitly lock GTMSessionFetcher version to 3.5.0 for consistency
+  #pod 'GTMSessionFetcher/Core', '3.5.0'
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
