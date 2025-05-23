@@ -10,6 +10,8 @@ const Welcome = () => {
   const {styles} = useDashboardStyle();
   const navigation = useNavigation<DrawerNavigation>();
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+  //console.log("User =>",loggedInUser);
+  
 
   return (
     <View style={styles.welcomeSection}>

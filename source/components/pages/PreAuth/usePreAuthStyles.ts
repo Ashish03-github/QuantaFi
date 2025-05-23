@@ -67,6 +67,7 @@ const stylesFn = (
       ...Layout.alignItemSelfCenter,
       marginTop: 10,
     },
+    
   });
 
 export default usePreAuthStyles;

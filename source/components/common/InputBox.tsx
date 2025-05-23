@@ -17,6 +17,8 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Dollar from '../../../assets/icons/Dollar';
 import {scale} from '../../theme/scale';
 import Info from '../../../assets/icons/Info';
+import { isPlatformIos } from '../../utils/helper';
+import { SCREEN_HEIGHT } from '../../theme/layout';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
@@ -45,7 +47,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
 
   return (
     <View style={[props.containerStyle]}>
-      <View style={[styles.container, props.subContainerStyle]}>
+      <View style={[styles.container, props.subContainerStyle, isPlatformIos()  && { height:SCREEN_HEIGHT * 0.08}]}>
         <View
           style={{
             width: editable
@@ -144,8 +146,10 @@ const stylesFn = (
 
       width: Layout.screenWidth.width - 60,
       backgroundColor: Colors.textBoxBg1,
+      //backgroundColor:"red",
       paddingTop: 10,
       paddingHorizontal: 20,
+      paddingBottom: isPlatformIos() ? 12 : 0,
       borderRadius: 20,
     },
     dollarTextStyle: {
@@ -165,6 +169,7 @@ const stylesFn = (
     label: {
       ...Fonts.font600,
       ...Fonts.sz13,
+      marginBottom:isPlatformIos () ? 14 : 0
     },
     textInput: {
       ...Fonts.font500,

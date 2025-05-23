@@ -12,6 +12,8 @@ import {
   validateOnlyChacters,
   validatePhone,
 } from '../../../utils/validations';
+import { scale } from '../../../theme/scale';
+import { isPlatformIos } from '../../../utils/helper';
 
 const SavePersonalInfo = () => {
   const dispatch = useDispatch();

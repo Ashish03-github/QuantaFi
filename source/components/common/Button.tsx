@@ -15,6 +15,7 @@ import {useTheme} from '../../hooks';
 import {btnOpacity} from '../../theme/variables';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import { scale } from '../../theme/scale';
+import { isPlatformIos } from '../../utils/helper';
 
 export interface ButtonProps {
   icon?: string | JSX.Element;
@@ -49,7 +50,7 @@ const Button: React.FC<ButtonProps> = ({withGradient = true, ...props}) => {
           colors={
             props.disabled ? [Colors.grey, Colors.grey] : Colors.btnGradient
           }
-          style={[styles.buttonGrad, props.style]}>
+          style={[isPlatformIos() ? styles.buttonStyleForIos : styles.buttonGrad, props.style]}>
           {props.label ? (
             <Text style={[styles.buttonText, props.textStyle]}>
               {props.label}
@@ -107,6 +108,14 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     button: {},
+    buttonStyleForIos:{
+      ...Layout.rowCenter,
+      width:scale(71),
+      height:scale(51),
+      borderRadius:scale(20),
+      paddingHorizontal:0,
+      paddingVertical:0
+  },
     buttonGrad: {
       ...Layout.rowCenter,
       paddingVertical: 15,
