@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+
 export const getPastYearMonthRange = () => {
     const monthNames = [
       "January", "February", "March", "April", "May", "June",
@@ -28,4 +30,8 @@ export const getPastYearMonthRange = () => {
     }
   
     return result
+}
+
+export const isPlatformIos = () =>{
+  return Platform.OS === "ios" ? true : false
 }
