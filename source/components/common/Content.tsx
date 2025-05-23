@@ -94,7 +94,19 @@ const Content: FC<ContentProps> = props => {
         style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
-      <View>
+      <View
+        style={{
+          paddingHorizontal: props.containerPadding
+            ? props.containerPadding
+            : 20,
+          paddingBottom: keyboardOpen
+            ? 20
+            : bottomTabs.includes(route.name) && !props.bottomButtonLabel
+            ? 190
+            : props.bottomButtonLabel
+            ? 250
+            : 20,
+        }}>
         {props.children}
       </View>
 

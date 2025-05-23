@@ -1,4 +1,4 @@
-import {ImageBackground, StyleSheet, ScrollView} from 'react-native';
+import {ImageBackground, StyleSheet, ScrollView, Platform} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import LinearGradient from 'react-native-linear-gradient';
@@ -67,7 +67,7 @@ const stylesFn = (Layout: ThemeLayout) =>
     loginContainer: {
       ...Layout.fill,
       paddingBottom: 20,
-      paddingHorizontal: 25,
+      paddingHorizontal: Platform.OS ==="ios"? 0 : 25,
     },
     loginContainerInside: {
       ...Layout.fill,
