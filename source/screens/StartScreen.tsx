@@ -24,8 +24,9 @@ const StartScreen = () => {
         </Text>
         <Button
           icon="arrowright"
+          //withGradient={false}
           containerStyle={{marginTop: 20, marginBottom: 40}}
-          style={{width:scale(71),height:scale(51),borderRadius:scale(20)}}
+          //style={{width:scale(71),height:scale(51),borderRadius:scale(20)}}
           onPress={() => navigation.navigate('Login')}
         />
       </View>

@@ -1,7 +1,8 @@
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, Platform} from 'react-native';
 import React from 'react';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import { isPlatformIos } from '../../../utils/helper';
 
 const usePreAuthStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -20,6 +21,7 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     content: {
+      paddingHorizontal: isPlatformIos() ? 16 : 0
       // ...Layout.alignItemsStart,
     },
     logo: {

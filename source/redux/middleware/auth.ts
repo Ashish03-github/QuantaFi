@@ -62,9 +62,9 @@ const api =
         },
       };
 
-      // console.log(config);
+      console.log(config);
       const response = await axios(config);
-      // console.log(response);
+      console.log(response);
 
       if (response.data.success) {
         response.data.newUser = data.newUser;
