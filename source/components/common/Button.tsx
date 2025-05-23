@@ -14,6 +14,7 @@ import Icon from 'react-native-vector-icons/AntDesign';
 import {useTheme} from '../../hooks';
 import {btnOpacity} from '../../theme/variables';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+import { scale } from '../../theme/scale';
 
 export interface ButtonProps {
   icon?: string | JSX.Element;
@@ -108,9 +109,12 @@ const stylesFn = (
     button: {},
     buttonGrad: {
       ...Layout.rowCenter,
-      paddingVertical: 15,
-      paddingHorizontal: 30,
-      borderRadius: 20,
+      // paddingVertical: 15,
+      // paddingHorizontal: 30,
+      // borderRadius: 20,
+      width:scale(72),
+      height:scale(51),
+      borderRadius:scale(20)
     },
     buttonText: {
       ...Fonts.font500,
