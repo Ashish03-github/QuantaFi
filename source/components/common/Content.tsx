@@ -55,7 +55,6 @@ const Content: FC<ContentProps> = props => {
     'MyProfile',
     'Reporting',
     'GoalDetails',
-    ,
     'Notifications',
   ];
 
@@ -70,9 +69,9 @@ const Content: FC<ContentProps> = props => {
     }
   }, [loginReducer, dispatch]);
 
-  // React.useEffect(() => {
-  //   console.log(loggedInUser);
-  // }, [loggedInUser]);
+  React.useEffect(() => {
+     console.log(loggedInUser);
+  }, [loggedInUser]);
 
   useFocusEffect(
     React.useCallback(() => {

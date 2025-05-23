@@ -109,12 +109,12 @@ const stylesFn = (
     button: {},
     buttonGrad: {
       ...Layout.rowCenter,
-      // paddingVertical: 15,
-      // paddingHorizontal: 30,
-      // borderRadius: 20,
-      width:scale(72),
-      height:scale(51),
-      borderRadius:scale(20)
+      paddingVertical: 15,
+      paddingHorizontal: 30,
+      borderRadius: 20,
+      //width:scale(72),
+      //height:scale(51),
+      //borderRadius:scale(20)
     },
     buttonText: {
       ...Fonts.font500,
