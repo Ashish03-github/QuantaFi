@@ -99,7 +99,7 @@ const LoginScreen = () => {
           console.log(response.data);
           console.log('============');
           let userToken = {
-            idToken: response.data.idToken
+            idToken: response.data.idToken || ''
           }
           await storeSignInWithGoogleResponse(userToken)
           //console.log("User Details Stored successfully ======", status)
