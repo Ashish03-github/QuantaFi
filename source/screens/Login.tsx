@@ -11,7 +11,7 @@ import {
   InputBox,
   SimpleButton,
 } from '../components/common';
-import {useTheme} from '../hooks';
+import {useSignInWithGoogle, useTheme} from '../hooks';
 import {EmailIcon, LockIcon} from '../../assets/icons';
 import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {validateEmail, validatePassword} from '../utils/validations';
@@ -37,6 +37,7 @@ const LoginScreen = () => {
     {params: {email: string; newUser?: boolean}},
     'params'
   > = useRoute();
+  const { storeSignInWithGoogleResponse } = useSignInWithGoogle()
 
   const [state, setState] = React.useState({
     // email: {value: '', error: ''},
@@ -93,10 +94,12 @@ const LoginScreen = () => {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
       if (isSuccessResponse(response)) {
-          //setState({userInfo: response.data});
+          // setState({userInfo: response.data.idToken});
           console.log(response);
+          console.log(response.data);
           console.log('============');
-        console.log(response.data);
+          let {response:status} = await storeSignInWithGoogleResponse(response?.data.idToken || '')
+          console.log("User Details Stored successfully ======", status)
       } else {
         // sign in was cancelled by user
         console.log('============Error=========');

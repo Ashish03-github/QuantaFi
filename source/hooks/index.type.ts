@@ -693,3 +693,10 @@ export interface NotificationsResponse {
   totalNotifications: number;
   data: NotificationGroup[];
 }
+
+// Sign In with google 
+export interface SignInWithGoogleResponse{
+  success:boolean;
+  message:string;
+  error:string
+}
