@@ -23,6 +23,7 @@ import {
   isSuccessResponse,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
+import auth from "@react-native-firebase/auth"
 
 GoogleSignin.configure({
   webClientId:"739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
@@ -94,15 +95,12 @@ const LoginScreen = () => {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
       if (isSuccessResponse(response)) {
-          // setState({userInfo: response.data.idToken});
-          console.log(response);
-          console.log(response.data);
-          console.log('============');
-          let userToken = {
-            idToken: response.data.idToken || ''
-          }
-          await storeSignInWithGoogleResponse(userToken)
-          //console.log("User Details Stored successfully ======", status)
+        const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
+        // Sign in with the credential
+        const userCredential = await auth().signInWithCredential(googleCredential);
+        console.log('Firebase user info:', userCredential.user);
+        // Store Firebase user or token if needed
+        await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
       } else {
         // sign in was cancelled by user
         console.log('============Error=========');
