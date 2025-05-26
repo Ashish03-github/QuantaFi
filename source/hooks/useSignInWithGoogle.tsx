@@ -16,8 +16,8 @@ const useSignInWithGoogle = () => {
   const storeSignInWithGoogleResponse = async (idToken:string) => {
     const {response, error} = await makeApiCall<string,SignInWithGoogleResponse>(idToken);
 
+    console.log("Sign In API response =>",response);
     if (response?.success) {
-      console.log("Sign In API response =>",response);
       // setUserData(response);
     }
 
