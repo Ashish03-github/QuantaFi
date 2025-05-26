@@ -16,15 +16,18 @@ import {EmailIcon, LockIcon} from '../../assets/icons';
 import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {validateEmail, validatePassword} from '../utils/validations';
 
-//import {
-//  GoogleSignin,
-//  GoogleSigninButton,
-//  isErrorWithCode,
-//  isSuccessResponse,
-//  statusCodes,
-//} from '@react-native-google-signin/google-signin';
+import {
+ GoogleSignin,
+  GoogleSigninButton,
+  isErrorWithCode,
+  isSuccessResponse,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
 
-//GoogleSignin.configure();
+GoogleSignin.configure({
+  webClientId:"739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
+  iosClientId:"739922298425-l0okil2grdcjp7fa4elockg43kkabgkp.apps.googleusercontent.com"
+});
 
 const LoginScreen = () => {
   const dispatch = useDispatch();
@@ -82,40 +85,43 @@ const LoginScreen = () => {
     }
   };
 
-  //const signIn = async () => {
-  //  try {
-  //    await GoogleSignin.hasPlayServices();
-  //    const response = await GoogleSignin.signIn();
-  //    if (isSuccessResponse(response)) {
-        // setState({userInfo: response.data});
-  //      console.log(response);
-  //      console.log('============');
-  //      console.log(response.data);
-  //    } else {
+  const signIn = async () => {
+    console.log("Google Sign In Stared");
+    
+    //try {
+      //await GoogleSignin.hasPlayServices();
+      //const response = await GoogleSignin.signIn();
+      // if (isSuccessResponse(response)) {
+          //setState({userInfo: response.data});
+      //    console.log(response);
+      //    console.log('============');
+      //  console.log(response.data);
+      //} else {
         // sign in was cancelled by user
-  //      console.log('============Error=========');
-  //    }
-  //  } catch (error) {
-  //    if (isErrorWithCode(error)) {
-  //      switch (error.code) {
-  //        case statusCodes.IN_PROGRESS:
-  //          console.log('============Error1=========');
+      //  console.log('============Error=========');
+      //}
+    //} catch (error) {
+     // if (isErrorWithCode(error)) {
+      //  switch (error.code) {
+      //    case statusCodes.IN_PROGRESS:
+      //      console.log('============Error1=========');
             // operation (eg. sign in) already in progress
-  //          break;
-  //        case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-  //          console.log('============Error2=========');
+      //      break;
+      //    case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
+      //     console.log('============Error2=========');
             // Android only, play services not available or outdated
-  //          break;
-  //        default:
-  //          console.log('============Error=========\n', error);
+      //      break;
+      //     default:
+      //      console.log('============Error=========\n', error);
           // some other error happened
-  //      }
-  //    } else {
-  //      console.log('============Error4=========');
+      //  }
+    //  } else {
+      //  console.log('============Error4=========');
         // an error that's not related to google sign in occurred
-  //    }
-  //  }
-  //};
+    //  }
+    //}
+  }
+  
 
   React.useEffect(() => {
     if (
@@ -201,12 +207,12 @@ const LoginScreen = () => {
         </View>
 
         <View style={styles.lineContent}>
-          {/* <View style={styles.line}></View>
+          <View style={styles.line}></View>
           <Text style={styles.lineText}>OR</Text>
-          <View style={styles.line}></View> */}
+          <View style={styles.line}></View>
         </View>
 
-        {/* <View
+        <View
           style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
           <Button
             label="Sign in with Google"
@@ -214,7 +220,7 @@ const LoginScreen = () => {
             style={[styles.smallButton, {marginRight: 10}]}
           />
           <Button label="Sign in with Apple ID" style={styles.smallButton} />
-        </View> */}
+        </View> 
         <SimpleButton
           label="Don’t have an account? Register Now"
           style={styles.bottomBtn}
@@ -223,6 +229,8 @@ const LoginScreen = () => {
       </View>
     </ContentLogin>
   );
+
+
 };
 
 export default LoginScreen;
