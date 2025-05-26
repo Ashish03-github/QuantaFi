@@ -98,8 +98,11 @@ const LoginScreen = () => {
           console.log(response);
           console.log(response.data);
           console.log('============');
-          let {response:status} = await storeSignInWithGoogleResponse(response?.data.idToken || '')
-          console.log("User Details Stored successfully ======", status)
+          let userToken = {
+            idToken: response.data.idToken
+          }
+          await storeSignInWithGoogleResponse(userToken)
+          //console.log("User Details Stored successfully ======", status)
       } else {
         // sign in was cancelled by user
         console.log('============Error=========');
