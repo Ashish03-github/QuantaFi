@@ -5,6 +5,9 @@ import {IPaymentCategoriesRes, SignInWithGoogleResponse} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
+interface IPayload{
+  idToken:string
+}
 const useSignInWithGoogle = () => {
   const [userData, setUserData] = React.useState();
   const {loading: signInProgress, makeApiCall} = useApi({
@@ -13,11 +16,11 @@ const useSignInWithGoogle = () => {
   });
   const { showToast } = useToast();
 
-  const storeSignInWithGoogleResponse = async (idToken:string) => {
-    const {response, error} = await makeApiCall<string,SignInWithGoogleResponse>(idToken);
+  const storeSignInWithGoogleResponse = async (data:IPayload) => {
+    const {response, error} = await makeApiCall<IPayload,SignInWithGoogleResponse>(data);
 
+    console.log("Sign In API response =>",response);
     if (response?.success) {
-      console.log("Sign In API response =>",response);
       // setUserData(response);
     }
 
