@@ -90,7 +90,6 @@ const LoginScreen = () => {
 
   const signIn = async () => {
     console.log("Google Sign In Stared");
-    
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
@@ -102,13 +101,10 @@ const LoginScreen = () => {
         console.log('Firebase user info:', userCredential.user);
         // Store Firebase user or token if needed
         let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
-        console.log(userData);
-        
-          if(userData?._id){
-            console.log("navigate");
-            
-            navigation.navigate("Home")
-          }
+        if(userData?._id){
+          console.log("navigate");
+          navigation.navigate("Home")
+        }
       } else {
         // sign in was cancelled by user
         console.log('============Error=========');

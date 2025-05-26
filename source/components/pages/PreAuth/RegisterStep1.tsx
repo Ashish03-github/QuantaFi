@@ -16,6 +16,7 @@ import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {IForgotPasswordState} from './index.type';
 import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from '@react-native-google-signin/google-signin';
 import { useSignInWithGoogle } from '../../../hooks';
+import auth from '@react-native-firebase/auth';
 
 interface RegisterStep1Props {
   handleRegister?: (event: GestureResponderEvent) => void;
@@ -37,17 +38,21 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
 
   const signIn = async () => {
     console.log("Google Sign In Stared");
-    
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
       if (isSuccessResponse(response)) {
           // setState({userInfo: response.data.idToken});
-          console.log(response);
-          console.log(response.data);
-          console.log('============');
-          let {response:status} = await storeSignInWithGoogleResponse(response?.data.idToken || '')
-          console.log("User Details Stored successfully ======", status)
+        const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
+        // Sign in with the credential
+        const userCredential = await auth().signInWithCredential(googleCredential);
+        console.log('Firebase user info:', userCredential.user);
+        // Store Firebase user or token if needed
+        let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
+        if(userData?._id){
+          console.log("navigate");
+          navigation.navigate("Home")
+        }
       } else {
         // sign in was cancelled by user
         console.log('============Error=========');
@@ -60,10 +65,10 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
             // operation (eg. sign in) already in progress
             break;
           case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-            console.log('============Error2=========');
+           console.log('============Error2=========');
             // Android only, play services not available or outdated
             break;
-            default:
+           default:
             // some other error happened
             console.log('============Error=========\n', error);
         }
