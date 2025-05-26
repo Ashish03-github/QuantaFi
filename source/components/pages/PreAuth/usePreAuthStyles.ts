@@ -3,6 +3,8 @@ import React from 'react';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import { isPlatformIos } from '../../../utils/helper';
+import { SCREEN_WIDTH } from '../../../theme/layout';
+import { scale } from '../../../theme/scale';
 
 const usePreAuthStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -60,8 +62,11 @@ const stylesFn = (
       marginHorizontal: 10,
     },
     smallButton: {
-      paddingVertical: 5,
-      paddingHorizontal: 11,
+      //paddingVertical: 5,
+      //paddingHorizontal: 11,
+      width:scale(SCREEN_WIDTH*0.35),
+      height:scale(30),
+      borderRadius:scale(20)
     },
     bottomBtn: {
       ...Layout.alignItemSelfCenter,
