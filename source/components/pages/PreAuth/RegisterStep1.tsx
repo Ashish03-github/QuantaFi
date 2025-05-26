@@ -14,6 +14,8 @@ import {useTheme} from '../../../hooks';
 import {Button, InputBox, SimpleButton} from '../../common';
 import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {IForgotPasswordState} from './index.type';
+import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from '@react-native-google-signin/google-signin';
+import { useSignInWithGoogle } from '../../../hooks';
 
 interface RegisterStep1Props {
   handleRegister?: (event: GestureResponderEvent) => void;
@@ -31,6 +33,46 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
+  const { storeSignInWithGoogleResponse } = useSignInWithGoogle()
+
+  const signIn = async () => {
+    console.log("Google Sign In Stared");
+    
+    try {
+      await GoogleSignin.hasPlayServices();
+      const response = await GoogleSignin.signIn();
+      if (isSuccessResponse(response)) {
+          // setState({userInfo: response.data.idToken});
+          console.log(response);
+          console.log(response.data);
+          console.log('============');
+          let {response:status} = await storeSignInWithGoogleResponse(response?.data.idToken || '')
+          console.log("User Details Stored successfully ======", status)
+      } else {
+        // sign in was cancelled by user
+        console.log('============Error=========');
+      }
+      } catch (error) {
+      if (isErrorWithCode(error)) {
+        switch (error.code) {
+          case statusCodes.IN_PROGRESS:
+            console.log('============Error1=========');
+            // operation (eg. sign in) already in progress
+            break;
+          case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
+            console.log('============Error2=========');
+            // Android only, play services not available or outdated
+            break;
+            default:
+            // some other error happened
+            console.log('============Error=========\n', error);
+        }
+      } else {
+        // an error that's not related to google sign in occurred
+        console.log('============Error4=========');
+      }
+    }
+  }
 
   return (
     <Animated.View style={styles.content} exiting={SlideOutLeft.duration(500)}>
@@ -93,18 +135,19 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       </View>
 
       <View style={styles.lineContent}>
-        {/* <View style={styles.line}></View>
+        <View style={styles.line}></View>
         <Text style={styles.lineText}>OR</Text>
-        <View style={styles.line}></View> */}
+        <View style={styles.line}></View>
       </View>
 
-      {/* <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+      <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
         <Button
           label="Sign in with Google"
+          onPress={signIn}
           style={[styles.smallButton, {marginRight: 10}]}
         />
         <Button label="Sign in with Apple ID" style={styles.smallButton} />
-      </View> */}
+      </View>
       <SimpleButton
         label="Already have an account? Login Now"
         style={styles.bottomBtn}
