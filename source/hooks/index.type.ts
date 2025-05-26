@@ -695,8 +695,29 @@ export interface NotificationsResponse {
 }
 
 // Sign In with google 
-export interface SignInWithGoogleResponse{
-  success:boolean;
-  message:string;
-  error:string
+export interface SignInWithGoogleResponse {
+  success: boolean;
+  token: string;
+  user: UserDetails;
+  message: string;
+}
+
+export interface UserDetails {
+  _id: string;
+  email: string;
+  password: string;
+  emailVerified: boolean;
+  repaymentStrategy: string;
+  reminderFrequency: string;
+  notificationMethods: string[];
+  createdAt: string;
+  __v: number;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  fcmToken: string;
+  deviceType: string;
+  timeZone: string;
+  authProvider: string;
+  googleId: string;
 }
