@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {apiCallBegan} from '../../actions/api';
 import {logout, request, success, fail} from '.';
 import {RootState} from '../../store';
-import {IloginReq, IRegisterReq} from './index.types';
+import {IloginReq, IloginWithGoogleReq, IRegisterReq} from './index.types';
 
 export async function storeUserData(data: object, storeName?: string) {
   try {
@@ -67,6 +67,16 @@ export const loginUser = (formData: IloginReq, newUser?: boolean) =>
     onAuthFailed: fail.type,
   });
 
+export const loginWithGoogle = (formData: IloginWithGoogleReq, newUser?: boolean) =>
+  apiCallBegan({
+    url: '/auth/google', 
+    method: 'POST',
+    data: {formData, newUser},
+    onAuthStart: request.type,
+    onAuthSuccess: success.type,
+    onAuthFailed: fail.type,
+  });
+
 export const registerUser = (formData: IRegisterReq, newUser?: boolean) =>
   apiCallBegan({
     url: '/auth/verify-email',
@@ -77,6 +87,15 @@ export const registerUser = (formData: IRegisterReq, newUser?: boolean) =>
     onAuthFailed: fail.type,
   });
 
+export const registerUserWithGoogle = (formData: IloginWithGoogleReq, newUser?: boolean) =>
+  apiCallBegan({
+    url: '/auth/google',
+    method: 'POST',
+    data: {formData, newUser},
+    onAuthStart: request.type,
+    onAuthSuccess: success.type,
+    onAuthFailed: fail.type,
+});
 export const logoutUser = () =>
   apiCallBegan({
     onAuthReset: logout.type,

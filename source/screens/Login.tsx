@@ -4,7 +4,7 @@ import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../redux/store';
-import {loginUser} from '../redux/reducers/login/index.action';
+import {loginUser, loginWithGoogle} from '../redux/reducers/login/index.action';
 import {
   Button,
   ContentLogin,
@@ -24,6 +24,15 @@ import {
   statusCodes,
 } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
+
+import appleAuth, {
+  AppleButton,
+  AppleRequestScope,
+  AppleRequestOptions,
+  AppleRequestOperation,
+} from '@invertase/react-native-apple-authentication';
+
+const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
   webClientId:"739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
@@ -59,6 +68,23 @@ const LoginScreen = () => {
       }));
   }, [route]);
 
+
+  React.useEffect(() => {
+    if (
+      loginReducer.error &&
+      !loginReducer.error.success &&
+      loginReducer.error.message
+    ) {
+      setState(prevVal => ({
+        ...prevVal,
+        password: {
+          value: prevVal.password.value,
+          error: loginReducer.error ? loginReducer.error.message : '',
+        },
+      }));
+    }
+  }, [loginReducer]);
+
   const handleLogin = async () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
@@ -88,7 +114,7 @@ const LoginScreen = () => {
     }
   };
 
-  const signIn = async () => {
+  const signInWithGoogle = async () => {
     console.log("Google Sign In Stared");
     try {
       await GoogleSignin.hasPlayServices();
@@ -100,10 +126,9 @@ const LoginScreen = () => {
         const userCredential = await auth().signInWithCredential(googleCredential);
         console.log('Firebase user info:', userCredential.user);
         // Store Firebase user or token if needed
-        let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
-        if(userData?._id){
-          console.log("navigate");
-          navigation.navigate("Home")
+        //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
+        if(userCredential?.user?.uid){
+          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken() }, false));
         }
       } else {
         // sign in was cancelled by user
@@ -130,23 +155,33 @@ const LoginScreen = () => {
       }
     }
   }
-  
 
-  React.useEffect(() => {
-    if (
-      loginReducer.error &&
-      !loginReducer.error.success &&
-      loginReducer.error.message
-    ) {
-      setState(prevVal => ({
-        ...prevVal,
-        password: {
-          value: prevVal.password.value,
-          error: loginReducer.error ? loginReducer.error.message : '',
-        },
-      }));
+  const onAppleButtonPress = async () => {
+    try {
+      const appleAuthRequestResponse = await appleAuth.performRequest({
+        requestedOperation: AppleRequestOperation.LOGIN, // instead of AppleAuthRequestOperation.LOGIN
+        requestedScopes: [AppleRequestScope.EMAIL, AppleRequestScope.FULL_NAME], // instead of AppleAuthRequestScope.EMAIL etc.
+      });
+
+      const {
+        user,
+        email,
+        fullName,
+        identityToken,
+        authorizationCode,
+      } = appleAuthRequestResponse;
+
+      if (identityToken) {
+        // Send token to your backend to create a session
+        console.log('Identity Token:', identityToken);
+      } else {
+        console.warn('No identity token returned');
+      }
+    } catch (error) {
+      console.error('Apple Sign-In error', error);
     }
-  }, [loginReducer]);
+  };
+  
 
   return (
     <ContentLogin>
@@ -225,10 +260,14 @@ const LoginScreen = () => {
           style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
           <Button
             label="Sign in with Google"
-            onPress={signIn}
+            onPress={signInWithGoogle}
             style={[styles.smallButton, {marginRight: 10}]}
           />
-          <Button label="Sign in with Apple ID" style={styles.smallButton} />
+          <Button 
+            onPress={onAppleButtonPress}
+            label="Sign in with Apple ID" 
+            style={styles.smallButton} 
+          />
         </View> 
         <SimpleButton
           label="Don’t have an account? Register Now"

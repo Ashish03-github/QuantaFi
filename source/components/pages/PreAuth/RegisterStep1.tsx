@@ -17,6 +17,8 @@ import {IForgotPasswordState} from './index.type';
 import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from '@react-native-google-signin/google-signin';
 import { useSignInWithGoogle } from '../../../hooks';
 import auth from '@react-native-firebase/auth';
+import { useDispatch } from 'react-redux';
+import { loginWithGoogle } from '../../../redux/reducers/login/index.action';
 
 interface RegisterStep1Props {
   handleRegister?: (event: GestureResponderEvent) => void;
@@ -34,9 +36,11 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
+  const dispatch = useDispatch();
+
   const { storeSignInWithGoogleResponse } = useSignInWithGoogle()
 
-  const signIn = async () => {
+  const signInWithGoogle = async () => {
     console.log("Google Sign In Stared");
     try {
       await GoogleSignin.hasPlayServices();
@@ -48,10 +52,9 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         const userCredential = await auth().signInWithCredential(googleCredential);
         console.log('Firebase user info:', userCredential.user);
         // Store Firebase user or token if needed
-        let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
-        if(userData?._id){
-          console.log("navigate");
-          navigation.navigate("Home")
+        //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
+        if(userCredential?.user?.uid){
+          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken() }, true));
         }
       } else {
         // sign in was cancelled by user
@@ -148,7 +151,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
         <Button
           label="Sign in with Google"
-          onPress={signIn}
+          onPress={signInWithGoogle}
           style={[styles.smallButton, {marginRight: 10}]}
         />
         <Button label="Sign in with Apple ID" style={styles.smallButton} />
