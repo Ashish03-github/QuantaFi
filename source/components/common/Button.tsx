@@ -50,7 +50,9 @@ const Button: React.FC<ButtonProps> = ({withGradient = true, ...props}) => {
           colors={
             props.disabled ? [Colors.grey, Colors.grey] : Colors.btnGradient
           }
-          style={[isPlatformIos() ? styles.buttonStyleForIos : styles.buttonGrad, props.style]}>
+          //style={[styles.buttonGrad, props.style]}
+          style={[isPlatformIos() ? styles.buttonStyleForIos : styles.buttonGrad, props.style]}
+          >
           {props.label ? (
             <Text style={[styles.buttonText, props.textStyle]}>
               {props.label}
