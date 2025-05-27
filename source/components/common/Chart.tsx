@@ -29,39 +29,73 @@ const Chart: React.FC<ChartProps> = props => {
 
   return (
     <LineChart
-      style={styles.chart}
+      style={[styles.chart, props.style]}
       data={{
-        dataSets: [
-          {
-            values: [{x: 1, y: 50}, {x: 2, y: 100}],
-            label: 'Test',
-            config: {
-              color: processColor('red'),
-              drawCircles: true,
-              circleRadius: 5,
-            },
-          },
-        ],
+        dataSets: props.datasets,
+      }}
+      chartDescription={{text: ''}}
+      legend={{
+        enabled: false,
+      }}
+      marker={{
+        enabled: true,
+        markerColor: processColor(Colors.black),
+        textColor: processColor(Colors.white),
       }}
       xAxis={{
         enabled: true,
-        valueFormatter: ['Jan', 'Feb'],
+        granularity: 1,
+        labelRotationAngle: props.labelRotationAngle,
         position: 'BOTTOM',
-        textSize: 12,
-        textColor: processColor('black'),
+        fontFamily: Fonts.font600.fontFamily,
+        // fontWeight: 'bold',
+        textSize: 10,
+        textColor: processColor(Colors.lighterGrey),
+        gridColor: processColor(Colors.grey),
+        valueFormatter: props.xAxisData,
+        limitLines: props.limitLines,
+        drawGridLines: false,
+        drawAxisLine: true,
+        drawLabels: true, 
       }}
       yAxis={{
         left: {
           enabled: true,
+          textColor: processColor(Colors.lighterGrey),
+          gridLineWidth: 1,
+          position: 'OUTSIDE_CHART',
+          fontFamily: Fonts.font600.fontFamily,
+          fontWeight: 'bold',
+          textSize: 10,
+          gridColor: processColor(Colors.grey),
+          valueFormatter: props.valueFormatter,
           drawGridLines: false,
-          drawLabels: true,
           drawAxisLine: true,
-          textColor: processColor('black'),
+          drawLabels: true,   
         },
-        right: {enabled: false},
+        right: {
+          enabled: false,
+        },
       }}
+      autoScaleMinMaxEnabled={true}
+      animation={{
+        durationX: 0,
+        durationY: 1500,
+        easingY: 'EaseInOutQuart',
+      }}
+      drawGridBackground={false}
+      drawBorders={false}
+      touchEnabled={true}
+      // dragEnabled={false}
+      // scaleEnabled={false}
+      // scaleXEnabled={false}
+      // scaleYEnabled={false}
+      // pinchZoom={false}
+      // doubleTapToZoomEnabled={false}
+      // dragDecelerationEnabled={true}
+      // dragDecelerationFrictionCoef={0.99}
+      keepPositionOnRotation={false}
     />
-
   );
 };
 
