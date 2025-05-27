@@ -91,8 +91,6 @@ const DebtChart: React.FC<BudgetChartProps> = ({
         };
         datasets.push(data);
       });
-      console.log(datasets);
-
       setChartDatasets(datasets);
     }
   }, [debtChartData]);

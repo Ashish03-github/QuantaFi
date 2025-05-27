@@ -179,7 +179,7 @@ const BillScreen = () => {
     setFilterState(initialFilterState);
   };
 
-  const navigateToUpdateBills = (item: IBills) => {
+  const navigateToUpdateBills = (item: IBills) => {   
     navigation.navigate('AddBill', {data: item});
   };
 
@@ -217,44 +217,45 @@ const BillScreen = () => {
         returnValue.text = 'Select start date';
         returnValue.handleClose = () => onClosePress(),
         returnValue.content = (
-          <SingleDatePicker
-            type="start"
-            selectedDate={selectedStartDate}
-            setSelectedDate={setSelectedStartDate}
-            minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
-            maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
-            allowBackwardRangeSelect={selectedTab === 'Past Bills'}
-            handleSubmit={date => {
-              setFilterState(prev => ({
-                ...prev,
-                startDate: date,
-              }));
-              setCurrentBottomSheet('');
-            }}
-          />
+        <SingleDatePicker
+          type="start"
+          selectedDate={selectedStartDate}
+          setSelectedDate={setSelectedStartDate}
+          minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
+          maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+          allowBackwardRangeSelect={selectedTab === 'Past Bills'}
+          handleSubmit={date => {
+            setFilterState(prev => ({
+              ...prev,
+              startDate: date,
+            }));
+            setCurrentBottomSheet('');
+          }}
+        />
         );
         break;
-      case 'selectEndDate':
-        returnValue.text = 'Select end date';
-        returnValue.handleClose = () => onClosePress();;
-        returnValue.content = (
-          <SingleDatePicker
-            type="end"
-            selectedDate={selectedEndDate}
-            setSelectedDate={setSelectedEndDate}
-            minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
-            maxDate={selectedTab === 'Past Bills' ? new Date(filterState.startDate) : undefined}
-            allowBackwardRangeSelect={selectedTab === 'Past Bills'}
-            handleSubmit={date => {
-              setFilterState(prev => ({
-                ...prev,
-                endDate: date,
-              }));
-              setCurrentBottomSheet('');
-            }}
-          />
-        );
-        break;
+        case 'selectEndDate':
+          returnValue.text = 'Select end date';
+          returnValue.handleClose = () => onClosePress();
+          returnValue.content = (
+            <SingleDatePicker
+              type="end"
+              selectedDate={selectedEndDate}
+              setSelectedDate={setSelectedEndDate}
+              // Ensures end date can't be before the selected start date
+              minDate={selectedStartDate || (selectedTab === 'Upcoming Bills' ? new Date() : undefined)}
+              maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+              allowBackwardRangeSelect={false}
+              handleSubmit={date => {
+                setFilterState(prev => ({
+                  ...prev,
+                  endDate: date,
+                }));
+                setCurrentBottomSheet('');
+              }}
+            />
+          );
+          break;
       default:
         returnValue.text = '';
         break;

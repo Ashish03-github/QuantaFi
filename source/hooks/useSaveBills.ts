@@ -15,11 +15,12 @@ interface IBillDetails {
   notes: string;
   status: string;
   daysBefore: string;
-  timeOfDay: string;
+  // timeOfDay: string;
   type: string;
 }
 
 const useSaveBills = (billId?: string) => {
+  console.log("Bill Id =>",billId)
   const {loading, makeApiCall} = useApi({
     url: billId ? `/auth/bills/${billId}` : '/auth/bills',
     method: billId ? 'PUT' : 'POST',
@@ -28,10 +29,12 @@ const useSaveBills = (billId?: string) => {
   const {showToast} = useToast();
 
   const saveBill = async (formData: IBillDetails) => {
+    // console.log("FormData =>",formData)
     let {response, error} = await makeApiCall<IBillDetails, ISaveBillRes>(
       formData,
     );
 
+    console.log("Response =>",response)
     if (response?.success) {
       showToast('success', response.message);
     }

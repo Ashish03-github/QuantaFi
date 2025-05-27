@@ -53,13 +53,13 @@ type FormData = {
     notes: FormField,
     status: string,
     daysBefore: FormField,
-    timeOfDay: FormField,
+    // timeOfDay: FormField,
     type: FormField,
 };
 
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
-
+  const navigation = useNavigation<DrawerNavigation>();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -89,8 +89,8 @@ const AddBills = () => {
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
     status: 'Unpaid',
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    daysBefore: {value: '1 day', error: ''},
+    // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   };
 
@@ -103,8 +103,8 @@ const AddBills = () => {
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
     status: 'Unpaid',
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    daysBefore: {value: '1 day', error: ''},
+    // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   });
 
@@ -118,7 +118,7 @@ const AddBills = () => {
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
 
-  const {saveBill} = useSaveBills(EditBillData?._id);
+  const { saveBill } = useSaveBills(EditBillData?._id);
 
   useFocusEffect(
     useCallback(() => {
@@ -142,7 +142,7 @@ const AddBills = () => {
         notes: {value: EditBillData.notes || '', error: ''},
         status: EditBillData.status || 'Unpaid',
         daysBefore: {value: EditBillData.daysBefore || '1', error: ''},
-        timeOfDay: {value: EditBillData.timeOfDay || '11:00 AM', error: ''},
+        // timeOfDay: {value: EditBillData.timeOfDay || '11:00', error: ''},
         type: {value: EditBillData.type || 'email', error: ''},
       });
       setBillDuration(EditBillData.recurrence || '');
@@ -177,6 +177,7 @@ const AddBills = () => {
 
   const submitBill = async () => {
     let {isValid, newState} = validateForm(state);
+    
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
@@ -190,7 +191,7 @@ const AddBills = () => {
         notes: state.notes.value,
         status: state.status,
         daysBefore: state.daysBefore.value,
-        timeOfDay: state.timeOfDay.value,
+        // timeOfDay: state.timeOfDay.value,
         type: state.type.value,
       };
       // // @ts-ignore
@@ -256,8 +257,6 @@ const AddBills = () => {
       },
     }));
   };
-
-  const navigation = useNavigation<DrawerNavigation>();
 
   return (
     <Content

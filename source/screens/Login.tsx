@@ -134,7 +134,7 @@ const LoginScreen = () => {
         // sign in was cancelled by user
         console.log('============Error=========');
       }
-      } catch (error) {
+    } catch (error) {
       if (isErrorWithCode(error)) {
         switch (error.code) {
           case statusCodes.IN_PROGRESS:
@@ -142,10 +142,10 @@ const LoginScreen = () => {
             // operation (eg. sign in) already in progress
             break;
           case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-           console.log('============Error2=========');
+          console.log('============Error2=========');
             // Android only, play services not available or outdated
             break;
-           default:
+          default:
             // some other error happened
             console.log('============Error=========\n', error);
         }

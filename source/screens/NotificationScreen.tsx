@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { View, Text, FlatList } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { scale } from '../theme/scale';
@@ -15,18 +15,20 @@ const NotificationScreen = () => {
   const { styles } = useNotificationStyle();
   const navigation = useNavigation();
   const { notifications, isNotificationsLoading, getNotifications } = useGetNotifications();
-
+  // console.log("Notifications =>",notifications);
+  
   useEffect(() => {
     getNotifications();
   }, [navigation]);
+  
 
   const renderNotificationGroup = useCallback(({ item }:{item:NotificationGroup}) => (
-    <View style={{ marginTop: scale(10) }}>
+    <TouchableOpacity style={{ marginTop: scale(10) }}>
       <Text style={styles.cardDateText}>{item.date}</Text>
       {item.notifications.map((notification) => (
         <NotificationCard key={notification._id} data={notification} />
       ))}
-    </View>
+    </TouchableOpacity>
   ), [styles]);
 
   if (isNotificationsLoading) return (

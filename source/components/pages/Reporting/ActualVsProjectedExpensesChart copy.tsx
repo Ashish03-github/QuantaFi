@@ -21,7 +21,7 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   const {styles} = useReportingStyle();
   const [chartDatasets, setChartDatasets] = React.useState<BarDataset[]>();
 
-  console.log(actualVsProjectedExpenseChartData);
+  // console.log(actualVsProjectedExpenseChartData);
 
   const petrel = 'rgb(59, 145, 153)';
   const staticConfig: LineDatasetConfig = {

@@ -61,19 +61,19 @@ const Content: FC<ContentProps> = props => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  console.log("Login Reducer =>",loginReducer)
-  //const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
-  const loggedInUser = {
-    loading:false,
-    error:'',
-    user:{
-    userProfile:{
-      firstName:"Ashish",
-      lastName:"yadav",
-      phoneNumber:"9730592488"
-    }
-  }
-  }
+  //console.log("Login Reducer =>",loginReducer)
+  const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+  // const loggedInUser = {
+  //   loading:false,
+  //   error:'',
+  //   user:{
+  //   userProfile:{
+  //     firstName:"Ashish",
+  //     lastName:"yadav",
+  //     phoneNumber:"9730592488"
+  //   }
+  // }
+  // }
 
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
@@ -81,9 +81,9 @@ const Content: FC<ContentProps> = props => {
     }
   }, [loginReducer, dispatch]);
 
-  React.useEffect(() => {
-     console.log(loggedInUser);
-  }, [loggedInUser]);
+  // React.useEffect(() => {
+  //    console.log(loggedInUser);
+  // }, [loggedInUser]);
 
   useFocusEffect(
     React.useCallback(() => {

@@ -131,6 +131,25 @@ export interface IBudgetChartDataRes {
     values?: Array<number | LineValue>;
   }[];
 }
+
+export interface IDeleteBudgetResponse {
+  success: boolean;
+  message: string;
+  budget: IDeleteBudget;
+}
+
+export interface IDeleteBudget {
+  _id: string;
+  userId: string;
+  period: 'Monthly' | 'Yearly' | string;
+  startDate: string;
+  endDate: string;
+  totalBudget: number;
+  totalSpent: number;
+  categories: ICategory[];
+  createdAt: string;
+  __v: number;
+}
 export interface IChartDataRes {
   success: boolean;
   message: string;
@@ -338,18 +357,27 @@ export interface Debt {
   interestRate: number;
   minimumPayment: number;
   status: string;
-  dueDate: string; // ISO string format
-  createdAt: string; // ISO string format
-  updatedAt: string; // ISO string format
+  dueDate: string;
+  createdAt: string;
+  updatedAt: string;
   user: string;
+  timeOfDay:string;
+  daysBefore:string;
   __v: number;
+}
+
+export interface DebtsByIdResponse {
+  success: boolean;
+  message: string;
+  strategy: string;
+  debt: Debt;
 }
 
 export interface DebtsResponse {
   success: boolean;
   message: string;
   strategy: string;
-  debts: Debt[];
+  debt: Debt[];
 }
 
 export interface DebtMethod {
@@ -693,31 +721,27 @@ export interface NotificationsResponse {
   totalNotifications: number;
   data: NotificationGroup[];
 }
-
-// Sign In with google 
-export interface SignInWithGoogleResponse {
-  success: boolean;
-  token: string;
-  user: UserDetails;
+export interface IGetAllNotificationsRes {
+  data: {
+    items: {
+      docs: [];
+      limit: number;
+      page: number;
+      pages: number;
+      total: number;
+    };
+  };
   message: string;
+  success: boolean;
 }
 
-export interface UserDetails {
-  _id: string;
-  email: string;
-  password: string;
-  emailVerified: boolean;
-  repaymentStrategy: string;
-  reminderFrequency: string;
-  notificationMethods: string[];
-  createdAt: string;
-  __v: number;
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-  fcmToken: string;
-  deviceType: string;
-  timeZone: string;
-  authProvider: string;
-  googleId: string;
+export interface IUpdateDeviceTokenReq {
+  fcmToken?: string;
+  deviceType?: string;
+  timeZone?:string;
+}
+
+export interface IUpdateDeviceTokenRes {
+  message:string;
+  success:boolean
 }

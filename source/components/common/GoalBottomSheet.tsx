@@ -14,7 +14,7 @@ import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
 import { useFocusEffect } from '@react-navigation/native';
 import InputBox from './InputBox';
 import { IActiveGoals } from '../../hooks/index.type';
-import { CustomizableSkeleton, IncDecInputBox } from '.';
+import { CustomizableSkeleton, Dropdown, IncDecInputBox } from '.';
 import { useTheme } from '../../hooks';
 import { SCREEN_WIDTH } from '../../theme/layout';
 import CircularProgress from './CircleProgress';
@@ -87,7 +87,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                         isLoading ? (
                             <CustomizableSkeleton 
                                 card={1} 
-                                cardWidth={scale(SCREEN_WIDTH) - scale(80)} 
+                                cardWidth={SCREEN_WIDTH - scale(80)} 
                                 cardHeight={scale(72)} 
                                 style={{marginTop:0,borderRadius:scale(20)}}
                             />
@@ -293,7 +293,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                                     placeholderTextStyle={styles.dropdownCategoriesText}
                                     renderRightIcon={() => <DropdownIcon width={12} height={12} />}
                                 />
-                                <DropdownComponent
+                                <Dropdown
                                     data={Years}
                                     dropdownPosition="top"
                                     placeholder="Year"

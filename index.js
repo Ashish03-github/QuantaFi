@@ -8,12 +8,60 @@ import App from './source/App';
 import {name as appName} from './app.json';
 import {store} from './source/redux/store';
 import {Provider} from 'react-redux';
+import messaging from '@react-native-firebase/messaging';
+import notifee, {EventType} from '@notifee/react-native';
+import { createNotificationChannel } from './source/utils/FCMService/NotificationUtils';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React from 'react';
+
+messaging().setBackgroundMessageHandler(async remoteMessage => {
+  if (remoteMessage.notification) {
+    await createNotificationChannel();
+
+    await notifee.displayNotification({
+      title: remoteMessage.data.title,
+      body: remoteMessage.data.body,
+      android: {
+        channelId: 'default',
+        smallIcon: 'ic_launcher',
+        sound: 'default',
+        pressAction:{
+          id:"default",
+          launchActivity:'default'
+        }
+      },
+    });
+
+    notifee.incrementBadgeCount(1);
+  }
+});
+
+// Background Event Listener
+notifee.onBackgroundEvent(async ({ type, detail }) => {
+  const { notification, pressAction } = detail;
+
+  if (type === EventType.ACTION_PRESS) {
+    await AsyncStorage.setItem('navigateFromNotification', 'true');
+    // Optional: You can also save notification data if needed
+    await AsyncStorage.setItem('notificationData', JSON.stringify(detail.notification?.data));
+    // Optional: Store navigation target to access when app opens
+    // Or directly navigate if NavigationService is correctly initialized
+    // navigation.navigate('Notifications');
+    notifee.decrementBadgeCount(1);
+  }
+});
 
 const Main = () => {
   Text.defaultProps = Text.defaultProps || {};
   Text.defaultProps.allowFontScaling = false;
   TextInput.defaultProps = TextInput.defaultProps || {};
   TextInput.defaultProps.allowFontScaling = false;
+
+
+  // Google sign-in setup
+  // React.useEffect(()=>{
+    
+  // },[])
 
   return (
     <Provider store={store}>

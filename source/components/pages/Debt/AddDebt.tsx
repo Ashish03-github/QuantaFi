@@ -23,12 +23,12 @@ import {formatCurrency} from '../../../utils/formattedText';
 
 type DebtFormState = {
   name: { value: string; error: string };
-  initialAmount: { value: string; error: string; numericValue: string };
+  initialAmount: { value: string; error: string; numericValue: string | number };
   interestRate: { value: string; error: string };
-  minimumPayment: { value: string; error: string; numericValue: string };
+  minimumPayment: { value: string; error: string; numericValue: string | number };
   dueDate: { value: string; error: string };
   daysBefore: { value: string; error: string };
-  timeOfDay: { value: string; error: string };
+  // timeOfDay: { value: string; error: string };
   type: { value: string; error: string };
 };
 
@@ -46,8 +46,8 @@ const AddDebt = () => {
     interestRate: {value: '', error: ''},
     minimumPayment: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    daysBefore: {value: '1 day', error: ''},
+    // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   };
 
@@ -62,8 +62,8 @@ const AddDebt = () => {
   const {id} = route.params || {id: '123456'};
 
   // hooks
-  const {saveDebt} = useSaveDebt(id);
-  const {debt, getDebtById} = useGetDebtDetailsById(id);
+  const { saveDebt } = useSaveDebt(id);
+  const { debt, getDebtById } = useGetDebtDetailsById(id);
 
   React.useEffect(() => {
     if (id) {
@@ -73,6 +73,8 @@ const AddDebt = () => {
 
   React.useEffect(() => {
     if (id && debt) {
+      console.log("Debt =>",debt);
+      
       setState({
         name: {value: debt.name, error: ''},
         initialAmount: {
@@ -87,8 +89,8 @@ const AddDebt = () => {
           numericValue: debt.minimumPayment,
         },
         dueDate: {value: debt.dueDate, error: ''},
-        daysBefore: {value: '1', error: ''},
-        timeOfDay: {value: '11:00 AM', error: ''},
+        daysBefore: {value: debt.daysBefore, error: ''},
+        // timeOfDay: {value: debt.timeOfDay, error: ''},
         type: {value: 'email', error: ''},
       });
     } else setState(initialState);
@@ -117,7 +119,7 @@ const AddDebt = () => {
         name: state.name.value,
         type: state.type.value,
         dueDate: state.dueDate.value,
-        timeOfDay: state.timeOfDay.value,
+        // timeOfDay: state.timeOfDay.value,
         daysBefore: state.daysBefore.value,
         interestRate: state.interestRate.value,
         initialAmount: state.initialAmount.numericValue,

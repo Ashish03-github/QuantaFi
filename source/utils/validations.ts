@@ -130,24 +130,24 @@ export const validateForm = (state: any) => {
   // }
 
   // Validate days before
-  if (
-    !state.daysBefore.value.trim() ||
-    isNaN(Number(state.daysBefore.value)) ||
-    Number(state.daysBefore.value) <= 0
-  ) {
-    newState.daysBefore.error = 'Enter a valid number of days before.';
-    isValid = false;
-  } else {
-    newState.daysBefore.error = '';
-  }
+  // if (
+  //   !state.daysBefore.value.trim() ||
+  //   isNaN(Number(state.daysBefore.value)) ||
+  //   Number(state.daysBefore.value) <= 0
+  // ) {
+  //   newState.daysBefore.error = 'Enter a valid number of days before.';
+  //   isValid = false;
+  // } else {
+  //   newState.daysBefore.error = '';
+  // }
 
   // Validate time of day
-  if (!state.timeOfDay.value.trim()) {
-    newState.timeOfDay.error = 'Select a valid time.';
-    isValid = false;
-  } else {
-    newState.timeOfDay.error = '';
-  }
+  // if (!state.timeOfDay.value.trim()) {
+  //   newState.timeOfDay.error = 'Select a valid time.';
+  //   isValid = false;
+  // } else {
+  //   newState.timeOfDay.error = '';
+  // }
 
   // Validate type
   if (!state.type.value.trim()) {
