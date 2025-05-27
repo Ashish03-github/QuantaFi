@@ -1,4 +1,4 @@
-import {View, StyleSheet, GestureResponderEvent, Image} from 'react-native';
+import {View, StyleSheet, GestureResponderEvent, Image, SafeAreaView} from 'react-native';
 import React from 'react';
 import type {FC, PropsWithChildren} from 'react';
 import {
@@ -19,6 +19,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {getLoggedinUserDetails} from '../../redux/reducers/user/index.actions';
 import BottomSheet from './BottomSheet';
 import {VerifyEmail, SavePersonalInfo} from '../pages/Home';
+import { isPlatformIos } from '../../utils/helper';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -61,7 +62,7 @@ const Content: FC<ContentProps> = props => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  console.log("Login Reducer =>",loginReducer)
+  //console.log("Login Reducer =>",loginReducer)
   //const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
   const loggedInUser = {
     loading:false,
@@ -82,7 +83,7 @@ const Content: FC<ContentProps> = props => {
   }, [loginReducer, dispatch]);
 
   React.useEffect(() => {
-     console.log(loggedInUser);
+    // console.log(loggedInUser);
   }, [loggedInUser]);
 
   useFocusEffect(
@@ -95,7 +96,7 @@ const Content: FC<ContentProps> = props => {
   );
 
   return (
-    <View style={[styles.container]}>
+    <SafeAreaView style={[styles.container]}>
       <Image
         source={require('../../../assets/images/contentbg.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
@@ -160,7 +161,7 @@ const Content: FC<ContentProps> = props => {
           {props.bottomSheetContent}
         </BottomSheet>
       ) : null}
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -173,7 +174,8 @@ const stylesFn = (
     container: {
       flex: 1,
       backgroundColor: Colors.backgroundColor,
-      paddingTop: 10,
+      //backgroundColor:"red",
+      paddingTop: isPlatformIos() ?  0 : 10,
       position: 'relative',
     },
     image: {
