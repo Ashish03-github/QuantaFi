@@ -182,7 +182,6 @@ const LoginScreen = () => {
     }
   };
   
-
   return (
     <ContentLogin>
       <View style={styles.content}>
