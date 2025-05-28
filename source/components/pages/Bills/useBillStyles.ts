@@ -3,6 +3,7 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {StyleSheet} from 'react-native';
 import {scale} from '../../../theme/scale';
+import { isPlatformIos } from '../../../utils/helper';
 
 const useBillStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -150,7 +151,7 @@ const stylesFn = (
     billItemContainer: {
       width: '100%',
       marginTop: scale(10),
-      height: scale(115),
+      height: isPlatformIos()? scale(115) : scale(120),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
       paddingHorizontal: scale(16),

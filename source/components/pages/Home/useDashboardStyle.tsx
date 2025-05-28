@@ -4,6 +4,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
+import { isPlatformIos } from '../../../utils/helper';
 
 const useDashboardStyle = () => {
   const {Layout, Fonts, Colors} = useTheme();
@@ -120,6 +121,10 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       flex: 1,
       ...Layout.row,
       marginTop: scale(10),
+    },
+    sectionHeadingContainer:{
+      ...Layout.row,
+      ...Layout.justifyContentBetween
     },
     sectionHeadingText: {
       ...Fonts.sz15,
@@ -249,7 +254,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     billItemContainer: {
       width: '100%',
       marginTop: scale(10),
-      height: scale(118),
+      height: isPlatformIos() ? scale(118) : scale(125),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
       paddingHorizontal: scale(16),
@@ -276,7 +281,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     },
     billTypeText: {
       color: Colors.white,
-      fontSize: scale(8),
+      fontSize: scale(10),
       ...Fonts.font500,
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
@@ -286,16 +291,17 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     },
     billDetailsTextContainer: {
       flexDirection: 'row',
-      justifyContent: 'center',
-      height: scale(28),
+      //justifyContent: 'center',
+      //height: scale(28),
     },
     billDetailsText: {
       ...Fonts.font500Italic,
-      ...Fonts.extraSmallFontSize,
+      ...Fonts.sz11,
       color: Colors.mediumGrey,
     },
     billPriceContainer: {
       flexDirection: 'row',
+      marginTop:scale(5)
     },
     priceAndDueDateContainer: {
       flex: 0.5,
@@ -308,7 +314,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       color: 'white',
     },
     dateText: {
-      ...Fonts.sz8,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
     },

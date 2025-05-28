@@ -48,7 +48,7 @@ const BillCard = ({
 
       <View style={styles.billDetailsTextContainer}>
         <View style={{flex: 1}}>
-          <Text ellipsizeMode="tail" style={styles.billDetailsText}>
+          <Text numberOfLines={2} style={styles.billDetailsText}>
             {item?.notes}
           </Text>
         </View>
