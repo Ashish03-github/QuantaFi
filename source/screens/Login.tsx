@@ -266,7 +266,7 @@ const LoginScreen = () => {
           <Button 
             onPress={onAppleButtonPress}
             label="Sign in with Apple ID" 
-            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton,styles.smallButton]} 
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]} 
           />
         </View> 
         <SimpleButton

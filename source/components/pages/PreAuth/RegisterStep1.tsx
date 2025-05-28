@@ -19,6 +19,8 @@ import { useSignInWithGoogle } from '../../../hooks';
 import auth from '@react-native-firebase/auth';
 import { useDispatch } from 'react-redux';
 import { loginWithGoogle } from '../../../redux/reducers/login/index.action';
+import { isPlatformIos } from '../../../utils/helper';
+import appleAuth, { AppleRequestOperation, AppleRequestScope } from '@invertase/react-native-apple-authentication';
 
 interface RegisterStep1Props {
   handleRegister?: (event: GestureResponderEvent) => void;
@@ -81,6 +83,32 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       }
     }
   }
+
+  const onAppleButtonPress = async () => {
+      try {
+        const appleAuthRequestResponse = await appleAuth.performRequest({
+          requestedOperation: AppleRequestOperation.LOGIN, // instead of AppleAuthRequestOperation.LOGIN
+          requestedScopes: [AppleRequestScope.EMAIL, AppleRequestScope.FULL_NAME], // instead of AppleAuthRequestScope.EMAIL etc.
+        });
+  
+        const {
+          user,
+          email,
+          fullName,
+          identityToken,
+          authorizationCode,
+        } = appleAuthRequestResponse;
+  
+        if (identityToken) {
+          // Send token to your backend to create a session
+          console.log('Identity Token:', identityToken);
+        } else {
+          console.warn('No identity token returned');
+        }
+      } catch (error) {
+        console.error('Apple Sign-In error', error);
+      }
+  };
 
   return (
     <Animated.View style={styles.content} exiting={SlideOutLeft.duration(500)}>
@@ -149,12 +177,16 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       </View>
 
       <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
-        <Button
-          label="Sign in with Google"
-          onPress={signInWithGoogle}
-          style={[styles.smallButton, {marginRight: 10}]}
-        />
-        <Button label="Sign in with Apple ID" style={styles.smallButton} />
+          <Button
+            label="Sign in with Google"
+            onPress={signInWithGoogle}
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight: 10}]}
+          />
+          <Button 
+            onPress={onAppleButtonPress}
+            label="Sign in with Apple ID" 
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]} 
+          />
       </View>
       <SimpleButton
         label="Already have an account? Login Now"
