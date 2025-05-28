@@ -472,7 +472,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
       //backgroundColor:"red",
-      marginTop:scale(5),
+      marginTop: isPlatformIos()? scale(8) : scale(5),
       color: Colors.lightGrey,
     },
     infoTextStyle: {

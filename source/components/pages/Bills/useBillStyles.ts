@@ -150,7 +150,7 @@ const stylesFn = (
     billItemContainer: {
       width: '100%',
       marginTop: scale(10),
-      height: scale(125),
+      height: scale(115),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
       paddingHorizontal: scale(16),
