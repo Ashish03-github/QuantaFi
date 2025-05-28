@@ -156,7 +156,7 @@ const stylesFn = (
       ...Fonts.mediumFontSize,
       color: Colors.grey,
       ...Fonts.font800,
-      marginTop: scale(5),
+      marginTop: isPlatformIos()? scale(1) : scale(5),
       marginRight: scale(5),
     },
     percentageIcon: {
@@ -169,12 +169,12 @@ const stylesFn = (
     label: {
       ...Fonts.font600,
       ...Fonts.sz13,
-      marginBottom:isPlatformIos () ? 14 : 0
+      marginBottom: isPlatformIos () ? 8 : 0
     },
     textInput: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
-      marginTop: -5,
+      //marginTop: -5,
       paddingLeft: -10,
       width: showPercentageIcon ? 'auto' : '100%',
     },
