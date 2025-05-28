@@ -9,15 +9,15 @@ import {name as appName} from './app.json';
 import {store} from './source/redux/store';
 import {Provider} from 'react-redux';
 import messaging from '@react-native-firebase/messaging';
-import notifee, {EventType} from '@notifee/react-native';
+import notifee, {AndroidColor, EventType} from '@notifee/react-native';
 import { createNotificationChannel } from './source/utils/FCMService/NotificationUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
+import { Colors } from './source/theme';
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
+  await createNotificationChannel();
   if (remoteMessage.notification) {
-    await createNotificationChannel();
-
     await notifee.displayNotification({
       title: remoteMessage.data.title,
       body: remoteMessage.data.body,
@@ -25,6 +25,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         channelId: 'default',
         smallIcon: 'ic_launcher',
         sound: 'default',
+        color:"red",
         pressAction:{
           id:"default",
           launchActivity:'default'

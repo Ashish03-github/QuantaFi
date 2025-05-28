@@ -15,18 +15,23 @@ const NotificationScreen = () => {
   const { styles } = useNotificationStyle();
   const navigation = useNavigation();
   const { notifications, isNotificationsLoading, getNotifications } = useGetNotifications();
-  // console.log("Notifications =>",notifications);
+  //console.log("Notifications =>",notifications);
+  const [selectedNotification,setSelectedNotification] = React.useState<string>('')
   
-  useEffect(() => {
+  React.useEffect(() => {
     getNotifications();
   }, [navigation]);
   
-
   const renderNotificationGroup = useCallback(({ item }:{item:NotificationGroup}) => (
     <TouchableOpacity style={{ marginTop: scale(10) }}>
       <Text style={styles.cardDateText}>{item.date}</Text>
       {item.notifications.map((notification) => (
-        <NotificationCard key={notification._id} data={notification} />
+        <NotificationCard 
+          data={notification} 
+          key={notification._id} 
+          selectedNotification={selectedNotification} 
+          setSelectedNotification={setSelectedNotification} 
+        />
       ))}
     </TouchableOpacity>
   ), [styles]);
@@ -49,7 +54,7 @@ const NotificationScreen = () => {
 
   return (
     <Content headerText="Notifications">
-      <View style={{ height: SCREEN_HEIGHT - 194 }}>
+      <View style={{ height: SCREEN_HEIGHT - scale(195) }}>
         <FlatList
           data={notifications}
           keyExtractor={(_, index) => index.toString()}

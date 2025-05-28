@@ -27,11 +27,40 @@ const styleFn = (
     color:Colors.white,
   },
   cardContainer:{
-    ...Layout.row,
+    //...Layout.row,
     height:scale(75),
     marginTop:scale(10),
     borderRadius:scale(20),
     backgroundColor:Colors.backgroundColor2
+  },
+  bigCardContainer:{
+    //...Layout.row,
+    height:scale(140),
+    marginTop:scale(10),
+    borderRadius:scale(20),
+    backgroundColor:Colors.backgroundColor2
+  },
+  notificationContainer:{
+    ...Layout.row,
+    ...Layout.alignItemsCenter
+  },
+  notificationButtonContainer:{
+    flex:0.35,
+    ...Layout.row,
+    paddingHorizontal:16,
+    ...Layout.alignItemsCenter,
+    ...Layout.justifyContentEnd,
+  },
+  notificationButton:{
+    backgroundColor:Colors.primaryColor,
+    paddingVertical:7,
+    paddingHorizontal:16,
+    marginLeft:10
+  },
+  closeNotificationButton:{
+    backgroundColor:Colors.lightRed,
+    paddingVertical:6,
+    paddingHorizontal:16,
   },
   cardIconContainer:{
     flex:0.2,

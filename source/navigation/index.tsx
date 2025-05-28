@@ -184,7 +184,7 @@ export default function App() {
   // }, []);
 
   React.useEffect(() => {
-    console.log('isNotify', isNotify);
+    //console.log('isNotify', isNotify);
     console.log('notifyData', notifyData);
   }, [isNotify, notifyData]);
 
@@ -260,6 +260,8 @@ export default function App() {
     // console.log("Updated Data =>", formData);
     await updateDeviceToken(formData);
 
+    await createNotificationChannel();
+
     messaging()
       .subscribeToTopic('push-notification')
       .then(() => console.log('Subscribed to topic:', 'QuantaFI Notification'))
@@ -301,6 +303,7 @@ export default function App() {
           android: {
             channelId: 'default',
             smallIcon: 'ic_launcher',
+            color:"red",
             pressAction:{
               id:"default",
               launchActivity:'default'
