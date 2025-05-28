@@ -214,29 +214,29 @@ export default function App() {
     })();
   }, [loginReducer]);
 
-  React.useEffect(() => {
-      const checkInitialNotification = async () => {
-        const initialNotification = await messaging().getInitialNotification();
-        console.log("getInitialNotification =>",initialNotification);
+  // React.useEffect(() => {
+  //     const checkInitialNotification = async () => {
+  //       const initialNotification = await messaging().getInitialNotification();
+  //       console.log("getInitialNotification =>",initialNotification);
         
-        if (initialNotification && initialNotification.notification) {
-          const notificationData = {
-            title: initialNotification.notification.title,
-            body: initialNotification.notification.body,
-            android: {
-              channelId: 'default',
-              smallIcon: 'ic_launcher',
-            },
-          };
-          notifee.displayNotification(notificationData)
-          setNotifyData(notificationData);
-          setIsNotify(true);
-          setNavigateTo("Notifications");
-        }
-      };
+  //       if (initialNotification && initialNotification.notification) {
+  //         const notificationData = {
+  //           title: initialNotification.notification.title,
+  //           body: initialNotification.notification.body,
+  //           android: {
+  //             channelId: 'default',
+  //             smallIcon: 'ic_launcher',
+  //           },
+  //         };
+  //         notifee.displayNotification(notificationData)
+  //         setNotifyData(notificationData);
+  //         setIsNotify(true);
+  //         setNavigateTo("Notifications");
+  //       }
+  //     };
 
-      checkInitialNotification();
-  }, []);
+  //     checkInitialNotification();
+  // }, []);
 
   async function onNotification() {
     // Request permissions (required for iOS)
@@ -247,7 +247,7 @@ export default function App() {
     }
 
     let tokenData = await registerFCMToken();
-    // console.log("FCM Token =>",tokenData)
+    console.log("FCM Token =>",tokenData)
     
     const deviceId = await getUniqueId();
     const formData = {
@@ -268,8 +268,8 @@ export default function App() {
       });
 
     messaging().onMessage(remoteMessage => {
+      console.log("onMessage",remoteMessage.notification)
       if (remoteMessage.notification) {
-        console.log("onMessage",remoteMessage.notification)
         const notificationData = {
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
@@ -293,8 +293,8 @@ export default function App() {
 
 
     messaging().onNotificationOpenedApp(remoteMessage => {
+      console.log("onNotificationOpenedApp =>",remoteMessage.notification)
       if (remoteMessage.notification) {
-        console.log("onNotificationOpenedApp =>",remoteMessage.notification)
         const notificationData = {
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
