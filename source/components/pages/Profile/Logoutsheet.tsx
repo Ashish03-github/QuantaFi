@@ -9,6 +9,7 @@ import {scale} from '../../../theme/scale';
 import {btnOpacity} from '../../../theme/variables';
 import {logoutUser} from '../../../redux/reducers/login/index.action';
 import {resetLoggedInData} from '../../../redux/reducers/user';
+import { signOut } from '../../../utils/helper';
 
 interface ILogoutsheet {
   setState: any;
@@ -27,7 +28,8 @@ const Logoutsheet = ({
   const {styles} = useProfileStyle();
   const dispatch = useDispatch();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await signOut()
     dispatch(logoutUser());
     dispatch(resetLoggedInData());
     setCurrentBottomSheet('');

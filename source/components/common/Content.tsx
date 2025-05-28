@@ -7,7 +7,7 @@ import {
   useRoute,
 } from '@react-navigation/native';
 
-import {useKeyboard, useTheme} from '../../hooks';
+import {useGetProfileInfo, useKeyboard, useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Header from './Header';
 import BottomTab from './BottomTab';
@@ -61,9 +61,13 @@ const Content: FC<ContentProps> = props => {
 
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
+  const { profileInfo, isProfileLoading } = useGetProfileInfo()
+  console.log("PROFILE INFO ==>",profileInfo)
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   //console.log("Login Reducer =>",loginReducer)
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+  //console.log("LOGGED IN USER =>",loggedInUser);
+  
   // const loggedInUser = {
   //   loading:false,
   //   error:'',
@@ -143,11 +147,11 @@ const Content: FC<ContentProps> = props => {
         <BottomSheet open height={340} title="Verfiy your email">
           <VerifyEmail />
         </BottomSheet>
-      ) : !loggedInUser.loading &&
+      ) : !isProfileLoading &&
         !(
-          loggedInUser.user?.userProfile.firstName ||
-          loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
+          profileInfo?.firstName ||
+          profileInfo?.lastName ||
+          profileInfo?.phoneNumber
         ) ? (
         <BottomSheet open={true} height={480} title="Save your profile details">
           <SavePersonalInfo />

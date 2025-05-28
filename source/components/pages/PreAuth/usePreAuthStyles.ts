@@ -62,8 +62,13 @@ const stylesFn = (
       marginHorizontal: 10,
     },
     smallButton: {
-      //paddingVertical: 5,
-      //paddingHorizontal: 11,
+      paddingVertical: 5,
+      paddingHorizontal: 11,
+      // width:scale(SCREEN_WIDTH*0.35),
+      // height:scale(30),
+      // borderRadius:scale(20)
+    },
+    smallButtonIos:{
       width:scale(SCREEN_WIDTH*0.35),
       height:scale(30),
       borderRadius:scale(20)

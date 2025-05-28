@@ -1,4 +1,6 @@
 import { Platform } from "react-native";
+import auth from '@react-native-firebase/auth';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 export const getPastYearMonthRange = () => {
     const monthNames = [
@@ -34,4 +36,17 @@ export const getPastYearMonthRange = () => {
 
 export const isPlatformIos = () =>{
   return Platform.OS === "ios" ? true : false
+}
+
+export async function signOut() {
+  try {
+    // Sign out from Firebase
+    await auth().signOut();
+    
+    // Sign out from Google to clear cached account
+    await GoogleSignin.revokeAccess(); // Optional: revokes token
+    await GoogleSignin.signOut(); // Clears cached account
+  } catch (error) {
+    console.error('Error signing out:', error);
+  }
 }

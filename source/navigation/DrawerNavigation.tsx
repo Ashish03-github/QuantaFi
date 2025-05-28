@@ -20,6 +20,7 @@ import {
   loggedInUserSliceValue,
   resetLoggedInData,
 } from '../redux/reducers/user';
+import { signOut } from '../utils/helper';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
@@ -163,7 +164,8 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
               </Text>
             </>
           )}
-          onPress={() => [
+          onPress={async () => [
+            await signOut(),
             dispatch(logoutUser()),
             dispatch(resetLoggedInData()),
           ]}

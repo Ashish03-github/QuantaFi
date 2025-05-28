@@ -31,6 +31,7 @@ import appleAuth, {
   AppleRequestOptions,
   AppleRequestOperation,
 } from '@invertase/react-native-apple-authentication';
+import { isPlatformIos } from '../utils/helper';
 
 const isAppleSignInAvailable = appleAuth.isSupported;
 
@@ -260,12 +261,12 @@ const LoginScreen = () => {
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}
-            style={[styles.smallButton, {marginRight: 10}]}
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight: 10}]}
           />
           <Button 
             onPress={onAppleButtonPress}
             label="Sign in with Apple ID" 
-            style={styles.smallButton} 
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton,styles.smallButton]} 
           />
         </View> 
         <SimpleButton
