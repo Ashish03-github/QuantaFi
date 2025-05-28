@@ -215,7 +215,7 @@ const ExpensesScreen = () => {
     let returnValue = {
       text:'',
       content:<></>,
-      contentHeight:500,
+      contentHeight:560,
       handleClose: () => setCurrentBottomSheet('')
     }
 

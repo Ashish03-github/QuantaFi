@@ -2,6 +2,8 @@
   "extends": "@react-native/typescript-config/tsconfig.json",
   "compilerOptions": {
     "jsx": "react-native",
-    "types": ["./declarations.d.ts"]
+    "types": ["./declarations.d.ts"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
   },
 }

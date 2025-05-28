@@ -41,14 +41,14 @@ const stylesFn = (
       color: Colors.black,
     },
     tabContainer: {
-      ...Layout.fullWidth,
       ...Layout.row,
-      height: scale(53),
-      backgroundColor: Colors.black,
-      marginTop: scale(16),
-      borderRadius: scale(20),
-      ...Layout.justifyContentAround,
+      ...Layout.fullWidth,
       ...Layout.alignItemsCenter,
+      height: scale(53),
+      marginTop: scale(16),
+      borderRadius: scale(30),
+      backgroundColor: Colors.black,
+      ...Layout.justifyContentAround,
     },
     tabContainerSkeleton: {
       ...Layout.fullWidth,
@@ -65,7 +65,7 @@ const stylesFn = (
     },
     button: {
       // marginHorizontal:0,
-      paddingVertical: scale(6),
+      paddingVertical: scale(7),
       borderWidth: 1,
     },
     remainingDebtAndInterestContainer: {

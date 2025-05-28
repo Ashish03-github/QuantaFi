@@ -174,7 +174,7 @@ const stylesFn = (
     textInput: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
-      //marginTop: -5,
+      marginTop: isPlatformIos() ? 0 : -5,
       paddingLeft: -10,
       width: showPercentageIcon ? 'auto' : '100%',
     },

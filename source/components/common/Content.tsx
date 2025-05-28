@@ -62,7 +62,7 @@ const Content: FC<ContentProps> = props => {
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
   const { profileInfo, isProfileLoading } = useGetProfileInfo()
-  console.log("PROFILE INFO ==>",profileInfo)
+  //console.log("PROFILE INFO ==>",profileInfo)
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   //console.log("Login Reducer =>",loginReducer)
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);

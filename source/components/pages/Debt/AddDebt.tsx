@@ -140,7 +140,7 @@ const AddDebt = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: isPlatformIos()? 560 : 500,
+      contentHeight: 560,
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -166,7 +166,7 @@ const AddDebt = () => {
             }}
           />
         );
-        returnValue.contentHeight = 500;
+        //returnValue.contentHeight = 500;
         break;
       default:
         returnValue.text = '';
@@ -369,7 +369,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
       color: Colors.lightGrey,
-      marginTop:isPlatformIos()? scale(7) : 0,
+      marginTop:scale(5),
     },
     infoTextStyle: {
       alignSelf: 'flex-end',

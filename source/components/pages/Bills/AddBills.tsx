@@ -209,7 +209,7 @@ const AddBills = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: isPlatformIos()? 560 : 550,
+      contentHeight: 560,
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -471,7 +471,8 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     placeholderTextStyle: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
-      marginTop:isPlatformIos()? scale(7) : 0,
+      //backgroundColor:"red",
+      marginTop:scale(5),
       color: Colors.lightGrey,
     },
     infoTextStyle: {

@@ -37,8 +37,8 @@ const ProfileCombinedSheet = ({
         ),
         contentHeight:
           state.fname.error || state.lname.error || state.phone.error
-            ? 550
-            : 450,
+            ? 560
+            : 460,
       };
     case 'delete':
       return {

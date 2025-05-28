@@ -109,6 +109,7 @@ const DebtManagement = () => {
   ).map(type => ({
     label: type === 'snowballMethod' ? 'Snowball Method' : 'Avalanche Method',
     withGradient: false,
+    containerStyle:{width:"46%"},
     style: [
       styles.button,
       {
@@ -140,7 +141,7 @@ const DebtManagement = () => {
     return {
       text,
       content: emptyContent,
-      contentHeight: 500,
+      contentHeight: 560,
       handleClose: () => setCurrentBottomSheet(''),
     };
   };
