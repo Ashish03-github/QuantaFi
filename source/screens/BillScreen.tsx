@@ -24,6 +24,7 @@ import {
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import { scale } from '../theme/scale';
+import { isPlatformIos } from '../utils/helper';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -209,7 +210,7 @@ const BillScreen = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 500,
+      contentHeight: 560,
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -302,7 +303,6 @@ const BillScreen = () => {
 
         {/* tabs */}
         <View style={styles.tabContainer}>
-          <Text>{' '}</Text>
           {buttons.map(button => (
             <Button key={button.label} {...button} />
           ))}

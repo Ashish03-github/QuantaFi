@@ -20,6 +20,7 @@ import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
 import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
 import {formatCurrency} from '../../../utils/formattedText';
+import { isPlatformIos } from '../../../utils/helper';
 
 type DebtFormState = {
   name: { value: string; error: string };
@@ -139,7 +140,7 @@ const AddDebt = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 500,
+      contentHeight: isPlatformIos()? 560 : 500,
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -368,6 +369,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
       color: Colors.lightGrey,
+      marginTop:isPlatformIos()? scale(7) : 0,
     },
     infoTextStyle: {
       alignSelf: 'flex-end',

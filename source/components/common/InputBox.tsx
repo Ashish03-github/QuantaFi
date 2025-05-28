@@ -47,7 +47,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
 
   return (
     <View style={[props.containerStyle]}>
-      <View style={[styles.container, props.subContainerStyle, isPlatformIos()  && { height:SCREEN_HEIGHT * 0.08}]}>
+      <View style={[styles.container, props.subContainerStyle]}>
         <View
           style={{
             width: editable

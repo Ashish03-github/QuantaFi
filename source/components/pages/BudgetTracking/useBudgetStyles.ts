@@ -3,6 +3,7 @@ import React from 'react';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
 import { scale } from '../../../theme/scale';
+import { isPlatformIos } from '../../../utils/helper';
 
 const useBudgetStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -63,8 +64,8 @@ const stylesFn = (
     budgetItemLine: {
       ...Layout.fill,
       borderBottomWidth: 1,
-      borderBottomColor: Colors.lightGrey,
-      borderStyle: 'dashed',
+      borderBottomColor: Colors.grey,
+      borderStyle: isPlatformIos()? 'solid' : 'dashed',
       borderRadius: 20,
       marginHorizontal: 10,
     },

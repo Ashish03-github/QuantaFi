@@ -29,6 +29,7 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
+import { isPlatformIos } from '../../../utils/helper';
 
 export type BillCategories = {
   label: string;
@@ -208,7 +209,7 @@ const AddBills = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 500,
+      contentHeight: isPlatformIos()? 560 : 550,
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -234,7 +235,7 @@ const AddBills = () => {
             }}
           />
         );
-        returnValue.contentHeight = 500;
+        //returnValue.contentHeight = 500;
         break;
       default:
         returnValue.text = '';
@@ -399,7 +400,7 @@ const AddBills = () => {
             }))
           }
           placeholder={config.notePlaceholder}
-          containerStyle={styles.containerStyle}
+          containerStyle={styles.noteContainerStyle}
           subContainerStyle={styles.noteSubContainerStyle}
           icon={<Note />}
         />
@@ -470,6 +471,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     placeholderTextStyle: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
+      marginTop:isPlatformIos()? scale(7) : 0,
       color: Colors.lightGrey,
     },
     infoTextStyle: {

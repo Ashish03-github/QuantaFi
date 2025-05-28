@@ -295,7 +295,7 @@ const BudgetTrackingScreen = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 500,
+      contentHeight: 560,
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -357,7 +357,7 @@ const BudgetTrackingScreen = () => {
             }}
           />
         );
-        returnValue.contentHeight = 500;
+        //returnValue.contentHeight = 500;
         break;
       
       case 'delete' :

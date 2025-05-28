@@ -12,6 +12,8 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { scale } from '../../theme/scale';
+import { isPlatformIos } from '../../utils/helper';
 
 type DropdownProps = PropsWithChildren<{
   data: any[];
@@ -144,6 +146,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                   width: '20%',
                   justifyContent: 'center',
                   alignItems: 'center',
+                  //:"red"
                 }}>
                 {props.renderCustomRightIcon}
               </View>
@@ -189,7 +192,7 @@ const stylesFn = (
     },
     dropdown: {},
     dropdownStyle: {
-      marginTop: 10,
+      marginTop: 30,
       borderRadius: 20,
       borderWidth: 0,
       overflow: 'hidden',
