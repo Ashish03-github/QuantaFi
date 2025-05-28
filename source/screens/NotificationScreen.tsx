@@ -57,9 +57,9 @@ const NotificationScreen = () => {
       <View style={{ height: SCREEN_HEIGHT - scale(195) }}>
         <FlatList
           data={notifications}
-          keyExtractor={(_, index) => index.toString()}
           showsVerticalScrollIndicator={false}
           renderItem={renderNotificationGroup}
+          keyExtractor={(_, index) => index.toString()}
         />
       </View>
     </Content>

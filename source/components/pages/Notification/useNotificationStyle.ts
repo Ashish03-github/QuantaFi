@@ -53,7 +53,7 @@ const styleFn = (
   },
   notificationButton:{
     backgroundColor:Colors.primaryColor,
-    paddingVertical:7,
+    paddingVertical:6,
     paddingHorizontal:16,
     marginLeft:10
   },
