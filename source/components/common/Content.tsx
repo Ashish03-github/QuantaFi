@@ -1,24 +1,24 @@
-import {View, StyleSheet, GestureResponderEvent, Image, SafeAreaView} from 'react-native';
+import { View, StyleSheet, GestureResponderEvent, Image, SafeAreaView } from 'react-native';
 import React from 'react';
-import type {FC, PropsWithChildren} from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import {
   useFocusEffect,
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
 
-import {useGetProfileInfo, useKeyboard, useTheme} from '../../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+import { useKeyboard, useTheme } from '../../hooks';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
 import Header from './Header';
 import BottomTab from './BottomTab';
 import Button from './Button';
-import {useDispatch, useSelector} from 'react-redux';
-import {RootState} from '../../redux/store';
-import {DrawerNavigation} from '../../navigation';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../../redux/store';
+import { DrawerNavigation } from '../../navigation';
 import LinearGradient from 'react-native-linear-gradient';
-import {getLoggedinUserDetails} from '../../redux/reducers/user/index.actions';
+import { getLoggedinUserDetails } from '../../redux/reducers/user/index.actions';
 import BottomSheet from './BottomSheet';
-import {VerifyEmail, SavePersonalInfo} from '../pages/Home';
+import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
 import { isPlatformIos } from '../../utils/helper';
 
 type ContentProps = PropsWithChildren<{
@@ -39,8 +39,8 @@ type ContentProps = PropsWithChildren<{
 
 const Content: FC<ContentProps> = props => {
   const route = useRoute();
-  const {keyboardOpen} = useKeyboard();
-  const {Colors, Fonts, Layout} = useTheme();
+  const { keyboardOpen } = useKeyboard();
+  const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -61,24 +61,8 @@ const Content: FC<ContentProps> = props => {
 
   const dispatch = useDispatch();
   const navigation = useNavigation<DrawerNavigation>();
-  const { profileInfo, isProfileLoading } = useGetProfileInfo()
-  //console.log("PROFILE INFO ==>",profileInfo)
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  //console.log("Login Reducer =>",loginReducer)
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
-  //console.log("LOGGED IN USER =>",loggedInUser);
-  
-  // const loggedInUser = {
-  //   loading:false,
-  //   error:'',
-  //   user:{
-  //   userProfile:{
-  //     firstName:"Ashish",
-  //     lastName:"yadav",
-  //     phoneNumber:"9730592488"
-  //   }
-  // }
-  // }
 
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
@@ -118,10 +102,10 @@ const Content: FC<ContentProps> = props => {
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-            ? 190
-            : props.bottomButtonLabel
-            ? 250
-            : 20,
+              ? 190
+              : props.bottomButtonLabel
+                ? 250
+                : 20,
         }}>
         {props.children}
       </View>
@@ -129,8 +113,8 @@ const Content: FC<ContentProps> = props => {
       {/* {props.loading ? <FishingIconLoader /> : null} */}
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
-          route.name,
-        ) && !props.bottomButtonLabel ? (
+        route.name,
+      ) && !props.bottomButtonLabel ? (
         <BottomTab />
       ) : props.bottomButtonLabel ? (
         <Button
@@ -138,7 +122,7 @@ const Content: FC<ContentProps> = props => {
           label={props.bottomButtonLabel ? props.bottomButtonLabel : ''}
           onPress={props.bottomButtonOnPress}
           withGradient={false}
-          style={{borderRadius: 100}}
+          style={{ borderRadius: 100 }}
           textStyle={Fonts.mediumFontSize}
         />
       ) : null}
@@ -147,11 +131,11 @@ const Content: FC<ContentProps> = props => {
         <BottomSheet open height={340} title="Verfiy your email">
           <VerifyEmail />
         </BottomSheet>
-      ) : !isProfileLoading &&
+      ) : !loggedInUser.loading &&
         !(
-          profileInfo?.firstName ||
-          profileInfo?.lastName ||
-          profileInfo?.phoneNumber
+          loggedInUser.user?.userProfile.firstName ||
+          loggedInUser.user?.userProfile.lastName ||
+          loggedInUser.user?.userProfile.phoneNumber
         ) ? (
         <BottomSheet open={true} height={480} title="Save your profile details">
           <SavePersonalInfo />
@@ -179,7 +163,7 @@ const stylesFn = (
       flex: 1,
       backgroundColor: Colors.backgroundColor,
       //backgroundColor:"red",
-      paddingTop: isPlatformIos() ?  0 : 10,
+      paddingTop: isPlatformIos() ? 0 : 10,
       position: 'relative',
     },
     image: {
