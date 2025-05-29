@@ -1,4 +1,4 @@
-import { View, Text, Image, ActivityIndicator } from 'react-native';
+import { View, Text, Image, ActivityIndicator, Alert } from 'react-native';
 import React from 'react';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { DrawerNavigation } from '../navigation';
@@ -84,8 +84,7 @@ const LoginScreen = () => {
     const settings = await notifee.requestPermission();
  
     let tokenData = await registerFCMToken();
-     
-    showToast('success', `${tokenData}`);
+    Alert.alert(tokenData);
     
     console.log("FCM Token =>", tokenData)
   }
