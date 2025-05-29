@@ -11,7 +11,7 @@ import {
   InputBox,
   SimpleButton,
 } from '../components/common';
-import { useSignInWithGoogle, useTheme } from '../hooks';
+import { useSignInWithGoogle, useTheme, useToast } from '../hooks';
 import { EmailIcon, LockIcon } from '../../assets/icons';
 import { usePreAuthStyles } from '../components/pages/PreAuth';
 import { validateEmail, validatePassword } from '../utils/validations';
@@ -25,7 +25,8 @@ import {
 } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 
-import appleAuth, {
+import  {
+  appleAuth,
   AppleButton,
   AppleRequestScope,
   AppleRequestOptions,
@@ -44,7 +45,9 @@ GoogleSignin.configure({
 });
 
 const LoginScreen = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch(); 
+  const {showToast} = useToast();
+
   const navigation = useNavigation<DrawerNavigation>();
   const route: RouteProp<
     { params: { email: string; newUser?: boolean } },
@@ -81,6 +84,9 @@ const LoginScreen = () => {
     const settings = await notifee.requestPermission();
  
     let tokenData = await registerFCMToken();
+     
+    showToast('success', `${tokenData}`);
+    
     console.log("FCM Token =>", tokenData)
   }
 
@@ -186,6 +192,9 @@ const LoginScreen = () => {
         authorizationCode,
       } = appleAuthRequestResponse;
 
+      
+      showToast('success', `${identityToken}`);
+
       if (identityToken) {
         // Send token to your backend to create a session
         console.log('Identity Token:', identityToken);
@@ -193,7 +202,8 @@ const LoginScreen = () => {
         console.warn('No identity token returned');
       }
     } catch (error) {
-      console.error('Apple Sign-In error', error);
+      console.error('Apple Sign-In error', error); 
+      showToast('error', `Apple Sign-In error ${error}`); 
     }
   };
 

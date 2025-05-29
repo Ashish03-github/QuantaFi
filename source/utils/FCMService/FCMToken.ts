@@ -15,7 +15,7 @@ export async function registerFCMToken() {
 
     // Get the token
     const token = await messaging().getToken();
-
+        
     await messaging()
       .subscribeToTopic("QuantaFIGrp")
       .then(() => {
