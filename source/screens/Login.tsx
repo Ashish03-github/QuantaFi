@@ -1,23 +1,23 @@
-import {View, Text, Image, ActivityIndicator} from 'react-native';
+import { View, Text, Image, ActivityIndicator, Alert } from 'react-native';
 import React from 'react';
-import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
-import {useDispatch, useSelector} from 'react-redux';
-import {RootState} from '../redux/store';
-import {loginUser, loginWithGoogle} from '../redux/reducers/login/index.action';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { DrawerNavigation } from '../navigation';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../redux/store';
+import { loginUser, loginWithGoogle } from '../redux/reducers/login/index.action';
 import {
   Button,
   ContentLogin,
   InputBox,
   SimpleButton,
 } from '../components/common';
-import {useSignInWithGoogle, useTheme} from '../hooks';
-import {EmailIcon, LockIcon} from '../../assets/icons';
-import {usePreAuthStyles} from '../components/pages/PreAuth';
-import {validateEmail, validatePassword} from '../utils/validations';
+import { useSignInWithGoogle, useTheme, useToast } from '../hooks';
+import { EmailIcon, LockIcon } from '../../assets/icons';
+import { usePreAuthStyles } from '../components/pages/PreAuth';
+import { validateEmail, validatePassword } from '../utils/validations';
 
 import {
- GoogleSignin,
+  GoogleSignin,
   GoogleSigninButton,
   isErrorWithCode,
   isSuccessResponse,
@@ -25,50 +25,69 @@ import {
 } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 
-import appleAuth, {
+import  {
+  appleAuth,
   AppleButton,
   AppleRequestScope,
   AppleRequestOptions,
   AppleRequestOperation,
 } from '@invertase/react-native-apple-authentication';
 import { isPlatformIos } from '../utils/helper';
+import { registerFCMToken } from '../utils/FCMService/FCMToken';
+import notifee from '@notifee/react-native';
 
 const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
-  webClientId:"739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
-  iosClientId:"739922298425-l0okil2grdcjp7fa4elockg43kkabgkp.apps.googleusercontent.com",
-  forceCodeForRefreshToken:true
+  webClientId: "739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
+  iosClientId: "739922298425-l0okil2grdcjp7fa4elockg43kkabgkp.apps.googleusercontent.com",
+  forceCodeForRefreshToken: true
 });
 
 const LoginScreen = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch(); 
+  const {showToast} = useToast();
+
   const navigation = useNavigation<DrawerNavigation>();
   const route: RouteProp<
-    {params: {email: string; newUser?: boolean}},
+    { params: { email: string; newUser?: boolean } },
     'params'
   > = useRoute();
   const { storeSignInWithGoogleResponse } = useSignInWithGoogle()
 
   const [state, setState] = React.useState({
-     email: {value: '', error: ''},
-     password: {value: '', error: ''},
+    email: { value: '', error: '' },
+    password: { value: '', error: '' },
     //email: {value: 'ashishyadav1261@gmail.com', error: ''},
     //password: {value: 'Test@1234', error: ''},
   });
 
-  const {styles} = usePreAuthStyles();
-  const {Colors, Layout} = useTheme();
+  const { styles } = usePreAuthStyles();
+  const { Colors, Layout } = useTheme();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
 
   React.useEffect(() => {
     if (route && route.params && route.params.email)
       setState(prevVal => ({
         ...prevVal,
-        email: {value: route.params.email, error: ''},
+        email: { value: route.params.email, error: '' },
       }));
   }, [route]);
 
+  React.useEffect(() => {(async function () {
+      await onNotification();
+    })();
+  }, []);
+
+  async function onNotification() {
+    // Request permissions (required for iOS)
+    const settings = await notifee.requestPermission();
+ 
+    let tokenData = await registerFCMToken();
+    Alert.alert(tokenData);
+    
+    console.log("FCM Token =>", tokenData)
+  }
 
   React.useEffect(() => {
     if (
@@ -108,7 +127,7 @@ const LoginScreen = () => {
       // navigation.navigate('Welcome');
       dispatch(
         loginUser(
-          {email: state.email.value, password: state.password.value},
+          { email: state.email.value, password: state.password.value },
           false,
         ),
       );
@@ -121,15 +140,15 @@ const LoginScreen = () => {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
       if (isSuccessResponse(response)) {
-          // setState({userInfo: response.data.idToken});
+        // setState({userInfo: response.data.idToken});
         const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
         // Sign in with the credential
         const userCredential = await auth().signInWithCredential(googleCredential);
         console.log('Firebase user info:', userCredential.user);
         // Store Firebase user or token if needed
         //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
-        if(userCredential?.user?.uid){
-          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken() }, false));
+        if (userCredential?.user?.uid) {
+          dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken() }, false));
         }
       } else {
         // sign in was cancelled by user
@@ -143,7 +162,7 @@ const LoginScreen = () => {
             // operation (eg. sign in) already in progress
             break;
           case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-          console.log('============Error2=========');
+            console.log('============Error2=========');
             // Android only, play services not available or outdated
             break;
           default:
@@ -172,6 +191,9 @@ const LoginScreen = () => {
         authorizationCode,
       } = appleAuthRequestResponse;
 
+      
+      showToast('success', `${identityToken}`);
+
       if (identityToken) {
         // Send token to your backend to create a session
         console.log('Identity Token:', identityToken);
@@ -179,10 +201,11 @@ const LoginScreen = () => {
         console.warn('No identity token returned');
       }
     } catch (error) {
-      console.error('Apple Sign-In error', error);
+      console.error('Apple Sign-In error', error); 
+      showToast('error', `Apple Sign-In error ${error}`); 
     }
   };
-  
+
   return (
     <ContentLogin>
       <View style={styles.content}>
@@ -201,10 +224,10 @@ const LoginScreen = () => {
           onChangeText={value =>
             setState(prevVal => ({
               ...prevVal,
-              email: {value, error: ''},
+              email: { value, error: '' },
             }))
           }
-          containerStyle={{marginTop: 20, marginBottom: 15}}
+          containerStyle={{ marginTop: 20, marginBottom: 15 }}
         />
         <InputBox
           label="Password"
@@ -222,7 +245,7 @@ const LoginScreen = () => {
           onChangeText={value =>
             setState(prevVal => ({
               ...prevVal,
-              password: {value, error: ''},
+              password: { value, error: '' },
             }))
           }
         />
@@ -231,7 +254,7 @@ const LoginScreen = () => {
             Layout.row,
             Layout.alignItemsCenter,
             Layout.justifyContentBetween,
-            {marginTop: 20},
+            { marginTop: 20 },
           ]}>
           <Button
             icon={
@@ -257,18 +280,18 @@ const LoginScreen = () => {
         </View>
 
         <View
-          style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+          style={[styles.lineContent, Layout.flexWrap, { marginVertical: 5 }]}>
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}
-            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight: 10}]}
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, { marginRight: 10 }]}
           />
-          <Button 
+          <Button
             onPress={onAppleButtonPress}
-            label="Sign in with Apple ID" 
-            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]} 
+            label="Sign in with Apple ID"
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]}
           />
-        </View> 
+        </View>
         <SimpleButton
           label="Don’t have an account? Register Now"
           style={styles.bottomBtn}
