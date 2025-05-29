@@ -109,7 +109,7 @@ const DebtManagement = () => {
   ).map(type => ({
     label: type === 'snowballMethod' ? 'Snowball Method' : 'Avalanche Method',
     withGradient: false,
-    containerStyle:{width:"46%"},
+    //containerStyle:{width:"46%"},
     style: [
       styles.button,
       {
