@@ -24,6 +24,7 @@ import {
   PaymentSchedule,
 } from '../components/pages/Debt';
 import DebtChart from '../components/pages/Debt/DebtChart';
+import { isPlatformIos } from '../utils/helper';
 
 export interface IfilterState {
   startDate: string;
@@ -109,7 +110,7 @@ const DebtManagement = () => {
   ).map(type => ({
     label: type === 'snowballMethod' ? 'Snowball Method' : 'Avalanche Method',
     withGradient: false,
-    //containerStyle:{width:"46%"},
+    containerStyle:[ isPlatformIos()? {} : { width:"46%" }],
     style: [
       styles.button,
       {
