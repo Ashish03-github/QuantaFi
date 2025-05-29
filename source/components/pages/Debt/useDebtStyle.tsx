@@ -65,7 +65,8 @@ const stylesFn = (
     },
     button: {
       // marginHorizontal:0,
-      paddingVertical: scale(7),
+      paddingHorizontal:scale(25),
+      paddingVertical: scale(8),
       borderWidth: 1,
     },
     remainingDebtAndInterestContainer: {
