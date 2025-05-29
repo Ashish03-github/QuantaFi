@@ -76,6 +76,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
             <TextInput
               {...props}
               editable={editable}
+              autoCapitalize='none'
               secureTextEntry={showPassword}
               style={[styles.textInput, props.style, {color: whiteColor}]}
               placeholderTextColor={Colors.lightGrey}

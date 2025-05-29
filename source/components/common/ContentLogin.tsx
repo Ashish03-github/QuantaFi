@@ -8,6 +8,7 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
 import {useTheme} from '../../hooks';
 import {ThemeLayout} from '../../theme/theme.type';
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"
 
 type ContentLoginProps = PropsWithChildren<{}>;
 
@@ -43,8 +44,11 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
       <LinearGradient
         colors={Colors.preAuthGradient}
         style={[styles.loginContainer]}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
+        <KeyboardAwareScrollView
+          extraScrollHeight={20}
+          enableOnAndroid={true}
+          enableAutomaticScroll={true}
+          extraHeight={Platform.OS === 'ios' ? 100 : 0}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             ...Layout.fill,
@@ -52,7 +56,7 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
             ...Layout.justifyContentEnd,
           }}>
           {props.children}
-        </ScrollView>
+        </KeyboardAwareScrollView>
       </LinearGradient>
     </ImageBackground>
   );

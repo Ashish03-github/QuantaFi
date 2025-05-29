@@ -40,13 +40,32 @@ export const isPlatformIos = () =>{
 
 export async function signOut() {
   try {
-    // Sign out from Firebase
+    // Firebase sign-out
     await auth().signOut();
-    
-    // Sign out from Google to clear cached account
-    await GoogleSignin.revokeAccess(); // Optional: revokes token
-    await GoogleSignin.signOut(); // Clears cached account
+    //console.log('Firebase sign-out successful');
+
+    // Check if user is signed in with Google
+    const isSignedIn = GoogleSignin.hasPreviousSignIn();
+    if (isSignedIn) {
+      try {
+        // Optional: revoke token
+        await GoogleSignin.revokeAccess();
+        //console.log('Google access revoked');
+      } catch (revokeError) {
+        console.warn('Google revokeAccess error:', revokeError); // Non-blocking
+      }
+
+      try {
+        // Clear cached Google account
+        await GoogleSignin.signOut();
+        //console.log('Google sign-out successful');
+      } catch (signOutError) {
+        console.error('Google signOut error:', signOutError);
+        throw signOutError; // propagate to outer catch if needed
+      }
+    }
   } catch (error) {
-    console.error('Error signing out:', error);
+    console.error('Error during full sign-out:', error);
+    throw error; // So the UI (Drawer) can react accordingly
   }
 }

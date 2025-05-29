@@ -22,8 +22,8 @@ require Pod::Executable.execute_command('node', ['-p',
     use_frameworks! :linkage => :static
     $RNFirebaseAsStaticFramework = true
 
-    pod 'SwiftyJSON', git: 'https://github.com/SwiftyJSON/SwiftyJSON.git'
-    pod 'Charts', git: 'https://github.com/danielgindi/Charts.git'
+    #pod 'SwiftyJSON', git: 'https://github.com/SwiftyJSON/SwiftyJSON.git'
+    #pod 'Charts', git: 'https://github.com/danielgindi/Charts.git'
     
     use_react_native!(
       :path => config[:reactNativePath],
