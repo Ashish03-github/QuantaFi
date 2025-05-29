@@ -37,6 +37,13 @@
             {
               "client_id": "739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "739922298425-l0okil2grdcjp7fa4elockg43kkabgkp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.thealgo.quantafi"
+              }
             }
           ]
         }
