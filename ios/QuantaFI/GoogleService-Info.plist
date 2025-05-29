@@ -32,5 +32,7 @@
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
 	<string>1:739922298425:ios:b5dc473a597b579a2fefe8</string>
+	<key>DATABASE_URL</key>
+	<string>https://quantafi-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>
