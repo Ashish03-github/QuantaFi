@@ -21,30 +21,20 @@ require Pod::Executable.execute_command('node', ['-p',
     # ✅ DO NOT use any `use_frameworks!` line — Firebase prefers static libraries
     use_frameworks! :linkage => :static
     $RNFirebaseAsStaticFramework = true
+
+    pod 'SwiftyJSON', git: 'https://github.com/SwiftyJSON/SwiftyJSON.git'
+    pod 'Charts', git: 'https://github.com/danielgindi/Charts.git'
     
     use_react_native!(
       :path => config[:reactNativePath],
       :app_path => "#{Pod::Config.instance.installation_root}/.."
-      )
-      
-    # ✅ Firebase + Google Sign-In pods with modular headers
-    #pod 'Firebase/Core'
-    #pod 'Firebase/Auth'               # FirebaseAuth
-    #pod 'Firebase/Messaging'          # FirebaseMessaging
-    #pod 'FirebaseAppCheck'            # FirebaseAppCheck
-    #pod 'FirebaseInstallations'       # FirebaseInstallations
-    #pod 'FirebaseInAppMessaging'      # FirebaseInAppMessaging (remove '-Beta' suffix)
-
-  # ✅ If using React Native Firebase:
-    #pod 'RNFBApp',        :path => '../node_modules/@react-native-firebase/app'
-    #pod 'RNFBAuth',       :path => '../node_modules/@react-native-firebase/auth'
-    #pod 'RNFBMessaging',  :path => '../node_modules/@react-native-firebase/messaging'
-
+    )      
+    
     post_install do |installer|
       react_native_post_install(
         installer,
         config[:reactNativePath],
         :mac_catalyst_enabled => false,
-      )
+    )
   end
 end
