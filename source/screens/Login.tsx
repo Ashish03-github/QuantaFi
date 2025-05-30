@@ -195,14 +195,13 @@ const LoginScreen = () => {
       if (identityToken) {
         const { identityToken, nonce } = appleAuthRequestResponse;
         // Create Firebase credential from Apple token  
-        const appleCredential = AppleAuthProvider.credential(identityToken, nonce); 
+        const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
         // Sign in with Firebase using the credential
-        const firebaseUserCredential = await signInWithCredential(getAuth(), appleCredential);  
+        const firebaseUserCredential = await signInWithCredential(getAuth(), appleCredential);
         // Get Firebase ID token to send to your backend
-        const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
+        const firebaseIdToken = await firebaseUserCredential.user.getIdToken(); 
 
-        Alert.alert(firebaseIdToken);
-        console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
+        //console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
         dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
         // Send token to your backend to create a session
