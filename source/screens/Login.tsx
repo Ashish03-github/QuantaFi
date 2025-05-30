@@ -82,11 +82,9 @@ const LoginScreen = () => {
   async function onNotification() {
     // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
- 
     let tokenData = await registerFCMToken();
-    Alert.alert(tokenData);
-    
-    console.log("FCM Token =>", tokenData)
+    console.log("FCM TOKEN =>", tokenData)
+    Alert.alert('FCM Token', typeof tokenData === 'string' ? tokenData : JSON.stringify(tokenData));
   }
 
   React.useEffect(() => {
@@ -135,19 +133,18 @@ const LoginScreen = () => {
   };
 
   const signInWithGoogle = async () => {
-    console.log("Google Sign In Stared");
+    console.log("========= GOOGLE SIGN IN STARTED ============");
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
       if (isSuccessResponse(response)) {
-        // setState({userInfo: response.data.idToken});
         const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
         // Sign in with the credential
         const userCredential = await auth().signInWithCredential(googleCredential);
-        console.log('Firebase user info:', userCredential.user);
-        // Store Firebase user or token if needed
-        //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
+        console.log('fIREBASE USER INFO =>', userCredential.user);
+        console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
         if (userCredential?.user?.uid) {
+          // store firebase token
           dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken() }, false));
         }
       } else {

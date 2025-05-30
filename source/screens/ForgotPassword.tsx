@@ -50,6 +50,7 @@ const ForgotPasswordScreen = () => {
       }
     }
   };
+  
   const handleResendEmail = async () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
@@ -74,6 +75,8 @@ const ForgotPasswordScreen = () => {
   };
 
   const handleVerifyCode = async () => {
+    console.log("Handle Verify Code ==>",state);
+    
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
@@ -95,53 +98,73 @@ const ForgotPasswordScreen = () => {
         email: state.email.value,
         otp: state.code.value,
       });
+      console.log("Verify Otp response =>",data);
+      
       if (data?.success) {
-        setCurrentStep(prevVal => prevVal + 1);
         setState(prevVal => ({
           ...prevVal,
           code: {
-            value: data.otp,
+            value: state.code.value,
             error: '',
           },
         }));
+        setCurrentStep(prevVal => prevVal + 1);
       }
     }
   };
 
   const handleChangePassword = async () => {
+
+    let hasError = false;
+
     if (!validateEmail(state.email.value)) {
+      console.log("Valid email",!validateEmail(state.email.value), "state",state.email.value);
+      hasError = true;
       setState(prevVal => ({
         ...prevVal,
         email: {
-          value: prevVal.email.value,
+          ...prevVal.email,
           error: 'Please enter valid email address',
         },
       }));
-    } else if (state.code.value.length !== 6) {
+    }
+
+    if (state.code.value.length !== 6) {
+      console.log("Valid code",state.code.value.length !== 6, "state",state.code.value);
+      hasError = true;
       setState(prevVal => ({
         ...prevVal,
         code: {
-          value: prevVal.code.value,
+          ...prevVal.code,
           error: 'Please enter valid secure code',
         },
       }));
-    } else if (!validatePassword(state.password.value)) {
+    }
+
+    if (!validatePassword(state.password.value)) {
+      console.log("Valid password",!validatePassword(state.password.value), "state",state.password.value);
+      hasError = true;
       setState(prevVal => ({
         ...prevVal,
         password: {
-          value: prevVal.password.value,
+          ...prevVal.password,
           error:
             'Password must be at least 8 characters long and must contain at least one numeric, special character, one lowercase letter and one uppercase letter.',
         },
       }));
-    } else {
-      const data = await changePassword({
-        email: state.email.value,
-        newPassword: state.password.value,
-      });
-      if (data?.success) {
-        navigation.navigate('Login', {email: state.email.value});
-      }
+    }
+
+    console.log("Has Error =>",hasError);
+    
+    if (hasError) return;
+
+    const data = await changePassword({
+      email: state.email.value,
+      newPassword: state.password.value,
+    });
+
+    if (data?.success) {
+      navigation.navigate('Login', {email: state.email.value});
     }
   };
 
@@ -164,10 +187,10 @@ const ForgotPasswordScreen = () => {
         />
       ) : cuurentStep === 3 ? (
         <ForgotPasswordStep3
-          handleChangePassword={handleChangePassword}
-          setState={setState}
           state={state}
+          setState={setState}
           loading={changePasswordLoading}
+          handleChangePassword={handleChangePassword}
         />
       ) : null}
     </ContentLogin>

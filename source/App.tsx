@@ -15,9 +15,9 @@ const App = () => {
   // const barStyle =
   //   currentTheme === 'default' ? 'dark-content' : 'light-content';
 
-  /* useEffect(()=>{
-    AsyncStorage.clear()
-  },[]) */
+  // useEffect(()=>{
+  //   AsyncStorage.clear()
+  // },[])
 
   return (
     <GestureHandlerRootView style={styles.container}>
