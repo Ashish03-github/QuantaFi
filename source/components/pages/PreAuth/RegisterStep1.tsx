@@ -10,7 +10,7 @@ import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
 import {DrawerNavigation} from '../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
-import {useTheme} from '../../../hooks';
+import {useTheme, useToast} from '../../../hooks';
 import {Button, InputBox, SimpleButton} from '../../common';
 import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {IForgotPasswordState} from './index.type';
@@ -18,7 +18,7 @@ import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from '@
 import { useSignInWithGoogle } from '../../../hooks';
 import auth from '@react-native-firebase/auth';
 import { useDispatch } from 'react-redux';
-import { loginWithGoogle } from '../../../redux/reducers/login/index.action';
+import { loginWithApple, loginWithGoogle } from '../../../redux/reducers/login/index.action';
 import { isPlatformIos } from '../../../utils/helper';
 import appleAuth, { AppleRequestOperation, AppleRequestScope } from '@invertase/react-native-apple-authentication';
 
@@ -39,8 +39,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
   const dispatch = useDispatch();
-
-  const { storeSignInWithGoogleResponse } = useSignInWithGoogle()
+  const { showToast } = useToast();
 
   const signInWithGoogle = async () => {
     console.log("Google Sign In Stared");
@@ -85,31 +84,36 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   }
 
   const onAppleButtonPress = async () => {
-      try {
-        const appleAuthRequestResponse = await appleAuth.performRequest({
-          requestedOperation: AppleRequestOperation.LOGIN, // instead of AppleAuthRequestOperation.LOGIN
-          requestedScopes: [AppleRequestScope.EMAIL, AppleRequestScope.FULL_NAME], // instead of AppleAuthRequestScope.EMAIL etc.
-        });
-  
-        const {
-          user,
-          email,
-          fullName,
-          identityToken,
-          authorizationCode,
-        } = appleAuthRequestResponse;
-  
-        if (identityToken) {
-          // Send token to your backend to create a session
-          console.log('Identity Token:', identityToken);
-        } else {
-          console.warn('No identity token returned');
-        }
-      } catch (error) {
-        console.error('Apple Sign-In error', error);
-      }
-  };
+    try {
+      // Start the sign-in request
+      const appleAuthRequestResponse = await appleAuth.performRequest({
+        requestedOperation: appleAuth.Operation.LOGIN,
+        // As per the FAQ of react-native-apple-authentication, the name should come first in the following array.
+        // See: https://github.com/invertase/react-native-apple-authentication#faqs
+        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+      });
 
+      // Ensure Apple returned a user identityToken
+      if (!appleAuthRequestResponse.identityToken) {
+        throw new Error('Apple Sign-In failed - no identify token returned');
+      }
+
+      // Create a Firebase credential from the response
+      const { identityToken } = appleAuthRequestResponse;
+
+      //showToast('success', `${identityToken}`);
+      if (identityToken) {
+        // Send token to your backend to create a session
+        dispatch(loginWithApple({ idToken: identityToken }, false));
+        console.log('Identity Token:', identityToken);
+      } else {
+        console.warn('No identity token returned');
+      }
+    } catch (error) {
+      console.error('Apple Sign-In error', error);
+      showToast('error', `Sign-In with Apple ID will only work on IOS device.`);
+    }
+  };
   return (
     <Animated.View style={styles.content} exiting={SlideOutLeft.duration(500)}>
       <Image source={Colors.logo} style={styles.logo} />

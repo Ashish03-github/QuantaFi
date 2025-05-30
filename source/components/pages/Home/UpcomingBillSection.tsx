@@ -21,6 +21,7 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
   const navigation = useNavigation<DrawerNavigation>();
 
   const hasBill = !loading && comingBill.length > 0;
+  const notHaveBill = !loading && comingBill.length === 0;
   const bill = comingBill?.[0];
 
   const renderBillCard = () => (
@@ -58,23 +59,22 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
   return (
     <>
         { hasBill ? (
-                <View style={styles.upcomingBillSectionContainer}>
-                    <View style={styles.sectionHeadingContainer}>
-                        <Text style={styles.sectionHeadingText}>Upcoming Bills</Text>
-                        <TouchableOpacity onPress={() => navigation.navigate('Bills')}>
-                        <Text style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    {renderBillCard()}
+              <View style={styles.upcomingBillSectionContainer}>
+                <View style={styles.sectionHeadingContainer}>
+                    <Text style={styles.sectionHeadingText}>Upcoming Bills</Text>
+                    <TouchableOpacity onPress={() => navigation.navigate('Bills')}>
+                    <Text style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
+                    </TouchableOpacity>
                 </View>
-            ) : (
+                {renderBillCard()}
+              </View>
+            ) : !notHaveBill ? (
                 <CustomizableSkeleton 
-                    card={1} 
-                    cardHeight={130} 
-                    style={{ width:"90%", marginTop: scale(10), alignSelf:"center" }} 
+                  card={1} 
+                  cardHeight={130} 
+                  style={{ width:"90%", marginTop: scale(10), alignSelf:"center" }} 
                 />
-            )
+            ) : null
         }
     </>
   );

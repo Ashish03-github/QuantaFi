@@ -77,6 +77,15 @@ export const loginWithGoogle = (formData: IloginWithGoogleReq, newUser?: boolean
     onAuthFailed: fail.type,
   });
 
+export const loginWithApple = (formData: IloginWithGoogleReq, newUser?: boolean) =>
+  apiCallBegan({
+    url: '/auth/apple', 
+    method: 'POST',
+    data: {formData, newUser},
+    onAuthStart: request.type,
+    onAuthSuccess: success.type,
+    onAuthFailed: fail.type,
+  });
 export const registerUser = (formData: IRegisterReq, newUser?: boolean) =>
   apiCallBegan({
     url: '/auth/verify-email',

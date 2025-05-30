@@ -41,7 +41,7 @@ export const isPlatformIos = () =>{
 export async function signOut() {
   try {
     // Firebase sign-out
-    await auth().signOut();
+    //await auth().signOut();
     //console.log('Firebase sign-out successful');
 
     // Check if user is signed in with Google

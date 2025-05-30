@@ -4,7 +4,7 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { DrawerNavigation } from '../navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../redux/store';
-import { loginUser, loginWithGoogle } from '../redux/reducers/login/index.action';
+import { loginUser, loginWithApple, loginWithGoogle } from '../redux/reducers/login/index.action';
 import {
   Button,
   ContentLogin,
@@ -85,7 +85,6 @@ const LoginScreen = () => {
     const settings = await notifee.requestPermission();
     let tokenData = await registerFCMToken();
     console.log("FCM TOKEN =>", tokenData)
-    Alert.alert('FCM Token', typeof tokenData === 'string' ? tokenData : JSON.stringify(tokenData));
   }
 
   React.useEffect(() => {
@@ -189,22 +188,21 @@ const LoginScreen = () => {
         throw new Error('Apple Sign-In failed - no identify token returned');
       }
 
-
       // Create a Firebase credential from the response
       const { identityToken } = appleAuthRequestResponse;
-      
 
-      showToast('success', `${identityToken}`);
+      //showToast('success', `${identityToken}`);
 
       if (identityToken) {
         // Send token to your backend to create a session
+        dispatch(loginWithApple({ idToken: identityToken }, false));
         console.log('Identity Token:', identityToken);
       } else {
         console.warn('No identity token returned');
       }
     } catch (error) {
       console.error('Apple Sign-In error', error);
-      showToast('error', `Apple Sign-In error ${error}`);
+      showToast('error', `Sign-In with Apple ID will only work on IOS device.`);
     }
   };
 

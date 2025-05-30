@@ -28,7 +28,6 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
 }) => {
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
-  console.log("Forget password 3 =>",state);
   
   return (
     <Animated.View
