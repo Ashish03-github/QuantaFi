@@ -25,17 +25,17 @@ import {
 } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 
-import  {
-  appleAuth,
-  AppleButton,
-  AppleRequestScope,
-  AppleRequestOptions,
-  AppleRequestOperation,
-} from '@invertase/react-native-apple-authentication';
+// import {
+//   appleAuth,
+//   AppleButton,
+//   AppleRequestScope,
+//   AppleRequestOptions,
+//   AppleRequestOperation,
+// } from '@invertase/react-native-apple-authentication';
 import { isPlatformIos } from '../utils/helper';
 import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
-
+import { appleAuth } from '@invertase/react-native-apple-authentication';
 const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
@@ -45,8 +45,8 @@ GoogleSignin.configure({
 });
 
 const LoginScreen = () => {
-  const dispatch = useDispatch(); 
-  const {showToast} = useToast();
+  const dispatch = useDispatch();
+  const { showToast } = useToast();
 
   const navigation = useNavigation<DrawerNavigation>();
   const route: RouteProp<
@@ -74,7 +74,8 @@ const LoginScreen = () => {
       }));
   }, [route]);
 
-  React.useEffect(() => {(async function () {
+  React.useEffect(() => {
+    (async function () {
       await onNotification();
     })();
   }, []);
@@ -133,19 +134,18 @@ const LoginScreen = () => {
   };
 
   const signInWithGoogle = async () => {
-    console.log("Google Sign In Stared");
+    console.log("========= GOOGLE SIGN IN STARTED ============");
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
       if (isSuccessResponse(response)) {
-        // setState({userInfo: response.data.idToken});
         const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
         // Sign in with the credential
         const userCredential = await auth().signInWithCredential(googleCredential);
-        console.log('Firebase user info:', userCredential.user);
-        // Store Firebase user or token if needed
-        //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
+        console.log('fIREBASE USER INFO =>', userCredential.user);
+        console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
         if (userCredential?.user?.uid) {
+          // store firebase token
           dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken() }, false));
         }
       } else {
@@ -176,20 +176,24 @@ const LoginScreen = () => {
 
   const onAppleButtonPress = async () => {
     try {
+      // Start the sign-in request
       const appleAuthRequestResponse = await appleAuth.performRequest({
-        requestedOperation: AppleRequestOperation.LOGIN, // instead of AppleAuthRequestOperation.LOGIN
-        requestedScopes: [AppleRequestScope.EMAIL, AppleRequestScope.FULL_NAME], // instead of AppleAuthRequestScope.EMAIL etc.
+        requestedOperation: appleAuth.Operation.LOGIN,
+        // As per the FAQ of react-native-apple-authentication, the name should come first in the following array.
+        // See: https://github.com/invertase/react-native-apple-authentication#faqs
+        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
       });
 
-      const {
-        user,
-        email,
-        fullName,
-        identityToken,
-        authorizationCode,
-      } = appleAuthRequestResponse;
+      // Ensure Apple returned a user identityToken
+      if (!appleAuthRequestResponse.identityToken) {
+        throw new Error('Apple Sign-In failed - no identify token returned');
+      }
 
+
+      // Create a Firebase credential from the response
+      const { identityToken } = appleAuthRequestResponse;
       
+
       showToast('success', `${identityToken}`);
 
       if (identityToken) {
@@ -199,8 +203,8 @@ const LoginScreen = () => {
         console.warn('No identity token returned');
       }
     } catch (error) {
-      console.error('Apple Sign-In error', error); 
-      showToast('error', `Apple Sign-In error ${error}`); 
+      console.error('Apple Sign-In error', error);
+      showToast('error', `Apple Sign-In error ${error}`);
     }
   };
 
