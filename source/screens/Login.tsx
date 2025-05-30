@@ -83,9 +83,7 @@ const LoginScreen = () => {
     // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
  
-    let tokenData = await registerFCMToken();
-    Alert.alert(tokenData);
-    
+    let tokenData = await registerFCMToken(); 
     console.log("FCM Token =>", tokenData)
   }
 
