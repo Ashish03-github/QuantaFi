@@ -21,6 +21,7 @@ import { useDispatch } from 'react-redux';
 import { loginWithApple, loginWithGoogle } from '../../../redux/reducers/login/index.action';
 import { isPlatformIos } from '../../../utils/helper';
 import appleAuth, { AppleRequestOperation, AppleRequestScope } from '@invertase/react-native-apple-authentication';
+import { moderateScale } from '../../../theme/scale';
 
 interface RegisterStep1Props {
   handleRegister?: (event: GestureResponderEvent) => void;
@@ -193,7 +194,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}
-            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight: 10}]}
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight: moderateScale(5)}]}
           />
           <Button 
             onPress={onAppleButtonPress}
