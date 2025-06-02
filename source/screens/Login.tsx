@@ -23,6 +23,7 @@ import {
   isSuccessResponse,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
+import auth from '@react-native-firebase/auth';
 
 // import {
 //   appleAuth,
@@ -35,9 +36,7 @@ import { isPlatformIos } from '../utils/helper';
 import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
-import { AppleAuthProvider, getAuth, signInWithCredential } from '@react-native-firebase/auth';
-
-// const isAppleSignInAvailable = appleAuth.isSupported;
+const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
   webClientId: "739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
@@ -194,14 +193,13 @@ const LoginScreen = () => {
       console.log('IOS IDENTITY TOKEN =>', identityToken);
       if (identityToken) {
         const { identityToken, nonce } = appleAuthRequestResponse;
-        // Create Firebase credential from Apple token  
-        const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
+        // Create Firebase credential from Apple token
+        const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
         // Sign in with Firebase using the credential
-        const firebaseUserCredential = await signInWithCredential(getAuth(), appleCredential);
+        const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
         // Get Firebase ID token to send to your backend
-        const firebaseIdToken = await firebaseUserCredential.user.getIdToken(); 
-
-        //console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
+        const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
+        console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
         dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
         // Send token to your backend to create a session
