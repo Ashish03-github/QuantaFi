@@ -207,11 +207,13 @@ const stylesFn = (
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
       color: Colors.white,
+      overflow:'hidden'
     },
     selectedTextStyle2: {
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
       color: Colors.lightGrey,
+      overflow:'hidden'
     },
     iconStyle: {
       width: 20,

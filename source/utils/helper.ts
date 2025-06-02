@@ -1,6 +1,7 @@
 import { Platform } from "react-native";
 import auth from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import appleAuth from "@invertase/react-native-apple-authentication";
 
 export const getPastYearMonthRange = () => {
     const monthNames = [
@@ -41,31 +42,40 @@ export const isPlatformIos = () =>{
 export async function signOut() {
   try {
     // Firebase sign-out
-    //await auth().signOut();
-    //console.log('Firebase sign-out successful');
-
-    // Check if user is signed in with Google
-    const isSignedIn = GoogleSignin.hasPreviousSignIn();
-    if (isSignedIn) {
+    const currentUser = auth().currentUser;
+    if (currentUser) {
+      await auth().signOut();
+    }
+    
+    const isSignedInWithGoogle = GoogleSignin.hasPreviousSignIn();
+    if (isSignedInWithGoogle) {
       try {
-        // Optional: revoke token
         await GoogleSignin.revokeAccess();
-        //console.log('Google access revoked');
+        console.log('Google access revoked');
       } catch (revokeError) {
-        console.warn('Google revokeAccess error:', revokeError); // Non-blocking
+        console.warn('Google revokeAccess error:', revokeError);
       }
 
       try {
-        // Clear cached Google account
         await GoogleSignin.signOut();
-        //console.log('Google sign-out successful');
+        console.log('Google sign-out successful');
       } catch (signOutError) {
         console.error('Google signOut error:', signOutError);
-        throw signOutError; // propagate to outer catch if needed
+        throw signOutError;
       }
     }
+
+    try {
+      await appleAuth.performRequest({
+        requestedOperation: appleAuth.Operation.LOGOUT,
+      });
+      console.log('Apple sign-out attempted');
+    } catch (appleError) {
+      console.warn('Apple sign-out not supported or failed:', appleError);
+    }
+
   } catch (error) {
     console.error('Error during full sign-out:', error);
-    throw error; // So the UI (Drawer) can react accordingly
+    throw error; // Let UI react (e.g., navigate to login)
   }
 }

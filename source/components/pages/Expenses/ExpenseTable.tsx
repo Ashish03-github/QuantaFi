@@ -56,10 +56,10 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
               value={selectedCategory}
               placeholder={selectedCategory}
               dropdownPosition="top"
-              selectedTextStyle={{...Fonts.sz11}}
-              placeholderTextStyle={{...Fonts.sz11,}}
+              selectedTextStyle={{...Fonts.sz11,overflow:"hidden"}}
+              placeholderTextStyle={{...Fonts.sz11,overflow:"hidden"}}
               onChange={item => setSelectedCategory(item.value)}
-              dropDownStyle={{width: Layout.screenWidth.width / 4}}
+              dropDownStyle={{width: Layout.screenWidth.width / 4,overflow:"hidden"}}
               containerStyle={{width: Layout.screenWidth.width / 5}}
               style={{paddingVertical: 4,paddingHorizontal:10}}
             />

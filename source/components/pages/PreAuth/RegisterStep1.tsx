@@ -42,7 +42,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   const { showToast } = useToast();
 
   const signInWithGoogle = async () => {
-    console.log("Google Sign In Stared");
+    console.log("========== SIGN IN WITH GOOGLE ==========");
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
