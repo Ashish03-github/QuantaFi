@@ -21,6 +21,7 @@ import Payment from '../../../../assets/icons/Payment';
 import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
 import {formatCurrency} from '../../../utils/formattedText';
 import { isPlatformIos } from '../../../utils/helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 type DebtFormState = {
   name: { value: string; error: string };
@@ -183,9 +184,13 @@ const AddDebt = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ height:SCREEN_HEIGHT }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{height: SCREEN_HEIGHT}}>
+      >
         <InputBox
           label="Debt name"
           value={state.name.value}
@@ -316,7 +321,7 @@ const AddDebt = () => {
           style={styles.saveButtonStyle}
           textStyle={styles.saveButtonTextStyle}
         />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

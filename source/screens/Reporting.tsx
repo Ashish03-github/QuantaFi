@@ -7,20 +7,24 @@ import {
   SummaryReport,
 } from '../components/pages/Reporting';
 import {SCREEN_HEIGHT} from '../theme/layout';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const Reporting = () => {
   return (
     <Content headerText="Reporting">
-      <ScrollView
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        // style={{ height: SCREEN_HEIGHT - scale(230) }}
         style={{height: SCREEN_HEIGHT - 200}}>
         <BudgetTrendChart />
 
         <ActualVsProjectedExpenses />
 
         <SummaryReport />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

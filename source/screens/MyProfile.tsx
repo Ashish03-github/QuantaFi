@@ -28,6 +28,7 @@ import {
 import {resetLoggedInData} from '../redux/reducers/user';
 import {RootState} from '../redux/store';
 import {getLoggedinUserDetails} from '../redux/reducers/user/index.actions';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export type BottomSheetType = '' | 'delete' | 'logout' | 'edit' | 'calendar';
 export interface IState {
@@ -151,7 +152,11 @@ const MyProfile = () => {
       bottomSheetHeight={contentHeight}
       bottomSheetContent={content}
       onCloseBottomSheet={handleClose}>
-      <ScrollView
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         style={{height: SCREEN_HEIGHT - scale(180)}}>
         <UserDetailsCard
@@ -185,7 +190,7 @@ const MyProfile = () => {
         ) : (
           <ServiceSectionSkeleton />
         )}
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

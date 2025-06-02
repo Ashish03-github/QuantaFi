@@ -7,6 +7,7 @@ import useSavingStyle from '../components/pages/Savings/useSavingStyle';
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories';
 import { goalHandlerFunctions, GoalBottomSheetManager } from '../components/pages/Savings';
 import useGoalsStore from '../zustang/store/goalStore';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 
 export type SavingsCategories = {
@@ -67,12 +68,19 @@ const Savings = () => {
       bottomSheetContent={bottomSheet.content}
       onCloseBottomSheet={bottomSheet.handleClose}
     >
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        style={styles.container}
+      >
 
         <ActiveGoalSection state={state} setState={setState} isLoading={loading} />
 
         <GoalsHistory isLoading={loading} />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

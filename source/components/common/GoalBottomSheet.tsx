@@ -162,7 +162,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                             value={formatCurrency(state.values.currentAmount, false)}
                             keyboardType="number-pad"
                             onChangeText={(data) => {
-                                console.log("Number ==>", data);
+                                //console.log("Number ==>", data);
                                 let cleaned = data.replace(/\D/g, '');
 
                                 if (cleaned.length > 1) {

@@ -1,4 +1,4 @@
-import { View, StyleSheet, GestureResponderEvent, Image, SafeAreaView } from 'react-native';
+import { View, StyleSheet, GestureResponderEvent, Image, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
 import React from 'react';
 import type { FC, PropsWithChildren } from 'react';
 import {
@@ -20,6 +20,7 @@ import { getLoggedinUserDetails } from '../../redux/reducers/user/index.actions'
 import BottomSheet from './BottomSheet';
 import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
 import { isPlatformIos } from '../../utils/helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -94,7 +95,8 @@ const Content: FC<ContentProps> = props => {
         style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
-      <View
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
@@ -108,7 +110,7 @@ const Content: FC<ContentProps> = props => {
                 : 20,
         }}>
         {props.children}
-      </View>
+      </KeyboardAvoidingView>
 
       {/* {props.loading ? <FishingIconLoader /> : null} */}
 
@@ -163,7 +165,7 @@ const stylesFn = (
       flex: 1,
       backgroundColor: Colors.backgroundColor,
       //backgroundColor:"red",
-      paddingTop: isPlatformIos() ? 0 : 10,
+      paddingTop: isPlatformIos() ? 0 : 20,
       position: 'relative',
     },
     image: {

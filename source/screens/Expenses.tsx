@@ -25,6 +25,7 @@ import {
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
 import { scale } from '../theme/scale';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface ICategory {
   label: string;
@@ -281,7 +282,7 @@ const ExpensesScreen = () => {
       showBottomSheet={bottomSheetContent()?.text !== ''}
       onCloseBottomSheet={handleCloseBottomSheet}
     >
-      <ScrollView
+      <KeyboardAwareScrollView
         style={{height: SCREEN_HEIGHT - 200}}
         showsVerticalScrollIndicator={false}>
         <ExpensesData
@@ -351,7 +352,7 @@ const ExpensesScreen = () => {
           getSummaryTableLoading={getExpensesHistoryLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

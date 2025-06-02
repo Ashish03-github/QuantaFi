@@ -27,6 +27,7 @@ import {getMonthIndex, getMonthName} from '../utils/datetime';
 import { ICategory as IBudgetCategory } from '../hooks/index.type';
 import { formatCurrency } from '../utils/formattedText';
 import { scale } from '../theme/scale';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface ICategory {
   label: string;
@@ -388,9 +389,13 @@ const BudgetTrackingScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        style={{height: SCREEN_HEIGHT - 230}}
-        showsVerticalScrollIndicator={false}>
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow : 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <BudgetData
           loading={
             getCategoriesLoading ||
@@ -465,7 +470,7 @@ const BudgetTrackingScreen = () => {
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

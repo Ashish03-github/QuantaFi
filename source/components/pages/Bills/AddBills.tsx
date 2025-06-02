@@ -1,5 +1,5 @@
 import {View, ScrollView, StyleSheet} from 'react-native';
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useRef, useState} from 'react';
 import {scale} from '../../../theme/scale';
 import {IBills} from '../../../hooks/index.type';
 import Note from '../../../../assets/icons/Note';
@@ -30,6 +30,7 @@ import {
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
 import { isPlatformIos } from '../../../utils/helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export type BillCategories = {
   label: string;
@@ -78,24 +79,24 @@ const AddBills = () => {
     'addEdit' | 'calendar' | ''
   >('');
   const [billDuration, setBillDuration] = React.useState<
-    'Monthly' | 'Quaterly' | 'Yearly' | 'One-Time' | string
+    'Monthly' | 'Quarterly' | 'Yearly' | 'One-Time' | string
   >('');
 
-  const initialState = {
-    name: {value: '', error: ''},
-    amount: {value: '', error: '', numericValue: ''},
-    dueDate: {value: '', error: ''},
-    category: {value: '', error: ''},
-    paymentMethod: {value: '', error: ''},
-    recurrence: {value: billDuration, error: ''},
-    notes: {value: '', error: ''},
-    status: 'Unpaid',
-    daysBefore: {value: '1 day', error: ''},
-    // timeOfDay: {value: '11:00', error: ''},
-    type: {value: 'email', error: ''},
-  };
+  // const initialState = {
+  //   name: {value: '', error: ''},
+  //   amount: {value: '', error: '', numericValue: ''},
+  //   dueDate: {value: '', error: ''},
+  //   category: {value: '', error: ''},
+  //   paymentMethod: {value: '', error: ''},
+  //   recurrence: {value: billDuration, error: ''},
+  //   notes: {value: '', error: ''},
+  //   status: 'Unpaid',
+  //   daysBefore: {value: '1 day', error: ''},
+  //   // timeOfDay: {value: '11:00', error: ''},
+  //   type: {value: 'email', error: ''},
+  // };
 
-  const [state, setState] = React.useState<FormData>({
+  const getInitialState = (): FormData => ({
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
@@ -105,25 +106,28 @@ const AddBills = () => {
     notes: {value: '', error: ''},
     status: 'Unpaid',
     daysBefore: {value: '1 day', error: ''},
-    // timeOfDay: {value: '11:00', error: ''},
     type: {value: 'email', error: ''},
   });
 
-  const [selectedDate, setSelectedDate] = React.useState<Date | string>(new Date().toISOString().split("T")[0]);
+  const [state, setState] = 
+        React.useState<FormData>(getInitialState());
+  const [selectedDate, setSelectedDate] = 
+        React.useState<Date | string>(new Date().toISOString().split("T")[0]);
   
 
+  const inputRefs = useRef({});
   const {categories} = useGetCategory();
   const {paymentCategories} = useGetPaymentCategories();
 
   // Edit Bills Details
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
-  const {data: EditBillData} = route.params || undefined;
+  const { data: EditBillData } = route.params || undefined;
 
   const { saveBill } = useSaveBills(EditBillData?._id);
 
   useFocusEffect(
     useCallback(() => {
-      setState(initialState);
+      setState(getInitialState());
     }, [EditBillData]),
   );
 
@@ -195,6 +199,8 @@ const AddBills = () => {
         // timeOfDay: state.timeOfDay.value,
         type: state.type.value,
       };
+      //console.log("Bill state -=>",data);
+      
       // // @ts-ignore
       let {response} = await saveBill(data);
       if (response?.success) {
@@ -267,9 +273,14 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
-        showsVerticalScrollIndicator={false}>
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        //contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
+        >
         <InputBox
           label="Bill Name"
           value={state.name.value}
@@ -422,7 +433,7 @@ const AddBills = () => {
           textStyle={styles.saveButtonTextStyle}
           style={styles.saveButtonStyle}
         />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

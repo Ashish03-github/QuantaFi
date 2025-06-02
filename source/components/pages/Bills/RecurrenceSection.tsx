@@ -8,7 +8,7 @@ import config from './config';
 
 interface RecurrenceSectionProps {
     billDuration: "Monthly" | "Quaterly" | "Yearly" | "One-Time" | '' |  string;
-    setBillDuration: (value: "Monthly" | "Quaterly" | "Yearly" | "One-Time" |'' |string) => void;
+    setBillDuration: (value: "Monthly" | "Quarterly" | "Yearly" | "One-Time" |'' |string) => void;
 }
 
 
@@ -45,26 +45,26 @@ const RecurrenceSection:React.FC<RecurrenceSectionProps> = ({
               : setBillDuration('Monthly'),
         },
         {
-          label: 'Quaterly',
+          label: 'Quarterly',
           withGradient: false,
           style: [
             styles.button,
             {
               marginLeft: 5,
               borderColor:
-                billDuration === 'Quaterly'
+                billDuration === 'Quarterly'
                   ? Colors.primaryColor
                   : Colors.backgroundColor2,
             },
           ],
           textStyle: {
-            color: billDuration === 'Quaterly' ? Colors.primaryColor : Colors.white,
+            color: billDuration === 'Quarterly' ? Colors.primaryColor : Colors.white,
             ...Fonts.sz12,
           },
           onPress: () =>
-            billDuration === 'Quaterly'
+            billDuration === 'Quarterly'
               ? setBillDuration('')
-              : setBillDuration('Quaterly'),
+              : setBillDuration('Quarterly'),
         },
         {
           label: 'Yearly',

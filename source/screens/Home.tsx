@@ -21,6 +21,7 @@ import {
 import useGetDebtStatus from '../hooks/useGetDebtStatus';
 import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
 import {scale} from '../theme/scale';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
@@ -52,10 +53,14 @@ const HomeScreen = () => {
 
   return (
     <Content containerPadding={1}>
-      <ScrollView
-        style={styles.container}
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: scale(40)}}>
+        style={styles.container}
+      >
         <Welcome />
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />
@@ -67,7 +72,7 @@ const HomeScreen = () => {
         <UpcomingBillSection loading={isLoading} />
 
         <RecentExpensesSection loading={isLoading} />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

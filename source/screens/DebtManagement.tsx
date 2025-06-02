@@ -25,6 +25,7 @@ import {
 } from '../components/pages/Debt';
 import DebtChart from '../components/pages/Debt/DebtChart';
 import { isPlatformIos } from '../utils/helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export interface IfilterState {
   startDate: string;
@@ -164,9 +165,14 @@ const DebtManagement = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={!!currentBottomSheet}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        nestedScrollEnabled={false}
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        nestedScrollEnabled={false}
+        //showsVerticalScrollIndicator={false}
         style={{height: SCREEN_HEIGHT - scale(185)}}>
         <LoadingOrContent
           loading={isLoading}
@@ -209,7 +215,7 @@ const DebtManagement = () => {
           setfilterDates={setFilterDates}
           handleCustomFilter={() => setCurrentBottomSheet('calendar')}
         />
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </Content>
   );
 };

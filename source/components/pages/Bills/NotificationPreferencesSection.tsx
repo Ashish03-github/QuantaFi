@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Dropdown from '../../common/Dropdown'; // adjust path if needed
 import { useTheme } from '../../../hooks';
@@ -26,15 +26,30 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
 }) => {
   const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(() => styleFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
+  const [ notificationReminder, setNotificationReminder ] = useState<{label:string,value:string}>()
 
   // const timeOfTheDay = React.useMemo(() => {
   //   const timeSlots = generateTimeSlots();
   //   return timeSlots.find(item => item.value === state.timeOfDay.value) || { label: '', value: '' };
   // }, [state.timeOfDay.value, generateTimeSlots]);
-
+  
+  
   const dayBeforeTheDueDate = React.useMemo(()=>{
-    return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || {label:'', value:''}
+    return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
   },[state.daysBefore.value, DaysBeforeDueDate])
+
+  // React.useEffect(()=>{
+  //   const GetNotificationReminderDays = () => {
+  //     setNotificationReminder(
+  //       DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
+  //     )
+  //   }
+  //   GetNotificationReminderDays()
+  // },[])
+
+  
+  // const dayBeforeTheDueDate = DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
+  // console.log("Days before due date",dayBeforeTheDueDate);
 
   return (
     <View style={{ marginTop: 20 }}>
