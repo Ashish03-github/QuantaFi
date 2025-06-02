@@ -265,28 +265,126 @@
 // export default BottomSheet;
 
 //=====================================================
-import React, {useMemo, useRef, useCallback} from 'react';
-import {Text, View, Pressable, StyleSheet} from 'react-native';
-import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
-import {useTheme} from '../../hooks';
-import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
-import { scale } from '../../theme/scale';
+// import React, {useMemo, useRef, useCallback} from 'react';
+// import {Text, View, Pressable, StyleSheet} from 'react-native';
+// import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
+// import {useTheme} from '../../hooks';
+// import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
+// import { scale } from '../../theme/scale';
+
+// type Props = {
+//   open: boolean;
+//   onClose?: () => void;
+//   title: string;
+//   children: React.ReactNode;
+// };
+
+// const CustomBottomSheet: React.FC<Props> = ({open, onClose, title, children}) => {
+//   const sheetRef = useRef<BottomSheet>(null);
+//   const {Colors, Fonts, Layout} = useTheme();
+
+//   const snapPoints = useMemo(() => ['50%', '90%'], []);
+//   const styles = useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
+
+//   React.useEffect(() => {
+//     if (open) {
+//       sheetRef.current?.expand();
+//     } else {
+//       sheetRef.current?.close();
+//     }
+//   }, [open]);
+
+//   const handleClose = useCallback(() => {
+//     onClose?.();
+//   }, [onClose]);
+
+//   return (
+//     <BottomSheet
+//       ref={sheetRef}
+//       snapPoints={snapPoints}
+//       enablePanDownToClose
+//       onClose={handleClose}
+//       detached={false}
+//       backgroundStyle={{backgroundColor:'black',height:scale(600)}}
+//     >
+//       <View style={styles.header}>
+//         {/* <View style={styles.topBar} /> */}
+//         <Text style={styles.title}>{title}</Text>
+//       </View>
+//       <BottomSheetScrollView contentContainerStyle={styles.content}>
+//         {children}
+//       </BottomSheetScrollView>
+//     </BottomSheet>
+//   );
+// };
+
+// const stylesFn = (Colors:ThemeColors, Fonts:ThemeFonts, Layout:ThemeLayout) =>
+//   StyleSheet.create({
+//     header: {
+//       alignItems: 'center',
+//       paddingVertical: 10,
+//     },
+//     topBar: {
+//       backgroundColor: Colors.lightGrey,
+//       height: 5,
+//       width: 40,
+//       borderRadius: 20,
+//       marginBottom: 10,
+//     },
+//     title: {
+//       ...Fonts.font600,
+//       ...Fonts.defaultFontSize,
+//       color: Colors.white,
+//       marginBottom: 10,
+//     },
+//     content: {
+//       paddingHorizontal: 20,
+//       paddingBottom: 30,
+//       //backgroundColor:Colors.black
+//     },
+//   });
+
+// export default CustomBottomSheet;
+
+import React, { useMemo, useRef, useEffect, useCallback } from 'react';
+import {
+  Text,
+  View,
+  StyleSheet,
+  Platform,
+  KeyboardAvoidingView,
+} from 'react-native';
+import BottomSheet, {
+  BottomSheetScrollView,
+  BottomSheetBackdrop,
+} from '@gorhom/bottom-sheet';
+import { useTheme } from '../../hooks';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../theme/theme.type';
 
 type Props = {
   open: boolean;
   onClose?: () => void;
   title: string;
   children: React.ReactNode;
+  snapHeights?: string[]; // e.g., ['40%', '70%'] or ['25%', '90%']
 };
 
-const CustomBottomSheet: React.FC<Props> = ({open, onClose, title, children}) => {
+const CustomBottomSheet: React.FC<Props> = ({
+  open,
+  onClose,
+  title,
+  children,
+  snapHeights = ['40%', '90%'],
+}) => {
   const sheetRef = useRef<BottomSheet>(null);
-  const {Colors, Fonts, Layout} = useTheme();
-
-  const snapPoints = useMemo(() => ['50%', '90%'], []);
+  const { Colors, Fonts, Layout } = useTheme();
   const styles = useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (open) {
       sheetRef.current?.expand();
     } else {
@@ -301,35 +399,42 @@ const CustomBottomSheet: React.FC<Props> = ({open, onClose, title, children}) =>
   return (
     <BottomSheet
       ref={sheetRef}
-      snapPoints={snapPoints}
+      snapPoints={snapHeights}
       enablePanDownToClose
       onClose={handleClose}
-      detached={false}
-      backgroundStyle={{backgroundColor:'black',height:scale(600)}}
+      keyboardBehavior="interactive"
+      keyboardBlurBehavior="restore"
+      backgroundStyle={{backgroundColor:'black'}}
+      backdropComponent={(props) => (
+        <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} />
+      )}
     >
-      <View style={styles.header}>
-        {/* <View style={styles.topBar} /> */}
-        <Text style={styles.title}>{title}</Text>
-      </View>
-      <BottomSheetScrollView contentContainerStyle={styles.content}>
-        {children}
-      </BottomSheetScrollView>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.keyboardAvoid}
+      >
+        <View style={styles.header}>
+          <Text style={styles.title}>{title}</Text>
+        </View>
+        <BottomSheetScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          {children}
+        </BottomSheetScrollView>
+      </KeyboardAvoidingView>
     </BottomSheet>
   );
 };
 
-const stylesFn = (Colors:ThemeColors, Fonts:ThemeFonts, Layout:ThemeLayout) =>
+const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
   StyleSheet.create({
+    keyboardAvoid: {
+      flex: 1,
+    },
     header: {
       alignItems: 'center',
       paddingVertical: 10,
-    },
-    topBar: {
-      backgroundColor: Colors.lightGrey,
-      height: 5,
-      width: 40,
-      borderRadius: 20,
-      marginBottom: 10,
     },
     title: {
       ...Fonts.font600,
@@ -340,7 +445,7 @@ const stylesFn = (Colors:ThemeColors, Fonts:ThemeFonts, Layout:ThemeLayout) =>
     content: {
       paddingHorizontal: 20,
       paddingBottom: 30,
-      //backgroundColor:Colors.black
+      backgroundColor: Colors.black,
     },
   });
 
