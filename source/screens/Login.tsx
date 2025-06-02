@@ -37,6 +37,7 @@ import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
 import { moderateScale } from '../theme/scale';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
@@ -146,6 +147,7 @@ const LoginScreen = () => {
         console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
         if (userCredential?.user?.uid) {
           // store firebase token
+          AsyncStorage.setItem('authProvider',"google");
           dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken() }, false));
         }
       } else {
@@ -202,6 +204,7 @@ const LoginScreen = () => {
         const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
         console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
+        AsyncStorage.setItem('authProvider',"apple");
         dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
         // Send token to your backend to create a session
         //dispatch(loginWithApple({ idToken: identityToken }, false));

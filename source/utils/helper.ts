@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import auth from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import appleAuth from "@invertase/react-native-apple-authentication";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const getPastYearMonthRange = () => {
     const monthNames = [
@@ -41,41 +42,50 @@ export const isPlatformIos = () =>{
 
 export async function signOut() {
   try {
-    // Firebase sign-out
     const currentUser = auth().currentUser;
     if (currentUser) {
       await auth().signOut();
     }
-    
-    const isSignedInWithGoogle = GoogleSignin.hasPreviousSignIn();
-    if (isSignedInWithGoogle) {
-      try {
-        await GoogleSignin.revokeAccess();
-        console.log('Google access revoked');
-      } catch (revokeError) {
-        console.warn('Google revokeAccess error:', revokeError);
-      }
 
-      try {
-        await GoogleSignin.signOut();
-        console.log('Google sign-out successful');
-      } catch (signOutError) {
-        console.error('Google signOut error:', signOutError);
-        throw signOutError;
+    const provider = await AsyncStorage.getItem('authProvider');
+
+    if (provider === 'google') {
+      const isSignedInWithGoogle = await GoogleSignin.hasPreviousSignIn();
+      if (isSignedInWithGoogle) {
+        try {
+          await GoogleSignin.revokeAccess();
+          console.log('Google access revoked');
+        } catch (revokeError) {
+          console.warn('Google revokeAccess error:', revokeError);
+        }
+
+        try {
+          await GoogleSignin.signOut();
+          console.log('Google sign-out successful');
+        } catch (signOutError) {
+          console.error('Google signOut error:', signOutError);
+          throw signOutError;
+        }
       }
     }
 
-    try {
-      await appleAuth.performRequest({
-        requestedOperation: appleAuth.Operation.LOGOUT,
-      });
-      console.log('Apple sign-out attempted');
-    } catch (appleError) {
-      console.warn('Apple sign-out not supported or failed:', appleError);
+    if (provider === 'apple') {
+      try {
+        await appleAuth.performRequest({
+          requestedOperation: appleAuth.Operation.LOGOUT,
+        });
+        console.log('Apple sign-out attempted');
+      } catch (appleError) {
+        console.warn('Apple sign-out not supported or failed:', appleError);
+      }
     }
+
+    // Optionally clear the provider
+    await AsyncStorage.removeItem('authProvider');
 
   } catch (error) {
     console.error('Error during full sign-out:', error);
-    throw error; // Let UI react (e.g., navigate to login)
+    throw error;
   }
 }
+
