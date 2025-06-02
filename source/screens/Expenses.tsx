@@ -225,7 +225,7 @@ const ExpensesScreen = () => {
       case "Add":
         return {
           text: "Add Expense",
-          contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 320,
+          contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 400,
           handleClose : () => setCurrentBottomSheet(''),
           content: (
             <AddEditExpense

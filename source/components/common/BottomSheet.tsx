@@ -346,42 +346,47 @@
 
 // export default CustomBottomSheet;
 
-import React, { useMemo, useRef, useEffect, useCallback } from 'react';
+import React, {useMemo, useRef, useEffect, useCallback} from 'react';
 import {
   Text,
   View,
   StyleSheet,
-  Platform,
   KeyboardAvoidingView,
+  Platform,
+  Dimensions,
 } from 'react-native';
-import BottomSheet, {
-  BottomSheetScrollView,
-  BottomSheetBackdrop,
-} from '@gorhom/bottom-sheet';
-import { useTheme } from '../../hooks';
-import {
-  ThemeColors,
-  ThemeFonts,
-  ThemeLayout,
-} from '../../theme/theme.type';
+import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
+import {useTheme} from '../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 type Props = {
   open: boolean;
   onClose?: () => void;
   title: string;
   children: React.ReactNode;
-  snapHeights?: string[]; // e.g., ['40%', '70%'] or ['25%', '90%']
+  height?: number; // You pass 400 or 500, it converts to percentage internally
 };
+
+const {height: SCREEN_HEIGHT} = Dimensions.get('window');
 
 const CustomBottomSheet: React.FC<Props> = ({
   open,
   onClose,
   title,
   children,
-  snapHeights = ['40%', '90%'],
+  height,
 }) => {
   const sheetRef = useRef<BottomSheet>(null);
-  const { Colors, Fonts, Layout } = useTheme();
+  const {Colors, Fonts, Layout} = useTheme();
+
+  const snapPoints = useMemo(() => {
+    if (height && typeof height === 'number') {
+      const percentage = (height / SCREEN_HEIGHT) * 100;
+      return [`${percentage.toFixed(1)}%`];
+    }
+    return ['40%', '90%'];
+  }, [height]);
+
   const styles = useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
   useEffect(() => {
@@ -399,27 +404,22 @@ const CustomBottomSheet: React.FC<Props> = ({
   return (
     <BottomSheet
       ref={sheetRef}
-      snapPoints={snapHeights}
+      snapPoints={snapPoints}
       enablePanDownToClose
       onClose={handleClose}
       keyboardBehavior="interactive"
       keyboardBlurBehavior="restore"
-      backgroundStyle={{backgroundColor:'black'}}
-      backdropComponent={(props) => (
-        <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} />
-      )}
+      android_keyboardInputMode="adjustResize"
+      backgroundStyle={{backgroundColor:"black"}}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.keyboardAvoid}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={{flex: 1,backgroundColor:"black",paddingHorizontal:16}}
       >
         <View style={styles.header}>
           <Text style={styles.title}>{title}</Text>
         </View>
-        <BottomSheetScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-        >
+        <BottomSheetScrollView contentContainerStyle={styles.content}>
           {children}
         </BottomSheetScrollView>
       </KeyboardAvoidingView>
@@ -429,9 +429,6 @@ const CustomBottomSheet: React.FC<Props> = ({
 
 const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
   StyleSheet.create({
-    keyboardAvoid: {
-      flex: 1,
-    },
     header: {
       alignItems: 'center',
       paddingVertical: 10,
@@ -450,3 +447,4 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
   });
 
 export default CustomBottomSheet;
+
