@@ -291,7 +291,7 @@ const LoginScreen = () => {
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}
-            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, { marginRight: 10 }]}
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]}
           />
           <Button
             onPress={onAppleButtonPress}

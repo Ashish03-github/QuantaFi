@@ -4,7 +4,7 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import { isPlatformIos } from '../../../utils/helper';
 import { SCREEN_WIDTH } from '../../../theme/layout';
-import { scale } from '../../../theme/scale';
+import { moderateScale, scale, verticalScale } from '../../../theme/scale';
 
 const usePreAuthStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -46,7 +46,7 @@ const stylesFn = (
     lineContent: {
       ...Layout.row,
       ...Layout.alignItemsCenter,
-      ...Layout.justifyContentCenter,
+      ...Layout.justifyContentBetween,
       width: Layout.screenWidth.width - 60,
       marginVertical: 10,
     },
@@ -62,20 +62,25 @@ const stylesFn = (
       marginHorizontal: 10,
     },
     smallButton: {
-      paddingVertical: 5,
-      paddingHorizontal: 11,
+     paddingVertical: moderateScale(5),
+      paddingHorizontal: moderateScale(20)
+      // width:scale(SCREEN_WIDTH*0.35),
+      // borderRadius:scale(30),
+      // height:scale(30),
       // width:scale(SCREEN_WIDTH*0.35),
       // height:scale(30),
       // borderRadius:scale(20)
     },
     smallButtonIos:{
-      width:scale(SCREEN_WIDTH*0.4),
-      borderRadius:scale(30),
-      height:scale(30),
+      // width:scale(SCREEN_WIDTH*0.4),
+      // borderRadius:scale(30),
+      // height:scale(30),
+      paddingVertical: moderateScale(5),
+      paddingHorizontal: moderateScale(20)
     },
     bottomBtn: {
       ...Layout.alignItemSelfCenter,
-      marginTop: 10,
+      marginTop: verticalScale(10),
     },
     
   });
