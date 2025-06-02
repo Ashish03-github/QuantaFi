@@ -1,4 +1,4 @@
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import Animated, {
@@ -12,7 +12,7 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
-import {Gesture, GestureDetector} from 'react-native-gesture-handler';
+import {Gesture, GestureDetector, ScrollView} from 'react-native-gesture-handler';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
@@ -76,9 +76,13 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
               style={[styles.sheet, translateY]}
               entering={SlideInDown.springify().damping(15)}
               exiting={SlideOutDown}>
-              <View style={styles.topBar}></View>
-              <Text style={styles.title}>{props.title}</Text>
-              {props.children}
+              <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{flex: 1}}>
+                <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+                  <View style={styles.topBar}></View>
+                  <Text style={styles.title}>{props.title}</Text>
+                  {props.children}
+                </ScrollView>
+              </KeyboardAvoidingView>
             </Animated.View>
           </GestureDetector>
         </>
