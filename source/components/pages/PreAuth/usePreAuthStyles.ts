@@ -73,12 +73,12 @@ const stylesFn = (
       // borderRadius:scale(20)
     },
     smallButtonIos:{
-      // width:scale(SCREEN_WIDTH*0.4),
-      // borderRadius:scale(30),
-      // height:scale(30),
+      width:scale(SCREEN_WIDTH*0.4),
+      borderRadius:scale(30),
+      height:scale(20),
       marginHorizontal:moderateScale(3),
-      paddingVertical: moderateScale(5),
-      paddingHorizontal: moderateScale(20)
+      // paddingVertical: moderateScale(5),
+      // paddingHorizontal: moderateScale(20)
     },
     bottomBtn: {
       ...Layout.alignItemSelfCenter,

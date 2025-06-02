@@ -36,6 +36,7 @@ import { isPlatformIos } from '../utils/helper';
 import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
+import { moderateScale } from '../theme/scale';
 const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
@@ -291,7 +292,7 @@ const LoginScreen = () => {
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}
-            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]}
+            style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight:moderateScale(10)}]}
           />
           <Button
             onPress={onAppleButtonPress}
