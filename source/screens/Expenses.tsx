@@ -225,7 +225,7 @@ const ExpensesScreen = () => {
       case "Add":
         return {
           text: "Add Expense",
-          contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 400,
+          contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 320,
           handleClose : () => setCurrentBottomSheet(''),
           content: (
             <AddEditExpense
@@ -244,15 +244,15 @@ const ExpensesScreen = () => {
       case "Edit":
       return {
         text: `Update expenses for ${currentExpenseItem.category}`,
-        contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 450 : 280,
+        contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 280,
         handleClose : () => setCurrentBottomSheet(''),
         content: (
           <AddEditExpense
             activeCategories={activeCategories}
             currentExpenseItem={currentExpenseItem}
             setCurrentExpenseItem={setCurrentExpenseItem}
+             setIsSheetInputInFocus={setIsSheetInputInFocus}
             handleSaveExpense={handleAddExpense}
-            setIsSheetInputInFocus={setIsSheetInputInFocus}
             disabled={
               !(currentExpenseItem.expense && currentExpenseItem.category) ||
               currentExpenseItem.expense === '0'

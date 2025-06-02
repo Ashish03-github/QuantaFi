@@ -66,11 +66,11 @@ const Main = () => {
   // },[])
 
   return (
-    <GestureHandlerRootView style={{flex: 1}}>
+    // <GestureHandlerRootView style={{flex: 1}}>
       <Provider store={store}>
         <App />
       </Provider>
-    </GestureHandlerRootView>
+    // </GestureHandlerRootView>
   );
 };
 
