@@ -32,6 +32,7 @@ interface AddEditBudgetProps {
   >;
   activeCategories: {label: string; value: string}[];
   handleSaveBudget?: (event: GestureResponderEvent) => void;
+  setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const AddEditBudget: React.FC<AddEditBudgetProps> = ({
@@ -42,6 +43,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
   setCurrentBudgetItem,
   activeCategories,
   handleSaveBudget,
+  setIsSheetInputInFocus
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -54,6 +56,8 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
       <IncDecInputBox
         placeholder="0"
         value={currentBudgetItem.budget}
+        onFocus={()=> setIsSheetInputInFocus(true) }
+        onBlur={()=> setIsSheetInputInFocus(false) }
         keyboardType="number-pad"
         onChangeText={data =>
           setCurrentBudgetItem(prevVal => ({

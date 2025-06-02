@@ -1,4 +1,4 @@
-import {View, Text, ScrollView} from 'react-native';
+import {View, Text, ScrollView, Platform} from 'react-native';
 import React from 'react';
 import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
@@ -225,7 +225,7 @@ const ExpensesScreen = () => {
       case "Add":
         return {
           text: "Add Expense",
-          contentHeight: 320,
+          contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 320,
           handleClose : () => setCurrentBottomSheet(''),
           content: (
             <AddEditExpense
@@ -244,7 +244,7 @@ const ExpensesScreen = () => {
       case "Edit":
       return {
         text: `Update expenses for ${currentExpenseItem.category}`,
-        contentHeight:280,
+        contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 450 : 280,
         handleClose : () => setCurrentBottomSheet(''),
         content: (
           <AddEditExpense

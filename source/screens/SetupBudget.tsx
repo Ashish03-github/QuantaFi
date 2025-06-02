@@ -1,4 +1,4 @@
-import {View, Text, Image, StyleSheet} from 'react-native';
+import {View, Text, Image, StyleSheet, KeyboardAvoidingView, Platform} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
@@ -10,7 +10,7 @@ import {
   useUpdateBudget,
 } from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
-import {SCREEN_WIDTH} from '../theme/layout';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../theme/layout';
 import {
   Button,
   Dropdown,
@@ -22,6 +22,7 @@ import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 import {getMonthName} from '../utils/datetime';
 import {ICategory, ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface ICat {
   label: string;
@@ -149,7 +150,15 @@ const SetupBudgetScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      //contentContainerStyle={{ height:SCREEN_HEIGHT }}
+      //enableOnAndroid={true}
+      //extraScrollHeight={100}
+      //keyboardShouldPersistTaps="handled"
+      //showsVerticalScrollIndicator={false}
+      style={styles.container}
+      >
       <Image
         source={require('../../assets/images/budget.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
@@ -290,7 +299,7 @@ const SetupBudgetScreen = () => {
           onPress={handleSaveBudget}
         />
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

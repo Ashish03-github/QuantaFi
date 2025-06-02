@@ -14,6 +14,7 @@ import { createNotificationChannel } from './source/utils/FCMService/Notificatio
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Colors } from './source/theme';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
   await createNotificationChannel();
@@ -65,9 +66,11 @@ const Main = () => {
   // },[])
 
   return (
-    <Provider store={store}>
-      <App />
-    </Provider>
+    <GestureHandlerRootView style={{flex: 1}}>
+      <Provider store={store}>
+        <App />
+      </Provider>
+    </GestureHandlerRootView>
   );
 };
 

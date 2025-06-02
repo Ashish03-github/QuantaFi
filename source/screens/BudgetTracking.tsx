@@ -19,7 +19,7 @@ import {
   DeleteBudget,
   useBudgetStyles,
 } from '../components/pages/BudgetTracking';
-import {ScrollView} from 'react-native';
+import {Platform, ScrollView} from 'react-native';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
@@ -82,6 +82,7 @@ const BudgetTrackingScreen = () => {
   }>({startDate: '', endDate: ''});
   
   const [ deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({ budgetId:'', categoryId:'', text:''})
+  const [ isSheetInputInFocus, setIsSheetInputInFocus ] = React.useState<boolean>(false)
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -319,6 +320,7 @@ const BudgetTrackingScreen = () => {
             setCustomCategoryName={setCustomCategoryName}
             activeCategories={activeCategories}
             currentBudgetItem={currentBudgetItem}
+            setIsSheetInputInFocus={setIsSheetInputInFocus}
             setCurrentBudgetItem={setCurrentBudgetItem}
             handleSaveBudget={handleSaveBudget}
             disabled={
