@@ -15,6 +15,7 @@ import {
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {btnOpacity} from '../../theme/variables';
+import { moderateScale, verticalScale } from '../../theme/scale';
 
 const BottomTab = () => {
   const navigation = useNavigation<DrawerNavigation>();
@@ -132,12 +133,12 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       position: 'absolute',
-      bottom: 15,
-      left: 15,
-      right: 15,
+      bottom: verticalScale(15),
+      left: moderateScale(15),
+      right: moderateScale(15),
       borderRadius: 1000,
-      paddingVertical: 10,
-      paddingHorizontal: 10,
+      paddingVertical: moderateScale(10),
+      paddingHorizontal: moderateScale(10),
       backgroundColor: Colors.backgroundColor2,
       zIndex: 100,
       ...Layout.rowHCenter,
@@ -147,16 +148,16 @@ const stylesFn = (
     link: {
       ...Layout.alignItemsCenter,
       backgroundColor: Colors.backgroundColor,
-      paddingVertical: 5,
-      paddingHorizontal: 10,
+      paddingVertical: moderateScale(5),
+      paddingHorizontal: moderateScale(10),
       borderRadius: 40,
       width: '20%',
     },
     linkActive: {
       ...Layout.alignItemsCenter,
       backgroundColor: Colors.primaryColor,
-      paddingVertical: 5,
-      paddingHorizontal: 10,
+      paddingVertical: moderateScale(5),
+      paddingHorizontal: moderateScale(10),
       borderRadius: 40,
       width: '20%',
     },
