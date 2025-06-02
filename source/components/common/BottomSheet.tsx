@@ -1,4 +1,4 @@
-import {KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import Animated, {
@@ -12,7 +12,7 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
-import {Gesture, GestureDetector, ScrollView} from 'react-native-gesture-handler';
+import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
@@ -71,30 +71,16 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
             exiting={FadeOut}
             onPress={toggleSheet}
           />
-         <GestureDetector gesture={pan}>
-          <Animated.View
-            style={[styles.sheet, translateY]}
-            entering={SlideInDown.springify().damping(15)}
-            exiting={SlideOutDown}>
-            
-            <KeyboardAvoidingView
-              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-              style={{ flex: 1 }}
-              keyboardVerticalOffset={Platform.OS === 'ios' ? 50 : 0} // tune this based on your header/drawer/tab height
-            >
-              <ScrollView
-                contentContainerStyle={{ paddingBottom: 20 }}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}
-              >
-                <View style={styles.topBar} />
-                <Text style={styles.title}>{props.title}</Text>
-                {props.children}
-              </ScrollView>
-            </KeyboardAvoidingView>
-            
-          </Animated.View>
-        </GestureDetector>
+          <GestureDetector gesture={pan}>
+            <Animated.View
+              style={[styles.sheet, translateY]}
+              entering={SlideInDown.springify().damping(15)}
+              exiting={SlideOutDown}>
+              <View style={styles.topBar}></View>
+              <Text style={styles.title}>{props.title}</Text>
+              {props.children}
+            </Animated.View>
+          </GestureDetector>
         </>
       )}
     </>
@@ -128,7 +114,6 @@ const stylesFn = (
     },
     topBar: {
       backgroundColor: Colors.lightGrey,
-      ...Layout.alignItemSelfCenter,
       height: 5,
       width: 40,
       borderRadius: 20,
@@ -137,7 +122,6 @@ const stylesFn = (
     title: {
       ...Fonts.font600,
       ...Fonts.defaultFontSize,
-      ...Layout.alignItemSelfCenter,
       color: Colors.white,
       marginBottom: 10,
     },
