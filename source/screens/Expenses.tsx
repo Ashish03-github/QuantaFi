@@ -39,6 +39,7 @@ const ExpensesScreen = () => {
   >('monthly');
 
   const date = new Date();
+  const [ isSheetInputInFocus, setIsSheetInputInFocus ] = React.useState<boolean>(false)
   const [currentMonth, setCurrentMonth] = React.useState<string>(
     getMonthName(date.getMonth()),
   );
@@ -224,7 +225,7 @@ const ExpensesScreen = () => {
       case "Add":
         return {
           text: "Add Expense",
-          contentHeight:320,
+          contentHeight: 320,
           handleClose : () => setCurrentBottomSheet(''),
           content: (
             <AddEditExpense
@@ -232,6 +233,7 @@ const ExpensesScreen = () => {
               currentExpenseItem={currentExpenseItem}
               setCurrentExpenseItem={setCurrentExpenseItem}
               handleSaveExpense={handleAddExpense}
+              setIsSheetInputInFocus={setIsSheetInputInFocus}
               disabled={
                 !(currentExpenseItem.expense && currentExpenseItem.category) ||
                 currentExpenseItem.expense === '0'
@@ -250,6 +252,7 @@ const ExpensesScreen = () => {
             currentExpenseItem={currentExpenseItem}
             setCurrentExpenseItem={setCurrentExpenseItem}
             handleSaveExpense={handleAddExpense}
+            setIsSheetInputInFocus={setIsSheetInputInFocus}
             disabled={
               !(currentExpenseItem.expense && currentExpenseItem.category) ||
               currentExpenseItem.expense === '0'
