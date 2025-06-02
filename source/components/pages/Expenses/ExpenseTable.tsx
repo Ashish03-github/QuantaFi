@@ -3,6 +3,7 @@ import React from 'react';
 import {useTheme} from '../../../hooks';
 import { useBudgetStyles } from '../BudgetTracking';
 import {CustomizableSkeleton, Dropdown, DropdownSkeleton, SimpleButton, Table} from '../../common';
+import { moderateScale, scale } from '../../../theme/scale';
 
 interface BudgetTableProps {
   expenseCategories: string[];
@@ -59,9 +60,9 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
               selectedTextStyle={{...Fonts.sz11,overflow:"hidden"}}
               placeholderTextStyle={{...Fonts.sz11,overflow:"hidden"}}
               onChange={item => setSelectedCategory(item.value)}
-              dropDownStyle={{width: Layout.screenWidth.width / 4,overflow:"hidden"}}
-              containerStyle={{width: Layout.screenWidth.width / 5}}
-              style={{paddingVertical: 4,paddingHorizontal:10}}
+              dropDownStyle={{width: scale(120)}}
+              containerStyle={{width: scale(110)}}
+              style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
             />
           
           <Dropdown
@@ -70,11 +71,11 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
             value={selectedRange}
             placeholder="Select Category"
             onChange={item => setSelectedRange(item.value)}
-            containerStyle={{width: Layout.screenWidth.width / 3.2}}
-            dropDownStyle={{width: Layout.screenWidth.width / 3.5}}
+            containerStyle={{width: scale(120)}}
+            dropDownStyle={{width: scale(120)}}
             selectedTextStyle={{...Fonts.sz11}}
             placeholderTextStyle={{...Fonts.sz11}}
-            style={{paddingVertical: 4,paddingHorizontal:10}}
+            style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
           />
           </>
         )}
