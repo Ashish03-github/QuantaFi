@@ -22,7 +22,7 @@ interface AddEditExpenseProps {
   >;
   activeCategories: {label: string; value: string}[];
   handleSaveExpense?: (event: GestureResponderEvent) => void;
-  setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
+  //setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const AddEditExpense: React.FC<AddEditExpenseProps> = ({
@@ -31,7 +31,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
   setCurrentExpenseItem,
   activeCategories,
   handleSaveExpense,
-  setIsSheetInputInFocus
+  //setIsSheetInputInFocus
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -45,8 +45,8 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
         placeholder="0"
         value={currentExpenseItem.expense}
         keyboardType="number-pad"
-        onFocus={()=> setIsSheetInputInFocus(true) }
-        onBlur={()=> setIsSheetInputInFocus(false) }
+        // onFocus={()=> setIsSheetInputInFocus(true) }
+        // onBlur={()=> setIsSheetInputInFocus(false) }
         onChangeText={data =>
           setCurrentExpenseItem(prevVal => ({
             ...prevVal,

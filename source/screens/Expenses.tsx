@@ -233,7 +233,7 @@ const ExpensesScreen = () => {
               currentExpenseItem={currentExpenseItem}
               setCurrentExpenseItem={setCurrentExpenseItem}
               handleSaveExpense={handleAddExpense}
-              setIsSheetInputInFocus={setIsSheetInputInFocus}
+              //setIsSheetInputInFocus={setIsSheetInputInFocus}
               disabled={
                 !(currentExpenseItem.expense && currentExpenseItem.category) ||
                 currentExpenseItem.expense === '0'
@@ -251,7 +251,7 @@ const ExpensesScreen = () => {
             activeCategories={activeCategories}
             currentExpenseItem={currentExpenseItem}
             setCurrentExpenseItem={setCurrentExpenseItem}
-            setIsSheetInputInFocus={setIsSheetInputInFocus}
+            //setIsSheetInputInFocus={setIsSheetInputInFocus}
             handleSaveExpense={handleAddExpense}
             disabled={
               !(currentExpenseItem.expense && currentExpenseItem.category) ||
