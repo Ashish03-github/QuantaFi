@@ -2,7 +2,7 @@ import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
-import { scale } from '../../../theme/scale';
+import { moderateScale, scale, verticalScale } from '../../../theme/scale';
 import { isPlatformIos } from '../../../utils/helper';
 
 const useBudgetStyles = () => {
@@ -124,6 +124,17 @@ const stylesFn = (
       color: Colors.white,
       textAlign: 'right',
     },
+    graphLabelContainerStyle:{
+      marginBottom: verticalScale(16),
+      marginLeft: moderateScale(-22),
+      position:"absolute"
+    },
+    graphLabelMarkerTextStyle:{
+      ...Fonts.sz12,
+      ...Fonts.font500Italic,
+      color:Colors.white,
+      zIndex:10001
+    }
   });
 
 export default useBudgetStyles;

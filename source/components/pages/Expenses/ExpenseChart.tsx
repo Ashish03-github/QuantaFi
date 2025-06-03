@@ -10,10 +10,11 @@ import {
 import { BarChart } from 'react-native-gifted-charts';
 import { Dropdown, DropdownSkeleton} from '../../common';
 import {useTheme} from '../../../hooks';
-import {SCREEN_HEIGHT} from '../../../theme/layout';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
 import {IChartDataRes} from '../../../hooks/index.type';
+import { scale } from '../../../theme/scale';
 
 interface ExpenseChartProps {
   getChartDataLoading: boolean;
@@ -167,20 +168,70 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
       }
     }, [currentChartData]),
   );
-  const barData = [
-    { value: 10, label: 'Jan' },
-    { value: 20, label: 'Feb' },
-    { value: 15, label: 'Mar' },
-    { value: 30, label: 'Apr' },
-    { value: 25, label: 'May' },
-  ];
-  const lineData = [
-    { value: 15, label: 'Jan' },
-    { value: 25, label: 'Feb' },
-    { value: 20, label: 'Mar' },
-    { value: 35, label: 'Apr' },
-    { value: 30, label: 'May' },
-  ];
+
+  // const barData = [
+  //   { 
+  //     value: 10, 
+  //     label: 'Food',
+  //     marker: 'Budget: 50'
+  //   },
+  //   { value: 20, label: 'Rent',marker: 'Budget: 50' },
+  //   { value: 15, label: 'Utilities',marker: 'Budget: 50'},
+  //   { value: 30, label: 'Entertainment',marker: 'Budget: 50'},
+  // ];
+
+  // const lineData = [
+  //   { value: 8, label: 'Food',marker: 'Expense: 90' },
+  //   { value: 18, label: 'Rent',marker: 'Expense: 60' },
+  //   { value: 10, label: 'Utilities',marker: 'Expense: 80' },
+  //   { value: 25, label: 'Entertainment',marker: 'Expense: 40' },
+  // ];
+ 
+  const lineConfig = {
+    thickness: 2,
+    curved: true,
+    curvature: 0.15,
+    dataPointsRadius: 4,
+    color: Colors.primaryColor,
+    dataPointsColor: Colors.primaryColor,
+  }
+
+  const graphValues = (apiResponse) => {
+    if (!apiResponse || !apiResponse.data || !apiResponse.xAxisData) {
+      return { updatedBarData: [], updatedLineData: [] };
+    }
+
+    const { xAxisData, data } = apiResponse;
+
+    const barValues = data.barData?.dataSets?.[0]?.values || [];
+    const lineValues = data.lineData?.dataSets?.[0]?.values || [];
+
+    const updatedBarData = xAxisData.map((label:string, index:number) => {
+      const barItem = barValues[index] || { y: 0 };
+      const lineItem = lineValues[index] || { y: 0 };
+
+      return {
+        label,
+        value: barItem.y,
+        marker: `Budget: $${barItem.y} \nExpense: $${lineItem.y}`,
+      };
+    });
+
+    const updatedLineData = xAxisData.map((label:string, index:number) => {
+      const lineItem = lineValues[index] || { y: 0 };
+      return {
+        label,
+        value: lineItem.y,
+        marker: `Expense: $${lineItem.y}`,
+      };
+    });
+
+    return { updatedBarData, updatedLineData };
+  };
+
+  const { updatedBarData, updatedLineData } = graphValues(chartData)
+  
+
   return (
     <View style={styles.chartContainer}>
       <Text style={styles.heading}>Expenses</Text>
@@ -224,24 +275,36 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
       {getChartDataLoading ? (
         <BudgetChartSkeleton />
       ) : chartData && Object.keys(chartData.data).length ? (
-        <BarChart
-        width={300}
-        height={200}
-        barWidth={22}
-        noOfSections={5}
-        barBorderRadius={4}
-        frontColor="#FF5733"
-        data={barData}
-        yAxisThickness={0}
-        xAxisThickness={0}
-        showLine
-        lineData={lineData}
-        lineConfig={{
-          color: '#33FF57',
-          thickness: 2,
-          dataPointsRadius: 5,
-        }}
-      />
+        <View style={{marginTop:scale(20)}}>
+          <BarChart
+            data={updatedBarData}
+            lineData={updatedLineData}
+            width={SCREEN_WIDTH - scale(40)}
+            height={250}
+            barWidth={scale(28)}
+            barBorderRadius={scale(30)}
+            frontColor={Colors.backgroundColor2}
+            showLine={true}
+            hideRules={true}
+            noOfSections={6}
+            yAxisThickness={1}
+            xAxisThickness={1}
+            initialSpacing={30}
+            xAxisColor={Colors.white}
+            yAxisColor={Colors.white}
+            yAxisTextStyle={styles.graphLabelMarkerTextStyle}
+            spacing={(SCREEN_WIDTH - scale(40)) / 5 - scale(35)}
+            xAxisLabelTextStyle={styles.graphLabelMarkerTextStyle}
+            lineConfig={lineConfig}
+            renderTooltip={(item:{value:number,label:string,marker:string}, index:number) => {
+              return (
+                <View key={index.toString()} style={styles.graphLabelContainerStyle}>
+                  <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
+                </View>
+              );
+          }}
+          />
+        </View>
       ) : null}
     </View>
   );
