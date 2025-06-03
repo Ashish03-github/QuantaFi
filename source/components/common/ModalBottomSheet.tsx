@@ -72,7 +72,7 @@ const stylesFn = (
   StyleSheet.create({
     backdrop: {
       flex: 1,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      backgroundColor: 'rgba(0, 0, 0, 0)',
     },
     sheetContainer: {
       position: 'absolute',
@@ -99,6 +99,7 @@ const stylesFn = (
       ...Fonts.font600,
       ...Fonts.defaultFontSize,
       color: Colors.white,
+      textAlign:"center",
       marginBottom: 10,
     },
   });

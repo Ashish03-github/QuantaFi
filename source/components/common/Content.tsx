@@ -21,7 +21,6 @@ import BottomSheet from './BottomSheet';
 import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
 import { isPlatformIos } from '../../utils/helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import ModalBottomSheet from './ModalBottomSheet';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -144,13 +143,13 @@ const Content: FC<ContentProps> = props => {
           <SavePersonalInfo />
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
-        <ModalBottomSheet
+        <BottomSheet
           open={props.showBottomSheet}
           onClose={props.onCloseBottomSheet}
           height={props.bottomSheetHeight}
           title={props.bottomSheetTitle}>
           {props.bottomSheetContent}
-        </ModalBottomSheet>
+        </BottomSheet>
       ) : null}
     </SafeAreaView>
   );
