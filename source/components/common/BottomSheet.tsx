@@ -32,7 +32,7 @@ type BottomSheetProps = PropsWithChildren<{
   open: boolean;
   title: string;
   height?: number;
-  keyboardAware?: boolean; // <-- new prop
+  keyboardAware?: boolean;
   onClose?: () => void;
 }>;
 

@@ -147,6 +147,7 @@ const Content: FC<ContentProps> = props => {
           open={props.showBottomSheet}
           onClose={props.onCloseBottomSheet}
           height={props.bottomSheetHeight}
+          keyboardAware={true}
           title={props.bottomSheetTitle}>
           {props.bottomSheetContent}
         </BottomSheet>
