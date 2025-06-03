@@ -1,13 +1,14 @@
-import {View, Text, processColor} from 'react-native';
+import {View, Text, processColor, StyleSheet} from 'react-native';
 import React, {useCallback} from 'react';
 import useBudgetStyles from '../BudgetTracking/useBudgetStyles';
 import {
   BarDataset,
   CombinedData,
-  LineDataset,
-  LineDatasetConfig,
+  LineDataset,LineChart,
+  LineDatasetConfig,CombinedChart
 } from 'react-native-charts-wrapper';
-import {CombinedChart, Dropdown, DropdownSkeleton} from '../../common';
+import { BarChart } from 'react-native-gifted-charts';
+import { Dropdown, DropdownSkeleton} from '../../common';
 import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
@@ -166,7 +167,20 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
       }
     }, [currentChartData]),
   );
-
+  const barData = [
+    { value: 10, label: 'Jan' },
+    { value: 20, label: 'Feb' },
+    { value: 15, label: 'Mar' },
+    { value: 30, label: 'Apr' },
+    { value: 25, label: 'May' },
+  ];
+  const lineData = [
+    { value: 15, label: 'Jan' },
+    { value: 25, label: 'Feb' },
+    { value: 20, label: 'Mar' },
+    { value: 35, label: 'Apr' },
+    { value: 30, label: 'May' },
+  ];
   return (
     <View style={styles.chartContainer}>
       <Text style={styles.heading}>Expenses</Text>
@@ -210,18 +224,35 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
       {getChartDataLoading ? (
         <BudgetChartSkeleton />
       ) : chartData && Object.keys(chartData.data).length ? (
-        <CombinedChart
-          // data={data}
-          // xAxisData={axisData}
-          xAxisData={chartData?.xAxisData}
-          data={chartDataFormatted}
-          drawXGridLines={false}
-          drawYGridLines={false}
-          style={{height: SCREEN_HEIGHT / 4}}
-        />
+        <BarChart
+        width={300}
+        height={200}
+        barWidth={22}
+        noOfSections={5}
+        barBorderRadius={4}
+        frontColor="#FF5733"
+        data={barData}
+        yAxisThickness={0}
+        xAxisThickness={0}
+        showLine
+        lineData={lineData}
+        lineConfig={{
+          color: '#33FF57',
+          thickness: 2,
+          dataPointsRadius: 5,
+        }}
+      />
       ) : null}
     </View>
   );
 };
-
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5FCFF',
+  },
+  chart: {
+   
+  },
+});
 export default ExpenseChart;

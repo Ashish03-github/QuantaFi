@@ -17,13 +17,10 @@ require Pod::Executable.execute_command('node', ['-p',
   
   target 'QuantaFI' do
     config = use_native_modules!
-    
+   
     # ✅ DO NOT use any `use_frameworks!` line — Firebase prefers static libraries
     use_frameworks! :linkage => :static
-    $RNFirebaseAsStaticFramework = true
-
-    #pod 'SwiftyJSON', git: 'https://github.com/SwiftyJSON/SwiftyJSON.git'
-    #pod 'Charts', git: 'https://github.com/danielgindi/Charts.git'
+    $RNFirebaseAsStaticFramework = true   
     
     use_react_native!(
       :path => config[:reactNativePath],
