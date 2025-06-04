@@ -157,8 +157,7 @@ const MyProfile = () => {
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        style={{height: SCREEN_HEIGHT - scale(180)}}>
+        showsVerticalScrollIndicator={false}>
         <UserDetailsCard
           setCurrentBottomSheet={setCurrentBottomSheet}
           loading={loggedInUser.loading || saveProfileLoading}

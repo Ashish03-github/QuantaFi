@@ -2,7 +2,8 @@ import { View, Text, StyleSheet } from 'react-native'
 import React from 'react'
 import { useTheme } from '../../../hooks'
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
-import { scale } from '../../../theme/scale'
+import { scale, verticalScale } from '../../../theme/scale'
+import layout, { SCREEN_HEIGHT } from '../../../theme/layout'
 
 const useNotificationStyle = () => {
 
@@ -91,9 +92,9 @@ const styleFn = (
     color:Colors.white
   },
   noNotificationContainer:{
-    flex:1,
-    justifyContent:"center",
-    alignItems:"center"
+    height: SCREEN_HEIGHT - verticalScale(194),
+    ...Layout.alignItemsCenter,
+    ...Layout.justifyContentCenter,
   },
   noNotificationText:{
     ...Fonts.sz12,
