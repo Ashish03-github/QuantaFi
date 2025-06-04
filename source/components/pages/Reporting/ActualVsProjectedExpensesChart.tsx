@@ -87,84 +87,7 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   //   }
   // }, [actualVsProjectedExpenseChartData]);
 
-  console.log("Formated chart data ==>",actualVsProjectedExpenseChartData?.data);
   
-
-  const data = [
-    {value: 2500, frontColor: Colors.backgroundColor2, spacing: 6, label:'Jan'},
-    {value: 2400, frontColor: Colors.primaryColor },
-
-    {value: 3500, frontColor: Colors.backgroundColor2, spacing: 6, label:'Feb'},
-    {value: 3000, frontColor: Colors.primaryColor },
-
-    {value: 4500, frontColor: Colors.backgroundColor2, spacing: 6, label:'Mar'},
-    {value: 4000, frontColor: Colors.primaryColor },
-
-    {value: 5200, frontColor: Colors.backgroundColor2, spacing: 6, label:'Apr'},
-    {value: 4900, frontColor: Colors.primaryColor },
-
-    {value: 3000, frontColor: Colors.backgroundColor2, spacing: 6, label:'May'},
-    {value: 2800, frontColor: Colors.primaryColor },
-  ];
-
-  // const convertChartData = (barData, lineData, colors) => {
-  //   const actualValues = barData?.dataSets?.[0]?.values || [];
-  //   const projectedValues = lineData?.dataSets?.[0]?.values || [];
-
-  //   const chartData = [];
-
-  //   for (let i = 0; i < projectedValues.length; i++) {
-  //     const projected = projectedValues[i];
-  //     console.log("Projected Values =>",projected)
-  //     const actual = actualValues[i];
-
-  //     const label = projected?.marker?.split('-')?.[1]?.trim()?.split(' ')?.[0] || '';
-
-  //     chartData.push({
-  //       value: projected.y,
-  //       frontColor: colors.backgroundColor2,
-  //       spacing: 6,
-  //       label,
-  //     });
-
-  //     chartData.push({
-  //       value: actual.y,
-  //       frontColor: colors.primaryColor,
-  //     });
-  //   }
-
-  //   return chartData;
-  // };
-
-  // const chart = convertChartData(chartDataFormatted.barData, chartDataFormatted.lineData, Colors);
-  // console.log(chart);
-
-  // const convertToChartData = (response, colors) => {
-  //   const { monthwiseData } = response;
-  //   const chartData = [];
-  //   monthwiseData.forEach((item, index:number) => {
-  //     const label = item.month.split(' ')[0];
-  //     chartData.push({
-  //       value: item.budgeted,
-  //       frontColor: colors.backgroundColor2,
-  //       spacing: 6,
-  //       label,
-  //     });
-  //     chartData.push({
-  //       value: item.spent,
-  //       frontColor: colors.primaryColor,
-  //     });
-  //   });
-  //   return chartData;
-  // };
-
-  // const graphColors = {
-  //   backgroundColor2: '#88E1FA',
-  //   primaryColor: '#005871',
-  // };
-
-  // const chartData = convertToChartData(actualVsProjectedExpenseChartData, graphColors);
-  // console.log(chartData);
 
   return (
     <View style={styles.barCharContainer}>
@@ -195,7 +118,9 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
           // xAxisLabelTextStyle={{color: 'white', textAlign: 'center'}}
           renderTooltip={(item:{value:number,label:string,marker:string}, index:number) => {
             return (
-              <View key={index.toString()} style={styles.graphLabelContainerStyle}>
+              <View 
+                key={index.toString()} 
+                style={ item.value === 0 ? styles.graphLabelContainerWithoutValue : styles.graphLabelContainerStyle}>
                 <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
               </View>
             );
