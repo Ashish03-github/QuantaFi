@@ -76,7 +76,7 @@ const ActualVsProjectedExpenses = () => {
                       {backgroundColor: Colors.backgroundColor2},
                     ]}
                   />
-                  <Text style={styles.graphIndicatorText}>Active</Text>
+                  <Text style={styles.graphIndicatorText}>Actual</Text>
                 </View>
                 <View style={styles.legendContainer}>
                   <View
@@ -93,9 +93,7 @@ const ActualVsProjectedExpenses = () => {
 
           <ActualVsProjectedExpensesChart
             xAxisData={xAxisData}
-            actualVsProjectedExpenseChartData={
-              actualVsProjectedExpenseChartData
-            }
+            actualVsProjectedExpenseChartData={ actualVsProjectedExpenseChartData }
           />
         </>
       )}

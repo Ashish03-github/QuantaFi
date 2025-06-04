@@ -34,9 +34,13 @@ const useSaveBills = (billId?: string) => {
       formData,
     );
 
-    console.log("Response =>",response)
+    //console.log("Response =>",response)
     if (response?.success) {
       showToast('success', response.message);
+    }
+
+    if(response?.success && response.warning){
+      showToast("warning",response.warning)
     }
 
     if (!response?.success && response?.message) {

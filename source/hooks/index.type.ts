@@ -95,6 +95,7 @@ export interface IBillDetails {
 export interface ISaveBillRes {
   success: boolean;
   message: string;
+  warning?:string;
   bill: {
     user: string;
     name: string;
