@@ -300,7 +300,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               return (
                 <View 
                   key={index.toString()} 
-                  style={ item.value === 0 ? styles.graphLabelContainerStyle : [styles.graphLabelContainerStyle, { marginBottom: verticalScale(20) }]}>
+                  style={ item.value === 0 ? styles.graphLabelContainerStyle : [styles.graphLabelContainerStyle, { marginBottom: verticalScale(20), position:"relative" }]}>
                   <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
                 </View>
               );
