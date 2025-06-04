@@ -134,6 +134,11 @@ const stylesFn = (
       ...Fonts.font500Italic,
       color:Colors.white,
       zIndex:10001
+    },
+    graphLabelContainerWithoutValue:{
+      marginBottom: verticalScale(16),
+      marginLeft: moderateScale(-22),
+      // position:"absolute"
     }
   });
 

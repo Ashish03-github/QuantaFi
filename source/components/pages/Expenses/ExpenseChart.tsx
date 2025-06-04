@@ -14,7 +14,7 @@ import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
 import {IChartDataRes} from '../../../hooks/index.type';
-import { scale, verticalScale } from '../../../theme/scale';
+import { scale } from '../../../theme/scale';
 
 interface ExpenseChartProps {
   getChartDataLoading: boolean;
@@ -300,7 +300,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               return (
                 <View 
                   key={index.toString()} 
-                  style={ item.value === 0 ? styles.graphLabelContainerStyle : [styles.graphLabelContainerStyle, { marginBottom: verticalScale(20), position:"relative" }]}>
+                  style={ item.value === 0 ? styles.graphLabelContainerWithoutValue : styles.graphLabelContainerStyle}>
                   <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
                 </View>
               );
