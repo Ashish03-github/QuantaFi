@@ -26,7 +26,7 @@ import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
 import {getMonthIndex, getMonthName} from '../utils/datetime';
 import { ICategory as IBudgetCategory } from '../hooks/index.type';
 import { formatCurrency } from '../utils/formattedText';
-import { scale } from '../theme/scale';
+import { scale, verticalScale } from '../theme/scale';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface ICategory {
@@ -83,7 +83,7 @@ const BudgetTrackingScreen = () => {
   
   const [ deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({ budgetId:'', categoryId:'', text:''})
   const [ isSheetInputInFocus, setIsSheetInputInFocus ] = React.useState<boolean>(false)
-
+  const [bottomSheetHeight, setBottomSheetHeight] = React.useState<number>(320);
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
@@ -184,6 +184,17 @@ const BudgetTrackingScreen = () => {
       onPress: () => setCurrentBudget('Yearly'),
     },
   ];
+
+  // React.useEffect(() => {
+  //   if (currentButtomSheet === 'addEdit') {
+  //     if (currentBudgetItem.category === 'addNew') {
+  //       setBottomSheetHeight(customCategoryName.error ? 480 : 440);
+  //     } else {
+  //       setBottomSheetHeight(320);
+  //     }
+  //   }
+  // }, [customCategoryName.error, currentBudgetItem.category, currentButtomSheet]);
+
 
   const handleCloseAddEditBottomSheet = () => {
     setCurrentBottomSheet('');
@@ -303,17 +314,18 @@ const BudgetTrackingScreen = () => {
     switch (currentButtomSheet) {
       case 'addEdit':
         returnValue.text = currentBudgetItem._id
-          ? `Update budget for ${currentBudgetItem.category}`
-          : 'Set a budget';
+        ? `Update budget for ${currentBudgetItem.category}`
+        : 'Set a budget';
         returnValue.handleClose = handleCloseAddEditBottomSheet;
-        returnValue.contentHeight =
-          currentBudgetItem.category === 'addNew'
-            ? customCategoryName.error
-              ? 440
-              : 400
-            : currentBudgetItem._id
-            ? 280
-            : 320;
+
+        const isAddingNewCategory = currentBudgetItem.category === 'addNew';
+        const hasError = customCategoryName.error;
+
+        if (isAddingNewCategory) {
+          returnValue.contentHeight = hasError ? 480 : 440;
+        } else {
+          returnValue.contentHeight = verticalScale(360);
+        }
         returnValue.content = (
           <AddEditBudget
             customCategoryName={customCategoryName}
@@ -383,6 +395,19 @@ const BudgetTrackingScreen = () => {
     return returnValue;
   };
 
+  const shouldShowAddBtn = React.useMemo(() => {
+    if (currentBudget !== 'Monthly') return false;
+
+    const selectedMonthIndex = getMonthIndex(currentMonth);
+    const today = new Date();
+    const currentMonthIndex = today.getMonth();
+    const currentYearValue = today.getFullYear();
+    return (
+      currentYear > currentYearValue ||
+      (currentYear === currentYearValue && selectedMonthIndex >= currentMonthIndex)
+    );
+  }, [currentBudget, currentMonth, currentYear]);
+
   return (
     <Content
       headerText="Budget Tracking"
@@ -406,7 +431,7 @@ const BudgetTrackingScreen = () => {
             isDeletingInProgress
           }
           buttons={buttons}
-          showAddBtn={currentBudget === 'Monthly'}
+          showAddBtn={shouldShowAddBtn}
           onAddMore={() => setCurrentBottomSheet('addEdit')}
           budgetData={budgetData}
           headingText={

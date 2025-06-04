@@ -82,6 +82,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       width: SCREEN_WIDTH - scale(40),
       marginTop: scale(20),
       height:scale(200),
+      marginBottom:verticalScale(10)
     },
     graphLabelContainerStyle:{
       marginBottom: verticalScale(16),

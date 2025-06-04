@@ -137,7 +137,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
           ) : null}
           {expensesData?.expenses.length ? (
             <View style={[styles.budgetItem, {marginBottom: 0}]}>
-              <Text style={styles.budgetItemText}>Total Budget</Text>
+              <Text style={styles.budgetItemText}>Total Expenses</Text>
               <View style={styles.budgetItemLine}></View>
               <Text style={styles.budgetItemText}>${totalBudget}</Text>
             </View>

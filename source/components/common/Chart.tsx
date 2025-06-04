@@ -45,6 +45,7 @@ const Chart: React.FC<ChartProps> = props => {
       xAxis={{
         enabled: true,
         granularity: 1,
+        axisLineWidth:1,
         labelRotationAngle: props.labelRotationAngle,
         position: 'BOTTOM',
         fontFamily: Fonts.font600.fontFamily,
