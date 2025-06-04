@@ -143,7 +143,7 @@ const SetupBudgetScreen = () => {
       totalBudget,
       categories: budgetItems,
     };
-    console.log(formData);
+    //console.log(formData);
     // const data = await getOrSaveBudget(formData);
     const data = await updateBudget(formData);
     if (data?.success) navigation.navigate('Home');

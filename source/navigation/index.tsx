@@ -270,7 +270,7 @@ export default function App() {
       });
 
     messaging().onMessage(remoteMessage => {
-      console.log("onMessage",remoteMessage.notification)
+      //console.log("onMessage",remoteMessage.notification)
       if (remoteMessage.notification) {
         const notificationData = {
           title: remoteMessage.notification.title,
@@ -295,7 +295,7 @@ export default function App() {
 
 
     messaging().onNotificationOpenedApp(remoteMessage => {
-      console.log("onNotificationOpenedApp =>",remoteMessage.notification)
+      //console.log("onNotificationOpenedApp =>",remoteMessage.notification)
       if (remoteMessage.notification) {
         const notificationData = {
           title: remoteMessage.notification.title,
@@ -318,7 +318,7 @@ export default function App() {
     });
 
     notifee.onForegroundEvent(({type, detail}) => {
-      console.log("onForegroundEvent =>",detail)
+      //console.log("onForegroundEvent =>",detail)
       switch (type) {
         case EventType.PRESS:
           setIsNotify(true);

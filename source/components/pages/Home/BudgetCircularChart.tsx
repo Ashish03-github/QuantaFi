@@ -12,7 +12,7 @@ const calculateProgress = (spent: number, budgeted: number) => {
 };
 
 const BudgetCircularChart = ({data}: {data: CategoryExpenditure[]}) => {
-  console.log(data);
+  //console.log(data);
 
   const {Colors} = useTheme();
 

@@ -25,7 +25,7 @@ const useSaveDebt = (debtId?: string) => {
   const {showToast} = useToast();
 
   const saveDebt = async (formData: DebtPayload) => {
-    console.log("Form Data =>",formData);
+    //console.log("Form Data =>",formData);
     
     let {response, error} = await makeApiCall<DebtPayload, DebtsResponse>(
       formData,
@@ -35,9 +35,14 @@ const useSaveDebt = (debtId?: string) => {
       showToast('success', response.message);
     }
 
+    if(response?.success && response?.warning){
+      showToast('warning', response.warning)
+    }
+
     if (!response?.success && response?.message) {
       showToast('error', response.message);
     }
+
     if (error) {
       showToast('error', error.message);
     }

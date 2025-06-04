@@ -21,7 +21,7 @@ const useSignInWithGoogle = () => {
     const {response, error} = await makeApiCall<IPayload,SignInWithGoogleResponse>(formData);
 
     if (response?.success) {
-      console.log("Sign In API response =>",response);
+      //console.log("Sign In API response =>",response);
       setUserData(response.user);
       showToast("success",response.message)
     }

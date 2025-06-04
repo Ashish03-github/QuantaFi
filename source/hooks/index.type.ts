@@ -377,6 +377,7 @@ export interface DebtsByIdResponse {
 export interface DebtsResponse {
   success: boolean;
   message: string;
+  warning?:string
   strategy: string;
   debt: Debt[];
 }

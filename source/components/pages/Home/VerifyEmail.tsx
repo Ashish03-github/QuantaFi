@@ -23,7 +23,7 @@ const VerifyEmail = () => {
   const {verifyEmailLoading, verifyEmail} = useVerifyEmail();
 
   React.useEffect(() => {
-    console.log(loginReducer);
+    //console.log(loginReducer);
   }, [loginReducer]);
 
   const handleVerifyEmail = async () => {

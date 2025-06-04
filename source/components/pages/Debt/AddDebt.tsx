@@ -75,7 +75,7 @@ const AddDebt = () => {
 
   React.useEffect(() => {
     if (id && debt) {
-      console.log("Debt =>",debt);
+      //console.log("Debt =>",debt);
       
       setState({
         name: {value: debt.name, error: ''},
