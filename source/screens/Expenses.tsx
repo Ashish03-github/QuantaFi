@@ -2,7 +2,7 @@ import {View, Text, ScrollView, Platform} from 'react-native';
 import React from 'react';
 import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
-import {getMonthIndex, getMonthName} from '../utils/datetime';
+import {getMonthIndex, getMonthName, monthToIndex} from '../utils/datetime';
 import {
   useBudgetSummaryTable,
   useDeleteExpenses,
@@ -71,7 +71,10 @@ const ExpensesScreen = () => {
   const {getChartDataLoading, getChartData, chartData} =
     useGetExpensesChart(filterDates);
   const {getExpenseCategoriesLoading, expenseCategories} =
-    useGetExpensesCategories();
+    useGetExpensesCategories({
+      month:monthToIndex[currentMonth],
+      year:currentYear
+    });
   const {getOrSaveExpenseLoading, saveExpense} = useSaveExpense({
     id: currentExpenseItem._id,
   });
@@ -319,6 +322,7 @@ const ExpensesScreen = () => {
                 setCurrentMonth(getMonthName(0));
                 setCurrentYear(prevVal => prevVal + 1);
               } else {
+                console.log(getMonthIndex(currentMonth))
                 setCurrentMonth(getMonthName(monInd + 1));
               }
             } else {

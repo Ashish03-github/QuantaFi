@@ -302,7 +302,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
                   <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
                 </View>
               );
-          }}
+            }}
           />
         </View>
       ) : null}

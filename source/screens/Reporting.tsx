@@ -19,6 +19,7 @@ const Reporting = () => {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         style={{height: SCREEN_HEIGHT - 200}}>
+          
         <BudgetTrendChart />
 
         <ActualVsProjectedExpenses />

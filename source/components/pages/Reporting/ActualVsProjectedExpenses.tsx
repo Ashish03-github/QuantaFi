@@ -8,7 +8,7 @@ import {
   useGetExpensesCategories,
   useTheme,
 } from '../../../hooks';
-import {scale} from '../../../theme/scale';
+import {fontScale, scale} from '../../../theme/scale';
 import {DropdownIcon} from '../../../../assets/icons';
 import useReportingStyle from './useReportingStyle';
 import ActualVsProjectedExpensesChart from './ActualVsProjectedExpensesChart';
@@ -23,9 +23,9 @@ const ActualVsProjectedExpenses = () => {
   const [categories, setCategories] = React.useState<IDropdownData[]>([]);
   const [currentCategory, setCurrentCategory] = React.useState<string>('');
 
-  const {Colors} = useTheme();
+  const {Colors, Fonts} = useTheme();
   const {styles} = useReportingStyle();
-  const {expenseCategories} = useGetExpensesCategories();
+  const { expenseCategories } = useGetExpensesCategories({});
   const {
     actualVsProjectedExpenseChartLoading,
     xAxisData,
@@ -57,6 +57,8 @@ const ActualVsProjectedExpenses = () => {
                 dropdownPosition="top"
                 value={currentCategory}
                 placeholder="All category"
+                selectedTextStyle={{fontSize: fontScale(12),...Fonts.font500 }}
+                placeholderTextStyle={{fontSize: fontScale(12),...Fonts.font500 }}
                 onChange={item => setCurrentCategory(item.value)}
                 isSpecialDropdown={true}
                 dropDownStyle={{width: scale(130)}}

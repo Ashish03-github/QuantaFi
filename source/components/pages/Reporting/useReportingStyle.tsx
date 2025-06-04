@@ -3,7 +3,7 @@ import React from 'react';
 import {useTheme} from '../../../hooks';
 import layout, {SCREEN_WIDTH} from '../../../theme/layout';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {scale} from '../../../theme/scale';
+import {moderateScale, scale, verticalScale} from '../../../theme/scale';
 
 const useReportingStyle = () => {
   let {Colors, Fonts, Layout} = useTheme();
@@ -80,9 +80,20 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
 
     barCharContainer: {
       width: SCREEN_WIDTH - scale(40),
-      height: 175,
-      marginTop: scale(5),
+      marginTop: scale(20),
+      height:scale(200),
     },
+    graphLabelContainerStyle:{
+      marginBottom: verticalScale(16),
+      marginLeft: moderateScale(-22),
+      position:"absolute"
+    },
+    graphLabelMarkerTextStyle:{
+      ...Fonts.sz12,
+      ...Fonts.font500Italic,
+      color:Colors.white,
+      zIndex:10001
+    }
   });
 
 export default useReportingStyle;
