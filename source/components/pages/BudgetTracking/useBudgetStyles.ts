@@ -89,6 +89,7 @@ const stylesFn = (
     },
     legend: {
       ...Layout.rowHCenter,
+      marginTop:verticalScale(5)
     },
     legendBox: {
       height: 17,

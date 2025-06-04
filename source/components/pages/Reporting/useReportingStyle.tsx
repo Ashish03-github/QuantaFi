@@ -36,6 +36,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     legendContainer: {
       flexDirection: 'row',
       alignItems: 'center',
+      marginTop:verticalScale(5)
     },
     legend: {
       width: 11,
