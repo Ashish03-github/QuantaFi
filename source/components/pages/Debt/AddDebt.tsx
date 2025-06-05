@@ -185,12 +185,13 @@ const AddDebt = () => {
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <KeyboardAwareScrollView
-        contentContainerStyle={{ height:SCREEN_HEIGHT }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
+
         <InputBox
           label="Debt name"
           value={state.name.value}
@@ -321,6 +322,7 @@ const AddDebt = () => {
           style={styles.saveButtonStyle}
           textStyle={styles.saveButtonTextStyle}
         />
+
       </KeyboardAwareScrollView>
     </Content>
   );
@@ -429,11 +431,11 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       marginHorizontal: scale(25),
     },
     saveButtonStyle: {
-      height: scale(72),
+      //height: scale(72),
       marginTop: scale(30),
       borderRadius: scale(100),
       backgroundColor: Colors.backgroundColor2,
-      bottom: scale(-50),
+      //top:"60%",
     },
     saveButtonTextStyle: {
       ...Fonts.sz20,

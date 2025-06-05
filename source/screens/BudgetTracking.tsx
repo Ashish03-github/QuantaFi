@@ -82,8 +82,7 @@ const BudgetTrackingScreen = () => {
   }>({startDate: '', endDate: ''});
   
   const [ deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({ budgetId:'', categoryId:'', text:''})
-  const [ isSheetInputInFocus, setIsSheetInputInFocus ] = React.useState<boolean>(false)
-  const [bottomSheetHeight, setBottomSheetHeight] = React.useState<number>(320);
+
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
@@ -322,9 +321,9 @@ const BudgetTrackingScreen = () => {
         const hasError = customCategoryName.error;
 
         if (isAddingNewCategory) {
-          returnValue.contentHeight = hasError ? 480 : 440;
+          returnValue.contentHeight = hasError ? 560 : 500;
         } else {
-          returnValue.contentHeight = verticalScale(360);
+          returnValue.contentHeight = verticalScale(300);
         }
         returnValue.content = (
           <AddEditBudget
@@ -332,7 +331,7 @@ const BudgetTrackingScreen = () => {
             setCustomCategoryName={setCustomCategoryName}
             activeCategories={activeCategories}
             currentBudgetItem={currentBudgetItem}
-            setIsSheetInputInFocus={setIsSheetInputInFocus}
+            //setIsSheetInputInFocus={setIsSheetInputInFocus}
             setCurrentBudgetItem={setCurrentBudgetItem}
             handleSaveBudget={handleSaveBudget}
             disabled={

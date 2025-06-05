@@ -1,6 +1,6 @@
 import {View, ScrollView, StyleSheet} from 'react-native';
 import React, {useCallback, useRef, useState} from 'react';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import {IBills} from '../../../hooks/index.type';
 import Note from '../../../../assets/icons/Note';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
@@ -540,9 +540,9 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     },
     saveButtonStyle: {
       backgroundColor: Colors.backgroundColor2,
-      height: 72,
-      borderRadius: 100,
-      marginTop: 30,
+      //height: 72,
+      borderRadius: scale(100),
+      marginTop: verticalScale(30),
     },
     saveButtonTextStyle: {
       ...Fonts.sz20,

@@ -118,9 +118,9 @@ const styleFn = (
     },
     saveButtonStyle: {
         backgroundColor: Colors.backgroundColor2,
-        height: scale(72),
+        //height: scale(72),
         borderRadius: scale(100),
-        marginTop: scale(20),
+        marginTop: scale(30),
     },
     saveButtonTextStyle: {
         ...Fonts.sz20,
