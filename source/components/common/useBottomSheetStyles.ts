@@ -95,6 +95,10 @@ const stylesFn = (
       borderRadius:scale(100),
       backgroundColor:Colors.lightRed
     },
+    snoozeReminder:{
+      borderRadius:scale(100),
+      backgroundColor:Colors.backgroundColor2
+    },
     cancelNotificationText:{
       color: Colors.backgroundColor2
     },

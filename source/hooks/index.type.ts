@@ -727,3 +727,34 @@ export interface IUpdateDeviceTokenRes {
   message:string;
   success:boolean
 }
+
+
+// Snooze
+export interface Reminder {
+  _id: string;
+  userId: string;
+  amount: number;
+  createdAt: string;
+  updatedAt: string;
+  dueDate: string;
+  snoozedUntil: string;
+  isSnoozed: boolean;
+  lastSentAt: string;
+  maxRetries: number;
+  retries: number;
+  status: 'pending' | 'completed' | 'failed';
+  type: 'bill' | 'event' | 'task';
+  repeat: 'none' | 'daily' | 'weekly' | 'monthly';
+  notificationMethods: ('in-app' | 'push' | 'email')[];
+  overdueEscalationLevel: number;
+  referenceId: string;
+  referenceStatus: 'in-progress' | 'completed' | 'cancelled';
+  referencedueDate: string;
+  __v: number;
+}
+
+export interface SnoozeResponse {
+  success: boolean;
+  message: string;
+  reminder: Reminder;
+}

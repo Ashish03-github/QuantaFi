@@ -88,6 +88,7 @@ const GoalDetails = () => {
         switch (currentBottomSheet) {
             case "EditGoal":
                 returnValue.text = "Update your goal amount!";
+                returnValue.contentHeight = scale(280)
                 returnValue.content = (
                     <GoalBottomSheet 
                         state={state}

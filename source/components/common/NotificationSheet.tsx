@@ -7,7 +7,9 @@ import { useTheme } from '../../hooks';
 
 interface NotificationSheetProps {
   content?: string;
-  onLogoutCancel?: () => void;
+  isSnoozable?:boolean
+  onCancel?: () => void;
+  onSnooze?:()=>void
   onPress?:()=>void
 }
 
@@ -20,19 +22,39 @@ const NotificationSheet: React.FC<NotificationSheetProps> = props => {
     <View style={styles.container}>
       <Text numberOfLines={2} style={[styles.notificationText]}>{props.content}</Text>
       <View style={[Layout.row, styles.buttons]}>
-        <Button
+        {/* <Button
           label="Check notifications"
           withGradient={false}
           style={styles.goToNotificationScreenButton}
           textStyle={styles.cancelNotificationText}
           onPress={props.onPress}
-        />
+        /> */}
+
+        {
+          props.isSnoozable ? (
+            <Button
+              label="Snooze Reminder"
+              withGradient={false}
+              style={styles.cancelNotification}
+              textStyle={styles.cancelNotificationText}
+              onPress={props.onSnooze}
+            />
+          ) : (
+            <Button
+              label="Check notifications"
+              withGradient={false}
+              style={styles.goToNotificationScreenButton}
+              textStyle={styles.cancelNotificationText}
+              onPress={props.onPress}
+            />
+          )
+        }
         <Button
           label="Close"
           withGradient={false}
           style={styles.cancelNotification}
           textStyle={styles.cancelNotificationText}
-          onPress={props.onLogoutCancel}
+          onPress={props.onCancel}
         />
       </View>
     </View>

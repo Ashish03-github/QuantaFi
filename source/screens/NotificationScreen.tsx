@@ -15,7 +15,7 @@ const NotificationScreen = () => {
   const { styles } = useNotificationStyle();
   const navigation = useNavigation();
   const { notifications, isNotificationsLoading, getNotifications } = useGetNotifications();
-  console.log("Notifications =>",notifications);
+  //console.log("Notifications =>",notifications);
   const [selectedNotification,setSelectedNotification] = React.useState<string>('')
   
   React.useEffect(() => {

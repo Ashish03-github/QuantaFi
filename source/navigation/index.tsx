@@ -42,18 +42,20 @@ import NotificationScreen from '../screens/NotificationScreen';
 import BootSplash from 'react-native-bootsplash';
 import {RootState} from '../redux/store';
 
-import notifee, {EventType, AuthorizationStatus} from '@notifee/react-native';
+import notifee, { EventType, AuthorizationStatus, Notification } from '@notifee/react-native';
 import {registerFCMToken} from '../utils/FCMService/FCMToken';
-import messaging from '@react-native-firebase/messaging';
+import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import DeviceInfo, {getUniqueId} from 'react-native-device-info';
 import {DeviceEventEmitter} from 'react-native';
-import {useUpdateDeviceToken} from '../hooks';
+import {useSnoozeReminder, useUpdateDeviceToken} from '../hooks';
 import BottomSheet from '../components/common/BottomSheet';
 import { NotificationSheet } from '../components/common';
 import { createNotificationChannel } from '../utils/FCMService/NotificationUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { timeZone } from '../utils/datetime';
 // import { navigate, navigationRef } from '../utils/FCMService/NavigationServices';
+// import notifee, { EventType } from '@notifee/react-native';
+
 
 export type RootStackParamList = {
   Root: undefined;
@@ -156,35 +158,22 @@ export default function App() {
     android: {
       channelId: string;
       smallIcon: string;
+      actions?: [
+        {
+          title: string,
+          pressAction: { id: string },
+        },
+      ]
     };
+    
   } | null>(null);
   const navigationRef:any = React.createRef()
   const [ navigateTo, setNavigateTo ] = React.useState<string>('')
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const { updateDeviceToken } = useUpdateDeviceToken();
-
-  // const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  // console.log("user timezone =>",timeZone);
-  
-  
-  // React.useEffect(() => {
-  //   const checkNotificationNavigation = async () => {
-  //     const shouldNavigate = await AsyncStorage.getItem('navigateFromNotification');
-  //     // console.log("Should navigate =>",shouldNavigate);
-      
-  //     if (shouldNavigate === 'true') {
-  //       navigationRef.current?.navigate('Notifications');
-
-  //       // Clear the flag
-  //       await AsyncStorage.removeItem('navigateFromNotification');
-  //     }
-  //   };
-
-  //   checkNotificationNavigation();
-  // }, []);
+  const { snoozeReminder } = useSnoozeReminder()
 
   React.useEffect(() => {
-    //console.log('isNotify', isNotify);
     console.log('notifyData', notifyData);
   }, [isNotify, notifyData]);
 
@@ -202,9 +191,6 @@ export default function App() {
     getUserData();
   }, [dispatch]);
 
-  // React.useEffect(() => {
-  //   console.log(dataLoading);
-  // }, [dataLoading]);
 
   React.useEffect(() => {
     (async function () {
@@ -213,30 +199,6 @@ export default function App() {
       }
     })();
   }, [loginReducer]);
-
-  // React.useEffect(() => {
-  //     const checkInitialNotification = async () => {
-  //       const initialNotification = await messaging().getInitialNotification();
-  //       console.log("getInitialNotification =>",initialNotification);
-        
-  //       if (initialNotification && initialNotification.notification) {
-  //         const notificationData = {
-  //           title: initialNotification.notification.title,
-  //           body: initialNotification.notification.body,
-  //           android: {
-  //             channelId: 'default',
-  //             smallIcon: 'ic_launcher',
-  //           },
-  //         };
-  //         notifee.displayNotification(notificationData)
-  //         setNotifyData(notificationData);
-  //         setIsNotify(true);
-  //         setNavigateTo("Notifications");
-  //       }
-  //     };
-
-  //     checkInitialNotification();
-  // }, []);
 
   async function onNotification() {
     // Request permissions (required for iOS)
@@ -247,7 +209,7 @@ export default function App() {
     }
 
     let tokenData = await registerFCMToken();
-    console.log("FCM Token =>",tokenData)
+    console.log("FCM TOKEN =>",tokenData)
     
     const deviceId = await getUniqueId();
     const formData = {
@@ -259,7 +221,6 @@ export default function App() {
 
     // console.log("Updated Data =>", formData);
     await updateDeviceToken(formData);
-
     await createNotificationChannel();
 
     messaging()
@@ -269,56 +230,60 @@ export default function App() {
         console.log(e);
       });
 
-    messaging().onMessage(remoteMessage => {
-      //console.log("onMessage",remoteMessage.notification)
-      if (remoteMessage.notification) {
-        const notificationData = {
-          title: remoteMessage.notification.title,
-          body: remoteMessage.notification.body,
-          android: {
-            channelId: 'default',
-            smallIcon: 'ic_launcher',
-            sound:"default",
-            pressAction:{
-              id:"default",
-              launchActivity:'default'
-            }
-          },
-        };
-        setNavigateTo("Notifications")
-        setNotifyData(notificationData);
-        notifee.displayNotification(notificationData);
-        setIsNotify(true);
-        DeviceEventEmitter.emit('notificationReceived');
-      }
+    messaging().onMessage( async remoteMessage => {
+      //console.log("onMessage",remoteMessage)
+      // if (remoteMessage.notification) {
+      //   const notificationData = {
+      //     title: remoteMessage.notification.title,
+      //     body: remoteMessage.notification.body,
+      //     android: {
+      //       channelId: 'default',
+      //       smallIcon: 'ic_launcher',
+      //       sound:"default",
+      //       pressAction:{
+      //         id:"default",
+      //         launchActivity:'default'
+      //       }
+      //     },
+      //   };
+      //   setNavigateTo("Notifications")
+      //   setNotifyData(notificationData);
+      //   notifee.displayNotification(notificationData);
+      //   setIsNotify(true);
+      //   DeviceEventEmitter.emit('notificationReceived');
+      // }
+      handleNotification(remoteMessage)
     });
 
 
     messaging().onNotificationOpenedApp(remoteMessage => {
-      //console.log("onNotificationOpenedApp =>",remoteMessage.notification)
-      if (remoteMessage.notification) {
-        const notificationData = {
-          title: remoteMessage.notification.title,
-          body: remoteMessage.notification.body,
-          android: {
-            channelId: 'default',
-            smallIcon: 'ic_launcher',
-            color:"red",
-            pressAction:{
-              id:"default",
-              launchActivity:'default'
-            }
-          },
-        };
-        notifee.displayNotification(notificationData);
-        setNavigateTo("Notifications");
-        setNotifyData(notificationData);
-        setIsNotify(true);
-      }
+      //console.log("onNotificationOpenedApp =>",remoteMessage)
+      // if (remoteMessage.notification) {
+      //   const notificationData = {
+      //     title: remoteMessage.notification.title,
+      //     body: remoteMessage.notification.body,
+      //     android: {
+      //       channelId: 'default',
+      //       smallIcon: 'ic_launcher',
+      //       pressAction:{
+      //         id:"default",
+      //         launchActivity:'default'
+      //       }
+      //     },
+      //   };
+      //   notifee.displayNotification(notificationData);
+      //   setNavigateTo("Notifications");
+      //   setNotifyData(notificationData);
+      //   setIsNotify(true);
+      // }
+      handleNotification(remoteMessage)
     });
 
     notifee.onForegroundEvent(({type, detail}) => {
-      //console.log("onForegroundEvent =>",detail)
+      if (type === EventType.ACTION_PRESS && detail.pressAction?.id === 'snooze') {
+        handleSnooze(detail.notification);
+      }
+
       switch (type) {
         case EventType.PRESS:
           setIsNotify(true);
@@ -328,6 +293,12 @@ export default function App() {
             android: {
               channelId: 'default',
               smallIcon: 'ic_launcher',
+              actions: [
+                {
+                  title: 'Snooze',
+                  pressAction: { id: 'snooze' },
+                },
+              ]
             },
           });
           setNavigateTo('Notifications');
@@ -335,13 +306,65 @@ export default function App() {
       }
     });
     
-    // if (!isNotify) {
-    //   fetchNotifications();
+  }
 
-    //   DeviceEventEmitter.addListener('notificationReceived', async () => {
-    //     await fetchNotifications();
-    //   });
-    // }
+  const handleNotification = (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
+    if (remoteMessage.notification) {
+      const actions = [];
+      if (remoteMessage?.data?.isSnoozeable === 'true') {
+        actions.push({
+          title: 'Snooze',
+          pressAction: { id: 'snooze' },
+        });
+      }
+
+      const notificationData = {
+        id: remoteMessage?.data?.reminderId, // ✅ Save the reminder ID here
+        title: remoteMessage.notification.title,
+        body: remoteMessage.notification.body,
+        android: {
+          channelId: 'default',
+          smallIcon: 'ic_launcher',
+          sound: "default",
+          pressAction: {
+            id: "default",
+            launchActivity: 'default'
+          },
+          actions
+        },
+        data: {
+          reminderId: remoteMessage?.data?.reminderId, // 👈 Include the ID here
+        }
+      };
+
+      setNavigateTo("Notifications");
+      setNotifyData(notificationData);
+      notifee.displayNotification(notificationData as any); // Cast if necessary
+      setIsNotify(true);
+      DeviceEventEmitter.emit('notificationReceived');
+    }
+  }
+
+
+  async function handleSnooze(notification: Notification) {
+    //console.log("Snoozable notification ==>", notification);
+
+    const reminderId =
+      notification?.data?.reminderId ||
+      (notifyData as any)?.id ||
+      notification?.id ||
+      String(Date.now());
+
+    if (!reminderId) {
+      console.warn('Reminder ID not found for snooze.');
+      return;
+    }
+
+    let payload = { reminderId: reminderId, days: 1 };
+    await snoozeReminder(payload);
+
+    await notifee.cancelNotification(notification?.id || reminderId);
+    notifee.decrementBadgeCount(1);
   }
 
   return (
@@ -350,13 +373,21 @@ export default function App() {
 
       {notifyData !== null ? (
         <BottomSheet
-          open={true}
-          keyboardAware={true}
+          open={isNotify}
           height={240}
+          keyboardAware={true}
+          onClose={()=>{
+            setIsNotify(false)
+            setNotifyData(null)
+          }}
           title={notifyData?.title || 'New Notification'}>
           <NotificationSheet
             content={notifyData?.body || "You have recieved message tap to check notification."}
-            onLogoutCancel={() => {
+            isSnoozable={notifyData?.android?.actions && notifyData?.android?.actions[0]?.title === "snooze"}
+            onSnooze={()=>
+              handleSnooze(notifyData)
+            }
+            onCancel={() => {
               setIsNotify(false);
               setNotifyData(null);
             }}
