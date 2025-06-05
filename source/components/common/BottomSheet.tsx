@@ -41,6 +41,7 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
   React.useEffect(() => {
     if (Platform.OS === 'ios' && props.keyboardAware && keyboardOpen) {
       SETOVERDRAG(keyboardHeight + 20);
+      console.log('called', keyboardHeight);
     }
   }, [keyboardOpen, props.keyboardAware]);
 
