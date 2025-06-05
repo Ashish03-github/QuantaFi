@@ -1,4 +1,11 @@
-import {Platform, Pressable, StyleSheet, Text, View} from 'react-native';
+import {
+  Keyboard,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import Animated, {
@@ -51,6 +58,8 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
     if (!keyboardOpen) {
       props.onClose && props.onClose();
       offset.value = 0;
+    } else {
+      Keyboard.dismiss();
     }
   };
 
