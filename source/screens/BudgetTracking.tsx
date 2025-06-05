@@ -320,8 +320,8 @@ const BudgetTrackingScreen = () => {
         returnValue.contentHeight =
           currentBudgetItem.category === 'addNew'
             ? customCategoryName.error
-              ? 560
-              : 500
+              ? verticalScale(550)
+              : verticalScale(480)
             : verticalScale(300);
 
         returnValue.content = (

@@ -65,7 +65,7 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
         secureTextEntry
         placeholder="Enter new password"
         value={state.password.value}
-        keyboardType="number-pad"
+        keyboardType="email-address"
         error={state.password.error}
         onChangeText={value =>
           setState(prevVal => ({
