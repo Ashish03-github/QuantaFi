@@ -12,7 +12,7 @@ interface IDeleteGoalRes{
 }
 
 interface SnoozePayload {
-    reminderId:string,
+    reminderId:number,
     days: number,
     //timeOfDay: string
 }
@@ -28,20 +28,20 @@ const useSnoozeReminder = () => {
     
         console.log("REMINDER PAYLOAD =>",formData);
         
-        const { response, error } = await makeApiCall<{days:number}, SnoozeResponse>({days:1}, `/auth/snooze/${formData.reminderId}`);
+        const { response, error } = await makeApiCall<{days:number}, SnoozeResponse>({days:formData.days}, `/auth/snooze/${formData.reminderId}`);
 
         console.log("response",response)
-        //   if (response?.success) {
-        //     showToast('success', response.message);
-        //   }
+        if (response?.success) {
+            showToast('success', response.message);
+        }
         
-        //   if (!response?.success && response?.message) {
-        //     showToast('error', response.message);
-        //   }
+        if (!response?.success && response?.message) {
+            // showToast('error', response.message);
+        }
 
-        //   if (error) {
-        //     showToast('error', error.message);
-        //   }
+        if (error) {
+            // showToast('error', error.message);
+        }
 
         //     return { response, isSnoozing }
     }

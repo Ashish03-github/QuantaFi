@@ -367,6 +367,8 @@ export default function App() {
     notifee.decrementBadgeCount(1);
   }
 
+  console.log(notifyData?.android?.actions && notifyData?.android?.actions[0]?.title)
+
   return (
     <NavigationContainer ref={navigationRef} onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
@@ -383,10 +385,12 @@ export default function App() {
           title={notifyData?.title || 'New Notification'}>
           <NotificationSheet
             content={notifyData?.body || "You have recieved message tap to check notification."}
-            isSnoozable={notifyData?.android?.actions && notifyData?.android?.actions[0]?.title === "snooze"}
-            onSnooze={()=>
-              handleSnooze(notifyData)
-            }
+            isSnoozable={notifyData?.android?.actions && notifyData?.android?.actions[0]?.title === "Snooze"}
+            onSnooze={async ()=>{
+              await handleSnooze(notifyData)
+              setIsNotify(false)
+              setNotifyData(null)
+            }}
             onCancel={() => {
               setIsNotify(false);
               setNotifyData(null);

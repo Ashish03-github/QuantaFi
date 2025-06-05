@@ -35,8 +35,8 @@ const NotificationSheet: React.FC<NotificationSheetProps> = props => {
             <Button
               label="Snooze Reminder"
               withGradient={false}
-              style={styles.cancelNotification}
-              textStyle={styles.cancelNotificationText}
+              style={styles.snoozeReminder}
+              //textStyle={styles.cancelNotificationText}
               onPress={props.onSnooze}
             />
           ) : (
