@@ -40,17 +40,18 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
 
   React.useEffect(() => {
     if (Platform.OS === 'ios' && props.keyboardAware && keyboardOpen) {
-      SETOVERDRAG(-keyboardHeight+40);
-      console.log('called', keyboardHeight);
-    }else{
-      SETOVERDRAG(20)
+      SETOVERDRAG(-keyboardHeight + 40);
+    } else {
+      SETOVERDRAG(20);
     }
   }, [keyboardOpen, props.keyboardAware]);
 
   const offset = useSharedValue(0);
   const toggleSheet = () => {
-    props.onClose && props.onClose();
-    offset.value = 0;
+    if (!keyboardOpen) {
+      props.onClose && props.onClose();
+      offset.value = 0;
+    }
   };
 
   const pan = Gesture.Pan()
