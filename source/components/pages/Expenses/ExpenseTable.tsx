@@ -1,5 +1,5 @@
 import {View, Text} from 'react-native';
-import React from 'react';
+import React, { Fragment } from 'react';
 import {useTheme} from '../../../hooks';
 import { useBudgetStyles } from '../BudgetTracking';
 import {CustomizableSkeleton, Dropdown, DropdownSkeleton, SimpleButton, Table} from '../../common';
@@ -32,7 +32,7 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
       value: cat,
     }));
     
-    return [ { label: "All", value: "all"}, ...tempCategories ]
+    return expenseCategories.length > 0 ? [ { label: "All", value: "all"}, ...tempCategories ] : []
   }, [expenseCategories]);
 
   const activeCategories = [
@@ -40,53 +40,58 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
     {label: 'Last 6 months', value: '6months'},
     {label: 'Last 1 year', value: '1year'},
   ];
+  //console.log("Formatted categories =>",formattedCategories)
 
   return (
     <View>
-      <View style={[Layout.row, Layout.scrollSpaceBetween, Layout.alignItemsCenter]}>
-        <Text style={styles.heading}>Expense history</Text>
-        {getSummaryTableLoading ? (
-          <>
-            <CustomizableSkeleton card={1} cardWidth={60} cardHeight={25} />
-            <CustomizableSkeleton card={1} cardWidth={120}  cardHeight={25}  />
-          </>
-        ) : (
-          <>
-            <Dropdown
-              data={formattedCategories}
-              value={selectedCategory}
-              placeholder={selectedCategory}
-              dropdownPosition="top"
-              selectedTextStyle={{...Fonts.sz11,overflow:"hidden"}}
-              placeholderTextStyle={{...Fonts.sz11,overflow:"hidden"}}
-              onChange={item => setSelectedCategory(item.value)}
-              dropDownStyle={{width: scale(120)}}
-              containerStyle={{width: scale(110)}}
-              style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
-            />
-          
-          <Dropdown
-            data={activeCategories}
-            dropdownPosition="top"
-            value={selectedRange}
-            placeholder="Select Category"
-            onChange={item => setSelectedRange(item.value)}
-            containerStyle={{width: scale(120)}}
-            dropDownStyle={{width: scale(120)}}
-            selectedTextStyle={{...Fonts.sz11}}
-            placeholderTextStyle={{...Fonts.sz11}}
-            style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
-          />
-          </>
-        )}
+      { formattedCategories.length > 0 ?
+        <Fragment>
+          <View style={[Layout.row, Layout.scrollSpaceBetween, Layout.alignItemsCenter]}>
+            <Text style={styles.heading}>Expense history</Text>
+            {getSummaryTableLoading ? (
+              <>
+                <CustomizableSkeleton card={1} cardWidth={60} cardHeight={25} />
+                <CustomizableSkeleton card={1} cardWidth={120}  cardHeight={25}  />
+              </>
+            ) : (
+              <>
+                <Dropdown
+                  data={formattedCategories}
+                  value={selectedCategory}
+                  placeholder={selectedCategory}
+                  dropdownPosition="top"
+                  selectedTextStyle={{...Fonts.sz11,overflow:"hidden"}}
+                  placeholderTextStyle={{...Fonts.sz11,overflow:"hidden"}}
+                  onChange={item => setSelectedCategory(item.value)}
+                  dropDownStyle={{width: scale(120)}}
+                  containerStyle={{width: scale(110)}}
+                  style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
+                />
+              
+              <Dropdown
+                data={activeCategories}
+                dropdownPosition="top"
+                value={selectedRange}
+                placeholder="Select Category"
+                onChange={item => setSelectedRange(item.value)}
+                containerStyle={{width: scale(120)}}
+                dropDownStyle={{width: scale(120)}}
+                selectedTextStyle={{...Fonts.sz11}}
+                placeholderTextStyle={{...Fonts.sz11}}
+                style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
+              />
+              </>
+            )}
 
-      </View>
+          </View>
 
-      <Table
-        loading={getSummaryTableLoading}
-        tableHead={['Date', 'Category', 'Amount']}
-        tableBody={summaryTableDataFormatted}
-        containerStyle={styles.tavleContainer}></Table>
+          <Table
+            loading={getSummaryTableLoading}
+            tableHead={['Date', 'Category', 'Amount']}
+            tableBody={summaryTableDataFormatted}
+            containerStyle={styles.tavleContainer}/>
+        </Fragment>
+      : null }      
     </View>
   );
 };

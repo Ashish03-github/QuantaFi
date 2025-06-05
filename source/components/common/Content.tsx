@@ -130,7 +130,7 @@ const Content: FC<ContentProps> = props => {
       ) : null}
 
       {!loginReducer.userDetails?.emailVerified ? (
-        <BottomSheet open height={340} title="Verfiy your email">
+        <BottomSheet keyboardAware={true} open height={340} title="Verfiy your email">
           <VerifyEmail />
         </BottomSheet>
       ) : !loggedInUser.loading &&
@@ -139,7 +139,7 @@ const Content: FC<ContentProps> = props => {
           loggedInUser.user?.userProfile.lastName ||
           loggedInUser.user?.userProfile.phoneNumber
         ) ? (
-        <BottomSheet open={true} height={480} title="Save your profile details">
+        <BottomSheet keyboardAware={true} open={true} height={480} title="Save your profile details">
           <SavePersonalInfo />
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (

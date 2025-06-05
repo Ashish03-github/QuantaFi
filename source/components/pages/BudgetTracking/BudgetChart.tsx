@@ -1,5 +1,5 @@
 import {View, Text, processColor} from 'react-native';
-import React, {useCallback} from 'react';
+import React, {Fragment, useCallback} from 'react';
 import useBudgetStyles from './useBudgetStyles';
 import {
   LineDataset,
@@ -7,7 +7,7 @@ import {
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {useBudgetSummaryTable, useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
@@ -40,7 +40,8 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     React.useState<string>('6months');
 
   const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
-
+  const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
+    useBudgetSummaryTable();
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
 
@@ -134,68 +135,74 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     }, [currentChartData]),
   );
 
+  //console.log("Chart dataset =>",chartDatasets)
+
   return (
-    <View style={styles.chartContainer}>
-      <Text style={styles.heading}>Expenses against the projected budget</Text>
+    <Fragment>
+      { summaryTableDataFormatted.length > 0 ? 
+        <View style={styles.chartContainer}>
+          <Text style={styles.heading}>Expenses against the projected budget</Text>
 
-      <View style={styles.dropdown}>
-        {getChartDataLoading ? (
-          <DropdownSkeleton />
-        ) : (
-          <View>
-            <Dropdown
-              data={activeCategories}
-              dropdownPosition="top"
-              value={currentChartData}
-              placeholder="Select Category"
-              onChange={item => setCurrentChartData(item.value)}
-              containerStyle={{width: Layout.screenWidth.width / 2}}
-              dropDownStyle={{width: Layout.screenWidth.width / 3}}
-              style={{paddingVertical: 5}}
-            />
-            {currentChartData === 'custom' ? (
-              <View style={[{marginTop: 10}]}>
-                <Text style={styles.subHeading}>
-                  Start Date: {filterDates.startDate}
-                </Text>
-                <Text style={styles.subHeading}>
-                  End Date: {filterDates.endDate}
-                </Text>
+          <View style={styles.dropdown}>
+            {getChartDataLoading ? (
+              <DropdownSkeleton />
+            ) : (
+              <View>
+                <Dropdown
+                  data={activeCategories}
+                  dropdownPosition="top"
+                  value={currentChartData}
+                  placeholder="Select Category"
+                  onChange={item => setCurrentChartData(item.value)}
+                  containerStyle={{width: Layout.screenWidth.width / 2}}
+                  dropDownStyle={{width: Layout.screenWidth.width / 3}}
+                  style={{paddingVertical: 5}}
+                />
+                {currentChartData === 'custom' ? (
+                  <View style={[{marginTop: 10}]}>
+                    <Text style={styles.subHeading}>
+                      Start Date: {filterDates.startDate}
+                    </Text>
+                    <Text style={styles.subHeading}>
+                      End Date: {filterDates.endDate}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
-            ) : null}
-          </View>
-        )}
+            )}
 
-        <View>
-          <View style={styles.legend}>
-            <View
-              style={[
-                styles.legendBox,
-                {backgroundColor: Colors.green},
-              ]}></View>
-            <Text style={styles.legendText}>Budget</Text>
+            <View>
+              <View style={styles.legend}>
+                <View
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.green},
+                  ]}></View>
+                <Text style={styles.legendText}>Budget</Text>
+              </View>
+              <View style={styles.legend}>
+                <View
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.primaryColor},
+                  ]}></View>
+                <Text style={styles.legendText}>Expense</Text>
+              </View>
+            </View>
           </View>
-          <View style={styles.legend}>
-            <View
-              style={[
-                styles.legendBox,
-                {backgroundColor: Colors.primaryColor},
-              ]}></View>
-            <Text style={styles.legendText}>Expense</Text>
-          </View>
+
+          {getChartDataLoading ? (
+            <BudgetChartSkeleton />
+          ) : chartDatasets.length ? (
+            <Chart
+              datasets={chartDatasets}
+              xAxisData={chartData?.xAxisData}
+              style={{height: SCREEN_HEIGHT / 4}}
+            />
+          ) : null}
         </View>
-      </View>
-
-      {getChartDataLoading ? (
-        <BudgetChartSkeleton />
-      ) : chartDatasets.length ? (
-        <Chart
-          datasets={chartDatasets}
-          xAxisData={chartData?.xAxisData}
-          style={{height: SCREEN_HEIGHT / 4}}
-        />
-      ) : null}
-    </View>
+      : null }
+    </Fragment>
   );
 };
 

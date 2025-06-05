@@ -487,11 +487,11 @@ const BudgetTrackingScreen = () => {
           handleDelete = {handleDelete}
         />
         <BudgetChart
+          chartData={chartData}
           filterDates={filterDates}
           setfilterDates={setfilterDates}
-          handleCustomFilter={() => setCurrentBottomSheet('calendar')}
           getChartDataLoading={getChartDataLoading}
-          chartData={chartData}
+          handleCustomFilter={() => setCurrentBottomSheet('calendar')}
         />
         <BudgetTable
           getSummaryTableLoading={getSummaryTableLoading}

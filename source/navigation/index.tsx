@@ -351,6 +351,7 @@ export default function App() {
       {notifyData !== null ? (
         <BottomSheet
           open={true}
+          keyboardAware={true}
           height={240}
           title={notifyData?.title || 'New Notification'}>
           <NotificationSheet

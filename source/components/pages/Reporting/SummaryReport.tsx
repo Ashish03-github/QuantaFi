@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState, useCallback} from 'react';
+import React, {useEffect, useMemo, useState, useCallback, Fragment} from 'react';
 import {View, Text} from 'react-native';
 import dayjs from 'dayjs';
 import {scale} from '../../../theme/scale';
@@ -31,7 +31,7 @@ const SummaryReport = () => {
       {label: 'Last 30 days', value: '30days'},
       {label: 'Last 6 months', value: '6months'},
       {label: 'Last 1 year', value: '1year'},
-      {label: 'Custom Date', value: 'custom'},
+      // /{label: 'Custom Date', value: 'custom'},
     ],
     [],
   );
@@ -104,44 +104,49 @@ const SummaryReport = () => {
   );
 
   return (
-    <View style={{marginTop: 20}}>
-      {!isSumaryLoading ? (
-        <View>
-          <View style={styles.reportSummaryContainer}>
-            <Text style={styles.actualVsProjectedChartHeadingText}>
-              Summary table
-            </Text>
-            <Dropdown
-              data={activeCategories}
-              dropdownPosition="top"
-              value={currentDuration}
-              isSpecialDropdown={true}
-              placeholder="Last 6 Months"
-              selectedTextStyle={{fontSize: 12}}
-              placeholderTextStyle={{fontSize: 12}}
-              dropDownStyle={{width: scale(130)}}
-              containerStyle={{width: scale(130)}}
-              onChange={item => setCurrentDuration(item.value)}
-              style={{
-                paddingVertical: 5,
-                paddingHorizontal: 10,
-                paddingRight: 0,
-              }}
-              renderRightIcon={() => <DropdownIcon />}
-            />
-          </View>
+    <Fragment>
+      {  sumaryData && sumaryData?.length > 0 ? 
+          <View style={{marginTop: 20}}>
+            {!isSumaryLoading ? (
+              <View>
+                <View style={styles.reportSummaryContainer}>
+                  <Text style={styles.actualVsProjectedChartHeadingText}>
+                    Summary table
+                  </Text>
+                  <Dropdown
+                    data={activeCategories}
+                    dropdownPosition="top"
+                    value={currentDuration}
+                    isSpecialDropdown={true}
+                    placeholder="Last 6 Months"
+                    selectedTextStyle={{fontSize: 12}}
+                    placeholderTextStyle={{fontSize: 12}}
+                    dropDownStyle={{width: scale(130)}}
+                    containerStyle={{width: scale(130)}}
+                    onChange={item => setCurrentDuration(item.value)}
+                    style={{
+                      paddingVertical: 5,
+                      paddingHorizontal: 10,
+                      paddingRight: 0,
+                    }}
+                    renderRightIcon={() => <DropdownIcon />}
+                  />
+                </View>
 
-          <View style={{paddingBottom: scale(40)}}>
-            {ListHeader}
-            {sumaryData?.map((item, index) =>
-              renderListItem({item, index: index.toString()}),
+                <View style={{paddingBottom: scale(40)}}>
+                  {ListHeader}
+                  {sumaryData?.map((item, index) =>
+                    renderListItem({item, index: index.toString()}),
+                  )}
+                </View>
+              </View>
+            ) : (
+              <SummaryReportSkeleton />
             )}
           </View>
-        </View>
-      ) : (
-        <SummaryReportSkeleton />
-      )}
-    </View>
+        : null
+      }
+    </Fragment>
   );
 };
 
