@@ -1,12 +1,4 @@
-import {
-  Keyboard,
-  KeyboardEvent,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {Platform, Pressable, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import Animated, {
@@ -15,18 +7,18 @@ import Animated, {
   SlideInDown,
   SlideOutDown,
   runOnJS,
-  useSharedValue,
   withSpring,
   withTiming,
+  useSharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
-import {useTheme} from '../../hooks';
+import {useKeyboard, useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-const OVERDRAG = 20;
+// const OVERDRAG = 20;
 
 type BottomSheetProps = PropsWithChildren<{
   open: boolean;
@@ -37,48 +29,31 @@ type BottomSheetProps = PropsWithChildren<{
 }>;
 
 const BottomSheet: React.FC<BottomSheetProps> = props => {
-  const HEIGHT = props.height ?? 280;
+  const [OVERDRAG, SETOVERDRAG] = React.useState(20);
+  const HEIGHT = props.height ? props.height : 280;
   const {Colors, Fonts, Layout} = useTheme();
+  const {keyboardOpen, keyboardHeight} = useKeyboard();
   const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout),
-    [Colors, Fonts, Layout],
+    () => stylesFn(Colors, Fonts, Layout, HEIGHT, OVERDRAG),
+    [Colors, Fonts, Layout, HEIGHT, OVERDRAG],
   );
-  console.log("bottom",HEIGHT)
+
+  React.useEffect(() => {
+    if (Platform.OS === 'ios' && props.keyboardAware && keyboardOpen) {
+      SETOVERDRAG(keyboardHeight + 20);
+    }
+  }, [keyboardOpen, props.keyboardAware]);
 
   const offset = useSharedValue(0);
-  const animatedHeight = useSharedValue(HEIGHT);
-  const keyboardHeight = React.useRef(0);
-
   const toggleSheet = () => {
-    props.onClose?.();
+    props.onClose && props.onClose();
     offset.value = 0;
   };
-
-  // Handle keyboard only when `keyboardAware` is true
-  React.useEffect(() => {
-    if (!props.keyboardAware || Platform.OS !== 'ios') return;
-
-    const onKeyboardShow = (e: KeyboardEvent) => {
-      keyboardHeight.current = e.endCoordinates.height;
-      animatedHeight.value = withTiming(HEIGHT + keyboardHeight.current);
-    };
-
-    const onKeyboardHide = () => {
-      animatedHeight.value = withTiming(HEIGHT);
-    };
-
-    const showSub = Keyboard.addListener('keyboardWillShow', onKeyboardShow);
-    const hideSub = Keyboard.addListener('keyboardWillHide', onKeyboardHide);
-
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, [HEIGHT, props.keyboardAware]);
 
   const pan = Gesture.Pan()
     .onChange(event => {
       const offsetDelta = event.changeY + offset.value;
+
       const clamp = Math.max(-OVERDRAG, offsetDelta);
       offset.value = offsetDelta > 0 ? offsetDelta : withSpring(clamp);
     })
@@ -92,9 +67,8 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
       }
     });
 
-  const animatedStyle = useAnimatedStyle(() => ({
+  const translateY = useAnimatedStyle(() => ({
     transform: [{translateY: offset.value}],
-    height: animatedHeight.value,
   }));
 
   return (
@@ -109,10 +83,10 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
           />
           <GestureDetector gesture={pan}>
             <Animated.View
-              style={[styles.sheet, animatedStyle]}
+              style={[styles.sheet, translateY]}
               entering={SlideInDown.springify().damping(15)}
               exiting={SlideOutDown}>
-              <View style={styles.topBar} />
+              <View style={styles.topBar}></View>
               <Text style={styles.title}>{props.title}</Text>
               {props.children}
             </Animated.View>
@@ -127,6 +101,8 @@ const stylesFn = (
   Colors: ThemeColors,
   Fonts: ThemeFonts,
   Layout: ThemeLayout,
+  HEIGHT: number,
+  OVERDRAG: number,
 ) =>
   StyleSheet.create({
     backdrop: {
@@ -138,6 +114,7 @@ const stylesFn = (
       backgroundColor: Colors.black,
       paddingHorizontal: 20,
       paddingVertical: 10,
+      height: HEIGHT,
       width: '100%',
       position: 'absolute',
       bottom: -OVERDRAG * 1.1,
