@@ -43,6 +43,7 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
+  console.log("bottom",HEIGHT)
 
   const offset = useSharedValue(0);
   const animatedHeight = useSharedValue(HEIGHT);

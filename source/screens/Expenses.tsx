@@ -24,7 +24,7 @@ import {
 } from '../components/pages/Expenses';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
-import { scale } from '../theme/scale';
+import { scale, verticalScale } from '../theme/scale';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface ICategory {
@@ -228,7 +228,8 @@ const ExpensesScreen = () => {
       case "Add":
         return {
           text: "Add Expense",
-          contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 320,
+          // contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 320,
+          contentHeight: verticalScale(300),
           handleClose : () => setCurrentBottomSheet(''),
           content: (
             <AddEditExpense
@@ -247,7 +248,7 @@ const ExpensesScreen = () => {
       case "Edit":
       return {
         text: `Update expenses for ${currentExpenseItem.category}`,
-        contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 280,
+        //contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 280,
         handleClose : () => setCurrentBottomSheet(''),
         content: (
           <AddEditExpense

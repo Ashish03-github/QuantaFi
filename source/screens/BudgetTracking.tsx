@@ -318,13 +318,15 @@ const BudgetTrackingScreen = () => {
         returnValue.handleClose = handleCloseAddEditBottomSheet;
 
         const isAddingNewCategory = currentBudgetItem.category === 'addNew';
+        let contentHeight = verticalScale(300)
         const hasError = customCategoryName.error;
-
-        if (isAddingNewCategory) {
-          returnValue.contentHeight = hasError ? 560 : 500;
-        } else {
-          returnValue.contentHeight = verticalScale(300);
+        
+        if (currentBudgetItem.category === 'addNew') {
+          console.log("isAddingNewCategory",currentBudgetItem.category, "hasError =>",hasError)
+          contentHeight = hasError ? 560 : 500;
         }
+        returnValue.contentHeight = contentHeight
+        console.log(contentHeight)
         returnValue.content = (
           <AddEditBudget
             customCategoryName={customCategoryName}
