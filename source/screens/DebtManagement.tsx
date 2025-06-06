@@ -165,15 +165,7 @@ const DebtManagement = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={!!currentBottomSheet}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1 }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        nestedScrollEnabled={false}
-        //showsVerticalScrollIndicator={false}
-        style={{height: SCREEN_HEIGHT - scale(185)}}>
+      <View style={{flex:1}}>
         <LoadingOrContent
           loading={isLoading}
           skeletonStyle={styles.addDebtButtonSkeleton}>
@@ -215,7 +207,7 @@ const DebtManagement = () => {
           setfilterDates={setFilterDates}
           handleCustomFilter={() => setCurrentBottomSheet('calendar')}
         />
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };

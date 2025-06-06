@@ -8,7 +8,7 @@ const useGetExpensesCategories = ({
   month,
   year
 }:{month?:number, year?:number}) => {
-  console.log("MONTH AND YEAR =>", month, year)
+  // console.log("MONTH AND YEAR =>", month, year)
   const [expenseCategories, setExpenseCategories] = React.useState<string[]>(
     [],
   );
@@ -24,7 +24,7 @@ const useGetExpensesCategories = ({
       ExpenseCategoriesResponse
     >();
 
-    console.log("Expense categories response =>",response);
+    // console.log("Expense categories response =>",response);
     
 
     if (response?.success) {

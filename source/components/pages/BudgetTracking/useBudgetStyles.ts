@@ -131,7 +131,7 @@ const stylesFn = (
       // position:"absolute"
     },
     graphLabelMarkerTextStyle:{
-      ...Fonts.sz12,
+      ...Fonts.sz10,
       ...Fonts.font500Italic,
       color:Colors.white,
       zIndex:10001

@@ -19,32 +19,31 @@ import { Colors } from './source/theme';
 
 
   const handleNotification = (remoteMessage) => {
-    if (remoteMessage.notification) {
-      const actions = [];
-      if (remoteMessage?.data?.isSnoozeable === 'true') {
-        actions.push({
+    const actions = remoteMessage?.data?.isSnoozeable === 'true'
+      ? [{
           title: 'Snooze',
-          pressAction: { id: 'snooze' },
-        });
-      }
+          pressAction: { id: 'snooze' }
+        }]
+      : undefined;
 
+    if (remoteMessage.notification) {
       const notificationData = {
-        //id: remoteMessage?.data?.id,
         title: remoteMessage.notification.title,
         body: remoteMessage.notification.body,
         android: {
           channelId: 'default',
           smallIcon: 'ic_launcher',
-          sound: "default",
+          sound: 'default',
           pressAction: {
-            id: "default",
-            launchActivity: 'default'
+            id: 'default',
+            launchActivity: 'default',
           },
-          actions
+          ...(actions ? { actions } : {})
         },
         data: {
-          reminderId: remoteMessage?.data?.reminderId,
-        }
+          reminderId: remoteMessage?.data?.reminderId || '',
+          isSnoozeable: remoteMessage?.data?.isSnoozeable || 'false',
+        },
       };
 
       notifee.displayNotification(notificationData);

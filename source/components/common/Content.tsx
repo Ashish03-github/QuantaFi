@@ -100,7 +100,7 @@ const Content: FC<ContentProps> = props => {
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1 }}
+        contentContainerStyle={{ flexGrow: 1,paddingBottom:verticalScale(30) }}
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
@@ -109,14 +109,13 @@ const Content: FC<ContentProps> = props => {
         //behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
           flex:1,
-          // backgroundColor:"red",
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
             : 20,
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-              ? 200
+              ? 190
               : props.bottomButtonLabel
                 ? 250
                 : 20,
@@ -179,7 +178,6 @@ const stylesFn = (
       backgroundColor: Colors.backgroundColor,
       //backgroundColor:"red",
       paddingTop: isPlatformIos() ? 0 : 20,
-      // paddingBottom :verticalScale(80),
       position: 'relative',
     },
     image: {

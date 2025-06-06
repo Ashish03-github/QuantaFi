@@ -79,6 +79,7 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
       <View style={styles.history_dropdownContainer}>
         <Text style={styles.historyText}>History</Text>
         <Dropdown
+          dropdownPosition='auto'
           data={filterHistoryDropdown}
           placeholder={filterHistoryDropdown[1].label}
           value={status}

@@ -270,7 +270,7 @@ const BillScreen = () => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        nestedScrollEnabled={false}
+        // nestedScrollEnabled={false}
         contentContainerStyle={{paddingBottom:scale(60)}}
         renderItem={({item})=>(
           <BillCard 
