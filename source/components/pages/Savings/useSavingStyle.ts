@@ -24,7 +24,9 @@ const styleFn = (
     Layout:ThemeLayout
 ) => StyleSheet.create({
     container:{
-        width:SCREEN_WIDTH - scale(40)
+        flex:1,
+        // width:SCREEN_WIDTH - scale(40),
+        // backgroundColor:"red"
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,

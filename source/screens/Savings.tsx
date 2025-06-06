@@ -68,19 +68,19 @@ const Savings = () => {
       bottomSheetContent={bottomSheet.content}
       onCloseBottomSheet={bottomSheet.handleClose}
     >
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1 }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        style={styles.container}
-      >
+      <View style={styles.container} >
 
-        <ActiveGoalSection state={state} setState={setState} isLoading={loading} />
+        <ActiveGoalSection 
+          state={state} 
+          setState={setState} 
+          isLoading={loading} 
+        />
 
-        <GoalsHistory isLoading={loading} />
-      </KeyboardAwareScrollView>
+        <GoalsHistory 
+          isLoading={loading} 
+        />
+        
+      </View>
     </Content>
   );
 };

@@ -84,6 +84,7 @@ const BottomTab = () => {
         <SavingsIcon color={savingsIconColor} />
         <Text style={[savingsLinkTextStyle]}>Savings</Text>
       </TouchableOpacity>
+
       <TouchableOpacity
         activeOpacity={btnOpacity}
         style={[expensesContainerColor]}
@@ -107,6 +108,7 @@ const BottomTab = () => {
         <BudgetIcon color={budgetIconColor} />
         <Text style={[budgetLinkTextStyle]}>Budget</Text>
       </TouchableOpacity>
+      
       <TouchableOpacity
         activeOpacity={btnOpacity}
         style={[billsContainerColor]}

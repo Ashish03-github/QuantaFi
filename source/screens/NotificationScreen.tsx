@@ -38,7 +38,7 @@ const NotificationScreen = () => {
 
   if (isNotificationsLoading) return (
     <Content headerText="Notifications">
-      <View style={{ height: SCREEN_HEIGHT - verticalScale(194) }}>
+      <View style={{ flex:1 }}>
         <SkeletonList />
       </View>
     </Content>
@@ -47,14 +47,14 @@ const NotificationScreen = () => {
   if (!notifications?.length) return (
     <Content headerText="Notifications">
       <View style={styles.noNotificationContainer}>
-        <Text style={styles.noNotificationText}>No notification available.</Text>
+        <Text style={styles.noNotificationText}>You do not have any notifications.</Text>
       </View>
     </Content>
   );
 
   return (
     <Content headerText="Notifications">
-      <View style={{ height: SCREEN_HEIGHT - verticalScale(195) }}>
+      <View style={{ flex:1 }}>
         <FlatList
           data={notifications}
           showsVerticalScrollIndicator={false}

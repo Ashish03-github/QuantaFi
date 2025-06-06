@@ -465,8 +465,8 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
           ) : barData.length > 0 ? (
             <BarChart
               data={barData}
-              lineData={lineData}
               width={SCREEN_WIDTH - scale(40)}
+              lineData={lineData}
               height={250}
               barWidth={scale(28)}
               barBorderRadius={scale(30)}
@@ -482,7 +482,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               spacing={(SCREEN_WIDTH - scale(40)) / 5 - scale(35)}
               xAxisLabelTextStyle={styles.graphLabelMarkerTextStyle}
               lineConfig={lineConfig}
-              renderTooltip={(item, index) =>
+              renderTooltip={(item:{ value:number,marker:string }, index:number) =>
                 item.value === 0 ? null : (
                   <View key={index.toString()} style={styles.graphLabelContainerStyle}>
                     <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>

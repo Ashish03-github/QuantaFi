@@ -273,12 +273,12 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+      <View style={{flexGrow:1}}
+        // contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
+        // enableOnAndroid={true}
+        // extraScrollHeight={100}
+        // keyboardShouldPersistTaps="handled"
+        // showsVerticalScrollIndicator={false}
         //contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
         >
         <InputBox
@@ -433,7 +433,7 @@ const AddBills = () => {
           textStyle={styles.saveButtonTextStyle}
           style={styles.saveButtonStyle}
         />
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };

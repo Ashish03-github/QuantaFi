@@ -19,7 +19,9 @@ const useDashboardStyle = () => {
 const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
   StyleSheet.create({
     container: {
-      height: SCREEN_HEIGHT - scale(210),
+      flex:1,
+      // backgroundColor:"yellow"
+      // height: SCREEN_HEIGHT - scale(210),
     },
     welcomeSection: {
       height: scale(70),

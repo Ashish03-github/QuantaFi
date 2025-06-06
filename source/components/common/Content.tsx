@@ -21,6 +21,7 @@ import BottomSheet from './BottomSheet';
 import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
 import { isPlatformIos } from '../../utils/helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { scale, verticalScale } from '../../theme/scale';
 
 type ContentProps = PropsWithChildren<{
   loading?: boolean;
@@ -85,7 +86,10 @@ const Content: FC<ContentProps> = props => {
   );
 
   return (
-    <SafeAreaView style={[styles.container]}>
+    <SafeAreaView style={[
+      styles.container, 
+      bottomTabs.includes(route?.name) ? { paddingBottom:verticalScale(80)} : { paddingBottom:verticalScale(5) }
+    ]}>
       <Image
         source={require('../../../assets/images/contentbg.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
@@ -95,22 +99,30 @@ const Content: FC<ContentProps> = props => {
         style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
+        showsVerticalScrollIndicator={false}
+        //behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
+          flex:1,
+          // backgroundColor:"red",
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
             : 20,
           paddingBottom: keyboardOpen
             ? 20
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-              ? 190
+              ? 200
               : props.bottomButtonLabel
                 ? 250
                 : 20,
         }}>
         {props.children}
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
 
       {/* {props.loading ? <FishingIconLoader /> : null} */}
 
@@ -167,6 +179,7 @@ const stylesFn = (
       backgroundColor: Colors.backgroundColor,
       //backgroundColor:"red",
       paddingTop: isPlatformIos() ? 0 : 20,
+      // paddingBottom :verticalScale(80),
       position: 'relative',
     },
     image: {

@@ -270,6 +270,7 @@ const BillScreen = () => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
+        nestedScrollEnabled={false}
         contentContainerStyle={{paddingBottom:scale(60)}}
         renderItem={({item})=>(
           <BillCard 
@@ -291,7 +292,7 @@ const BillScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{height: SCREEN_HEIGHT - 193}}>
+      <View style={{flex:1}}>
 
         <Button
           label={'Add Bill +'}

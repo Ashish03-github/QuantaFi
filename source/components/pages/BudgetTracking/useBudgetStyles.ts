@@ -126,9 +126,9 @@ const stylesFn = (
       textAlign: 'right',
     },
     graphLabelContainerStyle:{
-      marginBottom: verticalScale(0),
+      marginBottom: verticalScale(-20),
       marginLeft: moderateScale(-22),
-      position:"absolute"
+      // position:"absolute"
     },
     graphLabelMarkerTextStyle:{
       ...Fonts.sz12,

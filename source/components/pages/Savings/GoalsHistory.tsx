@@ -71,45 +71,45 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
   if (isGoalsHistoryLoading) return <GoalsHistorySkeleton />;
 
   return (
-    <Fragment>
-      {
-        !noData ? (
-          <View style={[styles.goalHistoryContainer, noData && {height: scale(200)}]}>
-            {/* Header and Filter */}
-            <View style={styles.history_dropdownContainer}>
-              <Text style={styles.historyText}>History</Text>
-              <Dropdown
-                data={filterHistoryDropdown}
-                placeholder={filterHistoryDropdown[1].label}
-                value={status}
-                onChange={handleStatusChange}
-                errorTextStyle={styles.dropdownErrorText}
-                selectedTextStyle={styles.dropdownCategoriesText}
-                placeholderTextStyle={styles.dropdownCategoriesText}
-                dropDownStyle={{width: scale(133), marginLeft: scale(-20)}}
-                renderRightIcon={() => <DropdownIcon width={12} height={12} />}
-                style={styles.historyDropdownContainer}
-              />
-            </View>
+    // <Fragment>
+    //   {
+    //     !noData ? (
+    <View style={[styles.goalHistoryContainer, noData && {height: scale(200)}]}>
+      {/* Header and Filter */}
+      <View style={styles.history_dropdownContainer}>
+        <Text style={styles.historyText}>History</Text>
+        <Dropdown
+          data={filterHistoryDropdown}
+          placeholder={filterHistoryDropdown[1].label}
+          value={status}
+          onChange={handleStatusChange}
+          errorTextStyle={styles.dropdownErrorText}
+          selectedTextStyle={styles.dropdownCategoriesText}
+          placeholderTextStyle={styles.dropdownCategoriesText}
+          dropDownStyle={{width: scale(133), marginLeft: scale(-20)}}
+          renderRightIcon={() => <DropdownIcon width={12} height={12} />}
+          style={styles.historyDropdownContainer}
+        />
+      </View>
 
-            {/* Labels */}
-            <View style={styles.goal_amountContainer}>
-              <Text style={styles.historyText}>Goal</Text>
-              <Text style={styles.historyText}>Amount</Text>
-            </View>
+      {/* Labels */}
+      <View style={styles.goal_amountContainer}>
+        <Text style={styles.historyText}>Goal</Text>
+        <Text style={styles.historyText}>Amount</Text>
+      </View>
 
-            {/* Content */}
-            {noData ? (
-              <View style={styles.noGoalsHistoryContainer}>
-                {renderNoHistoryText}
-              </View>
-            ) : (
-              <View>{renderHistoryItems}</View>
-            )}
-          </View>
-        ) : null
-      }
-    </Fragment>
+      {/* Content */}
+      {noData ? (
+        <View style={styles.noGoalsHistoryContainer}>
+          {renderNoHistoryText}
+        </View>
+      ) : (
+        <View>{renderHistoryItems}</View>
+      )}
+    </View>
+    //     ) : null
+    //   }
+    // </Fragment>
   );
 };
 

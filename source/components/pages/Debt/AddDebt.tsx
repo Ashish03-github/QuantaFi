@@ -9,7 +9,7 @@ import Calander from '../../../../assets/icons/Calander';
 import Dollar from '../../../../assets/icons/Dollar';
 import BillCheck from '../../../../assets/icons/BillCheck';
 import DropdownComponent from '../../common/Dropdown';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {validateAddDebtForm} from '../../../utils/validations';
@@ -184,12 +184,12 @@ const AddDebt = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+      <View style={{flex:1}}
+        // contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
+        // enableOnAndroid={true}
+        // extraScrollHeight={100}
+        // keyboardShouldPersistTaps="handled"
+        // showsVerticalScrollIndicator={false}
       >
 
         <InputBox
@@ -323,7 +323,7 @@ const AddDebt = () => {
           textStyle={styles.saveButtonTextStyle}
         />
 
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };
@@ -435,6 +435,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       marginTop: scale(30),
       borderRadius: scale(100),
       backgroundColor: Colors.backgroundColor2,
+      // bottom:-verticalScale(90)
       //top:"60%",
     },
     saveButtonTextStyle: {

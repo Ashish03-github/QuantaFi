@@ -19,7 +19,7 @@ import {
   DeleteBudget,
   useBudgetStyles,
 } from '../components/pages/BudgetTracking';
-import {Platform, ScrollView} from 'react-native';
+import {Platform, ScrollView, View} from 'react-native';
 import {SCREEN_HEIGHT} from '../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
@@ -415,12 +415,7 @@ const BudgetTrackingScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={{flexGrow: 1}}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
+      <View style={{flex:1}}>
         <BudgetData
           loading={
             getCategoriesLoading ||
@@ -494,7 +489,7 @@ const BudgetTrackingScreen = () => {
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };

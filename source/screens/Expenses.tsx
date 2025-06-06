@@ -289,9 +289,7 @@ const ExpensesScreen = () => {
       showBottomSheet={bottomSheetContent()?.text !== ''}
       onCloseBottomSheet={handleCloseBottomSheet}
     >
-      <KeyboardAwareScrollView
-        style={{height: SCREEN_HEIGHT - 200}}
-        showsVerticalScrollIndicator={false}>
+      <View style={{flex:1}}>
         <ExpensesData
           loading={
             getExpenseCategoriesLoading ||
@@ -360,7 +358,7 @@ const ExpensesScreen = () => {
           getSummaryTableLoading={getExpensesHistoryLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };

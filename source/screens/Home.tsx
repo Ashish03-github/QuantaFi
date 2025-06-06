@@ -1,4 +1,4 @@
-import {ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
@@ -53,12 +53,12 @@ const HomeScreen = () => {
 
   return (
     <Content containerPadding={1}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1 }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+      <View
+        //contentContainerStyle={{ flexGrow: 1 }}
+        // enableOnAndroid={true}
+        // extraScrollHeight={100}
+        // keyboardShouldPersistTaps="handled"
+        // showsVerticalScrollIndicator={false}
         style={styles.container}
       >
         <Welcome />
@@ -72,7 +72,7 @@ const HomeScreen = () => {
         <UpcomingBillSection loading={isLoading} />
 
         <RecentExpensesSection loading={isLoading} />
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };
