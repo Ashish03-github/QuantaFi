@@ -53,6 +53,7 @@ import { NotificationSheet } from '../components/common';
 import { createNotificationChannel } from '../utils/FCMService/NotificationUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { timeZone } from '../utils/datetime';
+import { useNotificationStore } from '../zustang/store/useNotificationStore';
 // import { navigate, navigationRef } from '../utils/FCMService/NavigationServices';
 // import notifee, { EventType } from '@notifee/react-native';
 
@@ -72,7 +73,7 @@ export type RootDrawerParamList = {
   Expenses: undefined;
   Debt?: undefined;
   AddDebt: {id?: string};
-  Notifications?: undefined;
+  Notifications?: { fromNotification?: boolean };
   MyProfile?: undefined;
   Bills?: undefined;
   AddBill: {data?: IBills};
@@ -171,9 +172,10 @@ export default function App() {
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const { updateDeviceToken } = useUpdateDeviceToken();
   const { snoozeReminder } = useSnoozeReminder()
+  const store = useNotificationStore.getState();
 
   React.useEffect(() => {
-    console.log('notifyData', notifyData);
+    // console.log('notifyData', notifyData);
   }, [isNotify, notifyData]);
 
   React.useEffect(() => {
@@ -257,6 +259,14 @@ export default function App() {
             isSnoozeable: remoteMessage?.data?.isSnoozeable || 'false',
           },
         };
+
+        store.setUnreadNotification({
+          id:remoteMessage?.data?.reminderId || '',
+          title: remoteMessage.notification.title,
+          body: remoteMessage.notification.body,
+          data: remoteMessage?.data,
+        });
+
         setNavigateTo("Notifications")
         setNotifyData(notificationData);
         notifee.displayNotification(notificationData);
@@ -293,6 +303,12 @@ export default function App() {
             reminderId: remoteMessage?.data?.reminderId || '',
           }
         };
+        store.setUnreadNotification({
+          id:remoteMessage?.data?.reminderId || '',
+          title: remoteMessage.notification.title,
+          body: remoteMessage.notification.body,
+          data: remoteMessage?.data,
+        });
         setIsNotify(true);
         // setNotifyData(notificationData);
         setNotifyData({

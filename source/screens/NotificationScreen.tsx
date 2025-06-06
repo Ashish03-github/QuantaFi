@@ -1,6 +1,6 @@
 import React, { useEffect, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useNavigationState, useRoute } from '@react-navigation/native';
 
 import { scale, verticalScale } from '../theme/scale';
 import { SCREEN_HEIGHT } from '../theme/layout';
@@ -10,13 +10,18 @@ import { useGetNotifications } from '../hooks';
 import { useNotificationStyle } from '../components/pages/Notification';
 import { NotificationCard } from '../components/pages/Notification';
 import { NotificationGroup } from '../hooks/index.type';
+import { useNotificationStore } from '../zustang/store/useNotificationStore';
+
 
 const NotificationScreen = () => {
   const { styles } = useNotificationStyle();
   const navigation = useNavigation();
+  const route: RouteProp<{params: {fromNotification:boolean}}, 'params'> = useRoute();
   const { notifications, isNotificationsLoading, getNotifications } = useGetNotifications();
   //console.log("Notifications =>",notifications);
   const [selectedNotification,setSelectedNotification] = React.useState<string>('')
+  const clearUnread = useNotificationStore((s) => s.clearUnread);
+  const navigationRoutes = useNavigationState((state) => state?.routes);
   
   React.useEffect(() => {
     getNotifications();
@@ -35,6 +40,13 @@ const NotificationScreen = () => {
       ))}
     </TouchableOpacity>
   ), [styles]);
+
+  React.useEffect(() => {
+    // console.log("CLEAR",route.params?.fromNotification)
+    if (route.params?.fromNotification) {
+      clearUnread();
+    }
+  }, [route]);
 
   if (isNotificationsLoading) return (
     <Content headerText="Notifications">

@@ -16,8 +16,6 @@ import React from 'react';
 import { Colors } from './source/theme';
 // import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-
-
   const handleNotification = (remoteMessage) => {
     const actions = remoteMessage?.data?.isSnoozeable === 'true'
       ? [{
@@ -45,7 +43,12 @@ import { Colors } from './source/theme';
           isSnoozeable: remoteMessage?.data?.isSnoozeable || 'false',
         },
       };
-
+      // store.setUnreadNotification({
+      //   id: remoteMessage?.data?.reminderId || String(Date.now()),
+      //   title: remoteMessage.notification.title,
+      //   body : remoteMessage.notification.body,
+      //   data : remoteMessage.data
+      // })
       notifee.displayNotification(notificationData);
       notifee.incrementBadgeCount(1);
     }
@@ -134,7 +137,7 @@ import { Colors } from './source/theme';
   });
 
   async function handleSnooze(notification) {
-    console.log("Snoozable notification ==>", notification);
+    //console.log("Snoozable notification ==>", notification);
     const reminderId =
       notification?.data?.id ||
       //(notifyData)?.id ||

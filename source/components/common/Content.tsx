@@ -104,7 +104,7 @@ const Content: FC<ContentProps> = props => {
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
-        nestedScrollEnabled={true}
+        nestedScrollEnabled={false}
         showsVerticalScrollIndicator={false}
         //behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
