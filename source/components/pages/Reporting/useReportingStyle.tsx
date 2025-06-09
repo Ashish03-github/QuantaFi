@@ -36,7 +36,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     legendContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginTop:verticalScale(5)
+      marginTop: verticalScale(5),
     },
     legend: {
       width: 11,
@@ -82,25 +82,27 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     barCharContainer: {
       width: SCREEN_WIDTH - scale(40),
       marginTop: scale(20),
-      height:scale(200),
-      marginBottom:verticalScale(10)
+      height: scale(200),
+      marginBottom: verticalScale(10),
     },
-    graphLabelContainerStyle:{
+    graphLabelContainerStyle: {
       marginBottom: verticalScale(16),
       marginLeft: moderateScale(-22),
-      position:"absolute"
+      backgroundColor: Colors.backgroundColorLight,
+      position: 'absolute',
     },
-    graphLabelMarkerTextStyle:{
+    graphLabelMarkerTextStyle: {
       ...Fonts.sz10,
       ...Fonts.font500Italic,
-      color:Colors.white,
-      zIndex:10001
+      color: Colors.white,
+      zIndex: 10001,
     },
-    graphLabelContainerWithoutValue:{
+    graphLabelContainerWithoutValue: {
       marginBottom: verticalScale(16),
       marginLeft: moderateScale(-22),
+      backgroundColor: Colors.backgroundColorLight,
       // position:"absolute"
-    }
+    },
   });
 
 export default useReportingStyle;
