@@ -7,6 +7,7 @@ import { useNavigation } from '@react-navigation/native'
 import { formatCurrency } from '../../../utils/formattedText'
 import { LoaderProps } from '../../../screens/DebtManagement'
 import useGetDebtStatus from '../../../hooks/useGetDebtStatus'
+import { scale } from '../../../theme/scale'
 
 interface IDebtStatusSection {
     loading:boolean
@@ -33,7 +34,7 @@ const DebtStatusSection:React.FC<IDebtStatusSection> = ({
                     </View>
                     <View>
                         <Text style={styles.remainingDebtHeadingText}>Total remaining debt</Text>
-                        <LoaderOrContent loading = { loading } skeletonStyle={styles.remainingAmountTextSkeleton}>
+                        <LoaderOrContent loading = { loading } cardWidth={scale(150)} cardHeight={scale(30)} skeletonStyle={styles.remainingAmountTextSkeleton}>
                             <Text style={styles.remainingDebtAmountText}>{formatCurrency(debtStatus?.summary.totalRemainingDebt ?? 0)}</Text>
                         </LoaderOrContent>
                         <Text style={styles.estimatedTimeText}> Estimated time to become debt-free is 

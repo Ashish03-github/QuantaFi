@@ -1,93 +1,73 @@
-// // source/utils/FCMService/NotificationService.ts
-// import messaging from '@react-native-firebase/messaging';
-// import notifee, { EventType, AuthorizationStatus } from '@notifee/react-native';
-// import { DeviceEventEmitter } from 'react-native';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { registerFCMToken } from './FCMToken';
-// import { getUniqueId } from 'react-native-device-info';
-// import { timeZone } from '../../utils/datetime';
-// import { useUpdateDeviceToken } from '../../hooks';
+// // source/utils/NotificationService.ts
 
-// export const setupNotificationHandlers = async () => {
-//   // 1. Request permission
-//   const { updateDeviceToken } = useUpdateDeviceToken()
-//   const settings = await notifee.requestPermission();
-//   if (settings.authorizationStatus < AuthorizationStatus.AUTHORIZED) {
-//     console.warn('Notification permission not granted');
-//     return;
-//   }
+// import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+// import notifee, { EventType, Notification } from '@notifee/react-native';
+// import { useSnoozeReminder } from '../../hooks';
 
-//   // 2. Create a default channel
-//   await notifee.createChannel({
-//     id: 'default',
-//     name: 'Default Channel',
+// const { snoozeReminder } = useSnoozeReminder()
+
+// export const setupNotifications = () => {
+//   messaging().setBackgroundMessageHandler(async remoteMessage => {
+//     await handleNotification(remoteMessage);
 //   });
 
-//   // 3. Register and store FCM token
-//   const tokenData = await registerFCMToken();
-//   const formData = {
-//     fcmToken: tokenData?.fcmToken,
-//     deviceType: tokenData?.deviceType,
-//     timeZone,
-//   };
-//   await updateDeviceToken(formData);
-
-//   await messaging().subscribeToTopic('push-notification');
-
-//   // 4. Handle foreground messages
-//   messaging().onMessage(async remoteMessage => {
-//     if (remoteMessage.notification) {
-//       const data = buildNotification(remoteMessage);
-//       await notifee.displayNotification(data);
-//       DeviceEventEmitter.emit('notificationReceived');
-//     }
-//   });
-
-//   // 5. Handle background tap
 //   notifee.onBackgroundEvent(async ({ type, detail }) => {
-//     if (type === EventType.PRESS) {
-//       await AsyncStorage.setItem('navigateFromNotification', 'true');
-//       if (detail?.notification?.data) {
-//         await AsyncStorage.setItem('notificationData', JSON.stringify(detail.notification.data));
-//       }
-//       notifee.decrementBadgeCount(1);
+//     if (type === EventType.ACTION_PRESS && detail.pressAction?.id === 'snooze') {
+//       await handleSnooze(detail.notification as any);
 //     }
 //   });
+// };
 
-//   // 6. Handle foreground notification tap
-//   notifee.onForegroundEvent(async ({ type, detail }) => {
-//     if (type === EventType.PRESS) {
-//       await AsyncStorage.setItem('navigateFromNotification', 'true');
-//       if (detail?.notification?.data) {
-//         await AsyncStorage.setItem('notificationData', JSON.stringify(detail.notification.data));
-//       }
+// const handleNotification = async (remoteMessage:FirebaseMessagingTypes.RemoteMessage) => {
+//   try {
+//     const actions = remoteMessage?.data?.isSnoozeable === 'true'
+//       ? [{
+//           title: 'Snooze',
+//           pressAction: { id: 'snooze' },
+//         }]
+//       : undefined;
+
+//     if (remoteMessage.notification) {
+//       await notifee.displayNotification({
+//         title: remoteMessage.notification.title,
+//         body: remoteMessage.notification.body,
+//         android: {
+//           channelId: 'default',
+//           smallIcon: 'ic_launcher',
+//           sound: 'default',
+//           pressAction: {
+//             id: 'default',
+//             launchActivity: 'default',
+//           },
+//           ...(actions ? { actions } : {}),
+//         },
+//         data: {
+//           reminderId: remoteMessage?.data?.reminderId || '',
+//           isSnoozeable: remoteMessage?.data?.isSnoozeable || 'false',
+//         },
+//       });
+
+//       await notifee.incrementBadgeCount(1);
 //     }
-//   });
-
-//   // 7. Handle notification opened when app is in background
-//   messaging().onNotificationOpenedApp(async remoteMessage => {
-//     if (remoteMessage?.notification) {
-//       await AsyncStorage.setItem('navigateFromNotification', 'true');
-//     }
-//   });
-
-//   // 8. Initial notification when app is killed
-//   const initialNotification = await messaging().getInitialNotification();
-//   if (initialNotification?.notification) {
-//     await AsyncStorage.setItem('navigateFromNotification', 'true');
+//   } catch (err) {
+//     console.error('Failed to handle notification:', err);
 //   }
 // };
 
-// const buildNotification = (remoteMessage: any) => ({
-//   title: remoteMessage.notification?.title || remoteMessage.data?.title,
-//   body: remoteMessage.notification?.body || remoteMessage.data?.body,
-//   android: {
-//     channelId: 'default',
-//     smallIcon: 'ic_launcher',
-//     sound: 'default',
-//     pressAction: {
-//       id: 'default',
-//       launchActivity: 'default',
-//     },
-//   },
-// });
+// const handleSnooze = async (notification:Notification) => {
+//   try {
+//     const reminderId =
+//       notification?.data?.id ||
+//       notification?.id ||
+//       String(Date.now());
+
+//     if (!reminderId) return;
+
+//     await snoozeReminder({ reminderId, days: 1 });
+
+//     await notifee.cancelNotification(notification.id || reminderId);
+//     await notifee.decrementBadgeCount(1);
+//   } catch (err) {
+//     console.error('Failed to snooze notification:', err);
+//   }
+// };

@@ -10,6 +10,7 @@ import { CustomizableSkeleton } from '../../common'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
 import { RecentExpense } from '../../../hooks/index.type'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../theme/layout'
 
 
 interface IRecentExpensesSection {
@@ -38,7 +39,7 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
     )
 
     const renderSkeletonLoader = () =>(
-        <CustomizableSkeleton card={1} cardHeight={140} style={{marginTop:scale(10)}} />
+        <CustomizableSkeleton card={1} cardWidth={scale(SCREEN_WIDTH)} cardHeight={140} style={{marginTop:scale(10)}} />
     )
 
     return (
@@ -51,6 +52,7 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
             {
                 !loading && recentExpenses.length > 0 ? recentExpensesList(recentExpenses) : !loading && recentExpenses.length === 0 ? renderNoDataAvailable() : renderSkeletonLoader()
             }
+            {/* {renderSkeletonLoader()} */}
         </View>
     )
 }

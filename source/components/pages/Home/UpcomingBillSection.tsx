@@ -4,7 +4,7 @@ import useDashboardStyle from './useDashboardStyle';
 import { useGetNextUpcomingBills, useTheme } from '../../../hooks';
 import { formatDate } from '../Bills/config';
 import { CustomizableSkeleton } from '../../common';
-import { scale } from '../../../theme/scale';
+import { moderateScale, scale, verticalScale } from '../../../theme/scale';
 import { useNavigation } from '@react-navigation/native';
 import { DrawerNavigation } from '../../../navigation';
 import { formatCurrency } from '../../../utils/formattedText';
@@ -69,11 +69,13 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
                 {renderBillCard()}
               </View>
             ) : !notHaveBill ? (
+              <View style={{marginHorizontal: moderateScale(16),marginVertical: verticalScale(16)}}>
                 <CustomizableSkeleton 
-                  card={1} 
-                  cardHeight={130} 
-                  style={{ width:"90%", marginTop: scale(10), alignSelf:"center" }} 
+                  card={1}
+                  cardWidth={scale(SCREEN_WIDTH)}
+                  cardHeight={scale(130)} 
                 />
+              </View>
             ) : null
         }
     </>

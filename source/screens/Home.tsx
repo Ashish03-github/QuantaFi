@@ -53,14 +53,7 @@ const HomeScreen = () => {
 
   return (
     <Content containerPadding={1}>
-      <View
-        //contentContainerStyle={{ flexGrow: 1 }}
-        // enableOnAndroid={true}
-        // extraScrollHeight={100}
-        // keyboardShouldPersistTaps="handled"
-        // showsVerticalScrollIndicator={false}
-        style={styles.container}
-      >
+      <View style={styles.container}>
         <Welcome />
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />

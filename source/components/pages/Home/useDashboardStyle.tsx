@@ -2,7 +2,7 @@ import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
-import {scale} from '../../../theme/scale';
+import {moderateScale, scale} from '../../../theme/scale';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import { isPlatformIos } from '../../../utils/helper';
 
@@ -342,7 +342,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
 
     recentExpensesSectionContainer: {
       marginTop: scale(20),
-      marginHorizontal: 20,
+      marginHorizontal: moderateScale(20),
     },
     recentExpensesItemContainer: {
       ...Layout.row,

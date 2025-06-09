@@ -39,6 +39,8 @@ export interface IfilterState {
 export interface LoaderProps {
   loading: boolean;
   skeletonStyle: StyleProp<ViewStyle>;
+  cardWidth?:number;
+  cardHeight?:number;
   children: React.ReactNode;
   card?: number;
 }

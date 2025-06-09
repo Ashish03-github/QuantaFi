@@ -98,6 +98,11 @@ const UpdateUserInfo = ({
       <InputBox
         label="Phone Number"
         placeholder="Enter phone number"
+        keyboardType='number-pad'
+        textContentType="telephoneNumber"
+        autoComplete="tel"
+        autoCorrect={false}
+        importantForAutofill="yes"
         value={state.phone.value}
         error={state.phone.error}
         onChangeText={text => {

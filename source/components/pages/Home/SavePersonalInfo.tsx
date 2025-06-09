@@ -123,6 +123,9 @@ const SavePersonalInfo = () => {
         }
         placeholder="Phone Number"
         value={state.phone.value}
+        textContentType="telephoneNumber"
+        autoComplete='tel'
+        autoCorrect={false}
         keyboardType="number-pad"
         error={state.phone.error}
         onChangeText={value =>

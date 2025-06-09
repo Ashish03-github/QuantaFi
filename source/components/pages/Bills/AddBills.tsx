@@ -30,7 +30,7 @@ import {
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
 import { isPlatformIos } from '../../../utils/helper';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { AppText } from '../../common';
 
 export type BillCategories = {
   label: string;

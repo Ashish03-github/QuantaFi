@@ -19,6 +19,7 @@ import {scale} from '../../theme/scale';
 import Info from '../../../assets/icons/Info';
 import { isPlatformIos } from '../../utils/helper';
 import { SCREEN_HEIGHT } from '../../theme/layout';
+import AppText from './AppText';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
@@ -59,24 +60,25 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               : '80%',
           }}>
           {!props.isInfoIconVisible ? (
-            <Text
+            <AppText
               style={[styles.label, {color: primaryColor}, props.labelStyle]}>
               {props.label}
-            </Text>
+            </AppText>
           ) : (
-            <Text
+            <AppText
               style={[styles.label, {color: primaryColor}, props.labelStyle]}>
               {props.label} <Info />
-            </Text>
+            </AppText>
           )}
           <View style={{flexDirection: 'row'}}>
             {props.showCurrencyIcon && (
-              <Text style={styles.dollarTextStyle}>$</Text>
+              <AppText allowFontScaling={false} style={styles.dollarTextStyle}>$</AppText>
             )}
             <TextInput
               {...props}
               editable={editable}
               autoCapitalize='none'
+              allowFontScaling={false}
               secureTextEntry={showPassword}
               style={[styles.textInput, props.style, {color: whiteColor}]}
               placeholderTextColor={Colors.lightGrey}
@@ -84,7 +86,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
             {props.showPercentageIcon &&
               props.value &&
               props.value.length > 0 && (
-                <Text style={styles.percentageIcon}>%</Text>
+                <AppText style={styles.percentageIcon}>%</AppText>
               )}
           </View>
         </View>
@@ -127,7 +129,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
         </View>
       </View>
       {props.error ? (
-        <Text style={[styles.errorText]}>{props.error}</Text>
+        <AppText style={[styles.errorText]}>{props.error}</AppText>
       ) : null}
     </View>
   );

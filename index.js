@@ -8,14 +8,14 @@ import App from './source/App';
 import {name as appName} from './app.json';
 import {store} from './source/redux/store';
 import {Provider} from 'react-redux';
-import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 import notifee, {AndroidColor, EventType, TimestampTrigger} from '@notifee/react-native';
 // import { createNotificationChannel } from './source/utils/FCMService/NotificationUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Colors } from './source/theme';
 // import { GestureHandlerRootView } from 'react-native-gesture-handler';
-
+  
   const handleNotification = (remoteMessage) => {
     const actions = remoteMessage?.data?.isSnoozeable === 'true'
       ? [{
@@ -157,23 +157,16 @@ import { Colors } from './source/theme';
   }
 
 const Main = () => {
-  Text.defaultProps = Text.defaultProps || {};
+  if (Text.defaultProps == null) Text.defaultProps = {};
   Text.defaultProps.allowFontScaling = false;
-  TextInput.defaultProps = TextInput.defaultProps || {};
+
+  if (TextInput.defaultProps == null) TextInput.defaultProps = {};
   TextInput.defaultProps.allowFontScaling = false;
-
-
-  // Google sign-in setup
-  // React.useEffect(()=>{
-    
-  // },[])
-
+  
   return (
-    // <GestureHandlerRootView style={{flex: 1}}>
-      <Provider store={store}>
-        <App />
-      </Provider>
-    // </GestureHandlerRootView>
+    <Provider store={store}>
+      <App />
+    </Provider>
   );
 };
 
