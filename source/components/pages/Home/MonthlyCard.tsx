@@ -17,14 +17,14 @@ const MonthlyCard = ({cardData}:{cardData:CardData}) => {
             <Text ellipsizeMode='tail' numberOfLines={1} style={styles.cardMonthText}>{cardData.month}</Text>
             <View style={styles.budgetAndExpensesDetailsContainer}>
                 <View>
-                    <Text style={styles.cardCategoryText}>Budget</Text>
+                    <Text numberOfLines={1} style={styles.cardCategoryText}>Budget</Text>
                     <Text ellipsizeMode='tail' numberOfLines={1} style={styles.cardAmountText}>${cardData.totalBudget}</Text>
                 </View>
 
                 <View style={styles.cardSeprator}/>
 
                 <View>
-                    <Text style={styles.cardCategoryText}>Expenses</Text>
+                    <Text numberOfLines={1} style={styles.cardCategoryText}>Expenses</Text>
                     <Text ellipsizeMode='tail' numberOfLines={1} style={styles.cardAmountText}>${cardData.totalExpenses}</Text>
                 </View>
             </View>

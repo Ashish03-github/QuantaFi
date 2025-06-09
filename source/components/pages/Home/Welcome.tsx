@@ -27,7 +27,7 @@ const Welcome = () => {
         <TouchableOpacity
           onPress={() => navigation.navigate('Reporting')}
           style={styles.trendIndicatior}>
-          <Text allowFontScaling={false} style={styles.trendIndicatorText}>All trends and reports</Text>
+          <Text numberOfLines={1} allowFontScaling={false} style={styles.trendIndicatorText}>All trends and reports</Text>
         </TouchableOpacity>
       </View>
     </View>

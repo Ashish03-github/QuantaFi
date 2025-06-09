@@ -47,8 +47,9 @@ const stylesFn = (
       ...Layout.row,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
-      width: Layout.screenWidth.width - moderateScale(40),
+      width: SCREEN_WIDTH - scale(40),
       marginVertical: verticalScale(10),
+      // backgroundColor:'red'
     },
     line: {
       ...Layout.screenWidth,

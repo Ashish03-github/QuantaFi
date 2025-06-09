@@ -35,7 +35,7 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
 
     const renderNoDataAvailable = () =>(
         <View style={styles.noRecentExpensesContainer}>
-          <Text style={styles.noRecentExpenseText}> No recent expenses found.</Text>
+          <Text numberOfLines={1} style={styles.noRecentExpenseText}> No recent expenses found.</Text>
         </View>
     )
 

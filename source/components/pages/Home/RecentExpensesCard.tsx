@@ -19,12 +19,12 @@ const RecentExpensesCard = ({data}: {data: IRecentExpensesCard}) => {
       </View>
 
       <View style={styles.expensesDetailsContainer}>
-        <Text style={styles.recentExpencesText}>{data.category}</Text>
-        <Text style={styles.recentExpense}>{data.source}</Text>
+        <Text numberOfLines={1} style={styles.recentExpencesText}>{data.category}</Text>
+        <Text numberOfLines={1} style={styles.recentExpense}>{data.source}</Text>
       </View>
 
       <View style={styles.recentExpenseAmountContainer}>
-        <Text style={styles.recentExpensesAmountText}>${data.amount}</Text>
+        <Text numberOfLines={1} style={styles.recentExpensesAmountText}>${data.amount}</Text>
       </View>
     </View>
   );

@@ -47,7 +47,7 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
         <KeyboardAwareScrollView
           //enableOnAndroid={true}
           enableAutomaticScroll={true}
-          extraScrollHeight={Platform.OS === 'ios' ? 30 : 0}
+          extraScrollHeight={Platform.OS === 'ios' ? 80 : 50}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             ...Layout.fill,
@@ -69,8 +69,8 @@ const stylesFn = (Layout: ThemeLayout) =>
     },
     loginContainer: {
       ...Layout.fill,
-      paddingBottom: Platform.OS ==="ios"? 0 : 20,
-      paddingHorizontal: Platform.OS ==="ios"? 0 : 25,
+      paddingBottom: Platform.OS ==="ios"? 0 : 16,
+      paddingHorizontal: Platform.OS ==="ios"? 0 : 16,
     },
     loginContainerInside: {
       ...Layout.fill,

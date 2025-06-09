@@ -41,6 +41,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       ...Fonts.sz15,
       ...Fonts.font500,
       color: Colors.white,
+
     },
     nameText: {
       ...Fonts.sz24,
@@ -165,6 +166,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       height: scale(211),
       borderBottomWidth: 1,
       borderBottomColor: Colors.backgroundColor2,
+      // overflow:"hidden"
     },
     sectionHeadingUnderlineText: {
       ...Fonts.sz12,

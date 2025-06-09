@@ -33,7 +33,7 @@ const DebtStatusSection:React.FC<IDebtStatusSection> = ({
                         <Text onPress={()=>navigation.navigate("Debt")} style={styles.sectionHeadingUnderlineText}>View All Loans</Text>
                     </View>
                     <View>
-                        <Text style={styles.remainingDebtHeadingText}>Total remaining debt</Text>
+                        <Text numberOfLines={1} style={styles.remainingDebtHeadingText}>Total remaining debt</Text>
                         <LoaderOrContent loading = { loading } cardWidth={scale(150)} cardHeight={scale(30)} skeletonStyle={styles.remainingAmountTextSkeleton}>
                             <Text style={styles.remainingDebtAmountText}>{formatCurrency(debtStatus?.summary.totalRemainingDebt ?? 0)}</Text>
                         </LoaderOrContent>
@@ -44,16 +44,16 @@ const DebtStatusSection:React.FC<IDebtStatusSection> = ({
                     <View style={styles.remainingDebtAndInterestContainer}>
                         <LoaderOrContent loading={loading} skeletonStyle={styles.remainingDebtAndInterestItem}>
                             <View style={styles.remainingDebtAndInterestItem}>
-                                <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
-                                <Text style={styles.remainingDebtText}>(Avalanche Method)</Text>
+                                <Text  numberOfLines={1} style={styles.remainingDebtText}>Total interest to be paid</Text>
+                                <Text numberOfLines={1} style={styles.remainingDebtText}>(Avalanche Method)</Text>
                                 <Text style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.avalanche.totalInterestPaid ?? 0)}</Text>
                             </View>
                         </LoaderOrContent>
                         <LoaderOrContent loading={ loading } skeletonStyle={styles.remainingDebtAndInterestItem} >
                             <View style={styles.remainingDebtAndInterestItem}>
-                                <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
-                                <Text style={styles.remainingDebtText}>(Snowball Method)</Text>
-                                <Text style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.snowball.totalInterestPaid ?? 0)}</Text>
+                                <Text numberOfLines={1} style={styles.remainingDebtText}>Total interest to be paid</Text>
+                                <Text numberOfLines={1} style={styles.remainingDebtText}>(Snowball Method)</Text>
+                                <Text numberOfLines={1} style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.snowball.totalInterestPaid ?? 0)}</Text>
                             </View>
                         </LoaderOrContent>
                     </View>

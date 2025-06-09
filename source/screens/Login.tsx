@@ -242,6 +242,7 @@ const LoginScreen = () => {
         />
         <InputBox
           label="Password"
+          allowFontScaling={false}
           icon={
             <LockIcon
               color={
