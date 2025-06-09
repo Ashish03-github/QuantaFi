@@ -1,9 +1,15 @@
 import {View, Text} from 'react-native';
-import React, { Fragment } from 'react';
+import React, {Fragment} from 'react';
 import {useTheme} from '../../../hooks';
-import { useBudgetStyles } from '../BudgetTracking';
-import {CustomizableSkeleton, Dropdown, DropdownSkeleton, SimpleButton, Table} from '../../common';
-import { moderateScale, scale } from '../../../theme/scale';
+import {useBudgetStyles} from '../BudgetTracking';
+import {
+  CustomizableSkeleton,
+  Dropdown,
+  DropdownSkeleton,
+  SimpleButton,
+  Table,
+} from '../../common';
+import {moderateScale, scale} from '../../../theme/scale';
 
 interface BudgetTableProps {
   expenseCategories: string[];
@@ -31,8 +37,10 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
       label: cat,
       value: cat,
     }));
-    
-    return expenseCategories.length > 0 ? [ { label: "All", value: "all"}, ...tempCategories ] : []
+
+    return expenseCategories.length > 0
+      ? [{label: 'All', value: 'all'}, ...tempCategories]
+      : [];
   }, [expenseCategories]);
 
   const activeCategories = [
@@ -44,14 +52,23 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
 
   return (
     <View>
-      { formattedCategories.length > 0 ?
+      {formattedCategories.length > 0 ? (
         <Fragment>
-          <View style={[Layout.row, Layout.scrollSpaceBetween, Layout.alignItemsCenter]}>
+          <View
+            style={[
+              Layout.row,
+              Layout.scrollSpaceBetween,
+              Layout.alignItemsCenter,
+            ]}>
             <Text style={styles.heading}>Expense history</Text>
             {getSummaryTableLoading ? (
               <>
                 <CustomizableSkeleton card={1} cardWidth={60} cardHeight={25} />
-                <CustomizableSkeleton card={1} cardWidth={120}  cardHeight={25}  />
+                <CustomizableSkeleton
+                  card={1}
+                  cardWidth={120}
+                  cardHeight={25}
+                />
               </>
             ) : (
               <>
@@ -60,38 +77,44 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
                   value={selectedCategory}
                   placeholder={selectedCategory}
                   dropdownPosition="top"
-                  selectedTextStyle={{...Fonts.sz11,overflow:"hidden"}}
-                  placeholderTextStyle={{...Fonts.sz11,overflow:"hidden"}}
+                  selectedTextStyle={{...Fonts.sz11, overflow: 'hidden'}}
+                  placeholderTextStyle={{...Fonts.sz11, overflow: 'hidden'}}
                   onChange={item => setSelectedCategory(item.value)}
                   dropDownStyle={{width: scale(120)}}
                   containerStyle={{width: scale(110)}}
-                  style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
+                  style={{
+                    paddingVertical: moderateScale(4),
+                    paddingHorizontal: moderateScale(10),
+                  }}
                 />
-              
-              <Dropdown
-                data={activeCategories}
-                dropdownPosition="top"
-                value={selectedRange}
-                placeholder="Select Category"
-                onChange={item => setSelectedRange(item.value)}
-                containerStyle={{width: scale(120)}}
-                dropDownStyle={{width: scale(120)}}
-                selectedTextStyle={{...Fonts.sz11}}
-                placeholderTextStyle={{...Fonts.sz11}}
-                style={{paddingVertical: moderateScale(4),paddingHorizontal:moderateScale(10)}}
-              />
+
+                <Dropdown
+                  data={activeCategories}
+                  dropdownPosition="top"
+                  value={selectedRange}
+                  placeholder="Select Category"
+                  onChange={item => setSelectedRange(item.value)}
+                  containerStyle={{width: scale(130)}}
+                  dropDownStyle={{width: scale(130)}}
+                  selectedTextStyle={{...Fonts.sz11}}
+                  placeholderTextStyle={{...Fonts.sz11}}
+                  style={{
+                    paddingVertical: moderateScale(4),
+                    paddingHorizontal: moderateScale(10),
+                  }}
+                />
               </>
             )}
-
           </View>
 
           <Table
             loading={getSummaryTableLoading}
             tableHead={['Date', 'Category', 'Amount']}
             tableBody={summaryTableDataFormatted}
-            containerStyle={styles.tavleContainer}/>
+            containerStyle={styles.tavleContainer}
+          />
         </Fragment>
-      : null }      
+      ) : null}
     </View>
   );
 };
