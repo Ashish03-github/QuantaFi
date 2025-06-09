@@ -23,10 +23,10 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
           <View>
             <View style={[Layout.row, Layout.scrollSpaceBetween]}>
               <Text style={styles.heading}>Summary Table</Text>
-              <SimpleButton
+              {/* <SimpleButton
                 label="Generate Report"
                 labelStyle={{color: Colors.primaryColor}}
-              />
+              /> */}
             </View>
 
             <Table
