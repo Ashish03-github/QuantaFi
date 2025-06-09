@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { DrawerNavigation } from '../../../navigation';
 import { formatCurrency } from '../../../utils/formattedText';
 import { SCREEN_WIDTH } from '../../../theme/layout';
+import BillScreenSkeleton from '../../common/CustomizableSkeleton';
 
 interface IUpcomingBillSection {
   loading: boolean;
@@ -69,13 +70,12 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
                 {renderBillCard()}
               </View>
             ) : !notHaveBill ? (
-              <View style={{marginHorizontal: moderateScale(16),marginVertical: verticalScale(16)}}>
                 <CustomizableSkeleton 
-                  card={1}
-                  cardWidth={scale(SCREEN_WIDTH)}
-                  cardHeight={scale(130)} 
+                  card={1} 
+                  style={{ marginHorizontal:moderateScale(16), marginTop:verticalScale(10) }} 
+                  cardWidth={SCREEN_WIDTH} 
+                  cardHeight={verticalScale(130)} 
                 />
-              </View>
             ) : null
         }
     </>

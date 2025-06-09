@@ -42,7 +42,6 @@ const NotificationScreen = () => {
   ), [styles]);
 
   React.useEffect(() => {
-    // console.log("CLEAR",route.params?.fromNotification)
     if (route.params?.fromNotification) {
       clearUnread();
     }

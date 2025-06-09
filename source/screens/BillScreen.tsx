@@ -23,7 +23,7 @@ import {
 } from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
-import { scale } from '../theme/scale';
+import { scale, verticalScale } from '../theme/scale';
 import { isPlatformIos } from '../utils/helper';
 
 export interface IfilterState {
@@ -210,7 +210,7 @@ const BillScreen = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 560,
+      contentHeight: verticalScale(560),
       handleClose: () => {},
     };
     switch (currentButtomSheet) {

@@ -36,7 +36,7 @@ import { isPlatformIos } from '../utils/helper';
 import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
-import { moderateScale } from '../theme/scale';
+import { moderateScale, verticalScale } from '../theme/scale';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const isAppleSignInAvailable = appleAuth.isSupported;
 
@@ -291,7 +291,7 @@ const LoginScreen = () => {
         </View>
 
         <View
-          style={[styles.lineContent, Layout.flexWrap, { marginVertical: 5 }]}>
+          style={[styles.lineContent, Layout.flexWrap, { marginVertical: verticalScale(5) }]}>
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}

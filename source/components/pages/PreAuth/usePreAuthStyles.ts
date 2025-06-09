@@ -47,8 +47,8 @@ const stylesFn = (
       ...Layout.row,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
-      width: Layout.screenWidth.width - 60,
-      marginVertical: 10,
+      width: Layout.screenWidth.width - moderateScale(40),
+      marginVertical: verticalScale(10),
     },
     line: {
       ...Layout.screenWidth,
@@ -59,12 +59,12 @@ const stylesFn = (
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
       color: Colors.grey,
-      marginHorizontal: 10,
+      marginHorizontal: moderateScale(10),
     },
     smallButton: {
       marginHorizontal:moderateScale(3),
       paddingVertical: moderateScale(5),
-      paddingHorizontal: moderateScale(20),
+      paddingHorizontal: moderateScale(16),
       marginTop:verticalScale(10)
       // width:scale(SCREEN_WIDTH*0.35),
       // borderRadius:scale(30),

@@ -60,7 +60,7 @@ const GoalBottomSheetManager = ({
 
   const bottomSheetProps = useMemo(() => {
     let content: JSX.Element | null = <></>;
-    let height = scale(460);
+    let height = scale(500);
     let title = '';
 
     const handleClose = () => setCurrentBottomSheet('');

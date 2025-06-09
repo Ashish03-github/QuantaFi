@@ -24,9 +24,9 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       // height: SCREEN_HEIGHT - scale(210),
     },
     welcomeSection: {
-      height: scale(70),
-      paddingHorizontal: 20,
       ...Layout.row,
+      height: scale(70),
+      paddingHorizontal: moderateScale(20),
     },
     nameContainer: {
       flex: 0.5,
@@ -35,6 +35,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     trendIndicatiorContainer: {
       flex: 0.5,
       ...Layout.justifyContentCenter,
+      ...Layout.alignItemsEnd
     },
     welcomeText: {
       ...Fonts.sz15,

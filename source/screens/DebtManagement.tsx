@@ -16,7 +16,7 @@ import useGetDebtChartData from '../hooks/useGetDebtChartData';
 import {IBills} from '../hooks/index.type';
 
 import {SCREEN_HEIGHT} from '../theme/layout';
-import {scale} from '../theme/scale';
+import {scale, verticalScale} from '../theme/scale';
 import useDebtStyle from '../components/pages/Debt/useDebtStyle';
 import {
   ActiveDebts,
@@ -145,7 +145,7 @@ const DebtManagement = () => {
     return {
       text,
       content: emptyContent,
-      contentHeight: 560,
+      contentHeight: verticalScale(560),
       handleClose: () => setCurrentBottomSheet(''),
     };
   };

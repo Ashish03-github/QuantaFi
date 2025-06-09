@@ -220,7 +220,7 @@ const ExpensesScreen = () => {
     let returnValue = {
       text:'',
       content:<></>,
-      contentHeight:560,
+      contentHeight:verticalScale(560),
       handleClose: () => setCurrentBottomSheet('')
     }
 
@@ -229,7 +229,7 @@ const ExpensesScreen = () => {
         return {
           text: "Add Expense",
           // contentHeight: isSheetInputInFocus && Platform.OS ==="ios" ? 550 : 320,
-          contentHeight: verticalScale(300),
+          contentHeight: verticalScale(320),
           handleClose : () => setCurrentBottomSheet(''),
           content: (
             <AddEditExpense
@@ -267,7 +267,7 @@ const ExpensesScreen = () => {
       case "Delete":
       return {
         text : 'Delete Expense',
-        contentHeight : scale(210),
+        contentHeight : scale(220),
         content : (
           <DeleteExpenses
             text={deletableExpense.text}

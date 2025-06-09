@@ -130,6 +130,7 @@ const styleFn = (
     },
     bottomSheetContainer:{
         ...Layout.fullWidth,
+        // backgroundColor:'red'
     },
     dollarIconText:{
         ...Fonts.sz40,

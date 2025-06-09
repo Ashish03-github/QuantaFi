@@ -1,6 +1,6 @@
 import React from 'react';
 import {Logoutsheet, Deletesheet, UpdateUserInfo} from './index';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import {BottomSheetType, IState} from '../../../screens/MyProfile';
 
 interface Props {
@@ -37,8 +37,8 @@ const ProfileCombinedSheet = ({
         ),
         contentHeight:
           state.fname.error || state.lname.error || state.phone.error
-            ? 560
-            : 460,
+            ? verticalScale(560)
+            : verticalScale(460),
       };
     case 'delete':
       return {
@@ -51,7 +51,7 @@ const ProfileCombinedSheet = ({
             setCurrentBottomSheet={setCurrentBottomSheet}
           />
         ),
-        contentHeight: scale(210),
+        contentHeight: scale(220),
       };
     case 'logout':
       return {

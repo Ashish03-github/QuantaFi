@@ -307,7 +307,7 @@ const BudgetTrackingScreen = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 560,
+      contentHeight: verticalScale(560),
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -322,7 +322,7 @@ const BudgetTrackingScreen = () => {
             ? customCategoryName.error
               ? verticalScale(550)
               : verticalScale(480)
-            : verticalScale(300);
+            : verticalScale(320);
 
         returnValue.content = (
           <AddEditBudget

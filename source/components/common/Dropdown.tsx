@@ -12,7 +12,7 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { scale } from '../../theme/scale';
+import { fontScale, scale, verticalScale } from '../../theme/scale';
 import { isPlatformIos } from '../../utils/helper';
 
 type DropdownProps = PropsWithChildren<{
@@ -104,7 +104,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                 styles.selectedTextStyle,
                 props.selectedTextStyle,
               ]}
-              itemTextStyle={[styles.selectedTextStyle2, {fontSize: 12}]}
+              itemTextStyle={[styles.selectedTextStyle2, {fontSize: fontScale(12)}]}
               activeColor={Colors.backgroundColor}
               itemContainerStyle={[{}, props.itemContainerStyle]}
               inputSearchStyle={styles.inputSearchStyle}
@@ -175,8 +175,8 @@ const stylesFn = (
     },
     container: {
       borderRadius: 1000,
-      paddingHorizontal: 20,
-      paddingVertical: 10,
+      paddingHorizontal: verticalScale(20),
+      paddingVertical: verticalScale(10),
       backgroundColor: 'transparent',
       borderWidth: 1,
       borderColor: error ? Colors.lightRed : Colors.white,
@@ -192,8 +192,8 @@ const stylesFn = (
     },
     dropdown: {},
     dropdownStyle: {
-      marginTop: 30,
-      borderRadius: 20,
+      marginTop: verticalScale(30),
+      borderRadius: verticalScale(20),
       borderWidth: 0,
       overflow: 'hidden',
       backgroundColor: Colors.backgroundColor2,
@@ -216,8 +216,8 @@ const stylesFn = (
       overflow:'hidden'
     },
     iconStyle: {
-      width: 20,
-      height: 20,
+      width: scale(20),
+      height: scale(20),
     },
     inputSearchStyle: {
       height: 40,
@@ -229,7 +229,7 @@ const stylesFn = (
       ...Fonts.font500,
       ...Fonts.smallFontSize,
       color: Colors.lightRed,
-      marginTop: 10,
+      marginTop: verticalScale(10),
     },
   });
 

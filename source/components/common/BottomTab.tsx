@@ -140,7 +140,7 @@ const stylesFn = (
       right: moderateScale(15),
       borderRadius: 1000,
       paddingVertical: moderateScale(10),
-      paddingHorizontal: moderateScale(10),
+      paddingHorizontal: moderateScale(8),
       backgroundColor: Colors.backgroundColor2,
       zIndex: 100,
       ...Layout.rowHCenter,

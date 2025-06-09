@@ -31,7 +31,9 @@ const NotificationCard = ({
       debt: 'Debt',
       budget: 'Budget',
       savingsGoal: 'Savings',
+      expenseReminder:"Expenses"
     };
+    // console.log("Notification type =>",type)
 
     const screen = screenMap[type];
     if (screen) navigation.navigate(screen);

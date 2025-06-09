@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Content, CustomizableSkeleton } from '../../common'
 import useSavingStyle from './useSavingStyle'
 import { EditIcon } from '../../../../assets/icons'
-import { scale } from '../../../theme/scale'
+import { scale, verticalScale } from '../../../theme/scale'
 import { btnOpacity } from '../../../theme/variables'
 import GoalBottomSheet from '../../common/GoalBottomSheet'
 import useGoalsStore, { initialGoalState } from '../../../zustang/store/goalStore'
@@ -78,7 +78,7 @@ const GoalDetails = () => {
         let returnValue = {
             text: '',
             content: <></>,
-            contentHeight: scale(SCREEN_HEIGHT*0.32),
+            contentHeight: verticalScale(320),
             handleClose: () => {
                 resetSelectedGoals()
                 setCurrentBottomSheet('')
@@ -88,7 +88,7 @@ const GoalDetails = () => {
         switch (currentBottomSheet) {
             case "EditGoal":
                 returnValue.text = "Update your goal amount!";
-                returnValue.contentHeight = scale(280)
+                returnValue.contentHeight = scale(300)
                 returnValue.content = (
                     <GoalBottomSheet 
                         state={state}

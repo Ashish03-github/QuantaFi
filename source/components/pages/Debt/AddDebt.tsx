@@ -141,7 +141,7 @@ const AddDebt = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 560,
+      contentHeight: verticalScale(560),
       handleClose: () => {},
     };
     switch (currentButtomSheet) {

@@ -1,7 +1,7 @@
 import { View, Text, FlatList } from 'react-native'
-import React from 'react'
+import React, { Fragment } from 'react'
 import useDashboardStyle from './useDashboardStyle'
-import { scale } from '../../../theme/scale'
+import { moderateScale, scale, verticalScale } from '../../../theme/scale'
 import { Wrench } from '../../../../assets/icons'
 import { useTheme } from '../../../hooks'
 import RecentExpensesCard from './RecentExpensesCard'
@@ -11,6 +11,7 @@ import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
 import { RecentExpense } from '../../../hooks/index.type'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../theme/layout'
+import BillScreenSkeleton from '../../common/CustomizableSkeleton'
 
 
 interface IRecentExpensesSection {
@@ -39,21 +40,36 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
     )
 
     const renderSkeletonLoader = () =>(
-        <CustomizableSkeleton card={1} cardWidth={scale(SCREEN_WIDTH)} cardHeight={140} style={{marginTop:scale(10)}} />
+        <CustomizableSkeleton 
+            card={1} 
+            style={{ marginHorizontal:moderateScale(16) }} 
+            cardWidth={SCREEN_WIDTH} 
+            cardHeight={verticalScale(130)} 
+        />
     )
 
     return (
-        <View style={styles.recentExpensesSectionContainer}>
-            <View style={{flexDirection:"row",justifyContent:"space-between"}}>
-                <Text style={styles.sectionHeadingText}>Recent Expenses</Text>
-                <Text onPress={()=>navigation.navigate("Expenses")} style={styles.sectionHeadingUnderlineText}>View Details</Text>
-            </View>
+       <Fragment>
+            { loading && renderSkeletonLoader()}
 
-            {
-                !loading && recentExpenses.length > 0 ? recentExpensesList(recentExpenses) : !loading && recentExpenses.length === 0 ? renderNoDataAvailable() : renderSkeletonLoader()
-            }
-            {/* {renderSkeletonLoader()} */}
-        </View>
+            <View style={styles.recentExpensesSectionContainer}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={styles.sectionHeadingText}>Recent Expenses</Text>
+                    <Text
+                    onPress={() => navigation.navigate('Expenses')}
+                    style={styles.sectionHeadingUnderlineText}
+                    >
+                    View Details
+                    </Text>
+                </View>
+
+                {!loading && recentExpenses.length > 0
+                    ? recentExpensesList(recentExpenses)
+                    : !loading && recentExpenses.length === 0
+                    ? renderNoDataAvailable()
+                    : null}
+            </View>
+       </Fragment>
     )
 }
 

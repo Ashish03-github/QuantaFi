@@ -54,6 +54,7 @@ import { createNotificationChannel } from '../utils/FCMService/NotificationUtils
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { timeZone } from '../utils/datetime';
 import { useNotificationStore } from '../zustang/store/useNotificationStore';
+import { verticalScale } from '../theme/scale';
 // import { navigate, navigationRef } from '../utils/FCMService/NavigationServices';
 // import notifee, { EventType } from '@notifee/react-native';
 
@@ -463,7 +464,7 @@ export default function App() {
       {notifyData !== null ? (
         <BottomSheet
           open={true}
-          height={240}
+          height={verticalScale(260)}
           keyboardAware={true}
           onClose={()=>{
             setIsNotify(false)
