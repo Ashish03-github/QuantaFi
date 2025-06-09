@@ -65,7 +65,7 @@ const styleFn = (
         color:Colors.black,
     },
     profileServicesDetailsContainer:{
-        height:SCREEN_HEIGHT * 0.7,
+        // height:SCREEN_HEIGHT * 0.7,
         borderTopWidth:scale(1),
         borderTopColor:Colors.grey,
         paddingTop:scale(10)
