@@ -82,7 +82,7 @@ const BottomTab = () => {
         onPress={() => navigation.navigate('Savings')}
       >
         <SavingsIcon color={savingsIconColor} />
-        <Text style={[savingsLinkTextStyle]}>Savings</Text>
+        <Text numberOfLines={1} style={[savingsLinkTextStyle]}>Savings</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -90,7 +90,7 @@ const BottomTab = () => {
         style={[expensesContainerColor]}
         onPress={() => navigation.navigate('Expenses')}>
         <ExpensesIcon color={expensesIconColor} />
-        <Text style={[expensesLinkTextStyle]}>Expenses</Text>
+        <Text numberOfLines={1} style={[expensesLinkTextStyle]}>Expenses</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -98,7 +98,7 @@ const BottomTab = () => {
         style={[dashboardContainerColor]}
         onPress={() => navigation.navigate('Home')}>
         <DashboardIcon color={dashboardIconColor} />
-        <Text style={[dashboardLinkTextStyle]}>Dashboard</Text>
+        <Text numberOfLines={1} style={[dashboardLinkTextStyle]}>Dashboard</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -106,7 +106,7 @@ const BottomTab = () => {
         style={[budgetContainerColor]}
         onPress={() => navigation.navigate('Budget')}>
         <BudgetIcon color={budgetIconColor} />
-        <Text style={[budgetLinkTextStyle]}>Budget</Text>
+        <Text numberOfLines={1} style={[budgetLinkTextStyle]}>Budget</Text>
       </TouchableOpacity>
       
       <TouchableOpacity
@@ -115,7 +115,7 @@ const BottomTab = () => {
         onPress={() => navigation.navigate('Bills')}
       >
         <BillsIcon color={billsIconColor} />
-        <Text style={[billsLinkTextStyle]}>Bills</Text>
+        <Text numberOfLines={1} style={[billsLinkTextStyle]}>Bills</Text>
       </TouchableOpacity>
       {/* <TouchableOpacity
         style={[styles.link]}
