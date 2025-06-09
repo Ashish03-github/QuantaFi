@@ -42,7 +42,7 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
     const renderSkeletonLoader = () =>(
         <CustomizableSkeleton 
             card={1} 
-            style={{ marginHorizontal:moderateScale(16) }} 
+            style={{ marginHorizontal:moderateScale(16),marginTop:verticalScale(20) }} 
             cardWidth={SCREEN_WIDTH} 
             cardHeight={verticalScale(130)} 
         />

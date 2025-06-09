@@ -72,7 +72,7 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
             ) : !notHaveBill ? (
                 <CustomizableSkeleton 
                   card={1} 
-                  style={{ marginHorizontal:moderateScale(16), marginTop:verticalScale(10) }} 
+                  style={{ marginHorizontal:moderateScale(16), marginTop:verticalScale(20) }} 
                   cardWidth={SCREEN_WIDTH} 
                   cardHeight={verticalScale(130)} 
                 />
