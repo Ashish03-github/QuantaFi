@@ -58,7 +58,7 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
       <BarChart
         data={hasValidChartData ? actualVsProjectedExpenseChartData?.data : dummyData}
         barWidth={moderateScale(21)}
-        width={SCREEN_WIDTH - scale(40)}
+        width={SCREEN_WIDTH - scale(60)}
         spacing={moderateScale(25)}
         initialSpacing={moderateScale(15)}
         barBorderRadius={moderateScale(30)}

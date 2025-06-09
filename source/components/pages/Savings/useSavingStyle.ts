@@ -199,7 +199,7 @@ const styleFn = (
     dropdownCategoriesText:{
         ...Fonts.font500,
         color:Colors.white,
-        ...Fonts.sz14
+        ...Fonts.sz12
     },
     categoryDropdownSkeletonContainer:{
         width:scale(133),

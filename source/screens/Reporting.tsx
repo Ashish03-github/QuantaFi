@@ -1,4 +1,4 @@
-import {ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import React from 'react';
 import {Content} from '../components/common';
 import {
@@ -12,20 +12,14 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 const Reporting = () => {
   return (
     <Content headerText="Reporting">
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1 }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        style={{height: SCREEN_HEIGHT - 200}}>
+      <View style={{flex:1}}>
           
         <BudgetTrendChart />
 
         <ActualVsProjectedExpenses />
 
         <SummaryReport />
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };
