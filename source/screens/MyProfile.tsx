@@ -152,12 +152,7 @@ const MyProfile = () => {
       bottomSheetHeight={contentHeight}
       bottomSheetContent={content}
       onCloseBottomSheet={handleClose}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1 }}
-        enableOnAndroid={true}
-        extraScrollHeight={100}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
+      <View style={{flex:1}}>
         <UserDetailsCard
           setCurrentBottomSheet={setCurrentBottomSheet}
           loading={loggedInUser.loading || saveProfileLoading}
@@ -189,7 +184,7 @@ const MyProfile = () => {
         ) : (
           <ServiceSectionSkeleton />
         )}
-      </KeyboardAwareScrollView>
+      </View>
     </Content>
   );
 };
