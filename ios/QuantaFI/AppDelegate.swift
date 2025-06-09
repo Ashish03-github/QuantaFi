@@ -15,12 +15,6 @@ class AppDelegate: RCTAppDelegate {
     FirebaseApp.configure()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
-
-  UILabel.appearance().adjustsFontForContentSizeCategory = false
-  UITextView.appearance().adjustsFontForContentSizeCategory = false
-  UITextField.appearance().adjustsFontForContentSizeCategory = false
-  UIButton.appearance().titleLabel?.adjustsFontForContentSizeCategory = false
-
   override func sourceURL(for bridge: RCTBridge) -> URL? {
     return self.bundleURL()
   }

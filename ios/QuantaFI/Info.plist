@@ -21,8 +21,6 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
-	<key>UIAppSupportsDynamicType</key>
-	<false/>
 	<array>
 		<dict>
 			<key>CFBundleTypeRole</key>
