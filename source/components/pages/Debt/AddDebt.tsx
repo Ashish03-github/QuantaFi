@@ -376,7 +376,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     placeholderTextStyle: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
-      color: Colors.white,
+      color: Colors.lightGrey,
       marginTop: isPlatformIos()? scale(8) : scale(5),
     },
     infoTextStyle: {
