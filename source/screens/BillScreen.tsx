@@ -224,6 +224,7 @@ const BillScreen = () => {
           setSelectedDate={setSelectedStartDate}
           minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
           maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+          allowRangeSelection={false}
           allowBackwardRangeSelect={selectedTab === 'Past Bills'}
           handleSubmit={date => {
             setFilterState(prev => ({
@@ -246,6 +247,7 @@ const BillScreen = () => {
               // Ensures end date can't be before the selected start date
               minDate={selectedStartDate || (selectedTab === 'Upcoming Bills' ? new Date() : undefined)}
               maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+              allowRangeSelection={false}
               allowBackwardRangeSelect={false}
               handleSubmit={date => {
                 setFilterState(prev => ({

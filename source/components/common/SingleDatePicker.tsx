@@ -1,104 +1,87 @@
-// import {View} from 'react-native';
-// import React, { SetStateAction } from 'react';
-// import {Button, Calendar} from '.';
-// import {useTheme} from '../../hooks';
-// import {CalendarPickerProps} from 'react-native-calendar-picker';
+import React, { useEffect, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
+import CalendarPicker from 'react-native-calendar-picker';
+import { useTheme } from '../../hooks';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
+import Button from './Button';
 
-// interface SingleDatePickerProps extends CalendarPickerProps {
-//   type?: "start" | "end"
-//   selectedDate:Date | string,
-//   setSelectedDate: React.Dispatch<SetStateAction<Date | string>>;
-//   handleSubmit: (date: Date | string) => void;
-//   allowBackwardRangeSelect: boolean;
-// }
-
-// const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
-//   type,
-//   minDate,
-//   maxDate,
-//   selectedDate,
-//   handleSubmit,
-//   setSelectedDate,
-//   allowBackwardRangeSelect,
-//   ...props
-// }) => {  
-
-//   const {Fonts} = useTheme();
-
-//   const handleDateChange = (date: any) => {
-//     const formattedDate = date.toISOString().split('T')[0];
-//     setSelectedDate(formattedDate);
-//   };
-
-
-//   return (
-//     <View style={{width: '100%'}}>
-//       <Calendar
-//         {...props}
-//         allowRangeSelection={false}
-//         onDateChange={handleDateChange}
-//         selectedStartDate={selectedDate}
-//         allowBackwardRangeSelect={allowBackwardRangeSelect}
-//         minDate={typeof minDate === 'string' || minDate instanceof Date ? new Date(minDate) : undefined}
-//         maxDate={typeof maxDate === 'string' || maxDate instanceof Date ? new Date(maxDate) : undefined}
-//       />
-
-//       <Button
-//         label="Apply"
-//         withGradient={false}
-//         style={{borderRadius: 100, marginTop: 10}}
-//         textStyle={Fonts.mediumFontSize}
-//         disabled={!selectedDate}
-//         onPress={() => handleSubmit(selectedDate)}
-//       />
-//     </View>
-//   );
-// };
-
-// export default SingleDatePicker;
-import {View} from 'react-native';
-import React, { SetStateAction } from 'react';
-import {Button, Calendar} from '.';
-import {useTheme} from '../../hooks';
-import {CalendarPickerProps} from 'react-native-calendar-picker';
-
-interface SingleDatePickerProps extends CalendarPickerProps {
-  type?: "start" | "end";
+interface SingleDatePickerProps {
   selectedDate: Date | string;
-  setSelectedDate: React.Dispatch<SetStateAction<Date | string>>;
-  handleSubmit: (date: Date | string) => void;
+  setSelectedDate: (date: Date) => void;
+  minDate?: Date | string;
+  maxDate?: Date | string;
+  allowRangeSelection?: boolean;
   allowBackwardRangeSelect: boolean;
+  handleSubmit: (date: Date) => void;
+  type: 'start' | 'end';
 }
 
 const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
-  type,
   selectedDate,
-  handleSubmit,
   setSelectedDate,
-  allowBackwardRangeSelect,
   minDate,
   maxDate,
-  ...props
+  allowRangeSelection = false,
+  allowBackwardRangeSelect,
+  handleSubmit,
 }) => {
-  const {Fonts} = useTheme();
+  const { Colors, Fonts, Layout } = useTheme();
+  const styles = React.useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
-  const handleDateChange = (date: any) => {
-    setSelectedDate(date.toISOString().split('T')[0]);
+  const [internalDate, setInternalDate] = useState<Date>(
+    selectedDate instanceof Date
+      ? selectedDate
+      : selectedDate
+      ? new Date(selectedDate)
+      : new Date()
+  );
+
+  useEffect(() => {
+    if (selectedDate) {
+      const date = selectedDate instanceof Date ? selectedDate : new Date(selectedDate);
+      if (!isNaN(date.getTime())) {
+        setInternalDate(date);
+      }
+    }
+  }, [selectedDate]);
+
+  const parseDate = (d?: Date | string): Date | undefined => {
+    if (!d) return undefined;
+    const date = new Date(d);
+    return isNaN(date.getTime()) ? undefined : date;
+  };
+
+  const handleDateChange = (date: Date) => {
+    const formattedDate = date.toISOString().slice(0, 10); // Format: YYYY-MM-DD
+    setSelectedDate(formattedDate as unknown as Date); // Casting because prop expects Date, but we're passing string
+    setInternalDate(date);
+
+    if (Platform.OS === 'ios') {
+      handleSubmit(formattedDate as unknown as Date); // Consistent format
+    }
   };
 
   return (
-    <View style={{width: '100%'}}>
-      
-      <Calendar
-        {...props}
-        // @ts-ignore
-        minDate={minDate}
-        // @ts-ignore
-        maxDate={maxDate}
-        allowRangeSelection={false}
+    <View style={styles.container}>
+      <CalendarPicker
+        key={Platform.OS} // ensure rerender between iOS and Android
+        selectedStartDate={Platform.OS === 'android' ? internalDate : undefined}
+        initialDate={internalDate}
         onDateChange={handleDateChange}
-        selectedStartDate={selectedDate}
+        allowRangeSelection={false}
         allowBackwardRangeSelect={allowBackwardRangeSelect}
+        minDate={parseDate(minDate)}
+        maxDate={parseDate(maxDate)}
+        selectedDayColor={Colors.backgroundColor2}
+        selectedDayTextColor={Colors.primaryColor}
+        todayBackgroundColor={Colors.backgroundColor2}
+        todayTextStyle={{ color: Colors.primaryColor }}
+        disabledDatesTextStyle={{ color: Colors.grey }}
+        textStyle={styles.textStyle}
+        monthTitleStyle={{ color: Colors.white }}
+        yearTitleStyle={{ color: Colors.white }}
+        previousTitleStyle={{ color: Colors.white }}
+        nextTitleStyle={{ color: Colors.white }}
       />
 
       <Button
@@ -107,10 +90,28 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
         disabled={!selectedDate}
         textStyle={Fonts.mediumFontSize}
         style={{borderRadius: 100, marginTop: 10}}
-        onPress={() => handleSubmit(selectedDate)}
+        onPress={() => handleSubmit(internalDate.toISOString().slice(0, 10) as unknown as Date)}
       />
     </View>
   );
 };
 
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout
+) =>
+  StyleSheet.create({
+    container: {
+      paddingHorizontal: 10,
+    },
+    textStyle: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+      color: Colors.lightGrey,
+    },
+  });
+
 export default SingleDatePicker;
+
+
