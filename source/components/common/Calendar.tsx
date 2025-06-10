@@ -3,6 +3,7 @@ import {View, StyleSheet} from 'react-native';
 import CalendarPicker from 'react-native-calendar-picker';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+import moment from 'moment';
 
 interface CalendarProps {
   onDateChange: (date: Date, type?: 'START_DATE' | 'END_DATE') => void;
@@ -28,9 +29,17 @@ const Calendar: React.FC<CalendarProps> = ({
 
   const parseDate = (date?: string | Date | null): Date | null => {
     if (!date) return null;
-    const parsed = new Date(date);
-    return isNaN(parsed.getTime()) ? null : parsed;
+    if (typeof date === 'string') {
+      return moment(date, 'YYYY-MM-DD').startOf('day').toDate(); // avoid timezone offset
+    }
+    return moment(date).startOf('day').toDate(); // normalize Date objects too
   };
+
+  const handleDateChange = (date: any, type?: 'START_DATE' | 'END_DATE') => {
+    const localDate = moment(date).startOf('day').toDate(); // normalize to local time
+    onDateChange(localDate, type);
+  };
+
 
   const disabledDates = (date: Date) => {
     const min = parseDate(minDate);
@@ -44,7 +53,7 @@ const Calendar: React.FC<CalendarProps> = ({
     <View style={styles.container}>
       {/* @ts-ignore */}
       <CalendarPicker
-        onDateChange={onDateChange}
+        onDateChange={handleDateChange}
         allowRangeSelection={allowRangeSelection}
         allowBackwardRangeSelect={allowBackwardRangeSelect}
         /* @ts-ignore */
