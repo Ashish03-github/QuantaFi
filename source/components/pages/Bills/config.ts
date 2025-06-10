@@ -1,12 +1,12 @@
 const config = {
-    billName:"Enter Bill Name",
-    amount:"Enter Amount",
-    dueDatePlaceholder:"Enter Due Date",
+    billName:"Enter bill name",
+    amount:"Enter amount",
+    dueDatePlaceholder:"Enter due date",
     infoPlaceholder:"leave this un-selected to make one time bill. \n Tap on same button to make it un-selected",
     categoriesPlaceholder:"Select Category",
-    paymentPlaceholder:"Enter Payment Method",
-    notePlaceholder:"Enter Note",
-    preferenceText:"Set Reminder Preferences",
+    paymentPlaceholder:"Enter payment method",
+    notePlaceholder:"Enter note",
+    preferenceText:"Set Reminder Preference",
     dayBeforeDate:"Days before due date",
     timeForNotification:"Time of day for the notification"
 }

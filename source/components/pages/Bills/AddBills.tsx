@@ -282,7 +282,7 @@ const AddBills = () => {
         //contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
         >
         <InputBox
-          label="Bill Name"
+          label="Bill name"
           value={state.name.value}
           error={state.name.error}
           placeholder={config.billName}
@@ -317,7 +317,7 @@ const AddBills = () => {
 
         <DropdownComponent
           data={[]}
-          label="Due Date"
+          label="Due date"
           value={state.dueDate.value}
           error={state.dueDate.error}
           onChange={() => {}}
@@ -356,7 +356,7 @@ const AddBills = () => {
           data={dropDownCategories}
           value={state.category.value}
           error={state.category.error}
-          placeholder="Select Category"
+          placeholder="Select category"
           onChange={item =>
             setState(preVal => ({
               ...preVal,
@@ -378,8 +378,8 @@ const AddBills = () => {
           data={dropDownPaymentMethods}
           value={state.paymentMethod.value}
           error={state.paymentMethod.error}
-          placeholder="Select Payment Method"
-          label="Payment Method"
+          placeholder="Select payment method"
+          label="Payment method"
           selectedTextStyle={styles.placeholderTextStyle}
           dropdownPosition="bottom"
           onChange={item =>

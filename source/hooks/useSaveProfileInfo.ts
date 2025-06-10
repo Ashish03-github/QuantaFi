@@ -12,13 +12,13 @@ const useSaveProfileInfo = () => {
   const {showToast} = useToast();
 
   const saveProfileInfo = async (formData: ISaveProfileReq) => {
-    //console.log("FORM DATA ==>",formData);
+    // console.log("FORM DATA ==>",formData);
     const {response, error} = await makeApiCall<
       ISaveProfileReq,
       IForgotPasswordRes
     >(formData);
 
-    //console.log("SAVE PROFILE INFO RESPONSE ==>",formData);
+    // console.log("SAVE PROFILE INFO RESPONSE ==>",formData);
     if (response?.success) {
       showToast('success', response.message);
       return response;

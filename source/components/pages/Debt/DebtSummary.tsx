@@ -89,7 +89,7 @@ const DebtSummary = ({
                         skeletonStyle={styles.savedInterestTextSkeleton}
                     >
                         <Text style={styles.savedInterestText}>
-                            Total Interest Saved 
+                            Total interest saved 
                             <Text style={styles.monthAndSavedAmountText}> {data?.totalInterestSaved}</Text>
                         </Text>
                     </LoaderOrContent>
