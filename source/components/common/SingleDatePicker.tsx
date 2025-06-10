@@ -53,19 +53,15 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
 
   const handleDateChange = (date: Date) => {
     const formattedDate = date.toISOString().slice(0, 10); // Format: YYYY-MM-DD
-    setSelectedDate(formattedDate as unknown as Date); // Casting because prop expects Date, but we're passing string
+    setSelectedDate(formattedDate as unknown as Date);
     setInternalDate(date);
-
-    if (Platform.OS === 'ios') {
-      handleSubmit(formattedDate as unknown as Date); // Consistent format
-    }
   };
 
   return (
     <View style={styles.container}>
       <CalendarPicker
         key={Platform.OS} // ensure rerender between iOS and Android
-        selectedStartDate={Platform.OS === 'android' ? internalDate : undefined}
+        selectedStartDate={internalDate}
         initialDate={internalDate}
         onDateChange={handleDateChange}
         allowRangeSelection={false}
@@ -74,7 +70,7 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
         maxDate={parseDate(maxDate)}
         selectedDayColor={Colors.backgroundColor2}
         selectedDayTextColor={Colors.primaryColor}
-        todayBackgroundColor={Colors.backgroundColor2}
+        todayBackgroundColor={Colors.black}
         todayTextStyle={{ color: Colors.primaryColor }}
         disabledDatesTextStyle={{ color: Colors.grey }}
         textStyle={styles.textStyle}
