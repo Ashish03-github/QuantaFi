@@ -266,9 +266,10 @@ const AddDebt = () => {
           keyboardType="number-pad"
           label="Minimum monthly payment"
           error={state.minimumPayment.error}
-          placeholder="Enter initial amount"
+          placeholder="Enter monthly payment"
           labelStyle={styles.inputLabelStyle}
           containerStyle={styles.containerStyle}
+          placeholderTextColor={Colors.white}
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => formateAmount(value, 'minimumPayment')}
           value={
@@ -375,7 +376,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     placeholderTextStyle: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
-      color: Colors.lightGrey,
+      color: Colors.white,
       marginTop: isPlatformIos()? scale(8) : scale(5),
     },
     infoTextStyle: {
