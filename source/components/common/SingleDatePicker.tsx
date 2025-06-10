@@ -1,18 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import CalendarPicker from 'react-native-calendar-picker';
+import moment from 'moment';
 import { useTheme } from '../../hooks';
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
 import Button from './Button';
 
 interface SingleDatePickerProps {
   selectedDate: Date | string;
-  setSelectedDate: (date: Date) => void;
+  setSelectedDate: (date: string) => void;
   minDate?: Date | string;
   maxDate?: Date | string;
   allowRangeSelection?: boolean;
   allowBackwardRangeSelect: boolean;
-  handleSubmit: (date: Date) => void;
+  handleSubmit: (date: string) => void;
   type: 'start' | 'end';
 }
 
@@ -28,39 +29,37 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
   const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
-  const [internalDate, setInternalDate] = useState<Date>(
-    selectedDate instanceof Date
-      ? selectedDate
-      : selectedDate
-      ? new Date(selectedDate)
-      : new Date()
-  );
+  const [internalDate, setInternalDate] = useState<Date>(() => {
+    const parsed = moment(selectedDate).startOf('day');
+    return parsed.isValid() ? parsed.toDate() : new Date();
+  });
 
   useEffect(() => {
     if (selectedDate) {
-      const date = selectedDate instanceof Date ? selectedDate : new Date(selectedDate);
-      if (!isNaN(date.getTime())) {
-        setInternalDate(date);
+      const parsed = moment(selectedDate).startOf('day');
+      if (parsed.isValid()) {
+        setInternalDate(parsed.toDate());
       }
     }
   }, [selectedDate]);
 
   const parseDate = (d?: Date | string): Date | undefined => {
     if (!d) return undefined;
-    const date = new Date(d);
-    return isNaN(date.getTime()) ? undefined : date;
+    const parsed = moment(d).startOf('day');
+    return parsed.isValid() ? parsed.toDate() : undefined;
   };
 
   const handleDateChange = (date: Date) => {
-    const formattedDate = date.toISOString().slice(0, 10); // Format: YYYY-MM-DD
-    setSelectedDate(formattedDate as unknown as Date);
-    setInternalDate(date);
+    const localDate = moment(date).startOf('day');
+    const formatted = localDate.format('YYYY-MM-DD');
+    setInternalDate(localDate.toDate());
+    setSelectedDate(formatted);
   };
 
   return (
     <View style={styles.container}>
       <CalendarPicker
-        key={Platform.OS} // ensure rerender between iOS and Android
+        key={Platform.OS}
         selectedStartDate={internalDate}
         initialDate={internalDate}
         onDateChange={handleDateChange}
@@ -85,8 +84,8 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
         withGradient={false}
         disabled={!selectedDate}
         textStyle={Fonts.mediumFontSize}
-        style={{borderRadius: 100, marginTop: 10}}
-        onPress={() => handleSubmit(internalDate.toISOString().slice(0, 10) as unknown as Date)}
+        style={{ borderRadius: 100, marginTop: 10 }}
+        onPress={() => handleSubmit(moment(internalDate).format('YYYY-MM-DD'))}
       />
     </View>
   );
@@ -109,5 +108,3 @@ const stylesFn = (
   });
 
 export default SingleDatePicker;
-
-
