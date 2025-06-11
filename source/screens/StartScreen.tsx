@@ -5,7 +5,6 @@ import {DrawerNavigation} from '../navigation';
 import {useTheme} from '../hooks';
 import {usePreAuthStyles} from '../components/pages/PreAuth';
 import {Button, ContentLogin} from '../components/common';
-import { scale } from '../theme/scale';
 
 const StartScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
@@ -15,7 +14,7 @@ const StartScreen = () => {
   return (
     <ContentLogin>
       <View style={[styles.content, Layout.alignItemsStart]}>
-        <Text style={styles.subheading}>{'Manage\nyour finance'}</Text>
+        <Text testID='heading' style={styles.subheading}>{'Manage\nyour finance'}</Text>
         <Text style={styles.heading}>effortlessly</Text>
         <Text style={styles.text}>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
@@ -23,6 +22,7 @@ const StartScreen = () => {
           minim veniam, quis nostrud.
         </Text>
         <Button
+          testID='start-button'
           icon="arrowright"
           //withGradient={false}
           containerStyle={{marginTop: 20, marginBottom: 40}}

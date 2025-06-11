@@ -18,6 +18,7 @@ import { scale } from '../../theme/scale';
 import { isPlatformIos } from '../../utils/helper';
 
 export interface ButtonProps {
+  testID?:string;
   icon?: string | JSX.Element;
   iconSize?: number;
   iconColor?: string;
@@ -39,6 +40,7 @@ const Button: React.FC<ButtonProps> = ({withGradient = true, ...props}) => {
 
   return (
     <TouchableOpacity
+      testID={props.testID}
       activeOpacity={btnOpacity}
       disabled={props.disabled}
       style={[styles.button, props.containerStyle]}

@@ -1,0 +1,39 @@
+1. Should render button with label
+   - Given a label is passed as prop
+   - When the component renders
+   - Then the label text should be visible
+
+2. Should call onPress when button is pressed
+   - Given a label and an onPress function
+   - When the user taps the button
+   - Then the onPress function should be called once
+
+3. Should not call onPress when disabled
+   - Given a label and an onPress function, and disabled is true
+   - When the user taps the button
+   - Then the onPress function should NOT be called
+
+4. Should render icon when icon prop is provided
+   - Given an icon string is passed
+   - When the component renders
+   - Then the icon should be rendered next to the label
+
+5. Should render without gradient if withGradient is false
+   - Given withGradient is set to false
+   - When the component renders
+   - Then a non-gradient button should be shown
+
+6. Should apply custom containerStyle and textStyle
+   - Given custom styles are passed
+   - When the component renders
+   - Then the styles should be applied to the container and text
+
+7. Should render with JSX icon if icon is a React element
+   - Given an icon prop as a JSX.Element
+   - When the component renders
+   - Then that element should appear inside the button
+
+8. Should apply grey gradient colors when disabled
+   - Given the button is disabled
+   - When it renders with gradient
+   - Then the gradient should be grey
