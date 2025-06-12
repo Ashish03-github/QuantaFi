@@ -17,24 +17,24 @@ export async function signInWithApple() {
         const { user, email, fullName, identityToken, authorizationCode } = appleAuthRequestResponse;
 
         if (!identityToken) {
-        console.log('===========Apple Sign-In Failed: No identity token');
+        // console.log('===========Apple Sign-In Failed: No identity token');
         return;
         }
 
         // Successful sign-in
-        console.log('===========Apple Sign-In Success==========', appleAuthRequestResponse );
+        // console.log('===========Apple Sign-In Success==========', appleAuthRequestResponse );
         return appleAuthRequestResponse
 
     } catch (error: any) {
         // Error handling
         switch (error.code) {
             case appleAuth.Error.CANCELED:
-                console.log('===========Apple Sign-In Canceled by User==========');
+                // console.log('===========Apple Sign-In Canceled by User==========');
                 break;
             case appleAuth.Error.UNKNOWN:
-                console.log('===========Apple Sign-In Unknown Error==========', error);
+                // console.log('===========Apple Sign-In Unknown Error==========', error);
             default:
-                console.log('===========Apple Sign-In Error==========', error);
+                // console.log('===========Apple Sign-In Error==========', error);
                 break;
         }
     }

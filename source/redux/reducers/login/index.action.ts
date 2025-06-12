@@ -14,7 +14,7 @@ export async function storeUserData(data: object, storeName?: string) {
     return {status: true};
   } catch (error) {
     // There was an error on the native side
-    console.log('Could not save data to device storage', error);
+    // console.log('Could not save data to device storage', error);
     return {status: false};
   }
 }
@@ -30,7 +30,7 @@ export const retrieveUserData = async (storeName?: string) => {
     }
   } catch (error) {
     // There was an error on the native side
-    console.log('Could not retrieve data from device storage', error);
+    // console.log('Could not retrieve data from device storage', error);
     return {status: false};
   }
 };
@@ -50,7 +50,7 @@ export async function clearStorage() {
     return {status: true};
   } catch (error) {
     // There was an error on the native side
-    console.log('Could not clear data from device storage', error);
+    // console.log('Could not clear data from device storage', error);
     return {status: false};
   }
 }

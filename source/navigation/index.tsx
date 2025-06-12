@@ -211,7 +211,7 @@ export default function App() {
     }
 
     let tokenData = await registerFCMToken();
-    console.log("FCM TOKEN =>",tokenData)
+    // console.log("FCM TOKEN =>",tokenData)
     
     const deviceId = await getUniqueId();
     const formData = {
@@ -229,7 +229,7 @@ export default function App() {
       .subscribeToTopic('push-notification')
       .then(() => console.log('Subscribed to topic:', 'QuantaFI Notification'))
       .catch(e => {
-        console.log(e);
+        // console.log(e);
       });
 
     messaging().onMessage( async remoteMessage => {

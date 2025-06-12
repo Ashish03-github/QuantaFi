@@ -45,7 +45,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   const { showToast } = useToast();
 
   const signInWithGoogle = async () => {
-    console.log("========== SIGN IN WITH GOOGLE ==========");
+    // console.log("========== SIGN IN WITH GOOGLE ==========");
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
@@ -54,7 +54,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
         // Sign in with the credential
         const userCredential = await auth().signInWithCredential(googleCredential);
-        console.log('Firebase user info:', userCredential.user);
+        // console.log('Firebase user info:', userCredential.user);
         // Store Firebase user or token if needed
         //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
         if(userCredential?.user?.uid){
@@ -62,26 +62,26 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         }
       } else {
         // sign in was cancelled by user
-        console.log('============Error=========');
+        // console.log('============Error=========');
       }
       } catch (error) {
       if (isErrorWithCode(error)) {
         switch (error.code) {
           case statusCodes.IN_PROGRESS:
-            console.log('============Error1=========');
+            // console.log('============Error1=========');
             // operation (eg. sign in) already in progress
             break;
           case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-           console.log('============Error2=========');
+          //  console.log('============Error2=========');
             // Android only, play services not available or outdated
             break;
            default:
             // some other error happened
-            console.log('============Error=========\n', error);
+            // console.log('============Error=========\n', error);
         }
       } else {
         // an error that's not related to google sign in occurred
-        console.log('============Error4=========');
+        // console.log('============Error4=========');
       }
     }
   }
@@ -103,7 +103,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
 
       // Create a Firebase credential from the response
       const { identityToken } = appleAuthRequestResponse
-      console.log('IOS IDENTITY TOKEN =>', identityToken);
+      // console.log('IOS IDENTITY TOKEN =>', identityToken);
       if (identityToken) {
         const { identityToken, nonce } = appleAuthRequestResponse;
         // Create Firebase credential from Apple token
@@ -112,13 +112,13 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
         // Get Firebase ID token to send to your backend
         const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
-        console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
+        // console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
         dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
         // Send token to your backend to create a session
         //dispatch(loginWithApple({ idToken: identityToken }, false));
       } else {
-        console.warn('No identity token returned');
+        // console.warn('No identity token returned');
       }
     } catch (error) {
       console.error('Apple Sign-In error', error);

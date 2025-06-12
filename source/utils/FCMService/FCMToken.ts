@@ -39,6 +39,6 @@ export async function deleteFCMToken() {
     // Delete the device with FCM
     await messaging().unregisterDeviceForRemoteMessages();
   } catch (error) {
-    console.log('deleteFCMTokenError', error);
+    // console.log('deleteFCMTokenError', error);
   }
 }

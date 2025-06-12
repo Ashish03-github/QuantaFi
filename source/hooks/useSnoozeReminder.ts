@@ -26,11 +26,11 @@ const useSnoozeReminder = () => {
 
     const snoozeReminder = async (formData:SnoozePayload) =>{
     
-        console.log("REMINDER PAYLOAD =>",formData);
+        // console.log("REMINDER PAYLOAD =>",formData);
         
         const { response, error } = await makeApiCall<{days:number}, SnoozeResponse>({days:formData.days}, `/auth/snooze/${formData.reminderId}`);
 
-        console.log("response",response)
+        // console.log("response",response)
         if (response?.success) {
             showToast('success', response.message);
         }

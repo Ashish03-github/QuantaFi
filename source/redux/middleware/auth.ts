@@ -45,7 +45,7 @@ const api =
         // };
 
         // await axios(config);
-        console.log('called lgout');
+        // console.log('called lgout');
 
         return dispatch({type: onAuthReset, payload: null});
       }
@@ -62,9 +62,9 @@ const api =
         },
       };
 
-      console.log(config);
+      // console.log(config);
       const response = await axios(config);
-      console.log(response);
+      // console.log(response);
 
       if (response.data.success) {
         response.data.newUser = data.newUser;
@@ -76,7 +76,7 @@ const api =
           dispatch({type: onAuthSuccess, payload: response.data});
         }
       } else {
-        console.log('API Error', response.data);
+        // console.log('API Error', response.data);
 
         // For General
         dispatch(actions.apiCallFailed(response.data));
@@ -90,10 +90,10 @@ const api =
         }
       }
     } catch (error: any) {
-      console.log(
-        'API Error',
-        error.response && error.response.data ? error.response.data : error,
-      );
+      // console.log(
+      //   'API Error',
+      //   error.response && error.response.data ? error.response.data : error,
+      // );
 
       // For General
       dispatch(

@@ -59,14 +59,14 @@ export async function signOut() {
       if (isSignedInWithGoogle) {
         try {
           await GoogleSignin.revokeAccess();
-          console.log('Google access revoked');
+          // console.log('Google access revoked');
         } catch (revokeError) {
           console.warn('Google revokeAccess error:', revokeError);
         }
 
         try {
           await GoogleSignin.signOut();
-          console.log('Google sign-out successful');
+          // console.log('Google sign-out successful');
         } catch (signOutError) {
           console.error('Google signOut error:', signOutError);
           throw signOutError;
@@ -79,7 +79,7 @@ export async function signOut() {
         await appleAuth.performRequest({
           requestedOperation: appleAuth.Operation.LOGOUT,
         });
-        console.log('Apple sign-out attempted');
+        // console.log('Apple sign-out attempted');
       } catch (appleError) {
         console.warn('Apple sign-out not supported or failed:', appleError);
       }

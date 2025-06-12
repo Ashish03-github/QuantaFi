@@ -78,7 +78,7 @@ const api =
         } catch (error: any) {
           const newError =
             error.response && error.response.data ? error.response.data : error;
-          console.log('API Error', newError);
+          // console.log('API Error', newError);
           if (newError.statusCode === 401) {
             dispatch({ type: onFailed, payload: newError });
           }

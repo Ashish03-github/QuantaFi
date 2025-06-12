@@ -321,7 +321,7 @@ const ExpensesScreen = () => {
                 setCurrentMonth(getMonthName(0));
                 setCurrentYear(prevVal => prevVal + 1);
               } else {
-                console.log(getMonthIndex(currentMonth))
+                // console.log(getMonthIndex(currentMonth))
                 setCurrentMonth(getMonthName(monInd + 1));
               }
             } else {

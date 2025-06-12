@@ -20,7 +20,7 @@ interface IBillDetails {
 }
 
 const useSaveBills = (billId?: string) => {
-  console.log("Bill Id =>",billId)
+  // console.log("Bill Id =>",billId)
   const {loading, makeApiCall} = useApi({
     url: billId ? `/auth/bills/${billId}` : '/auth/bills',
     method: billId ? 'PUT' : 'POST',
