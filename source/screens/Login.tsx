@@ -11,34 +11,25 @@ import {
   InputBox,
   SimpleButton,
 } from '../components/common';
-import { useSignInWithGoogle, useTheme, useToast } from '../hooks';
+import {  useTheme, useToast } from '../hooks';
 import { EmailIcon, LockIcon } from '../../assets/icons';
 import { usePreAuthStyles } from '../components/pages/PreAuth';
 import { validateEmail, validatePassword } from '../utils/validations';
 
 import {
   GoogleSignin,
-  GoogleSigninButton,
   isErrorWithCode,
   isSuccessResponse,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 
-// import {
-//   appleAuth,
-//   AppleButton,
-//   AppleRequestScope,
-//   AppleRequestOptions,
-//   AppleRequestOperation,
-// } from '@invertase/react-native-apple-authentication';
 import { isPlatformIos } from '../utils/helper';
 import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
 import { moderateScale, verticalScale } from '../theme/scale';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-const isAppleSignInAvailable = appleAuth.isSupported;
 
 GoogleSignin.configure({
   webClientId: "739922298425-ptddkpd5rt8gg2kqoaf4t87ih2941nk3.apps.googleusercontent.com",
@@ -55,7 +46,6 @@ const LoginScreen = () => {
     { params: { email: string; newUser?: boolean } },
     'params'
   > = useRoute();
-  const { storeSignInWithGoogleResponse } = useSignInWithGoogle()
 
   const [state, setState] = React.useState({
     email: { value: '', error: '' },
@@ -86,7 +76,7 @@ const LoginScreen = () => {
     // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
     let tokenData = await registerFCMToken();
-    console.log("FCM TOKEN =>", tokenData)
+    // console.log("FCM TOKEN =>", tokenData)
   }
 
   React.useEffect(() => {
@@ -135,7 +125,7 @@ const LoginScreen = () => {
   };
 
   const signInWithGoogle = async () => {
-    console.log("========= GOOGLE SIGN IN STARTED ============");
+    // console.log("========= GOOGLE SIGN IN STARTED ============");
     try {
       await GoogleSignin.hasPlayServices();
       const response = await GoogleSignin.signIn();
@@ -143,8 +133,8 @@ const LoginScreen = () => {
         const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
         // Sign in with the credential
         const userCredential = await auth().signInWithCredential(googleCredential);
-        console.log('fIREBASE USER INFO =>', userCredential.user);
-        console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
+        // console.log('fIREBASE USER INFO =>', userCredential.user);
+        // console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
         if (userCredential?.user?.uid) {
           // store firebase token
           AsyncStorage.setItem('authProvider',"google");
@@ -152,26 +142,26 @@ const LoginScreen = () => {
         }
       } else {
         // sign in was cancelled by user
-        console.log('============Error=========');
+        // console.log('============Error=========');
       }
     } catch (error) {
       if (isErrorWithCode(error)) {
         switch (error.code) {
           case statusCodes.IN_PROGRESS:
-            console.log('============Error1=========');
+            // console.log('============Error1=========');
             // operation (eg. sign in) already in progress
             break;
           case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-            console.log('============Error2=========');
+            // console.log('============Error2=========');
             // Android only, play services not available or outdated
             break;
           default:
             // some other error happened
-            console.log('============Error=========\n', error);
+            // console.log('============Error=========\n', error);
         }
       } else {
         // an error that's not related to google sign in occurred
-        console.log('============Error4=========');
+        // console.log('============Error4=========');
       }
     }
   }
@@ -193,7 +183,7 @@ const LoginScreen = () => {
 
       // Create a Firebase credential from the response
       const { identityToken } = appleAuthRequestResponse
-      console.log('IOS IDENTITY TOKEN =>', identityToken);
+      // console.log('IOS IDENTITY TOKEN =>', identityToken);
       if (identityToken) {
         const { identityToken, nonce } = appleAuthRequestResponse;
         // Create Firebase credential from Apple token
@@ -202,7 +192,7 @@ const LoginScreen = () => {
         const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
         // Get Firebase ID token to send to your backend
         const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
-        console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
+        // console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
         AsyncStorage.setItem('authProvider',"apple");
         dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
@@ -221,8 +211,9 @@ const LoginScreen = () => {
     <ContentLogin>
       <View style={styles.content}>
         <Image source={Colors.logo} style={styles.logo} />
-        <Text style={styles.subheading}>{'Log into\nyour account'}</Text>
+        <Text testID='screen-heading' style={styles.subheading}>{'Log into\nyour account'}</Text>
         <InputBox
+          testID='email-field'
           label="Email address"
           icon={
             <EmailIcon
@@ -241,6 +232,7 @@ const LoginScreen = () => {
           containerStyle={{ marginTop: 20, marginBottom: 15 }}
         />
         <InputBox
+          testID='password-field'
           label="Password"
           allowFontScaling={false}
           icon={
@@ -269,9 +261,10 @@ const LoginScreen = () => {
             { marginTop: 20 },
           ]}>
           <Button
+            testID='login-button'
             icon={
               loginReducer.loading ? (
-                <ActivityIndicator size={25} color={Colors.white} />
+                <ActivityIndicator testID='login-loading-indicator' size={25} color={Colors.white} />
               ) : (
                 'arrowright'
               )
@@ -280,6 +273,7 @@ const LoginScreen = () => {
             disabled={loginReducer.loading}
           />
           <SimpleButton
+            testID="forget-button"
             label="Forgot Password?"
             onPress={() => navigation.navigate('ForgotPassword')}
           />
@@ -294,17 +288,20 @@ const LoginScreen = () => {
         <View
           style={[styles.lineContent, Layout.flexWrap, { marginVertical: verticalScale(5) }]}>
           <Button
+            testID='sign-in-with-google'
             label="Sign in with Google"
             onPress={signInWithGoogle}
             style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton, {marginRight:moderateScale(5)}]}
           />
           <Button
+            testID='sign-in-with-apple'
             onPress={onAppleButtonPress}
             label="Sign in with Apple ID"
             style={[isPlatformIos() ? styles.smallButtonIos : styles.smallButton]}
           />
         </View>
         <SimpleButton
+          testID="register-button"
           label="Don’t have an account? Register Now"
           style={styles.bottomBtn}
           onPress={() => navigation.navigate('Register')}

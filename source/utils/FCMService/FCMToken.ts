@@ -19,10 +19,10 @@ export async function registerFCMToken() {
     await messaging()
       .subscribeToTopic("QuantaFIGrp")
       .then(() => {
-        console.log(`Subscribed to topic: QuantaFIGrp`);
+        // console.log(`Subscribed to topic: QuantaFIGrp`);
       })
       .catch(error => {
-        console.error('Error subscribing to topic:', error);
+        // console.error('Error subscribing to topic:', error);
       });
 
     return {
@@ -30,7 +30,7 @@ export async function registerFCMToken() {
       deviceType: Platform.OS === 'ios' ? 'ios' : 'android',
     };
   } catch (error) {
-    console.log('registerFCMTokenError', error);
+    // console.log('registerFCMTokenError', error);
   }
 }
 

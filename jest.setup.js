@@ -1,3 +1,4 @@
+import { isErrorWithCode } from '@react-native-google-signin/google-signin';
 
 jest.mock('react-native-device-info', () => ({
   getUniqueId: jest.fn().mockReturnValue('mock-unique-id'),
@@ -98,6 +99,7 @@ jest.mock('@react-navigation/native', () => {
     ...actualNav,
     useNavigation: () => ({ navigate: jest.fn() }),
     useFocusEffect: (callback) => callback(),
+    useRoute:jest.fn(),
     createNavigatorFactory: jest.fn(() => jest.fn()),
   };
 });
@@ -114,9 +116,26 @@ jest.mock('@react-native-firebase/auth', () => ({
 
 jest.mock('@react-native-google-signin/google-signin', () => ({
   GoogleSignin: {
-    configure: jest.fn(),
-    hasPlayServices: jest.fn(() => Promise.resolve(true)),
-    signIn: jest.fn(() => Promise.resolve({ idToken: 'dummy-id-token' })),
+    configure:jest.fn().mockResolvedValue({
+      webClientId: "123456",
+      iosClientId: "123456",
+      forceCodeForRefreshToken: true
+    }),
+    hasPlayServices: jest.fn().mockResolvedValue(true),
+    signIn: jest.fn().mockResolvedValue({
+      data: {
+        idToken: 'mock-id-token',
+      },
+      user: {
+        email: 'test@example.com',
+      },
+    }),
+  },
+  isSuccessResponse: jest.fn().mockReturnValue(true),
+  isErrorWithCode: jest.fn().mockReturnValue(false),
+  statusCodes: {
+    IN_PROGRESS: 'SIGN_IN_IN_PROGRESS',
+    PLAY_SERVICES_NOT_AVAILABLE: 'PLAY_SERVICES_NOT_AVAILABLE',
   },
 }));
 

@@ -76,6 +76,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
             )}
             <TextInput
               {...props}
+              testID={props.testID}
               editable={editable}
               autoCapitalize='none'
               allowFontScaling={false}
