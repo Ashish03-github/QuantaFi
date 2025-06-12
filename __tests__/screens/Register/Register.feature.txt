@@ -1,0 +1,54 @@
+Should render step 1 UI initially
+    Given the screen is mounted
+    When it renders
+    Then RegisterStep1 should be visible
+
+Should show email validation error on invalid email during registration
+    Given the email is invalid and password is valid
+    When the register button is pressed
+    Then an email validation error should appear
+
+Should show password validation error on invalid password during registration
+    Given the email is valid and password is invalid
+    When the register button is pressed
+    Then a password validation error should appear
+
+Should proceed to step 2 on successful registerAccount response
+    Given valid email and password are entered
+    When registerAccount returns success with OTP
+    Then step 2 should be shown and OTP should populate the code field
+
+Should show secure code validation error on invalid code during verify
+    Given step 2 is shown and entered code is less than 6 digits
+    When the verify button is pressed
+    Then a code validation error should appear
+
+Should dispatch registerUser on valid code input
+    Given step 2 is active with valid email and code
+    When the verify button is pressed
+    Then registerUser action should be dispatched once
+
+Should show error from loginReducer when code verification fails
+    Given registerUser response has error with message
+    When loginReducer updates
+    Then the error message should be shown in code input
+
+Should resend code with valid email
+    Given step 2 is active and email is valid
+    When the resend button is pressed
+    Then resendCode should be called and new OTP should be populated
+
+Should show email validation error on resend if email is invalid
+    Given step 2 is active with invalid email
+    When the resend button is pressed
+    Then email validation error should appear
+
+Should show loader when registerAccount is loading
+    Given registerAccountLoading is true
+    When step 1 is rendered
+    Then loader should appear in RegisterStep1
+
+Should show loader when resendCode or loginReducer.loading is true
+    Given step 2 is shown and resendCodeLoading or loginReducer.loading is true
+    When the screen renders
+    Then loader should appear in RegisterStep2

@@ -28,6 +28,7 @@ interface RegisterStep1Props {
   setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
   state: IForgotPasswordState;
   loading?: boolean;
+  testID?:string;
 }
 
 const RegisterStep1: React.FC<RegisterStep1Props> = ({
@@ -35,6 +36,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   setState,
   state,
   loading,
+  testID
 }) => {
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
@@ -125,10 +127,11 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   };
   
   return (
-    <Animated.View style={styles.content} exiting={SlideOutLeft.duration(500)}>
+    <Animated.View testID={testID} style={styles.content} exiting={SlideOutLeft.duration(500)}>
       <Image source={Colors.logo} style={styles.logo} />
       <Text style={styles.subheading}>{'Register\nyour account'}</Text>
       <InputBox
+        testID='email-field'
         label="Email address"
         icon={
           <EmailIcon
@@ -147,6 +150,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         containerStyle={{marginTop: 20, marginBottom: 15}}
       />
       <InputBox
+        testID='password-field'
         label="Password"
         icon={
           <LockIcon
@@ -172,9 +176,10 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
           {marginTop: 20},
         ]}>
         <Button
+          testID='register-button'
           icon={
             loading ? (
-              <ActivityIndicator size={25} color={Colors.white} />
+              <ActivityIndicator testID='register-activity-indicator' size={25} color={Colors.white} />
             ) : (
               'arrowright'
             )

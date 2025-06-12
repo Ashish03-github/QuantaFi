@@ -21,6 +21,7 @@ interface RegisterStep2Props {
   setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
   state: IForgotPasswordState;
   loading?: boolean;
+  testID?:string;
 }
 
 const RegisterStep2: React.FC<RegisterStep2Props> = ({
@@ -29,16 +30,18 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
   setState,
   state,
   loading,
+  testID
 }) => {
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
 
   return (
-    <Animated.View style={styles.content} exiting={SlideOutLeft.duration(500)}>
+    <Animated.View testID={testID} style={styles.content} exiting={SlideOutLeft.duration(500)}>
       <Image source={Colors.logo} style={styles.logo} />
       <Text style={styles.subheading}>{'Register\nyour account'}</Text>
       <InputBox
+        testID='email-field-step-2'
         editable={false}
         label="Email address"
         icon={
@@ -58,6 +61,7 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
         containerStyle={{marginTop: 20, marginBottom: 15}}
       />
       <InputBox
+        testID='secure-code-field'
         label="Secure Code"
         icon={
           <LockIcon
@@ -87,6 +91,7 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
           {marginTop: 20},
         ]}>
         <Button
+          testID='register-button-step-2'
           icon={
             loading ? (
               <ActivityIndicator size={25} color={Colors.white} />
@@ -98,6 +103,7 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
           disabled={loading}
         />
         <SimpleButton
+          testID='resend-code'
           label="Resend secure code"
           style={styles.bottomBtn}
           onPress={handleResendCode}

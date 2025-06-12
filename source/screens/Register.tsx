@@ -130,6 +130,7 @@ const RegisterScreen = () => {
     <ContentLogin>
       {cuurentStep === 1 ? (
         <RegisterStep1
+          testID="register-step-1"
           handleRegister={handleRegister}
           setState={setState}
           state={state}
@@ -137,6 +138,7 @@ const RegisterScreen = () => {
         />
       ) : cuurentStep === 2 ? (
         <RegisterStep2
+          testID="register-step-2"
           handleValidateCode={handleVerifyEmail}
           handleResendCode={handleResendCode}
           setState={setState}
