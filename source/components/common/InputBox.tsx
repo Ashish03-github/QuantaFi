@@ -19,7 +19,6 @@ import {scale} from '../../theme/scale';
 import Info from '../../../assets/icons/Info';
 import { isPlatformIos } from '../../utils/helper';
 import { SCREEN_HEIGHT } from '../../theme/layout';
-import AppText from './AppText';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
@@ -60,19 +59,19 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               : '80%',
           }}>
           {!props.isInfoIconVisible ? (
-            <AppText
+            <Text
               style={[styles.label, {color: primaryColor}, props.labelStyle]}>
               {props.label}
-            </AppText>
+            </Text>
           ) : (
-            <AppText
+            <Text
               style={[styles.label, {color: primaryColor}, props.labelStyle]}>
               {props.label} <Info />
-            </AppText>
+            </Text>
           )}
           <View style={{flexDirection: 'row'}}>
             {props.showCurrencyIcon && (
-              <AppText allowFontScaling={false} style={styles.dollarTextStyle}>$</AppText>
+              <Text allowFontScaling={false} style={styles.dollarTextStyle}>$</Text>
             )}
             <TextInput
               {...props}
@@ -87,7 +86,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
             {props.showPercentageIcon &&
               props.value &&
               props.value.length > 0 && (
-                <AppText style={styles.percentageIcon}>%</AppText>
+                <Text style={styles.percentageIcon}>%</Text>
               )}
           </View>
         </View>
@@ -130,7 +129,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
         </View>
       </View>
       {props.error ? (
-        <AppText style={[styles.errorText]}>{props.error}</AppText>
+        <Text style={[styles.errorText]}>{props.error}</Text>
       ) : null}
     </View>
   );

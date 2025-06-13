@@ -1,5 +1,4 @@
 export {default as Chart} from './Chart';
-export {default as AppText} from './AppText';
 export {default as Table} from './Table';
 export {default as Button} from './Button';
 export {default as Content} from './Content';

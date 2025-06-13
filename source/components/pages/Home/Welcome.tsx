@@ -5,7 +5,6 @@ import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/store';
-import { AppText } from '../../common';
 
 const Welcome = () => {
   const {styles} = useDashboardStyle();
@@ -17,11 +16,11 @@ const Welcome = () => {
   return (
     <View style={styles.welcomeSection}>
       <View style={styles.nameContainer}>
-        <AppText style={styles.welcomeText}>Welcome</AppText>
-        <AppText numberOfLines={1} style={styles.nameText}>
+        <Text style={styles.welcomeText}>Welcome</Text>
+        <Text numberOfLines={1} style={styles.nameText}>
           {loggedInUser.user?.userProfile?.firstName}{' '}
           {loggedInUser.user?.userProfile?.lastName}
-        </AppText>
+        </Text>
       </View>
       <View style={styles.trendIndicatiorContainer}>
         <TouchableOpacity

@@ -30,7 +30,6 @@ import {
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
 import { isPlatformIos } from '../../../utils/helper';
-import { AppText } from '../../common';
 
 export type BillCategories = {
   label: string;
