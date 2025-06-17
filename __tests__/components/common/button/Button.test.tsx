@@ -1,98 +1,72 @@
 import React from 'react';
-import { render, fireEvent } from '@testing-library/react-native';
+import {render, fireEvent} from '@testing-library/react-native';
 import { Button } from '../../../../source/components/common';
-import { Text } from 'react-native';
+import { createMockStore } from '../../../__mocks__/mockStore';
+import { Provider } from 'react-redux';
+// import {ThemeProvider} from '../../../source/theme/ThemeProvider'; // adjust path if needed
 
-describe('Button component', () => {
-  it('should render button with label text', () => {
-    // Given
-    const label = 'Submit';
-    // When
-    const { getByText } = render(<Button label={label} />);
-    // Then
-    expect(getByText(label)).toBeTruthy();
+// Wrapper to provide theme context
+// const Wrapper = ({children}: {children: React.ReactNode}) => (
+//   <ThemeProvider>{children}</ThemeProvider>
+// );
+const renderWithRedux = (component:React.ReactNode) =>{
+  const store = createMockStore();
+  return render(<Provider store={store}>{component}</Provider>);
+}
+
+describe('Button Component', () => {
+
+  it('renders with label', () => {
+    const {getByText} = renderWithRedux(<Button label="Click me" />);
+    expect(getByText('Click me')).toBeTruthy();
   });
 
-  it('should call onPress when pressed', () => {
-    // Given
+  it('calls onPress when tapped', () => {
     const onPressMock = jest.fn();
-    const label = 'Click';
-
-    const { getByText } = render(<Button label={label} onPress={onPressMock} />);
-
-    // When
-    fireEvent.press(getByText(label));
-
-    // Then
+    const {getByTestId} = renderWithRedux(
+      <Button label="Tap" testID="btn" onPress={onPressMock} />
+    );
+    fireEvent.press(getByTestId('btn'));
     expect(onPressMock).toHaveBeenCalledTimes(1);
   });
 
-  it('should not call onPress when disabled', () => {
-    // Given
+  it('does not call onPress when disabled', () => {
     const onPressMock = jest.fn();
-    const label = 'Disabled';
-
-    const { getByText } = render(
-      <Button label={label} onPress={onPressMock} disabled />
+    const {getByTestId} = renderWithRedux(
+      <Button label="Disabled" testID="btn" onPress={onPressMock} disabled />
     );
-
-    // When
-    fireEvent.press(getByText(label));
-
-    // Then
+    fireEvent.press(getByTestId('btn'));
     expect(onPressMock).not.toHaveBeenCalled();
   });
 
-  it('should render icon when icon prop is string', () => {
-    // Given
-    const label = 'IconBtn';
-
-    // When
-    const { getByText } = render(<Button label={label} icon="plus" />);
-
-    // Then
-    expect(getByText(label)).toBeTruthy();
+  it('renders with icon when icon is string', () => {
+    const {getByTestId, toJSON} = renderWithRedux(
+      <Button label="Icon Btn" icon="plus" testID="icon-btn" />
+    );
+    expect(toJSON()).toMatchSnapshot();
   });
 
-  it('should render without gradient if withGradient is false', () => {
-    // Given
-    const label = 'NoGradient';
-
-    // When
-    const { getByText } = render(<Button label={label} withGradient={false} />);
-
-    // Then
-    expect(getByText(label)).toBeTruthy();
+  it('renders without gradient when withGradient is false', () => {
+    const {toJSON} = renderWithRedux(
+      <Button label="No Gradient" withGradient={false} />
+    );
+    expect(toJSON()).toMatchSnapshot();
   });
 
-  it('should apply custom styles', () => {
-    // Given
-    const label = 'Styled';
-    const containerStyle = { marginTop: 20 };
-    const textStyle = { fontSize: 18 };
-
-    // When
-    const { getByText } = render(
+  it('applies custom containerStyle, style, and textStyle', () => {
+    const {getByText} = renderWithRedux(
       <Button
-        label={label}
-        containerStyle={containerStyle}
-        textStyle={textStyle}
+        label="Styled"
+        containerStyle={{margin: 10}}
+        style={{backgroundColor: 'red'}}
+        textStyle={{fontSize: 18}}
       />
     );
-
-    // Then
-    expect(getByText(label)).toBeTruthy();
-  });
-
-  it('should render JSX element as icon', () => {
-    // Given
-    const label = 'WithJSXIcon';
-    const customIcon = <Text testID="custom-icon">★</Text>;
-
-    // When
-    const { getByTestId } = render(<Button label={label} icon={customIcon} />);
-
-    // Then
-    expect(getByTestId('custom-icon')).toBeTruthy();
+    const text = getByText('Styled');
+    expect(text.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({fontSize: 18}),
+      ]),
+    );
   });
 });

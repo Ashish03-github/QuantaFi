@@ -26,6 +26,7 @@ const IncDecInputBox: React.FC<IncDecInputBoxProps> = props => {
   return (
     <View style={styles.container}>
       <Button
+        testID='dec-btn'
         icon="minus"
         withGradient={false}
         style={styles.button}
@@ -42,6 +43,7 @@ const IncDecInputBox: React.FC<IncDecInputBoxProps> = props => {
         />
       </View>
       <Button
+        testID='inc-btn'
         icon="plus"
         withGradient={false}
         style={styles.button}

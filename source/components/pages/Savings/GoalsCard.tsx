@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity } from 'react-native'
 import React from 'react'
 import useSavingStyle from './useSavingStyle'
-import CircularProgress from '../../common/CircleProgress'
+import CircularProgress from '../../common/CircularProgress'
 import { scale } from '../../../theme/scale'
 import { useTheme } from '../../../hooks'
 import Delete from '../../../../assets/icons/Delete'

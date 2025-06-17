@@ -75,6 +75,7 @@ const BottomTab = () => {
     <Animated.View
       // entering={FlipInXUp.delay(100)}
       // exiting={FlipOutXDown.delay(100)}
+      testID='bottom-tab'
       style={[styles.container]}>
       <TouchableOpacity
         activeOpacity={btnOpacity}

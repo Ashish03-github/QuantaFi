@@ -101,6 +101,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
           ) : null}
           {props.secureTextEntry ? (
             <TouchableOpacity
+              testID='secure-toggle-btn'
               onPress={() => setShowPassword(prevVal => !prevVal)}>
               {showPassword ? (
                 <Ionicons

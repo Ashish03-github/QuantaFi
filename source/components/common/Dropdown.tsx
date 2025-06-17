@@ -16,6 +16,7 @@ import { fontScale, scale, verticalScale } from '../../theme/scale';
 import { isPlatformIos } from '../../utils/helper';
 
 type DropdownProps = PropsWithChildren<{
+  testID?:string;
   data: any[];
   value: string;
   error?: string;
@@ -88,6 +89,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
               </Text>
             )}
             <Dropdown
+              testID={props.testID}
               ref={dropdownRef}
               style={[styles.dropdown]}
               containerStyle={[
@@ -135,6 +137,7 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                   alignItems: 'center',
                 }}>
                 <Icon
+                  testID="custom-icon"
                   name={props.renderCustomRightIcon}
                   size={25}
                   color={Colors.primaryColor}

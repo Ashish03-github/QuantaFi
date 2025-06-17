@@ -7,6 +7,7 @@ import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
 import Button from './Button';
 
 interface SingleDatePickerProps {
+  testID?:string;
   selectedDate: Date | string;
   setSelectedDate: (date: string) => void;
   minDate?: Date | string;
@@ -18,6 +19,7 @@ interface SingleDatePickerProps {
 }
 
 const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
+  testID,
   selectedDate,
   setSelectedDate,
   minDate,
@@ -57,7 +59,7 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
   };
 
   return (
-    <View style={styles.container}>
+    <View testID={testID} style={styles.container}>
       <CalendarPicker
         key={Platform.OS}
         selectedStartDate={internalDate}
@@ -81,6 +83,7 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
 
       <Button
         label="Apply"
+        testID="apply-button"
         withGradient={false}
         disabled={!selectedDate}
         textStyle={Fonts.mediumFontSize}

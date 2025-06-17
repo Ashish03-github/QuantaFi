@@ -17,7 +17,7 @@ import { IActiveGoals } from '../../hooks/index.type';
 import { CustomizableSkeleton, Dropdown, IncDecInputBox } from '.';
 import { useTheme } from '../../hooks';
 import { SCREEN_WIDTH } from '../../theme/layout';
-import CircularProgress from './CircleProgress';
+import CircularProgress from './CircularProgress';
 import Dollar from '../../../assets/icons/Dollar';
 import { returnOnlyNumber } from '../../utils/validations';
 

@@ -24,6 +24,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import { scale, verticalScale } from '../../theme/scale';
 
 type ContentProps = PropsWithChildren<{
+  testID?:string
   loading?: boolean;
   noBottom?: boolean;
   headerText?: string;
@@ -86,7 +87,7 @@ const Content: FC<ContentProps> = props => {
   );
 
   return (
-    <SafeAreaView style={[
+    <SafeAreaView testID={props.testID} style={[
       styles.container, 
       bottomTabs.includes(route?.name) ? { paddingBottom:verticalScale(80)} : { paddingBottom:verticalScale(5) }
     ]}>
@@ -100,6 +101,7 @@ const Content: FC<ContentProps> = props => {
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <KeyboardAwareScrollView
+        testID='render-content'
         contentContainerStyle={{ flexGrow: 1,paddingBottom:verticalScale(30) }}
         enableOnAndroid={true}
         extraScrollHeight={100}
@@ -155,6 +157,7 @@ const Content: FC<ContentProps> = props => {
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
         <BottomSheet
+          testID='sheet-text'
           open={props.showBottomSheet}
           onClose={props.onCloseBottomSheet}
           height={props.bottomSheetHeight}

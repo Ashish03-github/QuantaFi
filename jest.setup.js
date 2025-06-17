@@ -1,4 +1,5 @@
 import { isErrorWithCode } from '@react-native-google-signin/google-signin';
+import 'react-native-reanimated/mock';
 
 jest.mock('react-native-device-info', () => ({
   getUniqueId: jest.fn().mockReturnValue('mock-unique-id'),

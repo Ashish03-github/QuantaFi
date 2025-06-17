@@ -26,6 +26,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 // const OVERDRAG = 20;
 type BottomSheetProps = PropsWithChildren<{
+  testID?:string
   open: boolean;
   title: string;
   height?: number;
@@ -80,6 +81,7 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
       {props.open && (
         <>
           <AnimatedPressable
+            testID='closable-backdrop'
             style={styles.backdrop}
             entering={FadeIn}
             exiting={FadeOut}
@@ -91,7 +93,7 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
               entering={SlideInDown.springify().damping(15)}
               exiting={SlideOutDown}>
               <View style={styles.topBar}></View>
-              <Text style={styles.title}>{props.title}</Text>
+              <Text testID='sheet-title' style={styles.title}>{props.title}</Text>
               {props.children}
             </Animated.View>
           </GestureDetector>

@@ -39,13 +39,14 @@ const Header: React.FC<HeaderProps> = props => {
       <View style={[styles.container]}>
         <View style={Layout.rowHCenter}>
           <TouchableOpacity onPress={() => navigation.openDrawer()}>
-            <MenuIcon color={Colors.white} />
+            <MenuIcon testID='menu-icon' color={Colors.white} />
           </TouchableOpacity>
           {route.name === 'Home' ? (
             <Image source={Colors.logo} style={styles.logo} />
           ) : (
             <Pressable
               // activeOpacity={btnOpacity}
+              testID='back-button'
               style={styles.backBtn}
               onPress={
                 props.onBackPress
@@ -61,7 +62,7 @@ const Header: React.FC<HeaderProps> = props => {
             </Pressable>
           )}
           {props.headerText && (
-            <Text style={styles.headerText}>
+            <Text testID='header' style={styles.headerText}>
               {props.headerText.trim().length > 22
                 ? props.headerText.trim().slice(0, 22) + '...'
                 : props.headerText.trim()}
@@ -73,7 +74,7 @@ const Header: React.FC<HeaderProps> = props => {
             <TouchableOpacity
               activeOpacity={btnOpacity}
               onPress={() => navigation.navigate('Notifications',{ fromNotification:true })}>
-              <BellIcon color={Colors.white} />
+              <BellIcon testID='bell-icon' color={Colors.white} />
               {unreadNotification && <View style={styles.badge} />}
             </TouchableOpacity>
           )}
