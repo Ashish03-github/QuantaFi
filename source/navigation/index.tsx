@@ -49,7 +49,7 @@ import DeviceInfo, {getUniqueId} from 'react-native-device-info';
 import {DeviceEventEmitter} from 'react-native';
 import {useSnoozeReminder, useUpdateDeviceToken} from '../hooks';
 import BottomSheet from '../components/common/BottomSheet';
-import { NotificationSheet } from '../components/common';
+import { ModalBottomSheet, NotificationSheet } from '../components/common';
 import { createNotificationChannel } from '../utils/FCMService/NotificationUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { timeZone } from '../utils/datetime';
@@ -268,10 +268,16 @@ export default function App() {
           data: remoteMessage?.data,
         });
 
-        setNavigateTo("Notifications")
-        setNotifyData(notificationData);
+        // setNavigateTo("Notifications")
+        // setNotifyData(notificationData);
+        // notifee.displayNotification(notificationData);
+        // setIsNotify(true);
+        setNavigateTo("Notifications");
         notifee.displayNotification(notificationData);
-        setIsNotify(true);
+        setTimeout(() => {
+          setNotifyData(notificationData);
+          setIsNotify(true);
+        }, 2000); // 2-second delay
         DeviceEventEmitter.emit('notificationReceived');
       }
 
@@ -344,23 +350,25 @@ export default function App() {
           break;
 
         case EventType.PRESS:
-          setIsNotify(true);
-          setNotifyData({
-            title: notification.title,
-            body: notification.body,
-            android: {
-              channelId: 'default',
-              smallIcon: 'ic_launcher',
-              actions: isSnoozeable
-                ? [
-                    {
-                      title: 'Snooze',
-                      pressAction: { id: 'snooze' },
-                    },
-                  ]
-                : undefined,
-            },
-          });
+          setTimeout(() => {
+            setNotifyData({
+              title: notification.title,
+              body: notification.body,
+              android: {
+                channelId: 'default',
+                smallIcon: 'ic_launcher',
+                actions: isSnoozeable
+                  ? [
+                      {
+                        title: 'Snooze',
+                        pressAction: { id: 'snooze' },
+                      },
+                    ]
+                  : undefined,
+              },
+            });
+            setIsNotify(true);
+          }, 2000);
           setNavigateTo('Notifications');
           break;
       }
@@ -462,34 +470,33 @@ export default function App() {
       <RootStack />
 
       {notifyData !== null ? (
-        <BottomSheet
+        <ModalBottomSheet
           open={true}
-          height={verticalScale(260)}
-          keyboardAware={true}
+          height={verticalScale(250)}
           onClose={()=>{
             setIsNotify(false)
             setNotifyData(null)
           }}
           title={notifyData?.title || 'New Notification'}>
-          <NotificationSheet
-            content={notifyData?.body || "You have recieved message tap to check notification."}
-            isSnoozable={notifyData?.android?.actions && notifyData?.android?.actions[0]?.title === "Snooze"}
-            onSnooze={async ()=>{
-              await handleSnooze(notifyData)
-              setIsNotify(false)
-              setNotifyData(null)
-            }}
-            onCancel={() => {
-              setIsNotify(false);
-              setNotifyData(null);
-            }}
-            onPress={()=>{
-              setIsNotify(false);
-              setNotifyData(null);
-              navigationRef.current.navigate(navigateTo)
-            }}
-          />
-        </BottomSheet>
+            <NotificationSheet
+              content={notifyData?.body || "You have recieved message tap to check notification."}
+              isSnoozable={notifyData?.android?.actions && notifyData?.android?.actions[0]?.title === "Snooze"}
+              onSnooze={async ()=>{
+                await handleSnooze(notifyData)
+                setIsNotify(false)
+                setNotifyData(null)
+              }}
+              onCancel={() => {
+                setIsNotify(false);
+                setNotifyData(null);
+              }}
+              onPress={()=>{
+                setIsNotify(false);
+                setNotifyData(null);
+                navigationRef.current.navigate(navigateTo)
+              }}
+            />
+        </ModalBottomSheet>
       ) : null}
     </NavigationContainer>
   );

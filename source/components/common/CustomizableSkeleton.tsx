@@ -6,6 +6,7 @@ import { useTheme } from '../../hooks';
 import { scale } from '../../theme/scale';
 
 interface BillScreenSkeletonProps {
+  testID?:string;
   card?: number;
   cardWidth?:number
   cardHeight?:number,
@@ -14,6 +15,7 @@ interface BillScreenSkeletonProps {
 }
 
 const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({
+  testID,
   card = 3,
   cardWidth = SCREEN_WIDTH - 40,
   cardHeight =  SCREEN_HEIGHT / 6.5,
@@ -25,6 +27,7 @@ const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({
     <>
       {new Array(card).fill(0).map((_, i) => (
         <View
+          testID={`${testID}-${i}`}
           key={i}
           style={[styles.cardContainerStyle,style,{borderRadius:scale(borderRadius)}]}>
           <SkeletonPlaceholder

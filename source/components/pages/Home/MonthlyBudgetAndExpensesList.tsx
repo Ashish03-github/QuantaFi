@@ -87,7 +87,7 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
         />
       ) : (
         <View style={{ flexDirection: 'row' }}>
-          <CustomizableSkeleton style={{ marginLeft: 8 }} cardWidth={151} cardHeight={85} />
+          <CustomizableSkeleton testID="loading-skeleton" style={{ marginLeft: 8 }} cardWidth={151} cardHeight={85} />
         </View>
       )}
     </View>

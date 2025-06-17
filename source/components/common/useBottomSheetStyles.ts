@@ -22,7 +22,7 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     container: {
-      // paddingHorizontal: 10,
+      paddingHorizontal: scale(16),
     },
     heading: {
       ...Fonts.font600,
@@ -43,6 +43,7 @@ const stylesFn = (
       color: Colors.darkGrey,
     },
     notificationText:{
+      marginTop:verticalScale(10),
       ...Fonts.font600,
       ...Fonts.defaultFontSize,
       ...Fonts.textCenter,
@@ -67,14 +68,11 @@ const stylesFn = (
       color: Colors.primaryColor,
     },
     buttons: {
-      ...Layout.row,
-      // ...Layout.flexWrap,
-      // ...Layout.fullWidth,
+      // ...Layout.row,
       ...Layout.justifyContentBetween,
       ...Layout.alignItemsCenter,
       // ...Layout.alignItemSelfCenter,
-      marginTop: verticalScale(15),
-      width: SCREEN_WIDTH - moderateScale(40),
+      marginTop: verticalScale(10),
     },
     button: {
       minWidth: 'auto',
@@ -88,6 +86,7 @@ const stylesFn = (
     },
     goToNotificationScreenButton:{
       paddingVertical:scale(14),
+      marginTop:verticalScale(20),
       borderRadius:scale(100),
       backgroundColor:Colors.primaryColor
     },
@@ -98,11 +97,14 @@ const stylesFn = (
       backgroundColor:Colors.lightRed
     },
     snoozeReminder:{
+      paddingVertical:scale(14),
+      marginTop:verticalScale(20),
       borderRadius:scale(100),
-      backgroundColor:Colors.backgroundColor2
+      backgroundColor:Colors.primaryColor
     },
     cancelNotificationText:{
-      ...Fonts.sz12,
+      ...Fonts.sz14,
+      ...Fonts.font500,
       color: Colors.black
     },
     cancelButtonText: {color: Colors.darkGrey, ...Fonts.sz12,},
@@ -122,6 +124,9 @@ const stylesFn = (
       ...Fonts.textCenter,
       color: Colors.lightGrey,
     },
+    closeBtn:{
+      marginTop:verticalScale(18),
+    }
   });
 
 export default useBottomSheetStyles;
