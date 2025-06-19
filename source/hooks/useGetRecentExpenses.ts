@@ -1,13 +1,9 @@
-import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useApi from './useApi';
 import {
   RecentExpense,
   RecentExpensesResponse,
-  UserProfile,
-  UserProfileResponse,
 } from './index.type';
-import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetRecentExpenses = () => {

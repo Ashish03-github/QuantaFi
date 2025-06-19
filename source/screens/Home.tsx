@@ -20,8 +20,6 @@ import {
 } from '../hooks';
 import useGetDebtStatus from '../hooks/useGetDebtStatus';
 import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
-import {scale} from '../theme/scale';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
@@ -52,7 +50,7 @@ const HomeScreen = () => {
   ]);
 
   return (
-    <Content containerPadding={1}>
+    <Content testID='home-screen' containerPadding={1}>
       <View style={styles.container}>
         <Welcome />
 

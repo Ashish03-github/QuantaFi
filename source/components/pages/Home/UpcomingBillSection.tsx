@@ -26,9 +26,9 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
   const bill = comingBill?.[0];
 
   const renderBillCard = () => (
-    <View style={styles.billItemContainer}>
+    <View testID='bill-card' style={styles.billItemContainer}>
       <View style={styles.billHeadingContainer}>
-        <Text style={styles.billHeadingText}>{bill.name}</Text>
+        <Text testID='bill-name' style={styles.billHeadingText}>{bill.name}</Text>
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.billTypeText}>{bill.category}</Text>
           <Text style={styles.billTypeText}>{bill.paymentMethod}</Text>
@@ -43,7 +43,7 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
 
       <View style={styles.billPriceContainer}>
         <View style={styles.priceAndDueDateContainer}>
-          <Text style={styles.priceText}>
+          <Text testID='' style={styles.priceText}>
             {formatCurrency(bill.amount)}{' '}
             <Text style={{ fontSize: 10, color: Colors.primaryColor }}>
               {bill.recurrence}
@@ -59,25 +59,26 @@ const UpcomingBillSection: React.FC<IUpcomingBillSection> = ({ loading }) => {
 
   return (
     <>
-        { hasBill ? (
-              <View style={styles.upcomingBillSectionContainer}>
-                <View style={styles.sectionHeadingContainer}>
-                    <Text style={styles.sectionHeadingText}>Upcoming Bills</Text>
-                    <TouchableOpacity onPress={() => navigation.navigate('Bills')}>
-                    <Text style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
-                    </TouchableOpacity>
-                </View>
-                {renderBillCard()}
-              </View>
-            ) : !notHaveBill ? (
-                <CustomizableSkeleton 
-                  card={1} 
-                  style={{ marginHorizontal:moderateScale(16), marginTop:verticalScale(20) }} 
-                  cardWidth={SCREEN_WIDTH} 
-                  cardHeight={verticalScale(130)} 
-                />
-            ) : null
-        }
+      { hasBill ? (
+        <View testID='upcoming-bill-section' style={styles.upcomingBillSectionContainer}>
+          <View style={styles.sectionHeadingContainer}>
+            <Text testID='section-heading' style={styles.sectionHeadingText}>Upcoming Bills</Text>
+            <TouchableOpacity testID='view-all-btn' onPress={() => navigation.navigate('Bills')}>
+            <Text style={styles.sectionHeadingUnderlineText}>View All Bills</Text>
+            </TouchableOpacity>
+          </View>
+          {renderBillCard()}
+        </View>
+      ) : !notHaveBill ? (
+        <CustomizableSkeleton 
+          testID='skeleton-loader'
+          card={1} 
+          style={{ marginHorizontal:moderateScale(16), marginTop:verticalScale(20) }} 
+          cardWidth={SCREEN_WIDTH} 
+          cardHeight={verticalScale(130)} 
+        />
+      ) : null
+      }
     </>
   );
 };

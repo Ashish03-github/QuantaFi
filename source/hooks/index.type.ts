@@ -628,7 +628,7 @@ export interface NextUpcomingBill {
   user: string;
   name: string;
   amount: number;
-  dueDate: string; // ISO string format
+  dueDate: string;
   recurrence: string;
   category: string;
   paymentMethod: string;

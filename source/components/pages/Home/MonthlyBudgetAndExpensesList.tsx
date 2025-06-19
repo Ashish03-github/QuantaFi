@@ -64,7 +64,7 @@ const MonthlyBudgetAndExpensesList:React.FC<IMonthlyBudgetAndExpensesList> = ({
   }, [budgetVsExpensesData, generateColoredList])
 
   return (
-    <View style={{ marginTop: scale(10) }}>
+    <View testID='monthly-budget-and-expeses-list' style={{ marginTop: scale(10) }}>
       {!loading && listData.length > 0 ? (
         <FlatList
           horizontal

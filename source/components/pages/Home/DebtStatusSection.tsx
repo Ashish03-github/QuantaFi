@@ -21,24 +21,24 @@ const DebtStatusSection:React.FC<IDebtStatusSection> = ({
     const { debtStatus } = useGetDebtStatus()
     const navigation = useNavigation<DrawerNavigation>()
     const LoaderOrContent = ({loading, skeletonStyle, children}:LoaderProps) =>{
-        return  loading ? <CustomizableSkeleton card={1} style={skeletonStyle} /> : children
+        return  loading ? <CustomizableSkeleton testID='skeleton-loader' card={1} style={skeletonStyle} /> : children
     }
 
     return (
         <>
             { debtStatus?.summary.totalRemainingDebt && debtStatus?.summary.methods.avalanche.totalInterestPaid && debtStatus.summary.methods.snowball.totalInterestPaid ? (
-                <View style={styles.debtSectionContainer}>
+                <View testID='debt-section' style={styles.debtSectionContainer}>
                     <View style={{flexDirection:"row",justifyContent:"space-between"}}>
-                        <Text style={styles.sectionHeadingText}>Debt status</Text>
+                        <Text testID='section-heading' style={styles.sectionHeadingText}>Debt status</Text>
                         <Text onPress={()=>navigation.navigate("Debt")} style={styles.sectionHeadingUnderlineText}>View All Loans</Text>
                     </View>
                     <View>
                         <Text numberOfLines={1} style={styles.remainingDebtHeadingText}>Total remaining debt</Text>
                         <LoaderOrContent loading = { loading } cardWidth={scale(150)} cardHeight={scale(30)} skeletonStyle={styles.remainingAmountTextSkeleton}>
-                            <Text style={styles.remainingDebtAmountText}>{formatCurrency(debtStatus?.summary.totalRemainingDebt ?? 0)}</Text>
+                            <Text testID='remaining-debt' style={styles.remainingDebtAmountText}>{formatCurrency(debtStatus?.summary.totalRemainingDebt ?? 0)}</Text>
                         </LoaderOrContent>
                         <Text style={styles.estimatedTimeText}> Estimated time to become debt-free is 
-                            <Text style={styles.monthAndSavedAmountText}> {debtStatus?.summary.estimatedDebtFreeTime ?? "0 Months"}</Text>
+                            <Text testID='estimated-time' style={styles.monthAndSavedAmountText}> {debtStatus?.summary.estimatedDebtFreeTime ?? "0 Months"}</Text>
                         </Text>
                     </View>
                     <View style={styles.remainingDebtAndInterestContainer}>
@@ -46,14 +46,14 @@ const DebtStatusSection:React.FC<IDebtStatusSection> = ({
                             <View style={styles.remainingDebtAndInterestItem}>
                                 <Text  numberOfLines={1} style={styles.remainingDebtText}>Total interest to be paid</Text>
                                 <Text numberOfLines={1} style={styles.remainingDebtText}>(Avalanche Method)</Text>
-                                <Text style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.avalanche.totalInterestPaid ?? 0)}</Text>
+                                <Text testID='avalanche-interest-amount' style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.avalanche.totalInterestPaid ?? 0)}</Text>
                             </View>
                         </LoaderOrContent>
                         <LoaderOrContent loading={ loading } skeletonStyle={styles.remainingDebtAndInterestItem} >
                             <View style={styles.remainingDebtAndInterestItem}>
                                 <Text numberOfLines={1} style={styles.remainingDebtText}>Total interest to be paid</Text>
                                 <Text numberOfLines={1} style={styles.remainingDebtText}>(Snowball Method)</Text>
-                                <Text numberOfLines={1} style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.snowball.totalInterestPaid ?? 0)}</Text>
+                                <Text testID='snowball-interest-amount' numberOfLines={1} style={styles.remainingAmountText}>{formatCurrency(debtStatus?.summary.methods.snowball.totalInterestPaid ?? 0)}</Text>
                             </View>
                         </LoaderOrContent>
                     </View>

@@ -16,7 +16,6 @@ interface IBudgetSection {
 const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
   const currentMonth = new Date().toLocaleString('default', {month: 'long'});
   const [selectedMonth, setSelectedMonth] = useState<string>(currentMonth);
-
   const {Colors} = useTheme();
   const {styles} = useDashboardStyle();
   const { budgetSummary, getBudgetSummary, isBudgetSummaryLoading} = useGetBudgetSummary(selectedMonth);
@@ -42,6 +41,7 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
     <View style={styles.budgetSectionHeadingAndDropdownContainer}>
       <Text style={styles.sectionHeadingText}>Budget</Text>
       <Dropdown
+        testID=''
         data={months}
         isSpecialDropdown
         value={selectedMonth}
@@ -86,7 +86,7 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
   return (
     <View style={styles.budgetSectionContainer}>
       {loading && isBudgetSummaryLoading ? (
-        <BudgetSectionSkeleton />
+        <BudgetSectionSkeleton testID='mockSkeleton' />
       ) : (
         <>
           {renderHeadingWithDropdown()}

@@ -4,11 +4,15 @@ import { CustomizableSkeleton } from '../../common'
 import { scale } from '../../../theme/scale'
 import useDashboardStyle from './useDashboardStyle'
 
-const BudgetSectionSkeleton = () => {
+interface Props {
+    testID?:string
+}
+const BudgetSectionSkeleton:React.FC<Props> = (props) => {
     const { styles } = useDashboardStyle()
     return (
         <>
             <CustomizableSkeleton
+                testID={props.testID}
                 card={1} 
                 cardWidth={120} 
                 cardHeight={35} 

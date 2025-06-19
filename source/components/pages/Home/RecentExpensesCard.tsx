@@ -3,15 +3,23 @@ import React from 'react';
 import useDashboardStyle from './useDashboardStyle';
 import {Wrench} from '../../../../assets/icons';
 import {useTheme} from '../../../hooks';
-import {RecentExpense} from '../../../hooks/index.type';
+import {RecentExpense, RecentExpensesResponse} from '../../../hooks/index.type';
 
-interface IRecentExpensesCard extends RecentExpense {}
+interface IRecentExpensesCard {
+  data:RecentExpense,
+  key?:number,
+  testID?:string
+}
 
-const RecentExpensesCard = ({data}: {data: IRecentExpensesCard}) => {
+const RecentExpensesCard:React.FC<IRecentExpensesCard> = ({
+  data,
+  key,
+  testID
+}) => {
   const {styles} = useDashboardStyle();
   const {Colors} = useTheme();
   return (
-    <View style={styles.recentExpensesItemContainer}>
+    <View testID={testID} style={styles.recentExpensesItemContainer}>
       <View style={styles.wrenchContainer}>
         <View style={styles.wrenchIconContainer}>
           <Wrench color={Colors.primaryColor} />

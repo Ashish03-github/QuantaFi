@@ -33,6 +33,7 @@ export {default as useSignInWithGoogle} from './useSignInWithGoogle';
 export {default as useGetNotifications} from './useGetNotifications';
 export {default as useGetBudgetSummary} from './useGetBudgetSummary';
 export {default as useGetExpensesChart} from './useGetExpensesChart';
+export {default as useGetRecentExpenses} from './useGetRecentExpenses';
 export {default as useUpdateDeviceToken} from './useUpdateDeviceToken';
 export {default as useGetExpenseHistory} from './useGetExpenseHistory';
 export {default as useBudgetSummaryTable} from './useBudgetSummaryTable';

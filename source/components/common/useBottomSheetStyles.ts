@@ -23,6 +23,7 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       paddingHorizontal: scale(16),
+      paddingVertical:verticalScale(10)
     },
     heading: {
       ...Fonts.font600,

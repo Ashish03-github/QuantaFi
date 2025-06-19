@@ -1,6 +1,14 @@
 import { isErrorWithCode } from '@react-native-google-signin/google-signin';
 import 'react-native-reanimated/mock';
 
+
+jest.mock('react-native-linear-gradient', () => {
+  const React = require('react');
+  return (props) => {
+    return <>{props.children}</>;
+  };
+});
+
 jest.mock('react-native-device-info', () => ({
   getUniqueId: jest.fn().mockReturnValue('mock-unique-id'),
   getVersion: jest.fn().mockReturnValue('1.0.0'),

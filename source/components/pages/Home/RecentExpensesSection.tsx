@@ -2,7 +2,6 @@ import { View, Text, FlatList } from 'react-native'
 import React, { Fragment } from 'react'
 import useDashboardStyle from './useDashboardStyle'
 import { moderateScale, scale, verticalScale } from '../../../theme/scale'
-import { Wrench } from '../../../../assets/icons'
 import { useTheme } from '../../../hooks'
 import RecentExpensesCard from './RecentExpensesCard'
 import useGetRecentExpenses from '../../../hooks/useGetRecentExpenses'
@@ -10,8 +9,7 @@ import { CustomizableSkeleton } from '../../common'
 import { useNavigation } from '@react-navigation/native'
 import { DrawerNavigation } from '../../../navigation'
 import { RecentExpense } from '../../../hooks/index.type'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../theme/layout'
-import BillScreenSkeleton from '../../common/CustomizableSkeleton'
+import { SCREEN_WIDTH } from '../../../theme/layout'
 
 
 interface IRecentExpensesSection {
@@ -22,25 +20,38 @@ interface IRecentExpensesSection {
 const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
     loading
 }) => {
-    const { Colors } = useTheme()
     const { styles } = useDashboardStyle()
     const navigation = useNavigation<DrawerNavigation>()
     const { recentExpenses } = useGetRecentExpenses()
 
     const recentExpensesList = (recentExpenses:RecentExpense[]) =>(
         <View style={{marginTop:scale(10)}}>
-            { recentExpenses?.map((item,index)=><RecentExpensesCard key={index} data={item} />  )}
+            { 
+                recentExpenses?.map((item,index)=>(
+                    <RecentExpensesCard 
+                        key={index} 
+                        data={item} 
+                        testID={`recent-expeses-${index}`} 
+                    />  
+                ))
+            }
         </View>
     )
 
     const renderNoDataAvailable = () =>(
-        <View style={styles.noRecentExpensesContainer}>
-          <Text numberOfLines={1} style={styles.noRecentExpenseText}> No recent expenses found.</Text>
+        <View testID='no-data' style={styles.noRecentExpensesContainer}>
+            <Text 
+                testID='no-expeses-txt'
+                numberOfLines={1} 
+                style={styles.noRecentExpenseText}> 
+                No recent expenses found.
+            </Text>
         </View>
     )
 
     const renderSkeletonLoader = () =>(
         <CustomizableSkeleton 
+            testID='skeleton-loader'
             card={1} 
             style={{ marginHorizontal:moderateScale(16),marginTop:verticalScale(20) }} 
             cardWidth={SCREEN_WIDTH} 
@@ -52,14 +63,20 @@ const RecentExpensesSection:React.FC<IRecentExpensesSection> = ({
        <Fragment>
             { loading && renderSkeletonLoader()}
 
-            <View style={styles.recentExpensesSectionContainer}>
+            <View testID='recent-expense-section' style={styles.recentExpensesSectionContainer}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                    <Text style={styles.sectionHeadingText}>Recent Expenses</Text>
+                    <Text 
+                        testID='section-heading' 
+                        style={styles.sectionHeadingText}>
+                            Recent Expenses
+                    </Text>
+
                     <Text
-                    onPress={() => navigation.navigate('Expenses')}
-                    style={styles.sectionHeadingUnderlineText}
+                        testID='view-details-btn'
+                        onPress={() => navigation.navigate('Expenses')}
+                        style={styles.sectionHeadingUnderlineText}
                     >
-                    View Details
+                        View Details
                     </Text>
                 </View>
 
