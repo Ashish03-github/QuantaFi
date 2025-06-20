@@ -1,4 +1,3 @@
-// ../../__mocks__/mockStore.ts
 import { configureStore } from '@reduxjs/toolkit';
 import reducers from '../../source/redux/reducers';
 
@@ -10,7 +9,7 @@ export const createMockStore = (preloadedState = {}) =>
         serializableCheck: false,
         immutableCheck: false,
       }),
-    preloadedState, // 👈 Pass initial state
+    preloadedState,
   });
   
 export type MockRootState = ReturnType<ReturnType<typeof createMockStore>['getState']>;

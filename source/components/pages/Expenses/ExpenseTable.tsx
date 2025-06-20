@@ -5,13 +5,11 @@ import {useBudgetStyles} from '../BudgetTracking';
 import {
   CustomizableSkeleton,
   Dropdown,
-  DropdownSkeleton,
-  SimpleButton,
   Table,
 } from '../../common';
 import {moderateScale, scale} from '../../../theme/scale';
 
-interface BudgetTableProps {
+export interface BudgetTableProps {
   expenseCategories: string[];
   getSummaryTableLoading?: boolean;
   summaryTableDataFormatted: (string | number)[][];
@@ -51,7 +49,7 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
   //console.log("Formatted categories =>",formattedCategories)
 
   return (
-    <View>
+    <View testID='expense-table'>
       {formattedCategories.length > 0 ? (
         <Fragment>
           <View
@@ -60,11 +58,12 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
               Layout.scrollSpaceBetween,
               Layout.alignItemsCenter,
             ]}>
-            <Text style={styles.heading}>Expense history</Text>
+            <Text testID='section-heading' style={styles.heading}>Expense history</Text>
             {getSummaryTableLoading ? (
               <>
-                <CustomizableSkeleton card={1} cardWidth={60} cardHeight={25} />
+                <CustomizableSkeleton testID='customizable-skeleton-1' card={1} cardWidth={60} cardHeight={25} />
                 <CustomizableSkeleton
+                  testID='customizable-skeleton-2'
                   card={1}
                   cardWidth={120}
                   cardHeight={25}
@@ -73,6 +72,7 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
             ) : (
               <>
                 <Dropdown
+                  testID='category-dropdown'
                   data={formattedCategories}
                   value={selectedCategory}
                   placeholder={selectedCategory}
@@ -89,6 +89,7 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
                 />
 
                 <Dropdown
+                  testID='month-dropdown'
                   data={activeCategories}
                   dropdownPosition="top"
                   value={selectedRange}
@@ -108,6 +109,7 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
           </View>
 
           <Table
+            testID='expense-history-table'
             loading={getSummaryTableLoading}
             tableHead={['Date', 'Category', 'Amount']}
             tableBody={summaryTableDataFormatted}

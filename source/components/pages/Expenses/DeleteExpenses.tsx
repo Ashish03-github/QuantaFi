@@ -23,24 +23,20 @@ const DeleteExpenses = ({
   const {styles} = useProfileStyle();
 
   return (
-    <View>
-      <Text style={styles.deleteWaringText}>{text}</Text>
+    <View testID='delete-expense'>
+      <Text testID='expense-name' style={styles.deleteWaringText}>{text}</Text>
       <View style={styles.saveProfileDetailsButtonsContainer}>
         <Button
+          testID='delete-btn'
           label="Delete Expense"
           withGradient={false}
           onPress={onPress}
           textStyle={{color: Colors.backgroundColor}}
-          style={{
-            width: scale(177),
-            borderRadius: 100,
-            paddingVertical: scale(10),
-            paddingHorizontal: scale(10),
-            backgroundColor: Colors.lightRed,
-          }}
+          style={styles.deleteButton}
         />
 
         <TouchableOpacity
+          testID='cancel-btn'
           style={{alignSelf: 'center'}}
           onPress={() => {
             // setState(initialState);

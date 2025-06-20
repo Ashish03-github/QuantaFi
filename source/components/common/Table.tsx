@@ -5,6 +5,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import TableSkeleton from './TableSkeleton';
 
 interface TableProps {
+  testID?:string;
   loading?: boolean;
   noDataText?: string;
   tableHead: string[];
@@ -13,6 +14,7 @@ interface TableProps {
 }
 
 const Table: React.FC<TableProps> = ({
+  testID,
   loading,
   tableBody,
   tableHead,
@@ -26,7 +28,7 @@ const Table: React.FC<TableProps> = ({
   );
 
   return (
-    <View style={[styles.container, containerStyle]}>
+    <View testID={testID} style={[styles.container, containerStyle]}>
       <View style={styles.tableHead}>
         {tableHead.map((head, ind) => (
           <View

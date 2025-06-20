@@ -9,14 +9,17 @@ import Animated, {
   SlideOutLeft,
 } from 'react-native-reanimated';
 
-interface LoaderProps {}
+interface LoaderProps {
+  testID?:string
+}
 
-const Loader: React.FC<LoaderProps> = () => {
+const Loader: React.FC<LoaderProps> = (props) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
 
   return (
     <Animated.View
+      testID={props.testID}
       style={[Layout.fill, Layout.alignItemsCenter]}
       entering={FadeIn.duration(500)}
       exiting={FadeOut.duration(500)}>
