@@ -36,80 +36,41 @@ exports[`Button Component renders with icon when icon is string 1`] = `
   }
   testID="icon-btn"
 >
-  <BVLinearGradient
-    angle={90}
-    colors={
-      [
-        4278203716,
-        4278212721,
-      ]
-    }
-    endPoint={
-      {
-        "x": 0.5,
-        "y": 1,
-      }
-    }
-    locations={null}
-    startPoint={
-      {
-        "x": 0.5,
-        "y": 0,
-      }
-    }
+  <Text
     style={
       [
         {
-          "alignItems": "center",
-          "borderRadius": 38.46153846153846,
-          "flexDirection": "row",
-          "height": 98.07692307692308,
-          "justifyContent": "center",
-          "paddingHorizontal": 0,
-          "paddingVertical": 0,
-          "width": 136.53846153846155,
+          "color": "#FFFFFF",
+          "fontFamily": "Poppins-Medium",
+          "fontSize": 28,
         },
         undefined,
       ]
     }
-    useAngle={true}
   >
-    <Text
-      style={
-        [
-          {
-            "color": "#FFFFFF",
-            "fontFamily": "Poppins-Medium",
-            "fontSize": 28,
-          },
-          undefined,
-        ]
-      }
-    >
-      Icon Btn
-    </Text>
-    <Text
-      allowFontScaling={false}
-      selectable={false}
-      style={
-        [
-          {
-            "color": "#FFFFFF",
-            "fontSize": 25,
-          },
-          undefined,
-          {
-            "fontFamily": "anticon",
-            "fontStyle": "normal",
-            "fontWeight": "normal",
-          },
-          {},
-        ]
-      }
-    >
-      
-    </Text>
-  </BVLinearGradient>
+    Icon Btn
+  </Text>
+  <Text
+    allowFontScaling={false}
+    selectable={false}
+    style={
+      [
+        {
+          "color": "#FFFFFF",
+          "fontSize": 25,
+        },
+        undefined,
+        {
+          "fontFamily": "anticon",
+          "fontStyle": "normal",
+          "fontWeight": "normal",
+        },
+        {},
+      ]
+    }
+  >
+    
+  </Text>
 </View>
 `;
 

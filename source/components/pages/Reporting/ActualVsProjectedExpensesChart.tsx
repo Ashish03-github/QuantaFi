@@ -8,11 +8,13 @@ import { SCREEN_WIDTH } from '../../../theme/layout';
 import { moderateScale, scale } from '../../../theme/scale';
 
 interface ChartProps {
+  testID?:string;
   xAxisData: string[];
   actualVsProjectedExpenseChartData?: CategoryExpenseResponse;
 }
 
 const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
+  testID,
   xAxisData,
   actualVsProjectedExpenseChartData,
 }) => {
@@ -54,7 +56,7 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
     actualVsProjectedExpenseChartData?.data.length > 0;
 
   return (
-    <View style={styles.barCharContainer}>
+    <View testID={testID} style={styles.barCharContainer}>
       <BarChart
         data={hasValidChartData ? actualVsProjectedExpenseChartData?.data : dummyData}
         barWidth={moderateScale(21)}

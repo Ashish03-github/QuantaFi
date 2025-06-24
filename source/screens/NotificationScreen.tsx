@@ -30,9 +30,10 @@ const NotificationScreen = () => {
   const renderNotificationGroup = useCallback(({ item }:{item:NotificationGroup}) => (
     <TouchableOpacity style={{ marginTop: scale(10) }}>
       <Text style={styles.cardDateText}>{item.date}</Text>
-      {item.notifications.map((notification) => (
+      {item.notifications.map((notification, index) => (
         <NotificationCard 
-          data={notification} 
+          data={notification}
+          index={`notification-card-${index}`} 
           key={notification._id} 
           selectedNotification={selectedNotification} 
           setSelectedNotification={setSelectedNotification} 

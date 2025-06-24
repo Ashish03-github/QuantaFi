@@ -149,7 +149,8 @@ const GoalDetails = () => {
                             <Text numberOfLines={2} style={styles.goalNameText}>{goal?.name ?? "Not Available"}</Text>
                         </View>
                         <View style={styles.editButtonContainer}>
-                            <TouchableOpacity 
+                            <TouchableOpacity
+                                testID='edit-goal-amount'
                                 activeOpacity={btnOpacity} 
                                 style={styles.goalsDetailsEditButton}
                                 onPress={()=>{

@@ -44,15 +44,16 @@ const ActualVsProjectedExpenses = () => {
   return (
     <View>
       {actualVsProjectedExpenseChartLoading ? (
-        <ActualVsProjectedExpensesChartSkeleton />
+        <ActualVsProjectedExpensesChartSkeleton testID='skeleton-loader' />
       ) : (
         <>
-          <View>
-            <Text style={styles.actualVsProjectedChartHeadingText}>
+          <View testID='actual-vs-project-chart-section'>
+            <Text testID='section-heading' style={styles.actualVsProjectedChartHeadingText}>
               Actual vs projected expenses
             </Text>
             <View style={styles.dropdownAndIndicatorContainer}>
               <Dropdown
+                testID='category-dropdwon'
                 data={categories}
                 dropdownPosition="top"
                 value={currentCategory}
@@ -71,7 +72,7 @@ const ActualVsProjectedExpenses = () => {
                 renderRightIcon={() => <DropdownIcon />}
               />
               <View>
-                <View style={styles.legendContainer}>
+                <View testID='actual-legent' style={styles.legendContainer}>
                   <View
                     style={[
                       styles.legend,
@@ -80,7 +81,7 @@ const ActualVsProjectedExpenses = () => {
                   />
                   <Text style={styles.graphIndicatorText}>Actual</Text>
                 </View>
-                <View style={styles.legendContainer}>
+                <View testID='projected-legent' style={styles.legendContainer}>
                   <View
                     style={[
                       styles.legend,
@@ -94,6 +95,7 @@ const ActualVsProjectedExpenses = () => {
           </View>
 
           <ActualVsProjectedExpensesChart
+            testID='actual-vs-projected-chart-graph'
             xAxisData={xAxisData}
             actualVsProjectedExpenseChartData={ actualVsProjectedExpenseChartData }
           />

@@ -15,6 +15,8 @@ import { DrawerNavigation } from '../../../navigation'
 import { current } from '@reduxjs/toolkit'
 
 interface IActiveGoalCardProps {
+    testID?:string;
+    index?:number;
     item: IActiveGoals['values'];
     isDeletable?: boolean;
     state:IActiveGoals,
@@ -25,7 +27,9 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     item,
     isDeletable,
     state,
-    setState
+    setState,
+    testID,
+    index
 }) => {
 
     const navigation =  useNavigation<DrawerNavigation>()
@@ -85,9 +89,10 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
     
     return (
         <View style={styles.activeGoalsCardContainer}>
-            <TouchableOpacity activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalCardContainer}>
+            <TouchableOpacity testID={testID} activeOpacity={btnOpacity} onPress={onCardPress} style={styles.goalCardContainer}>
                 <View style={styles.circularGraphContainer}>
                     <CircularProgress
+                        testID={`goal-progress-indicator-${index}`}
                         size={50}
                         strokeWidth={scale(8)}
                         progress={progressValue}
@@ -98,7 +103,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                 </View>
                 <View style={styles.goalsDetailsContainer}>
                     <View style={styles.goalsMessageContainer}>
-                        <Text numberOfLines={1} style={styles.goalsMessageText}>{item?.name || "Name not found"}</Text>
+                        <Text testID={`goal-name-${index}`} numberOfLines={1} style={styles.goalsMessageText}>{item?.name || "Name not found"}</Text>
                     </View>
 
                     <View style={styles.priceEditAndDeleteContainer}>
@@ -110,6 +115,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                         </View>
                         <View style={styles.editAndDeleteContainer}>
                             <TouchableOpacity 
+                                testID='edit-goal-btn'
                                 onPress={onEditGoalPress} 
                                 activeOpacity={btnOpacity} 
                                 style={styles.editButton}
@@ -117,6 +123,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                                 <Edit width={16} height={16} />
                             </TouchableOpacity>
                             <TouchableOpacity
+                                testID='delete-goal-btn'
                                 onPress={onDeleteGoalPress}
                                 activeOpacity={btnOpacity} 
                                 style={styles.deleteButton}

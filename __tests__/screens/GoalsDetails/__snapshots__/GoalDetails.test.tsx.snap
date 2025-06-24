@@ -1,0 +1,982 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`GoalDetails Component matches snapshot 1`] = `
+<RCTSafeAreaView
+  style={
+    [
+      {
+        "backgroundColor": "#002C38",
+        "flex": 1,
+        "paddingTop": 0,
+        "position": "relative",
+      },
+      {
+        "paddingBottom": 7.902843601895735,
+      },
+    ]
+  }
+>
+  <Image
+    source={
+      {
+        "testUri": "../../../assets/images/contentbg.jpg",
+      }
+    }
+    style={
+      [
+        {
+          "height": 667,
+          "width": 750,
+        },
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+          "paddingBottom": 20,
+          "paddingHorizontal": 20,
+          "paddingTop": 30,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "opacity": 1,
+          }
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={25}
+          bbWidth={25}
+          fill="none"
+          focusable={false}
+          height={25}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 25,
+                "width": 25,
+              },
+            ]
+          }
+          testID="menu-icon"
+          vbHeight={24}
+          vbWidth={24}
+          width={25}
+        >
+          <RNSVGGroup
+            fill={null}
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGPath
+              d="M4 5H14M4 12H20M4 19H20"
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                  "strokeLinecap",
+                  "strokeLinejoin",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4294967295,
+                  "type": 0,
+                }
+              }
+              strokeLinecap={1}
+              strokeLinejoin={1}
+              strokeWidth="1.5"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": 1000,
+            "justifyContent": "center",
+            "marginLeft": 10,
+          }
+        }
+        testID="back-button"
+      >
+        <Text
+          allowFontScaling={false}
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#002C38",
+                "fontSize": 25,
+              },
+              undefined,
+              {
+                "fontFamily": "Material Design Icons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          󰅁
+        </Text>
+      </View>
+      <Text
+        style={
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Poppins-SemiBold",
+            "fontSize": 30,
+            "marginLeft": 10,
+          }
+        }
+        testID="header"
+      >
+        Goal Details
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "opacity": 1,
+          }
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={25}
+          bbWidth={25}
+          fill="none"
+          focusable={false}
+          height={25}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 25,
+                "width": 25,
+              },
+            ]
+          }
+          testID="bell-icon"
+          vbHeight={24}
+          vbWidth={24}
+          width={25}
+        >
+          <RNSVGGroup
+            fill={null}
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGPath
+              d="M18.7501 9.71V9.005C18.7501 5.136 15.7261 2 12.0001 2C8.27406 2 5.25006 5.136 5.25006 9.005V9.71C5.25127 10.5516 5.01111 11.3758 4.55806 12.085L3.45006 13.81C2.43906 15.385 3.21106 17.526 4.97006 18.024C9.56635 19.3257 14.4338 19.3257 19.0301 18.024C20.7891 17.526 21.5611 15.385 20.5501 13.811L19.4421 12.086C18.9887 11.3769 18.7482 10.5527 18.7491 9.711L18.7501 9.71Z"
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4294967295,
+                  "type": 0,
+                }
+              }
+              strokeWidth="1.5"
+            />
+            <RNSVGPath
+              d="M7.5 19C8.155 20.748 9.922 22 12 22C14.078 22 15.845 20.748 16.5 19"
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                  "strokeLinecap",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4294967295,
+                  "type": 0,
+                }
+              }
+              strokeLinecap={1}
+              strokeWidth="1.5"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+    </View>
+  </View>
+  <RCTScrollView
+    automaticallyAdjustContentInsets={false}
+    contentContainerStyle={
+      {
+        "flexGrow": 1,
+        "paddingBottom": 47.41706161137441,
+      }
+    }
+    contentInset={
+      {
+        "bottom": 0,
+      }
+    }
+    enableAutomaticScroll={true}
+    enableOnAndroid={true}
+    enableResetScrollToCoords={true}
+    extraHeight={75}
+    extraScrollHeight={100}
+    getScrollResponder={[Function]}
+    handleOnScroll={[Function]}
+    keyboardDismissMode="interactive"
+    keyboardOpeningTime={250}
+    keyboardShouldPersistTaps="handled"
+    keyboardSpace={0}
+    nestedScrollEnabled={false}
+    onScroll={[Function]}
+    resetKeyboardSpace={[Function]}
+    scrollEventThrottle={1}
+    scrollForExtraHeightOnAndroid={[Function]}
+    scrollIntoView={[Function]}
+    scrollToEnd={[Function]}
+    scrollToFocusedInput={[Function]}
+    scrollToPosition={[Function]}
+    showsVerticalScrollIndicator={false}
+    style={
+      {
+        "flex": 1,
+        "paddingBottom": 20,
+        "paddingHorizontal": 20,
+      }
+    }
+    testID="render-content"
+    update={[Function]}
+    viewIsInsideTabBar={false}
+  >
+    <View>
+      <View
+        style={
+          {
+            "flex": 1,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "flexDirection": "row",
+              "width": "100%",
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "flex": 0.7,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              numberOfLines={2}
+              style={
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": "Poppins-SemiBold",
+                  "fontSize": 40,
+                }
+              }
+            >
+              Test Goal
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "flex-end",
+                "flex": 0.3,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#88E1FA",
+                  "borderRadius": 76.92307692307692,
+                  "flexDirection": "column",
+                  "height": 69.23076923076923,
+                  "justifyContent": "center",
+                  "opacity": 1,
+                  "width": 115.38461538461539,
+                }
+              }
+              testID="edit-goal-amount"
+            >
+              <Text
+                allowFontScaling={false}
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": undefined,
+                      "fontSize": 18,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "anticon",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+          </View>
+        </View>
+        <Text
+          style={
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 26,
+              "marginTop": 28.846153846153847,
+            }
+          }
+        >
+          Remaining amount to be saved by 
+          December 2025
+        </Text>
+        <Text
+          style={
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Poppins-Light",
+              "fontSize": 80,
+            }
+          }
+        >
+          $7,000
+        </Text>
+      </View>
+    </View>
+  </RCTScrollView>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    entering={BaseAnimationMock {}}
+    exiting={BaseAnimationMock {}}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "backgroundColor": "rgba(0,44,56,0.6)",
+        "bottom": 0,
+        "left": 0,
+        "position": "absolute",
+        "right": 0,
+        "top": 0,
+        "zIndex": 200,
+      }
+    }
+    testID="closable-backdrop"
+  />
+  <View
+    entering={BaseAnimationMock {}}
+    exiting={BaseAnimationMock {}}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "backgroundColor": "#000000",
+          "borderTopLeftRadius": 20,
+          "borderTopRightRadius": 20,
+          "bottom": -22,
+          "height": 553.1990521327015,
+          "paddingHorizontal": 20,
+          "paddingVertical": 10,
+          "position": "absolute",
+          "width": "100%",
+          "zIndex": 1001,
+        },
+        {
+          "transform": [
+            {
+              "translateY": 0,
+            },
+          ],
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        {
+          "backgroundColor": "#DCDCDC",
+          "borderRadius": 20,
+          "height": 5,
+          "marginBottom": 20,
+          "width": 40,
+        }
+      }
+    />
+    <Text
+      style={
+        {
+          "color": "#FFFFFF",
+          "fontFamily": "Poppins-SemiBold",
+          "fontSize": 28,
+          "marginBottom": 10,
+        }
+      }
+      testID="sheet-title"
+    >
+      Verfiy your email
+    </Text>
+    <View>
+      <View
+        style={
+          [
+            {
+              "marginBottom": 10,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "rgba(108,108,108,.8)",
+                "borderRadius": 20,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingBottom": 12,
+                "paddingHorizontal": 20,
+                "paddingTop": 10,
+                "width": 690,
+              },
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "width": "90%",
+              }
+            }
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "Poppins-SemiBold",
+                    "fontSize": 26,
+                    "marginBottom": 8,
+                  },
+                  {
+                    "color": "#88E1FA",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Secure Code
+            </Text>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <TextInput
+                allowFontScaling={false}
+                autoCapitalize="none"
+                containerStyle={
+                  {
+                    "marginBottom": 10,
+                  }
+                }
+                editable={true}
+                error=""
+                icon={
+                  <LockIcon
+                    color="#88E1FA"
+                  />
+                }
+                label="Secure Code"
+                onChangeText={[Function]}
+                placeholder="Enter secure code"
+                placeholderTextColor="#DCDCDC"
+                style={
+                  [
+                    {
+                      "fontFamily": "Poppins-Medium",
+                      "fontSize": 30,
+                      "marginTop": 0,
+                      "paddingLeft": -10,
+                      "width": "100%",
+                    },
+                    undefined,
+                    {
+                      "color": "#FFFFFF",
+                    },
+                  ]
+                }
+                value=""
+              />
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "flexDirection": "row",
+                },
+                {
+                  "alignItems": "center",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              align="xMidYMid"
+              bbHeight={30}
+              bbWidth={30}
+              fill="none"
+              focusable={false}
+              height={30}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 30,
+                    "width": 30,
+                  },
+                ]
+              }
+              vbHeight={30}
+              vbWidth={30}
+              width={30}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="M18.1138 19.375H18.125M11.875 19.375H11.8862M5.335 23.5563C5.61625 25.6438 7.345 27.28 9.45 27.3763C11.22 27.4575 13.0187 27.5 15 27.5C16.9813 27.5 18.78 27.4575 20.55 27.375C22.655 27.28 24.3838 25.6438 24.665 23.5563C24.8488 22.1938 25 20.7975 25 19.375C25 17.9525 24.8488 16.5563 24.665 15.1938C24.3838 13.1063 22.655 11.47 20.55 11.3738C18.7012 11.2893 16.8507 11.248 15 11.25C13.0187 11.25 11.22 11.2925 9.45 11.375C7.345 11.47 5.61625 13.1063 5.335 15.1938C5.15 16.5563 5 17.9525 5 19.375C5 20.7975 5.15125 22.1938 5.335 23.5563Z"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4287160826,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                />
+                <RNSVGPath
+                  d="M9.375 11.25V8.125C9.375 6.63316 9.96763 5.20242 11.0225 4.14752C12.0774 3.09263 13.5082 2.5 15 2.5C16.4918 2.5 17.9226 3.09263 18.9775 4.14752C20.0324 5.20242 20.625 6.63316 20.625 8.125V11.25"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4287160826,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+        </View>
+      </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignSelf": "flex-end",
+            "marginBottom": 10,
+            "opacity": 1,
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Medium",
+                "fontSize": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          Resend secure code
+        </Text>
+      </View>
+      <Text
+        style={
+          {
+            "color": "#DCDCDC",
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 22,
+            "textAlign": "center",
+          }
+        }
+      >
+        Secure code has been sent to your email.
+Please enter code above.
+      </Text>
+      <View
+        style={
+          [
+            {
+              "alignSelf": "center",
+            },
+            {
+              "marginTop": 20,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "opacity": 1,
+            }
+          }
+        >
+          <Text
+            allowFontScaling={false}
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#FFFFFF",
+                  "fontSize": 25,
+                },
+                undefined,
+                {
+                  "fontFamily": "anticon",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+      </View>
+    </View>
+  </View>
+</RCTSafeAreaView>
+`;

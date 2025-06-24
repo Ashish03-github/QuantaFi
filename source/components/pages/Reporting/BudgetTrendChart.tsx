@@ -57,6 +57,7 @@ const BudgetTrendChart: React.FC = () => {
     () => [
       {
         label: 'Monthly',
+        tesID:"button-Monthly",
         withGradient: false,
         style: [
           styles.button,
@@ -75,6 +76,7 @@ const BudgetTrendChart: React.FC = () => {
       },
       {
         label: 'Yearly',
+        testID:"button-Yearly",
         withGradient: false,
         style: [
           styles.button,
@@ -104,7 +106,7 @@ const BudgetTrendChart: React.FC = () => {
         </Text>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           {isExpenseChartLoading ? (
-            <DropdownSkeleton />
+            <DropdownSkeleton testID='dropdown-skeleton' />
           ) : (
             buttons.map(button => <Button key={button.label} {...button} />)
           )}
@@ -112,7 +114,7 @@ const BudgetTrendChart: React.FC = () => {
       </View>
 
       {isExpenseChartLoading ? (
-        <BudgetChartSkeleton />
+        <BudgetChartSkeleton testID='budget-chart-skeleton' />
       ) : (
         chartDatasets.length > 0 && (
           <Chart

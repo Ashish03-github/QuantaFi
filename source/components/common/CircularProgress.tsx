@@ -6,6 +6,7 @@ import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
 import { useTheme } from '../../hooks';
 
 type CircularProgressProps = {
+  testID?:string;
   size: number;
   strokeWidth: number;
   progress: number;
@@ -17,6 +18,7 @@ type CircularProgressProps = {
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 const CircularProgress: React.FC<CircularProgressProps> = ({
+  testID,
   size,
   strokeWidth,
   progress,
@@ -49,7 +51,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({
   });
 
   return (
-    <View style={{ width: size, height: size }}>
+    <View testID={testID} style={{ width: size, height: size }}>
       <Svg width={size} height={size}>
         <Circle
           stroke={bgColor}

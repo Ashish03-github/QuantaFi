@@ -87,7 +87,7 @@ const SummaryReport = () => {
 
   const renderListItem = useCallback(
     ({index, item}: SummaryTableItem) => (
-      <View style={styles.summaryItemContainer} key={item.month + index}>
+      <View testID="summary-table-row" style={styles.summaryItemContainer} key={item.month + index}>
         <View style={styles.sumaryTableItem}>
           <Text style={styles.summaryItemText}>{item.month}</Text>
         </View>
@@ -110,10 +110,11 @@ const SummaryReport = () => {
             {!isSumaryLoading ? (
               <View>
                 <View style={styles.reportSummaryContainer}>
-                  <Text style={styles.actualVsProjectedChartHeadingText}>
+                  <Text testID="summary-heading" style={styles.actualVsProjectedChartHeadingText}>
                     Summary table
                   </Text>
                   <Dropdown
+                    testID="summary-dropdown"
                     data={activeCategories}
                     dropdownPosition="top"
                     value={currentDuration}

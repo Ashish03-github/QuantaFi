@@ -59,18 +59,18 @@ const GoalsDetailsChart:React.FC<IGoalsDetailsChart> = ({
             (
                 <View style={{marginTop:scale(15),height:scale(251)}}>
                     <View style={styles.goalTextAmountContainer}>
-                        <Text style={styles.goalAmountText}>GOAL AMOUNT</Text>
-                        <Text style={styles.goalAmount}>{formatCurrency(goal.targetAmount ?? "0")}</Text>
+                        <Text testID='goal-amount-label' style={styles.goalAmountText}>GOAL AMOUNT</Text>
+                        <Text testID="goal-amount-value" style={styles.goalAmount}>{formatCurrency(goal.targetAmount ?? "0")}</Text>
                     </View>
 
                     <View style={styles.graphContainer}>
                         <View style={styles.savedAmountGraphContainer}>
                             <View style={styles.savedTextAndAmountContainer}>
-                                <Text style={styles.savedText}>SAVED</Text>
-                                <Text style={styles.savedAmountText}> {formatCurrency(goal.currentAmount ?? "0")}</Text>
+                                <Text testID="saved-label" style={styles.savedText}>SAVED</Text>
+                                <Text testID="saved-amount" style={styles.savedAmountText}> {formatCurrency(goal.currentAmount ?? "0")}</Text>
                             </View>
 
-                            <View style={styles.savedAmountLiningContainer}>                               
+                            <View testID="graph-line-container" style={styles.savedAmountLiningContainer}>                               
                                 <GraphLine count={25} height={hightBasedOnProgress()} />
                             </View>
                         </View>

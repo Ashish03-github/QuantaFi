@@ -9,7 +9,7 @@ import useGoalsStore from '../../../zustang/store/goalStore'
 import { CustomizableSkeleton } from '../../common'
 import { IActiveGoals } from '../../../hooks/index.type'
 
-interface IActiveGoalSection {
+export interface IActiveGoalSection {
   isLoading?: boolean,
   refresh?: boolean,
   state: IActiveGoals,
@@ -31,7 +31,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
   }, [refresh, isLoading])
 
   const renderNoActiveGoals = () => (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+    <View testID='no-goal-section' style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <Text style={styles.noGoalsHistoryText}>No active goals found.</Text>
     </View>
   )
@@ -42,14 +42,22 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
       cardWidth="100%"
       borderRadius={20}
       cardHeight={72}
+      testID='goal-card-skeleton'
       style={{ marginTop: scale(14) }}
     />
   )
 
   const renderActiveGoalsList = () => (
-    <View>
+    <View testID='active-goal-list-section'>
       {activeGoals.map((item, index) => (
-        <GoalsCard key={index} state={state} setState={setState} item={item} />
+        <GoalsCard 
+          item={item}
+          key={index}
+          index={index}
+          state={state}
+          testID={`goal-card-${index}`}
+          setState={setState}
+        />
       ))}
     </View>
   )
@@ -58,14 +66,15 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
   const noGoals = !isActiveGoalsLoading && activeGoals.length === 0
 
   return (
-    <View style={[
+    <View testID='active-goal-section' style={[
       styles.activeGoalsContainer,
       (refreshGoals || noGoals) && { height: scale(400) }
     ]}>
       {/* Heading */}
       <View style={styles.activeAndAddGoalsContainer}>
-        <Text style={styles.activeText}>Active Goals</Text>
+        <Text testID='section-heading' style={styles.activeText}>Active Goals</Text>
         <TouchableOpacity
+          testID='add-goal-btn'
           onPress={() => setCurrentBottomSheet('AddGoal')}
           activeOpacity={btnOpacity}
         >

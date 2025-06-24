@@ -33,9 +33,9 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
   const renderHistoryItems = useMemo(
     () =>
       goalsHistory.map((item, index) => (
-        <View key={index} style={styles.historyItemContainer}>
+        <View testID={`goal-history-table-row-${index}`} key={index} style={styles.historyItemContainer}>
           <View style={{flex: 0.6, justifyContent: 'center'}}>
-            <Text numberOfLines={1} style={styles.itemHistoryMessageText}>
+            <Text testID={`goal-history-message-text-${index}`} numberOfLines={1} style={styles.itemHistoryMessageText}>
               {item.name}
             </Text>
           </View>
@@ -74,10 +74,10 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
     // <Fragment>
     //   {
     //     !noData ? (
-    <View style={[styles.goalHistoryContainer, noData && {height: scale(200)}]}>
+    <View testID='goal-history-section' style={[styles.goalHistoryContainer, noData && {height: scale(200)}]}>
       {/* Header and Filter */}
       <View style={styles.history_dropdownContainer}>
-        <Text style={styles.historyText}>History</Text>
+        <Text testID='section-heading' style={styles.historyText}>History</Text>
         <Dropdown
           dropdownPosition='auto'
           data={filterHistoryDropdown}
@@ -94,18 +94,18 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
       </View>
 
       {/* Labels */}
-      <View style={styles.goal_amountContainer}>
+      <View testID='table-head' style={styles.goal_amountContainer}>
         <Text style={styles.historyText}>Goal</Text>
         <Text style={styles.historyText}>Amount</Text>
       </View>
 
       {/* Content */}
       {noData ? (
-        <View style={styles.noGoalsHistoryContainer}>
+        <View testID='no-data-section' style={styles.noGoalsHistoryContainer}>
           {renderNoHistoryText}
         </View>
       ) : (
-        <View>{renderHistoryItems}</View>
+        <View testID='goals-history-list'>{renderHistoryItems}</View>
       )}
     </View>
     //     ) : null

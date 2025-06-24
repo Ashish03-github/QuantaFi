@@ -1,5 +1,5 @@
 import React, { useMemo, memo, Dispatch, SetStateAction } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Pressable } from 'react-native';
 import useNotificationStyle from './useNotificationStyle';
 import { Notification } from '../../../hooks/index.type';
 import { btnOpacity } from '../../../theme/variables';
@@ -8,7 +8,8 @@ import { DrawerNavigation } from '../../../navigation';
 import { Button } from '../../common';
 import { useTheme } from '../../../hooks';
 
-interface INotificationCardProps {
+export interface INotificationCardProps {
+  index?:string;
   data: Notification;
   selectedNotification: string;
   setSelectedNotification: Dispatch<SetStateAction<string>>;
@@ -16,6 +17,7 @@ interface INotificationCardProps {
 
 const NotificationCard = ({
   data,
+  index,
   selectedNotification,
   setSelectedNotification,
 }: INotificationCardProps) => {
@@ -49,7 +51,7 @@ const NotificationCard = ({
 
   const renderText = () => (
     <View style={styles.notificationTextContainer}>
-      <Text numberOfLines={isSelected ? 4 : 3} style={styles.notificationText}>
+      <Text testID={`notification-text-${index}`} numberOfLines={isSelected ? 4 : 3} style={styles.notificationText}>
         {data.message}
       </Text>
     </View>
@@ -60,6 +62,7 @@ const NotificationCard = ({
       isSelected ? (
         <View style={styles.notificationButtonContainer}>
           <Button
+            testID={`notification-close-btn-${index}`}
             label="close"
             withGradient={false}
             textStyle={{ color: 'black' }}
@@ -67,6 +70,7 @@ const NotificationCard = ({
             onPress={() => setSelectedNotification('')}
           />
           <Button
+            testID={`notification-next-btn-${index}`}
             icon="arrowright"
             iconSize={25}
             iconColor="black"
@@ -79,8 +83,8 @@ const NotificationCard = ({
   }
 
   return (
-    <TouchableOpacity
-      activeOpacity={btnOpacity}
+    <Pressable
+      testID={`notification-card-${index}`}
       style={isSelected ? styles.bigCardContainer : styles.cardContainer}
       onPress={() => setSelectedNotification(data._id)}
     >
@@ -89,8 +93,8 @@ const NotificationCard = ({
         {renderText()}
       </View>
       {renderButtons()}
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 
-export default memo(NotificationCard);
+ export default memo(NotificationCard);
