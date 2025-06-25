@@ -50,9 +50,9 @@ const NotificationPreferenceExpandableCard: React.FC<
           <Text style={styles.notificationPreferenceHeadingText}>
             Email notifications
           </Text>
-          <Text style={styles.notificationPreferenceBodyText}>
+          {/* <Text style={styles.notificationPreferenceBodyText}>
             Ut enim ad minima veniam, quis nostrum {'\n'}exercitationem
-          </Text>
+          </Text> */}
         </View>
         <View style={styles.toogleButtonContainer}>
           <SwitchToggle
@@ -85,9 +85,9 @@ const NotificationPreferenceExpandableCard: React.FC<
           <Text style={styles.notificationPreferenceHeadingText}>
             Push notifications
           </Text>
-          <Text style={styles.notificationPreferenceBodyText}>
+          {/* <Text style={styles.notificationPreferenceBodyText}>
             Ut enim ad minima veniam, quis nostrum {'\n'}exercitationem
-          </Text>
+          </Text> */}
         </View>
         <View style={styles.toogleButtonContainer}>
           <SwitchToggle

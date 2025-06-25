@@ -78,7 +78,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
                     styles.buttonTextSub,
                     {color: props.focused ? Colors.primaryColor : Colors.white},
                   ]}>
-                  Sed ut perspiciatis unde omnis iste natus.
+                  Create or adjust your debt tracking profile here
                 </Text>
               </>
             )}
@@ -104,7 +104,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
                     styles.buttonTextSub,
                     {color: props.focused ? Colors.primaryColor : Colors.white},
                   ]}>
-                  Sed ut perspiciatis unde omnis iste natus.
+                  Enable push or email notifications here
                 </Text>
               </>
             )}

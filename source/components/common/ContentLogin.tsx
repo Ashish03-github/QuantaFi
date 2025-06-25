@@ -30,7 +30,7 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
         navigation.navigate(
           loginReducer.userDetails.newUser ||
             !loginReducer.userDetails.emailVerified
-            ? 'Welcome'
+            ? 'SetupBudget'
             : 'Home',
         );
       }

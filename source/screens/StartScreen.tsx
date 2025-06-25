@@ -14,12 +14,10 @@ const StartScreen = () => {
   return (
     <ContentLogin>
       <View style={[styles.content, Layout.alignItemsStart]}>
-        <Text testID='heading' style={styles.subheading}>{'Manage\nyour finance'}</Text>
-        <Text style={styles.heading}>effortlessly</Text>
+        {/* <Text testID='heading' style={styles.subheading}>{'Manage\nyour finance'}</Text>
+        <Text style={styles.heading}>effortlessly</Text> */}
         <Text style={styles.text}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud.
+          Build your wealth, one budget and debt payment at a time. Your road to financial freedom starts here.
         </Text>
         <Button
           testID='start-button'

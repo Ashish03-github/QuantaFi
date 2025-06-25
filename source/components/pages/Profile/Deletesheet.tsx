@@ -26,7 +26,7 @@ const Deletesheet = ({
   return (
     <View>
       <Text style={styles.deleteWaringText}>
-        You will permanently loose all your data.
+        You will permanently lose all your data.
       </Text>
       <Text style={styles.deleteWaringText}>
         After this, there is no turning back.
