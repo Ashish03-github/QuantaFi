@@ -149,6 +149,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
             ) : (
               <View>
                 <Dropdown
+                  testID="chart-dropdown"
                   data={activeCategories}
                   dropdownPosition="top"
                   value={currentChartData}
@@ -160,10 +161,10 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
                 />
                 {currentChartData === 'custom' ? (
                   <View style={[{marginTop: 10}]}>
-                    <Text style={styles.subHeading}>
+                    <Text testID="start-date" style={styles.subHeading}>
                       Start Date: {filterDates.startDate}
                     </Text>
-                    <Text style={styles.subHeading}>
+                    <Text testID="end-date" style={styles.subHeading}>
                       End Date: {filterDates.endDate}
                     </Text>
                   </View>
@@ -195,6 +196,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
             <BudgetChartSkeleton />
           ) : chartDatasets.length ? (
             <Chart
+              testID="budget-chart"
               datasets={chartDatasets}
               xAxisData={chartData?.xAxisData}
               style={{height: SCREEN_HEIGHT / 4}}

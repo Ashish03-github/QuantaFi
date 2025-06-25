@@ -25,9 +25,10 @@ const DeleteBudget = ({
 
   return (
     <View>
-      <Text style={styles.deleteWaringText}>{text}</Text>
+      <Text testID='budget-name' style={styles.deleteWaringText}>{text}</Text>
       <View style={styles.saveProfileDetailsButtonsContainer}>
         <Button
+          testID='delete-btn'
           label="Delete Budget"
           withGradient={false}
           onPress={onPress}
@@ -42,6 +43,7 @@ const DeleteBudget = ({
         />
 
         <TouchableOpacity
+          testID='cancel-btn'
           style={{alignSelf: 'center'}}
           onPress={() => {
             // setState(initialState);

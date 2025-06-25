@@ -63,6 +63,7 @@ const Table: React.FC<TableProps> = ({
                   ind === body.length - 1 && styles.lastCell,
                 ]}>
                 <Text
+                  testID={`table-body-text-${index}-${ind}`}
                   style={[
                     styles.tableBodyText,
                     ind === body.length - 1 && styles.lastText,

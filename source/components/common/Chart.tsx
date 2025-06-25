@@ -10,6 +10,7 @@ import {useTheme} from '../../hooks';
 import {SCREEN_HEIGHT} from '../../theme/layout';
 
 export interface ChartProps {
+  testID?:string;
   datasets: LineDataset[];
   xAxisData?: ValueFormatter;
   valueFormatterPattern?: string;
@@ -29,6 +30,7 @@ const Chart: React.FC<ChartProps> = props => {
 
   return (
     <LineChart
+      testID={props.testID}
       style={[styles.chart, props.style]}
       data={{
         dataSets: props.datasets,

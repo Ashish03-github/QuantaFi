@@ -66,9 +66,7 @@ describe("DebtStatusSection", () => {
       isDebtStatusLoading: true,
     });
 
-    const { getAllByTestId, getByTestId } = wrapper(
-      <DebtStatusSection loading={true} />
-    );
+    const { getAllByTestId, getByTestId } = wrapper(<DebtStatusSection loading={true} />);
 
     // Main debt section should be present
     expect(getByTestId("debt-section")).toBeTruthy();
