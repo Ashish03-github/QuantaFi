@@ -29,6 +29,7 @@ import {resetLoggedInData} from '../redux/reducers/user';
 import {RootState} from '../redux/store';
 import {getLoggedinUserDetails} from '../redux/reducers/user/index.actions';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { signOut } from '../utils/helper';
 
 export type BottomSheetType = '' | 'delete' | 'logout' | 'edit' | 'calendar';
 export interface IState {
@@ -114,6 +115,7 @@ const MyProfile = () => {
       };
       const {isPasswordChanged} = await updatePassword(payload);
       if (isPasswordChanged) {
+        await signOut()
         dispatch(logoutUser());
         dispatch(resetLoggedInData());
       }
@@ -123,6 +125,7 @@ const MyProfile = () => {
   const handleDeleteAccountPress = async () => {
     const {isDeleted} = await deleteMyAccount();
     if (isDeleted) {
+      await signOut()
       dispatch(logoutUser());
       dispatch(resetLoggedInData());
     }
