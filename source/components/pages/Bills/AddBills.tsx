@@ -45,17 +45,17 @@ type FormField = { value: string; error: string; };
 type AmountField = FormField & { numericValue: string };
 
 type FormData = {
-    name: FormField,
-    amount: AmountField,
-    dueDate: FormField,
-    category: FormField,
-    paymentMethod: FormField,
-    recurrence: FormField,
-    notes: FormField,
-    status: string,
-    daysBefore: FormField,
-    // timeOfDay: FormField,
-    type: FormField,
+  name: FormField,
+  amount: AmountField,
+  dueDate: FormField,
+  category: FormField,
+  paymentMethod: FormField,
+  recurrence: FormField,
+  notes: FormField,
+  status: string,
+  daysBefore: FormField,
+  // timeOfDay: FormField,
+  type: FormField,
 };
 
 const AddBills = () => {

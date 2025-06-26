@@ -31,6 +31,7 @@ const UpdateUserInfo = ({
   return (
     <View style={{alignItems: 'center'}}>
       <InputBox
+        testID="input-first-name"
         label="First name"
         placeholder="Enter first name"
         value={state.fname.value}
@@ -50,6 +51,7 @@ const UpdateUserInfo = ({
       />
 
       <InputBox
+        testID="input-last-name"
         label="Last name"
         placeholder="Enter last name"
         value={state.lname.value}
@@ -96,6 +98,7 @@ const UpdateUserInfo = ({
       /> */}
 
       <InputBox
+        testID="input-phone"
         label="Phone Number"
         placeholder="Enter phone number"
         keyboardType='number-pad'
@@ -124,6 +127,7 @@ const UpdateUserInfo = ({
 
       <View style={styles.saveProfileDetailsButtonsContainer}>
         <Button
+          testID="btn-save"
           label="Save"
           withGradient={false}
           onPress={handleSubmitProfileDetails}
@@ -132,6 +136,7 @@ const UpdateUserInfo = ({
         />
 
         <TouchableOpacity
+          testID="btn-cancel"
           style={{alignSelf: 'center'}}
           activeOpacity={btnOpacity}
           onPress={() => {

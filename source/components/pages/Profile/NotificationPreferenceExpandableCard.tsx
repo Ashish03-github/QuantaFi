@@ -56,6 +56,7 @@ const NotificationPreferenceExpandableCard: React.FC<
         </View>
         <View style={styles.toogleButtonContainer}>
           <SwitchToggle
+            testID="email-toggle"
             switchOn={
               Array.isArray(notificationPref) &&
               notificationPref.includes('email')
@@ -91,6 +92,7 @@ const NotificationPreferenceExpandableCard: React.FC<
         </View>
         <View style={styles.toogleButtonContainer}>
           <SwitchToggle
+            testID="push-toggle"
             circleColorOff="#002C38"
             circleColorOn="#002C38"
             backgroundColorOn="#88E1FA"

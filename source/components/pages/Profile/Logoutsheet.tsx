@@ -43,6 +43,7 @@ const Logoutsheet = ({
   return (
     <View style={styles.saveProfileDetailsButtonsContainer}>
       <Button
+        testID="logout-button"
         label="Yes, log me out!"
         withGradient={false}
         onPress={handleLogout}
@@ -56,10 +57,11 @@ const Logoutsheet = ({
         }}
       />
       <TouchableOpacity
+        testID="cancel-button"
         style={styles.cancelButton}
         onPress={handleCancel}
         activeOpacity={btnOpacity}>
-        <Text style={styles.cancelDeleteText}>Cancel</Text>
+        <Text testID="cancel-text" style={styles.cancelDeleteText}>Cancel</Text>
       </TouchableOpacity>
     </View>
   );

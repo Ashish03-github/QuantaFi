@@ -25,15 +25,16 @@ const Deletesheet = ({
 
   return (
     <View>
-      <Text style={styles.deleteWaringText}>
+      <Text testID="warning-line-1" style={styles.deleteWaringText}>
         You will permanently lose all your data.
       </Text>
-      <Text style={styles.deleteWaringText}>
+      <Text testID="warning-line-2" style={styles.deleteWaringText}>
         After this, there is no turning back.
       </Text>
 
       <View style={styles.saveProfileDetailsButtonsContainer}>
         <Button
+          testID="btn-confirm-delete"
           label="Confirm Deletion"
           withGradient={false}
           onPress={onPress}
@@ -48,13 +49,14 @@ const Deletesheet = ({
         />
 
         <TouchableOpacity
+          testID="btn-cancel-delete"
           style={{alignSelf: 'center'}}
           onPress={() => {
             setState(initialState);
             setCurrentBottomSheet('');
           }}
           activeOpacity={btnOpacity}>
-          <Text style={styles.cancelDeleteText}>Cancel</Text>
+          <Text testID="cancel-text" style={styles.cancelDeleteText}>Cancel</Text>
         </TouchableOpacity>
       </View>
     </View>

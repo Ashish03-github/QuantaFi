@@ -24,25 +24,27 @@ const UserDetailsCard = ({
   return (
     <>
       {!loading ? (
-        <View style={styles.userDetailsContainer}>
+        <View testID='user-details-card' style={styles.userDetailsContainer}>
           <View style={styles.userIconContainer}>
             <UserIcon height={44} color="#88E1FA" />
           </View>
 
           <Text
+            testID='user-name'
             style={
               styles.usernameText
             }>{`${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile.lastName}`}</Text>
-          <Text style={styles.emailText}>
+          <Text testID='user-email' style={styles.emailText}>
             {loggedInUser.user?.userProfile.email}
           </Text>
-          <Text style={styles.emailText}>
+          <Text testID='user-phone' style={styles.emailText}>
             {inputPhoneMasking(
               loggedInUser.user?.userProfile.phoneNumber || '',
             )}
           </Text>
 
           <TouchableOpacity
+            testID='edit-btn'
             style={styles.editButton}
             activeOpacity={btnOpacity}
             onPress={() => {
