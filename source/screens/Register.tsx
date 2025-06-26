@@ -65,7 +65,8 @@ const RegisterScreen = () => {
         setState(prevVal => ({
           ...prevVal,
           code: {
-            value: data.otp,
+            value: '',
+            // value: data.otp,
             error: '',
           },
         }));

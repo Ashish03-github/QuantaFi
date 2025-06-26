@@ -38,7 +38,7 @@ const ActiveDebts = ({ loading, activeDebt, onMarkPaid }: IActiveDebts) => {
           </>
         ) : !loading && activeDebt?.length === 0 ? (
           <View style={styles.noItemFountContainer}>
-            <Text style={styles.messageText}>No active debt found.</Text>
+            <Text style={styles.messageText}>We couldn’t find any active debts.</Text>
           </View>
         ) : null}
       </View>

@@ -329,7 +329,14 @@ const BillScreen = () => {
           renderBillList()
         ) : (
           <View style={styles.noItemFountContainer}>
-            <Text style={styles.messageText}>{`No ${selectedTab.toLowerCase()} found`}</Text>
+            {
+              selectedTab === 'Upcoming Bills' ? 
+              <Text style={styles.messageText}>No upcoming bills are due soon. You’re all caught up!</Text> :
+              selectedTab === "Past Bills" ? 
+              <Text>No past bills are due soon. You’re all caught up!</Text>
+              :
+              <Text>No bills are due soon. You’re all caught up!</Text>
+            }
           </View>
         )}
       </View>

@@ -61,8 +61,8 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
     () => (
       <Text style={styles.noGoalsHistoryText}>
         {status === 'in-progress'
-          ? 'No goal is in progress.'
-          : 'No goal completed yet.'}
+          ? 'We couldn’t find any in progress goal.'
+          : 'We couldn’t find any completed goal.'}
       </Text>
     ),
     [status, styles.noGoalsHistoryText],

@@ -110,6 +110,7 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
 
           <Table
             testID='expense-history-table'
+            noDataText='We couldn’t find any expense history.'
             loading={getSummaryTableLoading}
             tableHead={['Date', 'Category', 'Amount']}
             tableBody={summaryTableDataFormatted}

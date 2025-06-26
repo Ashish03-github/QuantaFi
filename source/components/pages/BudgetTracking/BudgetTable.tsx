@@ -31,6 +31,7 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
 
             <Table
               testID='budget-table'
+              noDataText='We couldn’t find a budget for that period'
               loading={getSummaryTableLoading}
               tableHead={['Month', 'Savings']}
               tableBody={summaryTableDataFormatted}

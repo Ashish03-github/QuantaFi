@@ -105,7 +105,7 @@ const SummaryReport = () => {
 
   return (
     <Fragment>
-      {  sumaryData && sumaryData?.length > 0 ? 
+      {/* {  sumaryData && sumaryData?.length > 0 ?  */}
           <View style={{marginTop: 20}}>
             {!isSumaryLoading ? (
               <View>
@@ -135,9 +135,17 @@ const SummaryReport = () => {
                 </View>
 
                 <View style={{paddingBottom: scale(40)}}>
-                  {ListHeader}
-                  {sumaryData?.map((item, index) =>
-                    renderListItem({item, index: index.toString()}),
+                  {sumaryData && sumaryData.length > 0 ? (
+                    <>
+                      {ListHeader}
+                      {sumaryData.map((item, index) =>
+                        renderListItem({item, index: index.toString()}),
+                      )}
+                    </>
+                  ) : (
+                    <Text testID="summary-no-data" style={[styles.summaryItemText, {textAlign: 'center', marginTop: scale(20)}]}>
+                      We couldn’t find a saving and remaining budget for the period.
+                    </Text>
                   )}
                 </View>
               </View>
@@ -145,8 +153,8 @@ const SummaryReport = () => {
               <SummaryReportSkeleton />
             )}
           </View>
-        : null
-      }
+        {/* : null
+      } */}
     </Fragment>
   );
 };

@@ -59,7 +59,7 @@ const NotificationScreen = () => {
   if (!notifications?.length) return (
     <Content headerText="Notifications">
       <View style={styles.noNotificationContainer}>
-        <Text style={styles.noNotificationText}>You do not have any notifications.</Text>
+        <Text style={styles.noNotificationText}>We couldn’t find any notifications.</Text>
       </View>
     </Content>
   );

@@ -32,7 +32,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
 
   const renderNoActiveGoals = () => (
     <View testID='no-goal-section' style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text style={styles.noGoalsHistoryText}>No active goals found.</Text>
+      <Text style={styles.noGoalsHistoryText}>We couldn’t find any active goals.</Text>
     </View>
   )
 
