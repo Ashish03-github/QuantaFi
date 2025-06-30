@@ -25,7 +25,7 @@ const PaymentSchedule = ({
     if(loading) {
         return (
             <View style={{ height: scale(140),marginTop:scale(10) }}>
-                <CustomizableSkeleton card={1} cardHeight={140} />
+                <CustomizableSkeleton testID='skeleton-loader' card={1} cardHeight={140} />
             </View>
         );
     }
@@ -34,9 +34,9 @@ const PaymentSchedule = ({
         <>
             { schedules?.length > 0 && activeDebt.length > 0 ? (
             <View style={{marginBottom:scale(20)}}>
-                <Text style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
+                <Text testID="monthly-heading" style={styles.monthlyHeadingText}>Monthly Payment Schedule</Text>
             
-                <View style={styles.headingContainer}>
+                <View testID="payment-schedule-table" style={styles.headingContainer}>
                     <View style={styles.monthHeadingContainer}>
                         <Text style={styles.tableHeadingText}>Month</Text>
                     </View>

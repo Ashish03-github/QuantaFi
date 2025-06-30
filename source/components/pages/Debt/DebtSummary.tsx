@@ -58,8 +58,8 @@ const DebtSummary = ({
                             skeletonStyle={styles.remainingDebtAndInterestItem} 
                         >
                             <View style={styles.remainingDebtAndInterestItem}>
-                                <Text style={styles.remainingDebtText}>Total remaining debt</Text>
-                                <Text style={styles.remainingAmountText}>{formatCurrency(comparisonData?.totalRemainingDebt.replace("$",""))}</Text>
+                                <Text testID="remaining-debt-label" style={styles.remainingDebtText}>Total remaining debt</Text>
+                                <Text testID="remaining-debt-value" style={styles.remainingAmountText}>{formatCurrency(comparisonData?.totalRemainingDebt.replace("$",""))}</Text>
                             </View>
                         </LoaderOrContent>
 
@@ -68,8 +68,8 @@ const DebtSummary = ({
                             skeletonStyle={styles.remainingDebtAndInterestItem}
                         >
                             <View style={styles.remainingDebtAndInterestItem}>
-                                <Text style={styles.remainingDebtText}>Total interest to be paid</Text>
-                                <Text style={styles.remainingAmountText}>{formatCurrency(data?.totalInterestPaid.replace("$",""))}</Text>
+                                <Text testID="interest-paid-label" style={styles.remainingDebtText}>Total interest to be paid</Text>
+                                <Text testID="interest-paid-value" style={styles.remainingAmountText}>{formatCurrency(data?.totalInterestPaid.replace("$",""))}</Text>
                             </View>
                         </LoaderOrContent>
                     </View>
@@ -78,9 +78,9 @@ const DebtSummary = ({
                         loading={loading} 
                         skeletonStyle={styles.estimatedTimeTextSkeleton}
                     >
-                        <Text style={styles.estimatedTimeText}>
+                        <Text testID="estimated-time-text" style={styles.estimatedTimeText}>
                             Estimated time to become debt-free is 
-                            <Text style={styles.monthAndSavedAmountText}> {data?.estimatedTimeToDebtFree}</Text>
+                            <Text testID="estimated-time-value" style={styles.monthAndSavedAmountText}> {data?.estimatedTimeToDebtFree}</Text>
                         </Text>
                     </LoaderOrContent>
 
@@ -88,9 +88,9 @@ const DebtSummary = ({
                         loading={loading} 
                         skeletonStyle={styles.savedInterestTextSkeleton}
                     >
-                        <Text style={styles.savedInterestText}>
+                        <Text testID="interest-saved-text" style={styles.savedInterestText}>
                             Total interest saved 
-                            <Text style={styles.monthAndSavedAmountText}> {data?.totalInterestSaved}</Text>
+                            <Text testID="interest-saved-value" style={styles.monthAndSavedAmountText}> {data?.totalInterestSaved}</Text>
                         </Text>
                     </LoaderOrContent>
                 </View>

@@ -174,13 +174,13 @@ const DebtChart: React.FC<BudgetChartProps> = ({
         <View style={styles.chartContainer}>
           <View style={styles.dropdown}>
             <View>
-              <Text style={[styles.heading, {fontSize: scale(12)}]}>
+              <Text testID="chart-heading" style={[styles.heading, {fontSize: scale(12)}]}>
                 Overall progress towards {'\n'} becoming debt-free
               </Text>
             </View>
 
             <View>
-              <View style={styles.legend}>
+              <View testID="legend-snowball" style={styles.legend}>
                 <View
                   style={[
                     styles.legendBox,
@@ -188,7 +188,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
                   ]}></View>
                 <Text style={styles.legendText}>Snowball</Text>
               </View>
-              <View style={styles.legend}>
+              <View testID="legend-avalanche" style={styles.legend}>
                 <View
                   style={[
                     styles.legendBox,
@@ -203,6 +203,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
             <BudgetChartSkeleton />
           ) : chartDatasets.length > 0 ? (
             <Chart
+              testID="debt-chart"
               datasets={chartDatasets}
               xAxisData={labels}
               style={{height: SCREEN_HEIGHT / 4}}

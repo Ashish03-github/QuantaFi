@@ -193,6 +193,7 @@ const AddDebt = () => {
       >
 
         <InputBox
+          testID="debt-name-input"
           label="Debt name"
           value={state.name.value}
           error={state.name.error}
@@ -211,6 +212,7 @@ const AddDebt = () => {
         />
 
         <InputBox
+          testID='initial-amount-input'
           icon={<Dollar />}
           showCurrencyIcon={true}
           keyboardType="number-pad"
@@ -230,6 +232,7 @@ const AddDebt = () => {
         />
 
         <InputBox
+          testID="interest-rate-input"
           icon={<Material />}
           showCurrencyIcon={false}
           isInfoIconVisible={true}
@@ -260,6 +263,7 @@ const AddDebt = () => {
         />
 
         <InputBox
+          testID="minimum-payment-input"
           icon={<Payment />}
           showCurrencyIcon={true}
           style={{...Layout.fill}}
@@ -317,6 +321,7 @@ const AddDebt = () => {
         />
 
         <Button
+          testID="submit-debt-button"
           label="Save"
           withGradient={false}
           onPress={submitDebtForm}

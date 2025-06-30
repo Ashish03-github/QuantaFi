@@ -30,14 +30,16 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
   };
 
   return (
-    <View style={styles.debtItemContainer}>
+    <View testID="debt-card" style={styles.debtItemContainer}>
       <View style={styles.billHeadingContainer}>
-        <Text style={styles.billHeadingText}>{item.name} </Text>
+        <Text testID="debt-name" style={styles.billHeadingText}>
+          {item.name}
+        </Text>
         <View style={{flexDirection: 'row'}}>
-          <Text style={styles.billTypeText}>
+          <Text testID="debt-interest" style={styles.billTypeText}>
             @{item.interestRate.toFixed(2)} %
           </Text>
-          <Text style={styles.billTypeText}>
+          <Text testID="debt-due-date" style={styles.billTypeText}>
             Due date:{' '}
             {item.dueDate.split('T')[0].split('-').reverse().join('-')}
           </Text>
@@ -46,7 +48,7 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
 
       <View style={styles.billDetailsTextContainer}>
         <View style={{flex: 0.8}}>
-          <Text ellipsizeMode="tail" style={styles.billDetailsText}>
+          <Text testID="debt-min-label" ellipsizeMode="tail" style={styles.billDetailsText}>
             Minimum Payment
           </Text>
         </View>
@@ -55,12 +57,13 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
 
       <View style={styles.billPriceContainer}>
         <View style={styles.priceAndDueDateContainer}>
-          <Text style={styles.priceText}>
+          <Text testID="debt-amount" style={styles.priceText}>
             {formatCurrency(item.minimumPayment)}
           </Text>
         </View>
         <View style={styles.editAndMarkAsPaidContainer}>
           <TouchableOpacity
+            testID="edit-button"
             activeOpacity={btnOpacity}
             onPress={() => navigateToAddDebt(item)}
             style={styles.editIconButton}>
@@ -68,12 +71,14 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="mark-as-paid-button"
             activeOpacity={btnOpacity}
-            // onPress={() => updatePaymentStatus(item)}
-            disabled={item.status === 'pending' ? false : true}
+            disabled={item.status !== 'pending'}
             onPress={item.status === 'pending' ? onMarkPaidPress : showAlert}
             style={[styles.editIconButton, {backgroundColor: Colors.green}]}>
-            <Text style={styles.markAsPaidText}>{paymentStatus}</Text>
+            <Text testID="payment-status" style={styles.markAsPaidText}>
+              {paymentStatus}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
