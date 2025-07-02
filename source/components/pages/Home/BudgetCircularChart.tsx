@@ -4,6 +4,7 @@ import {CircularProgressBase} from 'react-native-circular-progress-indicator';
 import {useTheme} from '../../../hooks';
 import {Home} from '../../../../assets/icons';
 import {CategoryExpenditure} from '../../../hooks/index.type';
+import { scale } from '../../../theme/scale';
 
 const calculateProgress = (spent: number, budgeted: number) => {
   if (!budgeted || budgeted <= 0) return 0;
@@ -56,8 +57,8 @@ const BudgetCircularChart = ({data}: {data: CategoryExpenditure[]}) => {
   return renderCircle(
     data[0],
     0,
-    70,
-    renderCircle(data[1], 1, 45, renderCircle(data[2], 2, 20)),
+    scale(70),
+    renderCircle(data[1], 1, scale(45), renderCircle(data[2], 2, scale(20))),
   );
 };
 

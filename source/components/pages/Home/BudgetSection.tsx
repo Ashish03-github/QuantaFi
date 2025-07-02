@@ -67,7 +67,11 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
           </View>
         ) : (
           <View style={styles.budgetGraphSectionContainer}>
-            <View style={{flex: 0.5}}>
+            <View style={{
+              flex: 0.5,
+              justifyContent:"center",
+              alignItems:'flex-start'
+              }}>
               <BudgetCircularChart data={budgetSummary} />
             </View>
             <View style={styles.graphItemsContainer}>

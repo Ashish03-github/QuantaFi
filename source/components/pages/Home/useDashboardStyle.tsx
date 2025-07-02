@@ -20,8 +20,6 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
   StyleSheet.create({
     container: {
       flex:1,
-      // backgroundColor:"yellow"
-      // height: SCREEN_HEIGHT - scale(210),
     },
     welcomeSection: {
       ...Layout.row,
@@ -82,6 +80,8 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       flex: 1,
       ...Layout.row,
       ...Layout.justifyContentEvenly,
+      ...Layout.alignItemsCenter,
+      // backgroundColor:"red"
     },
     cardCategoryText: {
       ...Fonts.sz11,
@@ -183,9 +183,10 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       height: scale(78),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
-      ...Layout.justifyContentCenter,
+      ...Layout.justifyContentEvenly,
+      ...Layout.alignItemsStart,
       paddingLeft: scale(14),
-      paddingVertical: scale(25),
+      paddingVertical: scale(12),
     },
     remainingDebtAndInterestItemSkeleted: {
       width: '47%',
@@ -264,6 +265,8 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       borderRadius: scale(20),
       paddingHorizontal: scale(16),
       paddingVertical: scale(10),
+      ...Layout.justifyContentEvenly,
+      ...Layout.alignItemsStart,
     },
     billHeadingContainer: {
       // flex:0.2,
@@ -278,15 +281,15 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     billTypeTextContainer: {
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
-      justifyContent: 'center',
       paddingVertical: scale(3),
+      justifyContent:"center",
       // height:scale(16),
       borderRadius: scale(20),
       marginHorizontal: scale(3),
     },
     billTypeText: {
       color: Colors.white,
-      fontSize: scale(10),
+      ...Fonts.sz10,
       ...Fonts.font500,
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
