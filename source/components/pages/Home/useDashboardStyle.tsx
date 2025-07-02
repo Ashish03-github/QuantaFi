@@ -20,6 +20,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
   StyleSheet.create({
     container: {
       flex:1,
+      paddingBottom:scale(30)
     },
     welcomeSection: {
       ...Layout.row,
