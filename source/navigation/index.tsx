@@ -176,7 +176,7 @@ export default function App() {
   const store = useNotificationStore.getState();
 
   React.useEffect(() => {
-    // console.log('notifyData', notifyData);
+    console.log('notifyData', notifyData);
   }, [isNotify, notifyData]);
 
   React.useEffect(() => {
@@ -211,7 +211,7 @@ export default function App() {
     }
 
     let tokenData = await registerFCMToken();
-    // console.log("FCM TOKEN =>",tokenData)
+    console.log("FCM TOKEN =>",tokenData)
     
     const deviceId = await getUniqueId();
     const formData = {
