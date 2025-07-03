@@ -4,9 +4,7 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import appleAuth from "@invertase/react-native-apple-authentication";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNRestart from "react-native-restart"
-import { Dispatch } from "@reduxjs/toolkit";
-import { useDispatch } from "react-redux";
-import { logoutUser } from "../redux/reducers/login/index.action";
+
 
 export const getPastYearMonthRange = () => {
     const monthNames = [
@@ -89,7 +87,7 @@ export async function signOut() {
     await AsyncStorage.removeItem('authProvider');
     await AsyncStorage.clear();
     //dispatch(logoutUser())
-    RNRestart.restart()
+    // RNRestart.restart()
 
   } catch (error) {
     console.error('Error during full sign-out:', error);
