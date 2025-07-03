@@ -55,6 +55,7 @@ const stylesFn = (
       // marginHorizontal:0,
       paddingVertical: scale(6),
       borderWidth: 1,
+      borderRadius:scale(100)
     },
     sortAndFilterContainer: {
       ...Layout.row,

@@ -27,8 +27,9 @@ const styleFn = (
         ...Layout.fill
     },
     userDetailsContainer:{
-        height:SCREEN_HEIGHT * 0.3,
-        ...Layout.colCenter
+        height:SCREEN_HEIGHT * 0.35,
+        ...Layout.colCenter,
+        // backgroundColor:"red"
     },
     userIconContainer:{
         width:scale(86),

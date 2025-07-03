@@ -93,7 +93,7 @@ const GoalsCard: React.FC<IActiveGoalCardProps> = ({
                 <View style={styles.circularGraphContainer}>
                     <CircularProgress
                         testID={`goal-progress-indicator-${index}`}
-                        size={50}
+                        size={scale(50)}
                         strokeWidth={scale(8)}
                         progress={progressValue}
                         duration={700}

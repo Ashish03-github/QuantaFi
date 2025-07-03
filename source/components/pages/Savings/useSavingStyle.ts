@@ -62,7 +62,7 @@ const styleFn = (
         backgroundColor:Colors.backgroundColor
     },
     circularGraphContainer:{
-        flex:0.22,
+        flex:0.25,
         ...Layout.colCenter
     },
     goalsDetailsContainer:{
