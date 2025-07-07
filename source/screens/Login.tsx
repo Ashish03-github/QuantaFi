@@ -286,7 +286,7 @@ const LoginScreen = () => {
         </View>
 
         <View
-          style={[styles.lineContent, Layout.flexWrap, { marginVertical: verticalScale(5) }]}>
+          style={[styles.lineContent, { marginVertical: verticalScale(5) }]}>
           <Button
             testID='sign-in-with-google'
             label="Sign in with Google"
