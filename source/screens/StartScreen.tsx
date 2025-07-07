@@ -15,7 +15,7 @@ const StartScreen = () => {
     <ContentLogin>
       <View style={[styles.content, Layout.alignItemsStart]}>
         {/* <Text testID='heading' style={styles.subheading}>{'Manage\nyour finance'}</Text> */}
-        <Text testID="heading" style={styles.subheading}>
+        <Text testID="heading" style={styles.heading}>
           {'QuantaFI'}
         </Text>
         {/* <Text style={styles.heading}>effortlessly</Text> */}
