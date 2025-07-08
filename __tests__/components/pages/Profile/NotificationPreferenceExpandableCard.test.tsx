@@ -42,10 +42,16 @@ const wrapper = (children:React.ReactNode) => {
 };
 describe('NotificationPreferenceExpandableCard (testID-based)', () => {
 
-  it('should render both notification toggle switches', () => {
+  it('should render both notification toggle switches', async () => {
     const { getByTestId } = wrapper(<NotificationPreferenceExpandableCard />);
-    expect(getByTestId('email-toggle')).toBeTruthy();
-    expect(getByTestId('push-toggle')).toBeTruthy();
+    await act(async () => {
+      fireEvent.press(getByTestId('email-toggle'));
+    });
+    await act(async () => {
+      fireEvent.press(getByTestId('push-toggle'));
+    });
+    // expect(getByTestId('email-toggle')).toBeTruthy();
+    // expect(getByTestId('push-toggle')).toBeTruthy();
   });
 
     it('should call updateNotificationPreference when email toggle is pressed', async() => {

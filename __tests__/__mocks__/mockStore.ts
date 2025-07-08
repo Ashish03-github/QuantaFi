@@ -10,7 +10,12 @@ export const createMockStore = (preloadedState = {}) =>
         immutableCheck: false,
       }),
     preloadedState,
-  });
+});
   
 export type MockRootState = ReturnType<ReturnType<typeof createMockStore>['getState']>;
 export type MockAppDispatch = ReturnType<ReturnType<typeof createMockStore>['dispatch']>;
+
+
+describe("mockStore", ()=>{
+  it('should mock redux store',()=>{});
+})

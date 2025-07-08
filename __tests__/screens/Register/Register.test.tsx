@@ -3,7 +3,6 @@ import { createMockStore } from "../../__mocks__/mockStore";
 import { fireEvent, render, RenderAPI, waitFor } from "@testing-library/react-native";
 import { Provider } from "react-redux";
 import { RegisterScreen } from "../../../source/screens";
-import { apiCall } from "../../__mocks__/mockApiCall";
 import { RegisterStep2 } from "../../../source/components/pages/PreAuth";
 
 const mockRegisterAccount = jest.fn();

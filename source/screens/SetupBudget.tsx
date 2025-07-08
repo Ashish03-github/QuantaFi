@@ -151,6 +151,7 @@ const SetupBudgetScreen = () => {
 
   return (
     <KeyboardAvoidingView
+      testID='setup-screen'
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       //contentContainerStyle={{ height:SCREEN_HEIGHT }}
       //enableOnAndroid={true}
@@ -169,7 +170,7 @@ const SetupBudgetScreen = () => {
 
       <View style={styles.content}>
         <Image source={Colors.logo} style={styles.logo} />
-        <Text style={styles.subheading}>Set up your</Text>
+        <Text testID='screen-heading' style={styles.subheading}>Set up your</Text>
         <Text style={styles.heading}>Budget</Text>
         <View style={styles.hrLine}></View>
 
@@ -194,6 +195,7 @@ const SetupBudgetScreen = () => {
         ) : null}
 
         <IncDecInputBox
+          testID='budget-input-field'
           placeholder="0"
           value={currentBudgetItem.budget}
           keyboardType="number-pad"
@@ -224,6 +226,7 @@ const SetupBudgetScreen = () => {
         <View style={styles.dropdown}>
           <Text style={styles.dropdownLabel}>Category</Text>
           <Dropdown
+            testID='category-dropdown'
             data={activeCategories}
             // dropdownPosition="auto"
             dropdownPosition="top"
@@ -253,6 +256,7 @@ const SetupBudgetScreen = () => {
           />
         )}
         <SimpleButton
+          testID='add-more-btn'
           label="Add More +"
           style={[Layout.selfEnd, {marginVertical: 25}]}
           labelStyle={{
@@ -287,6 +291,7 @@ const SetupBudgetScreen = () => {
         />
 
         <Button
+          testID='save-btn'
           label="Save"
           withGradient={false}
           style={{borderRadius: 100}}

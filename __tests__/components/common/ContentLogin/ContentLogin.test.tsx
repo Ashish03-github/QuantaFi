@@ -54,7 +54,7 @@ describe('ContentLogin', () => {
     });
 
     render(<ContentLogin />);
-    expect(mockNavigate).toHaveBeenCalledWith('Welcome');
+    expect(mockNavigate).toHaveBeenCalledWith('SetupBudget');
   });
 
   it('navigates to Home screen for verified user', () => {

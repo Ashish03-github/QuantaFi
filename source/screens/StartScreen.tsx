@@ -19,7 +19,7 @@ const StartScreen = () => {
           {'QuantaFI'}
         </Text>
         {/* <Text style={styles.heading}>effortlessly</Text> */}
-        <Text style={styles.text}>
+        <Text testID='body-text' style={styles.text}>
           Build your wealth, one budget and debt payment at a time. Your road to
           financial freedom starts here.
         </Text>
