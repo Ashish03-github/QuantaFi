@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {apiCallBegan} from '../../actions/api';
 import {logout, request, success, fail} from '.';
 import {RootState} from '../../store';
-import {IloginReq, IloginWithGoogleReq, IRegisterReq} from './index.types';
+import {IloginReq, IloginWithApple, IloginWithGoogleReq, IRegisterReq} from './index.types';
 
 export async function storeUserData(data: object, storeName?: string) {
   try {
@@ -77,7 +77,7 @@ export const loginWithGoogle = (formData: IloginWithGoogleReq, newUser?: boolean
     onAuthFailed: fail.type,
   });
 
-export const loginWithApple = (formData: IloginWithGoogleReq, newUser?: boolean) =>
+export const loginWithApple = (formData: IloginWithApple, newUser?: boolean) =>
   apiCallBegan({
     url: '/auth/apple', 
     method: 'POST',

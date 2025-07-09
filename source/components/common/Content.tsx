@@ -1,5 +1,5 @@
 import { View, StyleSheet, GestureResponderEvent, Image, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import type { FC, PropsWithChildren } from 'react';
 import {
   useFocusEffect,
@@ -22,6 +22,7 @@ import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
 import { isPlatformIos } from '../../utils/helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { scale, verticalScale } from '../../theme/scale';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type ContentProps = PropsWithChildren<{
   testID?:string
@@ -44,6 +45,7 @@ const Content: FC<ContentProps> = props => {
   const route = useRoute();
   const { keyboardOpen } = useKeyboard();
   const { Colors, Fonts, Layout } = useTheme();
+  const [loginProvider, setLoginProvider] = useState('')
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -76,6 +78,17 @@ const Content: FC<ContentProps> = props => {
   // React.useEffect(() => {
   //    console.log(loggedInUser);
   // }, [loggedInUser]);
+
+    React.useEffect(()=>{
+    getLoggedInProvider()
+  },[])
+
+  const getLoggedInProvider = async () =>{
+    const provider = await AsyncStorage.getItem('loginProvider')
+    if(provider){
+      setLoginProvider(provider)
+    }
+  }
 
   useFocusEffect(
     React.useCallback(() => {
@@ -152,7 +165,12 @@ const Content: FC<ContentProps> = props => {
           loggedInUser.user?.userProfile.lastName ||
           loggedInUser.user?.userProfile.phoneNumber
         ) ? (
-        <BottomSheet keyboardAware={true} open={true} height={verticalScale(480)} title="Save your profile details">
+        <BottomSheet 
+          open={true}
+          keyboardAware={true} 
+          height={ loginProvider !== 'apple' || 'google' ? verticalScale(480) : verticalScale(280)} 
+          title="Save your profile details"
+        >
           <SavePersonalInfo />
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (

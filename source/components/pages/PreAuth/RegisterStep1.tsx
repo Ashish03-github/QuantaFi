@@ -10,18 +10,21 @@ import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
 import {DrawerNavigation} from '../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
-import {useTheme, useToast} from '../../../hooks';
+import {useSaveProfileInfo, useTheme, useToast} from '../../../hooks';
 import {Button, InputBox, SimpleButton} from '../../common';
 import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {IForgotPasswordState} from './index.type';
 import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from '@react-native-google-signin/google-signin';
 import { useSignInWithGoogle } from '../../../hooks';
-import auth from '@react-native-firebase/auth';
+import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import { useDispatch } from 'react-redux';
 import { loginWithApple, loginWithGoogle } from '../../../redux/reducers/login/index.action';
 import { isPlatformIos } from '../../../utils/helper';
 import appleAuth, { AppleRequestOperation, AppleRequestScope } from '@invertase/react-native-apple-authentication';
 import { moderateScale } from '../../../theme/scale';
+import { getLoggedinUserDetails } from '../../../redux/reducers/user/index.actions';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 
 interface RegisterStep1Props {
   handleRegister?: (event: GestureResponderEvent) => void;
@@ -43,6 +46,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
   const {Colors, Layout} = useTheme();
   const dispatch = useDispatch();
   const { showToast } = useToast();
+  const { saveProfileInfo } = useSaveProfileInfo()
 
   const signInWithGoogle = async () => {
     // console.log("========== SIGN IN WITH GOOGLE ==========");
@@ -54,11 +58,13 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
         // Sign in with the credential
         const userCredential = await auth().signInWithCredential(googleCredential);
+         const { displayName, email } = userCredential.user;
         // console.log('Firebase user info:', userCredential.user);
         // Store Firebase user or token if needed
         //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
         if(userCredential?.user?.uid){
-          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken() }, true));
+          AsyncStorage.setItem('loginProvider','google')
+          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken(), firstName:displayName ?? 'Guest', lastName:''   }, true));
         }
       } else {
         // sign in was cancelled by user
@@ -95,6 +101,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         // See: https://github.com/invertase/react-native-apple-authentication#faqs
         requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
       });
+      const { nonce, fullName } = appleAuthRequestResponse;
 
       // Ensure Apple returned a user identityToken
       if (!appleAuthRequestResponse.identityToken) {
@@ -105,7 +112,12 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       const { identityToken } = appleAuthRequestResponse
       // console.log('IOS IDENTITY TOKEN =>', identityToken);
       if (identityToken) {
-        const { identityToken, nonce } = appleAuthRequestResponse;
+        const { identityToken, nonce, fullName } = appleAuthRequestResponse;
+        let name = '';
+        if (fullName) {
+          const { givenName, familyName } = fullName;
+          name = givenName ?? familyName ?? "Guest User"
+        }
         // Create Firebase credential from Apple token
         const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
         // Sign in with Firebase using the credential
@@ -114,7 +126,10 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
         // console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
-        dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
+        // const payload = { firstName: name, lastName: '',phoneNumber: '' };
+        // await saveProfileInfo(payload);
+        AsyncStorage.setItem('loginProvider','apple')
+        dispatch(loginWithApple({ idToken: firebaseIdToken, firstName:name, lastName:"" }, false));
         // Send token to your backend to create a session
         //dispatch(loginWithApple({ idToken: identityToken }, false));
       } else {
@@ -195,7 +210,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         <View style={styles.line}></View>
       </View>
 
-      <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+      <View style={[styles.lineContent, {marginVertical: 5}]}>
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}

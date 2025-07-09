@@ -7,8 +7,16 @@ export interface IloginReq {
   // app_version: string;
 }
 
+export interface IloginWithApple {
+  idToken:string,
+  firstName:string,
+  lastName:string
+}
+
 export interface IloginWithGoogleReq{
-  idToken:string
+  idToken:string,
+  firstName:string,
+  lastName:string,
 }
 export interface IRegisterReq {
   email: string;
