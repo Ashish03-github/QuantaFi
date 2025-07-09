@@ -63,8 +63,8 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         // Store Firebase user or token if needed
         //let { userData } =  await storeSignInWithGoogleResponse({ idToken: await userCredential.user.getIdToken() });
         if(userCredential?.user?.uid){
-          AsyncStorage.setItem('loginProvider','google')
-          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken(), firstName:displayName ?? 'Guest', lastName:''   }, true));
+          await AsyncStorage.setItem('loginProvider','google')
+          dispatch(loginWithGoogle({ idToken : await userCredential.user.getIdToken(), firstName:displayName?.split('')[0] ?? 'Guest', lastName:displayName?.split('')[1] ?? ''  }, true));
         }
       } else {
         // sign in was cancelled by user
@@ -128,7 +128,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         // Now send this token to your backend
         // const payload = { firstName: name, lastName: '',phoneNumber: '' };
         // await saveProfileInfo(payload);
-        AsyncStorage.setItem('loginProvider','apple')
+        await AsyncStorage.setItem('loginProvider','apple')
         dispatch(loginWithApple({ idToken: firebaseIdToken, firstName:name, lastName:"" }, false));
         // Send token to your backend to create a session
         //dispatch(loginWithApple({ idToken: identityToken }, false));
