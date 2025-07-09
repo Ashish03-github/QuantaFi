@@ -136,9 +136,12 @@ const LoginScreen = () => {
         // console.log('fIREBASE USER INFO =>', userCredential.user);
         // console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
         if (userCredential?.user?.uid) {
+          const { displayName, email } = userCredential.user;
           // store firebase token
-          AsyncStorage.setItem('authProvider',"google");
-          dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken() }, false));
+          await AsyncStorage.setItem('loginProvider', 'google');
+          const confirm = await AsyncStorage.getItem('loginProvider');
+          // console.log('✅ Confirmed loginProvider set to:', confirm);
+          dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken(),firstName:displayName?.split(' ')[0] ?? 'Guest', lastName:displayName?.split(' ')[1] ?? '' }, false));
         }
       } else {
         // sign in was cancelled by user
@@ -185,7 +188,12 @@ const LoginScreen = () => {
       const { identityToken } = appleAuthRequestResponse
       // console.log('IOS IDENTITY TOKEN =>', identityToken);
       if (identityToken) {
-        const { identityToken, nonce } = appleAuthRequestResponse;
+        const { identityToken, nonce, fullName } = appleAuthRequestResponse;
+        let name = '';
+        if (fullName) {
+          const { givenName, familyName } = fullName;
+          name = givenName?.split(' ')[0] ?? familyName?.split(' ')[1] ?? "Guest"
+        }
         // Create Firebase credential from Apple token
         const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
         // Sign in with Firebase using the credential
@@ -194,8 +202,13 @@ const LoginScreen = () => {
         const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
         // console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
         // Now send this token to your backend
-        AsyncStorage.setItem('authProvider',"apple");
-        dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
+        await AsyncStorage.setItem('loginProvider', 'google');
+        const confirm = await AsyncStorage.getItem('loginProvider');
+        // console.log('✅ Confirmed loginProvider set to:', confirm);
+        dispatch(loginWithApple({ 
+          idToken: firebaseIdToken,
+          firstName:name.split(' ')[0], lastName:name.split(' ')[1] ?? ''
+        }, false));
         // Send token to your backend to create a session
         //dispatch(loginWithApple({ idToken: identityToken }, false));
       } else {

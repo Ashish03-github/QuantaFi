@@ -35,6 +35,7 @@ const SavePersonalInfo = () => {
 
   const getLoggedInProvider = async () =>{
     const provider = await AsyncStorage.getItem('loginProvider')
+    console.log("Provider ==>",provider)
     if(provider){
       setLoginProvider(provider)
     }
@@ -42,7 +43,7 @@ const SavePersonalInfo = () => {
 
   const handleSaveData = async () => {
     const phone = unMasking(state.phone.value);
-    if(loginProvider !== 'apple'){
+    if(!(loginProvider === 'google' || loginProvider === 'apple')){
       if (!state.fname.value) {
         setState(prevVal => ({
           ...prevVal,
@@ -97,7 +98,7 @@ const SavePersonalInfo = () => {
 
   return (
     <View>
-      { loginProvider !== 'apple' || 'google' ? (
+      { !(loginProvider === 'google' || loginProvider === 'apple') ? (
         <InputBox
           label="First Name"
           icon={
@@ -119,7 +120,7 @@ const SavePersonalInfo = () => {
         />
       ) : null }
 
-      { loginProvider !== 'apple' || 'google' ? (
+      { !(loginProvider === 'google' || loginProvider === 'apple') ? (
         <InputBox
           label="Last Name"
           icon={

@@ -68,7 +68,7 @@ const Content: FC<ContentProps> = props => {
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
-
+  // console.log("Number ==>",typeof(loggedInUser.user?.userProfile.phoneNumber))
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
       dispatch(getLoggedinUserDetails());
@@ -79,16 +79,19 @@ const Content: FC<ContentProps> = props => {
   //    console.log(loggedInUser);
   // }, [loggedInUser]);
 
-    React.useEffect(()=>{
-    getLoggedInProvider()
-  },[])
+  useFocusEffect(
+    React.useCallback(() => {
+      const getLoggedInProvider = async () => {
+        const provider = await AsyncStorage.getItem('loginProvider');
+        console.log("Content =>", provider); // ← Will now log correct value
+        if (provider) {
+          setLoginProvider(provider);
+        }
+      };
+      getLoggedInProvider();
+    }, [])
+  );
 
-  const getLoggedInProvider = async () =>{
-    const provider = await AsyncStorage.getItem('loginProvider')
-    if(provider){
-      setLoginProvider(provider)
-    }
-  }
 
   useFocusEffect(
     React.useCallback(() => {
@@ -160,15 +163,17 @@ const Content: FC<ContentProps> = props => {
           <VerifyEmail />
         </BottomSheet>
       ) : !loggedInUser.loading &&
-        !(
-          loggedInUser.user?.userProfile.firstName ||
-          loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
-        ) ? (
+          (!(loggedInUser.user?.userProfile?.firstName ||
+          !loggedInUser.user?.userProfile?.lastName ) &&
+          !loggedInUser.user?.userProfile?.phoneNumber) ? (
         <BottomSheet 
           open={true}
-          keyboardAware={true} 
-          height={ loginProvider !== 'apple' || 'google' ? verticalScale(480) : verticalScale(280)} 
+          keyboardAware={true}
+          height={
+            (!loggedInUser.user?.userProfile?.firstName || !loggedInUser.user?.userProfile?.lastName)
+              ? verticalScale(480)  // show name + phone
+              : verticalScale(280)  // only phone
+          }
           title="Save your profile details"
         >
           <SavePersonalInfo />

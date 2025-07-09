@@ -72,7 +72,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       paddingVertical: scale(10),
     },
     cardMonthText: {
-      ...Fonts.sz16,
+      ...Fonts.sz14,
       ...Fonts.font600,
       color: Colors.white,
       marginLeft: scale(8),
