@@ -24,6 +24,7 @@ import {
   inputPhoneMasking,
   unMasking,
   validateEditProfileForm,
+  validateOnlyChacters,
 } from '../utils/validations';
 import {resetLoggedInData} from '../redux/reducers/user';
 import {RootState} from '../redux/store';
@@ -71,7 +72,7 @@ const MyProfile = () => {
     ) {
       setState({
         fname: {
-          value: loggedInUser.user.userProfile.firstName || '',
+          value: validateOnlyChacters(loggedInUser.user.userProfile.firstName || ''),
           error: '',
         },
         lname: {value: loggedInUser.user.userProfile.lastName || '', error: ''},

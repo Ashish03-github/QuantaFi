@@ -4,6 +4,7 @@ import {LoginError, LoginState, LoginSuccess} from './index.types';
 import {storeUserData, clearStorage} from './index.action';
 import {RootState} from '../../store';
 import {recordError} from '../../../utils/log';
+import { Alert } from 'react-native';
 
 const initialState: LoginState = {
   loading: false,
@@ -65,6 +66,9 @@ export const loginSlice = createSlice({
       state.userDetails = undefined;
       state.error = action.payload;
       recordError(action.payload, 'Login.fail');
+      if (typeof action.payload === 'string' && action.payload.toLowerCase().includes('too many requests')) {
+        Alert.alert('Limit Reached', action.payload);
+      }
     },
     logout: (state, action) => {
       state.loading = false;

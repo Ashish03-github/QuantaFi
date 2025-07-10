@@ -2,9 +2,12 @@ import moment from 'moment';
 import {IActiveGoals} from '../hooks/index.type';
 import {IState} from '../screens/MyProfile';
 
-export const validateOnlyChacters = (name: string) => {
-  const re = /^[a-zA-Z \s]+$/;
-  return re.test(name);
+export const validateOnlyChacters = (name: string = '') => {
+  const safeInput = typeof name === 'string' ? name : '';
+  return safeInput
+    .replace(/[^\p{L}\s]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();  
 };
 
 export const validateOnlyNumbers = (number: string) => {
@@ -293,7 +296,7 @@ export const validateEditProfileForm = (state: IState) => {
     newState.fname.error = 'First name is required';
     isValid = false;
   } else if (!validateOnlyChacters(state.fname.value)) {
-    newState.fname.error = 'First name is required';
+    newState.fname.error = 'Enter valid first name.';
     isValid = false;
   } else {
     newState.fname.error = '';
@@ -301,10 +304,10 @@ export const validateEditProfileForm = (state: IState) => {
 
   // Last Name validation
   if (!state.lname.value) {
-    newState.lname.error = 'Last name is required';
+    newState.lname.error = 'Last name is required.';
     isValid = false;
   } else if (!validateOnlyChacters(state.lname.value)) {
-    newState.lname.error = 'Last name is required';
+    newState.lname.error = 'Enter valid last name.';
     isValid = false;
   } else {
     newState.lname.error = '';

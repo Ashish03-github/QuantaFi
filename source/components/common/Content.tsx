@@ -69,7 +69,8 @@ const Content: FC<ContentProps> = props => {
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
   const userProfile = loggedInUser.user?.userProfile;
-  const showSaveInfoSheet = userProfile && (!userProfile.firstName || !userProfile.phoneNumber);
+  const showSaveInfoSheet = userProfile && (!userProfile.firstName || !userProfile.phoneNumber) && loginProvider !== 'google' && loginProvider !== 'apple';
+  
   const firstNameMissing = userProfile && !userProfile.firstName;
   const phoneMissing = userProfile && !userProfile.phoneNumber;
 

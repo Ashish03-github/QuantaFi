@@ -21,6 +21,7 @@ import {
   resetLoggedInData,
 } from '../redux/reducers/user';
 import { signOut } from '../utils/helper';
+import { validateOnlyChacters } from '../utils/validations';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
@@ -32,6 +33,11 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
 
   // hook
   const loggedInUser = useSelector(loggedInUserSliceValue);
+  const firstName = loggedInUser.user?.userProfile?.firstName || '';
+  const lastName = loggedInUser.user?.userProfile?.lastName || '';
+  const rawName = `${firstName} ${lastName}`.trim();
+  const cleanName = validateOnlyChacters(rawName) || '';
+    
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -43,7 +49,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
               <Text
                 style={
                   styles.userName
-                }>{`${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile?.lastName}`}</Text>
+                }>{cleanName}</Text>
               <Text
                 style={
                   styles.userEmail

@@ -35,7 +35,7 @@ const SavePersonalInfo = () => {
 
   const getLoggedInProvider = async () =>{
     const provider = await AsyncStorage.getItem('loginProvider')
-    console.log("Provider ==>",provider)
+    // console.log("Provider ==>",provider)
     if(provider){
       setLoginProvider(provider)
     }

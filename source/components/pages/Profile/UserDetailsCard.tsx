@@ -6,7 +6,7 @@ import {btnOpacity} from '../../../theme/variables';
 import UserDetailsCardSkeleton from './UserDetailsCardSkeleton';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/store';
-import {inputPhoneMasking} from '../../../utils/validations';
+import {inputPhoneMasking, validateOnlyChacters} from '../../../utils/validations';
 
 interface IUserDetailsCard {
   loading: boolean;
@@ -33,7 +33,7 @@ const UserDetailsCard = ({
             testID='user-name'
             style={
               styles.usernameText
-            }>{`${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile.lastName}`}</Text>
+            }>{validateOnlyChacters(`${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile.lastName}`)}</Text>
           <Text testID='user-email' style={styles.emailText}>
             {loggedInUser.user?.userProfile.email}
           </Text>

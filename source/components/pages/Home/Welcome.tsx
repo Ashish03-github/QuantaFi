@@ -5,22 +5,23 @@ import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/store';
+import { validateOnlyChacters } from '../../../utils/validations';
 
 const Welcome = () => {
   const {styles} = useDashboardStyle();
   const navigation = useNavigation<DrawerNavigation>();
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
-  //console.log("User =>",loggedInUser);
+  const firstName = loggedInUser.user?.userProfile?.firstName || '';
+  const lastName = loggedInUser.user?.userProfile?.lastName || '';
+  const rawName = `${firstName} ${lastName}`.trim();
+  const cleanName = validateOnlyChacters(rawName) || '';
   
 
   return (
     <View testID='welcome-section' style={styles.welcomeSection}>
       <View style={styles.nameContainer}>
         <Text style={styles.welcomeText}>Welcome</Text>
-        <Text testID='user-name' numberOfLines={1} style={styles.nameText}>
-          {loggedInUser.user?.userProfile?.firstName}{' '}
-          {loggedInUser.user?.userProfile?.lastName}
-        </Text>
+        <Text testID='user-name' numberOfLines={1} style={styles.nameText}>{cleanName}</Text>
       </View>
       <View style={styles.trendIndicatiorContainer}>
         <TouchableOpacity
