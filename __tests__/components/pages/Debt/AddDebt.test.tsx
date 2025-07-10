@@ -25,9 +25,11 @@ jest.mock('@react-navigation/native', () => {
 const wrapper  = (childeren:React.ReactNode) =>{
     const store = createMockStore();
     return render(
+      <NavigationContainer>
         <Provider store={store}>
             { childeren }
         </Provider>
+      </NavigationContainer>
     )
 }
 
@@ -119,9 +121,7 @@ describe('AddDebt Screen', () => {
 
     it('renders form inputs and submit button', () => {
         const { getByTestId } = wrapper(
-        <NavigationContainer>
             <AddDebt />
-        </NavigationContainer>
         );
 
         expect(getByTestId('debt-name-input')).toBeTruthy();
@@ -133,9 +133,7 @@ describe('AddDebt Screen', () => {
 
     it('fills the form and submits, triggers navigation and resets form', async () => {
         const { getByTestId } = wrapper(
-        <NavigationContainer>
             <AddDebt />
-        </NavigationContainer>
         );
 
         const nameInput = getByTestId('debt-name-input');

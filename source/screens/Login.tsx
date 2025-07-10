@@ -24,7 +24,7 @@ import {
 } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 
-import { isPlatformIos } from '../utils/helper';
+import { getFirstAndLastName, isPlatformIos } from '../utils/helper';
 import { registerFCMToken } from '../utils/FCMService/FCMToken';
 import notifee from '@notifee/react-native';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
@@ -136,9 +136,11 @@ const LoginScreen = () => {
         // console.log('fIREBASE USER INFO =>', userCredential.user);
         // console.log("FIREBASE ID TOKEN =>", await userCredential.user.getIdToken())
         if (userCredential?.user?.uid) {
-          // store firebase token
-          AsyncStorage.setItem('authProvider',"google");
-          dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken() }, false));
+          const { displayName, email } = userCredential.user;
+          const { firstName, lastName } = getFirstAndLastName(displayName ?? 'Guest');
+          await AsyncStorage.setItem('loginProvider', 'google');
+          const confirm = await AsyncStorage.getItem('loginProvider');
+          dispatch(loginWithGoogle({ idToken: await userCredential.user.getIdToken(),firstName:firstName, lastName:lastName }, false));
         }
       } else {
         // sign in was cancelled by user
@@ -168,42 +170,56 @@ const LoginScreen = () => {
 
   const onAppleButtonPress = async () => {
     try {
-      // Start the sign-in request
       const appleAuthRequestResponse = await appleAuth.performRequest({
         requestedOperation: appleAuth.Operation.LOGIN,
-        // As per the FAQ of react-native-apple-authentication, the name should come first in the following array.
-        // See: https://github.com/invertase/react-native-apple-authentication#faqs
         requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
       });
 
-      // Ensure Apple returned a user identityToken
       if (!appleAuthRequestResponse.identityToken) {
-        throw new Error('Apple Sign-In failed - no identify token returned');
+        throw new Error('Apple Sign-In failed - no identity token returned');
       }
 
-      // Create a Firebase credential from the response
-      const { identityToken } = appleAuthRequestResponse
-      // console.log('IOS IDENTITY TOKEN =>', identityToken);
-      if (identityToken) {
-        const { identityToken, nonce } = appleAuthRequestResponse;
-        // Create Firebase credential from Apple token
-        const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
-        // Sign in with Firebase using the credential
-        const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
-        // Get Firebase ID token to send to your backend
-        const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
-        // console.log('FIREBASE TOKEN FROM IOS IDENTITY TOKEN =>', firebaseIdToken);
-        // Now send this token to your backend
-        AsyncStorage.setItem('authProvider',"apple");
-        dispatch(loginWithApple({ idToken: firebaseIdToken }, false));
-        // Send token to your backend to create a session
-        //dispatch(loginWithApple({ idToken: identityToken }, false));
+      const { identityToken, nonce, fullName } = appleAuthRequestResponse;
+
+      // Extract or restore user name
+      let firstName = 'Guest';
+      let lastName = '';
+
+      if (fullName) {
+        const { givenName, familyName } = fullName;
+
+        if (givenName) {
+          firstName = givenName;
+          lastName = familyName ?? '';
+        } else if (familyName) {
+          firstName = familyName;
+        }
+
+        // Store the name for future use
+        await AsyncStorage.setItem('appleFirstName', firstName);
+        await AsyncStorage.setItem('appleLastName', lastName);
       } else {
-        console.warn('No identity token returned');
+        // Restore name from storage (repeat login)
+        const storedFirstName = await AsyncStorage.getItem('appleFirstName');
+        const storedLastName = await AsyncStorage.getItem('appleLastName');
+        firstName = storedFirstName ?? 'Guest';
+        lastName = storedLastName ?? '';
       }
+
+      const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
+      const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
+      const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
+
+      await AsyncStorage.setItem('loginProvider', 'apple');
+
+      dispatch(loginWithApple({
+        idToken: firebaseIdToken,
+        firstName,
+        lastName
+      }, false));
     } catch (error) {
       console.error('Apple Sign-In error', error);
-      showToast('error', `Sign-In with Apple ID will only work on IOS device.`);
+      showToast('error', `Sign-In with Apple ID will only work on an iOS device.`);
     }
   };
 

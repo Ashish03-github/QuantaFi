@@ -86,7 +86,7 @@ describe('GoalsHistory Component', () => {
 
     expect(getByTestId('goal-history-section')).toBeTruthy();
     expect(getByTestId('no-data-section')).toBeTruthy();
-    expect(getByText('No goal is in progress.')).toBeTruthy();
+    expect(getByText('We couldn’t find any in progress goal.')).toBeTruthy();
   });
 
   it('renders goals history list when data is available', () => {

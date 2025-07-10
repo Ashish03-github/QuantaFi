@@ -39,8 +39,8 @@ export const BillScreen = ({ navigation }) => {
   ];
 
   const handleAddBill = () => navigation.navigate('AddBill', { data: undefined });
-  const handleMarkPaid = () => console.log('Marked as paid');
-  const handleSort = () => console.log('Sort pressed');
+  const handleMarkPaid = () => {};
+  const handleSort = () => {};
 
   const billsToRender = selectedTab === 'Upcoming Bills' ? upcomingBills : pastBills;
 

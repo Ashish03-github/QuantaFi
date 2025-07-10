@@ -10,6 +10,7 @@ import { CustomizableSkeleton } from '../../common'
 import { IActiveGoals } from '../../../hooks/index.type'
 
 export interface IActiveGoalSection {
+  testID?:string;
   isLoading?: boolean,
   refresh?: boolean,
   state: IActiveGoals,
@@ -17,6 +18,7 @@ export interface IActiveGoalSection {
 }
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
+  testID,
   isLoading,
   refresh,
   state,

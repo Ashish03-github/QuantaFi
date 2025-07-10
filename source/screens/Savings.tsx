@@ -61,6 +61,7 @@ const Savings = () => {
 
   return (
     <Content
+      testID='saving-screen'
       headerText="Savings"
       showBottomSheet={bottomSheet.show}
       bottomSheetTitle={bottomSheet.title}
@@ -70,13 +71,13 @@ const Savings = () => {
     >
       <View style={styles.container} >
 
-        <ActiveGoalSection 
+        <ActiveGoalSection
           state={state} 
           setState={setState} 
           isLoading={loading} 
         />
 
-        <GoalsHistory 
+        <GoalsHistory
           isLoading={loading} 
         />
         

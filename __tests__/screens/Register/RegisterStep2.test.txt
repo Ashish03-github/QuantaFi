@@ -5,22 +5,25 @@ import * as redux from 'react-redux';
 import * as hooks from '../../../source/hooks'
 
 
-let themeDir = require('../../../source/hooks/useTheme')
-jest.mock( themeDir , () => ({
-   __esModule: true,
-  useTheme: () => ({
-    Colors: {
-      preAuthGradient: ['#000000', '#ffffff'],
-    },
-    Layout: {
-      fill: { flex: 1 },
-      alignItemsCenter: { alignItems: 'center' },
-      justifyContentEnd: { justifyContent: 'flex-end' },
-      fullWidth: { width: '100%' },
-      fullHeight: { height: '100%' },
-    },
-  }),
-}));
+// let themeDir = require('../../../source/hooks/useTheme')
+// jest.mock( '../../../source/hooks' , () => {
+//   return{
+//       useTheme: () => ({
+//         Colors: {
+//           preAuthGradient: ['#000000', '#ffffff'],
+//         },
+//         Layout: {
+//           fill: { flex: 1 },
+//           alignItemsCenter: { alignItems: 'center' },
+//           justifyContentEnd: { justifyContent: 'flex-end' },
+//           fullWidth: { width: '100%' },
+//           fullHeight: { height: '100%' },
+//         },
+//         Fonts:{}
+//       }),
+//   }
+// });
+
 // Mock Redux hooks
 jest.spyOn(redux, 'useDispatch').mockReturnValue(jest.fn());
 jest.spyOn(redux, 'useSelector').mockReturnValue({
@@ -33,6 +36,10 @@ jest.spyOn(redux, 'useSelector').mockReturnValue({
 //   registerAccountLoading: false,
 //   registerAccount: jest.fn(),
 // });
+jest.mock('../../../source/theme/layout', () => ({
+  SCREEN_WIDTH: 360,
+  SCREEN_HEIGHT: 640,
+}));
 
 jest.mock('../../../source/hooks', () => ({
   __esModule: true,
@@ -44,12 +51,25 @@ jest.mock('../../../source/hooks', () => ({
     resendCodeLoading: false,
     resendCode: jest.fn(),
   }),
+  useTheme: () => ({
+    Colors: {
+      preAuthGradient: ['#000000', '#ffffff'],
+    },
+    Layout: {
+      fill: { flex: 1 },
+      alignItemsCenter: { alignItems: 'center' },
+      justifyContentEnd: { justifyContent: 'flex-end' },
+      fullWidth: { width: '100%' },
+      fullHeight: { height: '100%' },
+      row: { flexDirection: 'row' },
+      inputBoxStyle: { width: 300 },
+    },
+    Fonts:{}
+  }),
+  useToast: () => ({
+    showToast:jest.fn()
+  })
 }))
-
-jest.mock('../../../source/hooks/useTheme', () => ({
-  __esModule: true,
-  useTheme: jest.fn()
-}));
 
 jest.spyOn(hooks, 'useResendCode').mockReturnValue({
   resendCodeLoading: false,
@@ -58,13 +78,10 @@ jest.spyOn(hooks, 'useResendCode').mockReturnValue({
 
 describe('RegisterScreen - Step 2', () => {
   it('should render RegisterStep2 with prefilled state', () => {
-    // Mock React.useState to force currentStep = 2 and custom state
     const useStateSpy = jest.spyOn(React, 'useState');
 
-    // First call: currentStep
     useStateSpy.mockImplementationOnce(() => [2, jest.fn()]);
 
-    // Second call: state
     useStateSpy.mockImplementationOnce(() => [
       {
         email: { value: 'test@example.com', error: '' },

@@ -1,5 +1,5 @@
 import { View, StyleSheet, GestureResponderEvent, Image, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import type { FC, PropsWithChildren } from 'react';
 import {
   useFocusEffect,
@@ -22,6 +22,7 @@ import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
 import { isPlatformIos } from '../../utils/helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { scale, verticalScale } from '../../theme/scale';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type ContentProps = PropsWithChildren<{
   testID?:string
@@ -44,6 +45,7 @@ const Content: FC<ContentProps> = props => {
   const route = useRoute();
   const { keyboardOpen } = useKeyboard();
   const { Colors, Fonts, Layout } = useTheme();
+  const [loginProvider, setLoginProvider] = useState('')
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -66,6 +68,10 @@ const Content: FC<ContentProps> = props => {
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+  const userProfile = loggedInUser.user?.userProfile;
+  const showSaveInfoSheet = userProfile && (!userProfile.firstName || !userProfile.phoneNumber);
+  const firstNameMissing = userProfile && !userProfile.firstName;
+  const phoneMissing = userProfile && !userProfile.phoneNumber;
 
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
@@ -76,6 +82,20 @@ const Content: FC<ContentProps> = props => {
   // React.useEffect(() => {
   //    console.log(loggedInUser);
   // }, [loggedInUser]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const getLoggedInProvider = async () => {
+        const provider = await AsyncStorage.getItem('loginProvider');
+        console.log("Content =>", provider); // ← Will now log correct value
+        if (provider) {
+          setLoginProvider(provider);
+        }
+      };
+      getLoggedInProvider();
+    }, [])
+  );
+
 
   useFocusEffect(
     React.useCallback(() => {
@@ -143,28 +163,32 @@ const Content: FC<ContentProps> = props => {
       ) : null}
 
       {!loginReducer.userDetails?.emailVerified ? (
-        <BottomSheet keyboardAware={true} open height={verticalScale(350)} title="Verfiy your email">
-          <VerifyEmail />
-        </BottomSheet>
-      ) : !loggedInUser.loading &&
-        !(
-          loggedInUser.user?.userProfile.firstName ||
-          loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
-        ) ? (
-        <BottomSheet keyboardAware={true} open={true} height={verticalScale(480)} title="Save your profile details">
-          <SavePersonalInfo />
-        </BottomSheet>
+          <BottomSheet keyboardAware={true} open height={verticalScale(350)} title="Verfiy your email">
+            <VerifyEmail />
+          </BottomSheet>
+      ) : showSaveInfoSheet ? (
+          <BottomSheet
+            open={true}
+            keyboardAware={true}
+            height={
+              firstNameMissing
+                ? verticalScale(480)
+                : verticalScale(280)
+            }
+            title="Save your profile details"
+          >
+            <SavePersonalInfo />
+          </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
-        <BottomSheet
-          testID='sheet-text'
-          open={props.showBottomSheet}
-          onClose={props.onCloseBottomSheet}
-          height={props.bottomSheetHeight}
-          keyboardAware={true}
-          title={props.bottomSheetTitle}>
-          {props.bottomSheetContent}
-        </BottomSheet>
+          <BottomSheet
+            testID='sheet-text'
+            open={props.showBottomSheet}
+            onClose={props.onCloseBottomSheet}
+            height={props.bottomSheetHeight}
+            keyboardAware={true}
+            title={props.bottomSheetTitle}>
+            {props.bottomSheetContent}
+          </BottomSheet>
       ) : null}
     </SafeAreaView>
   );

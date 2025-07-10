@@ -33,13 +33,9 @@ describe('StartScreen Tests', () => {
       </Provider>
     );
 
-    expect(getByTestId('heading')).toBeTruthy();
-    expect(getByText('Manage your finance')).toBeTruthy();
-    expect(
-      getByText(
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.'
-      )
-    ).toBeTruthy();
+    expect(getByTestId('body-text').props.children).toEqual(
+      'Build your wealth, one budget and debt payment at a time. Your road to financial freedom starts here.'
+    );
   });
 
   it('navigates to next screen on button press', () => {

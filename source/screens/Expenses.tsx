@@ -282,6 +282,7 @@ const ExpensesScreen = () => {
 
   return (
     <Content
+      testID='expense-screen'
       headerText="Expenses"
       bottomSheetTitle={bottomSheetContent()?.text}
       bottomSheetContent={bottomSheetContent()?.content}

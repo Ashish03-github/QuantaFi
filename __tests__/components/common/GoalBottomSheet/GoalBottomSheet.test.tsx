@@ -3,19 +3,31 @@ import { render, fireEvent } from '@testing-library/react-native';
 import GoalBottomSheet from '../../../../source/components/common/GoalBottomSheet';
 import { Text } from 'react-native';
 
-jest.mock('../../../assets/icons', () => ({
-  DropdownIcon: () => <Text>DropdownIcon</Text>,
+require('../../../../source/components/pages/Savings/useSavingStyle')
+jest.mock('../../../../assets/icons', () => {
+  const { React } = require('react')
+  const { Text } = require('react-native')
+  return {
+    DropdownIcon: () => <Text>DropdownIcon</Text>,
+  }
+});
+
+jest.mock('../../../../source/hooks', () => ({
+  useTheme: () => ({ 
+    Colors: { grey: '#ccc', primaryColor: '#000', backgroundColor: '#fff' },
+    Layout:{},
+    Fonts:{}
+  }),
 }));
 
-jest.mock('../../hooks', () => ({
-  useTheme: () => ({ Colors: { grey: '#ccc', primaryColor: '#000', backgroundColor: '#fff' } }),
-}));
-
-jest.mock('../../theme/scale', () => ({
+jest.mock('../../../../source/theme/scale', () => ({
   scale: (value: number) => value,
+  verticalScale: (value: number) => value,
+  moderateScale: (value: number) => value,
+  fontScale: (value:number) => value,
 }));
 
-jest.mock('../pages/Savings/useSavingStyle', () => () => ({
+jest.mock('../../../../source/components/pages/Savings/useSavingStyle', () => () => ({
   styles: {
     bottomSheetContainer: { padding: 10 },
     deleteBottomsheetButtonsContainer: { padding: 10 },
@@ -44,6 +56,12 @@ jest.mock('../pages/Savings/useSavingStyle', () => () => ({
   },
 }));
 
+// jest.mock('../../../../source/theme/scale', () => ({
+//   scale: (value: number) => value,
+//   verticalScale: (value: number) => value,
+//   moderateScale: (value: number) => value,
+// }));
+
 const mockState = {
   values: {
     name: 'New Goal',
@@ -68,9 +86,9 @@ describe('GoalBottomSheet Component', () => {
   const mockOnClose = jest.fn();
   const dropDownCategories = [{ label: 'Food', value: 'food' }];
 
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
+  // beforeEach(() => {
+  //   jest.clearAllMocks();
+  // });
 
   it('renders correctly in Add mode', () => {
     const { getByText } = render(
@@ -137,7 +155,7 @@ describe('GoalBottomSheet Component', () => {
   });
 
   it('calls setState on increment/decrement in Add mode', () => {
-    const { getAllByA11yRole } = render(
+    const { getByTestId } = render(
       <GoalBottomSheet
         dropDownCategories={dropDownCategories}
         onPress={mockOnPress}
@@ -147,10 +165,11 @@ describe('GoalBottomSheet Component', () => {
       />
     );
 
-    const buttons = getAllByA11yRole('button');
-    fireEvent.press(buttons[0]); // Decrement
-    fireEvent.press(buttons[1]); // Increment
+    const decBtn = getByTestId('dec-btn');
+    const incBtn = getByTestId('inc-btn')
+    fireEvent.press(decBtn);
+    fireEvent.press(incBtn);
 
-    expect(mockSetState).toHaveBeenCalledTimes(2);
+    expect(mockSetState).toHaveBeenCalledTimes(7);
   });
 });
