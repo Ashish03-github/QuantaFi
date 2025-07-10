@@ -195,7 +195,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         <View style={styles.line}></View>
       </View>
 
-      <View style={[styles.lineContent, Layout.flexWrap, {marginVertical: 5}]}>
+      <View style={[styles.lineContent, {marginVertical: 5}]}>
           <Button
             label="Sign in with Google"
             onPress={signInWithGoogle}
