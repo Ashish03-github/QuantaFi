@@ -42,6 +42,20 @@ export const isPlatformIos = () =>{
   return Platform.OS === "ios" ? true : false
 }
 
+export const getFirstAndLastName = (fullName: string): { firstName: string; lastName: string } => {
+  if (!fullName) return { firstName: 'Guest', lastName: '' };
+  const nameParts = fullName.trim().split(/\s+/);
+
+  if (nameParts.length === 1) {
+    return { firstName: nameParts[0], lastName: '' };
+  }
+
+  return {
+    firstName: nameParts[0],
+    lastName: nameParts.slice(1).join(' ')
+  };
+};
+
 export async function signOut() {
   try {
     // Step 1: Firebase sign out

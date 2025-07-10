@@ -68,7 +68,11 @@ const Content: FC<ContentProps> = props => {
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
-  // console.log("Number ==>",typeof(loggedInUser.user?.userProfile.phoneNumber))
+  const userProfile = loggedInUser.user?.userProfile;
+  const showSaveInfoSheet = userProfile && (!userProfile.firstName || !userProfile.phoneNumber);
+  const firstNameMissing = userProfile && !userProfile.firstName;
+  const phoneMissing = userProfile && !userProfile.phoneNumber;
+
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
       dispatch(getLoggedinUserDetails());
@@ -159,35 +163,32 @@ const Content: FC<ContentProps> = props => {
       ) : null}
 
       {!loginReducer.userDetails?.emailVerified ? (
-        <BottomSheet keyboardAware={true} open height={verticalScale(350)} title="Verfiy your email">
-          <VerifyEmail />
-        </BottomSheet>
-      ) : !loggedInUser.loading &&
-          (!(loggedInUser.user?.userProfile?.firstName ||
-          !loggedInUser.user?.userProfile?.lastName ) &&
-          !loggedInUser.user?.userProfile?.phoneNumber) ? (
-        <BottomSheet 
-          open={true}
-          keyboardAware={true}
-          height={
-            (!loggedInUser.user?.userProfile?.firstName || !loggedInUser.user?.userProfile?.lastName)
-              ? verticalScale(480)  // show name + phone
-              : verticalScale(280)  // only phone
-          }
-          title="Save your profile details"
-        >
-          <SavePersonalInfo />
-        </BottomSheet>
+          <BottomSheet keyboardAware={true} open height={verticalScale(350)} title="Verfiy your email">
+            <VerifyEmail />
+          </BottomSheet>
+      ) : showSaveInfoSheet ? (
+          <BottomSheet
+            open={true}
+            keyboardAware={true}
+            height={
+              firstNameMissing
+                ? verticalScale(480)
+                : verticalScale(280)
+            }
+            title="Save your profile details"
+          >
+            <SavePersonalInfo />
+          </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
-        <BottomSheet
-          testID='sheet-text'
-          open={props.showBottomSheet}
-          onClose={props.onCloseBottomSheet}
-          height={props.bottomSheetHeight}
-          keyboardAware={true}
-          title={props.bottomSheetTitle}>
-          {props.bottomSheetContent}
-        </BottomSheet>
+          <BottomSheet
+            testID='sheet-text'
+            open={props.showBottomSheet}
+            onClose={props.onCloseBottomSheet}
+            height={props.bottomSheetHeight}
+            keyboardAware={true}
+            title={props.bottomSheetTitle}>
+            {props.bottomSheetContent}
+          </BottomSheet>
       ) : null}
     </SafeAreaView>
   );
