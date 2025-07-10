@@ -92,8 +92,8 @@ const styleFn = (
     color:Colors.white
   },
   noNotificationContainer:{
-    // height: SCREEN_HEIGHT - verticalScale(194),
-    ...Layout.fill,
+    height: SCREEN_HEIGHT - verticalScale(194),
+    ...Layout.fullWidth,
     ...Layout.alignItemsCenter,
     ...Layout.justifyContentCenter,
   },

@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "739922298425",
+    "firebase_url": "https://quantafi-default-rtdb.firebaseio.com",
     "project_id": "quantafi",
     "storage_bucket": "quantafi.firebasestorage.app"
   },
@@ -14,11 +15,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "739922298425-3am0br2ikv18bhpna998glvaa0d8ka2o.apps.googleusercontent.com",
+          "client_id": "739922298425-bpqrd15d35655q0pl42urkqov5m4apjh.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.thealgo.quantafi",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+            "certificate_hash": "9b5b7915c54c20ffc8190c655eb7ea7535131cc9"
           }
         },
         {

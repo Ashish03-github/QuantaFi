@@ -85,7 +85,8 @@ const stylesFn = (
       ...Fonts.sz10,
     },
     noItemFountContainer: {
-      ...Layout.fill,
+      ...Layout.fullWidth,
+      ...Layout.fullHeight,
       ...Layout.colCenter,
     },
     messageText: {

@@ -8,8 +8,12 @@ import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { configureGoogleSignIn } from './utils/SignInServices/googleSignInServices';
 
 const App = () => {
+
+  // google sign in
+  configureGoogleSignIn()
   // const {currentTheme} = useTheme();
 
   // const barStyle =
