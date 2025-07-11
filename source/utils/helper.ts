@@ -85,9 +85,9 @@ export async function signOut() {
     // Step 4: Apple Sign-Out (limited support)
     if (provider === 'apple') {
       try {
-        await appleAuth.performRequest({
-          requestedOperation: appleAuth.Operation.LOGOUT,
-        });
+        // await appleAuth.performRequest({
+        //   requestedOperation: appleAuth.Operation.LOGOUT,
+        // });
         console.log('Apple Sign-Out attempted');
       } catch (error) {
         console.warn('⚠️ Apple sign-out may not be supported:', error);
