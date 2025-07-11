@@ -104,11 +104,7 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
         throw new Error('Apple Sign-In failed - no identity token returned');
       }
 
-      const { identityToken, nonce, fullName } = appleAuthRequestResponse;
-      Alert.alert("Response", fullName,[{
-        text:'OK',
-        onPress:() =>{}
-      }])
+      const { identityToken, nonce, fullName, user, email } = appleAuthRequestResponse;
 
       // Extract or restore user name
       let firstName = 'Guest';
@@ -117,23 +113,23 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       if (fullName) {
         const { givenName, familyName } = fullName;
 
-        if (givenName) {
-          firstName = givenName;
-          lastName = familyName ?? '';
-        } else if (familyName) {
-          firstName = familyName;
-        }
+        if (givenName) firstName = givenName;
+        if (familyName) lastName = familyName;
 
-        // Store the name for future use
         await AsyncStorage.setItem('appleFirstName', firstName);
         await AsyncStorage.setItem('appleLastName', lastName);
       } else {
-        // Restore name from storage (repeat login)
         const storedFirstName = await AsyncStorage.getItem('appleFirstName');
         const storedLastName = await AsyncStorage.getItem('appleLastName');
         firstName = storedFirstName ?? 'Guest';
         lastName = storedLastName ?? '';
       }
+
+      // ✅ Show full Apple sign-in response in toast
+      showToast(
+        "success",
+        `Apple Sign-In Response:\n${JSON.stringify(appleAuthRequestResponse, null, 2)}`
+      );
 
       const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
       const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
@@ -141,16 +137,22 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
 
       await AsyncStorage.setItem('loginProvider', 'apple');
 
-      dispatch(loginWithApple({
-        idToken: firebaseIdToken,
-        firstName,
-        lastName
-      }, false));
+      dispatch(
+        loginWithApple(
+          {
+            idToken: firebaseIdToken,
+            firstName,
+            lastName,
+          },
+          false
+        )
+      );
     } catch (error) {
       console.error('Apple Sign-In error', error);
-      showToast('error', `Sign-In with Apple ID will only work on an iOS device.`);
+      showToast('error', 'Sign-In with Apple ID failed. Please try again on an iOS device.');
     }
   };
+
   
   return (
     <Animated.View testID={testID} style={styles.content} exiting={SlideOutLeft.duration(500)}>
