@@ -200,11 +200,11 @@ const LoginScreen = () => {
         lastName = storedLastName ?? '';
       }
 
-      // ✅ Show full Apple sign-in response in toast
-      showToast(
-        "success",
-        `Apple Sign-In Response:\n${JSON.stringify(appleAuthRequestResponse, null, 2)}`
-      );
+      // // ✅ Show full Apple sign-in response in toast
+      // showToast(
+      //   "success",
+      //   `Apple Sign-In Response:\n${JSON.stringify(appleAuthRequestResponse, null, 2)}`
+      // );
 
       const appleCredential = auth.AppleAuthProvider.credential(identityToken, nonce);
       const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
