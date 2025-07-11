@@ -180,6 +180,10 @@ const LoginScreen = () => {
       }
 
       const { identityToken, nonce, fullName } = appleAuthRequestResponse;
+      Alert.alert("Response", fullName,[{
+        text:'OK',
+        onPress:() =>{}
+      }])
 
       // Extract or restore user name
       let firstName = 'Guest';
@@ -190,7 +194,7 @@ const LoginScreen = () => {
 
         if (givenName) {
           firstName = givenName;
-          lastName = familyName ?? '';
+          // lastName = familyName ?? '';
         } else if (familyName) {
           firstName = familyName;
         }

@@ -4,6 +4,7 @@ import {
   Image,
   GestureResponderEvent,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
@@ -104,6 +105,10 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       }
 
       const { identityToken, nonce, fullName } = appleAuthRequestResponse;
+      Alert.alert("Response", fullName,[{
+        text:'OK',
+        onPress:() =>{}
+      }])
 
       // Extract or restore user name
       let firstName = 'Guest';
