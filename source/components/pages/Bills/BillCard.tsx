@@ -40,7 +40,7 @@ const BillCard = ({
       <View style={styles.billHeadingContainer}>
         <Text style={styles.billHeadingText}>{item?.name} </Text>
 
-        <View style={{flexDirection: 'row', flexWrap:"wrap"}}>
+        <View style={{flexDirection: 'row'}}>
           <Text style={styles.billTypeText}> {item?.category} </Text>
           <Text style={styles.billTypeText}> {item?.paymentMethod} </Text>
         </View>
