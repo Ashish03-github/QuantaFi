@@ -88,7 +88,6 @@ const Content: FC<ContentProps> = props => {
     React.useCallback(() => {
       const getLoggedInProvider = async () => {
         const provider = await AsyncStorage.getItem('loginProvider');
-        console.log("Content =>", provider); // ← Will now log correct value
         if (provider) {
           setLoginProvider(provider);
         }

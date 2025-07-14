@@ -100,15 +100,22 @@ const AddDebt = () => {
 
   // Logic
 
-  const formateAmount = (value: string, filed: string) => {
-    const rawValue = value.replace(/\D/g, '');
-    // const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
+  const formateAmount = (value: string, field: string) => {
+    // Allow only numbers and a single decimal point
+    let rawValue = value.replace(/[^0-9.]/g, '');
+
+    // Prevent multiple decimals
+    const parts = rawValue.split('.');
+    if (parts.length > 2) {
+      rawValue = parts[0] + '.' + parts.slice(1).join('');
+    }
+
     setState(prevVal => ({
       ...prevVal,
-      [filed]: {
+      [field]: {
         value: rawValue,
         error: '',
-        numericValue: rawValue,
+        numericValue: rawValue, // This will be passed as string or number later
       },
     }));
   };
@@ -215,7 +222,7 @@ const AddDebt = () => {
           testID='initial-amount-input'
           icon={<Dollar />}
           showCurrencyIcon={true}
-          keyboardType="number-pad"
+          keyboardType='decimal-pad'
           label="Initial debt amount"
           style={{...Layout.fullWidth}}
           error={state.initialAmount.error}
@@ -225,7 +232,7 @@ const AddDebt = () => {
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => formateAmount(value, 'initialAmount')}
           value={
-            state.initialAmount.value == ''
+            state.initialAmount.value === '' || state.initialAmount.value.endsWith('.')
               ? state.initialAmount.value
               : formatCurrency(state.initialAmount.value, false)
           }
@@ -277,7 +284,7 @@ const AddDebt = () => {
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => formateAmount(value, 'minimumPayment')}
           value={
-            state.minimumPayment.value == ''
+            state.minimumPayment.value === '' || state.minimumPayment.value.endsWith('.')
               ? state.minimumPayment.value
               : formatCurrency(state.minimumPayment.value, false)
           }

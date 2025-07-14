@@ -20,7 +20,7 @@ const useGetDebtComparision = () => {
 
     const getDebtComparision = async () =>{
         let { response, error } = await makeApiCall<DebtMethodInfo,DebtComparisonResponse>()
-        
+        console.log("Response =>",response)
         if (response?.success) {
             setComparisionData(response);
           }

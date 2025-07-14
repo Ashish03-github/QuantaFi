@@ -114,28 +114,26 @@ export const formatCurrency = (
   value: string | number | undefined,
   withSymbol: boolean = true
 ): string => {
-  const numeric = typeof value === 'string'
-    ? parseFloat(value.replace(/[^0-9.-]/g, ''))
+  if (value === undefined || value === null || value === '') {
+    return withSymbol ? '$0' : '0';
+  }
+
+  let numeric = typeof value === 'string'
+    ? parseFloat(value.replace(/[^0-9.]/g, ''))
     : Number(value);
 
-  if (isNaN(numeric)) return '0';
+  if (isNaN(numeric)) return withSymbol ? '$0' : '0';
 
-  const hasDecimal = numeric % 1 !== 0;
+  // Format to max 2 decimal digits (rounded)
+  const result = numeric.toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
 
-  if (withSymbol) {
-    return numeric.toLocaleString('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: hasDecimal ? 2 : 0,
-      maximumFractionDigits: hasDecimal ? 2 : 0,
-    });
-  } else {
-    return numeric.toLocaleString('en-US', {
-      minimumFractionDigits: hasDecimal ? 2 : 0,
-      maximumFractionDigits: hasDecimal ? 2 : 0,
-    });
-  }
+  return withSymbol ? `$${result}` : result;
 };
+
+
 
 // Removes formatting and returns plain numeric string.
 export const unformatCurrency = (value: string): string => {

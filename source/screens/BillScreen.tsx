@@ -125,7 +125,7 @@ const BillScreen = () => {
   const { categories } = useGetCategory();
   const { isPastBillsLoading, pastBills, getPastBills } = useGetPastBills(filterState);
   const {isUpcomingBillsLoading, upcomingBills, getUpcomingBills} = useGetUpcomingBills(filterState);
-  const { updatePaymentStatusLoading, updatePaymentStatus } = useUpdatePaymentStatusNew(selectedBill?._id);
+  const { updatePaymentStatusLoading, updatePaymentStatus } = useUpdatePaymentStatusNew();
 
   useFocusEffect(
     useCallback(() => {
@@ -153,18 +153,6 @@ const BillScreen = () => {
     setDropDownCategories(temCategories);
   }, [categories]);
   
-  React.useEffect(() => {
-    if (selectedBill?._id) {
-      let data = {
-        ...selectedBill,
-        status: 'Paid',
-        type: 'email',
-      };
-      updatePaymentStatus(data);
-      getUpcomingBills()
-      getPastBills()
-    }
-  }, [selectedBill]);
 
   React.useEffect(() => {
     setSelectedStartDate(filterState.startDate);
@@ -266,6 +254,33 @@ const BillScreen = () => {
     return returnValue;
   };
 
+  const handleMarkAsPaid = async (bill: IBills) => {
+    if (!bill?._id) return;
+
+    const updatedBill = {
+      ...bill,
+      status: 'Paid',
+      type: 'email',
+    };
+
+    try {
+      await updatePaymentStatus(updatedBill);
+      await getUpcomingBills();
+      await getPastBills();
+    } catch (err) {
+      console.error("Failed to mark bill as paid:", err);
+    }
+  };
+
+  const getEmptyMessage = () => {
+    if (selectedTab === 'Upcoming Bills') {
+      return 'No upcoming bills are due soon. You’re all caught up!';
+    } else if (selectedTab === 'Past Bills') {
+      return 'No past bills are available. You’re all caught up!';
+    }
+    return 'No bills found.';
+  };
+
   const renderBillList = () => {
     let data = selectedTab === 'Upcoming Bills' ? upcomingBills : pastBills;
     return (
@@ -279,7 +294,7 @@ const BillScreen = () => {
             item={item}
             selectedTab={selectedTab}
             onEditPress={() => navigateToUpdateBills(item)}
-            onMarkPaidPress={() => setSelectedBill(item)}
+            onMarkPaidPress={() => handleMarkAsPaid(item)}
           />
         )}
       />
@@ -325,18 +340,11 @@ const BillScreen = () => {
         {/* Bills List */}
         { isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />
-        ) : upcomingBills?.length !== 0 || pastBills?.length ? (
+        ) : (selectedTab === 'Upcoming Bills' && upcomingBills?.length) || (selectedTab === 'Past Bills' && pastBills?.length) ? (
           renderBillList()
         ) : (
           <View style={styles.noItemFountContainer}>
-            {
-              selectedTab === 'Upcoming Bills' ? 
-              <Text style={styles.messageText}>No upcoming bills are due soon. You’re all caught up!</Text> :
-              selectedTab === "Past Bills" ? 
-              <Text>No past bills are due soon. You’re all caught up!</Text>
-              :
-              <Text>No bills are due soon. You’re all caught up!</Text>
-            }
+            <Text style={styles.messageText}>{getEmptyMessage()}</Text>
           </View>
         )}
       </View>

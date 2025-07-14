@@ -5,6 +5,7 @@ import moment from 'moment';
 import { useTheme } from '../../hooks';
 import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
 import Button from './Button';
+import { moderateScale } from '../../theme/scale';
 
 interface SingleDatePickerProps {
   testID?:string;
@@ -87,7 +88,11 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
         withGradient={false}
         disabled={!selectedDate}
         textStyle={Fonts.mediumFontSize}
-        style={{ borderRadius: 100, marginTop: 10 }}
+        style={{ 
+          borderRadius: 100, 
+          marginTop: moderateScale(30),
+          marginHorizontal:moderateScale(16)
+        }}
         onPress={() => handleSubmit(moment(internalDate).format('YYYY-MM-DD'))}
       />
     </View>

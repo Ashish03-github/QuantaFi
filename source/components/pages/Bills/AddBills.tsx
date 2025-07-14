@@ -249,15 +249,20 @@ const AddBills = () => {
     return returnValue;
   };
 
-  const formateAmount = (value: string) => {
-    const rawValue = value.replace(/\D/g, '');
-    const formattedValue = rawValue
-      ? parseInt(rawValue, 10).toLocaleString('en-US')
-      : '';
+  const formateAmount = (value: string, field: string) => {
+    // Allow only digits and one decimal point
+    let rawValue = value.replace(/[^0-9.]/g, '');
+
+    // Prevent multiple decimals
+    const parts = rawValue.split('.');
+    if (parts.length > 2) {
+      rawValue = parts[0] + '.' + parts.slice(1).join('');
+    }
+
     setState(prevVal => ({
       ...prevVal,
-      amount: {
-        value: formattedValue,
+      [field]: {
+        value: rawValue,
         error: '',
         numericValue: rawValue,
       },
@@ -305,10 +310,10 @@ const AddBills = () => {
           placeholder={config.amount}
           style={{...Layout.fullWidth}}
           containerStyle={styles.containerStyle}
-          onChangeText={value => formateAmount(value)}
+          onChangeText={value => formateAmount(value, 'amount')}
           subContainerStyle={styles.subContainerStyle}
           value={
-            state.amount.value == ''
+            state.amount.value === '' || state.amount.value.endsWith('.')
               ? state.amount.value
               : formatCurrency(state.amount.value, false)
           }
