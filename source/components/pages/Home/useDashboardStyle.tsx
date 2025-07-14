@@ -164,7 +164,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     debtSectionContainer: {
       marginTop: scale(20),
       marginHorizontal: 20,
-      height: scale(211),
+      height: scale(216),
       borderBottomWidth: 1,
       borderBottomColor: Colors.backgroundColor2,
       // overflow:"hidden"
@@ -181,7 +181,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     },
     remainingDebtAndInterestItem: {
       width: '47%',
-      height: scale(78),
+      height: scale(85),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
       ...Layout.justifyContentEvenly,

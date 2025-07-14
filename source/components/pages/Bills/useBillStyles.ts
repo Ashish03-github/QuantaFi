@@ -2,7 +2,7 @@ import React from 'react';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {StyleSheet} from 'react-native';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import { isPlatformIos } from '../../../utils/helper';
 
 const useBillStyles = () => {
@@ -153,12 +153,14 @@ const stylesFn = (
     billItemContainer: {
       width: '100%',
       marginTop: scale(10),
-      height: isPlatformIos()? scale(115) : scale(120),
+      // ❌ REMOVE this fixed height:
+      // height: isPlatformIos()? scale(120) : scale(130),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
       paddingHorizontal: scale(16),
       paddingVertical: scale(10),
     },
+
     billHeadingContainer: {
       // flex:0.2,
       flexDirection: 'row',
@@ -166,7 +168,7 @@ const stylesFn = (
     },
     billHeadingText: {
       color: Colors.white,
-      ...Fonts.mediumFontSize,
+      ...Fonts.defaultFontSize,
       ...Fonts.font500,
     },
     billTypeTextContainer: {
@@ -189,9 +191,8 @@ const stylesFn = (
       marginHorizontal: scale(3),
     },
     billDetailsTextContainer: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      height: scale(32),
+      ...Layout.row,
+      ...Layout.justifyContentCenter
     },
     billDetailsText: {
       ...Fonts.sz11,
@@ -200,7 +201,8 @@ const stylesFn = (
     },
     billPriceContainer: {
       flexDirection: 'row',
-      marginTop:scale(5)
+      marginTop:scale(5),
+      // backgroundColor:"red"
     },
     priceAndDueDateContainer: {
       flex: 0.5,
@@ -216,6 +218,7 @@ const stylesFn = (
       ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
+      marginTop:verticalScale(2)
     },
     editAndMarkAsPaidContainer: {
       flex: 0.5,
