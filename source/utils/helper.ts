@@ -7,38 +7,38 @@ import RNRestart from "react-native-restart"
 
 
 export const getPastYearMonthRange = () => {
-    const monthNames = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
+  const monthNames = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
 
-    const colors = ['#006D32', '#B84B38', '#002C38']
-  
-    const result = [];
-    let index = 0;
-    const currentDate = new Date();
-    const startDate = new Date(currentDate.getFullYear() - 1, currentDate.getMonth(), 1);
+  const colors = ['#006D32', '#B84B38', '#002C38']
 
-  
-    while (
-      startDate.getFullYear() < currentDate.getFullYear() ||
-      (startDate.getFullYear() === currentDate.getFullYear() && startDate.getMonth() <= currentDate.getMonth())
-    ) {
-      if ( index > 2 ) index = 0
-      result.push({
-        totalBudget: 0, 
-        totalExpenses: 0,
-        month: ` ${monthNames[startDate.getMonth()]} ${startDate.getFullYear().toString()}`,
-        color : colors[index]
-      });
-      startDate.setMonth(startDate.getMonth() + 1);
-      index ++ 
-    }
-  
-    return result
+  const result = [];
+  let index = 0;
+  const currentDate = new Date();
+  const startDate = new Date(currentDate.getFullYear() - 1, currentDate.getMonth(), 1);
+
+
+  while (
+    startDate.getFullYear() < currentDate.getFullYear() ||
+    (startDate.getFullYear() === currentDate.getFullYear() && startDate.getMonth() <= currentDate.getMonth())
+  ) {
+    if (index > 2) index = 0
+    result.push({
+      totalBudget: 0,
+      totalExpenses: 0,
+      month: ` ${monthNames[startDate.getMonth()]} ${startDate.getFullYear().toString()}`,
+      color: colors[index]
+    });
+    startDate.setMonth(startDate.getMonth() + 1);
+    index++
+  }
+
+  return result
 }
 
-export const isPlatformIos = () =>{
+export const isPlatformIos = () => {
   return Platform.OS === "ios" ? true : false
 }
 
@@ -66,12 +66,12 @@ export async function signOut() {
 
     // Step 2: Get login provider
     const provider = await AsyncStorage.getItem('loginProvider');
-    console.log('Auth Provider =>', provider);
+    // console.log('Auth Provider =>', provider);
 
     // Step 3: Revoke Google Access
     if (provider === 'google') {
       try {
-        const hasSignedInBefore = await GoogleSignin.hasPreviousSignIn();
+        const hasSignedInBefore = GoogleSignin.hasPreviousSignIn();
         if (hasSignedInBefore) {
           await GoogleSignin.revokeAccess();
           await GoogleSignin.signOut();

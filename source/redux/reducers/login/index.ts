@@ -1,9 +1,9 @@
-import {createSlice} from '@reduxjs/toolkit';
-import type {PayloadAction} from '@reduxjs/toolkit';
-import {LoginError, LoginState, LoginSuccess} from './index.types';
-import {storeUserData, clearStorage} from './index.action';
-import {RootState} from '../../store';
-import {recordError} from '../../../utils/log';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import { LoginError, LoginState, LoginSuccess } from './index.types';
+import { storeUserData, clearStorage } from './index.action';
+import { RootState } from '../../store';
+import { recordError } from '../../../utils/log';
 import { Alert } from 'react-native';
 
 const initialState: LoginState = {
@@ -21,7 +21,7 @@ export const loginSlice = createSlice({
       state.loading = false;
       state.error = undefined;
       state.userDetails = action.payload;
-
+      // console.log("After Login =>", action.payload)
       storeUserData(action.payload)
         .then(res =>
           console.log(
