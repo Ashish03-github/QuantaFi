@@ -1,19 +1,18 @@
 import {StatusBar, StyleSheet} from 'react-native';
-import React, { useEffect } from 'react';
+import React, {useEffect} from 'react';
 
 // import {useTheme} from './hooks';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { configureGoogleSignIn } from './utils/SignInServices/googleSignInServices';
+import {configureGoogleSignIn} from './utils/SignInServices/googleSignInServices';
 
 const App = () => {
-
   // google sign in
-  configureGoogleSignIn()
+  configureGoogleSignIn();
   // const {currentTheme} = useTheme();
 
   // const barStyle =
@@ -32,7 +31,6 @@ const App = () => {
           backgroundColor="rgba(0,0,0,0)"
           translucent
         />
-
         <Navigation />
         <FlashMessage position="top" />
       </SafeAreaProvider>

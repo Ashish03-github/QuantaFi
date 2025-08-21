@@ -42,22 +42,27 @@ import NotificationScreen from '../screens/NotificationScreen';
 import BootSplash from 'react-native-bootsplash';
 import {RootState} from '../redux/store';
 
-import notifee, { EventType, AuthorizationStatus, Notification } from '@notifee/react-native';
+import notifee, {
+  EventType,
+  AuthorizationStatus,
+  Notification,
+} from '@notifee/react-native';
 import {registerFCMToken} from '../utils/FCMService/FCMToken';
-import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import messaging, {
+  FirebaseMessagingTypes,
+} from '@react-native-firebase/messaging';
 import DeviceInfo, {getUniqueId} from 'react-native-device-info';
 import {DeviceEventEmitter} from 'react-native';
 import {useSnoozeReminder, useUpdateDeviceToken} from '../hooks';
 import BottomSheet from '../components/common/BottomSheet';
-import { ModalBottomSheet, NotificationSheet } from '../components/common';
-import { createNotificationChannel } from '../utils/FCMService/NotificationUtils';
+import {ModalBottomSheet, NotificationSheet} from '../components/common';
+import {createNotificationChannel} from '../utils/FCMService/NotificationUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { timeZone } from '../utils/datetime';
-import { useNotificationStore } from '../zustang/store/useNotificationStore';
-import { verticalScale } from '../theme/scale';
+import {timeZone} from '../utils/datetime';
+import {useNotificationStore} from '../zustang/store/useNotificationStore';
+import {verticalScale} from '../theme/scale';
 // import { navigate, navigationRef } from '../utils/FCMService/NavigationServices';
 // import notifee, { EventType } from '@notifee/react-native';
-
 
 export type RootStackParamList = {
   Root: undefined;
@@ -74,7 +79,7 @@ export type RootDrawerParamList = {
   Expenses: undefined;
   Debt?: undefined;
   AddDebt: {id?: string};
-  Notifications?: { fromNotification?: boolean };
+  Notifications?: {fromNotification?: boolean};
   MyProfile?: undefined;
   Bills?: undefined;
   AddBill: {data?: IBills};
@@ -158,7 +163,7 @@ type NotifyData = {
     smallIcon: string;
     actions?: {
       title: string;
-      pressAction: { id: string };
+      pressAction: {id: string};
     }[];
   };
 } | null;
@@ -168,11 +173,11 @@ export default function App() {
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
   const [isNotify, setIsNotify] = React.useState(false);
   const [notifyData, setNotifyData] = React.useState<NotifyData | null>(null);
-  const navigationRef:any = React.createRef()
-  const [ navigateTo, setNavigateTo ] = React.useState<string>('')
+  const navigationRef: any = React.createRef();
+  const [navigateTo, setNavigateTo] = React.useState<string>('');
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  const { updateDeviceToken } = useUpdateDeviceToken();
-  const { snoozeReminder } = useSnoozeReminder()
+  const {updateDeviceToken} = useUpdateDeviceToken();
+  const {snoozeReminder} = useSnoozeReminder();
   const store = useNotificationStore.getState();
 
   React.useEffect(() => {
@@ -193,7 +198,6 @@ export default function App() {
     getUserData();
   }, [dispatch]);
 
-
   React.useEffect(() => {
     (async function () {
       if (loginReducer.userDetails?.success) {
@@ -205,19 +209,19 @@ export default function App() {
   async function onNotification() {
     // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
-    
+
     if (settings.authorizationStatus < AuthorizationStatus.AUTHORIZED) {
       setIsNotify(true);
     }
 
     let tokenData = await registerFCMToken();
-    console.log("FCM TOKEN =>",tokenData)
-    
+    console.log('FCM TOKEN =>', tokenData);
+
     const deviceId = await getUniqueId();
     const formData = {
       fcmToken: tokenData?.fcmToken,
       deviceType: tokenData?.deviceType,
-      timeZone:timeZone
+      timeZone: timeZone,
       // unique_device_id: tokenData?.device_type,
     };
 
@@ -232,14 +236,17 @@ export default function App() {
         // console.log(e);
       });
 
-    messaging().onMessage( async remoteMessage => {
+    messaging().onMessage(async remoteMessage => {
       //console.log("onMessage",remoteMessage)
-       const actions = remoteMessage?.data?.isSnoozeable === 'true'
-      ? [{
-          title: 'Snooze',
-          pressAction: { id: 'snooze' }
-        }]
-      : undefined;
+      const actions =
+        remoteMessage?.data?.isSnoozeable === 'true'
+          ? [
+              {
+                title: 'Snooze',
+                pressAction: {id: 'snooze'},
+              },
+            ]
+          : undefined;
 
       if (remoteMessage.notification) {
         const notificationData = {
@@ -253,7 +260,7 @@ export default function App() {
               id: 'default',
               launchActivity: 'default',
             },
-            ...(actions ? { actions } : {})
+            ...(actions ? {actions} : {}),
           },
           data: {
             reminderId: remoteMessage?.data?.reminderId || '',
@@ -262,7 +269,7 @@ export default function App() {
         };
 
         store.setUnreadNotification({
-          id:remoteMessage?.data?.reminderId || '',
+          id: remoteMessage?.data?.reminderId || '',
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -272,7 +279,7 @@ export default function App() {
         // setNotifyData(notificationData);
         // notifee.displayNotification(notificationData);
         // setIsNotify(true);
-        setNavigateTo("Notifications");
+        setNavigateTo('Notifications');
         notifee.displayNotification(notificationData);
         setTimeout(() => {
           setNotifyData(notificationData);
@@ -284,14 +291,16 @@ export default function App() {
       // await handleNotification(remoteMessage)
     });
 
-
     messaging().onNotificationOpenedApp(async remoteMessage => {
-      const actions = remoteMessage?.data?.isSnoozeable === 'true'
-      ? [{
-          title: 'Snooze',
-          pressAction: { id: 'snooze' }
-        }]
-      : undefined;
+      const actions =
+        remoteMessage?.data?.isSnoozeable === 'true'
+          ? [
+              {
+                title: 'Snooze',
+                pressAction: {id: 'snooze'},
+              },
+            ]
+          : undefined;
 
       if (remoteMessage.notification) {
         const notificationData = {
@@ -300,18 +309,18 @@ export default function App() {
           android: {
             channelId: 'default',
             smallIcon: 'ic_launcher',
-            pressAction:{
-              id:"default",
-              launchActivity:'default'
+            pressAction: {
+              id: 'default',
+              launchActivity: 'default',
             },
-            ...(actions ? { actions } : {})
+            ...(actions ? {actions} : {}),
           },
           data: {
             reminderId: remoteMessage?.data?.reminderId || '',
-          }
+          },
         };
         store.setUnreadNotification({
-          id:remoteMessage?.data?.reminderId || '',
+          id: remoteMessage?.data?.reminderId || '',
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -324,22 +333,23 @@ export default function App() {
           android: {
             channelId: 'default',
             smallIcon: 'ic_launcher',
-            actions: remoteMessage.data?.isSnoozeable === 'true'
-              ? [{ title: 'Snooze', pressAction: { id: 'snooze' } }]
-              : undefined
-          }
+            actions:
+              remoteMessage.data?.isSnoozeable === 'true'
+                ? [{title: 'Snooze', pressAction: {id: 'snooze'}}]
+                : undefined,
+          },
         });
         await notifee.displayNotification(notificationData);
-        setNavigateTo("Notifications");
+        setNavigateTo('Notifications');
       }
 
       // await handleNotification(remoteMessage)
     });
 
-    notifee.onForegroundEvent(async ({ type, detail }) => {
+    notifee.onForegroundEvent(async ({type, detail}) => {
       if (!detail?.notification) return;
 
-      const { notification } = detail;
+      const {notification} = detail;
       const isSnoozeable = notification?.data?.isSnoozeable === 'true';
 
       switch (type) {
@@ -361,7 +371,7 @@ export default function App() {
                   ? [
                       {
                         title: 'Snooze',
-                        pressAction: { id: 'snooze' },
+                        pressAction: {id: 'snooze'},
                       },
                     ]
                   : undefined,
@@ -373,7 +383,6 @@ export default function App() {
           break;
       }
     });
-    
   }
 
   async function handleSnooze(notification: Notification) {
@@ -390,7 +399,7 @@ export default function App() {
       return;
     }
 
-    let payload = { reminderId: reminderId, days: 1 };
+    let payload = {reminderId: reminderId, days: 1};
     await snoozeReminder(payload);
 
     await notifee.cancelNotification(notification?.id || reminderId);
@@ -398,36 +407,44 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer ref={navigationRef} onReady={() => BootSplash.hide({fade: true})}>
+    <NavigationContainer
+      ref={navigationRef}
+      onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
 
       {notifyData !== null ? (
         <ModalBottomSheet
           open={true}
           height={verticalScale(250)}
-          onClose={()=>{
-            setIsNotify(false)
-            setNotifyData(null)
+          onClose={() => {
+            setIsNotify(false);
+            setNotifyData(null);
           }}
           title={notifyData?.title || 'New Notification'}>
-            <NotificationSheet
-              content={notifyData?.body || "You have recieved message tap to check notification."}
-              isSnoozable={notifyData?.android?.actions && notifyData?.android?.actions[0]?.title === "Snooze"}
-              onSnooze={async ()=>{
-                await handleSnooze(notifyData)
-                setIsNotify(false)
-                setNotifyData(null)
-              }}
-              onCancel={() => {
-                setIsNotify(false);
-                setNotifyData(null);
-              }}
-              onPress={()=>{
-                setIsNotify(false);
-                setNotifyData(null);
-                navigationRef.current.navigate(navigateTo)
-              }}
-            />
+          <NotificationSheet
+            content={
+              notifyData?.body ||
+              'You have recieved message tap to check notification.'
+            }
+            isSnoozable={
+              notifyData?.android?.actions &&
+              notifyData?.android?.actions[0]?.title === 'Snooze'
+            }
+            onSnooze={async () => {
+              await handleSnooze(notifyData);
+              setIsNotify(false);
+              setNotifyData(null);
+            }}
+            onCancel={() => {
+              setIsNotify(false);
+              setNotifyData(null);
+            }}
+            onPress={() => {
+              setIsNotify(false);
+              setNotifyData(null);
+              navigationRef.current.navigate(navigateTo);
+            }}
+          />
         </ModalBottomSheet>
       ) : null}
     </NavigationContainer>
