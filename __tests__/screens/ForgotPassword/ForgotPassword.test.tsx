@@ -33,7 +33,7 @@ jest.mock('@react-navigation/native', () => ({
 
 // Mock step components
 // require('../../../source/components/pages/PreAuth')
-jest.mock('../../../source/components/pages/PreAuth', () => {
+jest.mock('../../../source/module/Auth/components/page', () => {
   const React = require('react');
   const { TextInput, Button, Text } = require('react-native');
 

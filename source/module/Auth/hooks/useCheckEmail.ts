@@ -1,8 +1,6 @@
-import {View, Text} from 'react-native';
-import React from 'react';
-import useApi from './useApi';
-import {IForgotPasswordReq, IForgotPasswordRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IForgotPasswordReq, IForgotPasswordRes} from '../types';
+import useToast from '../../../hooks/useToast';
 
 const useCheckEmail = () => {
   const {loading: forgotPasswordLoading, makeApiCall} = useApi({
@@ -18,10 +16,6 @@ const useCheckEmail = () => {
     >(formData);
 
     if (response?.success) {
-      // showToast(
-      //   'success',
-      //   'A verification code has been sent to your email address.',
-      // );
       showToast('success', response.message);
       return response;
     }
@@ -39,3 +33,5 @@ const useCheckEmail = () => {
 };
 
 export default useCheckEmail;
+
+

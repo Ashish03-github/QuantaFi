@@ -1,8 +1,6 @@
-import {View, Text} from 'react-native';
-import React from 'react';
-import useApi from './useApi';
-import {IRegisterAccountReq, IRegisterAccountRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IRegisterAccountReq, IRegisterAccountRes} from '../types';
+import useToast from '../../../hooks/useToast';
 
 const useRegisterAccount = () => {
   const {loading: registerAccountLoading, makeApiCall} = useApi({
@@ -35,3 +33,5 @@ const useRegisterAccount = () => {
 };
 
 export default useRegisterAccount;
+
+

@@ -1,10 +1,10 @@
 import {View, Text, StyleSheet, Platform} from 'react-native';
 import React from 'react';
-import {useTheme} from '../../../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import { isPlatformIos } from '../../../utils/helper';
-import { SCREEN_WIDTH } from '../../../theme/layout';
-import { moderateScale, scale, verticalScale } from '../../../theme/scale';
+import {useTheme} from '../../../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import { isPlatformIos } from '../../../../utils/helper';
+import { SCREEN_WIDTH } from '../../../../theme/layout';
+import { moderateScale, scale, verticalScale } from '../../../../theme/scale';
 
 const usePreAuthStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -24,7 +24,6 @@ const stylesFn = (
   StyleSheet.create({
     content: {
       paddingHorizontal: isPlatformIos() ? 16 : 0
-      // ...Layout.alignItemsStart,
     },
     logo: {
       height: 40,
@@ -49,7 +48,6 @@ const stylesFn = (
       ...Layout.justifyContentCenter,
       width: SCREEN_WIDTH - scale(40),
       marginVertical: verticalScale(10),
-      // backgroundColor:'red'
     },
     line: {
       ...Layout.screenWidth,
@@ -67,12 +65,6 @@ const stylesFn = (
       paddingVertical: moderateScale(5),
       paddingHorizontal: moderateScale(16),
       marginTop:verticalScale(10)
-      // width:scale(SCREEN_WIDTH*0.35),
-      // borderRadius:scale(30),
-      // height:scale(30),
-      // width:scale(SCREEN_WIDTH*0.35),
-      // height:scale(30),
-      // borderRadius:scale(20)
     },
     smallButtonIos:{
       width:scale(SCREEN_WIDTH*0.4),
@@ -80,8 +72,6 @@ const stylesFn = (
       height:scale(30),
       marginHorizontal:moderateScale(3),
       marginTop:verticalScale(10)
-      // paddingVertical: moderateScale(5),
-      // paddingHorizontal: moderateScale(20)
     },
     bottomBtn: {
       ...Layout.alignItemSelfCenter,
@@ -91,3 +81,5 @@ const stylesFn = (
   });
 
 export default usePreAuthStyles;
+
+

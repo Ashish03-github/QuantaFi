@@ -3,7 +3,7 @@ import { createMockStore } from "../../__mocks__/mockStore";
 import { fireEvent, render, RenderAPI, waitFor } from "@testing-library/react-native";
 import { Provider } from "react-redux";
 import { RegisterScreen } from "../../../source/screens";
-import { RegisterStep2 } from "../../../source/components/pages/PreAuth";
+import { RegisterStep2 } from "../../../source/module/Auth/components/page";
 
 const mockRegisterAccount = jest.fn();
 const mockShowToast = jest.fn();

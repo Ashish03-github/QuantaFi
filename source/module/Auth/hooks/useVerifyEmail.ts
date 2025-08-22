@@ -1,19 +1,18 @@
-import {View, Text} from 'react-native';
 import React from 'react';
-import useApi from './useApi';
-import {IForgotPasswordReq, IForgotPasswordRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IVerifyCodeReq, IForgotPasswordRes} from '../types';
+import useToast from '../../../hooks/useToast';
 
-const useResendCode = () => {
-  const {loading: resendCodeLoading, makeApiCall} = useApi({
-    url: '/auth/resend-otp',
+const useVerifyEmail = () => {
+  const {loading: verifyEmailLoading, makeApiCall} = useApi({
+    url: '/auth/verify-email-token',
     method: 'POST',
   });
   const {showToast} = useToast();
 
-  const resendCode = async (formData: IForgotPasswordReq) => {
+  const verifyEmail = async (formData: IVerifyCodeReq) => {
     const {response, error} = await makeApiCall<
-      IForgotPasswordReq,
+      IVerifyCodeReq,
       IForgotPasswordRes
     >(formData);
 
@@ -31,7 +30,9 @@ const useResendCode = () => {
       showToast('error', error.message);
     }
   };
-  return {resendCodeLoading, resendCode};
+  return {verifyEmailLoading, verifyEmail};
 };
 
-export default useResendCode;
+export default useVerifyEmail;
+
+

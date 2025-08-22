@@ -3,7 +3,7 @@ import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
 import {useTheme} from '../hooks';
-import {usePreAuthStyles} from '../components/pages/PreAuth';
+import {usePreAuthStyles} from '../module/Auth/components/page';
 import {Button, ContentLogin} from '../components/common';
 
 const StartScreen = () => {

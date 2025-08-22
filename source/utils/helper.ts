@@ -99,7 +99,7 @@ export async function signOut() {
     console.log('AsyncStorage cleared');
 
     // Step 6: Restart the app
-    RNRestart.restart();
+    // RNRestart.restart();
 
   } catch (error) {
     console.error('Error during full sign-out:', error);

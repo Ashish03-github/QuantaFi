@@ -1,8 +1,6 @@
-import {View, Text} from 'react-native';
-import React from 'react';
-import useApi from './useApi';
-import {IVerifyCodeReq, IForgotPasswordRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IVerifyCodeReq, IForgotPasswordRes} from '../types';
+import useToast from '../../../hooks/useToast';
 
 const useVerifyCode = () => {
   const {loading: verifyCodeLoading, makeApiCall} = useApi({
@@ -35,3 +33,5 @@ const useVerifyCode = () => {
 };
 
 export default useVerifyCode;
+
+

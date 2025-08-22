@@ -1,8 +1,6 @@
-import {View, Text} from 'react-native';
-import React from 'react';
-import useApi from './useApi';
-import {IResetPasswordReq, IForgotPasswordRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IResetPasswordReq, IForgotPasswordRes} from '../types';
+import useToast from '../../../hooks/useToast';
 
 const useChangeForgotPassword = () => {
   const {loading: changePasswordLoading, makeApiCall} = useApi({
@@ -35,3 +33,5 @@ const useChangeForgotPassword = () => {
 };
 
 export default useChangeForgotPassword;
+
+

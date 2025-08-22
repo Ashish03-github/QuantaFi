@@ -1,11 +1,11 @@
 import React from 'react';
 import {useDispatch, useSelector} from 'react-redux';
-import {registerUser} from '../redux/reducers/login/index.action';
-import {ContentLogin} from '../components/common';
-import {RegisterStep1, RegisterStep2} from '../components/pages/PreAuth';
-import {validateEmail, validatePassword} from '../utils/validations';
-import {useRegisterAccount, useResendCode} from '../hooks';
-import {RootState} from '../redux/store';
+import {registerUser} from '../../../redux/reducers/login/index.action';
+import {ContentLogin} from '../../../components/common';
+import {RegisterStep1, RegisterStep2} from '../components/page';
+import {validateEmail, validatePassword} from '../../../utils/validations';
+import {useRegisterAccount, useResendCode} from '../../../hooks';
+import {RootState} from '../../../redux/store';
 
 const RegisterScreen = () => {
   const dispatch = useDispatch();
