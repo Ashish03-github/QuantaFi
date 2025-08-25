@@ -8,12 +8,12 @@ import {
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
-import {DrawerNavigation} from '../../../navigation';
+import {DrawerNavigation} from '../../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
-import {useTheme} from '../../../hooks';
-import {Button, InputBox, SimpleButton} from '../../common';
-import {EmailIcon, LockIcon} from '../../../../assets/icons';
-import {IForgotPasswordState} from './index.type';
+import {useTheme} from '../../../../hooks';
+import {Button, InputBox, SimpleButton} from '../../../../components/common';
+import {EmailIcon, LockIcon} from '../../../../../assets/icons';
+import { IForgotPasswordState } from '.';
 
 interface RegisterStep2Props {
   handleValidateCode?: (event: GestureResponderEvent) => void;
@@ -21,7 +21,7 @@ interface RegisterStep2Props {
   setState: (value: React.SetStateAction<IForgotPasswordState>) => void;
   state: IForgotPasswordState;
   loading?: boolean;
-  testID?:string;
+  testID?: string;
 }
 
 const RegisterStep2: React.FC<RegisterStep2Props> = ({
@@ -30,18 +30,21 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
   setState,
   state,
   loading,
-  testID
+  testID,
 }) => {
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
 
   return (
-    <Animated.View testID={testID} style={styles.content} exiting={SlideOutLeft.duration(500)}>
+    <Animated.View
+      testID={testID}
+      style={styles.content}
+      exiting={SlideOutLeft.duration(500)}>
       <Image source={Colors.logo} style={styles.logo} />
       <Text style={styles.subheading}>{'Register\nyour account'}</Text>
       <InputBox
-        testID='email-field-step-2'
+        testID="email-field-step-2"
         editable={false}
         label="Email address"
         icon={
@@ -61,7 +64,7 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
         containerStyle={{marginTop: 20, marginBottom: 15}}
       />
       <InputBox
-        testID='secure-code-field'
+        testID="secure-code-field"
         label="Secure Code"
         icon={
           <LockIcon
@@ -91,7 +94,7 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
           {marginTop: 20},
         ]}>
         <Button
-          testID='register-button-step-2'
+          testID="register-button-step-2"
           icon={
             loading ? (
               <ActivityIndicator size={25} color={Colors.white} />
@@ -103,7 +106,7 @@ const RegisterStep2: React.FC<RegisterStep2Props> = ({
           disabled={loading}
         />
         <SimpleButton
-          testID='resend-code'
+          testID="resend-code"
           label="Resend secure code"
           style={styles.bottomBtn}
           onPress={handleResendCode}

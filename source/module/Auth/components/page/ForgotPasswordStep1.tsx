@@ -8,12 +8,12 @@ import {
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
-import {DrawerNavigation} from '../../../navigation';
+import {DrawerNavigation} from '../../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
-import {useTheme} from '../../../hooks';
-import {Button, InputBox, SimpleButton} from '../../common';
-import {EmailIcon, LockIcon} from '../../../../assets/icons';
-import {IForgotPasswordState} from './index.type';
+import {useTheme} from '../../../../hooks';
+import {Button, InputBox, SimpleButton} from '../../../../components/common';
+import {EmailIcon, LockIcon} from '../../../../../assets/icons';
+import { IForgotPasswordState } from '.';
 
 interface ForgotPasswordStep1Props {
   handleVerifyEmail?: (event: GestureResponderEvent) => void;

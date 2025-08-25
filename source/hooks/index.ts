@@ -4,17 +4,18 @@
 export {default as useToast} from './useToast';
 export {default as useTheme} from './useTheme';
 export {default as useKeyboard} from './useKeyboard';
+export {useLogin} from '../module/Auth/Index';
 
 // ====================
 // API HOOKS
 // ====================
 export {default as useSaveDebt} from './useSaveDebt';
-export {default as useCheckEmail} from './useCheckEmail';
-export {default as useVerifyCode} from './useVerifyCode';
-export {default as useResendCode} from './useResendCode';
+export { useCheckEmail } from '../module/Auth/Index';
+export { useVerifyCode } from '../module/Auth/Index';
+export { useResendCode } from '../module/Auth/Index';
 export {default as useGetExpenses} from './useGetExpenses';
 export {default as useGetCategory} from './useGetCategory';
-export {default as useVerifyEmail} from './useVerifyEmail';
+export { useVerifyEmail } from '../module/Auth/Index';
 export {default as useSaveExpense} from './useSaveExpense';
 export {default as useRefreshToken} from './useRefreshToken';
 export {default as useUpdateBudget} from './useUpdateBudget';
@@ -28,8 +29,8 @@ export {default as useDeleteMyAccount} from './useDeleteMyAccount';
 export {default as useGetOrSaveBudget} from './useGetOrSaveBudget';
 export {default as useSaveProfileInfo} from './useSaveProfileInfo';
 export {default as useGetBudgetTrends} from './useGetBudgetTrends';
-export {default as useRegisterAccount} from './useRegisterAccount';
-export {default as useSignInWithGoogle} from './useSignInWithGoogle';
+export { useRegisterAccount } from '../module/Auth/Index';
+export { useSignInWithGoogle } from '../module/Auth/Index';
 export {default as useGetNotifications} from './useGetNotifications';
 export {default as useGetBudgetSummary} from './useGetBudgetSummary';
 export {default as useGetExpensesChart} from './useGetExpensesChart';

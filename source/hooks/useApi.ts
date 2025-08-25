@@ -9,6 +9,7 @@ import { BASE_URL } from '../theme/variables';
 import { logoutUser } from '../redux/reducers/login/index.action';
 import { signOut } from '../utils/helper';
 import useToast from './useToast';
+import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
 interface Props {
   url: string;
@@ -91,6 +92,15 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           message: error.message,
           stack: error.stack,
           config: error.config,
+        });
+
+        CrashReporter.reportApiFailure(config.url, error, {
+          url: url,
+          method: config.method,
+          status: error.response?.status,
+          reason: error,
+          userId: loggedInUser.user?.userProfile._id || "",
+          email: loggedInUser.user?.userProfile.email || "",
         });
 
         if (error.response?.status === 401) {

@@ -1,17 +1,17 @@
 import React from 'react';
-import {ContentLogin} from '../components/common';
+import {ContentLogin} from '../../../components/common';
 import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
+import {DrawerNavigation} from '../../../navigation';
 import {
   ForgotPasswordStep1,
   ForgotPasswordStep2,
   ForgotPasswordStep3,
-} from '../components/pages/PreAuth';
-import {validateEmail, validatePassword} from '../utils/validations';
-import {IForgotPasswordState} from '../components/pages/PreAuth/index.type';
-import {useCheckEmail, useVerifyCode} from '../hooks';
-import useChangeForgotPassword from '../hooks/useChangeForgotPassword';
-import useResendCode from '../hooks/useResendCode';
+} from '../components/page';
+import {validateEmail, validatePassword} from '../../../utils/validations';
+import {IForgotPasswordState} from '../components/page';
+import {useCheckEmail, useVerifyCode} from '../../../hooks';
+import {useChangeForgotPassword} from '../hooks';
+import {useResendCode} from '../../../hooks';
 
 const ForgotPasswordScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
@@ -50,7 +50,7 @@ const ForgotPasswordScreen = () => {
       }
     }
   };
-  
+
   const handleResendEmail = async () => {
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
@@ -75,8 +75,6 @@ const ForgotPasswordScreen = () => {
   };
 
   const handleVerifyCode = async () => {
-    //console.log("Handle Verify Code ==>",state);
-    
     if (!validateEmail(state.email.value)) {
       setState(prevVal => ({
         ...prevVal,
@@ -98,8 +96,6 @@ const ForgotPasswordScreen = () => {
         email: state.email.value,
         otp: state.code.value,
       });
-      //console.log("Verify Otp response =>",data);
-      
       if (data?.success) {
         setState(prevVal => ({
           ...prevVal,
@@ -114,11 +110,9 @@ const ForgotPasswordScreen = () => {
   };
 
   const handleChangePassword = async () => {
-
     let hasError = false;
 
     if (!validateEmail(state.email.value)) {
-      //console.log("Valid email",!validateEmail(state.email.value), "state",state.email.value);
       hasError = true;
       setState(prevVal => ({
         ...prevVal,
@@ -130,7 +124,6 @@ const ForgotPasswordScreen = () => {
     }
 
     if (state.code.value.length !== 6) {
-      //console.log("Valid code",state.code.value.length !== 6, "state",state.code.value);
       hasError = true;
       setState(prevVal => ({
         ...prevVal,
@@ -142,7 +135,6 @@ const ForgotPasswordScreen = () => {
     }
 
     if (!validatePassword(state.password.value)) {
-      //console.log("Valid password",!validatePassword(state.password.value), "state",state.password.value);
       hasError = true;
       setState(prevVal => ({
         ...prevVal,
@@ -154,8 +146,6 @@ const ForgotPasswordScreen = () => {
       }));
     }
 
-    //console.log("Has Error =>",hasError);
-    
     if (hasError) return;
 
     const data = await changePassword({

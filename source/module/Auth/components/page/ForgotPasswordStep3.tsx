@@ -8,10 +8,10 @@ import {
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import React from 'react';
 import usePreAuthStyles from './usePreAuthStyles';
-import {useTheme} from '../../../hooks';
-import {Button, InputBox} from '../../common';
-import {EmailIcon, LockIcon} from '../../../../assets/icons';
-import {IForgotPasswordState} from './index.type';
+import {useTheme} from '../../../../hooks';
+import {Button, InputBox} from '../../../../components/common';
+import {EmailIcon, LockIcon} from '../../../../../assets/icons';
+import { IForgotPasswordState } from '.';
 
 interface ForgotPasswordStep3Props {
   handleChangePassword?: (event: GestureResponderEvent) => void;
@@ -28,7 +28,7 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
 }) => {
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();
-  
+
   return (
     <Animated.View
       style={styles.content}
@@ -48,7 +48,7 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
         value={state.email.value}
         error={state.email.error}
         onChangeText={value =>
-          setState(prevVal => ({
+          setState((prevVal: IForgotPasswordState) => ({
             ...prevVal,
             email: {value, error: ''},
           }))
@@ -68,11 +68,14 @@ const ForgotPasswordStep3: React.FC<ForgotPasswordStep3Props> = ({
         keyboardType="email-address"
         error={state.password.error}
         onChangeText={value =>
-          setState(prevVal => ({
+          setState((prevVal: IForgotPasswordState) => ({
             ...prevVal,
             password: {
               value,
-              error: prevVal.password.error && value.length >= 6 ? '' : prevVal.password.error,
+              error:
+                prevVal.password.error && value.length >= 6
+                  ? ''
+                  : prevVal.password.error,
             },
           }))
         }
