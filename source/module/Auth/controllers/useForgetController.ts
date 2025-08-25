@@ -5,6 +5,9 @@ import { DrawerNavigation } from '../../../navigation';
 import { useNavigation } from '@react-navigation/native';
 import { IForgotPasswordState } from '../Index';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import { getCrashlytics } from '@react-native-firebase/crashlytics';
+
+const crashlytics = getCrashlytics();
 
 const useForgetController = () => {
     const navigation = useNavigation<DrawerNavigation>();

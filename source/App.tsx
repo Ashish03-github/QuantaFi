@@ -13,9 +13,6 @@ import {
   log as crashlyticsLog,
 } from '@react-native-firebase/crashlytics';
 import CrashReporter from './utils/Crashlytics/CrashReporter';
-import {loginSliceValue} from './redux/reducers/login/index.action';
-import {useSelector} from 'react-redux';
-import {loggedInUserSliceValue} from './redux/reducers/user';
 
 const App = () => {
   // google sign in

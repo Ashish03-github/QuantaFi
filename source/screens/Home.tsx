@@ -20,9 +20,14 @@ import {
 } from '../hooks';
 import useGetDebtStatus from '../hooks/useGetDebtStatus';
 import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
+import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
+
+  React.useEffect(() => {
+    CrashReporter.setScreen('HomeScreen');
+  }, []);
 
   const {isProfileLoading} = useGetProfileInfo();
   const {isDebtStatusLoading} = useGetDebtStatus();
