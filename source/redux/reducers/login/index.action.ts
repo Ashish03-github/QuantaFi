@@ -1,7 +1,7 @@
 // import EncryptedStorage from 'react-native-encrypted-storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiCallBegan } from '../../actions/api';
-import { logout, request, success, fail } from '.';
+import { logout, request, success, fail } from './index';
 import { RootState } from '../../store';
 import { IloginReq, IloginWithApple, IloginWithGoogleReq, IRegisterReq } from './index.types';
 

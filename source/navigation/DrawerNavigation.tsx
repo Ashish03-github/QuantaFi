@@ -16,12 +16,13 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
 import {useDispatch, useSelector} from 'react-redux';
 import {logoutUser} from '../redux/reducers/login/index.action';
+import {logout} from '../redux/reducers/login';
 import {
   loggedInUserSliceValue,
   resetLoggedInData,
 } from '../redux/reducers/user';
-import { signOut } from '../utils/helper';
-import { validateOnlyChacters } from '../utils/validations';
+import {signOut} from '../utils/helper';
+import {validateOnlyChacters} from '../utils/validations';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
@@ -37,7 +38,6 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const lastName = loggedInUser.user?.userProfile?.lastName || '';
   const rawName = `${firstName} ${lastName}`.trim();
   const cleanName = validateOnlyChacters(rawName) || '';
-    
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -46,10 +46,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
           <Image source={Colors.logo} style={styles.logo} />
           {!loggedInUser.loading ? (
             <>
-              <Text
-                style={
-                  styles.userName
-                }>{cleanName}</Text>
+              <Text style={styles.userName}>{cleanName}</Text>
               <Text
                 style={
                   styles.userEmail
