@@ -5,11 +5,24 @@ import {DrawerNavigation} from '../navigation';
 import {useTheme} from '../hooks';
 import {usePreAuthStyles} from '../module/Auth/components/page';
 import {Button, ContentLogin} from '../components/common';
+import crashlytics, {
+  getCrashlytics,
+  log as crashlyticsLog,
+} from '@react-native-firebase/crashlytics';
 
 const StartScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
   const {styles} = usePreAuthStyles();
   const {Layout} = useTheme();
+
+  React.useEffect(() => {
+    // Log on mount so it is attached to any future crash reports
+    // crashlytics().log('StartScreen mounted');
+    // Optionally, record a test non-fatal error to verify Crashlytics in dev
+    // crashlytics().recordError(new Error('Test non-fatal from StartScreen'));
+    // For a deliberate crash test, temporarily uncomment below:
+    // crashlytics().crash();
+  }, []);
 
   return (
     <ContentLogin>
@@ -19,7 +32,7 @@ const StartScreen = () => {
           {'QuantaFI'}
         </Text>
         {/* <Text style={styles.heading}>effortlessly</Text> */}
-        <Text testID='body-text' style={styles.text}>
+        <Text testID="body-text" style={styles.text}>
           Build your wealth, one budget and debt payment at a time. Your road to
           financial freedom starts here.
         </Text>

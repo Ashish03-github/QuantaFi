@@ -17,6 +17,11 @@ import {
   handleLoginError,
   LoginState,
 } from '../services/loginHelper';
+import { getApp } from '@react-native-firebase/app';
+import crashlytics, {
+  getCrashlytics,
+  log as crashlyticsLog,
+} from '@react-native-firebase/crashlytics';
 
 interface LoginRouteParams {
   email: string;
