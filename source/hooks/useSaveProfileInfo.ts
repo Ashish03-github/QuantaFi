@@ -1,19 +1,18 @@
-import {View, Text} from 'react-native';
-import React from 'react';
 import useApi from './useApi';
-import {ISaveProfileReq, IForgotPasswordRes} from './index.type';
+import { ISaveProfileReq } from './index.type';
+import { IForgotPasswordRes } from '@/module/Auth/types';
 import useToast from './useToast';
 
 const useSaveProfileInfo = () => {
-  const {loading: saveProfileLoading, makeApiCall} = useApi({
+  const { loading: saveProfileLoading, makeApiCall } = useApi({
     url: '/auth/profile',
     method: 'PUT',
   });
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
   const saveProfileInfo = async (formData: ISaveProfileReq) => {
     // console.log("FORM DATA ==>",formData);
-    const {response, error} = await makeApiCall<
+    const { response, error } = await makeApiCall<
       ISaveProfileReq,
       IForgotPasswordRes
     >(formData);
@@ -33,7 +32,7 @@ const useSaveProfileInfo = () => {
       showToast('error', error.message);
     }
   };
-  return {saveProfileLoading, saveProfileInfo};
+  return { saveProfileLoading, saveProfileInfo };
 };
 
 export default useSaveProfileInfo;

@@ -4,6 +4,8 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import appleAuth from "@invertase/react-native-apple-authentication";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNRestart from "react-native-restart"
+import CrashReporter from "./Crashlytics/CrashReporter";
+import { NavigationState } from "@react-navigation/native";
 
 
 export const getPastYearMonthRange = () => {
@@ -42,6 +44,33 @@ export const isPlatformIos = () => {
   return Platform.OS === "ios" ? true : false
 }
 
+export const getActiveRoute = (state: NavigationState | undefined): any => {
+  if (!state) return null;
+  const route = state.routes[state.index || 0];
+
+  if (route.state) {
+    return getActiveRoute(route.state as NavigationState);
+  }
+  return route;
+};
+
+export const trackScreenForCrash = (state: Readonly<NavigationState> | undefined) => {
+  const currentRoute = getActiveRoute(state);
+  if (currentRoute) {
+    CrashReporter.setScreen(currentRoute.name);
+  }
+};
+export const trackUserForCrash = (user?: { id?: string; email?: string }) => {
+  if (user?.id) {
+    CrashReporter.setUser(
+      user.id,
+      user.email ?? "No email provided"
+    );
+  } else {
+    CrashReporter.clearUser();
+  }
+};
+
 export const getFirstAndLastName = (fullName: string): { firstName: string; lastName: string } => {
   if (!fullName) return { firstName: 'Guest', lastName: '' };
   const nameParts = fullName.trim().split(/\s+/);
@@ -55,9 +84,11 @@ export const getFirstAndLastName = (fullName: string): { firstName: string; last
     lastName: nameParts.slice(1).join(' ')
   };
 };
-
 export async function signOut() {
   try {
+    // Clear Crashlytics
+    CrashReporter.clearUser();
+
     // Step 1: Firebase sign out
     const currentUser = auth().currentUser;
     if (currentUser) {

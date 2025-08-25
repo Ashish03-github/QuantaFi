@@ -29,7 +29,13 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
-import { isPlatformIos } from '../../../utils/helper';
+import {isPlatformIos} from '../../../utils/helper';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import {
+  getCrashlytics,
+  setCrashlyticsCollectionEnabled,
+  log as crashlyticsLog,
+} from '@react-native-firebase/crashlytics';
 
 export type BillCategories = {
   label: string;
@@ -41,21 +47,21 @@ export type PaymentCategories = {
   value: string;
 };
 
-type FormField = { value: string; error: string; };
-type AmountField = FormField & { numericValue: string };
+type FormField = {value: string; error: string};
+type AmountField = FormField & {numericValue: string};
 
 type FormData = {
-  name: FormField,
-  amount: AmountField,
-  dueDate: FormField,
-  category: FormField,
-  paymentMethod: FormField,
-  recurrence: FormField,
-  notes: FormField,
-  status: string,
-  daysBefore: FormField,
+  name: FormField;
+  amount: AmountField;
+  dueDate: FormField;
+  category: FormField;
+  paymentMethod: FormField;
+  recurrence: FormField;
+  notes: FormField;
+  status: string;
+  daysBefore: FormField;
   // timeOfDay: FormField,
-  type: FormField,
+  type: FormField;
 };
 
 const AddBills = () => {
@@ -81,20 +87,6 @@ const AddBills = () => {
     'Monthly' | 'Quarterly' | 'Yearly' | 'One-Time' | string
   >('');
 
-  // const initialState = {
-  //   name: {value: '', error: ''},
-  //   amount: {value: '', error: '', numericValue: ''},
-  //   dueDate: {value: '', error: ''},
-  //   category: {value: '', error: ''},
-  //   paymentMethod: {value: '', error: ''},
-  //   recurrence: {value: billDuration, error: ''},
-  //   notes: {value: '', error: ''},
-  //   status: 'Unpaid',
-  //   daysBefore: {value: '1 day', error: ''},
-  //   // timeOfDay: {value: '11:00', error: ''},
-  //   type: {value: 'email', error: ''},
-  // };
-
   const getInitialState = (): FormData => ({
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
@@ -108,21 +100,24 @@ const AddBills = () => {
     type: {value: 'email', error: ''},
   });
 
-  const [state, setState] = 
-        React.useState<FormData>(getInitialState());
-  const [selectedDate, setSelectedDate] = 
-        React.useState<Date | string>(new Date().toISOString().split("T")[0]);
-  
+  const [state, setState] = React.useState<FormData>(getInitialState());
+  const [selectedDate, setSelectedDate] = React.useState<Date | string>(
+    new Date().toISOString().split('T')[0],
+  );
 
-  const inputRefs = useRef({});
   const {categories} = useGetCategory();
   const {paymentCategories} = useGetPaymentCategories();
 
   // Edit Bills Details
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
-  const { data: EditBillData } = route.params || undefined;
+  const {data: EditBillData} = route.params || undefined;
 
-  const { saveBill } = useSaveBills(EditBillData?._id);
+  const {saveBill} = useSaveBills(EditBillData?._id);
+
+  // React.useEffect(() => {
+  //   const crashlytics = getCrashlytics();
+  //   crashlytics.crash();
+  // }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -181,7 +176,7 @@ const AddBills = () => {
 
   const submitBill = async () => {
     let {isValid, newState} = validateForm(state);
-    
+
     setIsFormInvalid(isValid);
     setState(newState);
     if (isValid) {
@@ -199,7 +194,7 @@ const AddBills = () => {
         type: state.type.value,
       };
       //console.log("Bill state -=>",data);
-      
+
       // // @ts-ignore
       let {response} = await saveBill(data);
       if (response?.success) {
@@ -277,14 +272,7 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{flexGrow:1}}
-        // contentContainerStyle={{ flexGrow: 1, paddingBottom:scale(80) }}
-        // enableOnAndroid={true}
-        // extraScrollHeight={100}
-        // keyboardShouldPersistTaps="handled"
-        // showsVerticalScrollIndicator={false}
-        //contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
-        >
+      <View style={{flexGrow: 1}}>
         <InputBox
           label="Bill name"
           value={state.name.value}
@@ -487,7 +475,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
       //backgroundColor:"red",
-      marginTop: isPlatformIos()? scale(8) : scale(5),
+      marginTop: isPlatformIos() ? scale(8) : scale(5),
       color: Colors.lightGrey,
     },
     infoTextStyle: {

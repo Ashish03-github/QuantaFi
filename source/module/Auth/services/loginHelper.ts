@@ -7,41 +7,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { validateEmail, validatePassword } from '../../../utils/validations';
 import { getFirstAndLastName, isPlatformIos } from '../../../utils/helper';
 import { registerFCMToken } from '../../../utils/FCMService/FCMToken';
-
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import { getCrashlytics } from '@react-native-firebase/crashlytics';
+import { AppleSignInResult, GoogleSignInResult, LoginState, LoginValidationResult } from '../types';
 export { isPlatformIos } from '../../../utils/helper';
 
-export interface LoginState {
-  email: { value: string; error: string };
-  password: { value: string; error: string };
-}
 
-export interface LoginValidationResult {
-  isValid: boolean;
-  errors: {
-    email?: string;
-    password?: string;
-  };
-}
-
-export interface GoogleSignInResult {
-  success: boolean;
-  data?: {
-    idToken: string;
-    firstName: string;
-    lastName: string;
-  };
-  error?: string;
-}
-
-export interface AppleSignInResult {
-  success: boolean;
-  data?: {
-    idToken: string;
-    firstName: string;
-    lastName: string;
-  };
-  error?: string;
-}
+const crashlytics = getCrashlytics()
 
 export const configureGoogleSignIn = () => {
   GoogleSignin.configure({
@@ -49,6 +21,8 @@ export const configureGoogleSignIn = () => {
     iosClientId: "739922298425-l0okil2grdcjp7fa4elockg43kkabgkp.apps.googleusercontent.com",
     forceCodeForRefreshToken: true
   });
+  CrashReporter.setScreen("LoginScreen");
+  crashlytics.log("[LOGIN] Google Sign-In configured");
 };
 
 export const validateLoginForm = (state: LoginState): LoginValidationResult => {
@@ -56,10 +30,18 @@ export const validateLoginForm = (state: LoginState): LoginValidationResult => {
 
   if (!validateEmail(state.email.value)) {
     errors.email = 'Please enter valid email address';
+    CrashReporter.reportScreenError("LoginScreen", new Error("Invalid Email"), {
+      screen: "LoginScreen",
+      reason: "Invalid email entered"
+    });
   }
 
   if (!validatePassword(state.password.value)) {
     errors.password = 'Password must be at least 8 characters long and must contain at least one numeric, special character, one lowercase letter and one uppercase letter.';
+    CrashReporter.reportScreenError("LoginScreen", new Error("Invalid Password"), {
+      screen: "LoginScreen",
+      reason: "Weak password entered"
+    });
   }
 
   return {
@@ -72,24 +54,36 @@ export const setupNotifications = async (): Promise<void> => {
   try {
     await notifee.requestPermission();
     await registerFCMToken();
+    crashlytics.log("[LOGIN] Notification setup complete");
   } catch (error) {
-    console.error('Failed to setup notifications:', error);
+    CrashReporter.reportScreenError("LoginScreen", error, {
+      screen: "LoginScreen",
+      reason: "Notification setup failed"
+    });
   }
 };
 
 export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
+  crashlytics.log("[LOGIN] Starting Google Sign-In");
+
   try {
     await GoogleSignin.hasPlayServices();
     const response = await GoogleSignin.signIn();
 
     if (isSuccessResponse(response)) {
+      crashlytics.log("[LOGIN] Google sign-in success response received");
+
       const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
       const userCredential = await auth().signInWithCredential(googleCredential);
 
       if (userCredential?.user?.uid) {
-        const { displayName } = userCredential.user;
+        const { displayName, email, uid } = userCredential.user;
         const { firstName, lastName } = getFirstAndLastName(displayName ?? 'Guest');
+
+        CrashReporter.setUser(uid, email || "Unknown");
         await AsyncStorage.setItem('loginProvider', 'google');
+
+        crashlytics.log(`[LOGIN] Google user signed in: ${uid}`);
 
         return {
           success: true,
@@ -107,6 +101,11 @@ export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
       error: 'Google sign-in was cancelled or failed'
     };
   } catch (error) {
+    CrashReporter.reportScreenError("LoginScreen", error, {
+      screen: "LoginScreen",
+      reason: "Google Sign-In failed"
+    });
+
     if (isErrorWithCode(error)) {
       switch (error.code) {
         case statusCodes.IN_PROGRESS:
@@ -123,6 +122,8 @@ export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
 };
 
 export const handleAppleSignIn = async (): Promise<AppleSignInResult> => {
+  crashlytics.log("[LOGIN] Starting Apple Sign-In");
+
   try {
     const appleAuthRequestResponse = await appleAuth.performRequest({
       requestedOperation: appleAuth.Operation.LOGIN,
@@ -130,6 +131,10 @@ export const handleAppleSignIn = async (): Promise<AppleSignInResult> => {
     });
 
     if (!appleAuthRequestResponse.identityToken) {
+      CrashReporter.reportScreenError("LoginScreen", new Error("No Apple identity token"), {
+        screen: "LoginScreen",
+        reason: "Apple Sign-In failed - no identity token"
+      });
       return { success: false, error: 'Apple Sign-In failed - no identity token returned' };
     }
 
@@ -155,14 +160,21 @@ export const handleAppleSignIn = async (): Promise<AppleSignInResult> => {
     const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
     const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
 
+    CrashReporter.setUser(firebaseUserCredential.user.uid, firebaseUserCredential.user.email || "Unknown");
     await AsyncStorage.setItem('loginProvider', 'apple');
+
+    crashlytics.log(`[LOGIN] Apple user signed in: ${firebaseUserCredential.user.uid}`);
 
     return {
       success: true,
       data: { idToken: firebaseIdToken, firstName, lastName }
     };
   } catch (error) {
-    console.error('Apple Sign-In error', error);
+    CrashReporter.reportScreenError("LoginScreen", error, {
+      screen: "LoginScreen",
+      reason: "Apple Sign-In failed"
+    });
+
     return { success: false, error: 'Sign-In with Apple ID failed. Please try again on an iOS device.' };
   }
 };

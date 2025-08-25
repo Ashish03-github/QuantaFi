@@ -10,7 +10,7 @@ import {useTheme} from '../../../hooks';
 import {EmailIcon, LockIcon} from '../../../../assets/icons';
 import {usePreAuthStyles} from '../components/page';
 import {moderateScale, verticalScale} from '../../../theme/scale';
-import {useLogin} from '../controller/useLogin';
+import {useLoginController} from '../controllers/useLoginController';
 import {getButtonStyles, isPlatformIos} from '../services/loginHelper';
 
 const LoginScreen = () => {
@@ -24,7 +24,7 @@ const LoginScreen = () => {
     signInWithApple,
     navigateToForgotPassword,
     navigateToRegister,
-  } = useLogin();
+  } = useLoginController();
 
   const {styles} = usePreAuthStyles();
   const {Colors, Layout} = useTheme();

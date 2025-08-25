@@ -1,5 +1,9 @@
 import * as React from 'react';
-import {NavigationContainer, useNavigation} from '@react-navigation/native';
+import {
+  NavigationContainer,
+  NavigationState,
+  useNavigation,
+} from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
   BudgetTrackingScreen,
@@ -54,15 +58,14 @@ import messaging, {
 import DeviceInfo, {getUniqueId} from 'react-native-device-info';
 import {DeviceEventEmitter} from 'react-native';
 import {useSnoozeReminder, useUpdateDeviceToken} from '../hooks';
-import BottomSheet from '../components/common/BottomSheet';
 import {ModalBottomSheet, NotificationSheet} from '../components/common';
 import {createNotificationChannel} from '../utils/FCMService/NotificationUtils';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {timeZone} from '../utils/datetime';
 import {useNotificationStore} from '../zustang/store/useNotificationStore';
 import {verticalScale} from '../theme/scale';
-// import { navigate, navigationRef } from '../utils/FCMService/NavigationServices';
-// import notifee, { EventType } from '@notifee/react-native';
+import {loggedInUserSliceValue} from '../redux/reducers/user';
+import {trackScreenForCrash, trackUserForCrash} from '../utils/helper';
+// import HomeScreen from '@/module/Dashboard/screens/Home';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -141,15 +144,7 @@ function RootStack() {
           headerShown: false,
         }}
         initialRouteName={'Root'}>
-        {/* <Stack.Screen name="Start" component={StartScreen} />
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="Register" component={RegisterScreen} />
-      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-      <Stack.Screen name="Welcome" component={WelcomeScreen} />
-      <Stack.Screen name="SetupBudget" component={SetupBudgetScreen} /> */}
-
         <Stack.Screen name="Root" component={Root} />
-        {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
       </Stack.Navigator>
     </>
   );
@@ -179,6 +174,18 @@ export default function App() {
   const {updateDeviceToken} = useUpdateDeviceToken();
   const {snoozeReminder} = useSnoozeReminder();
   const store = useNotificationStore.getState();
+  const loggedInUser = useSelector(loggedInUserSliceValue);
+
+  React.useEffect(() => {
+    if (loggedInUser?.user?.userProfile?._id) {
+      trackUserForCrash({
+        id: loggedInUser.user.userProfile._id,
+        email: loggedInUser.user.userProfile.email,
+      });
+    } else {
+      trackUserForCrash();
+    }
+  }, [loggedInUser]);
 
   React.useEffect(() => {
     console.log('notifyData', notifyData);
@@ -409,6 +416,7 @@ export default function App() {
   return (
     <NavigationContainer
       ref={navigationRef}
+      onStateChange={state => trackScreenForCrash(state)}
       onReady={() => BootSplash.hide({fade: true})}>
       <RootStack />
 

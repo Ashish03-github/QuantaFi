@@ -20,14 +20,10 @@ import {
 } from '../hooks';
 import useGetDebtStatus from '../hooks/useGetDebtStatus';
 import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
-import {useSelector} from 'react-redux';
-import {loggedInUserSliceValue} from '../redux/reducers/user';
-import {loginSliceValue} from '../redux/reducers/login/index.action';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
-  const {userDetails} = useSelector(loginSliceValue);
-  // console.log('Home Screen =>', userDetails);
+
   const {isProfileLoading} = useGetProfileInfo();
   const {isDebtStatusLoading} = useGetDebtStatus();
   const {isBudgetSummaryLoading} = useGetBudgetSummary();

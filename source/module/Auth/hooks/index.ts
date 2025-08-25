@@ -1,5 +1,5 @@
-export * from '../controller/useLogin';
-export * from '../controller/useRegister';
+export * from '../controllers/useLoginController';
+export * from '../controllers/useRegisterController';
 export { default as useRegisterAccount } from './useRegisterAccount';
 export { default as useResendCode } from './useResendCode';
 export { default as useVerifyCode } from './useVerifyCode';

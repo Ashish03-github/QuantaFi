@@ -24,12 +24,45 @@ export interface IResetPasswordReq {
 }
 
 export interface IForgotPasswordRes {
-  data: boolean | {otp_code: number};
+  data: boolean | { otp_code: number };
   otp: string;
   message: string;
   success: boolean;
 }
 
+
+export interface LoginState {
+  email: { value: string; error: string };
+  password: { value: string; error: string };
+}
+
+export interface LoginValidationResult {
+  isValid: boolean;
+  errors: {
+    email?: string;
+    password?: string;
+  };
+}
+
+export interface GoogleSignInResult {
+  success: boolean;
+  data?: {
+    idToken: string;
+    firstName: string;
+    lastName: string;
+  };
+  error?: string;
+}
+
+export interface AppleSignInResult {
+  success: boolean;
+  data?: {
+    idToken: string;
+    firstName: string;
+    lastName: string;
+  };
+  error?: string;
+}
 
 // Auth social sign-in types
 export interface UserDetails {

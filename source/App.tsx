@@ -13,23 +13,17 @@ import {
   log as crashlyticsLog,
 } from '@react-native-firebase/crashlytics';
 import CrashReporter from './utils/Crashlytics/CrashReporter';
+import {loginSliceValue} from './redux/reducers/login/index.action';
+import {useSelector} from 'react-redux';
+import {loggedInUserSliceValue} from './redux/reducers/user';
 
 const App = () => {
   // google sign in
   configureGoogleSignIn();
-  const app = getApp();
-  const crashlytics = getCrashlytics();
 
-  useEffect(() => {
-    setCrashlyticsCollectionEnabled(crashlytics, true);
-    // crashlyticsLog(crashlytics, 'App mounted 1');
+  React.useEffect(() => {
+    CrashReporter.setupGlobalHandler();
   }, []);
-
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     crashlytics.crash();
-  //   }, 10000);
-  // }, []);
 
   return (
     <GestureHandlerRootView style={styles.container}>
