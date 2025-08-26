@@ -2,7 +2,6 @@ import {View, Text, FlatList} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-
 import {Button, Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {BillCategories} from '../components/pages/Bills/AddBills';
@@ -13,18 +12,12 @@ import {
   useBillStyles,
   BillScreenSkeleton,
 } from '../components/pages/Bills';
-
-import { IBills} from '../hooks/index.type';
-import {SCREEN_HEIGHT} from '../theme/layout';
-import {
-  useGetCategory,
-  useTheme,
-  useUpdatePaymentStatusNew,
-} from '../hooks';
+import {IBills} from '../hooks/index.type';
+import {useGetCategory, useTheme, useUpdatePaymentStatusNew} from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
-import { scale, verticalScale } from '../theme/scale';
-import { isPlatformIos } from '../utils/helper';
+import {scale, verticalScale} from '../theme/scale';
+import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -35,10 +28,14 @@ export interface IfilterState {
   sortOrder: 'asc' | 'desc' | '';
 }
 
-type BottomSheetType = '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar';
+type BottomSheetType =
+  | ''
+  | 'selectStartDate'
+  | 'selectEndDate'
+  | 'addEdit'
+  | 'calendar';
 
 const BillScreen = () => {
-  // ============================== Logics Section =============================
   const navigation = useNavigation<DrawerNavigation>();
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
@@ -65,7 +62,7 @@ const BillScreen = () => {
         },
       ],
       textStyle: {
-        fontSize:scale(12),
+        fontSize: scale(12),
         color:
           selectedTab === 'Upcoming Bills' ? Colors.primaryColor : Colors.white,
       },
@@ -87,7 +84,7 @@ const BillScreen = () => {
         },
       ],
       textStyle: {
-        fontSize:scale(12),
+        fontSize: scale(12),
         color:
           selectedTab === 'Past Bills' ? Colors.primaryColor : Colors.white,
       },
@@ -95,12 +92,13 @@ const BillScreen = () => {
     },
   ];
 
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('');
-
+  const [currentButtomSheet, setCurrentBottomSheet] =
+    React.useState<BottomSheetType>('');
   const [isSortingVisible, setIsSortingVisible] = useState(false);
-  const [ selectedBill, setSelectedBill  ] = React.useState<IBills>();
-  const [dropDownCategories, setDropDownCategories] = useState<BillCategories[]>([]);
-
+  const [selectedBill, setSelectedBill] = React.useState<IBills>();
+  const [dropDownCategories, setDropDownCategories] = useState<
+    BillCategories[]
+  >([]);
   const initialFilterState: IfilterState = {
     startDate: '',
     endDate: '',
@@ -109,7 +107,6 @@ const BillScreen = () => {
     recurrence: '',
     sortOrder: '',
   };
-
   const [filterState, setFilterState] = useState<IfilterState>({
     startDate: new Date(),
     endDate: new Date(),
@@ -118,81 +115,90 @@ const BillScreen = () => {
     recurrence: '',
     sortOrder: '',
   });
+  const [selectedStartDate, setSelectedStartDate] = React.useState<
+    Date | string
+  >('');
+  const [selectedEndDate, setSelectedEndDate] = React.useState<Date | string>(
+    '',
+  );
+  const {categories} = useGetCategory();
+  const {isPastBillsLoading, pastBills, getPastBills} =
+    useGetPastBills(filterState);
+  const {isUpcomingBillsLoading, upcomingBills, getUpcomingBills} =
+    useGetUpcomingBills(filterState);
+  const {updatePaymentStatusLoading, updatePaymentStatus} =
+    useUpdatePaymentStatusNew();
 
-  const [selectedStartDate, setSelectedStartDate] = React.useState<Date | string>('');
-  const [selectedEndDate, setSelectedEndDate] = React.useState<Date | string>('');
-
-  const { categories } = useGetCategory();
-  const { isPastBillsLoading, pastBills, getPastBills } = useGetPastBills(filterState);
-  const {isUpcomingBillsLoading, upcomingBills, getUpcomingBills} = useGetUpcomingBills(filterState);
-  const { updatePaymentStatusLoading, updatePaymentStatus } = useUpdatePaymentStatusNew();
+  // --- Log screen open
+  React.useEffect(() => {
+    CrashReporter.setScreen('BillScreen');
+    CrashReporter.logEvent('BillScreen Opened', {selectedTab});
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
-      setFilterState({
-        startDate: '',
-        endDate: '',
-        status: '',
-        category: '',
-        recurrence: '',
-        sortOrder: '',
-      });
+      setFilterState(initialFilterState);
     }, []),
   );
 
   React.useEffect(() => {
-    let temCategories: BillCategories[] = [];
+    let tempCategories: BillCategories[] = [];
     if (categories?.categories.length) {
-      temCategories = categories?.categories.map(cat => {
-        return {
-          label: cat,
-          value: cat,
-        };
-      });
+      tempCategories = categories.categories.map(cat => ({
+        label: cat,
+        value: cat,
+      }));
     }
-    setDropDownCategories(temCategories);
+    setDropDownCategories(tempCategories);
   }, [categories]);
-  
 
-  React.useEffect(() => {
-    setSelectedStartDate(filterState.startDate);
-  }, [filterState.startDate]);
-
-  React.useEffect(() => {
-    setSelectedEndDate(filterState.endDate);
-  }, [filterState.endDate]);
-  
   const handleTabChange = (tab: 'Upcoming Bills' | 'Past Bills') => {
     setSelectedTab(tab);
     setCurrentBottomSheet('');
     setFilterState(initialFilterState);
+    CrashReporter.logEvent('Tab Changed', {tab});
   };
 
-  const navigateToUpdateBills = (item: IBills) => {   
+  const navigateToUpdateBills = (item: IBills) => {
     navigation.navigate('AddBill', {data: item});
+    CrashReporter.logEvent('Edit Bill Opened', {billId: item._id});
   };
-
 
   const onSortPress = () => {
     setIsSortingVisible(prev => !prev);
+    CrashReporter.logEvent('Sorting Toggled', {visible: !isSortingVisible});
   };
 
-  const onClosePress = () =>{
+  const onClosePress = () => {
     if (currentButtomSheet === 'selectStartDate' && selectedStartDate) {
-      setFilterState(prev => ({
-        ...prev,
+      setFilterState(prev => ({...prev, startDate: selectedStartDate}));
+      CrashReporter.logEvent('StartDate Selected', {
         startDate: selectedStartDate,
-      }));
+      });
     } else if (currentButtomSheet === 'selectEndDate' && selectedEndDate) {
-      setFilterState(prev => ({
-        ...prev,
-        endDate: selectedEndDate,
-      }));
+      setFilterState(prev => ({...prev, endDate: selectedEndDate}));
+      CrashReporter.logEvent('EndDate Selected', {endDate: selectedEndDate});
     }
     setCurrentBottomSheet('');
-  }
+    CrashReporter.logEvent('BottomSheet Closed', {type: currentButtomSheet});
+  };
 
-  // ============================= UI Section =============================
+  const handleMarkAsPaid = async (bill: IBills) => {
+    if (!bill?._id) return;
+    const updatedBill = {...bill, status: 'Paid', type: 'email'};
+    try {
+      CrashReporter.logEvent('MarkBillAsPaid Attempted', {billId: bill._id});
+      await updatePaymentStatus(updatedBill);
+      await getUpcomingBills();
+      await getPastBills();
+      CrashReporter.logEvent('MarkBillAsPaid Success', {billId: bill._id});
+    } catch (err) {
+      CrashReporter.logEvent('MarkBillAsPaid Failed', {
+        reason: 'MarkBillAsPaid Failed',
+        billId: bill._id,
+      });
+    }
+  };
 
   const getBottomSheetDetails = () => {
     const returnValue = {
@@ -204,93 +210,70 @@ const BillScreen = () => {
     switch (currentButtomSheet) {
       case 'selectStartDate':
         returnValue.text = 'Select start date';
-        returnValue.handleClose = () => onClosePress(),
+        returnValue.handleClose = onClosePress;
         returnValue.content = (
-        <SingleDatePicker
-          type="start"
-          selectedDate={selectedStartDate}
-          setSelectedDate={setSelectedStartDate}
-          minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
-          maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
-          allowRangeSelection={false}
-          allowBackwardRangeSelect={selectedTab === 'Past Bills'}
-          handleSubmit={date => {
-            setFilterState(prev => ({
-              ...prev,
-              startDate: date,
-            }));
-            setCurrentBottomSheet('');
-          }}
-        />
+          <SingleDatePicker
+            type="start"
+            selectedDate={selectedStartDate}
+            setSelectedDate={setSelectedStartDate}
+            minDate={selectedTab === 'Upcoming Bills' ? new Date() : undefined}
+            maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+            allowRangeSelection={false}
+            allowBackwardRangeSelect={selectedTab === 'Past Bills'}
+            handleSubmit={date => {
+              setFilterState(prev => ({...prev, startDate: date}));
+              setCurrentBottomSheet('');
+              CrashReporter.logEvent('StartDate Applied', {startDate: date});
+            }}
+          />
         );
         break;
-        case 'selectEndDate':
-          returnValue.text = 'Select end date';
-          returnValue.handleClose = () => onClosePress();
-          returnValue.content = (
-            <SingleDatePicker
-              type="end"
-              selectedDate={selectedEndDate}
-              setSelectedDate={setSelectedEndDate}
-              // Ensures end date can't be before the selected start date
-              minDate={selectedStartDate || (selectedTab === 'Upcoming Bills' ? new Date() : undefined)}
-              maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
-              allowRangeSelection={false}
-              allowBackwardRangeSelect={false}
-              handleSubmit={date => {
-                setFilterState(prev => ({
-                  ...prev,
-                  endDate: date,
-                }));
-                setCurrentBottomSheet('');
-              }}
-            />
-          );
-          break;
+      case 'selectEndDate':
+        returnValue.text = 'Select end date';
+        returnValue.handleClose = onClosePress;
+        returnValue.content = (
+          <SingleDatePicker
+            type="end"
+            selectedDate={selectedEndDate}
+            setSelectedDate={setSelectedEndDate}
+            minDate={
+              selectedStartDate ||
+              (selectedTab === 'Upcoming Bills' ? new Date() : undefined)
+            }
+            maxDate={selectedTab === 'Past Bills' ? new Date() : undefined}
+            allowRangeSelection={false}
+            allowBackwardRangeSelect={false}
+            handleSubmit={date => {
+              setFilterState(prev => ({...prev, endDate: date}));
+              setCurrentBottomSheet('');
+              CrashReporter.logEvent('EndDate Applied', {endDate: date});
+            }}
+          />
+        );
+        break;
       default:
-        returnValue.text = '';
         break;
     }
     return returnValue;
   };
 
-  const handleMarkAsPaid = async (bill: IBills) => {
-    if (!bill?._id) return;
-
-    const updatedBill = {
-      ...bill,
-      status: 'Paid',
-      type: 'email',
-    };
-
-    try {
-      await updatePaymentStatus(updatedBill);
-      await getUpcomingBills();
-      await getPastBills();
-    } catch (err) {
-      console.error("Failed to mark bill as paid:", err);
-    }
-  };
-
   const getEmptyMessage = () => {
-    if (selectedTab === 'Upcoming Bills') {
+    if (selectedTab === 'Upcoming Bills')
       return 'No upcoming bills are due soon. You’re all caught up!';
-    } else if (selectedTab === 'Past Bills') {
+    if (selectedTab === 'Past Bills')
       return 'No past bills are available. You’re all caught up!';
-    }
     return 'No bills found.';
   };
 
   const renderBillList = () => {
-    let data = selectedTab === 'Upcoming Bills' ? upcomingBills : pastBills;
+    const data = selectedTab === 'Upcoming Bills' ? upcomingBills : pastBills;
     return (
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        // nestedScrollEnabled={false}
-        contentContainerStyle={{paddingBottom:scale(60)}}
-        renderItem={({item})=>(
-          <BillCard 
+        contentContainerStyle={{paddingBottom: scale(60)}}
+        renderItem={({item}) => (
+          <BillCard
             item={item}
             selectedTab={selectedTab}
             onEditPress={() => navigateToUpdateBills(item)}
@@ -298,7 +281,8 @@ const BillScreen = () => {
           />
         )}
       />
-  )};
+    );
+  };
 
   return (
     <Content
@@ -309,24 +293,22 @@ const BillScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{flex:1}}>
-
+      <View style={{flex: 1}}>
         <Button
           label={'Add Bill +'}
-          withGradient={ false }
+          withGradient={false}
           style={styles.addBillButton}
           textStyle={styles.addBillText}
-          onPress={() => navigation.navigate('AddBill', {data: undefined})}
+          onPress={() => {
+            navigation.navigate('AddBill', {data: undefined});
+            CrashReporter.logEvent('AddBill Opened');
+          }}
         />
-
-        {/* tabs */}
         <View style={styles.tabContainer}>
-          {buttons.map(button => (
-            <Button key={button.label} {...button} />
+          {buttons.map(btn => (
+            <Button key={btn.label} {...btn} />
           ))}
         </View>
-
-        {/* Sorting And Filters */}
         <FilterSection
           filterState={filterState}
           onSortPress={onSortPress}
@@ -336,11 +318,10 @@ const BillScreen = () => {
           setCurrentBottomSheet={setCurrentBottomSheet}
           setIsSortingVisible={() => setIsSortingVisible(false)}
         />
-
-        {/* Bills List */}
-        { isUpcomingBillsLoading || isPastBillsLoading ? (
+        {isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />
-        ) : (selectedTab === 'Upcoming Bills' && upcomingBills?.length) || (selectedTab === 'Past Bills' && pastBills?.length) ? (
+        ) : (selectedTab === 'Upcoming Bills' && upcomingBills?.length) ||
+          (selectedTab === 'Past Bills' && pastBills?.length) ? (
           renderBillList()
         ) : (
           <View style={styles.noItemFountContainer}>

@@ -10,16 +10,18 @@ import {
   UpcomingBillSection,
   useDashboardStyle,
   Welcome,
-} from '../components/pages/Home';
-import BudgetSection from '../components/pages/Home/BudgetSection';
+} from '../module/Dashboard/components/page';
+import BudgetSection from '../module/Dashboard/components/page/BudgetSection';
 import {
   useGetBudgetSummary,
   useGetBudgetVsExpenses,
   useGetNextUpcomingBills,
   useGetProfileInfo,
+  useGetDebtStatus,
+  useGetRecentExpenses,
 } from '../hooks';
-import useGetDebtStatus from '../hooks/useGetDebtStatus';
-import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
+// import useGetDebtStatus from '../hooks/useGetDebtStatus';
+// import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();

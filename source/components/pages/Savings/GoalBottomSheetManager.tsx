@@ -1,10 +1,11 @@
-import React, { useCallback, useMemo } from 'react';
-import { scale } from '../../../theme/scale';
+import React, {useCallback, useMemo} from 'react';
+import {scale} from '../../../theme/scale';
 import GoalBottomSheet from '../../common/GoalBottomSheet';
 import useGoalsStore from '../../../zustang/store/goalStore';
-import { IActiveGoals } from '../../../hooks/index.type';
-import { BillCategories } from '../Bills/AddBills';
-import { useFocusEffect } from '@react-navigation/native';
+import {IActiveGoals} from '../../../hooks/index.type';
+import {BillCategories} from '../Bills/AddBills';
+import {useFocusEffect} from '@react-navigation/native';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface GoalBottomSheetManagerProps {
   state: IActiveGoals;
@@ -25,45 +26,93 @@ const GoalBottomSheetManager = ({
   onDeleteGoalPress,
   dropDownCategories,
 }: GoalBottomSheetManagerProps) => {
-  const { currentBottomSheet, setCurrentBottomSheet } = useGoalsStore();
+  const {currentBottomSheet, setCurrentBottomSheet} = useGoalsStore();
 
   const initialGoalState: IActiveGoals = {
     values: {
       _id: '',
       name: '',
       category: '',
-      percentage:'',
-      targetYear:'',
+      percentage: '',
+      targetYear: '',
       targetAmount: '',
       targetMonth: '',
-      currentAmount:'',
+      currentAmount: '',
     },
     errors: {
       _id: '',
       name: '',
       category: '',
-      percentage:'',
-      targetYear:'',
+      percentage: '',
+      targetYear: '',
       targetAmount: '',
       targetMonth: '',
-      currentAmount:'',
-    }
+      currentAmount: '',
+    },
   };
 
+  // Reset state when AddGoal sheet opens
   useFocusEffect(
-    useCallback(()=>{
-      if (currentBottomSheet === "AddGoal") {
+    useCallback(() => {
+      if (currentBottomSheet === 'AddGoal') {
         setState(initialGoalState);
-    }
-    },[currentBottomSheet])
-  )
+        CrashReporter.logEvent('Bottom Sheet Opened', {type: 'AddGoal'});
+      }
+      if (currentBottomSheet === 'EditGoal') {
+        CrashReporter.logEvent('Bottom Sheet Opened', {type: 'EditGoal'});
+      }
+      if (currentBottomSheet === 'DeleteGoal') {
+        CrashReporter.logEvent('Bottom Sheet Opened', {type: 'DeleteGoal'});
+      }
+    }, [currentBottomSheet]),
+  );
 
   const bottomSheetProps = useMemo(() => {
     let content: JSX.Element | null = <></>;
     let height = scale(500);
     let title = '';
 
-    const handleClose = () => setCurrentBottomSheet('');
+    const handleClose = () => {
+      setCurrentBottomSheet('');
+      CrashReporter.logEvent('Bottom Sheet Closed', {type: currentBottomSheet});
+    };
+
+    // Wrap actions with logging
+    const handleSave = async () => {
+      CrashReporter.logEvent('Save Goal Pressed');
+      try {
+        await onSaveGoals();
+        CrashReporter.logEvent('Save Goal Success', {goalId: state.values._id});
+      } catch (error) {
+        CrashReporter.logEvent('Save Goal', {
+          reason: 'Failed to save goal',
+        });
+      }
+    };
+
+    const handleEdit = async () => {
+      CrashReporter.logEvent('Edit Goal Pressed');
+      try {
+        await onEditGoalPress();
+        CrashReporter.logEvent('Edit Goal Success', {goalId: state.values._id});
+      } catch (error) {
+        CrashReporter.logEvent('Edit Goal', {reason: 'Failed to edit goal'});
+      }
+    };
+
+    const handleDelete = async () => {
+      CrashReporter.logEvent('Delete Goal Pressed');
+      try {
+        await onDeleteGoalPress();
+        CrashReporter.logEvent('Delete Goal Success', {
+          goalId: state.values._id,
+        });
+      } catch (error) {
+        CrashReporter.logEvent('Delete Goal', {
+          reason: 'Failed to delete goal',
+        });
+      }
+    };
 
     switch (currentBottomSheet) {
       case 'AddGoal':
@@ -74,7 +123,7 @@ const GoalBottomSheetManager = ({
             state={state}
             setState={setState}
             isLoading={loading}
-            onPress={onSaveGoals}
+            onPress={handleSave}
             dropDownCategories={dropDownCategories}
           />
         );
@@ -86,7 +135,7 @@ const GoalBottomSheetManager = ({
             type="Edit"
             state={state}
             setState={setState}
-            onPress={onEditGoalPress}
+            onPress={handleEdit}
             dropDownCategories={dropDownCategories}
           />
         );
@@ -101,7 +150,7 @@ const GoalBottomSheetManager = ({
             isLoading={loading}
             dropDownCategories={[]}
             onClose={handleClose}
-            onPress={onDeleteGoalPress}
+            onPress={handleDelete}
           />
         );
         height = scale(260);
@@ -115,7 +164,7 @@ const GoalBottomSheetManager = ({
       show: !!currentBottomSheet,
       handleClose,
     };
-  }, [currentBottomSheet, state, setState, loading]);
+  }, [currentBottomSheet, state, setState, loading, dropDownCategories]);
 
   return bottomSheetProps;
 };

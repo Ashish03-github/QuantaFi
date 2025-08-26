@@ -1,31 +1,42 @@
-import { View, StyleSheet, GestureResponderEvent, Image, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
-import React, { useState } from 'react';
-import type { FC, PropsWithChildren } from 'react';
+import {
+  View,
+  StyleSheet,
+  GestureResponderEvent,
+  Image,
+  SafeAreaView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import React, {useState} from 'react';
+import type {FC, PropsWithChildren} from 'react';
 import {
   useFocusEffect,
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
 
-import { useKeyboard, useTheme } from '../../hooks';
-import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
+import {useKeyboard, useTheme} from '../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Header from './Header';
 import BottomTab from './BottomTab';
 import Button from './Button';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../redux/store';
-import { DrawerNavigation } from '../../navigation';
+import {useDispatch, useSelector} from 'react-redux';
+import {RootState} from '../../redux/store';
+import {DrawerNavigation} from '../../navigation';
 import LinearGradient from 'react-native-linear-gradient';
-import { getLoggedinUserDetails } from '../../redux/reducers/user/index.actions';
+import {getLoggedinUserDetails} from '../../redux/reducers/user/index.actions';
 import BottomSheet from './BottomSheet';
-import { VerifyEmail, SavePersonalInfo } from '../pages/Home';
-import { isPlatformIos } from '../../utils/helper';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { scale, verticalScale } from '../../theme/scale';
+import {
+  VerifyEmail,
+  SavePersonalInfo,
+} from '../../module/Dashboard/components/page';
+import {isPlatformIos} from '../../utils/helper';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {scale, verticalScale} from '../../theme/scale';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type ContentProps = PropsWithChildren<{
-  testID?:string
+  testID?: string;
   loading?: boolean;
   noBottom?: boolean;
   headerText?: string;
@@ -43,9 +54,9 @@ type ContentProps = PropsWithChildren<{
 
 const Content: FC<ContentProps> = props => {
   const route = useRoute();
-  const { keyboardOpen } = useKeyboard();
-  const { Colors, Fonts, Layout } = useTheme();
-  const [loginProvider, setLoginProvider] = useState('')
+  const {keyboardOpen} = useKeyboard();
+  const {Colors, Fonts, Layout} = useTheme();
+  const [loginProvider, setLoginProvider] = useState('');
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -69,8 +80,12 @@ const Content: FC<ContentProps> = props => {
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
   const userProfile = loggedInUser.user?.userProfile;
-  const showSaveInfoSheet = userProfile && (!userProfile.firstName || !userProfile.phoneNumber) && loginProvider !== 'google' && loginProvider !== 'apple';
-  
+  const showSaveInfoSheet =
+    userProfile &&
+    (!userProfile.firstName || !userProfile.phoneNumber) &&
+    loginProvider !== 'google' &&
+    loginProvider !== 'apple';
+
   const firstNameMissing = userProfile && !userProfile.firstName;
   const phoneMissing = userProfile && !userProfile.phoneNumber;
 
@@ -93,9 +108,8 @@ const Content: FC<ContentProps> = props => {
         }
       };
       getLoggedInProvider();
-    }, [])
+    }, []),
   );
-
 
   useFocusEffect(
     React.useCallback(() => {
@@ -107,10 +121,14 @@ const Content: FC<ContentProps> = props => {
   );
 
   return (
-    <SafeAreaView testID={props.testID} style={[
-      styles.container, 
-      bottomTabs.includes(route?.name) ? { paddingBottom:verticalScale(80)} : { paddingBottom:verticalScale(5) }
-    ]}>
+    <SafeAreaView
+      testID={props.testID}
+      style={[
+        styles.container,
+        bottomTabs.includes(route?.name)
+          ? {paddingBottom: verticalScale(80)}
+          : {paddingBottom: verticalScale(5)},
+      ]}>
       <Image
         source={require('../../../assets/images/contentbg.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
@@ -121,8 +139,8 @@ const Content: FC<ContentProps> = props => {
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <KeyboardAwareScrollView
-        testID='render-content'
-        contentContainerStyle={{ flexGrow: 1,paddingBottom:verticalScale(30) }}
+        testID="render-content"
+        contentContainerStyle={{flexGrow: 1, paddingBottom: verticalScale(30)}}
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
@@ -130,17 +148,17 @@ const Content: FC<ContentProps> = props => {
         showsVerticalScrollIndicator={false}
         //behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
-          flex:1,
+          flex: 1,
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
             : 20,
           paddingBottom: keyboardOpen
             ? 30
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-              ? 190
-              : props.bottomButtonLabel
-                ? 250
-                : 20,
+            ? 190
+            : props.bottomButtonLabel
+            ? 250
+            : 20,
         }}>
         {props.children}
       </KeyboardAwareScrollView>
@@ -148,8 +166,8 @@ const Content: FC<ContentProps> = props => {
       {/* {props.loading ? <FishingIconLoader /> : null} */}
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
-        route.name,
-      ) && !props.bottomButtonLabel ? (
+          route.name,
+        ) && !props.bottomButtonLabel ? (
         <BottomTab />
       ) : props.bottomButtonLabel ? (
         <Button
@@ -157,38 +175,37 @@ const Content: FC<ContentProps> = props => {
           label={props.bottomButtonLabel ? props.bottomButtonLabel : ''}
           onPress={props.bottomButtonOnPress}
           withGradient={false}
-          style={{ borderRadius: 100 }}
+          style={{borderRadius: 100}}
           textStyle={Fonts.mediumFontSize}
         />
       ) : null}
 
       {!loginReducer.userDetails?.emailVerified ? (
-          <BottomSheet keyboardAware={true} open height={verticalScale(350)} title="Verfiy your email">
-            <VerifyEmail />
-          </BottomSheet>
+        <BottomSheet
+          keyboardAware={true}
+          open
+          height={verticalScale(350)}
+          title="Verfiy your email">
+          <VerifyEmail />
+        </BottomSheet>
       ) : showSaveInfoSheet ? (
-          <BottomSheet
-            open={true}
-            keyboardAware={true}
-            height={
-              firstNameMissing
-                ? verticalScale(480)
-                : verticalScale(280)
-            }
-            title="Save your profile details"
-          >
-            <SavePersonalInfo />
-          </BottomSheet>
+        <BottomSheet
+          open={true}
+          keyboardAware={true}
+          height={firstNameMissing ? verticalScale(480) : verticalScale(280)}
+          title="Save your profile details">
+          <SavePersonalInfo />
+        </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
-          <BottomSheet
-            testID='sheet-text'
-            open={props.showBottomSheet}
-            onClose={props.onCloseBottomSheet}
-            height={props.bottomSheetHeight}
-            keyboardAware={true}
-            title={props.bottomSheetTitle}>
-            {props.bottomSheetContent}
-          </BottomSheet>
+        <BottomSheet
+          testID="sheet-text"
+          open={props.showBottomSheet}
+          onClose={props.onCloseBottomSheet}
+          height={props.bottomSheetHeight}
+          keyboardAware={true}
+          title={props.bottomSheetTitle}>
+          {props.bottomSheetContent}
+        </BottomSheet>
       ) : null}
     </SafeAreaView>
   );

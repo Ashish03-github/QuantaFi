@@ -140,7 +140,7 @@ class CrashReporter {
 
     /** ✅ Setup global handlers for uncaught errors */
     static setupGlobalHandler() {
-        crashlytics().setCrashlyticsCollectionEnabled(true);
+        // crashlytics().setCrashlyticsCollectionEnabled(true);
         ErrorUtils.setGlobalHandler((error: any, isFatal?: boolean) => {
             this.recordCrash(
                 error instanceof Error ? error : new Error(String(error)),
