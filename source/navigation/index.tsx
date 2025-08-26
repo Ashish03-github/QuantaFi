@@ -10,7 +10,7 @@ import {
   DebtManagement,
   ExpensesScreen,
   ForgotPasswordScreen,
-  HomeScreen,
+  // HomeScreen,
   LoginScreen,
   MyProfile,
   RegisterScreen,
@@ -65,7 +65,7 @@ import {useNotificationStore} from '../zustang/store/useNotificationStore';
 import {verticalScale} from '../theme/scale';
 import {loggedInUserSliceValue} from '../redux/reducers/user';
 import {trackScreenForCrash, trackUserForCrash} from '../utils/helper';
-// import HomeScreen from '@/module/Dashboard/screens/Home';
+import {HomeScreen} from '../module/Dashboard';
 
 export type RootStackParamList = {
   Root: undefined;
