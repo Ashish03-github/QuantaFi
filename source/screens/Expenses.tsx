@@ -1,10 +1,12 @@
-import {View} from 'react-native';
+import {View, Text, ScrollView, Platform} from 'react-native';
 import React from 'react';
 import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {getMonthIndex, getMonthName, monthToIndex} from '../utils/datetime';
 import {
+  useBudgetSummaryTable,
   useDeleteExpenses,
+  useGetCategory,
   useGetExpenseHistory,
   useGetExpenses,
   useGetExpensesCategories,
@@ -12,7 +14,7 @@ import {
   useSaveExpense,
   useTheme,
 } from '../hooks';
-import {useBudgetStyles} from '../components/pages/BudgetTracking';
+import {BudgetTable, useBudgetStyles} from '../components/pages/BudgetTracking';
 import {
   AddEditExpense,
   DeleteExpenses,
@@ -20,7 +22,8 @@ import {
   ExpensesData,
   ExpenseTable,
 } from '../components/pages/Expenses';
-import {ISaveExpensesReq} from '../hooks/index.type';
+import {SCREEN_HEIGHT} from '../theme/layout';
+import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
@@ -30,11 +33,11 @@ interface ICategory {
 }
 
 type BottomSheetType = 'Add' | 'Edit' | 'Delete' | '';
-
 const ExpensesScreen = () => {
   const [currentExpenseType, setCurrentExpenseType] = React.useState<
     'monthly' | 'yearly'
   >('monthly');
+
   const date = new Date();
   const [currentMonth, setCurrentMonth] = React.useState<string>(
     getMonthName(date.getMonth()),
@@ -50,6 +53,10 @@ const ExpensesScreen = () => {
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
+  const [filterDates, setfilterDates] = React.useState<{
+    startDate: string;
+    endDate: string;
+  }>({startDate: '', endDate: ''});
   const [selectedCategory, setSelectedCategory] = React.useState<string>('All');
   const [selectedRange, setSelectedRange] = React.useState<string>('6months');
   const [deletableExpense, setDeletableExpense] = React.useState<{
@@ -62,10 +69,8 @@ const ExpensesScreen = () => {
   // hooks
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
-  const {getChartDataLoading, getChartData, chartData} = useGetExpensesChart({
-    startDate: '',
-    endDate: '',
-  });
+  const {getChartDataLoading, getChartData, chartData} =
+    useGetExpensesChart(filterDates);
   const {getExpenseCategoriesLoading, expenseCategories} =
     useGetExpensesCategories({
       month: monthToIndex[currentMonth],
@@ -79,39 +84,134 @@ const ExpensesScreen = () => {
     month: currentMonth,
     year: currentYear,
   });
+
+  const getDateRange = (range: string) => {
+    const endDate = new Date();
+    const startDate = new Date();
+
+    if (range === '30days') {
+      startDate.setDate(endDate.getDate() - 30);
+    } else if (range === '6months') {
+      startDate.setMonth(endDate.getMonth() - 6);
+    } else if (range === '1year') {
+      startDate.setFullYear(endDate.getFullYear() - 1);
+    }
+
+    return {
+      startDate: startDate.toISOString().split('T')[0],
+      endDate: endDate.toISOString().split('T')[0],
+    };
+  };
+  const {startDate, endDate} = getDateRange(selectedRange);
+
   const {
     getExpensesHistoryLoading,
     getExpensesHistory,
     summaryTableDataFormatted,
   } = useGetExpenseHistory(
     selectedCategory === 'All' ? '' : selectedCategory,
-    '',
-    '',
+    startDate,
+    endDate,
   );
   const {deleteExpense, isDeletingInProgress} = useDeleteExpenses(
     deletableExpense.id,
   );
 
   React.useEffect(() => {
-    CrashReporter.logEvent('ExpensesScreen Opened', {
+    CrashReporter.logEvent('ScreenLoaded', {
+      screen: 'ExpensesScreen',
       expenseType: currentExpenseType,
-      month: currentMonth,
-      year: currentYear,
     });
   }, []);
 
   React.useEffect(() => {
-    let tempCat: ICategory[] = [];
-    if (expenseCategories.length) {
-      expenseCategories.forEach(cat => tempCat.push({label: cat, value: cat}));
-      if (expenses?.expenses.length) {
-        expenses?.expenses.forEach(category => {
-          tempCat = tempCat.filter(item => item.value !== category.category);
+    try {
+      let tempCat: ICategory[] = [];
+      if (expenseCategories.length) {
+        expenseCategories.map(cat => {
+          tempCat.push({label: cat, value: cat});
         });
+
+        if (expenses?.expenses.length) {
+          expenses?.expenses.forEach(category => {
+            tempCat = tempCat.filter(item => item.value !== category.category);
+          });
+        }
+        setActiveCategories(tempCat);
       }
-      setActiveCategories(tempCat);
+    } catch (error) {
+      CrashReporter.reportScreenError('ExpensesScreen', error, {
+        reason: 'Failed to prepare categories',
+      });
     }
   }, [expenseCategories, expenses]);
+
+  const handleAddExpense = async () => {
+    try {
+      const formData: ISaveExpensesReq = {
+        category: currentExpenseItem.category,
+        amount: currentExpenseItem.expense,
+        date: `${currentYear}-${currentMonth}-1`,
+      };
+
+      CrashReporter.logEvent('AddExpenseAttempt', formData);
+
+      const data = await saveExpense(formData);
+
+      if (data?.success) {
+        CrashReporter.logEvent('AddExpenseSuccess', {
+          category: formData.category,
+          amount: formData.amount,
+        });
+        await getExpenses();
+        await getChartData();
+        await getExpensesHistory();
+        handleCloseBottomSheet();
+      } else {
+        CrashReporter.reportApiFailure('saveExpense', data, {
+          screen: 'ExpensesScreen',
+          reason: 'Add expense failed',
+          data: formData,
+        });
+      }
+    } catch (error) {
+      CrashReporter.reportApiFailure('saveExpense', error, {
+        screen: 'ExpensesScreen',
+        reason: 'Exception in handleAddExpense',
+        data: currentExpenseItem,
+      });
+    }
+  };
+
+  const deleteSelectedExpense = async () => {
+    try {
+      CrashReporter.logEvent('DeleteExpenseAttempt', {id: deletableExpense.id});
+
+      let {response} = await deleteExpense();
+      if (response?.success) {
+        CrashReporter.logEvent('DeleteExpenseSuccess', {
+          id: deletableExpense.id,
+        });
+        getExpenses();
+        getChartData();
+        getExpensesHistory();
+        setDeletableExpense({id: '', text: ''});
+        setCurrentBottomSheet('');
+      } else {
+        CrashReporter.reportApiFailure('deleteExpense', response, {
+          screen: 'ExpensesScreen',
+          reason: 'Delete expense failed',
+          data: deletableExpense,
+        });
+      }
+    } catch (error) {
+      CrashReporter.reportApiFailure('deleteExpense', error, {
+        screen: 'ExpensesScreen',
+        reason: 'Exception in deleteSelectedExpense',
+        data: deletableExpense,
+      });
+    }
+  };
 
   const buttons: ButtonProps[] = [
     {
@@ -132,7 +232,7 @@ const ExpensesScreen = () => {
       },
       onPress: () => {
         setCurrentExpenseType('monthly');
-        CrashReporter.logEvent('ExpenseType Changed', {newType: 'monthly'});
+        CrashReporter.logEvent('SwitchExpenseType', {type: 'monthly'});
       },
     },
     {
@@ -154,7 +254,7 @@ const ExpensesScreen = () => {
       },
       onPress: () => {
         setCurrentExpenseType('yearly');
-        CrashReporter.logEvent('ExpenseType Changed', {newType: 'yearly'});
+        CrashReporter.logEvent('SwitchExpenseType', {type: 'yearly'});
       },
     },
   ];
@@ -165,58 +265,39 @@ const ExpensesScreen = () => {
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
-  const handleAddExpense = async () => {
-    const formData: ISaveExpensesReq = {
-      category: currentExpenseItem.category,
-      amount: currentExpenseItem.expense,
-      date: `${currentYear}-${currentMonth}-1`,
-    };
-    try {
-      CrashReporter.logEvent('AddExpense Attempted', {
-        category: formData.category,
-        amount: formData.amount,
-      });
-      const data = await saveExpense(formData);
-      if (data?.success) {
-        await getExpenses();
-        await getChartData();
-        await getExpensesHistory();
-        handleCloseBottomSheet();
-        CrashReporter.logEvent('AddExpense Success', {
-          category: formData.category,
-          amount: formData.amount,
-        });
-      }
-    } catch (error) {
-      CrashReporter.logEvent('Expenses Screen', {
-        reason: 'AddExpense Failed',
-      });
-    }
-  };
+  // const handleAddExpense = async () => {
+  //   const formData: ISaveExpensesReq = {
+  //     category: currentExpenseItem.category,
+  //     amount: currentExpenseItem.expense,
+  //     date: `${currentYear}-${currentMonth}-1`,
+  //   };
+  //   try {
+  //     CrashReporter.logEvent('AddExpense Attempted', {
+  //       category: formData.category,
+  //       amount: formData.amount,
+  //     });
+  //     const data = await saveExpense(formData);
+  //     if (data?.success) {
+  //       await getExpenses();
+  //       await getChartData();
+  //       await getExpensesHistory();
+  //       handleCloseBottomSheet();
+  //       CrashReporter.logEvent('AddExpense Success', {
+  //         category: formData.category,
+  //         amount: formData.amount,
+  //       });
+  //     }
+  //   } catch (error) {
+  //     CrashReporter.logEvent('Expenses Screen', {
+  //       reason: 'AddExpense Failed',
+  //     });
+  //   }
+  // };
 
   const handleDelete = (expenseId: string, text: string) => {
     setCurrentBottomSheet('Delete');
     setDeletableExpense({id: expenseId, text});
     CrashReporter.logEvent('DeleteExpense Opened', {expenseId, text});
-  };
-
-  const deleteSelectedExpense = async () => {
-    try {
-      CrashReporter.logEvent('DeleteExpense Attempted', {
-        expenseId: deletableExpense.id,
-      });
-      const {response} = await deleteExpense();
-      if (response?.success) {
-        await getExpenses();
-        await getChartData();
-        await getExpensesHistory();
-        setDeletableExpense({id: '', text: ''});
-        setCurrentBottomSheet('');
-        CrashReporter.logEvent('DeleteExpense Success');
-      }
-    } catch (error) {
-      CrashReporter.logEvent('Expense', {reason: 'DeleteExpense Failed'});
-    }
   };
 
   const bottomSheetContent = () => {
@@ -298,7 +379,7 @@ const ExpensesScreen = () => {
           buttons={buttons}
           onAddMore={() => {
             setCurrentBottomSheet('Add');
-            CrashReporter.logEvent('BottomSheet Opened', {type: 'AddExpense'});
+            CrashReporter.logEvent('OpenAddExpenseSheet');
           }}
           expensesData={expenses}
           showAddBtn={currentExpenseType === 'monthly'}
@@ -314,44 +395,24 @@ const ExpensesScreen = () => {
               category: item.category,
               expense: item.amount.toString(),
             });
-            CrashReporter.logEvent('BottomSheet Opened', {
-              type: 'EditExpense',
-              expenseId: item._id,
+            CrashReporter.logEvent('OpenEditExpenseSheet', {
+              id: item._id,
+              category: item.category,
             });
           }}
-          handleNext={() => {
-            if (currentExpenseType === 'monthly') {
-              const monInd = getMonthIndex(currentMonth);
-              setCurrentMonth(getMonthName(monInd === 11 ? 0 : monInd + 1));
-              if (monInd === 11) setCurrentYear(prev => prev + 1);
-            } else {
-              setCurrentYear(prev => prev + 1);
-            }
-            CrashReporter.logEvent('Navigated Next Month/Year', {
-              currentMonth,
-              currentYear,
-            });
+          handleDelete={(id, text) => {
+            setCurrentBottomSheet('Delete');
+            setDeletableExpense({id, text});
+            CrashReporter.logEvent('OpenDeleteExpenseSheet', {id, text});
           }}
-          handlePrevious={() => {
-            if (currentExpenseType === 'monthly') {
-              const monInd = getMonthIndex(currentMonth);
-              setCurrentMonth(getMonthName(monInd === 0 ? 11 : monInd - 1));
-              if (monInd === 0) setCurrentYear(prev => prev - 1);
-            } else {
-              setCurrentYear(prev => prev - 1);
-            }
-            CrashReporter.logEvent('Navigated Previous Month/Year', {
-              currentMonth,
-              currentYear,
-            });
-          }}
-          handleDelete={handleDelete}
         />
+
         <ExpenseChart
           chartData={chartData}
-          setfilterDates={() => {}}
+          setfilterDates={setfilterDates}
           getChartDataLoading={getChartDataLoading}
         />
+
         <ExpenseTable
           selectedRange={selectedRange}
           selectedCategory={selectedCategory}
