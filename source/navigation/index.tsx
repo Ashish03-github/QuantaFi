@@ -214,7 +214,6 @@ export default function App() {
   }, [loginReducer]);
 
   async function onNotification() {
-    // Request permissions (required for iOS)
     const settings = await notifee.requestPermission();
 
     if (settings.authorizationStatus < AuthorizationStatus.AUTHORIZED) {
@@ -393,8 +392,6 @@ export default function App() {
   }
 
   async function handleSnooze(notification: Notification) {
-    //console.log("Snoozable notification ==>", notification);
-
     const reminderId =
       notification?.data?.reminderId ||
       (notifyData as any)?.id ||

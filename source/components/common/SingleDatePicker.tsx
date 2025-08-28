@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {Platform, StyleSheet, View} from 'react-native';
 import CalendarPicker from 'react-native-calendar-picker';
 import moment from 'moment';
-import { useTheme } from '../../hooks';
-import { ThemeColors, ThemeFonts, ThemeLayout } from '../../theme/theme.type';
+import {useTheme} from '../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Button from './Button';
-import { moderateScale } from '../../theme/scale';
+import {moderateScale} from '../../theme/scale';
 
 interface SingleDatePickerProps {
-  testID?:string;
+  testID?: string;
   selectedDate: Date | string;
   setSelectedDate: (date: string) => void;
   minDate?: Date | string;
@@ -29,8 +29,11 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
   allowBackwardRangeSelect,
   handleSubmit,
 }) => {
-  const { Colors, Fonts, Layout } = useTheme();
-  const styles = React.useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
 
   const [internalDate, setInternalDate] = useState<Date>(() => {
     const parsed = moment(selectedDate).startOf('day');
@@ -73,13 +76,13 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
         selectedDayColor={Colors.backgroundColor2}
         selectedDayTextColor={Colors.primaryColor}
         todayBackgroundColor={Colors.backgroundColor2}
-        todayTextStyle={{ color: Colors.primaryColor }}
-        disabledDatesTextStyle={{ color: Colors.grey }}
+        todayTextStyle={{color: Colors.primaryColor}}
+        disabledDatesTextStyle={{color: Colors.grey}}
         textStyle={styles.textStyle}
-        monthTitleStyle={{ color: Colors.white }}
-        yearTitleStyle={{ color: Colors.white }}
-        previousTitleStyle={{ color: Colors.white }}
-        nextTitleStyle={{ color: Colors.white }}
+        monthTitleStyle={{color: Colors.white}}
+        yearTitleStyle={{color: Colors.white}}
+        previousTitleStyle={{color: Colors.white}}
+        nextTitleStyle={{color: Colors.white}}
       />
 
       <Button
@@ -88,10 +91,10 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
         withGradient={false}
         disabled={!selectedDate}
         textStyle={Fonts.mediumFontSize}
-        style={{ 
-          borderRadius: 100, 
+        style={{
+          borderRadius: 100,
           marginTop: moderateScale(30),
-          marginHorizontal:moderateScale(16)
+          marginHorizontal: moderateScale(16),
         }}
         onPress={() => handleSubmit(moment(internalDate).format('YYYY-MM-DD'))}
       />
@@ -102,7 +105,7 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
 const stylesFn = (
   Colors: ThemeColors,
   Fonts: ThemeFonts,
-  Layout: ThemeLayout
+  Layout: ThemeLayout,
 ) =>
   StyleSheet.create({
     container: {

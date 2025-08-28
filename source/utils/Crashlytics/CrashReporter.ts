@@ -1,4 +1,4 @@
-import crashlytics, { getCrashlytics, setCrashlyticsCollectionEnabled } from "@react-native-firebase/crashlytics";
+import crashlytics from "@react-native-firebase/crashlytics";
 
 interface CrashContext {
     screen?: string;
@@ -15,14 +15,12 @@ interface ApiDetails extends CrashContext {
 }
 
 class CrashReporter {
-    /** ✅ Track logged-in user */
     static setUser(userId: string, email: string) {
         crashlytics().setUserId(userId);
         crashlytics().setAttribute("email", String(email));
         crashlytics().log(`[USER] Logged in user set: ${userId}, ${email}`);
     }
 
-    /** ✅ Clear user when logging out */
     static clearUser() {
         crashlytics().setUserId("");
         const attributesToClear = [
@@ -39,13 +37,11 @@ class CrashReporter {
         crashlytics().log("[USER] Cleared user context (logged out)");
     }
 
-    /** ✅ Track current screen */
     static setScreen(screen: string) {
         crashlytics().setAttribute("current_screen", screen);
         crashlytics().log(`[SCREEN] Navigated to: ${screen}`);
     }
 
-    /** 🔹 Internal: set attributes from context */
     private static setContextAttributes(context: CrashContext) {
         if (context.userId) crashlytics().setAttribute("userId", String(context.userId));
         if (context.email) crashlytics().setAttribute("email", String(context.email));
@@ -53,7 +49,6 @@ class CrashReporter {
         if (context.reason) crashlytics().setAttribute("reason", String(context.reason));
     }
 
-    /** 🔹 Internal: set multiple attributes */
     private static setAttributes(attributes: Record<string, any>) {
         Object.entries(attributes).forEach(([key, value]) => {
             if (value !== undefined && value !== null) {
@@ -62,14 +57,12 @@ class CrashReporter {
         });
     }
 
-    /** ✅ Record any crash with context */
     static recordCrash(error: Error, context: CrashContext = {}) {
         this.setContextAttributes(context);
         crashlytics().log(`[CRASH] ${context.reason || error.message}`);
         crashlytics().recordError(error);
     }
 
-    /** ✅ Record API failures */
     static reportApiFailure(apiName: string, error: any, context?: ApiDetails) {
         try {
             const attributes: Record<string, any> = {
@@ -111,8 +104,6 @@ class CrashReporter {
             console.error("CrashReporter.reportApiFailure failed:", err);
         }
     }
-
-    /** ✅ Record screen-level errors */
     static reportScreenError(screen: string, error: any, context?: CrashContext) {
         try {
             const attributes: Record<string, any> = {
@@ -138,7 +129,6 @@ class CrashReporter {
         }
     }
 
-    /** ✅ Setup global handlers for uncaught errors */
     static setupGlobalHandler() {
         // crashlytics().setCrashlyticsCollectionEnabled(true);
         ErrorUtils.setGlobalHandler((error: any, isFatal?: boolean) => {

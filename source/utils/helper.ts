@@ -57,7 +57,7 @@ export const getActiveRoute = (state: NavigationState | undefined): any => {
 export const trackScreenForCrash = (state: Readonly<NavigationState> | undefined) => {
   const currentRoute = getActiveRoute(state);
   if (currentRoute) {
-    CrashReporter.setScreen(currentRoute.name);
+    CrashReporter.setScreen(`Screen Opened - ${currentRoute.name}`);
   }
 };
 export const trackUserForCrash = (user?: { id?: string; email?: string }) => {

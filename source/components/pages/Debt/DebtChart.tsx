@@ -1,12 +1,8 @@
 import {View, Text, processColor} from 'react-native';
 import React, {useCallback} from 'react';
 import {useBudgetStyles} from '../BudgetTracking';
-import {
-  LineDataset,
-  LineDatasetConfig,
-  LineValue,
-} from 'react-native-charts-wrapper';
-import {Chart, Dropdown, DropdownSkeleton} from '../../common';
+import {LineDataset, LineDatasetConfig} from 'react-native-charts-wrapper';
+import {Chart} from '../../common';
 import {
   useGetActiveDebt,
   useGetExpensesAgainstBudget,
@@ -17,6 +13,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
 import {scale} from '../../../theme/scale';
 import useGetDebtChartData from '../../../hooks/useGetDebtChartData';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface BudgetChartProps {
   loading: boolean;
@@ -41,10 +38,9 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 }) => {
   const [currentChartData, setCurrentChartData] =
     React.useState<string>('6months');
-
   const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
 
-  const {Colors, Layout} = useTheme();
+  const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, chartData} =
     useGetExpensesAgainstBudget(filterDates);
@@ -60,7 +56,6 @@ const DebtChart: React.FC<BudgetChartProps> = ({
 
   const petrel = 'rgb(59, 145, 153)';
   const staticConfig: LineDatasetConfig = {
-    // mode: 'LINEAR',
     mode: 'CUBIC_BEZIER',
     drawValues: false,
     lineWidth: 2,
@@ -78,90 +73,81 @@ const DebtChart: React.FC<BudgetChartProps> = ({
   }, [loading]);
 
   React.useEffect(() => {
-    if (debtChartData) {
-      const datasets: LineDataset[] = [];
-      debtChartData.datasets.forEach(dataset => {
-        const data = {
-          ...dataset,
-          config: {
-            ...staticConfig,
-            color: processColor(dataset.config.color),
-            circleColor: processColor(dataset.config.circleColor),
-          },
-        };
-        datasets.push(data);
+    try {
+      if (debtChartData) {
+        const datasets: LineDataset[] = [];
+        debtChartData.datasets.forEach(dataset => {
+          const data = {
+            ...dataset,
+            config: {
+              ...staticConfig,
+              color: processColor(dataset.config.color),
+              circleColor: processColor(dataset.config.circleColor),
+            },
+          };
+          datasets.push(data);
+        });
+        setChartDatasets(datasets);
+      }
+    } catch (err) {
+      CrashReporter.reportScreenError('DebtChart', err, {
+        reason: 'Processing chart dataset failed',
       });
-      setChartDatasets(datasets);
     }
   }, [debtChartData]);
 
-  // const datasets: LineDataset[] = [
-  //   {
-  //     values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
-  //     label: 'avalanche',
-  //     config: {
-  //       ...staticConfig,
-  //       color: processColor(Colors.primaryColor),
-  //       circleColor: processColor(Colors.primaryColor),
-  //     },
-  //   },
-  //   {
-  //     values: [{y: 0}, {y: 0}, {y: 0}, {y: 0}],
-  //     label: 'snowball',
-  //     config: {
-  //       ...staticConfig,
-  //       color: processColor(Colors.green),
-  //       circleColor: processColor(Colors.green),
-  //     },
-  //   },
-  // ];
-  // const axisData = ['Oct 24', 'Nov 24', 'Dec 24', 'Jan 25'];
-
+  // 👀 Log filter changes
   useFocusEffect(
     useCallback(() => {
-      const today = new Date(Date.now());
-      let fromDate = new Date();
-      fromDate.setHours(0, 0, 0, 0);
+      try {
+        const today = new Date(Date.now());
+        let fromDate = new Date();
+        fromDate.setHours(0, 0, 0, 0);
 
-      let toDate = new Date();
-      toDate.setHours(0, 0, 0, 0);
+        let toDate = new Date();
+        toDate.setHours(0, 0, 0, 0);
 
-      if (currentChartData) {
-        switch (currentChartData) {
-          case '6months':
-            fromDate.setDate(today.getDate() - 180);
-            toDate.setDate(today.getDate());
-            setfilterDates({
-              startDate: fromDate.toISOString().split('T')[0],
-              endDate: toDate.toISOString().split('T')[0],
-            });
-            break;
-          case '1year':
-            fromDate.setDate(today.getDate() - 365);
-            toDate.setDate(today.getDate());
-            setfilterDates({
-              startDate: fromDate.toISOString().split('T')[0],
-              endDate: toDate.toISOString().split('T')[0],
-            });
-            break;
-          case '30days':
-            fromDate.setDate(today.getDate() - 30);
-            toDate.setDate(today.getDate());
-            setfilterDates({
-              startDate: fromDate.toISOString().split('T')[0],
-              endDate: toDate.toISOString().split('T')[0],
-            });
-            break;
-          case 'custom':
-            // setfilterDates({
-            //   startDate: '',
-            //   endDate: '',
-            // });
-            handleCustomFilter();
-            break;
-          default:
-            break;
+        if (currentChartData) {
+          CrashReporter.logEvent('DebtChart filter applied', {
+            filter: currentChartData,
+          });
+
+          switch (currentChartData) {
+            case '6months':
+              fromDate.setDate(today.getDate() - 180);
+              toDate.setDate(today.getDate());
+              setfilterDates({
+                startDate: fromDate.toISOString().split('T')[0],
+                endDate: toDate.toISOString().split('T')[0],
+              });
+              break;
+            case '1year':
+              fromDate.setDate(today.getDate() - 365);
+              toDate.setDate(today.getDate());
+              setfilterDates({
+                startDate: fromDate.toISOString().split('T')[0],
+                endDate: toDate.toISOString().split('T')[0],
+              });
+              break;
+            case '30days':
+              fromDate.setDate(today.getDate() - 30);
+              toDate.setDate(today.getDate());
+              setfilterDates({
+                startDate: fromDate.toISOString().split('T')[0],
+                endDate: toDate.toISOString().split('T')[0],
+              });
+              break;
+            case 'custom':
+              handleCustomFilter();
+              break;
+            default:
+              break;
+          }
         }
+      } catch (err) {
+        CrashReporter.reportScreenError('DebtChart', err, {
+          reason: 'Error handling filter logic',
+        });
       }
     }, [currentChartData]),
   );
@@ -174,7 +160,9 @@ const DebtChart: React.FC<BudgetChartProps> = ({
         <View style={styles.chartContainer}>
           <View style={styles.dropdown}>
             <View>
-              <Text testID="chart-heading" style={[styles.heading, {fontSize: scale(12)}]}>
+              <Text
+                testID="chart-heading"
+                style={[styles.heading, {fontSize: scale(12)}]}>
                 Overall progress towards {'\n'} becoming debt-free
               </Text>
             </View>

@@ -1,10 +1,8 @@
-import {View, Text, processColor} from 'react-native';
-import React, {useCallback} from 'react';
-import {Chart, Dropdown, DropdownSkeleton} from '../../common';
+import {View, Text} from 'react-native';
+import React from 'react';
+import {Dropdown} from '../../common';
 import {
   useGetActualVsProjectedChartData,
-  useGetCategory,
-  useGetExpensesAgainstBudget,
   useGetExpensesCategories,
   useTheme,
 } from '../../../hooks';
@@ -13,6 +11,7 @@ import {DropdownIcon} from '../../../../assets/icons';
 import useReportingStyle from './useReportingStyle';
 import ActualVsProjectedExpensesChart from './ActualVsProjectedExpensesChart';
 import ActualVsProjectedExpensesChartSkeleton from './ActualVsProjectedExpensesChartSkeleton';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface IDropdownData {
   label: string;
@@ -25,7 +24,7 @@ const ActualVsProjectedExpenses = () => {
 
   const {Colors, Fonts} = useTheme();
   const {styles} = useReportingStyle();
-  const { expenseCategories } = useGetExpensesCategories({});
+  const {expenseCategories} = useGetExpensesCategories({});
   const {
     actualVsProjectedExpenseChartLoading,
     xAxisData,
@@ -33,34 +32,59 @@ const ActualVsProjectedExpenses = () => {
   } = useGetActualVsProjectedChartData(currentCategory);
 
   React.useEffect(() => {
-    let dropdwonData: IDropdownData[] = [];
-    expenseCategories.forEach(category =>
-      dropdwonData.push({label: category, value: category}),
-    );
-    dropdwonData.push({label: 'All category', value: ''});
-    setCategories(dropdwonData);
+    CrashReporter.setScreen('ActualVsProjectedExpenses');
+    CrashReporter.logEvent('Opened ActualVsProjectedExpenses screen');
+  }, []);
+
+  React.useEffect(() => {
+    try {
+      let dropdwonData: IDropdownData[] = [];
+      expenseCategories.forEach(category =>
+        dropdwonData.push({label: category, value: category}),
+      );
+      dropdwonData.push({label: 'All category', value: ''});
+      setCategories(dropdwonData);
+
+      CrashReporter.logEvent('Loaded categories for dropdown', {
+        count: dropdwonData.length,
+      });
+    } catch (error) {
+      CrashReporter.reportScreenError('ActualVsProjectedExpenses', error, {
+        reason: 'Failed to build category dropdown',
+      });
+    }
   }, [expenseCategories]);
 
   return (
     <View>
       {actualVsProjectedExpenseChartLoading ? (
-        <ActualVsProjectedExpensesChartSkeleton testID='skeleton-loader' />
+        <ActualVsProjectedExpensesChartSkeleton testID="skeleton-loader" />
       ) : (
         <>
-          <View testID='actual-vs-project-chart-section'>
-            <Text testID='section-heading' style={styles.actualVsProjectedChartHeadingText}>
+          <View testID="actual-vs-project-chart-section">
+            <Text
+              testID="section-heading"
+              style={styles.actualVsProjectedChartHeadingText}>
               Actual vs projected expenses
             </Text>
             <View style={styles.dropdownAndIndicatorContainer}>
               <Dropdown
-                testID='category-dropdwon'
+                testID="category-dropdwon"
                 data={categories}
                 dropdownPosition="top"
                 value={currentCategory}
                 placeholder="All category"
-                selectedTextStyle={{fontSize: fontScale(12),...Fonts.font500 }}
-                placeholderTextStyle={{fontSize: fontScale(12),...Fonts.font500 }}
-                onChange={item => setCurrentCategory(item.value)}
+                selectedTextStyle={{fontSize: fontScale(12), ...Fonts.font500}}
+                placeholderTextStyle={{
+                  fontSize: fontScale(12),
+                  ...Fonts.font500,
+                }}
+                onChange={item => {
+                  setCurrentCategory(item.value);
+                  CrashReporter.logEvent('Changed category filter', {
+                    category: item.value || 'All',
+                  });
+                }}
                 isSpecialDropdown={true}
                 dropDownStyle={{width: scale(130)}}
                 containerStyle={{width: scale(130)}}
@@ -72,7 +96,7 @@ const ActualVsProjectedExpenses = () => {
                 renderRightIcon={() => <DropdownIcon />}
               />
               <View>
-                <View testID='actual-legent' style={styles.legendContainer}>
+                <View testID="actual-legent" style={styles.legendContainer}>
                   <View
                     style={[
                       styles.legend,
@@ -81,7 +105,7 @@ const ActualVsProjectedExpenses = () => {
                   />
                   <Text style={styles.graphIndicatorText}>Actual</Text>
                 </View>
-                <View testID='projected-legent' style={styles.legendContainer}>
+                <View testID="projected-legent" style={styles.legendContainer}>
                   <View
                     style={[
                       styles.legend,
@@ -95,9 +119,11 @@ const ActualVsProjectedExpenses = () => {
           </View>
 
           <ActualVsProjectedExpensesChart
-            testID='actual-vs-projected-chart-graph'
+            testID="actual-vs-projected-chart-graph"
             xAxisData={xAxisData}
-            actualVsProjectedExpenseChartData={ actualVsProjectedExpenseChartData }
+            actualVsProjectedExpenseChartData={
+              actualVsProjectedExpenseChartData
+            }
           />
         </>
       )}

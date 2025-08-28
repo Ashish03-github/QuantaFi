@@ -1,9 +1,6 @@
 import React from 'react';
 import {View, ScrollView} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-
-import {SCREEN_HEIGHT} from '../theme/layout';
-import {scale} from '../theme/scale';
 import {Content} from '../components/common';
 import ExpandableCard from '../components/common/ExpandableCard';
 import {LogoutIcon, UserIcon} from '../../assets/icons';
@@ -29,8 +26,9 @@ import {
 import {resetLoggedInData} from '../redux/reducers/user';
 import {RootState} from '../redux/store';
 import {getLoggedinUserDetails} from '../redux/reducers/user/index.actions';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { signOut } from '../utils/helper';
+import {signOut} from '../utils/helper';
+import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import {getCrashlytics} from '@react-native-firebase/crashlytics';
 
 export type BottomSheetType = '' | 'delete' | 'logout' | 'edit' | 'calendar';
 export interface IState {
@@ -65,6 +63,14 @@ const MyProfile = () => {
   const {saveProfileInfo, saveProfileLoading} = useSaveProfileInfo();
 
   React.useEffect(() => {
+    CrashReporter.setScreen('MyProfile');
+    CrashReporter.logEvent('Opened MyProfile screen', {
+      userId: loggedInUser.user?.userProfile._id,
+      email: loggedInUser.user?.userProfile.email,
+    });
+  }, []);
+
+  React.useEffect(() => {
     if (
       currentBottomSheet === 'edit' &&
       !loggedInUser.loading &&
@@ -72,7 +78,9 @@ const MyProfile = () => {
     ) {
       setState({
         fname: {
-          value: validateOnlyChacters(loggedInUser.user.userProfile.firstName || ''),
+          value: validateOnlyChacters(
+            loggedInUser.user.userProfile.firstName || '',
+          ),
           error: '',
         },
         lname: {value: loggedInUser.user.userProfile.lastName || '', error: ''},
@@ -97,11 +105,26 @@ const MyProfile = () => {
         lastName: state.lname.value,
         phoneNumber: unMasking(state.phone.value),
       };
-      const response = await saveProfileInfo(payload);
-      if (response?.success) {
-        dispatch(getLoggedinUserDetails());
-        setState(initialState);
-        setCurrentBottomSheet('');
+      try {
+        const response = await saveProfileInfo(payload);
+        if (response?.success) {
+          CrashReporter.logEvent('Profile updated successfully', {
+            userId: loggedInUser.user?.userProfile._id,
+            email: loggedInUser.user?.userProfile.email,
+          });
+          dispatch(getLoggedinUserDetails());
+          setState(initialState);
+          setCurrentBottomSheet('');
+        }
+      } catch (error) {
+        CrashReporter.reportApiFailure('saveProfileInfo', error, {
+          screen: 'MyProfile',
+          reason: 'Failed while saving profile info',
+          method: 'POST',
+          userId: loggedInUser.user?.userProfile._id,
+          email: loggedInUser.user?.userProfile.email,
+          data: payload,
+        });
       }
     }
   };
@@ -114,21 +137,49 @@ const MyProfile = () => {
         currentPassword: password.current_pass.value,
         newPassword: password.new_pass.value,
       };
-      const {isPasswordChanged} = await updatePassword(payload);
-      if (isPasswordChanged) {
-        await signOut()
-        dispatch(logoutUser());
-        dispatch(resetLoggedInData());
+      try {
+        const {isPasswordChanged} = await updatePassword(payload);
+        if (isPasswordChanged) {
+          CrashReporter.logEvent('Password changed successfully', {
+            userId: loggedInUser.user?.userProfile._id,
+            email: loggedInUser.user?.userProfile.email,
+          });
+          await signOut();
+          dispatch(logoutUser());
+          dispatch(resetLoggedInData());
+        }
+      } catch (error) {
+        CrashReporter.reportApiFailure('updatePassword', error, {
+          screen: 'MyProfile',
+          reason: 'Failed while updating password',
+          method: 'POST',
+          userId: loggedInUser.user?.userProfile._id,
+          email: loggedInUser.user?.userProfile.email,
+        });
       }
     }
   };
 
   const handleDeleteAccountPress = async () => {
-    const {isDeleted} = await deleteMyAccount();
-    if (isDeleted) {
-      await signOut()
-      dispatch(logoutUser());
-      dispatch(resetLoggedInData());
+    try {
+      const {isDeleted} = await deleteMyAccount();
+      if (isDeleted) {
+        CrashReporter.logEvent('Account deleted successfully', {
+          userId: loggedInUser.user?.userProfile._id,
+          email: loggedInUser.user?.userProfile.email,
+        });
+        await signOut();
+        dispatch(logoutUser());
+        dispatch(resetLoggedInData());
+      }
+    } catch (error) {
+      CrashReporter.reportApiFailure('deleteMyAccount', error, {
+        screen: 'MyProfile',
+        reason: 'Failed while deleting account',
+        method: 'DELETE',
+        userId: loggedInUser.user?.userProfile._id,
+        email: loggedInUser.user?.userProfile.email,
+      });
     }
   };
 
@@ -156,7 +207,7 @@ const MyProfile = () => {
       bottomSheetHeight={contentHeight}
       bottomSheetContent={content}
       onCloseBottomSheet={handleClose}>
-      <View style={{flex:1}}>
+      <View style={{flex: 1}}>
         <UserDetailsCard
           setCurrentBottomSheet={setCurrentBottomSheet}
           loading={loggedInUser.loading || saveProfileLoading}
@@ -173,7 +224,13 @@ const MyProfile = () => {
             <ExpandableCard
               header="Logout"
               isExpandable={false}
-              onPress={() => setCurrentBottomSheet('logout')}
+              onPress={() => {
+                CrashReporter.logEvent('Logout pressed', {
+                  userId: loggedInUser.user?.userProfile._id,
+                  email: loggedInUser.user?.userProfile.email,
+                });
+                setCurrentBottomSheet('logout');
+              }}
               leftIcon={<LogoutIcon color="white" width={19} height={19} />}
             />
             <ExpandableCard
