@@ -29,7 +29,7 @@ import BottomSheet from './BottomSheet';
 import {
   VerifyEmail,
   SavePersonalInfo,
-} from '../../module/Dashboard/components/page';
+} from '../../modules/Dashboard/components/page';
 import {isPlatformIos} from '../../utils/helper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {scale, verticalScale} from '../../theme/scale';

@@ -10,8 +10,8 @@ import {
   UpcomingBillSection,
   useDashboardStyle,
   Welcome,
-} from '../module/Dashboard/components/page';
-import BudgetSection from '../module/Dashboard/components/page/BudgetSection';
+} from '../modules/Dashboard/components/page';
+import BudgetSection from '../modules/Dashboard/components/page/BudgetSection';
 import {
   useGetBudgetSummary,
   useGetBudgetVsExpenses,

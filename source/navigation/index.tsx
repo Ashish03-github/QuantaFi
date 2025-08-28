@@ -65,7 +65,7 @@ import {useNotificationStore} from '../zustang/store/useNotificationStore';
 import {verticalScale} from '../theme/scale';
 import {loggedInUserSliceValue} from '../redux/reducers/user';
 import {trackScreenForCrash, trackUserForCrash} from '../utils/helper';
-import {HomeScreen} from '../module/Dashboard';
+import {HomeScreen} from '../modules/Dashboard';
 
 export type RootStackParamList = {
   Root: undefined;
