@@ -268,7 +268,6 @@ const AddDebt = () => {
           containerStyle={styles.containerStyle}
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => {
-            CrashReporter.logEvent('Interest rate input', {value});
             let numericValue = value.replace(/[^\d.]/g, '');
             const parts = numericValue.split('.');
             if (parts.length > 2) {

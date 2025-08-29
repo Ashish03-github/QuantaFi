@@ -294,6 +294,33 @@ const ExpensesScreen = () => {
   //   }
   // };
 
+  const handleNext = () => {
+    if (currentExpenseType === 'monthly') {
+      const monInd = getMonthIndex(currentMonth);
+      if (monInd === 11) {
+        setCurrentMonth(getMonthName(0));
+        setCurrentYear(prev => prev + 1);
+      } else setCurrentMonth(getMonthName(monInd + 1));
+    } else setCurrentYear(prev => prev + 1);
+    CrashReporter.logEvent('Month/Year Navigated Next', {
+      currentMonth,
+      currentYear,
+    });
+  };
+
+  const handlePrevious = () => {
+    if (currentExpenseType === 'monthly') {
+      const monInd = getMonthIndex(currentMonth);
+      if (monInd === 0) {
+        setCurrentMonth(getMonthName(11));
+        setCurrentYear(prev => prev - 1);
+      } else setCurrentMonth(getMonthName(monInd - 1));
+    } else setCurrentYear(prev => prev - 1);
+    CrashReporter.logEvent('Month/Year Navigated Previous', {
+      currentMonth,
+      currentYear,
+    });
+  };
   const handleDelete = (expenseId: string, text: string) => {
     setCurrentBottomSheet('Delete');
     setDeletableExpense({id: expenseId, text});
@@ -400,11 +427,15 @@ const ExpensesScreen = () => {
               category: item.category,
             });
           }}
-          handleDelete={(id, text) => {
-            setCurrentBottomSheet('Delete');
-            setDeletableExpense({id, text});
-            CrashReporter.logEvent('OpenDeleteExpenseSheet', {id, text});
-          }}
+          handlePrevious={handlePrevious}
+          handleNext={handleNext}
+          handleDelete={handleDelete}
+
+          // handleDelete={(id, text) => {
+          //   setCurrentBottomSheet('Delete');
+          //   setDeletableExpense({id, text});
+          //   CrashReporter.logEvent('OpenDeleteExpenseSheet', {id, text});
+          // }}
         />
 
         <ExpenseChart
