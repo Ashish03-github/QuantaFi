@@ -1,3 +1,4 @@
+
 import UIKit
 import React
 import React_RCTAppDelegate
@@ -26,4 +27,4 @@ class AppDelegate: RCTAppDelegate {
       return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
     #endif
   }
-} 
+}

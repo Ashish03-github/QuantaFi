@@ -18,6 +18,7 @@ import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import { crash, getCrashlytics } from '@react-native-firebase/crashlytics';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -157,6 +158,8 @@ const BillScreen = () => {
     setCurrentBottomSheet('');
     setFilterState(initialFilterState);
     CrashReporter.logEvent('Tab Changed', {tab});
+    //const crashlytics = getCrashlytics()
+    //crashlytics.crash()
   };
 
   const navigateToUpdateBills = (item: IBills) => {
