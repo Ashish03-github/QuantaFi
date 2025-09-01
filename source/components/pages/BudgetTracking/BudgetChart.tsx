@@ -7,7 +7,11 @@ import {
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useBudgetSummaryTable, useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {
+  useBudgetSummaryTable,
+  useGetExpensesAgainstBudget,
+  useTheme,
+} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
@@ -90,32 +94,63 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     useCallback(() => {
       const today = new Date(Date.now());
       let fromDate = new Date();
-      fromDate.setHours(0, 0, 0, 0);
-
       let toDate = new Date();
-      toDate.setHours(0, 0, 0, 0);
 
       if (currentChartData) {
         switch (currentChartData) {
           case '6months':
-            fromDate.setDate(today.getDate() - 150);
-            toDate.setDate(today.getDate());
+            // Calculate 6 months back from current month (not today's date)
+            let targetMonth = today.getMonth() - 5; // -5 to get 6 months including current
+            let targetYear = today.getFullYear();
+
+            // Handle negative months by adjusting year
+            if (targetMonth < 0) {
+              targetMonth += 12;
+              targetYear -= 1;
+            }
+
+            // Set start date to 1st of target month
+            fromDate.setFullYear(targetYear);
+            fromDate.setMonth(targetMonth);
+            fromDate.setDate(1);
+            fromDate.setHours(0, 0, 0, 0);
+
+            // Set end date to last day of current month
+            toDate.setFullYear(today.getFullYear());
+            toDate.setMonth(today.getMonth() + 1);
+            toDate.setDate(0); // This sets to last day of current month
+            toDate.setHours(23, 59, 59, 999);
+
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
               endDate: toDate.toISOString().split('T')[0],
             });
             break;
           case '1year':
-            fromDate.setDate(today.getDate() - 365);
-            toDate.setDate(today.getDate());
+            // Go back exactly 1 year from current month
+            fromDate.setFullYear(today.getFullYear() - 1);
+            fromDate.setMonth(today.getMonth());
+            fromDate.setDate(1);
+            fromDate.setHours(0, 0, 0, 0);
+
+            // Set end date to last day of current month
+            toDate.setFullYear(today.getFullYear());
+            toDate.setMonth(today.getMonth() + 1);
+            toDate.setDate(0); // This sets to last day of current month
+            toDate.setHours(23, 59, 59, 999);
+
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
               endDate: toDate.toISOString().split('T')[0],
             });
             break;
           case '30days':
-            fromDate.setDate(today.getDate() - 30);
+            // Go back exactly 30 days from today
+            fromDate.setTime(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+            fromDate.setHours(0, 0, 0, 0);
             toDate.setDate(today.getDate());
+            toDate.setHours(23, 59, 59, 999);
+
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
               endDate: toDate.toISOString().split('T')[0],
@@ -135,13 +170,13 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     }, [currentChartData]),
   );
 
-  //console.log("Chart dataset =>",chartDatasets)
-
   return (
     <Fragment>
-      { summaryTableDataFormatted.length > 0 ? 
+      {summaryTableDataFormatted.length > 0 ? (
         <View style={styles.chartContainer}>
-          <Text style={styles.heading}>Expenses against the projected budget</Text>
+          <Text style={styles.heading}>
+            Expenses against the projected budget
+          </Text>
 
           <View style={styles.dropdown}>
             {getChartDataLoading ? (
@@ -203,7 +238,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
             />
           ) : null}
         </View>
-      : null }
+      ) : null}
     </Fragment>
   );
 };

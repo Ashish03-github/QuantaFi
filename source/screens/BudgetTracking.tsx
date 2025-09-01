@@ -96,7 +96,6 @@ const BudgetTrackingScreen = () => {
 
   // Log screen open
   React.useEffect(() => {
-    CrashReporter.setScreen('BudgetTrackingScreen');
     CrashReporter.logEvent('BudgetTrackingScreen Opened', {
       budgetType: currentBudget,
       month: currentMonth,
@@ -381,6 +380,7 @@ const BudgetTrackingScreen = () => {
     }
     return returnValue;
   };
+  // console.log('Filter date =>', filterDates);
 
   const shouldShowAddBtn = React.useMemo(() => {
     if (currentBudget !== 'Monthly') return false;

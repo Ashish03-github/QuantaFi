@@ -1,9 +1,9 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
+import { View, Text } from 'react-native';
+import React, { useCallback } from 'react';
 import useApi from './useApi';
-import {IBudgetChartDataRes} from './index.type';
+import { IBudgetChartDataRes } from './index.type';
 import useToast from './useToast';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 const useGetExpensesAgainstBudget = ({
   startDate,
@@ -13,14 +13,14 @@ const useGetExpensesAgainstBudget = ({
   endDate: string;
 }) => {
   const [chartData, setChartData] = React.useState<IBudgetChartDataRes>();
-  const {loading: getChartDataLoading, makeApiCall} = useApi({
+  const { loading: getChartDataLoading, makeApiCall } = useApi({
     url: `/auth/budget/getExpensesVsBudget?startDate=${startDate}&endDate=${endDate}`,
     method: 'GET',
   });
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
   const getChartData = async () => {
-    const {response, error} = await makeApiCall<
+    const { response, error } = await makeApiCall<
       undefined,
       IBudgetChartDataRes
     >();
@@ -49,7 +49,7 @@ const useGetExpensesAgainstBudget = ({
     }, [startDate, endDate]),
   );
 
-  return {getChartDataLoading, getChartData, chartData};
+  return { getChartDataLoading, getChartData, chartData };
 };
 
 export default useGetExpensesAgainstBudget;
