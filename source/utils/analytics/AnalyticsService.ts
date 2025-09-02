@@ -1,9 +1,9 @@
 import analytics from '@react-native-firebase/analytics';
 import DeviceInfo from 'react-native-device-info';
 import { Platform } from 'react-native';
-import { 
-  EventName, 
-  UserPropertyName, 
+import {
+  EventName,
+  UserPropertyName,
   ConversionEvent,
   EVENT_NAMES,
   USER_PROPERTIES,
@@ -36,13 +36,13 @@ class AnalyticsService {
 
       // Enable analytics collection
       await analytics().setAnalyticsCollectionEnabled(true);
-      
+
       // Enable debug mode for development
       await this.enableDebugMode();
-      
+
       // Set default user properties
       await this.setDefaultUserProperties();
-      
+
       console.log('Analytics initialized successfully');
     } catch (error) {
       console.error('Failed to initialize analytics:', error);
@@ -54,22 +54,22 @@ class AnalyticsService {
     try {
       // Check if we're in development mode
       const isDev = __DEV__;
-      
+
       if (isDev) {
         // Enable verbose logging
         await analytics().setAnalyticsCollectionEnabled(true);
-        
+
         // For Android, you can also enable verbose logging
         if (Platform.OS === 'android') {
           // This will enable verbose logging in Android logs
           console.log('Analytics: Debug mode enabled for Android');
         }
-        
+
         // For iOS, debug mode is automatically enabled in development
         if (Platform.OS === 'ios') {
           console.log('Analytics: Debug mode enabled for iOS (development)');
         }
-        
+
         this.isDebugMode = true;
         console.log('Analytics: Debug mode enabled');
       }
@@ -89,7 +89,7 @@ class AnalyticsService {
       } catch (versionError) {
         console.warn('Could not get app version:', versionError);
       }
-      
+
       // Note: getCountry() is not available in current react-native-device-info version
       // Country will be set manually when available from user data
       console.log('Analytics: Default user properties initialized');
@@ -101,7 +101,7 @@ class AnalyticsService {
   // User Properties
   async setUserProperty(name: UserPropertyName, value: string | number | boolean) {
     if (!this.isEnabled || !analytics) return;
-    
+
     try {
       await analytics().setUserProperty(name, String(value));
       console.log(`Analytics: Set user property ${name} = ${value}`);
@@ -112,7 +112,7 @@ class AnalyticsService {
 
   async setUserId(userId: string) {
     if (!this.isEnabled || !analytics) return;
-    
+
     try {
       await analytics().setUserId(userId);
       this.userId = userId;
@@ -125,7 +125,7 @@ class AnalyticsService {
 
   async setUserType(userType: 'free' | 'premium') {
     if (!this.isEnabled) return;
-    
+
     try {
       await this.setUserProperty(USER_PROPERTIES.USER_TYPE, userType);
       this.userType = userType;
@@ -137,7 +137,7 @@ class AnalyticsService {
 
   async setCountry(country: string) {
     if (!this.isEnabled) return;
-    
+
     try {
       await this.setUserProperty(USER_PROPERTIES.COUNTRY, country);
       this.country = country;
@@ -155,7 +155,7 @@ class AnalyticsService {
   // Event Tracking
   async logEvent(eventName: EventName, parameters?: Record<string, any>) {
     if (!this.isEnabled || !analytics) return;
-    
+
     try {
       // Add common parameters
       const eventParams: Record<string, any> = {
@@ -176,7 +176,7 @@ class AnalyticsService {
 
       // Log to Firebase Analytics
       await analytics().logEvent(eventName, eventParams);
-      
+
       // Enhanced logging for debug mode
       if (this.isDebugMode) {
         console.log(`🔥 Analytics Debug - Event: ${eventName}`, {
@@ -206,35 +206,60 @@ class AnalyticsService {
     await this.logEvent(EVENT_NAMES.LOGOUT);
   }
 
-  // Goal Events
-  async logGoalCreated(goalId: string, goalName: string, goalAmount: number, currency: string, targetDate: string) {
-    await this.logEvent(EVENT_NAMES.GOAL_CREATED, {
-      goal_id: goalId,
-      goal_name: goalName,
-      goal_amount: goalAmount,
-      currency,
-      target_date: targetDate
-    });
+  // Goal Events - Enhanced with additional tracking
+  async logGoalCreated(goalId: string, goalName: string, goalAmount: number, category: string, targetDate: string) {
+    const eventParams = {
+      new_goal_id: goalId,
+      new_goal_name: goalName,
+      new_goal_amount: goalAmount,
+      new_goal_category: category,
+      new_goal_category_target_date: targetDate
+    };
+
+    // Log to Firebase Analytics
+    await this.logEvent(EVENT_NAMES.GOAL_CREATED, eventParams);
+
+    // Log additional goal tracking info
+    // console.log(`🎯 Goal Created: ${goalName} (${goalAmount} ${category}) - Target: ${targetDate}`);
   }
 
-  async logGoalEdited(goalId: string, fieldChanged: string, oldValue: string, newValue: string) {
-    await this.logEvent(EVENT_NAMES.GOAL_EDITED, {
-      goal_id: goalId,
-      field_changed: fieldChanged,
-      old_value: oldValue,
-      new_value: newValue
-    });
+  async logGoalEdited(goalId: string, goalName: string, goalAmount: number, category: string, targetDate: string) {
+    const eventParams = {
+      edited_goal_id: goalId,
+      edited_goal_name: goalName,
+      edited_goal_amount: goalAmount,
+      edited_goal_category: category,
+      edited_goal_target_date: targetDate
+    };
+
+    // Log to Firebase Analytics
+    await this.logEvent(EVENT_NAMES.GOAL_EDITED, eventParams);
+
+    // Log additional goal tracking info
+    // console.log(`✏️ Goal Edited: ${fieldChanged} changed from "${oldValue}" to "${newValue}"`);
   }
 
   async logGoalDeleted(goalId: string) {
-    await this.logEvent(EVENT_NAMES.GOAL_DELETED, { goal_id: goalId });
+    const eventParams = { deleted_goal_id: goalId };
+
+    // Log to Firebase Analytics
+    await this.logEvent(EVENT_NAMES.GOAL_DELETED, eventParams);
+
+    // Log additional goal tracking info
+    // console.log(`🗑️ Goal Deleted: ${goalId}`);
   }
 
   async logGoalCompleted(goalId: string, completionDate: string) {
-    await this.logEvent(EVENT_NAMES.GOAL_COMPLETED, {
-      goal_id: goalId,
+    const eventParams = {
+      completed_goal_id: goalId,
       completion_date: completionDate
-    });
+    };
+
+    // Log to Firebase Analytics
+    await this.logEvent(EVENT_NAMES.GOAL_COMPLETED, eventParams);
+
+    // Log additional goal tracking info
+    console.log(`🎉 Goal Completed: ${goalId} on ${completionDate}`);
   }
 
   // Bill Events
@@ -336,7 +361,7 @@ class AnalyticsService {
   // Screen Tracking
   async logScreenView(screenName: string, screenClass?: string) {
     if (!this.isEnabled) return;
-    
+
     try {
       await analytics().logScreenView({
         screen_name: screenName,
@@ -351,7 +376,7 @@ class AnalyticsService {
   // Utility Methods
   async clearUserData() {
     if (!this.isEnabled) return;
-    
+
     try {
       await analytics().setUserId(null);
       this.userId = null;
@@ -372,7 +397,7 @@ class AnalyticsService {
   async setDebugMode(enabled: boolean) {
     try {
       this.isDebugMode = enabled;
-      
+
       if (enabled) {
         // Enable verbose logging
         await analytics().setAnalyticsCollectionEnabled(true);

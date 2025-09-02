@@ -5,9 +5,7 @@ import useDeleteGoal from '../../../hooks/useDeleteGoal';
 // import { initialGoalState } from '../../../zustang/store/goalStore';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import { IActiveGoals } from '../../../hooks/index.type';
-
-
-
+import { useAnalytics } from '../../../utils/analytics/useAnalytics';
 
 export const goalHandlerFunctions = () => {
 
@@ -16,21 +14,21 @@ export const goalHandlerFunctions = () => {
       _id: '',
       name: '',
       category: '',
-      percentage:'',
-      targetYear:'',
+      percentage: '',
+      targetYear: '',
       targetAmount: '',
       targetMonth: '',
-      currentAmount:'',
+      currentAmount: '',
     },
     errors: {
       _id: '',
       name: '',
       category: '',
-      percentage:'',
-      targetYear:'',
+      percentage: '',
+      targetYear: '',
       targetAmount: '',
       targetMonth: '',
-      currentAmount:'',
+      currentAmount: '',
     }
   };
 
@@ -40,6 +38,9 @@ export const goalHandlerFunctions = () => {
   const { deleteGoal } = useDeleteGoal();
   const { setCurrentBottomSheet, selectedGoals } = useGoalsStore();
 
+  // Initialize analytics for goal tracking
+  const { logGoalCreated, logGoalEdited, logGoalDeleted } = useAnalytics();
+
   const handleSave = useCallback(async () => {
     const { newState, valid } = validateSaveGoalsDetails(state);
     setState(newState);
@@ -47,14 +48,24 @@ export const goalHandlerFunctions = () => {
 
     setLoading(true);
     try {
-      await saveGoals({ values: { ...state.values }, errors: {} });
+      const result = await saveGoals({ values: { ...state.values }, errors: {} });
+
+      if (result && state.values._id) {
+        await logGoalCreated(
+          result.goal._id,
+          result.goal.name || 'Unnamed Goal',
+          result?.goal?.targetAmount,
+          result?.goal.category || 'not available',
+          result.goal.targetDate,
+        );
+      }
       setCurrentBottomSheet('');
     } catch (e) {
       console.error('Save failed', e);
     } finally {
       setLoading(false);
     }
-  }, [state]);
+  }, [state, logGoalCreated, logGoalEdited]);
 
   const handleEdit = useCallback(async () => {
     const { newState, valid } = validateSaveGoalsDetails(state);
@@ -63,26 +74,44 @@ export const goalHandlerFunctions = () => {
 
     setLoading(true);
     try {
-      await saveGoals({ values: { ...state.values }, errors: {} });
+      const result = await saveGoals({ values: { ...state.values }, errors: {} });
+      if (result && state.values._id) {
+        await logGoalEdited(
+          result.goal._id,
+          result.goal.name || 'Unnamed Goal',
+          result?.goal?.targetAmount,
+          result?.goal.category || 'not available',
+          result.goal.targetDate,
+        );
+      }
+
       setCurrentBottomSheet('');
     } catch (e) {
       console.error('Edit failed', e);
     } finally {
       setLoading(false);
     }
-  }, [state]);
+  }, [state, logGoalEdited]);
 
   const handleDelete = useCallback(async () => {
     setLoading(true);
     try {
-      await deleteGoal(selectedGoals?.values._id);
+      const goalId = selectedGoals?.values._id;
+      const goalName = selectedGoals?.values.name;
+
+      await deleteGoal(goalId);
+      if (goalId) {
+        await logGoalDeleted(goalId);
+        console.log(`🗑️ Goal deletion tracked in analytics: ${goalName || goalId}`);
+      }
+
     } catch (e) {
       console.error('Delete failed', e);
     } finally {
       setLoading(false);
       setCurrentBottomSheet('');
     }
-  }, [selectedGoals]);
+  }, [selectedGoals, logGoalDeleted]);
 
   // const handleAddNewGoal = () => {
   //   setState(initialGoalState);

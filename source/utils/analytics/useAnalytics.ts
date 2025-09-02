@@ -31,22 +31,23 @@ export const useAnalytics = () => {
 
   // Goal Events
   const logGoalCreated = useCallback((
-    goalId: string, 
-    goalName: string, 
-    goalAmount: number, 
-    currency: string, 
+    goalId: string,
+    goalName: string,
+    goalAmount: number,
+    category: string,
     targetDate: string
   ) => {
-    return analyticsService.logGoalCreated(goalId, goalName, goalAmount, currency, targetDate);
+    return analyticsService.logGoalCreated(goalId, goalName, goalAmount, category, targetDate);
   }, []);
 
   const logGoalEdited = useCallback((
-    goalId: string, 
-    fieldChanged: string, 
-    oldValue: string, 
-    newValue: string
+    goalId: string,
+    goalName: string,
+    goalAmount: number,
+    category: string,
+    targetDate: string
   ) => {
-    return analyticsService.logGoalEdited(goalId, fieldChanged, oldValue, newValue);
+    return analyticsService.logGoalEdited(goalId, goalName, goalAmount, category, targetDate);
   }, []);
 
   const logGoalDeleted = useCallback((goalId: string) => {
@@ -59,17 +60,17 @@ export const useAnalytics = () => {
 
   // Bill Events
   const logBillAdded = useCallback((
-    billId: string, 
-    category: string, 
-    amount: number, 
+    billId: string,
+    category: string,
+    amount: number,
     dueDate: string
   ) => {
     return analyticsService.logBillAdded(billId, category, amount, dueDate);
   }, []);
 
   const logBillPaid = useCallback((
-    billId: string, 
-    amount: number, 
+    billId: string,
+    amount: number,
     paymentMethod: string
   ) => {
     return analyticsService.logBillPaid(billId, amount, paymentMethod);
@@ -77,9 +78,9 @@ export const useAnalytics = () => {
 
   // Expense Events
   const logExpenseLogged = useCallback((
-    expenseId: string, 
-    category: string, 
-    amount: number, 
+    expenseId: string,
+    category: string,
+    amount: number,
     date: string
   ) => {
     return analyticsService.logExpenseLogged(expenseId, category, amount, date);
@@ -87,17 +88,17 @@ export const useAnalytics = () => {
 
   // Budget Events
   const logBudgetCreated = useCallback((
-    budgetId: string, 
-    category: string, 
-    amount: number, 
+    budgetId: string,
+    category: string,
+    amount: number,
     period: string
   ) => {
     return analyticsService.logBudgetCreated(budgetId, category, amount, period);
   }, []);
 
   const logBudgetExceeded = useCallback((
-    budgetId: string, 
-    amountSpent: number, 
+    budgetId: string,
+    amountSpent: number,
     budgetLimit: number
   ) => {
     return analyticsService.logBudgetExceeded(budgetId, amountSpent, budgetLimit);
@@ -105,8 +106,8 @@ export const useAnalytics = () => {
 
   // Savings Events
   const logSavingsDeposit = useCallback((
-    goalId: string, 
-    amount: number, 
+    goalId: string,
+    amount: number,
     date: string
   ) => {
     return analyticsService.logSavingsDeposit(goalId, amount, date);
@@ -114,17 +115,17 @@ export const useAnalytics = () => {
 
   // Debt Events
   const logDebtAdded = useCallback((
-    debtId: string, 
-    amount: number, 
-    type: string, 
+    debtId: string,
+    amount: number,
+    type: string,
     dueDate: string
   ) => {
     return analyticsService.logDebtAdded(debtId, amount, type, dueDate);
   }, []);
 
   const logDebtPaymentMade = useCallback((
-    debtId: string, 
-    amount: number, 
+    debtId: string,
+    amount: number,
     paymentMethod: string
   ) => {
     return analyticsService.logDebtPaymentMade(debtId, amount, paymentMethod);
@@ -184,49 +185,49 @@ export const useAnalytics = () => {
     setUserId,
     setUserType,
     setCountry,
-    
+
     // Authentication Events
     logSignUp,
     logLogin,
     logLogout,
-    
+
     // Goal Events
     logGoalCreated,
     logGoalEdited,
     logGoalDeleted,
     logGoalCompleted,
-    
+
     // Bill Events
     logBillAdded,
     logBillPaid,
-    
+
     // Expense Events
     logExpenseLogged,
-    
+
     // Budget Events
     logBudgetCreated,
     logBudgetExceeded,
-    
+
     // Savings Events
     logSavingsDeposit,
-    
+
     // Debt Events
     logDebtAdded,
     logDebtPaymentMade,
-    
+
     // Notification Events
     logNotificationReceived,
     logNotificationClicked,
-    
+
     // API Events
     logApiFailure,
-    
+
     // Screen Tracking
     logScreenView,
-    
+
     // Custom Events
     logEvent,
-    
+
     // Utility Methods
     clearUserData,
     setAnalyticsEnabled,
