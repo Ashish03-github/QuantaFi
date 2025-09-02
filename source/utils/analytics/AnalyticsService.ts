@@ -15,6 +15,7 @@ class AnalyticsService {
   private userId: string | null = null;
   private userType: string | null = null;
   private country: string | null = null;
+  private isDebugMode: boolean = false;
 
   constructor() {
     // Initialize analytics asynchronously
@@ -36,6 +37,9 @@ class AnalyticsService {
       // Enable analytics collection
       await analytics().setAnalyticsCollectionEnabled(true);
       
+      // Enable debug mode for development
+      await this.enableDebugMode();
+      
       // Set default user properties
       await this.setDefaultUserProperties();
       
@@ -43,6 +47,34 @@ class AnalyticsService {
     } catch (error) {
       console.error('Failed to initialize analytics:', error);
       this.isEnabled = false;
+    }
+  }
+
+  private async enableDebugMode() {
+    try {
+      // Check if we're in development mode
+      const isDev = __DEV__;
+      
+      if (isDev) {
+        // Enable verbose logging
+        await analytics().setAnalyticsCollectionEnabled(true);
+        
+        // For Android, you can also enable verbose logging
+        if (Platform.OS === 'android') {
+          // This will enable verbose logging in Android logs
+          console.log('Analytics: Debug mode enabled for Android');
+        }
+        
+        // For iOS, debug mode is automatically enabled in development
+        if (Platform.OS === 'ios') {
+          console.log('Analytics: Debug mode enabled for iOS (development)');
+        }
+        
+        this.isDebugMode = true;
+        console.log('Analytics: Debug mode enabled');
+      }
+    } catch (error) {
+      console.warn('Failed to enable debug mode:', error);
     }
   }
 
@@ -68,7 +100,7 @@ class AnalyticsService {
 
   // User Properties
   async setUserProperty(name: UserPropertyName, value: string | number | boolean) {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled || !analytics) return;
     
     try {
       await analytics().setUserProperty(name, String(value));
@@ -79,7 +111,7 @@ class AnalyticsService {
   }
 
   async setUserId(userId: string) {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled || !analytics) return;
     
     try {
       await analytics().setUserId(userId);
@@ -115,9 +147,14 @@ class AnalyticsService {
     }
   }
 
+  // Check if analytics is available and enabled
+  isAnalyticsAvailable(): boolean {
+    return this.isEnabled && !!analytics;
+  }
+
   // Event Tracking
   async logEvent(eventName: EventName, parameters?: Record<string, any>) {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled || !analytics) return;
     
     try {
       // Add common parameters
@@ -137,8 +174,20 @@ class AnalyticsService {
         console.warn('Could not get app version for event:', versionError);
       }
 
+      // Log to Firebase Analytics
       await analytics().logEvent(eventName, eventParams);
-      console.log(`Analytics: Logged event ${eventName}`, eventParams);
+      
+      // Enhanced logging for debug mode
+      if (this.isDebugMode) {
+        console.log(`🔥 Analytics Debug - Event: ${eventName}`, {
+          event_name: eventName,
+          parameters: eventParams,
+          timestamp: new Date().toISOString(),
+          debug_mode: true
+        });
+      } else {
+        console.log(`Analytics: Logged event ${eventName}`, eventParams);
+      }
     } catch (error) {
       console.error(`Failed to log event ${eventName}:`, error);
     }
@@ -317,6 +366,28 @@ class AnalyticsService {
     this.isEnabled = enabled;
     analytics().setAnalyticsCollectionEnabled(enabled);
     console.log(`Analytics: ${enabled ? 'enabled' : 'disabled'}`);
+  }
+
+  // Debug Mode Control
+  async setDebugMode(enabled: boolean) {
+    try {
+      this.isDebugMode = enabled;
+      
+      if (enabled) {
+        // Enable verbose logging
+        await analytics().setAnalyticsCollectionEnabled(true);
+        console.log('Analytics: Debug mode manually enabled');
+      } else {
+        console.log('Analytics: Debug mode manually disabled');
+      }
+    } catch (error) {
+      console.error('Failed to set debug mode:', error);
+    }
+  }
+
+  // Get debug mode status
+  getDebugMode(): boolean {
+    return this.isDebugMode;
   }
 
   // Get current state

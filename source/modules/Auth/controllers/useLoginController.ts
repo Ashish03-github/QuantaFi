@@ -22,6 +22,7 @@ import {
 import { LoginState } from '../types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
+import { LoginAnalytics } from '../../../utils/analytics';
 const crashlytics = getCrashlytics()
 
 interface LoginRouteParams {
@@ -44,7 +45,7 @@ export const useLoginController = () => {
   useEffect(() => {
     try {
       setupNotifications();
-      CrashReporter.logEvent("Notifications setup on Login screen");
+      CrashReporter.logEvent("Notifications setup on Login screen");;
     } catch (error) {
       CrashReporter.reportScreenError('Login', error, {
         reason: 'Notification setup failed',
@@ -125,7 +126,7 @@ export const useLoginController = () => {
       );
 
       CrashReporter.logEvent("Login API dispatched", { email: state.email.value });
-    } catch (error) {
+    } catch (error: any) {
       CrashReporter.reportScreenError('Login', error, {
         reason: 'Login process failed',
         email: state.email.value,
@@ -139,6 +140,9 @@ export const useLoginController = () => {
       const result = await handleGoogleSignIn();
 
       if (result.success && result.data) {
+        // Track successful Google sign-in
+        LoginAnalytics.trackLoginSuccess('google', result.data.firstName || 'unknown');
+
         dispatch(loginWithGoogle(result.data, false));
         CrashReporter.logEvent("Google sign-in success");
       } else {
@@ -148,7 +152,7 @@ export const useLoginController = () => {
           reason: 'Google login failed',
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       CrashReporter.reportApiFailure('GoogleSignIn', error, {
         screen: 'Login',
         reason: 'Google sign-in exception',
@@ -162,6 +166,9 @@ export const useLoginController = () => {
       const result = await handleAppleSignIn();
 
       if (result.success && result.data) {
+        // Track successful Apple sign-in
+        LoginAnalytics.trackLoginSuccess('apple', result.data.firstName || 'unknown');
+
         dispatch(loginWithApple(result.data, false));
         CrashReporter.logEvent("Apple sign-in success");
       } else {
@@ -171,7 +178,7 @@ export const useLoginController = () => {
           reason: 'Apple login failed',
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       CrashReporter.reportApiFailure('AppleSignIn', error, {
         screen: 'Login',
         reason: 'Apple sign-in exception',

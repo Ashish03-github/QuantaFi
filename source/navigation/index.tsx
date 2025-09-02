@@ -166,6 +166,41 @@ type NotifyData = {
   };
 } | null;
 
+const trackScreenView = (navigationState: NavigationState | undefined) => {
+  if (!navigationState) return;
+
+  try {
+    const currentRoute = navigationState.routes[navigationState.index];
+    if (currentRoute) {
+      let screenName = currentRoute.name;
+      let screenClass = currentRoute.name;
+
+      // Handle nested navigators
+      if (currentRoute.state && currentRoute.state.routes) {
+        const nestedRoute =
+          currentRoute.state.routes[currentRoute.state.index || 0];
+        if (nestedRoute) {
+          screenName = `${nestedRoute.name}`;
+          screenClass = nestedRoute.name;
+        }
+      }
+
+      // Track screen view with analytics
+      analyticsService.logScreenView(screenName, screenClass);
+
+      // Also log as custom event for additional tracking
+      analyticsService.logEvent('screen_view', {
+        screen_name: screenName,
+        screen_class: screenClass,
+        timestamp: new Date().toISOString(),
+        navigation_type: 'state_change',
+      });
+    }
+  } catch (error) {
+    console.error('Failed to track screen view:', error);
+  }
+};
+
 export default function App() {
   const dispatch = useDispatch();
   const [dataLoading, setDataLoading] = React.useState<boolean>(false);
@@ -223,10 +258,10 @@ export default function App() {
         // Set user properties when user is logged in
         if (loggedInUser?.user?.userProfile?._id) {
           await analyticsService.setUserId(loggedInUser.user.userProfile._id);
-          
+
           // Set default user type as free (you can update this based on your user data structure)
           await analyticsService.setUserType('free');
-          
+
           console.log('Analytics: User properties set successfully');
         }
       } catch (error) {
@@ -311,16 +346,23 @@ export default function App() {
         // setIsNotify(true);
         setNavigateTo('Notifications');
         notifee.displayNotification(notificationData);
-        
+
         // Track notification received event
         try {
-          const notificationId = String(remoteMessage?.data?.reminderId || `notif_${Date.now()}`);
-          const notificationType = String(remoteMessage?.data?.type || 'goal_reminder');
-          await analyticsService.logNotificationReceived(notificationId, notificationType);
+          const notificationId = String(
+            remoteMessage?.data?.reminderId || `notif_${Date.now()}`,
+          );
+          const notificationType = String(
+            remoteMessage?.data?.type || 'goal_reminder',
+          );
+          await analyticsService.logNotificationReceived(
+            notificationId,
+            notificationType,
+          );
         } catch (error) {
           console.error('Failed to log notification received:', error);
         }
-        
+
         setTimeout(() => {
           setNotifyData(notificationData);
           setIsNotify(true);
@@ -402,12 +444,19 @@ export default function App() {
         case EventType.PRESS:
           // Track notification clicked event
           try {
-            const notificationId = String(notification?.data?.reminderId || notification?.id || `notif_${Date.now()}`);
-            await analyticsService.logNotificationClicked(notificationId, 'Notifications');
+            const notificationId = String(
+              notification?.data?.reminderId ||
+                notification?.id ||
+                `notif_${Date.now()}`,
+            );
+            await analyticsService.logNotificationClicked(
+              notificationId,
+              'Notifications',
+            );
           } catch (error) {
             console.error('Failed to log notification clicked:', error);
           }
-          
+
           setTimeout(() => {
             setNotifyData({
               title: notification.title,
@@ -455,8 +504,14 @@ export default function App() {
   return (
     <NavigationContainer
       ref={navigationRef}
-      onStateChange={state => trackScreenForCrash(state)}
-      onReady={() => BootSplash.hide({fade: true})}>
+      onStateChange={state => {
+        trackScreenForCrash(state);
+        trackScreenView(state);
+      }}
+      onReady={() => {
+        BootSplash.hide({fade: true});
+        trackScreenView(navigationRef.current?.getRootState());
+      }}>
       <RootStack />
 
       {notifyData !== null ? (
@@ -481,14 +536,17 @@ export default function App() {
               // Track snooze action
               try {
                 const notificationId = `notif_${Date.now()}`;
-                await (analyticsService as any).logEvent('notification_snoozed', {
-                  notification_id: notificationId,
-                  action: 'snooze'
-                });
+                await (analyticsService as any).logEvent(
+                  'notification_snoozed',
+                  {
+                    notification_id: notificationId,
+                    action: 'snooze',
+                  },
+                );
               } catch (error) {
                 console.error('Failed to log snooze action:', error);
               }
-              
+
               await handleSnooze(notifyData);
               setIsNotify(false);
               setNotifyData(null);
@@ -499,12 +557,12 @@ export default function App() {
                 const notificationId = `notif_${Date.now()}`;
                 (analyticsService as any).logEvent('notification_dismissed', {
                   notification_id: notificationId,
-                  action: 'cancel'
+                  action: 'cancel',
                 });
               } catch (error) {
                 console.error('Failed to log cancel action:', error);
               }
-              
+
               setIsNotify(false);
               setNotifyData(null);
             }}
@@ -512,14 +570,17 @@ export default function App() {
               // Track notification sheet press
               try {
                 const notificationId = `notif_${Date.now()}`;
-                (analyticsService as any).logEvent('notification_sheet_pressed', {
-                  notification_id: notificationId,
-                  screen_redirect: navigateTo
-                });
+                (analyticsService as any).logEvent(
+                  'notification_sheet_pressed',
+                  {
+                    notification_id: notificationId,
+                    screen_redirect: navigateTo,
+                  },
+                );
               } catch (error) {
                 console.error('Failed to log sheet press:', error);
               }
-              
+
               setIsNotify(false);
               setNotifyData(null);
               navigationRef.current.navigate(navigateTo);
@@ -530,3 +591,57 @@ export default function App() {
     </NavigationContainer>
   );
 }
+
+// Custom hook for screen tracking
+//
+// This hook automatically tracks when a screen comes into focus using Firebase Analytics.
+// It logs both the standard Firebase screen_view event and a custom screen_view event
+// with additional metadata.
+//
+// Usage in screen components:
+//
+// 1. Basic usage:
+// import { useScreenTracking } from '../navigation';
+//
+// function MyScreen() {
+//   useScreenTracking('MyScreen');
+//   return <View>...</View>;
+// }
+//
+// 2. With custom screen class:
+// function MyScreen() {
+//   useScreenTracking('MyScreen', 'MyScreenClass');
+//   return <View>...</View>;
+// }
+//
+// 3. For nested navigators:
+// function MyScreen() {
+//   useScreenTracking('Root_MyScreen', 'MyScreen');
+//   return <View>...</View>;
+// }
+//
+// The hook will automatically:
+// - Track screen focus events
+// - Log to Firebase Analytics using logScreenView
+// - Log custom events with additional metadata
+// - Handle cleanup when component unmounts
+export const useScreenTracking = (screenName: string, screenClass?: string) => {
+  const navigation = useNavigation();
+
+  React.useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      // Track screen focus with analytics
+      analyticsService.logScreenView(screenName, screenClass || screenName);
+
+      // Also log as custom event for additional tracking
+      analyticsService.logEvent('screen_view', {
+        screen_name: screenName,
+        screen_class: screenClass || screenName,
+        timestamp: new Date().toISOString(),
+        navigation_type: 'focus',
+      });
+    });
+
+    return unsubscribe;
+  }, [navigation, screenName, screenClass]);
+};

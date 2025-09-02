@@ -9,6 +9,7 @@ import { getFirstAndLastName, isPlatformIos } from '../../../utils/helper';
 import { registerFCMToken } from '../../../utils/FCMService/FCMToken';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
+import { LoginAnalytics } from '../../../utils/analytics';
 import { AppleSignInResult, GoogleSignInResult, LoginState, LoginValidationResult } from '../types';
 export { isPlatformIos } from '../../../utils/helper';
 
@@ -34,6 +35,8 @@ export const validateLoginForm = (state: LoginState): LoginValidationResult => {
       screen: "LoginScreen",
       reason: "Invalid email entered"
     });
+    // Track validation failure
+    LoginAnalytics.trackValidationFailure('email', 'invalid_email_format');
   }
 
   if (!validatePassword(state.password.value)) {
@@ -42,6 +45,8 @@ export const validateLoginForm = (state: LoginState): LoginValidationResult => {
       screen: "LoginScreen",
       reason: "Weak password entered"
     });
+    // Track validation failure
+    LoginAnalytics.trackValidationFailure('password', 'weak_password');
   }
 
   return {
@@ -82,6 +87,9 @@ export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
 
         CrashReporter.setUser(uid, email || "Unknown");
         await AsyncStorage.setItem('loginProvider', 'google');
+
+        // Set analytics user properties
+        await LoginAnalytics.trackLoginSuccess('google', uid);
 
         crashlytics.log(`[LOGIN] Google user signed in: ${uid}`);
 
@@ -163,19 +171,26 @@ export const handleAppleSignIn = async (): Promise<AppleSignInResult> => {
     CrashReporter.setUser(firebaseUserCredential.user.uid, firebaseUserCredential.user.email || "Unknown");
     await AsyncStorage.setItem('loginProvider', 'apple');
 
+    // Set analytics user properties
+    await LoginAnalytics.trackLoginSuccess('apple', firebaseUserCredential.user.uid);
+
     crashlytics.log(`[LOGIN] Apple user signed in: ${firebaseUserCredential.user.uid}`);
 
     return {
       success: true,
       data: { idToken: firebaseIdToken, firstName, lastName }
     };
-  } catch (error) {
+  } catch (error: any) {
     CrashReporter.reportScreenError("LoginScreen", error, {
       screen: "LoginScreen",
       reason: "Apple Sign-In failed"
     });
 
-    return { success: false, error: 'Sign-In with Apple ID failed. Please try again on an iOS device.' };
+    if (error.code === appleAuth.Error.CANCELED) {
+      return { success: false, error: 'Apple Sign-In was cancelled by user' };
+    } else {
+      return { success: false, error: 'Apple Sign-In failed' };
+    }
   }
 };
 
