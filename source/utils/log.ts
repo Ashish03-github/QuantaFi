@@ -1,5 +1,5 @@
-// import analytics from '@react-native-firebase/analytics';
-// import crashlytics from '@react-native-firebase/crashlytics';
+import analytics from '@react-native-firebase/analytics';
+import crashlytics from '@react-native-firebase/crashlytics';
 import {convertDateTimeToDate} from './datetime';
 
 const logStep = async (msg: string, params?: {[key: string]: any}) => {
@@ -9,16 +9,29 @@ const logStep = async (msg: string, params?: {[key: string]: any}) => {
     .replace(/\s+/g, '_')
     .replace(/[^a-zA-Z0-9_]/g, '');
   console.log(msg, params);
-  // crashlytics().log(msg);
-  // await analytics().logEvent(msgFormatted.substring(0, 40), {
-  //   dt: convertDateTimeToDate(new Date()),
-  //   ...params,
-  // });
+  
+  try {
+    // Log to Crashlytics
+    crashlytics().log(msg);
+    
+    // Log to Analytics as custom event
+    await analytics().logEvent(msgFormatted.substring(0, 40), {
+      dt: convertDateTimeToDate(new Date()),
+      message: msg,
+      ...params,
+    });
+  } catch (error) {
+    console.error('Failed to log to Firebase:', error);
+  }
 };
 
 const logDebugStep = (msg: string) => {
   console.log(msg);
-  // crashlytics().log(msg);
+  try {
+    crashlytics().log(msg);
+  } catch (error) {
+    console.error('Failed to log to Crashlytics:', error);
+  }
 };
 
 const trace = (tracePrefix: string, ...args: any[]) => {
@@ -66,10 +79,14 @@ const traceHook = (...msg: any[]) => {
 
 const recordError = (err: Error | unknown, jsErrorName?: string): void => {
   console.log('recordError', err, jsErrorName);
-  if (err && typeof err === 'object' && err.hasOwnProperty('name')) {
-    // crashlytics().recordError(err as Error, jsErrorName);
-  } else {
-    // crashlytics().recordError(new Error('UNKNOWN_ERROR'), jsErrorName);
+  try {
+    if (err && typeof err === 'object' && err.hasOwnProperty('name')) {
+      crashlytics().recordError(err as Error, jsErrorName);
+    } else {
+      crashlytics().recordError(new Error('UNKNOWN_ERROR'), jsErrorName);
+    }
+  } catch (error) {
+    console.error('Failed to record error to Crashlytics:', error);
   }
 };
 

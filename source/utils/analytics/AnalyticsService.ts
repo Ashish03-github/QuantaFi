@@ -1,0 +1,342 @@
+import analytics from '@react-native-firebase/analytics';
+import DeviceInfo from 'react-native-device-info';
+import { Platform } from 'react-native';
+import { 
+  EventName, 
+  UserPropertyName, 
+  ConversionEvent,
+  EVENT_NAMES,
+  USER_PROPERTIES,
+  CONVERSION_EVENTS
+} from './types';
+
+class AnalyticsService {
+  private isEnabled: boolean = true;
+  private userId: string | null = null;
+  private userType: string | null = null;
+  private country: string | null = null;
+
+  constructor() {
+    // Initialize analytics asynchronously
+    this.initializeAnalytics().catch(error => {
+      console.error('Analytics initialization failed:', error);
+      this.isEnabled = false;
+    });
+  }
+
+  private async initializeAnalytics() {
+    try {
+      // Check if analytics is available
+      if (!analytics) {
+        console.warn('Firebase Analytics not available');
+        this.isEnabled = false;
+        return;
+      }
+
+      // Enable analytics collection
+      await analytics().setAnalyticsCollectionEnabled(true);
+      
+      // Set default user properties
+      await this.setDefaultUserProperties();
+      
+      console.log('Analytics initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize analytics:', error);
+      this.isEnabled = false;
+    }
+  }
+
+  private async setDefaultUserProperties() {
+    try {
+      // Set app version
+      try {
+        const appVersion = DeviceInfo.getVersion();
+        if (appVersion) {
+          await this.setUserProperty(USER_PROPERTIES.APP_VERSION, appVersion);
+        }
+      } catch (versionError) {
+        console.warn('Could not get app version:', versionError);
+      }
+      
+      // Note: getCountry() is not available in current react-native-device-info version
+      // Country will be set manually when available from user data
+      console.log('Analytics: Default user properties initialized');
+    } catch (error) {
+      console.error('Failed to set default user properties:', error);
+    }
+  }
+
+  // User Properties
+  async setUserProperty(name: UserPropertyName, value: string | number | boolean) {
+    if (!this.isEnabled) return;
+    
+    try {
+      await analytics().setUserProperty(name, String(value));
+      console.log(`Analytics: Set user property ${name} = ${value}`);
+    } catch (error) {
+      console.error(`Failed to set user property ${name}:`, error);
+    }
+  }
+
+  async setUserId(userId: string) {
+    if (!this.isEnabled) return;
+    
+    try {
+      await analytics().setUserId(userId);
+      this.userId = userId;
+      await this.setUserProperty(USER_PROPERTIES.USER_ID, userId);
+      console.log(`Analytics: Set user ID ${userId}`);
+    } catch (error) {
+      console.error('Failed to set user ID:', error);
+    }
+  }
+
+  async setUserType(userType: 'free' | 'premium') {
+    if (!this.isEnabled) return;
+    
+    try {
+      await this.setUserProperty(USER_PROPERTIES.USER_TYPE, userType);
+      this.userType = userType;
+      console.log(`Analytics: Set user type ${userType}`);
+    } catch (error) {
+      console.error('Failed to set user type:', error);
+    }
+  }
+
+  async setCountry(country: string) {
+    if (!this.isEnabled) return;
+    
+    try {
+      await this.setUserProperty(USER_PROPERTIES.COUNTRY, country);
+      this.country = country;
+      console.log(`Analytics: Set country ${country}`);
+    } catch (error) {
+      console.error('Failed to set country:', error);
+    }
+  }
+
+  // Event Tracking
+  async logEvent(eventName: EventName, parameters?: Record<string, any>) {
+    if (!this.isEnabled) return;
+    
+    try {
+      // Add common parameters
+      const eventParams: Record<string, any> = {
+        timestamp: new Date().toISOString(),
+        platform: Platform.OS,
+        ...parameters
+      };
+
+      // Try to get app version, but don't fail if it's not available
+      try {
+        const appVersion = DeviceInfo.getVersion();
+        if (appVersion) {
+          eventParams.app_version = appVersion;
+        }
+      } catch (versionError) {
+        console.warn('Could not get app version for event:', versionError);
+      }
+
+      await analytics().logEvent(eventName, eventParams);
+      console.log(`Analytics: Logged event ${eventName}`, eventParams);
+    } catch (error) {
+      console.error(`Failed to log event ${eventName}:`, error);
+    }
+  }
+
+  // Authentication Events
+  async logSignUp(method: 'email' | 'google' | 'apple', success: boolean) {
+    await this.logEvent(EVENT_NAMES.SIGN_UP, { method, success });
+  }
+
+  async logLogin(method: 'email' | 'google' | 'apple', success: boolean) {
+    await this.logEvent(EVENT_NAMES.LOGIN, { method, success });
+  }
+
+  async logLogout() {
+    await this.logEvent(EVENT_NAMES.LOGOUT);
+  }
+
+  // Goal Events
+  async logGoalCreated(goalId: string, goalName: string, goalAmount: number, currency: string, targetDate: string) {
+    await this.logEvent(EVENT_NAMES.GOAL_CREATED, {
+      goal_id: goalId,
+      goal_name: goalName,
+      goal_amount: goalAmount,
+      currency,
+      target_date: targetDate
+    });
+  }
+
+  async logGoalEdited(goalId: string, fieldChanged: string, oldValue: string, newValue: string) {
+    await this.logEvent(EVENT_NAMES.GOAL_EDITED, {
+      goal_id: goalId,
+      field_changed: fieldChanged,
+      old_value: oldValue,
+      new_value: newValue
+    });
+  }
+
+  async logGoalDeleted(goalId: string) {
+    await this.logEvent(EVENT_NAMES.GOAL_DELETED, { goal_id: goalId });
+  }
+
+  async logGoalCompleted(goalId: string, completionDate: string) {
+    await this.logEvent(EVENT_NAMES.GOAL_COMPLETED, {
+      goal_id: goalId,
+      completion_date: completionDate
+    });
+  }
+
+  // Bill Events
+  async logBillAdded(billId: string, category: string, amount: number, dueDate: string) {
+    await this.logEvent(EVENT_NAMES.BILL_ADDED, {
+      bill_id: billId,
+      category,
+      amount,
+      due_date: dueDate
+    });
+  }
+
+  async logBillPaid(billId: string, amount: number, paymentMethod: string) {
+    await this.logEvent(EVENT_NAMES.BILL_PAID, {
+      bill_id: billId,
+      amount,
+      payment_method: paymentMethod
+    });
+  }
+
+  // Expense Events
+  async logExpenseLogged(expenseId: string, category: string, amount: number, date: string) {
+    await this.logEvent(EVENT_NAMES.EXPENSE_LOGGED, {
+      expense_id: expenseId,
+      category,
+      amount,
+      date
+    });
+  }
+
+  // Budget Events
+  async logBudgetCreated(budgetId: string, category: string, amount: number, period: string) {
+    await this.logEvent(EVENT_NAMES.BUDGET_CREATED, {
+      budget_id: budgetId,
+      category,
+      amount,
+      period
+    });
+  }
+
+  async logBudgetExceeded(budgetId: string, amountSpent: number, budgetLimit: number) {
+    await this.logEvent(EVENT_NAMES.BUDGET_EXCEEDED, {
+      budget_id: budgetId,
+      amount_spent: amountSpent,
+      budget_limit: budgetLimit
+    });
+  }
+
+  // Savings Events
+  async logSavingsDeposit(goalId: string, amount: number, date: string) {
+    await this.logEvent(EVENT_NAMES.SAVINGS_DEPOSIT, {
+      goal_id: goalId,
+      amount,
+      date
+    });
+  }
+
+  // Debt Events
+  async logDebtAdded(debtId: string, amount: number, type: string, dueDate: string) {
+    await this.logEvent(EVENT_NAMES.DEBT_ADDED, {
+      debt_id: debtId,
+      amount,
+      type,
+      due_date: dueDate
+    });
+  }
+
+  async logDebtPaymentMade(debtId: string, amount: number, paymentMethod: string) {
+    await this.logEvent(EVENT_NAMES.DEBT_PAYMENT_MADE, {
+      debt_id: debtId,
+      amount,
+      payment_method: paymentMethod
+    });
+  }
+
+  // Notification Events
+  async logNotificationReceived(notificationId: string, type: string) {
+    await this.logEvent(EVENT_NAMES.NOTIFICATION_RECEIVED, {
+      notification_id: notificationId,
+      type
+    });
+  }
+
+  async logNotificationClicked(notificationId: string, screenRedirect: string) {
+    await this.logEvent(EVENT_NAMES.NOTIFICATION_CLICKED, {
+      notification_id: notificationId,
+      screen_redirect: screenRedirect
+    });
+  }
+
+  // API Events
+  async logApiFailure(endpoint: string, errorCode: string) {
+    await this.logEvent(EVENT_NAMES.API_FAILURE, {
+      endpoint,
+      error_code: errorCode
+    });
+  }
+
+  // Screen Tracking
+  async logScreenView(screenName: string, screenClass?: string) {
+    if (!this.isEnabled) return;
+    
+    try {
+      await analytics().logScreenView({
+        screen_name: screenName,
+        screen_class: screenClass || screenName
+      });
+      console.log(`Analytics: Screen view ${screenName}`);
+    } catch (error) {
+      console.error(`Failed to log screen view ${screenName}:`, error);
+    }
+  }
+
+  // Utility Methods
+  async clearUserData() {
+    if (!this.isEnabled) return;
+    
+    try {
+      await analytics().setUserId(null);
+      this.userId = null;
+      this.userType = null;
+      console.log('Analytics: Cleared user data');
+    } catch (error) {
+      console.error('Failed to clear user data:', error);
+    }
+  }
+
+  setAnalyticsEnabled(enabled: boolean) {
+    this.isEnabled = enabled;
+    analytics().setAnalyticsCollectionEnabled(enabled);
+    console.log(`Analytics: ${enabled ? 'enabled' : 'disabled'}`);
+  }
+
+  // Get current state
+  getCurrentUserId(): string | null {
+    return this.userId;
+  }
+
+  getUserType(): string | null {
+    return this.userType;
+  }
+
+  getCountry(): string | null {
+    return this.country;
+  }
+
+  isAnalyticsEnabled(): boolean {
+    return this.isEnabled;
+  }
+}
+
+// Export singleton instance
+export const analyticsService = new AnalyticsService();
+export default analyticsService;

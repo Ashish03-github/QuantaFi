@@ -67,6 +67,9 @@ import {loggedInUserSliceValue} from '../redux/reducers/user';
 import {trackScreenForCrash, trackUserForCrash} from '../utils/helper';
 import {HomeScreen} from '../modules/Dashboard';
 
+// Analytics imports
+import {analyticsService} from '../utils/analytics';
+
 export type RootStackParamList = {
   Root: undefined;
 };
@@ -213,6 +216,27 @@ export default function App() {
     })();
   }, [loginReducer]);
 
+  // Analytics initialization and user tracking
+  React.useEffect(() => {
+    const initializeAnalytics = async () => {
+      try {
+        // Set user properties when user is logged in
+        if (loggedInUser?.user?.userProfile?._id) {
+          await analyticsService.setUserId(loggedInUser.user.userProfile._id);
+          
+          // Set default user type as free (you can update this based on your user data structure)
+          await analyticsService.setUserType('free');
+          
+          console.log('Analytics: User properties set successfully');
+        }
+      } catch (error) {
+        console.error('Failed to initialize analytics:', error);
+      }
+    };
+
+    initializeAnalytics();
+  }, [loggedInUser]);
+
   async function onNotification() {
     const settings = await notifee.requestPermission();
 
@@ -275,7 +299,7 @@ export default function App() {
         };
 
         store.setUnreadNotification({
-          id: remoteMessage?.data?.reminderId || '',
+          id: String(remoteMessage?.data?.reminderId || ''),
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -287,6 +311,16 @@ export default function App() {
         // setIsNotify(true);
         setNavigateTo('Notifications');
         notifee.displayNotification(notificationData);
+        
+        // Track notification received event
+        try {
+          const notificationId = String(remoteMessage?.data?.reminderId || `notif_${Date.now()}`);
+          const notificationType = String(remoteMessage?.data?.type || 'goal_reminder');
+          await analyticsService.logNotificationReceived(notificationId, notificationType);
+        } catch (error) {
+          console.error('Failed to log notification received:', error);
+        }
+        
         setTimeout(() => {
           setNotifyData(notificationData);
           setIsNotify(true);
@@ -326,7 +360,7 @@ export default function App() {
           },
         };
         store.setUnreadNotification({
-          id: remoteMessage?.data?.reminderId || '',
+          id: String(remoteMessage?.data?.reminderId || ''),
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -366,6 +400,14 @@ export default function App() {
           break;
 
         case EventType.PRESS:
+          // Track notification clicked event
+          try {
+            const notificationId = String(notification?.data?.reminderId || notification?.id || `notif_${Date.now()}`);
+            await analyticsService.logNotificationClicked(notificationId, 'Notifications');
+          } catch (error) {
+            console.error('Failed to log notification clicked:', error);
+          }
+          
           setTimeout(() => {
             setNotifyData({
               title: notification.title,
@@ -436,15 +478,48 @@ export default function App() {
               notifyData?.android?.actions[0]?.title === 'Snooze'
             }
             onSnooze={async () => {
+              // Track snooze action
+              try {
+                const notificationId = `notif_${Date.now()}`;
+                await (analyticsService as any).logEvent('notification_snoozed', {
+                  notification_id: notificationId,
+                  action: 'snooze'
+                });
+              } catch (error) {
+                console.error('Failed to log snooze action:', error);
+              }
+              
               await handleSnooze(notifyData);
               setIsNotify(false);
               setNotifyData(null);
             }}
             onCancel={() => {
+              // Track cancel action
+              try {
+                const notificationId = `notif_${Date.now()}`;
+                (analyticsService as any).logEvent('notification_dismissed', {
+                  notification_id: notificationId,
+                  action: 'cancel'
+                });
+              } catch (error) {
+                console.error('Failed to log cancel action:', error);
+              }
+              
               setIsNotify(false);
               setNotifyData(null);
             }}
             onPress={() => {
+              // Track notification sheet press
+              try {
+                const notificationId = `notif_${Date.now()}`;
+                (analyticsService as any).logEvent('notification_sheet_pressed', {
+                  notification_id: notificationId,
+                  screen_redirect: navigateTo
+                });
+              } catch (error) {
+                console.error('Failed to log sheet press:', error);
+              }
+              
               setIsNotify(false);
               setNotifyData(null);
               navigationRef.current.navigate(navigateTo);
