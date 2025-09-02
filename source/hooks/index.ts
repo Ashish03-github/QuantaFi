@@ -15,6 +15,7 @@ export { useVerifyCode } from '../modules/Auth/Index';
 export { useResendCode } from '../modules/Auth/Index';
 export { default as useGetExpenses } from './useGetExpenses';
 export { default as useGetCategory } from './useGetCategory';
+export { default as useGetDebtStatus } from './useGetDebtStatus';
 export { useVerifyEmail } from '../modules/Auth/Index';
 export { default as useSaveExpense } from './useSaveExpense';
 export { default as useRefreshToken } from './useRefreshToken';
