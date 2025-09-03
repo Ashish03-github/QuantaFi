@@ -1,3 +1,4 @@
+import React from 'react';
 import useApi from './useApi';
 import useToast from './useToast';
 import {DebtsResponse, IBills, ISaveBillRes} from './index.type';
@@ -22,6 +23,15 @@ const useSaveDebt = (debtId?: string) => {
 
   const {showToast} = useToast();
 
+  // Store old debt details for analytics when editing
+  const [oldDebtDetails, setOldDebtDetails] = React.useState<{
+    initialAmount: number;
+    minimumPayment: number;
+    dueDate: string;
+    interestRate: number;
+    daysBefore: string;
+  } | null>(null);
+
   const saveDebt = async (formData: DebtPayload) => {
     //console.log("Form Data =>",formData);
 
@@ -38,6 +48,11 @@ const useSaveDebt = (debtId?: string) => {
           formData.type,
           formData.dueDate,
           Number(formData.minimumPayment),
+          oldDebtDetails?.initialAmount,
+          oldDebtDetails?.minimumPayment,
+          oldDebtDetails?.dueDate,
+          oldDebtDetails?.interestRate,
+          oldDebtDetails?.daysBefore,
         );
       } else {
         analyticsService.logDebtAdded(
@@ -65,7 +80,21 @@ const useSaveDebt = (debtId?: string) => {
     return {response};
   };
 
-  return {loading, saveDebt};
+  // Method to set old debt details for analytics when editing
+  const setOldDebtDetailsForAnalytics = React.useCallback(
+    (details: {
+      initialAmount: number;
+      minimumPayment: number;
+      dueDate: string;
+      interestRate: number;
+      daysBefore: string;
+    }) => {
+      setOldDebtDetails(details);
+    },
+    [],
+  );
+
+  return {loading, saveDebt, setOldDebtDetailsForAnalytics};
 };
 
 export default useSaveDebt;

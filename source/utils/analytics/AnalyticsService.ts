@@ -318,23 +318,39 @@ class AnalyticsService {
   }
 
   // Debt Events
-  async logDebtAdded(debtId: string, amount: number, type: string, dueDate: string, minimumPayment: number) {
+  async logDebtAdded(debtId: string, amount: number, type: string, dueDate: string, minimumPayment?: number) {
     await this.logEvent(EVENT_NAMES.DEBT_ADDED, {
       debt_id: debtId,
       debt_amount: amount,
       debt_category: type,
       debt_due_date: dueDate,
-      debt_minimum_payment: minimumPayment
+      minimum_payment: minimumPayment
     });
   }
 
-  async logDebtEdited(debtId: string, amount: number, type: string, dueDate: string, minimumPayment: number) {
+  async logDebtEdited(
+    debtId: string,
+    amount: number,
+    type: string,
+    dueDate: string,
+    minimumPayment: number,
+    oldAmount?: number,
+    oldMinimumPayment?: number,
+    oldDueDate?: string,
+    oldInterestRate?: number,
+    oldDaysBefore?: string
+  ) {
     await this.logEvent(EVENT_NAMES.DEBT_EDITED, {
-      edited_debt_id: debtId,
-      edited_debt_amount: amount,
-      edited_debt_category: type,
-      edited_debt_due_date: dueDate,
-      edite_debt_minimum_payment: minimumPayment
+      debt_id: debtId,
+      debt_amount: amount,
+      debt_category: type,
+      debt_due_date: dueDate,
+      minimum_payment: minimumPayment,
+      old_debt_amount: oldAmount,
+      old_minimum_payment: oldMinimumPayment,
+      old_debt_due_date: oldDueDate,
+      old_interest_rate: oldInterestRate,
+      old_days_before: oldDaysBefore
     });
   }
 
@@ -342,7 +358,7 @@ class AnalyticsService {
     await this.logEvent(EVENT_NAMES.DEBT_PAID, {
       debt_id: debtId,
       debt_amount: amount,
-      debt_payment_method: paymentMethod
+      payment_method: paymentMethod
     });
   }
 

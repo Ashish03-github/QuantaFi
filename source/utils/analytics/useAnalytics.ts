@@ -119,7 +119,7 @@ export const useAnalytics = () => {
     amount: number,
     type: string,
     dueDate: string,
-    minimumPayment: number
+    minimumPayment?: number
   ) => {
     return analyticsService.logDebtAdded(debtId, amount, type, dueDate, minimumPayment);
   }, []);
@@ -129,9 +129,27 @@ export const useAnalytics = () => {
     amount: number,
     type: string,
     dueDate: string,
-    minimumPayment: number
+    minimumPayment: number,
+    oldAmount?: number,
+    oldMinimumPayment?: number,
+    oldType?: string,
+    oldDueDate?: string,
+    oldInterestRate?: number,
+    oldDaysBefore?: string
   ) => {
-    return analyticsService.logDebtEdited(debtId, amount, type, dueDate, minimumPayment);
+    return analyticsService.logDebtEdited(
+      debtId, 
+      amount, 
+      type, 
+      dueDate, 
+      minimumPayment, 
+      oldAmount,
+      oldMinimumPayment,
+      oldType,
+      oldDueDate,
+      oldInterestRate,
+      oldDaysBefore
+    );
   }, []);
 
   const logDebtPaymentMade = useCallback((

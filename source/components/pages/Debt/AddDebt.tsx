@@ -60,16 +60,16 @@ const AddDebt = () => {
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
   const {id} = route.params || {id: '123456'};
 
-  const {saveDebt} = useSaveDebt(id);
+  const {saveDebt, setOldDebtDetailsForAnalytics} = useSaveDebt(id);
   const {debt, getDebtById} = useGetDebtDetailsById(id);
 
   React.useEffect(() => {
     CrashReporter.setScreen(id ? 'Edit Debt' : 'Add Debt');
-    
+
     // Track screen view for analytics
     const screenName = id ? 'Edit Debt Screen' : 'Add Debt Screen';
     logScreenView(screenName);
-    
+
     if (id) {
       CrashReporter.logEvent('Fetching debt by ID', {id});
       getDebtById();
@@ -79,6 +79,16 @@ const AddDebt = () => {
   React.useEffect(() => {
     if (id && debt) {
       CrashReporter.logEvent('Loaded debt for edit', {id, debt});
+
+      // Set old debt details for analytics tracking
+      setOldDebtDetailsForAnalytics({
+        initialAmount: debt.initialAmount,
+        minimumPayment: debt.minimumPayment,
+        dueDate: debt.dueDate,
+        interestRate: debt.interestRate,
+        daysBefore: debt.daysBefore,
+      });
+
       setState({
         name: {value: debt.name, error: ''},
         initialAmount: {
@@ -94,7 +104,7 @@ const AddDebt = () => {
         },
         dueDate: {value: debt.dueDate, error: ''},
         daysBefore: {value: debt.daysBefore, error: ''},
-        type: {value: 'email', error: ''},
+        type: {value: debt.type || 'email', error: ''},
       });
     } else {
       setState(initialState);
