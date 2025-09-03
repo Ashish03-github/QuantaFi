@@ -46,6 +46,7 @@ export const EVENT_NAMES = {
   GOAL_EDITED: 'goal_edited',
   GOAL_DELETED: 'goal_deleted',
   GOAL_COMPLETED: 'goal_completed',
+  GOAL_PROGRESS: 'goal_progress',
   BILL_ADDED: 'bill_added',
   BILL_PAID: 'bill_paid',
   EXPENSE_LOGGED: 'expense_logged',

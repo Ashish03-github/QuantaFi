@@ -33,13 +33,10 @@ const GoalDetails = () => {
 
   const {updateGoalProgress} = useGoalProgress(id);
 
-  // Screen view logging
   useEffect(() => {
-    CrashReporter.setScreen('GoalDetails');
     CrashReporter.logEvent('GoalDetails Screen Opened', {goalId: id});
   }, [id]);
 
-  // Fetch goal by ID
   useEffect(() => {
     const fetchGoal = async () => {
       try {
@@ -55,7 +52,6 @@ const GoalDetails = () => {
     fetchGoal();
   }, [id, loading]);
 
-  // Reset state when EditGoal sheet opens
   useEffect(() => {
     if (currentBottomSheet === 'EditGoal') {
       setState(prev => ({
@@ -66,7 +62,6 @@ const GoalDetails = () => {
     }
   }, [currentBottomSheet]);
 
-  // Edit goal press
   const onEditGoalPress = async () => {
     setLoading(true);
     CrashReporter.logEvent('Edit Goal Pressed', {
@@ -110,11 +105,11 @@ const GoalDetails = () => {
         returnValue.content = (
           <GoalBottomSheet
             state={state}
-            type="Edit Goal Details"
             isLoading={loading}
             setState={setState}
-            dropDownCategories={dropDownCategories}
+            type="Edit Goal Details"
             onPress={onEditGoalPress}
+            dropDownCategories={dropDownCategories}
           />
         );
         break;

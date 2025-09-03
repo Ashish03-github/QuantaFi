@@ -249,17 +249,17 @@ class AnalyticsService {
     // console.log(`🗑️ Goal Deleted: ${goalId}`);
   }
 
-  async logGoalCompleted(goalId: string, completionDate: string) {
+  async logGoalProgress(goalId: string, amount: number) {
     const eventParams = {
-      completed_goal_id: goalId,
-      completion_date: completionDate
+      progress_goal_id: goalId,
+      progress_goal_amount: amount
     };
 
     // Log to Firebase Analytics
-    await this.logEvent(EVENT_NAMES.GOAL_COMPLETED, eventParams);
+    await this.logEvent(EVENT_NAMES.GOAL_PROGRESS, eventParams);
 
     // Log additional goal tracking info
-    console.log(`🎉 Goal Completed: ${goalId} on ${completionDate}`);
+    // console.log(`🎉 Goal Completed: ${goalId} on ${completionDate}`);
   }
 
   // Bill Events
