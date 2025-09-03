@@ -22,18 +22,9 @@ const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
       noToast ? null : showToast('success', response.message);
       setBudgetData(response);
 
-      // Log analytics for budget creation if this is a new budget
-      if (response.budget && response.budget.categories && response.budget.categories.length > 0) {
-        // Log each category as a separate budget creation event
-        response.budget.categories.forEach(category => {
-          analyticsService.logBudgetCreated(
-            response.budget._id || 'unknown',
-            category.name,
-            category.budgetedAmount,
-            formData.period
-          );
-        });
-      }
+      // Note: We don't log analytics here because this hook is used for both fetching and creating
+      // Analytics for budget creation should be handled in the specific creation flows
+      // Analytics for budget editing is handled in useUpdateBudget hook
 
       return response;
     }

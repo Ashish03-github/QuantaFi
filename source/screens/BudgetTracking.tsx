@@ -247,36 +247,37 @@ const BudgetTrackingScreen = () => {
           handleCloseAddEditBottomSheet();
           if (currentBudgetItem.category === 'addNew') await getCategories();
           
-          // Log analytics for budget creation/update
-          if (currentBudgetItem._id) {
-            // This was an edit - analytics will be handled by the hook
-            CrashReporter.logEvent('SaveBudget Success', {
-              category: currentBudgetItem.category,
-              budget: currentBudgetItem.budget,
-              type: 'edit',
-            });
-          } else {
-            // This was a new budget category
-            const categoryName = currentBudgetItem.category === 'addNew' 
-              ? customCategoryName.value 
-              : currentBudgetItem.category;
-            
-            // Log budget creation analytics
-            if (budgetData?.budget._id) {
-              analyticsService.logBudgetCreated(
-                budgetData.budget._id,
-                categoryName,
-                Number(currentBudgetItem.budget),
-                currentBudget
-              );
-            }
-            
-            CrashReporter.logEvent('SaveBudget Success', {
-              category: categoryName,
-              budget: currentBudgetItem.budget,
-              type: 'create',
-            });
-          }
+                     // Log analytics for budget creation/update
+           if (currentBudgetItem._id) {
+             // This was an edit - analytics will be handled by the useUpdateBudget hook
+             // which will log budget_edited with old vs new data
+             CrashReporter.logEvent('SaveBudget Success', {
+               category: currentBudgetItem.category,
+               budget: currentBudgetItem.budget,
+               type: 'edit',
+             });
+           } else {
+             // This was a new budget category
+             const categoryName = currentBudgetItem.category === 'addNew' 
+               ? customCategoryName.value 
+               : currentBudgetItem.category;
+             
+             // Log budget creation analytics only for truly new categories
+             if (budgetData?.budget._id) {
+               analyticsService.logBudgetCreated(
+                 budgetData.budget._id,
+                 categoryName,
+                 Number(currentBudgetItem.budget),
+                 currentBudget
+               );
+             }
+             
+             CrashReporter.logEvent('SaveBudget Success', {
+               category: categoryName,
+               budget: currentBudgetItem.budget,
+               type: 'create',
+             });
+           }
         }
       } catch (error) {
         CrashReporter.logEvent('SaveBudget Failed', {
