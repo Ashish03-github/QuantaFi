@@ -24,6 +24,7 @@ import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
 import {getMonthIndex, getMonthName} from '../utils/datetime';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import analyticsService from '../utils/analytics';
 
 interface ICategory {
   label: string;
@@ -67,10 +68,7 @@ const BudgetTrackingScreen = () => {
     startDate: string;
     endDate: string;
   }>({startDate: '', endDate: ''});
-  const [calendarDate, setCalendarDate] = React.useState<{
-    startDate: string;
-    endDate: string;
-  }>({startDate: '', endDate: ''});
+
   const [deletableBudget, setDeletableBudget] = React.useState<IDeleteBudget>({
     budgetId: '',
     categoryId: '',
@@ -82,14 +80,14 @@ const BudgetTrackingScreen = () => {
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
   const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
     useGetOrSaveBudget({noToast: true});
-  const {updateBudgetLoading, updateBudget} = useUpdateBudget({
+  const {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics} = useUpdateBudget({
     budgetId: budgetData?.budget._id,
   });
   const {getChartDataLoading, getChartData, chartData} =
     useGetExpensesAgainstBudget(filterDates);
   const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
     useBudgetSummaryTable();
-  const {isDeletingInProgress, deleteBudget} = useDeleteBudget({
+  const {isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics} = useDeleteBudget({
     budgetId: deletableBudget.budgetId,
     categoryId: deletableBudget.categoryId,
   });
@@ -198,7 +196,7 @@ const BudgetTrackingScreen = () => {
         const budCat = budgetData?.budget.categories.length
           ? budgetData.budget.categories
           : [];
-        let categories: ISaveBudgetRes['budget']['categories'] = [];
+        let budgetCategories: ISaveBudgetRes['budget']['categories'] = [];
 
         if (currentBudgetItem._id) {
           budCat.forEach(cat => {
@@ -210,10 +208,10 @@ const BudgetTrackingScreen = () => {
               cat.budgetedAmount = Number(currentBudgetItem.budget);
             }
           });
-          categories = budCat;
+          budgetCategories = budCat;
           budCat.forEach(item => (totalBudget += Number(item.budgetedAmount)));
         } else {
-          categories = [
+          budgetCategories = [
             ...budCat,
             {
               name:
@@ -224,7 +222,7 @@ const BudgetTrackingScreen = () => {
               actualSpent: 0,
             },
           ];
-          categories.forEach(
+          budgetCategories.forEach(
             item => (totalBudget += Number(item.budgetedAmount)),
           );
         }
@@ -234,7 +232,7 @@ const BudgetTrackingScreen = () => {
           month: currentMonth,
           year: currentYear,
           totalBudget,
-          categories,
+          categories: budgetCategories,
         };
         const data = await updateBudget(formData);
 
@@ -248,10 +246,37 @@ const BudgetTrackingScreen = () => {
           await getSummaryTable();
           handleCloseAddEditBottomSheet();
           if (currentBudgetItem.category === 'addNew') await getCategories();
-          CrashReporter.logEvent('SaveBudget Success', {
-            category: currentBudgetItem.category,
-            budget: currentBudgetItem.budget,
-          });
+          
+          // Log analytics for budget creation/update
+          if (currentBudgetItem._id) {
+            // This was an edit - analytics will be handled by the hook
+            CrashReporter.logEvent('SaveBudget Success', {
+              category: currentBudgetItem.category,
+              budget: currentBudgetItem.budget,
+              type: 'edit',
+            });
+          } else {
+            // This was a new budget category
+            const categoryName = currentBudgetItem.category === 'addNew' 
+              ? customCategoryName.value 
+              : currentBudgetItem.category;
+            
+            // Log budget creation analytics
+            if (budgetData?.budget._id) {
+              analyticsService.logBudgetCreated(
+                budgetData.budget._id,
+                categoryName,
+                Number(currentBudgetItem.budget),
+                currentBudget
+              );
+            }
+            
+            CrashReporter.logEvent('SaveBudget Success', {
+              category: categoryName,
+              budget: currentBudgetItem.budget,
+              type: 'create',
+            });
+          }
         }
       } catch (error) {
         CrashReporter.logEvent('SaveBudget Failed', {
@@ -264,6 +289,17 @@ const BudgetTrackingScreen = () => {
   const handleDelete = ({budgetId, categoryId, text}: IDeleteBudget) => {
     setCurrentBottomSheet('delete');
     setDeletableBudget({budgetId, categoryId, text});
+    
+    // Find the budget item to get its details for analytics
+    const budgetItem = budgetData?.budget.categories.find(cat => cat._id === categoryId);
+    if (budgetItem) {
+      setBudgetDetailsForAnalytics({
+        category: budgetItem.name,
+        amount: budgetItem.budgetedAmount,
+        period: currentBudget,
+      });
+    }
+    
     CrashReporter.logEvent('DeleteBudget Opened', {budgetId, categoryId, text});
   };
 
@@ -337,17 +373,8 @@ const BudgetTrackingScreen = () => {
           <CustomDateRange
             allowRangeSelection
             allowBackwardRangeSelect
-            onDateChange={(date, type) => {
-              if (type === 'START_DATE')
-                setCalendarDate(prev => ({
-                  ...prev,
-                  startDate: date.toISOString().split('T')[0],
-                }));
-              else
-                setCalendarDate(prev => ({
-                  ...prev,
-                  endDate: date.toISOString().split('T')[0],
-                }));
+            onDateChange={(_date, _type) => {
+              // Date changes are handled directly in handleSubmit
             }}
             handleSubmit={dates => {
               setfilterDates({
@@ -430,6 +457,14 @@ const BudgetTrackingScreen = () => {
               category: item.name,
               budget: item.budgetedAmount.toString(),
             });
+            
+            // Set old budget details for analytics
+            setOldBudgetDetailsForAnalytics({
+              category: item.name,
+              amount: item.budgetedAmount,
+              period: currentBudget,
+            });
+            
             CrashReporter.logEvent('BottomSheet Opened', {
               type: 'edit',
               category: item.name,

@@ -4,6 +4,7 @@ import useApi from './useApi'
 import useToast from './useToast'
 import { useFocusEffect } from '@react-navigation/native'
 import { IDeleteBudgetResponse } from './index.type'
+import analyticsService from '../utils/analytics';
 
 
 interface IDeleteGoalRes{
@@ -27,11 +28,29 @@ const useDeleteBudget = ({
     method:"DELETE"
   })
     const { showToast } = useToast()
+
+    // Store budget details for analytics when deleting
+    const [budgetDetailsForAnalytics, setBudgetDetailsForAnalyticsState] = React.useState<{
+      category: string;
+      amount: number;
+      period: string;
+    } | null>(null);
+
     const deleteBudget = async (id:string='') =>{
       const { response, error } = await makeApiCall<undefined, IDeleteBudgetResponse>();
 
       if (response?.success) {
         showToast('success', response.message);
+        
+        // Log analytics for budget deletion
+        if (budgetDetailsForAnalytics) {
+          analyticsService.logBudgetDeleted(
+            budgetId,
+            budgetDetailsForAnalytics.category,
+            budgetDetailsForAnalytics.amount,
+            budgetDetailsForAnalytics.period
+          );
+        }
       }
     
       if (!response?.success && response?.message) {
@@ -45,7 +64,19 @@ const useDeleteBudget = ({
         return { response, isDeletingInProgress }
     }
 
-    return { deleteBudget, isDeletingInProgress }
+    // Method to set budget details for analytics when deleting
+    const setBudgetDetailsForAnalytics = useCallback(
+      (details: {
+        category: string;
+        amount: number;
+        period: string;
+      }) => {
+        setBudgetDetailsForAnalyticsState(details);
+      },
+      [],
+    );
+
+    return { deleteBudget, isDeletingInProgress, setBudgetDetailsForAnalytics }
 }
 
 export default useDeleteBudget

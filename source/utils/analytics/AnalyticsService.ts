@@ -338,6 +338,33 @@ class AnalyticsService {
     });
   }
 
+  async logBudgetEdited(
+    budgetId: string,
+    category: string,
+    amount: number,
+    period: string,
+    oldCategory?: string,
+    oldAmount?: number
+  ) {
+    await this.logEvent(EVENT_NAMES.BUDGET_EDITED, {
+      budget_id: budgetId,
+      category,
+      amount,
+      period,
+      old_category: oldCategory,
+      old_amount: oldAmount
+    });
+  }
+
+  async logBudgetDeleted(budgetId: string, category: string, amount: number, period: string) {
+    await this.logEvent(EVENT_NAMES.BUDGET_DELETED, {
+      budget_id: budgetId,
+      category,
+      amount,
+      period
+    });
+  }
+
   async logBudgetExceeded(budgetId: string, amountSpent: number, budgetLimit: number) {
     await this.logEvent(EVENT_NAMES.BUDGET_EXCEEDED, {
       budget_id: budgetId,

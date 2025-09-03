@@ -134,6 +134,26 @@ export const useAnalytics = () => {
     return analyticsService.logBudgetCreated(budgetId, category, amount, period);
   }, []);
 
+  const logBudgetEdited = useCallback((
+    budgetId: string,
+    category: string,
+    amount: number,
+    period: string,
+    oldCategory?: string,
+    oldAmount?: number
+  ) => {
+    return analyticsService.logBudgetEdited(budgetId, category, amount, period, oldCategory, oldAmount);
+  }, []);
+
+  const logBudgetDeleted = useCallback((
+    budgetId: string,
+    category: string,
+    amount: number,
+    period: string
+  ) => {
+    return analyticsService.logBudgetDeleted(budgetId, category, amount, period);
+  }, []);
+
   const logBudgetExceeded = useCallback((
     budgetId: string,
     amountSpent: number,
@@ -274,6 +294,8 @@ export const useAnalytics = () => {
 
     // Budget Events
     logBudgetCreated,
+    logBudgetEdited,
+    logBudgetDeleted,
     logBudgetExceeded,
 
     // Savings Events

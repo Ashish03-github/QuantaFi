@@ -3,6 +3,7 @@ import React from 'react';
 import useApi from './useApi';
 import {ISaveBudgetReq, ISaveBudgetRes} from './index.type';
 import useToast from './useToast';
+import analyticsService from '../utils/analytics';
 
 const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
   const [budgetData, setBudgetData] = React.useState<ISaveBudgetRes>();
@@ -20,6 +21,19 @@ const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
     if (response?.success) {
       noToast ? null : showToast('success', response.message);
       setBudgetData(response);
+
+      // Log analytics for budget creation if this is a new budget
+      if (response.budget && response.budget.categories && response.budget.categories.length > 0) {
+        // Log each category as a separate budget creation event
+        response.budget.categories.forEach(category => {
+          analyticsService.logBudgetCreated(
+            response.budget._id || 'unknown',
+            category.name,
+            category.budgetedAmount,
+            formData.period
+          );
+        });
+      }
 
       return response;
     }

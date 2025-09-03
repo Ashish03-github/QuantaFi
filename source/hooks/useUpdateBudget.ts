@@ -4,6 +4,7 @@ import useApi from './useApi';
 import {ISaveBudgetReq, IRegisterAccountRes} from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
+import analyticsService from '../utils/analytics';
 
 const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
   const {loading: updateBudgetLoading, makeApiCall} = useApi({
@@ -11,6 +12,13 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
     method: 'PUT',
   });
   const {showToast} = useToast();
+
+  // Store old budget details for analytics when editing
+  const [oldBudgetDetails, setOldBudgetDetails] = React.useState<{
+    category: string;
+    amount: number;
+    period: string;
+  } | null>(null);
 
   const updateBudget = async (formData: ISaveBudgetReq) => {
     const {response, error} = await makeApiCall<
@@ -20,12 +28,31 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
 
     if (response?.success) {
       showToast('success', response.message);
+      
+      // Log analytics for budget update
+      if (oldBudgetDetails) {
+        // Find the updated category in the form data
+        const updatedCategory = formData.categories?.find(cat => 
+          cat.name === oldBudgetDetails.category
+        );
+        
+        if (updatedCategory) {
+          analyticsService.logBudgetEdited(
+            budgetId || 'unknown',
+            updatedCategory.name,
+            updatedCategory.budgetedAmount,
+            formData.period,
+            oldBudgetDetails.category,
+            oldBudgetDetails.amount
+          );
+        }
+      }
+      
       return response;
     }
 
     if (!response?.success && response?.message) {
       showToast('error', response.message);
-
       return response;
     }
     if (error) {
@@ -33,7 +60,19 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
     }
   };
 
-  return {updateBudgetLoading, updateBudget};
+  // Method to set old budget details for analytics when editing
+  const setOldBudgetDetailsForAnalytics = useCallback(
+    (details: {
+      category: string;
+      amount: number;
+      period: string;
+    }) => {
+      setOldBudgetDetails(details);
+    },
+    [],
+  );
+
+  return {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics};
 };
 
 export default useUpdateBudget;

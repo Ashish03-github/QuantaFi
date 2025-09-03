@@ -54,6 +54,8 @@ export const EVENT_NAMES = {
   EXPENSE_EDITED: 'expense_edited',
   EXPENSE_DELETED: 'expense_deleted',
   BUDGET_CREATED: 'budget_created',
+  BUDGET_EDITED: 'budget_edited',
+  BUDGET_DELETED: 'budget_deleted',
   BUDGET_EXCEEDED: 'budget_exceeded',
   SAVINGS_DEPOSIT: 'savings_deposit',
   DEBT_ADDED: 'debt_added',
