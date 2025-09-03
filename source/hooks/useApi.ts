@@ -11,6 +11,9 @@ import { signOut } from '../utils/helper';
 import useToast from './useToast';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
+// Global flag to prevent multiple 401 toasts
+let isTokenExpired = false;
+
 interface Props {
   url: string;
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -88,11 +91,11 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           error: undefined,
         };
       } catch (error: any) {
-        traceCallback('useApi Catch error', {
-          message: error.message,
-          stack: error.stack,
-          config: error.config,
-        });
+        // traceCallback('useApi Catch error', {
+        //   message: error.message,
+        //   stack: error.stack,
+        //   config: error.config,
+        // });
 
         CrashReporter.reportApiFailure(config.url, error, {
           url: url,
@@ -103,11 +106,22 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           email: loggedInUser.user?.userProfile.email || "",
         });
 
-        if (error.response?.status === 401) {
+        if (error.response?.status === 401 && !isTokenExpired) {
+          // Set flag to prevent multiple toasts
+          isTokenExpired = true;
+
+          // Show toast only once
           showToast('error', 'Your session has expired. Please log in again.')
+
+          // Perform logout operations
           await signOut()
           dispatch(logoutUser());
           dispatch(resetLoggedInData());
+
+          // Reset flag after a delay to allow for future login attempts
+          setTimeout(() => {
+            isTokenExpired = false;
+          }, 5000);
         }
 
         return {
