@@ -2,11 +2,12 @@ import React from 'react';
 import useApi from './useApi';
 import {ISaveBillRes, IBills} from './index.type';
 import useToast from './useToast';
+import analyticsService from '../utils/analytics';
 
-const useUpdateDebtPaymentStatus = (billId?: string) => {
+const useUpdateDebtPaymentStatus = (debtId?: string) => {
   const {loading: updatePaymentStatusLoading, makeApiCall} = useApi({
-    url: `/auth/pay/${billId}`,
-    method: "POST",
+    url: `/auth/pay/${debtId}`,
+    method: 'POST',
   });
   const {showToast} = useToast();
 
@@ -15,6 +16,11 @@ const useUpdateDebtPaymentStatus = (billId?: string) => {
 
     if (response?.success) {
       showToast('success', response.message);
+      analyticsService.logDebtPaymentMade(
+        debtId || '',
+        formData.amount,
+        formData.paymentMethod || 'not available',
+      );
       return response;
     }
 
@@ -32,7 +38,7 @@ const useUpdateDebtPaymentStatus = (billId?: string) => {
   //   updatePaymentStatus();
   // }, [billId]));
 
-  return { updatePaymentStatusLoading, updateDebtPaymentStatus};
+  return {updatePaymentStatusLoading, updateDebtPaymentStatus};
 };
 
 export default useUpdateDebtPaymentStatus;

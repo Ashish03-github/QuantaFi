@@ -54,9 +54,9 @@ export const useAnalytics = () => {
     return analyticsService.logGoalDeleted(goalId);
   }, []);
 
-  const logGoalCompleted = useCallback((goalId: string, completionDate: string) => {
-    return analyticsService.logGoalCompleted(goalId, completionDate);
-  }, []);
+  // const logGoalCompleted = useCallback((goalId: string, completionDate: string) => {
+  //   return analyticsService.logGoalCompleted(goalId, completionDate);
+  // }, []);
 
   // Bill Events
   const logBillAdded = useCallback((
@@ -118,9 +118,20 @@ export const useAnalytics = () => {
     debtId: string,
     amount: number,
     type: string,
-    dueDate: string
+    dueDate: string,
+    minimumPayment: number
   ) => {
-    return analyticsService.logDebtAdded(debtId, amount, type, dueDate);
+    return analyticsService.logDebtAdded(debtId, amount, type, dueDate, minimumPayment);
+  }, []);
+
+  const logDebtEdited = useCallback((
+    debtId: string,
+    amount: number,
+    type: string,
+    dueDate: string,
+    minimumPayment: number
+  ) => {
+    return analyticsService.logDebtEdited(debtId, amount, type, dueDate, minimumPayment);
   }, []);
 
   const logDebtPaymentMade = useCallback((
@@ -195,7 +206,7 @@ export const useAnalytics = () => {
     logGoalCreated,
     logGoalEdited,
     logGoalDeleted,
-    logGoalCompleted,
+    // logGoalCompleted,
 
     // Bill Events
     logBillAdded,
@@ -213,6 +224,7 @@ export const useAnalytics = () => {
 
     // Debt Events
     logDebtAdded,
+    logDebtEdited,
     logDebtPaymentMade,
 
     // Notification Events

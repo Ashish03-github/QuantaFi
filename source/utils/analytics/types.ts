@@ -54,7 +54,9 @@ export const EVENT_NAMES = {
   BUDGET_EXCEEDED: 'budget_exceeded',
   SAVINGS_DEPOSIT: 'savings_deposit',
   DEBT_ADDED: 'debt_added',
-  DEBT_PAYMENT_MADE: 'debt_payment_made',
+  DEBT_EDITED: 'debt_edited',
+  DEBT_PAID: 'debt_paid',
+  DEBT_FORM_VALIDATION_FAILED: 'debt_form_validation_failed',
   NOTIFICATION_RECEIVED: 'notification_received',
   NOTIFICATION_CLICKED: 'notification_clicked',
   API_FAILURE: 'api_failure',
@@ -68,7 +70,7 @@ export const CONVERSION_EVENTS = [
   EVENT_NAMES.BUDGET_CREATED,
   EVENT_NAMES.BILL_PAID,
   EVENT_NAMES.SAVINGS_DEPOSIT,
-  EVENT_NAMES.DEBT_PAYMENT_MADE,
+  EVENT_NAMES.DEBT_ADDED,
 ] as const;
 
 export type EventName = typeof EVENT_NAMES[keyof typeof EVENT_NAMES];

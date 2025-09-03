@@ -2,7 +2,7 @@ import {View, StyleSheet} from 'react-native';
 import React from 'react';
 import {Button, Content, InputBox} from '../../common';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
-import {useSaveDebt, useTheme} from '../../../hooks';
+import {useSaveDebt, useTheme, useAnalytics} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import config, {DaysBeforeDueDate, generateTimeSlots} from '../Bills/config';
 import Calander from '../../../../assets/icons/Calander';
@@ -36,6 +36,7 @@ type DebtFormState = {
 const AddDebt = () => {
   const {Colors, Fonts, Layout} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
+  const {logScreenView} = useAnalytics();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -55,9 +56,6 @@ const AddDebt = () => {
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
     'addEdit' | 'calendar' | ''
   >('');
-  const [selectedDate, setSelectedDate] = React.useState<Date | string>(
-    new Date().toISOString().split('T')[0],
-  );
 
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
   const {id} = route.params || {id: '123456'};
@@ -67,6 +65,11 @@ const AddDebt = () => {
 
   React.useEffect(() => {
     CrashReporter.setScreen(id ? 'Edit Debt' : 'Add Debt');
+    
+    // Track screen view for analytics
+    const screenName = id ? 'Edit Debt Screen' : 'Add Debt Screen';
+    logScreenView(screenName);
+    
     if (id) {
       CrashReporter.logEvent('Fetching debt by ID', {id});
       getDebtById();
@@ -175,13 +178,13 @@ const AddDebt = () => {
         };
         returnValue.content = (
           <SingleDatePicker
+            type="start"
             minDate={new Date()}
             selectedDate={
               state.dueDate.value || new Date().toISOString().split('T')[0]
             }
             allowBackwardRangeSelect={false}
             allowRangeSelection={false}
-            selectedDayColor={Colors.primaryColor}
             setSelectedDate={date => {
               const formattedDate = new Date(date).toISOString().split('T')[0];
               CrashReporter.logEvent('Selected due date', {
