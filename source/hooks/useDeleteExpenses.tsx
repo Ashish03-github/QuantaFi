@@ -2,7 +2,7 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import useApi from './useApi'
 import useToast from './useToast'
-import { useFocusEffect } from '@react-navigation/native'
+import analyticsService from '../utils/analytics'
 
 
 interface IDeleteGoalRes{
@@ -16,11 +16,29 @@ const useDeleteExpenses = (expenseId:string) => {
     method:"DELETE"
   })
     const { showToast } = useToast()
+    
+    // Store expense details for analytics when deleting
+    const [expenseDetails, setExpenseDetails] = React.useState<{
+      category: string;
+      amount: number;
+      date: string;
+    } | null>(null);
+
     const deleteExpense = async () =>{
       const { response, error } = await makeApiCall<undefined, IDeleteGoalRes>();
 
       if (response?.success) {
         showToast('success', response.message);
+        
+        // Log analytics for expense deletion
+        if (expenseDetails) {
+          analyticsService.logExpenseDeleted(
+            expenseId,
+            expenseDetails.category,
+            expenseDetails.amount,
+            expenseDetails.date
+          );
+        }
       }
     
       if (!response?.success && response?.message) {
@@ -34,7 +52,19 @@ const useDeleteExpenses = (expenseId:string) => {
         return { response, isDeletingInProgress }
     }
 
-    return { deleteExpense, isDeletingInProgress }
+    // Method to set expense details for analytics when deleting
+    const setExpenseDetailsForAnalytics = React.useCallback(
+      (details: {
+        category: string;
+        amount: number;
+        date: string;
+      }) => {
+        setExpenseDetails(details);
+      },
+      [],
+    );
+
+    return { deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics }
 }
 
 export default useDeleteExpenses

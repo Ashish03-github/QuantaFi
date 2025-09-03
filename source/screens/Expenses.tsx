@@ -76,7 +76,7 @@ const ExpensesScreen = () => {
       month: monthToIndex[currentMonth],
       year: currentYear,
     });
-  const {getOrSaveExpenseLoading, saveExpense} = useSaveExpense({
+  const {getOrSaveExpenseLoading, saveExpense, setOldExpenseDetailsForAnalytics} = useSaveExpense({
     id: currentExpenseItem._id,
   });
   const {getExpensesLoading, getExpenses, expenses} = useGetExpenses({
@@ -113,7 +113,7 @@ const ExpensesScreen = () => {
     startDate,
     endDate,
   );
-  const {deleteExpense, isDeletingInProgress} = useDeleteExpenses(
+  const {deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics} = useDeleteExpenses(
     deletableExpense.id,
   );
 
@@ -324,6 +324,17 @@ const ExpensesScreen = () => {
   const handleDelete = (expenseId: string, text: string) => {
     setCurrentBottomSheet('Delete');
     setDeletableExpense({id: expenseId, text});
+    
+    // Find the expense item to get its details for analytics
+    const expenseItem = expenses?.expenses.find(exp => exp._id === expenseId);
+    if (expenseItem) {
+      setExpenseDetailsForAnalytics({
+        category: expenseItem.category,
+        amount: expenseItem.amount,
+        date: `${currentYear}-${currentMonth}-1`,
+      });
+    }
+    
     CrashReporter.logEvent('DeleteExpense Opened', {expenseId, text});
   };
 
@@ -422,6 +433,14 @@ const ExpensesScreen = () => {
               category: item.category,
               expense: item.amount.toString(),
             });
+            
+            // Set old expense details for analytics
+            setOldExpenseDetailsForAnalytics({
+              category: item.category,
+              amount: item.amount,
+              date: `${currentYear}-${currentMonth}-1`,
+            });
+            
             CrashReporter.logEvent('OpenEditExpenseSheet', {
               id: item._id,
               category: item.category,

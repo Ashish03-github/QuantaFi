@@ -86,6 +86,44 @@ export const useAnalytics = () => {
     return analyticsService.logExpenseLogged(expenseId, category, amount, date);
   }, []);
 
+  const logExpenseAdded = useCallback((
+    expenseId: string,
+    category: string,
+    amount: number,
+    date: string
+  ) => {
+    return analyticsService.logExpenseAdded(expenseId, category, amount, date);
+  }, []);
+
+  const logExpenseEdited = useCallback((
+    expenseId: string,
+    category: string,
+    amount: number,
+    date: string,
+    oldCategory?: string,
+    oldAmount?: number,
+    oldDate?: string
+  ) => {
+    return analyticsService.logExpenseEdited(
+      expenseId,
+      category,
+      amount,
+      date,
+      oldCategory,
+      oldAmount,
+      oldDate
+    );
+  }, []);
+
+  const logExpenseDeleted = useCallback((
+    expenseId: string,
+    category: string,
+    amount: number,
+    date: string
+  ) => {
+    return analyticsService.logExpenseDeleted(expenseId, category, amount, date);
+  }, []);
+
   // Budget Events
   const logBudgetCreated = useCallback((
     budgetId: string,
@@ -132,20 +170,18 @@ export const useAnalytics = () => {
     minimumPayment: number,
     oldAmount?: number,
     oldMinimumPayment?: number,
-    oldType?: string,
     oldDueDate?: string,
     oldInterestRate?: number,
-    oldDaysBefore?: string
+    oldDaysBefore?: number
   ) => {
     return analyticsService.logDebtEdited(
-      debtId, 
-      amount, 
-      type, 
-      dueDate, 
-      minimumPayment, 
+      debtId,
+      amount,
+      type,
+      dueDate,
+      minimumPayment,
       oldAmount,
       oldMinimumPayment,
-      oldType,
       oldDueDate,
       oldInterestRate,
       oldDaysBefore
@@ -232,6 +268,9 @@ export const useAnalytics = () => {
 
     // Expense Events
     logExpenseLogged,
+    logExpenseAdded,
+    logExpenseEdited,
+    logExpenseDeleted,
 
     // Budget Events
     logBudgetCreated,

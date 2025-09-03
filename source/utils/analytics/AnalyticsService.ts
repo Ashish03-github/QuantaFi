@@ -290,6 +290,44 @@ class AnalyticsService {
     });
   }
 
+  async logExpenseAdded(expenseId: string, category: string, amount: number, date: string) {
+    await this.logEvent(EVENT_NAMES.EXPENSE_ADDED, {
+      expense_id: expenseId,
+      category,
+      amount,
+      date
+    });
+  }
+
+  async logExpenseEdited(
+    expenseId: string,
+    category: string,
+    amount: number,
+    date: string,
+    oldCategory?: string,
+    oldAmount?: number,
+    oldDate?: string
+  ) {
+    await this.logEvent(EVENT_NAMES.EXPENSE_EDITED, {
+      expense_id: expenseId,
+      category,
+      amount,
+      date,
+      old_category: oldCategory,
+      old_amount: oldAmount,
+      old_date: oldDate
+    });
+  }
+
+  async logExpenseDeleted(expenseId: string, category: string, amount: number, date: string) {
+    await this.logEvent(EVENT_NAMES.EXPENSE_DELETED, {
+      expense_id: expenseId,
+      category,
+      amount,
+      date
+    });
+  }
+
   // Budget Events
   async logBudgetCreated(budgetId: string, category: string, amount: number, period: string) {
     await this.logEvent(EVENT_NAMES.BUDGET_CREATED, {
@@ -338,7 +376,7 @@ class AnalyticsService {
     oldMinimumPayment?: number,
     oldDueDate?: string,
     oldInterestRate?: number,
-    oldDaysBefore?: string
+    oldDaysBefore?: number
   ) {
     await this.logEvent(EVENT_NAMES.DEBT_EDITED, {
       debt_id: debtId,
