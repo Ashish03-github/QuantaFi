@@ -22,7 +22,8 @@ import {
 import { LoginState } from '../types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
-import { LoginAnalytics } from '../../../utils/analytics';
+import analyticsService from '../../../utils/analytics/AnalyticsService';
+import { EVENT_NAMES } from '../../../utils/analytics';
 const crashlytics = getCrashlytics()
 
 interface LoginRouteParams {
@@ -45,7 +46,6 @@ export const useLoginController = () => {
   useEffect(() => {
     try {
       setupNotifications();
-      CrashReporter.logEvent("Notifications setup on Login screen");;
     } catch (error) {
       CrashReporter.reportScreenError('Login', error, {
         reason: 'Notification setup failed',
@@ -102,6 +102,9 @@ export const useLoginController = () => {
   const handleLogin = async () => {
     CrashReporter.logEvent("Login attempt started", { email: state.email.value });
 
+    // Track login attempt
+    analyticsService.logEvent(EVENT_NAMES.LOGIN, { method: 'email' });
+
     try {
       const validation = validateLoginForm(state);
 
@@ -136,23 +139,32 @@ export const useLoginController = () => {
 
   const signInWithGoogle = async () => {
     CrashReporter.logEvent("Google sign-in started");
+    analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, { method: 'google' });
     try {
       const result = await handleGoogleSignIn();
 
       if (result.success && result.data) {
         // Track successful Google sign-in
-        LoginAnalytics.trackLoginSuccess('google', result.data.firstName || 'unknown');
+        analyticsService.logLogin('google', true);
 
         dispatch(loginWithGoogle(result.data, false));
         CrashReporter.logEvent("Google sign-in success");
       } else {
         showToast('error', result.error || 'Google sign-in failed');
+        analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
+          method: 'google',
+          reason: result.error || 'Google sign-in failed'
+        });
         CrashReporter.reportApiFailure('GoogleSignIn', result.error, {
           screen: 'Login',
           reason: 'Google login failed',
         });
       }
     } catch (error: any) {
+      analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
+        method: 'google',
+        reason: error.message || 'Google sign-in exception'
+      });
       CrashReporter.reportApiFailure('GoogleSignIn', error, {
         screen: 'Login',
         reason: 'Google sign-in exception',
@@ -162,17 +174,22 @@ export const useLoginController = () => {
 
   const signInWithApple = async () => {
     CrashReporter.logEvent("Apple sign-in started");
+    analyticsService.logEvent(EVENT_NAMES.LOGIN, { method: 'apple' });
     try {
       const result = await handleAppleSignIn();
 
       if (result.success && result.data) {
         // Track successful Apple sign-in
-        LoginAnalytics.trackLoginSuccess('apple', result.data.firstName || 'unknown');
+        analyticsService.logLogin('apple', true);
 
         dispatch(loginWithApple(result.data, false));
         CrashReporter.logEvent("Apple sign-in success");
       } else {
         showToast('error', result.error || 'Apple sign-in failed');
+        analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
+          method: 'apple',
+          reason: result.error || 'Apple sign-in failed'
+        });
         CrashReporter.reportApiFailure('AppleSignIn', result.error, {
           screen: 'Login',
           reason: 'Apple login failed',

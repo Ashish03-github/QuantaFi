@@ -24,12 +24,11 @@ export const loginSlice = createSlice({
       state.userDetails = action.payload;
       // console.log("After Login =>", action.payload)
 
-      // Track login analytics
-      analyticsService.logEvent('login', {
-        success: true,
-        method: 'email',
-        timestamp: new Date().toISOString()
-      });
+      // Track successful login
+      analyticsService.logLogin('email', true);
+      if (action.payload.userProfile?._id) {
+        analyticsService.setUserId(action.payload.userProfile._id);
+      }
 
       storeUserData(action.payload)
         .then(res =>
@@ -50,11 +49,7 @@ export const loginSlice = createSlice({
       state.userDetails = action.payload;
       console.log('Fetched login data from storage');
 
-      // Track login data fetch from storage analytics
-      analyticsService.logEvent('login', {
-        from_storage: true,
-        timestamp: new Date().toISOString()
-      });
+      // Track login data fetch from storage - no need for analytics here as it's just restoring session
     },
     verifyNewUserEmail: (state, action: PayloadAction<boolean>) => {
       state.loading = false;
@@ -62,11 +57,8 @@ export const loginSlice = createSlice({
       if (state.userDetails) {
         state.userDetails.emailVerified = action.payload;
 
-        // Track email verification analytics
-        analyticsService.logEvent('login', {
-          email_verified: action.payload,
-          timestamp: new Date().toISOString()
-        });
+        // Email verification is tracked separately if needed
+        console.log(`Email verification: ${action.payload}`);
 
         storeUserData(state.userDetails)
           .then(res => console.log('Verified user email', res.status))
@@ -83,11 +75,7 @@ export const loginSlice = createSlice({
       state.userDetails = action.payload;
       console.log('Turned off new user flag');
 
-      // Track new user flag turned off analytics
-      analyticsService.logEvent('login', {
-        new_user_flag_off: true,
-        timestamp: new Date().toISOString()
-      });
+      // New user flag tracking can be added if needed
     },
     fail: (state, action: PayloadAction<LoginError>) => {
       state.loading = false;
@@ -95,11 +83,10 @@ export const loginSlice = createSlice({
       state.error = action.payload;
       recordError(action.payload, 'Login.fail');
 
-      // Track login failure analytics
-      analyticsService.logEvent('login', {
-        success: false,
-        error_message: action.payload.message,
-        timestamp: new Date().toISOString()
+      // Track login failure
+      analyticsService.logEvent('login_failure', { 
+        method: 'email', 
+        reason: action.payload.message || 'Login failed' 
       });
 
       if (action.payload.message && action.payload.message.toLowerCase().includes('too many requests')) {
@@ -110,6 +97,11 @@ export const loginSlice = createSlice({
       state.loading = false;
       state.error = undefined;
       state.userDetails = undefined;
+      
+      // Track logout
+      analyticsService.logLogout();
+      analyticsService.clearUserData();
+      
       clearStorage()
         .then(res => console.log('Logout Successful', res.status))
         .catch(err => console.log('There is an issue with clearing logout'));
