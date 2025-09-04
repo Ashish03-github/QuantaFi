@@ -4,7 +4,6 @@
 export { default as useToast } from './useToast';
 export { default as useTheme } from './useTheme';
 export { default as useKeyboard } from './useKeyboard';
-export { useAnalytics } from '../utils/analytics/useAnalytics';
 // export { useLogin } from '../modules/Auth/Index';
 
 // ====================

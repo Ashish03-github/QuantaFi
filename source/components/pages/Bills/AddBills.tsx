@@ -31,7 +31,7 @@ import {
 import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
-import {useAnalytics} from '../../../hooks';
+import analyticsService from '../../../utils/analytics';
 
 export type BillCategories = {label: string; value: string};
 export type PaymentCategories = {label: string; value: string};
@@ -55,7 +55,6 @@ type FormData = {
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
-  const {logScreenView, logEvent} = useAnalytics();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -101,15 +100,12 @@ const AddBills = () => {
     EditBillData?._id,
   );
 
-  // Set screen context for crashlytics
   React.useEffect(() => {
     CrashReporter.setScreen(EditBillData?._id ? 'Edit Bill' : 'Add Bill');
-
-    // Track screen view for analytics
     const screenName = EditBillData?._id
       ? 'Edit Bill Screen'
       : 'Add Bill Screen';
-    logScreenView(screenName);
+    analyticsService.logScreenView(screenName);
   }, [EditBillData]);
 
   useFocusEffect(

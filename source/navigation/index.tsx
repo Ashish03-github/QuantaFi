@@ -175,7 +175,6 @@ const trackScreenView = (navigationState: NavigationState | undefined) => {
       let screenName = currentRoute.name;
       let screenClass = currentRoute.name;
 
-      // Handle nested navigators
       if (currentRoute.state && currentRoute.state.routes) {
         const nestedRoute =
           currentRoute.state.routes[currentRoute.state.index || 0];
@@ -184,11 +183,7 @@ const trackScreenView = (navigationState: NavigationState | undefined) => {
           screenClass = nestedRoute.name;
         }
       }
-
-      // Track screen view with analytics
       analyticsService.logScreenView(screenName, screenClass);
-
-      // Also log as custom event for additional tracking
       analyticsService.logEvent('screen_view', {
         screen_name: screenName,
         screen_class: screenClass,
@@ -251,18 +246,12 @@ export default function App() {
     })();
   }, [loginReducer]);
 
-  // Analytics initialization and user tracking
   React.useEffect(() => {
     const initializeAnalytics = async () => {
       try {
-        // Set user properties when user is logged in
         if (loggedInUser?.user?.userProfile?._id) {
           await analyticsService.setUserId(loggedInUser.user.userProfile._id);
-
-          // Set default user type as free (you can update this based on your user data structure)
           await analyticsService.setUserType('free');
-
-          // console.log('Analytics: User properties set successfully');
         }
       } catch (error) {
         console.error('Failed to initialize analytics:', error);
@@ -591,57 +580,3 @@ export default function App() {
     </NavigationContainer>
   );
 }
-
-// Custom hook for screen tracking
-//
-// This hook automatically tracks when a screen comes into focus using Firebase Analytics.
-// It logs both the standard Firebase screen_view event and a custom screen_view event
-// with additional metadata.
-//
-// Usage in screen components:
-//
-// 1. Basic usage:
-// import { useScreenTracking } from '../navigation';
-//
-// function MyScreen() {
-//   useScreenTracking('MyScreen');
-//   return <View>...</View>;
-// }
-//
-// 2. With custom screen class:
-// function MyScreen() {
-//   useScreenTracking('MyScreen', 'MyScreenClass');
-//   return <View>...</View>;
-// }
-//
-// 3. For nested navigators:
-// function MyScreen() {
-//   useScreenTracking('Root_MyScreen', 'MyScreen');
-//   return <View>...</View>;
-// }
-//
-// The hook will automatically:
-// - Track screen focus events
-// - Log to Firebase Analytics using logScreenView
-// - Log custom events with additional metadata
-// - Handle cleanup when component unmounts
-export const useScreenTracking = (screenName: string, screenClass?: string) => {
-  const navigation = useNavigation();
-
-  React.useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      // Track screen focus with analytics
-      analyticsService.logScreenView(screenName, screenClass || screenName);
-
-      // Also log as custom event for additional tracking
-      analyticsService.logEvent('screen_view', {
-        screen_name: screenName,
-        screen_class: screenClass || screenName,
-        timestamp: new Date().toISOString(),
-        navigation_type: 'focus',
-      });
-    });
-
-    return unsubscribe;
-  }, [navigation, screenName, screenClass]);
-};

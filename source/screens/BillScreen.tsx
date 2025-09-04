@@ -13,17 +13,11 @@ import {
   BillScreenSkeleton,
 } from '../components/pages/Bills';
 import {IBills} from '../hooks/index.type';
-import {
-  useGetCategory,
-  useTheme,
-  useUpdatePaymentStatusNew,
-  useAnalytics,
-} from '../hooks';
+import {useGetCategory, useTheme, useUpdatePaymentStatusNew} from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import {crash, getCrashlytics} from '@react-native-firebase/crashlytics';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -45,7 +39,6 @@ const BillScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
-  const {logScreenView, logEvent} = useAnalytics();
   const [selectedTab, setSelectedTab] = useState<
     'Upcoming Bills' | 'Past Bills'
   >('Upcoming Bills');
