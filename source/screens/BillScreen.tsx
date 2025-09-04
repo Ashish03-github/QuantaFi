@@ -13,12 +13,17 @@ import {
   BillScreenSkeleton,
 } from '../components/pages/Bills';
 import {IBills} from '../hooks/index.type';
-import {useGetCategory, useTheme, useUpdatePaymentStatusNew} from '../hooks';
+import {
+  useGetCategory,
+  useTheme,
+  useUpdatePaymentStatusNew,
+  useAnalytics,
+} from '../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import { crash, getCrashlytics } from '@react-native-firebase/crashlytics';
+import {crash, getCrashlytics} from '@react-native-firebase/crashlytics';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -40,6 +45,7 @@ const BillScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
+  const {logScreenView, logEvent} = useAnalytics();
   const [selectedTab, setSelectedTab] = useState<
     'Upcoming Bills' | 'Past Bills'
   >('Upcoming Bills');
@@ -130,12 +136,6 @@ const BillScreen = () => {
   const {updatePaymentStatusLoading, updatePaymentStatus} =
     useUpdatePaymentStatusNew();
 
-  // --- Log screen open
-  React.useEffect(() => {
-    CrashReporter.setScreen('BillScreen');
-    CrashReporter.logEvent('BillScreen Opened', {selectedTab});
-  }, []);
-
   useFocusEffect(
     useCallback(() => {
       setFilterState(initialFilterState);
@@ -158,8 +158,6 @@ const BillScreen = () => {
     setCurrentBottomSheet('');
     setFilterState(initialFilterState);
     CrashReporter.logEvent('Tab Changed', {tab});
-    //const crashlytics = getCrashlytics()
-    //crashlytics.crash()
   };
 
   const navigateToUpdateBills = (item: IBills) => {
@@ -194,6 +192,7 @@ const BillScreen = () => {
       await updatePaymentStatus(updatedBill);
       await getUpcomingBills();
       await getPastBills();
+
       CrashReporter.logEvent('MarkBillAsPaid Success', {billId: bill._id});
     } catch (err) {
       CrashReporter.logEvent('MarkBillAsPaid Failed', {
@@ -262,9 +261,9 @@ const BillScreen = () => {
 
   const getEmptyMessage = () => {
     if (selectedTab === 'Upcoming Bills')
-      return 'No upcoming bills are due soon. You’re all caught up!';
+      return "No upcoming bills are due soon. You're all caught up!";
     if (selectedTab === 'Past Bills')
-      return 'No past bills are available. You’re all caught up!';
+      return "No past bills are available. You're all caught up!";
     return 'No bills found.';
   };
 
@@ -289,7 +288,9 @@ const BillScreen = () => {
 
   return (
     <Content
-      onBackPress={() => navigation.goBack()}
+      onBackPress={() => {
+        navigation.goBack();
+      }}
       headerText="Bills"
       bottomSheetTitle={getBottomSheetDetails().text}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}

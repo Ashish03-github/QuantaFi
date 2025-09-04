@@ -61,7 +61,7 @@ const useMonthlyBudgetAndExpensesListController = () => {
 
 
     React.useEffect(() => {
-        console.log("Refreshing")
+        // console.log("Refreshing")
         CrashReporter.logEvent("MonthlyBudgetAndExpensesList mounted");
         refreshData();
         return () => {

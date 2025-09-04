@@ -63,9 +63,39 @@ export const useAnalytics = () => {
     billId: string,
     category: string,
     amount: number,
-    dueDate: string
+    dueDate: string,
+    recurrence: string,
+    paymentMethod: string
   ) => {
-    return analyticsService.logBillAdded(billId, category, amount, dueDate);
+    return analyticsService.logBillAdded(billId, category, amount, dueDate, recurrence, paymentMethod);
+  }, []);
+
+  const logBillEdited = useCallback((
+    billId: string,
+    category: string,
+    amount: number,
+    dueDate: string,
+    recurrence: string,
+    paymentMethod: string,
+    oldCategory?: string,
+    oldAmount?: number,
+    oldDueDate?: string,
+    oldRecurrence?: string,
+    oldPaymentMethod?: string
+  ) => {
+    return analyticsService.logBillEdited(
+      billId,
+      category,
+      amount,
+      dueDate,
+      recurrence,
+      paymentMethod,
+      oldCategory,
+      oldAmount,
+      oldDueDate,
+      oldRecurrence,
+      oldPaymentMethod
+    );
   }, []);
 
   const logBillPaid = useCallback((
@@ -284,6 +314,7 @@ export const useAnalytics = () => {
 
     // Bill Events
     logBillAdded,
+    logBillEdited,
     logBillPaid,
 
     // Expense Events

@@ -27,7 +27,7 @@ export interface ChartProps {
 
 const Chart: React.FC<ChartProps> = props => {
   const {Colors, Fonts} = useTheme();
-  console.log('CHART =>', props.datasets);
+  // console.log('CHART =>', props.datasets);
   return (
     <LineChart
       testID={props.testID}

@@ -102,7 +102,7 @@ export const goalHandlerFunctions = () => {
       await deleteGoal(goalId);
       if (goalId) {
         await logGoalDeleted(goalId);
-        console.log(`🗑️ Goal deletion tracked in analytics: ${goalName || goalId}`);
+        // console.log(`🗑️ Goal deletion tracked in analytics: ${goalName || goalId}`);
       }
 
     } catch (e) {

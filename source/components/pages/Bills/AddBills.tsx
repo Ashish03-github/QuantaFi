@@ -31,6 +31,7 @@ import {
 import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import {useAnalytics} from '../../../hooks';
 
 export type BillCategories = {label: string; value: string};
 export type PaymentCategories = {label: string; value: string};
@@ -54,6 +55,7 @@ type FormData = {
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
+  const {logScreenView, logEvent} = useAnalytics();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -95,11 +97,19 @@ const AddBills = () => {
   // Edit Bills
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
-  const {saveBill} = useSaveBills(EditBillData?._id);
+  const {saveBill, setOldBillDetailsForAnalytics} = useSaveBills(
+    EditBillData?._id,
+  );
 
   // Set screen context for crashlytics
   React.useEffect(() => {
     CrashReporter.setScreen(EditBillData?._id ? 'Edit Bill' : 'Add Bill');
+
+    // Track screen view for analytics
+    const screenName = EditBillData?._id
+      ? 'Edit Bill Screen'
+      : 'Add Bill Screen';
+    logScreenView(screenName);
   }, [EditBillData]);
 
   useFocusEffect(
@@ -114,6 +124,16 @@ const AddBills = () => {
       CrashReporter.logEvent('Editing existing bill', {
         billId: EditBillData._id,
       });
+
+      // Set old bill details for analytics tracking
+      setOldBillDetailsForAnalytics({
+        category: EditBillData.category || '',
+        amount: EditBillData.amount || 0,
+        dueDate: EditBillData.dueDate.split('T')[0] || '',
+        recurrence: EditBillData.recurrence || '',
+        paymentMethod: EditBillData.paymentMethod || '',
+      });
+
       setState({
         name: {value: EditBillData.name || '', error: ''},
         amount: {
@@ -150,11 +170,6 @@ const AddBills = () => {
     }
   }, [paymentCategories]);
 
-  // 🔹 Helper for logging field changes
-  const logFieldChange = (field: string, value: any) => {
-    CrashReporter.logEvent(`Field changed: ${field}`, {value});
-  };
-
   const submitBill = async () => {
     CrashReporter.logEvent('Attempted form submit', {state});
     let {isValid, newState} = validateForm(state);
@@ -185,7 +200,14 @@ const AddBills = () => {
           CrashReporter.logEvent('Bill saved successfully', {
             billId: response?.bill._id,
           });
-          navigation.navigate('Bills');
+          try {
+            navigation.navigate('Bills');
+          } catch (navError) {
+            CrashReporter.logEvent('Navigation failed, trying goBack', {
+              error: navError,
+            });
+            navigation.goBack();
+          }
         } else {
           CrashReporter.reportApiFailure('saveBill', response, {
             screen: 'AddBills',
@@ -206,7 +228,6 @@ const AddBills = () => {
   };
 
   const formateAmount = (value: string, field: string) => {
-    logFieldChange('amount_input', value);
     let rawValue = value.replace(/[^0-9.]/g, '');
     const parts = rawValue.split('.');
     if (parts.length > 2) {
@@ -232,18 +253,17 @@ const AddBills = () => {
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
           <SingleDatePicker
+            type="start"
             minDate={new Date()}
             selectedDate={selectedDate}
             allowBackwardRangeSelect={false}
             setSelectedDate={date => {
-              logFieldChange('dueDate', date);
               setSelectedDate(date);
               setState(preVal => ({
                 ...preVal,
                 dueDate: {value: date, error: ''},
               }));
             }}
-            selectedDayColor={Colors.primaryColor}
             allowRangeSelection={false}
             handleSubmit={() => setCurrentBottomSheet('')}
           />
@@ -270,7 +290,6 @@ const AddBills = () => {
           containerStyle={styles.containerStyle}
           subContainerStyle={styles.subContainerStyle}
           onChangeText={value => {
-            logFieldChange('name', value);
             setState(prevVal => ({...prevVal, name: {value, error: ''}}));
           }}
           icon={<BillCheck />}
@@ -325,7 +344,6 @@ const AddBills = () => {
         <RecurrenceSection
           billDuration={state.recurrence.value}
           setBillDuration={value => {
-            logFieldChange('recurrence', value);
             setState(prev => ({...prev, recurrence: {value, error: ''}}));
           }}
         />
@@ -337,7 +355,6 @@ const AddBills = () => {
           error={state.category.error}
           placeholder="Select category"
           onChange={item => {
-            logFieldChange('category', item.value);
             setState(preVal => ({
               ...preVal,
               category: {value: item.value, error: ''},
@@ -362,7 +379,6 @@ const AddBills = () => {
           label="Payment method"
           selectedTextStyle={styles.placeholderTextStyle}
           onChange={item => {
-            logFieldChange('paymentMethod', item.value);
             setState(preVal => ({
               ...preVal,
               paymentMethod: {value: item.value, error: ''},
@@ -385,7 +401,6 @@ const AddBills = () => {
           value={state.notes.value}
           error={state.notes.error}
           onChangeText={value => {
-            logFieldChange('notes', value);
             setState(preVal => ({...preVal, notes: {value, error: ''}}));
           }}
           placeholder={config.notePlaceholder}

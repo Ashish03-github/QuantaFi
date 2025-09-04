@@ -43,7 +43,7 @@ class AnalyticsService {
       // Set default user properties
       await this.setDefaultUserProperties();
 
-      console.log('Analytics initialized successfully');
+      // console.log('Analytics initialized successfully');
     } catch (error) {
       console.error('Failed to initialize analytics:', error);
       this.isEnabled = false;
@@ -62,16 +62,16 @@ class AnalyticsService {
         // For Android, you can also enable verbose logging
         if (Platform.OS === 'android') {
           // This will enable verbose logging in Android logs
-          console.log('Analytics: Debug mode enabled for Android');
+          // console.log('Analytics: Debug mode enabled for Android');
         }
 
         // For iOS, debug mode is automatically enabled in development
         if (Platform.OS === 'ios') {
-          console.log('Analytics: Debug mode enabled for iOS (development)');
+          // console.log('Analytics: Debug mode enabled for iOS (development)');
         }
 
         this.isDebugMode = true;
-        console.log('Analytics: Debug mode enabled');
+        // console.log('Analytics: Debug mode enabled');
       }
     } catch (error) {
       console.warn('Failed to enable debug mode:', error);
@@ -104,7 +104,7 @@ class AnalyticsService {
 
     try {
       await analytics().setUserProperty(name, String(value));
-      console.log(`Analytics: Set user property ${name} = ${value}`);
+      // console.log(`Analytics: Set user property ${name} = ${value}`);
     } catch (error) {
       console.error(`Failed to set user property ${name}:`, error);
     }
@@ -117,7 +117,7 @@ class AnalyticsService {
       await analytics().setUserId(userId);
       this.userId = userId;
       await this.setUserProperty(USER_PROPERTIES.USER_ID, userId);
-      console.log(`Analytics: Set user ID ${userId}`);
+      // console.log(`Analytics: Set user ID ${userId}`);
     } catch (error) {
       console.error('Failed to set user ID:', error);
     }
@@ -129,7 +129,7 @@ class AnalyticsService {
     try {
       await this.setUserProperty(USER_PROPERTIES.USER_TYPE, userType);
       this.userType = userType;
-      console.log(`Analytics: Set user type ${userType}`);
+      // console.log(`Analytics: Set user type ${userType}`);
     } catch (error) {
       console.error('Failed to set user type:', error);
     }
@@ -141,7 +141,7 @@ class AnalyticsService {
     try {
       await this.setUserProperty(USER_PROPERTIES.COUNTRY, country);
       this.country = country;
-      console.log(`Analytics: Set country ${country}`);
+      // console.log(`Analytics: Set country ${country}`);
     } catch (error) {
       console.error('Failed to set country:', error);
     }
@@ -178,16 +178,16 @@ class AnalyticsService {
       await analytics().logEvent(eventName, eventParams);
 
       // Enhanced logging for debug mode
-      if (this.isDebugMode) {
-        console.log(`🔥 Analytics Debug - Event: ${eventName}`, {
-          event_name: eventName,
-          parameters: eventParams,
-          timestamp: new Date().toISOString(),
-          debug_mode: true
-        });
-      } else {
-        console.log(`Analytics: Logged event ${eventName}`, eventParams);
-      }
+      // if (this.isDebugMode) {
+      //   console.log(`🔥 Analytics Debug - Event: ${eventName}`, {
+      //     event_name: eventName,
+      //     parameters: eventParams,
+      //     timestamp: new Date().toISOString(),
+      //     debug_mode: true
+      //   });
+      // } else {
+      //   console.log(`Analytics: Logged event ${eventName}`, eventParams);
+      // }
     } catch (error) {
       console.error(`Failed to log event ${eventName}:`, error);
     }
@@ -263,20 +263,58 @@ class AnalyticsService {
   }
 
   // Bill Events
-  async logBillAdded(billId: string, category: string, amount: number, dueDate: string) {
+  async logBillAdded(
+    billId: string,
+    category: string,
+    amount: number,
+    dueDate: string,
+    recurrence: string,
+    paymentMethod: string
+  ) {
     await this.logEvent(EVENT_NAMES.BILL_ADDED, {
       bill_id: billId,
       category,
       amount,
-      due_date: dueDate
+      due_date: dueDate,
+      recurrence,
+      payment_method: paymentMethod,
     });
   }
 
-  async logBillPaid(billId: string, amount: number, paymentMethod: string) {
+  async logBillEdited(
+    billId: string,
+    category: string,
+    amount: number,
+    dueDate: string,
+    recurrence: string,
+    paymentMethod: string,
+    oldCategory?: string,
+    oldAmount?: number,
+    oldDueDate?: string,
+    oldRecurrence?: string,
+    oldPaymentMethod?: string
+  ) {
+    await this.logEvent(EVENT_NAMES.BILL_EDITED, {
+      bill_id: billId,
+      category,
+      amount,
+      due_date: dueDate,
+      recurrence,
+      payment_method: paymentMethod,
+      old_category: oldCategory,
+      old_amount: oldAmount,
+      old_due_date: oldDueDate,
+      old_recurrence: oldRecurrence,
+      old_payment_method: oldPaymentMethod
+    });
+  }
+
+  async logBillPaid(billId: string, billName: string, amount: number, paymentMethod: string) {
     await this.logEvent(EVENT_NAMES.BILL_PAID, {
       bill_id: billId,
-      amount,
-      payment_method: paymentMethod
+      bill_name: billName,
+      bill_amount: amount,
+      bill_payment_method: paymentMethod
     });
   }
 

@@ -11,6 +11,7 @@ export { useAnalytics } from '../utils/analytics/useAnalytics';
 // API HOOKS
 // ====================
 export { default as useSaveDebt } from './useSaveDebt';
+export { default as useSaveBills } from './useSaveBills';
 export { useCheckEmail } from '../modules/Auth/Index';
 export { useVerifyCode } from '../modules/Auth/Index';
 export { useResendCode } from '../modules/Auth/Index';

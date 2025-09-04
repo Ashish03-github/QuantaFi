@@ -1,21 +1,32 @@
 import React from 'react';
 import useApi from './useApi';
-import {ISaveBillRes, IBills} from './index.type';
+import { ISaveBillRes, IBills } from './index.type';
 import useToast from './useToast';
+import analyticsService from '../utils/analytics';
 
 const useUpdatePaymentStatusNew = () => {
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
-  const {loading: updatePaymentStatusLoading, makeApiCall} = useApi({
+  const { loading: updatePaymentStatusLoading, makeApiCall } = useApi({
     url: `/auth/bills`,
     method: 'PUT',
   });
   const updatePaymentStatus = async (formData: IBills) => {
 
-    const {response, error} = await makeApiCall<IBills, ISaveBillRes>(formData, `/auth/bills/${formData._id}`);
+    const { response, error } = await makeApiCall<IBills, ISaveBillRes>(formData, `/auth/bills/${formData._id}`);
 
     if (response?.success) {
       showToast('success', response.message);
+
+      if (formData.status === 'Paid') {
+        analyticsService.logBillPaid(
+          formData._id,
+          formData.name,
+          formData.amount,
+          formData.paymentMethod || 'unknown'
+        );
+      }
+
       return response;
     }
 
@@ -29,7 +40,7 @@ const useUpdatePaymentStatusNew = () => {
     }
   };
 
-  return { updatePaymentStatus , updatePaymentStatusLoading};
+  return { updatePaymentStatus, updatePaymentStatusLoading };
 };
 
 export default useUpdatePaymentStatusNew;

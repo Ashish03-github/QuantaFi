@@ -262,7 +262,7 @@ export default function App() {
           // Set default user type as free (you can update this based on your user data structure)
           await analyticsService.setUserType('free');
 
-          console.log('Analytics: User properties set successfully');
+          // console.log('Analytics: User properties set successfully');
         }
       } catch (error) {
         console.error('Failed to initialize analytics:', error);
