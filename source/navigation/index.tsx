@@ -291,7 +291,6 @@ export default function App() {
       });
 
     messaging().onMessage(async remoteMessage => {
-      //console.log("onMessage",remoteMessage)
       const actions =
         remoteMessage?.data?.isSnoozeable === 'true'
           ? [
@@ -323,26 +322,13 @@ export default function App() {
         };
 
         store.setUnreadNotification({
-          id: String(remoteMessage?.data?.reminderId || ''),
+          id: remoteMessage?.data?.reminderId,
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
         });
         setNavigateTo('Notifications');
         notifee.displayNotification(notificationData);
-        try {
-          const notificationId = String(
-            remoteMessage?.data?.reminderId || `notif_${Date.now()}`,
-          );
-          const notificationType = String(remoteMessage?.data?.type);
-          await analyticsService.logNotificationReceived(
-            notificationId,
-            notificationType,
-          );
-        } catch (error) {
-          console.error('Failed to log notification received:', error);
-        }
-
         setTimeout(() => {
           setNotifyData(notificationData);
           setIsNotify(true);
@@ -380,7 +366,7 @@ export default function App() {
           },
         };
         store.setUnreadNotification({
-          id: String(remoteMessage?.data?.reminderId || ''),
+          id: remoteMessage?.data?.reminderId,
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
