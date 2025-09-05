@@ -497,7 +497,7 @@ class AnalyticsService {
         screen_name: screenName,
         screen_class: screenClass || screenName
       });
-      console.log(`Analytics: Screen view ${screenName}`);
+      // console.log(`Analytics: Screen view ${screenName}`);
     } catch (error) {
       console.error(`Failed to log screen view ${screenName}:`, error);
     }
@@ -511,7 +511,7 @@ class AnalyticsService {
       await analytics().setUserId(null);
       this.userId = null;
       this.userType = null;
-      console.log('Analytics: Cleared user data');
+      // console.log('Analytics: Cleared user data');
     } catch (error) {
       console.error('Failed to clear user data:', error);
     }
@@ -520,7 +520,7 @@ class AnalyticsService {
   setAnalyticsEnabled(enabled: boolean) {
     this.isEnabled = enabled;
     analytics().setAnalyticsCollectionEnabled(enabled);
-    console.log(`Analytics: ${enabled ? 'enabled' : 'disabled'}`);
+    // console.log(`Analytics: ${enabled ? 'enabled' : 'disabled'}`);
   }
 
   // Debug Mode Control
@@ -531,9 +531,9 @@ class AnalyticsService {
       if (enabled) {
         // Enable verbose logging
         await analytics().setAnalyticsCollectionEnabled(true);
-        console.log('Analytics: Debug mode manually enabled');
+        // console.log('Analytics: Debug mode manually enabled');
       } else {
-        console.log('Analytics: Debug mode manually disabled');
+        // console.log('Analytics: Debug mode manually disabled');
       }
     } catch (error) {
       console.error('Failed to set debug mode:', error);

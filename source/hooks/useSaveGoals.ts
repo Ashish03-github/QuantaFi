@@ -16,17 +16,15 @@ const useSaveGoals = (id?: string) => {
       IActiveGoals['values'],
       ISaveGoalsRes
     >(data.values);
-    
+
     if (response?.success) {
       showToast('success', response.message);
-      
-      // Track analytics for goal operations
+
       if (response.goal) {
-        const goalName = response.goal.name || 
+        const goalName = response.goal.name ||
           `${response.goal.category || 'Savings'} Goal - $${response.goal.targetAmount || '0'}`;
-        
+
         if (id) {
-          // Editing existing goal
           await analyticsService.logGoalEdited(
             response.goal._id,
             goalName,

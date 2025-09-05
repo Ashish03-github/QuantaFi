@@ -198,16 +198,17 @@ const trackScreenView = (navigationState: NavigationState | undefined) => {
 
 export default function App() {
   const dispatch = useDispatch();
-  const [dataLoading, setDataLoading] = React.useState<boolean>(false);
   const [isNotify, setIsNotify] = React.useState(false);
-  const [notifyData, setNotifyData] = React.useState<NotifyData | null>(null);
-  const navigationRef: any = React.createRef();
   const [navigateTo, setNavigateTo] = React.useState<string>('');
-  const loginReducer = useSelector((state: RootState) => state.loginReducer);
-  const {updateDeviceToken} = useUpdateDeviceToken();
+  const [dataLoading, setDataLoading] = React.useState<boolean>(false);
+  const [notifyData, setNotifyData] = React.useState<NotifyData | null>(null);
+
+  const navigationRef: any = React.createRef();
   const {snoozeReminder} = useSnoozeReminder();
   const store = useNotificationStore.getState();
+  const {updateDeviceToken} = useUpdateDeviceToken();
   const loggedInUser = useSelector(loggedInUserSliceValue);
+  const loginReducer = useSelector((state: RootState) => state.loginReducer);
 
   React.useEffect(() => {
     if (loggedInUser?.user?.userProfile?._id) {
@@ -279,7 +280,6 @@ export default function App() {
       // unique_device_id: tokenData?.device_type,
     };
 
-    // console.log("Updated Data =>", formData);
     await updateDeviceToken(formData);
     await createNotificationChannel();
 
@@ -328,22 +328,13 @@ export default function App() {
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
         });
-
-        // setNavigateTo("Notifications")
-        // setNotifyData(notificationData);
-        // notifee.displayNotification(notificationData);
-        // setIsNotify(true);
         setNavigateTo('Notifications');
         notifee.displayNotification(notificationData);
-
-        // Track notification received event
         try {
           const notificationId = String(
             remoteMessage?.data?.reminderId || `notif_${Date.now()}`,
           );
-          const notificationType = String(
-            remoteMessage?.data?.type || 'goal_reminder',
-          );
+          const notificationType = String(remoteMessage?.data?.type);
           await analyticsService.logNotificationReceived(
             notificationId,
             notificationType,
@@ -355,11 +346,9 @@ export default function App() {
         setTimeout(() => {
           setNotifyData(notificationData);
           setIsNotify(true);
-        }, 2000); // 2-second delay
+        }, 2000);
         DeviceEventEmitter.emit('notificationReceived');
       }
-
-      // await handleNotification(remoteMessage)
     });
 
     messaging().onNotificationOpenedApp(async remoteMessage => {
@@ -522,7 +511,6 @@ export default function App() {
               notifyData?.android?.actions[0]?.title === 'Snooze'
             }
             onSnooze={async () => {
-              // Track snooze action
               try {
                 const notificationId = `notif_${Date.now()}`;
                 await (analyticsService as any).logEvent(
