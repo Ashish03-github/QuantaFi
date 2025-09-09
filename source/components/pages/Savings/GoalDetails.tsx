@@ -1,6 +1,6 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import {Content, CustomizableSkeleton} from '../../common';
+import {BannerAdComponent, Content, CustomizableSkeleton} from '../../common';
 import useSavingStyle from './useSavingStyle';
 import {scale, verticalScale} from '../../../theme/scale';
 import {btnOpacity} from '../../../theme/variables';
@@ -179,6 +179,8 @@ const GoalDetails = () => {
 
         {/* Chart */}
         <GoalsDetailsChart loading={isGoalLoading} goal={goal} />
+
+        <BannerAdComponent />
       </View>
     </Content>
   );

@@ -1,6 +1,6 @@
 import {ScrollView, View} from 'react-native';
 import React from 'react';
-import {Content} from '../components/common';
+import {BannerAdComponent, Content} from '../components/common';
 import {
   ActualVsProjectedExpenses,
   BudgetTrendChart,
@@ -11,6 +11,8 @@ const Reporting = () => {
     <Content headerText="Reporting">
       <View style={{flex: 1}}>
         <BudgetTrendChart />
+
+        <BannerAdComponent />
 
         <ActualVsProjectedExpenses />
 

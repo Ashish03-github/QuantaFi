@@ -8,7 +8,7 @@ import {
 } from '@react-navigation/native';
 
 import {scale} from '../theme/scale';
-import {Content} from '../components/common';
+import {BannerAdComponent, Content} from '../components/common';
 import {SkeletonList} from '../components/pages/Notification';
 import {useGetNotifications} from '../hooks';
 import {useNotificationStyle} from '../components/pages/Notification';
@@ -104,6 +104,8 @@ const NotificationScreen = () => {
   return (
     <Content headerText="Notifications">
       <View style={{flex: 1}}>
+        <BannerAdComponent />
+
         <FlatList
           data={notifications}
           showsVerticalScrollIndicator={false}

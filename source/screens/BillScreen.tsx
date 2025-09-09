@@ -2,7 +2,7 @@ import {View, Text, FlatList} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {Button, Content} from '../components/common';
+import {BannerAdComponent, Button, Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {BillCategories} from '../components/pages/Bills/AddBills';
 import SingleDatePicker from '../components/common/SingleDatePicker';
@@ -291,6 +291,7 @@ const BillScreen = () => {
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <View style={{flex: 1}}>
+        {/* Add Button */}
         <Button
           label={'Add Bill +'}
           withGradient={false}
@@ -301,11 +302,15 @@ const BillScreen = () => {
             CrashReporter.logEvent('AddBill Opened');
           }}
         />
+
+        {/* tab buttons */}
         <View style={styles.tabContainer}>
           {buttons.map(btn => (
             <Button key={btn.label} {...btn} />
           ))}
         </View>
+
+        {/* filter section */}
         <FilterSection
           filterState={filterState}
           onSortPress={onSortPress}
@@ -315,6 +320,11 @@ const BillScreen = () => {
           setCurrentBottomSheet={setCurrentBottomSheet}
           setIsSortingVisible={() => setIsSortingVisible(false)}
         />
+
+        {/* Banner */}
+        <BannerAdComponent />
+
+        {/* Bills List */}
         {isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />
         ) : (selectedTab === 'Upcoming Bills' && upcomingBills?.length) ||

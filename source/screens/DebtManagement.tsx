@@ -3,7 +3,12 @@ import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 
 import {DrawerNavigation} from '../navigation';
-import {Button, Content, CustomizableSkeleton} from '../components/common';
+import {
+  BannerAdComponent,
+  Button,
+  Content,
+  CustomizableSkeleton,
+} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
   useGetActiveDebt,
@@ -70,7 +75,6 @@ const DebtManagement = () => {
 
   useEffect(() => {
     if (!selectedBill?._id) return;
-
     const updateAndRefresh = async () => {
       try {
         await updateDebtPaymentStatus({
@@ -100,7 +104,6 @@ const DebtManagement = () => {
         });
       }
     };
-
     updateAndRefresh();
   }, [selectedBill]);
 
@@ -230,6 +233,8 @@ const DebtManagement = () => {
             });
           }}
         />
+
+        <BannerAdComponent />
 
         <PaymentSchedule loading={isLoading} />
 
