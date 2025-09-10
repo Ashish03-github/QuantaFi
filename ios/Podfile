@@ -21,13 +21,11 @@ require Pod::Executable.execute_command('node', ['-p',
     # ✅ DO NOT use any `use_frameworks!` line — Firebase prefers static libraries
     use_frameworks! :linkage => :static
     $RNFirebaseAsStaticFramework = true   
-    $RNGoogleMobileAdsAsStaticFramework = true
     #pod 'yoga', path: '../node_modules/react-native/ReactCommon/yoga'
 
     # The following line uses react-native-restart, linking with
     # the library and setting the Header Search Paths for you
     pod 'react-native-restart', :path => '../node_modules/react-native-restart'
-    pod 'RNFBAdMob', :path => '../node_modules/@react-native-firebase/admob'
     
     use_react_native!(
       :path => config[:reactNativePath],

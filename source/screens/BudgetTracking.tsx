@@ -1,10 +1,6 @@
 import React, {useCallback} from 'react';
 import {View} from 'react-native';
-import {
-  BannerAdComponent,
-  Content,
-  CustomDateRange,
-} from '../components/common';
+import {Content, CustomDateRange} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
   useBudgetSummaryTable,

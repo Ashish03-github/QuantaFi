@@ -1,6 +1,6 @@
-import React, {useEffect, useMemo, useState} from 'react';
-import {ScrollView, View} from 'react-native';
-import {BannerAdComponent, Content} from '../components/common';
+import React from 'react';
+import {View} from 'react-native';
+import {Content} from '../components/common';
 import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection';
 import GoalsHistory from '../components/pages/Savings/GoalsHistory';
 import useSavingStyle from '../components/pages/Savings/useSavingStyle';

@@ -8,7 +8,7 @@ import {
 } from '@react-navigation/native';
 
 import {scale} from '../theme/scale';
-import {BannerAdComponent, Content} from '../components/common';
+import {Content} from '../components/common';
 import {SkeletonList} from '../components/pages/Notification';
 import {useGetNotifications} from '../hooks';
 import {useNotificationStyle} from '../components/pages/Notification';

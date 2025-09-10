@@ -2,7 +2,7 @@ import {View, Text, FlatList} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
-import {BannerAdComponent, Button, Content} from '../components/common';
+import {Button, Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {BillCategories} from '../components/pages/Bills/AddBills';
 import SingleDatePicker from '../components/common/SingleDatePicker';

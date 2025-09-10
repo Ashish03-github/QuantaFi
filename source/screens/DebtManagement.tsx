@@ -3,12 +3,7 @@ import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 
 import {DrawerNavigation} from '../navigation';
-import {
-  BannerAdComponent,
-  Button,
-  Content,
-  CustomizableSkeleton,
-} from '../components/common';
+import {Button, Content, CustomizableSkeleton} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {
   useGetActiveDebt,
