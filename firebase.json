@@ -3,11 +3,6 @@
     "crashlytics_debug_enabled": false,
     "analytics_auto_collection_enabled": true,
     "google_analytics_automatic_screen_reporting_enabled": true,
-    "analytics_debug_enabled": false,
-    "react-native-google-mobile-ads": {
-      "android_app_id": "ca-app-pub-xxxxxxxx~xxxxxxxx",
-      "ios_app_id": "ca-app-pub-xxxxxxxx~xxxxxxxx",
-      "user_tracking_usage_description": "This identifier will be used to deliver personalized ads to you."
-    }
+    "analytics_debug_enabled": false
   }
 }
