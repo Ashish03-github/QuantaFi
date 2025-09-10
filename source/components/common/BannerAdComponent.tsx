@@ -16,6 +16,8 @@ import {
 } from 'react-native-google-mobile-ads';
 import {scale} from '../../theme/scale';
 import NativeAdView from 'react-native-admob-native-ads';
+import {useTheme} from '../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 // Type definitions for better type safety
 export type BannerAdSizeType =
@@ -126,31 +128,11 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
   debug = __DEV__,
 }) => {
   const bannerRef = useRef<any>(null);
-  const [isLoading, setIsLoading] = useState(true); // Start with loading true
+  const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Map size string to BannerAdSize
-  const getBannerAdSize = useCallback((sizeType: BannerAdSizeType) => {
-    const sizeMap = {
-      BANNER: BannerAdSize.BANNER,
-      LARGE_BANNER: BannerAdSize.LARGE_BANNER,
-      MEDIUM_RECTANGLE: BannerAdSize.MEDIUM_RECTANGLE,
-      FULL_BANNER: BannerAdSize.FULL_BANNER,
-      LEADERBOARD: BannerAdSize.LEADERBOARD,
-      SMART_BANNER: BannerAdSize.ADAPTIVE_BANNER,
-      ADAPTIVE_BANNER: BannerAdSize.ADAPTIVE_BANNER,
-      ANCHORED_ADAPTIVE_BANNER: BannerAdSize.ADAPTIVE_BANNER,
-    };
-    return sizeMap[sizeType] || BannerAdSize.ADAPTIVE_BANNER;
-  }, []);
-
-  const getBannerAdSizes = useCallback(
-    (sizeTypes: BannerAdSizeType[]) => {
-      return sizeTypes.map(getBannerAdSize);
-    },
-    [getBannerAdSize],
-  );
+  const {Colors, Fonts, Layout} = useTheme();
 
   const requestOptions = {
     requestNonPersonalizedAdsOnly,
@@ -222,112 +204,18 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
   // Loading indicator component
   const LoadingIndicator = () => (
     <View style={styles.loadingContainer}>
-      <ActivityIndicator size="small" color="#007AFF" />
+      <ActivityIndicator size="small" color={Colors.white} />
       <Text style={styles.loadingText}>{loadingText}</Text>
     </View>
   );
 
-  // Container styles
-  // const containerStyles = [
-  //   styles.container,
-  //   {
-  //     marginVertical,
-  //     marginHorizontal,
-  //     ...(height && {height}),
-  //   },
-  //   containerStyle,
-  // ];
-
-  // if (showLoadingState && isLoading) {
-  //   return (
-  //     <View style={[containerStyles, styles.loadingContainer, loadingStyle]}>
-  //       <Text style={styles.loadingText}>{loadingText}</Text>
-  //     </View>
-  //   );
-  // }
-
-  // if (hasError && showErrorFallback) {
-  //   return (
-  //     <View
-  //       style={[containerStyles, styles.errorContainer, errorFallbackStyle]}>
-  //       <Text style={styles.errorText}>{errorFallbackText}</Text>
-  //     </View>
-  //   );
-  // }
-
-  // Always show the ad container, even if there's an error (for debugging)
-  // if (hasError && !showErrorFallback) {
-  //   return null;
-  // }
-
-  // if (isGAM && sizes) {
-  //   const {GAMBannerAd} = require('react-native-google-mobile-ads');
-  //   return (
-  //     <View
-  //       style={{
-  //         // height: scale(80),
-  //         backgroundColor: debug ? '#f0f0f0' : 'transparent',
-  //         borderWidth: debug ? 1 : 0,
-  //         borderColor: debug ? '#ccc' : 'transparent',
-  //         marginVertical: marginVertical,
-  //         marginHorizontal: marginHorizontal,
-  //         alignItems: 'center',
-  //         justifyContent: 'center',
-  //         width: '50%',
-  //         alignSelf: 'center',
-  //         minHeight: scale(80),
-  //         position: 'relative',
-  //         ...containerStyle,
-  //       }}>
-  //       {/* {debug && (
-  //         <Text
-  //           style={{
-  //             fontSize: 10,
-  //             color: '#666',
-  //             position: 'absolute',
-  //             top: 2,
-  //             left: 2,
-  //           }}>
-  //           GAM Ad Container{' '}
-  //           {hasError
-  //             ? '(Error)'
-  //             : isLoading
-  //             ? '(Loading)'
-  //             : isLoaded
-  //             ? '(Loaded)'
-  //             : '(Waiting)'}
-  //         </Text>
-  //       )} */}
-  //       <GAMBannerAd
-  //         ref={bannerRef}
-  //         unitId={adUnitId}
-  //         sizes={getBannerAdSizes(sizes)}
-  //         requestOptions={requestOptions}
-  //         onAdLoaded={handleAdLoaded}
-  //         onAdFailedToLoad={handleAdFailedToLoad}
-  //         onAdOpened={handleAdOpened}
-  //         onAdClosed={handleAdClosed}
-  //         onAdImpression={handleAdImpression}
-  //         onAdClicked={handleAdClicked}
-  //         onPaid={handlePaid}
-  //       />
-  //       {isLoading && !hasError && <LoadingIndicator />}
-  //     </View>
-  //   );
-  // }
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
 
   return (
-    <View
-      style={{
-        width: '100%',
-        marginVertical: marginVertical,
-        marginHorizontal: marginHorizontal,
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: scale(60),
-        position: 'relative',
-        ...containerStyle,
-      }}>
+    <View style={styles.container}>
       <BannerAd
         ref={bannerRef}
         unitId={adUnitId}
@@ -347,27 +235,38 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
-  loadingContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(248, 249, 250, 0.95)',
-    borderRadius: scale(8),
-    borderWidth: 1,
-    borderColor: '#e9ecef',
-  },
-  loadingText: {
-    marginLeft: scale(8),
-    fontSize: scale(12),
-    color: '#6c757d',
-    fontWeight: '500',
-  },
-});
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    container: {
+      width: '100%',
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsCenter,
+      marginVertical: scale(10),
+      backgroundColor: 'transparent',
+      minHeight: scale(60),
+      position: 'relative',
+    },
+    loadingContainer: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      backgroundColor: 'transparent',
+      ...Layout.justifyContentCenter,
+    },
+    loadingText: {
+      ...Fonts.font400,
+      ...Fonts.sz12,
+      color: Colors.grey,
+      marginLeft: scale(8),
+    },
+  });
 
 export default BannerAdComponent;

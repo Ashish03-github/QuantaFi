@@ -234,8 +234,6 @@ const DebtManagement = () => {
           }}
         />
 
-        <BannerAdComponent />
-
         <PaymentSchedule loading={isLoading} />
 
         <DebtChart

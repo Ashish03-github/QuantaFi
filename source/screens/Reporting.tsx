@@ -12,8 +12,6 @@ const Reporting = () => {
       <View style={{flex: 1}}>
         <BudgetTrendChart />
 
-        <BannerAdComponent />
-
         <ActualVsProjectedExpenses />
 
         <SummaryReport />

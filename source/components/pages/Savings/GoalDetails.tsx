@@ -177,7 +177,7 @@ const GoalDetails = () => {
           renderGoalsDetailsSkeleton()
         )}
 
-        <BannerAdComponent />
+        {/* <BannerAdComponent /> */}
 
         {/* Chart */}
         <GoalsDetailsChart loading={isGoalLoading} goal={goal} />

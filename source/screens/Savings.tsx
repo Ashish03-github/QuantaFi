@@ -88,8 +88,6 @@ const Savings = () => {
           isLoading={loading}
         />
 
-        <BannerAdComponent />
-
         <GoalsHistory isLoading={loading} />
       </View>
     </Content>

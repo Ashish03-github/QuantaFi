@@ -425,8 +425,6 @@ const ExpensesScreen = () => {
           handleDelete={handleDelete}
         />
 
-        <BannerAdComponent />
-
         <ExpenseChart
           chartData={chartData}
           setfilterDates={setfilterDates}

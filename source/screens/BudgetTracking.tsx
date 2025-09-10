@@ -508,8 +508,6 @@ const BudgetTrackingScreen = () => {
           handleDelete={handleDelete}
         />
 
-        <BannerAdComponent />
-
         <BudgetChart
           chartData={chartData}
           filterDates={filterDates}

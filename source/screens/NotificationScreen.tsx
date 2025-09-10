@@ -104,8 +104,6 @@ const NotificationScreen = () => {
   return (
     <Content headerText="Notifications">
       <View style={{flex: 1}}>
-        <BannerAdComponent />
-
         <FlatList
           data={notifications}
           showsVerticalScrollIndicator={false}

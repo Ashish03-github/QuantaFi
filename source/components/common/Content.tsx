@@ -147,7 +147,6 @@ const Content: FC<ContentProps> = props => {
         keyboardShouldPersistTaps="handled"
         nestedScrollEnabled={false}
         showsVerticalScrollIndicator={false}
-        //behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
           flex: 1,
           paddingHorizontal: props.containerPadding
@@ -162,6 +161,7 @@ const Content: FC<ContentProps> = props => {
             : 20,
         }}>
         {props.children}
+        {/* <BannerAdComponent /> */}
       </KeyboardAwareScrollView>
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(

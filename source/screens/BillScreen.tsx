@@ -321,9 +321,6 @@ const BillScreen = () => {
           setIsSortingVisible={() => setIsSortingVisible(false)}
         />
 
-        {/* Banner */}
-        <BannerAdComponent />
-
         {/* Bills List */}
         {isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />

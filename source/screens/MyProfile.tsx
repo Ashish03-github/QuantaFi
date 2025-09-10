@@ -245,8 +245,6 @@ const MyProfile = () => {
         ) : (
           <ServiceSectionSkeleton />
         )}
-
-        <BannerAdComponent />
       </View>
     </Content>
   );
