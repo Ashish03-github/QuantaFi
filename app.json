@@ -2,6 +2,7 @@
   "name": "QuantaFI",
   "displayName": "QuantaFI",
   "react-native-google-mobile-ads": {
-    "android_app_id": "ca-app-pub-6560495237687019~7076402322"
+    "android_app_id": "ca-app-pub-6560495237687019~7076402322",
+    "ios_app_id": "ca-app-pub-6560495237687019~8757149650"
   }
 }

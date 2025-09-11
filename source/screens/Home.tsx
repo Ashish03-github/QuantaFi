@@ -20,6 +20,7 @@ import {
   useGetDebtStatus,
   useGetRecentExpenses,
 } from '../hooks';
+import adUnits from '../utils/bannerAdsId';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
@@ -64,6 +65,7 @@ const HomeScreen = () => {
 
         <RecentExpensesSection loading={isLoading} />
       </View>
+      <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
     </Content>
   );
 };

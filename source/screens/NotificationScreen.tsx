@@ -16,6 +16,7 @@ import {NotificationCard} from '../components/pages/Notification';
 import {NotificationGroup} from '../hooks/index.type';
 import {useNotificationStore} from '../zustang/store/useNotificationStore';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import adUnits from '../utils/bannerAdsId';
 
 const NotificationScreen = () => {
   const {styles} = useNotificationStyle();
@@ -104,7 +105,7 @@ const NotificationScreen = () => {
   return (
     <Content headerText="Notifications">
       <View style={{flex: 1}}>
-        <BannerAdComponent />
+        <BannerAdComponent adUnitId={adUnits.notificationBanner} />
 
         <FlatList
           data={notifications}

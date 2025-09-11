@@ -11,6 +11,7 @@ import {
 } from '../components/pages/Savings';
 import useGoalsStore from '../zustang/store/goalStore';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import adUnits from '../utils/bannerAdsId';
 
 export type SavingsCategories = {
   label: string;
@@ -88,7 +89,7 @@ const Savings = () => {
           isLoading={loading}
         />
 
-        <BannerAdComponent />
+        <BannerAdComponent adUnitId={adUnits.savingsBanner} />
 
         <GoalsHistory isLoading={loading} />
       </View>

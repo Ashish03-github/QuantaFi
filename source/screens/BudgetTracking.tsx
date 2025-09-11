@@ -29,6 +29,7 @@ import {getMonthIndex, getMonthName} from '../utils/datetime';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
 import analyticsService from '../utils/analytics';
+import adUnits from '../utils/bannerAdsId';
 
 interface ICategory {
   label: string;
@@ -508,7 +509,7 @@ const BudgetTrackingScreen = () => {
           handleDelete={handleDelete}
         />
 
-        <BannerAdComponent />
+        <BannerAdComponent adUnitId={adUnits.budgetBanner} />
 
         <BudgetChart
           chartData={chartData}

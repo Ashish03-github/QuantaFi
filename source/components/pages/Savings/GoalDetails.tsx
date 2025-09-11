@@ -17,6 +17,7 @@ import Icon from 'react-native-vector-icons/AntDesign';
 import useGetGoalById from '../../../hooks/useGetGoalById';
 import useGoalProgress from '../../../hooks/useGoalProgress';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
 
 const GoalDetails = () => {
   const {styles} = useSavingStyle();
@@ -177,10 +178,10 @@ const GoalDetails = () => {
           renderGoalsDetailsSkeleton()
         )}
 
+        <BannerAdComponent adUnitId={adUnits.goalsDetailsBanner} />
+
         {/* Chart */}
         <GoalsDetailsChart loading={isGoalLoading} goal={goal} />
-
-        <BannerAdComponent />
       </View>
     </Content>
   );

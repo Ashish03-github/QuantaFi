@@ -26,6 +26,7 @@ import {SCREEN_HEIGHT} from '../theme/layout';
 import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import adUnits from '../utils/bannerAdsId';
 
 interface ICategory {
   label: string;
@@ -424,6 +425,8 @@ const ExpensesScreen = () => {
           handleNext={handleNext}
           handleDelete={handleDelete}
         />
+
+        <BannerAdComponent adUnitId={adUnits.expensesBanner} />
 
         <ExpenseChart
           chartData={chartData}

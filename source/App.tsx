@@ -6,12 +6,18 @@ import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
 import {configureGoogleSignIn} from './utils/SignInServices/googleSignInServices';
 import CrashReporter from './utils/Crashlytics/CrashReporter';
+import MobileAds from 'react-native-google-mobile-ads';
 
 const App = () => {
   // google sign in
   configureGoogleSignIn();
 
   React.useEffect(() => {
+    MobileAds()
+      .initialize()
+      .then(adapterStatuses => {
+        console.log('ADAPTER STATUS =>', adapterStatuses);
+      });
     CrashReporter.setupGlobalHandler();
   }, []);
 

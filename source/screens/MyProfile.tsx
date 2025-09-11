@@ -29,6 +29,7 @@ import {getLoggedinUserDetails} from '../redux/reducers/user/index.actions';
 import {signOut} from '../utils/helper';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
 import {getCrashlytics} from '@react-native-firebase/crashlytics';
+import adUnits from '../utils/bannerAdsId';
 
 export type BottomSheetType = '' | 'delete' | 'logout' | 'edit' | 'calendar';
 export interface IState {
@@ -213,6 +214,8 @@ const MyProfile = () => {
           loading={loggedInUser.loading || saveProfileLoading}
         />
 
+        <BannerAdComponent adUnitId={adUnits.profileBanner} />
+
         {!loggedInUser.loading ? (
           <View style={styles.profileServicesDetailsContainer}>
             <NotificationPreferenceExpandableCard />
@@ -245,8 +248,6 @@ const MyProfile = () => {
         ) : (
           <ServiceSectionSkeleton />
         )}
-
-        <BannerAdComponent />
       </View>
     </Content>
   );

@@ -130,7 +130,7 @@ class CrashReporter {
     }
 
     static setupGlobalHandler() {
-        // crashlytics().setCrashlyticsCollectionEnabled(true);
+        crashlytics().setCrashlyticsCollectionEnabled(true);
         ErrorUtils.setGlobalHandler((error: any, isFatal?: boolean) => {
             this.recordCrash(
                 error instanceof Error ? error : new Error(String(error)),
@@ -138,7 +138,6 @@ class CrashReporter {
             );
         });
 
-        // Handle unhandled promise rejections
         process.on?.("unhandledRejection", (error: any) => {
             this.recordCrash(
                 error instanceof Error ? error : new Error(String(error)),

@@ -18,6 +18,7 @@ import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../theme/scale';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import adUnits from '../utils/bannerAdsId';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -322,7 +323,7 @@ const BillScreen = () => {
         />
 
         {/* Banner */}
-        <BannerAdComponent />
+        <BannerAdComponent adUnitId={adUnits.billsBanner} />
 
         {/* Bills List */}
         {isUpcomingBillsLoading || isPastBillsLoading ? (

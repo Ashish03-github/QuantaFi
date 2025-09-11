@@ -30,6 +30,7 @@ import {
 import DebtChart from '../components/pages/Debt/DebtChart';
 import {isPlatformIos} from '../utils/helper';
 import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import adUnits from '../utils/bannerAdsId';
 
 export interface IfilterState {
   startDate: string;
@@ -234,7 +235,7 @@ const DebtManagement = () => {
           }}
         />
 
-        <BannerAdComponent />
+        <BannerAdComponent adUnitId={adUnits.debtManagementBanner} />
 
         <PaymentSchedule loading={isLoading} />
 
