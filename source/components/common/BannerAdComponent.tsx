@@ -216,39 +216,6 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
     }
   });
 
-  // Container styles
-  // const containerStyles = [
-  //   styles.container,
-  //   {
-  //     marginVertical,
-  //     marginHorizontal,
-  //     ...(height && {height}),
-  //   },
-  //   containerStyle,
-  // ];
-
-  // if (showLoadingState && isLoading) {
-  //   return (
-  //     <View style={[containerStyles, styles.loadingContainer, loadingStyle]}>
-  //       <Text style={styles.loadingText}>{loadingText}</Text>
-  //     </View>
-  //   );
-  // }
-
-  // if (hasError && showErrorFallback) {
-  //   return (
-  //     <View
-  //       style={[containerStyles, styles.errorContainer, errorFallbackStyle]}>
-  //       <Text style={styles.errorText}>{errorFallbackText}</Text>
-  //     </View>
-  //   );
-  // }
-
-  // Always show the ad container, even if there's an error (for debugging)
-  // if (hasError && !showErrorFallback) {
-  //   return null;
-  // }
-
   if (isGAM && sizes) {
     const {GAMBannerAd} = require('react-native-google-mobile-ads');
     return (

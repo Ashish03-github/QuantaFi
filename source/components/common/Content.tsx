@@ -161,6 +161,7 @@ const Content: FC<ContentProps> = props => {
             ? 250
             : 20,
         }}>
+        <BannerAdComponent />
         {props.children}
       </KeyboardAwareScrollView>
 
