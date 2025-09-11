@@ -34,7 +34,6 @@ import {isPlatformIos} from '../../utils/helper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {scale, verticalScale} from '../../theme/scale';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import BannerAdComponent from './BannerAdComponent';
 
 type ContentProps = PropsWithChildren<{
   testID?: string;

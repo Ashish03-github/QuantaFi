@@ -1,6 +1,6 @@
-import {View, Text, ScrollView, Platform} from 'react-native';
+import {View} from 'react-native';
 import React from 'react';
-import {BannerAdComponent, Content} from '../components/common';
+import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
 import {getMonthIndex, getMonthName, monthToIndex} from '../utils/datetime';
 import {
