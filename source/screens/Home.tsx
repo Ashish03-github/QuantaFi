@@ -1,6 +1,6 @@
 import {ScrollView, View} from 'react-native';
 import React from 'react';
-import {Button, Content} from '../components/common';
+import {BannerAdComponent, Button, Content} from '../components/common';
 import {
   DebtStatusSection,
   MonthlyBudgetAndExpensesList,
@@ -63,7 +63,6 @@ const HomeScreen = () => {
 
         <RecentExpensesSection loading={isLoading} />
       </View>
-      <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
     </Content>
   );
 };

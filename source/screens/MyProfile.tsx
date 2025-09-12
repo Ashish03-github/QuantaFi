@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, ScrollView} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import {Content} from '../components/common';
+import {BannerAdComponent, Content} from '../components/common';
 import ExpandableCard from '../components/common/ExpandableCard';
 import {LogoutIcon, UserIcon} from '../../assets/icons';
 import {

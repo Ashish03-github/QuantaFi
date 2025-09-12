@@ -57,7 +57,7 @@ export interface BannerAdComponentProps {
 }
 
 const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
-  adUnitId = __DEV__ ? TestIds.ADAPTIVE_BANNER : TestIds.ADAPTIVE_BANNER,
+  adUnitId = TestIds.ADAPTIVE_BANNER,
   size = 'SMART_BANNER',
   sizes,
   isGAM = false,
@@ -142,7 +142,6 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
     }
   });
 
-  // 🔑 If error, don't render anything
   if (hasError) {
     return null;
   }
@@ -161,7 +160,7 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
           ref={bannerRef}
           unitId={adUnitId}
           size={BannerAdSize.FULL_BANNER}
-          // requestOptions={requestOptions}
+          requestOptions={{requestNonPersonalizedAdsOnly: true}}
           onAdLoaded={handleAdLoaded}
           onAdFailedToLoad={handleAdFailedToLoad}
           onAdOpened={handleAdOpened}
