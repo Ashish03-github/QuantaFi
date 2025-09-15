@@ -1,0 +1,203 @@
+// Plaid Link SDK Types
+export interface PlaidLinkConfiguration {
+  token: string;
+  onSuccess: (publicToken: string, metadata: PlaidLinkMetadata) => void;
+  onExit?: (error: PlaidLinkError | null, metadata: PlaidLinkMetadata) => void;
+  onEvent?: (event: PlaidLinkEvent) => void;
+}
+
+export interface PlaidLinkMetadata {
+  institution?: {
+    name: string;
+    institution_id: string;
+  };
+  accounts: Array<{
+    id: string;
+    name: string;
+    type: string;
+    subtype: string;
+  }>;
+  link_session_id: string;
+  public_token?: string;
+}
+
+export interface PlaidLinkError {
+  error_type: string;
+  error_code: string;
+  error_message: string;
+  display_message?: string;
+}
+
+export interface PlaidLinkEvent {
+  event_name: string;
+  metadata: PlaidLinkMetadata;
+}
+
+// Custom Types for our app
+export interface BankAccount {
+  id: string;
+  accountId: string;
+  name: string;
+  type: string;
+  subtype: string;
+  institutionName: string;
+  institutionId: string;
+  mask: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Institution {
+  id: string;
+  name: string;
+  logo?: string;
+  primaryColor?: string;
+  url?: string;
+  products: string[];
+  countryCodes: string[];
+  routingNumbers?: string[];
+}
+
+export interface PlaidLinkTokenResponse {
+  link_token: string;
+  expiration: string;
+  request_id: string;
+}
+
+export interface PlaidExchangeTokenRequest {
+  public_token: string;
+  institution_id: string;
+  accounts: Array<{
+    account_id: string;
+    account_name: string;
+    account_type: string;
+    account_subtype: string;
+    mask: string;
+  }>;
+}
+
+export interface PlaidExchangeTokenResponse {
+  success: boolean;
+  message: string;
+  bankAccounts: BankAccount[];
+  accessToken?: string;
+}
+
+export interface PlaidAccountsResponse {
+  success: boolean;
+  accounts: BankAccount[];
+  totalCount: number;
+}
+
+export interface PlaidTransactionsResponse {
+  success: boolean;
+  transactions: Transaction[];
+  totalCount: number;
+  hasMore: boolean;
+}
+
+export interface Transaction {
+  id: string;
+  accountId: string;
+  amount: number;
+  date: string;
+  name: string;
+  merchantName?: string;
+  category?: string[];
+  subcategory?: string[];
+  pending: boolean;
+  transactionType: 'debit' | 'credit';
+  isoCurrencyCode?: string;
+  unofficialCurrencyCode?: string;
+}
+
+export interface PlaidBalanceResponse {
+  success: boolean;
+  balances: AccountBalance[];
+}
+
+export interface AccountBalance {
+  accountId: string;
+  current: number;
+  available?: number;
+  limit?: number;
+  isoCurrencyCode?: string;
+  unofficialCurrencyCode?: string;
+  lastUpdatedDatetime: string;
+}
+
+// Error Types
+export interface PlaidError {
+  errorType: string;
+  errorCode: string;
+  errorMessage: string;
+  displayMessage?: string;
+  requestId?: string;
+}
+
+// Hook Types
+export interface UsePlaidLinkOptions {
+  onSuccess?: (publicToken: string, metadata: PlaidLinkMetadata) => void;
+  onExit?: (error: PlaidLinkError | null, metadata: PlaidLinkMetadata) => void;
+  onEvent?: (event: PlaidLinkEvent) => void;
+}
+
+export interface UsePlaidLinkReturn {
+  ready: boolean;
+  error: PlaidError | null;
+  linkToken: string | null;
+  handleSuccess: (success: any) => void;
+  handleExit: (linkExit: any) => void;
+  handleEvent: (event: any) => void;
+  initializeLinkToken: () => Promise<void>;
+}
+
+export interface PlaidLinkButtonProps {
+  onPress: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  title?: string;
+  style?: any;
+}
+
+export interface BankAccountCardProps {
+  account: BankAccount;
+  onPress?: () => void;
+  onDelete?: () => void;
+  showActions?: boolean;
+}
+
+export interface InstitutionSelectorProps {
+  institutions: Institution[];
+  onSelect: (institution: Institution) => void;
+  loading?: boolean;
+}
+
+// State Types
+export interface PlaidState {
+  linkToken: string | null;
+  linkTokenExpiration: string | null;
+  bankAccounts: BankAccount[];
+  selectedAccount: BankAccount | null;
+  isLoading: boolean;
+  error: PlaidError | null;
+  isConnected: boolean;
+}
+
+// API Response Types
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  message?: string;
+  error?: string;
+}
+
+export interface PaginatedResponse<T> {
+  success: boolean;
+  data: T[];
+  totalCount: number;
+  hasMore: boolean;
+  page: number;
+  limit: number;
+}
