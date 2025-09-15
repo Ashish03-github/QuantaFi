@@ -6,7 +6,6 @@ import {
   MonthlyBudgetAndExpensesList,
   RecentExpensesSection,
   UpcomingBillSection,
-  useDashboardStyle,
   Welcome,
 } from '../modules/Dashboard/components/page';
 import BudgetSection from '../modules/Dashboard/components/page/BudgetSection';
@@ -19,6 +18,7 @@ import {
 } from '../hooks';
 import {useGetProfileInfo} from '../modules/Profile/hooks';
 import adUnits from '../utils/bannerAdsId';
+import useDashboardStyle from '../modules/Dashboard/styles/useDashboardStyle';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
