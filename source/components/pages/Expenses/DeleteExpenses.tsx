@@ -1,12 +1,12 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
-import { useProfileStyle } from '../Profile';
+import {useProfileStyle} from '../../../modules/Profile/components/page';
 import {Button} from '../../common';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
 import {btnOpacity} from '../../../theme/variables';
 
-type BottomSheetType = "Add" |"Edit" | "Delete" | ''
+type BottomSheetType = 'Add' | 'Edit' | 'Delete' | '';
 
 interface IDeletesheet {
   text: any;
@@ -23,11 +23,13 @@ const DeleteExpenses = ({
   const {styles} = useProfileStyle();
 
   return (
-    <View testID='delete-expense'>
-      <Text testID='expense-name' style={styles.deleteWaringText}>{text}</Text>
+    <View testID="delete-expense">
+      <Text testID="expense-name" style={styles.deleteWaringText}>
+        {text}
+      </Text>
       <View style={styles.saveProfileDetailsButtonsContainer}>
         <Button
-          testID='delete-btn'
+          testID="delete-btn"
           label="Delete Expense"
           withGradient={false}
           onPress={onPress}
@@ -36,7 +38,7 @@ const DeleteExpenses = ({
         />
 
         <TouchableOpacity
-          testID='cancel-btn'
+          testID="cancel-btn"
           style={{alignSelf: 'center'}}
           onPress={() => {
             // setState(initialState);

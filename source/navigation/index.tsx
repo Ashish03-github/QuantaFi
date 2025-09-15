@@ -12,7 +12,7 @@ import {
   ForgotPasswordScreen,
   // HomeScreen,
   LoginScreen,
-  MyProfile,
+  // MyProfile,
   RegisterScreen,
   Reporting,
   SavingScreen,
@@ -38,6 +38,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
 import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
+import {MyProfile} from '../modules/Profile/Index';
 import {IBills} from '../hooks/index.type';
 import Savings from '../screens/Savings';
 import {GoalDetails} from '../components/pages/Savings';

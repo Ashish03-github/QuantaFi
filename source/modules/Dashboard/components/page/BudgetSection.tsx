@@ -1,13 +1,12 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React from 'react';
 import {View, Text} from 'react-native';
 
 import {Dropdown} from '../../../../components/common';
 import {scale} from '../../../../theme/scale';
-import {useGetBudgetSummary, useTheme} from '../../../../hooks';
 import {DropdownIcon} from '../../../../../assets/icons';
 
 import BudgetCircularChart from './BudgetCircularChart';
-import useDashboardStyle from './useDashboardStyle';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 import BudgetSectionSkeleton from './BudgetSectionSkeleton';
 import BudgetCategoryItem from './BudgetCategoryItem';
 import {useBudgetSectionController} from '../../controllers';

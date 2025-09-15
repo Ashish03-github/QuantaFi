@@ -14,10 +14,10 @@ import {
   useGetBudgetSummary,
   useGetBudgetVsExpenses,
   useGetNextUpcomingBills,
-  useGetProfileInfo,
   useGetDebtStatus,
   useGetRecentExpenses,
 } from '../hooks';
+import {useGetProfileInfo} from '../modules/Profile/hooks';
 import adUnits from '../utils/bannerAdsId';
 
 const HomeScreen = () => {

@@ -1,16 +1,12 @@
 import {View, Text, FlatList} from 'react-native';
 import React, {Fragment} from 'react';
-import useDashboardStyle from './useDashboardStyle';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 import {moderateScale, scale, verticalScale} from '../../../../theme/scale';
 import RecentExpensesCard from './RecentExpensesCard';
-import {useGetRecentExpenses} from '../../hooks';
 import {CustomizableSkeleton} from '../../../../components/common';
-import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../../../../navigation';
 import {RecentExpense} from '../../types';
 import {SCREEN_WIDTH} from '../../../../theme/layout';
 import {useRecentExpensesSectionController} from '../../controllers';
-import {PlaidLinkButton, PlaidLinkComponent} from '../../../Plaid/components';
 interface IRecentExpensesSection {
   loading: boolean;
 }

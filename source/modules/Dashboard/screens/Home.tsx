@@ -6,10 +6,9 @@ import {
   MonthlyBudgetAndExpensesList,
   RecentExpensesSection,
   UpcomingBillSection,
-  useDashboardStyle,
   Welcome,
 } from '../components/page';
-
+import useDashboardStyle from '../styles/useDashboardStyle';
 import BudgetSection from '../components/page/BudgetSection';
 
 import {useHomeScreenController} from '../controllers';

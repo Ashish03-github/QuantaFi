@@ -9,6 +9,6 @@ export { ForgotPasswordScreen } from '../modules/Auth/Index';
 export { default as BudgetTrackingScreen } from './BudgetTracking';
 export { default as SavingScreen } from './Savings'
 export { default as DebtManagement } from './DebtManagement'
-export { default as MyProfile } from './MyProfile'
+// export { MyProfileScreen as MyProfile } from '../modules/Profile/Index'
 export { default as Reporting } from './Reporting'
 export { default as NotificationScreen } from './NotificationScreen'

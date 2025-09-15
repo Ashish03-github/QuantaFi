@@ -1,7 +1,7 @@
 import {View, Text} from 'react-native';
 import React from 'react';
-import useDashboardStyle from './useDashboardStyle';
-import {MonthlyBudgetData} from '@/hooks/index.type';
+import useDashboardStyle from '../../styles/useDashboardStyle';
+import {MonthlyBudgetData} from '../../types';
 
 interface CardData extends MonthlyBudgetData {
   color: string;

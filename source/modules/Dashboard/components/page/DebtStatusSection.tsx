@@ -1,15 +1,11 @@
 import React from 'react';
 import {View, Text} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-
 import CustomizableSkeleton from '../../../../components/common/CustomizableSkeleton';
-import {DrawerNavigation} from '../../../../navigation';
 import {formatCurrency} from '../../../../utils/formattedText';
 import {LoaderProps} from '../../../../screens/DebtManagement';
-import useGetDebtStatus from '../../../../hooks/useGetDebtStatus';
 import {scale} from '../../../../theme/scale';
 
-import useDashboardStyle from './useDashboardStyle';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 import {useDebtStatusSectionController} from '../../controllers';
 
 interface IDebtStatusSection {

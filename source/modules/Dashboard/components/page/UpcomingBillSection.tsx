@@ -1,12 +1,9 @@
 import React from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
-import useDashboardStyle from './useDashboardStyle';
-import {useNavigation} from '@react-navigation/native';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 import {useTheme} from '../../../../hooks';
-import {useGetNextUpcomingBills} from '../../hooks';
 import {SCREEN_WIDTH} from '../../../../theme/layout';
 import {formatCurrency} from '../../../../utils/formattedText';
-import {DrawerNavigation} from '../../../../navigation';
 import {moderateScale, verticalScale} from '../../../../theme/scale';
 import {CustomizableSkeleton} from '../../../../components/common';
 import {formatDate} from '../../../../components/pages/Bills/config';

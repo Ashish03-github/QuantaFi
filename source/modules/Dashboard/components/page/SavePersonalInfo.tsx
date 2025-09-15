@@ -1,7 +1,6 @@
 import {View, ActivityIndicator} from 'react-native';
 import React, {useState} from 'react';
 import {UserIcon} from '../../../../../assets/icons';
-import {useSaveProfileInfo} from '../../../../hooks';
 import {useTheme} from '../../../../hooks';
 import {useDispatch} from 'react-redux';
 import {
@@ -18,6 +17,7 @@ import {
   validatePhone,
 } from '../../../../utils/validations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useSaveProfileInfo} from '../../../Profile/hooks';
 
 const SavePersonalInfo = () => {
   const dispatch = useDispatch();
@@ -91,6 +91,8 @@ const SavePersonalInfo = () => {
       }
     } else {
       const data = await saveProfileInfo({
+        firstName: state.fname.value,
+        lastName: state.lname.value,
         phoneNumber: phone,
       });
       if (data?.success) {

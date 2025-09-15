@@ -4,8 +4,6 @@ import {Button, Dropdown, IncDecInputBox, InputBox} from '../../common';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {LockIcon} from '../../../../assets/icons';
-
 export interface AddEditExpenseProps {
   disabled?: boolean;
   currentExpenseItem: {
@@ -40,9 +38,9 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
   );
 
   return (
-    <View testID='add-edit-expense' style={{width: '100%'}}>
+    <View testID="add-edit-expense" style={{width: '100%'}}>
       <IncDecInputBox
-        testID='amount-input'
+        testID="amount-input"
         placeholder="0"
         value={currentExpenseItem.expense}
         keyboardType="number-pad"
@@ -77,7 +75,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
           <>
             <Text style={styles.dropdownLabel}>Category</Text>
             <Dropdown
-              testID='expense-category-dropdown'
+              testID="expense-category-dropdown"
               data={activeCategories}
               // dropdownPosition="auto"
               dropdownPosition="top"
@@ -100,7 +98,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
 
       <Button
         label="Save"
-        testID='save-btn'
+        testID="save-btn"
         withGradient={false}
         style={{borderRadius: 100}}
         textStyle={Fonts.mediumFontSize}

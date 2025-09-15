@@ -2,7 +2,7 @@ import {View, Text} from 'react-native';
 import React from 'react';
 import {scale} from '../../../../theme/scale';
 import {CustomizableSkeleton} from '../../../../components/common';
-import useDashboardStyle from './useDashboardStyle';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 
 interface Props {
   testID?: string;

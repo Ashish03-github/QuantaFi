@@ -4,7 +4,6 @@ import {Button, Dropdown, IncDecInputBox, InputBox} from '../../common';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {LockIcon} from '../../../../assets/icons';
 
 interface AddEditBudgetProps {
   disabled?: boolean;
@@ -54,7 +53,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
   return (
     <View style={{width: '100%'}}>
       <IncDecInputBox
-        testID='budget-input'
+        testID="budget-input"
         placeholder="0"
         value={currentBudgetItem.budget}
         // onFocus={()=> setIsSheetInputInFocus(true) }

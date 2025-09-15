@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text} from 'react-native';
-import useDashboardStyle from './useDashboardStyle';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 import {scale} from '../../../../theme/scale';
 import {Car, CustomIcon, Home, Music, Spoon, Wrench} from '../../assets';
 import {CategoryExpenditure} from '../../../../hooks/index.type';
