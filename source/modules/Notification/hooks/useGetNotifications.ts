@@ -1,10 +1,9 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {IAllBillsRes, IBills, ICategoriesRes, NextUpcomingBill, NextUpcomingBillResponse, NotificationGroup, NotificationsResponse, UserProfile, UserProfileResponse} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {NotificationGroup, NotificationsResponse} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
-import { IfilterState } from '../screens/BillScreen';
 
 const useGetNotifications = () => {
     const [notifications, setNotifications] = React.useState<NotificationGroup[]>([]);

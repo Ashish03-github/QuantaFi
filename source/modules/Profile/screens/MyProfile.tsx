@@ -12,7 +12,11 @@ import {
 } from '../components/page';
 import NotificationPreferenceExpandableCard from '../components/page/NotificationPreferenceExpandableCard';
 import ChangePasswordExpandableCard from '../components/page/ChangePasswordExpandableCard';
-import {useDeleteMyAccount, useSaveProfileInfo, useUpdatePassword} from '../hooks';
+import {
+  useDeleteMyAccount,
+  useSaveProfileInfo,
+  useUpdatePassword,
+} from '../hooks';
 import {useTheme} from '../../../hooks';
 import {logoutUser} from '../../../redux/reducers/login/index.action';
 import {
@@ -30,7 +34,6 @@ import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import {getCrashlytics} from '@react-native-firebase/crashlytics';
 import adUnits from '../../../utils/bannerAdsId';
 import {BottomSheetType, IProfileState} from '../types';
-
 
 const MyProfile = () => {
   const {Colors} = useTheme();
@@ -208,8 +211,6 @@ const MyProfile = () => {
           loading={loggedInUser.loading || saveProfileLoading}
         />
 
-        <BannerAdComponent adUnitId={adUnits.profileBanner} />
-
         {!loggedInUser.loading ? (
           <View style={styles.profileServicesDetailsContainer}>
             <NotificationPreferenceExpandableCard />
@@ -243,6 +244,8 @@ const MyProfile = () => {
           <ServiceSectionSkeleton />
         )}
       </View>
+
+      <BannerAdComponent adUnitId={adUnits.profileBanner} />
     </Content>
   );
 };

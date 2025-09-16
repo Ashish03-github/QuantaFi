@@ -42,7 +42,7 @@ import {IBills} from '../hooks/index.type';
 import Savings from '../screens/Savings';
 import {GoalDetails} from '../components/pages/Savings';
 import AddDebt from '../components/pages/Debt/AddDebt';
-import NotificationScreen from '../screens/NotificationScreen';
+import { NotificationScreen } from '../modules/Notification';
 import BootSplash from 'react-native-bootsplash';
 import {RootState} from '../redux/store';
 

@@ -1,57 +1,21 @@
 import React, {useEffect, useCallback} from 'react';
 import {View, Text, FlatList, TouchableOpacity} from 'react-native';
-import {
-  RouteProp,
-  useNavigation,
-  useNavigationState,
-  useRoute,
-} from '@react-navigation/native';
-
-import {scale} from '../theme/scale';
-import {BannerAdComponent, Content} from '../components/common';
-import {SkeletonList} from '../components/pages/Notification';
-import {useGetNotifications} from '../hooks';
-import {useNotificationStyle} from '../components/pages/Notification';
-import {NotificationCard} from '../components/pages/Notification';
-import {NotificationGroup} from '../hooks/index.type';
-import {useNotificationStore} from '../zustang/store/useNotificationStore';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import adUnits from '../utils/bannerAdsId';
+import {scale} from '../../../theme/scale';
+import {BannerAdComponent, Content} from '../../../components/common';
+import {SkeletonList, NotificationCard, useNotificationStyle} from '../index';
+import {NotificationGroup} from '../types';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
+import {useNotificationController} from '../controllers';
 
 const NotificationScreen = () => {
   const {styles} = useNotificationStyle();
-  const navigation = useNavigation();
-  const route: RouteProp<{params: {fromNotification: boolean}}, 'params'> =
-    useRoute();
-  const {notifications, isNotificationsLoading, getNotifications} =
-    useGetNotifications();
-  const [selectedNotification, setSelectedNotification] =
-    React.useState<string>('');
-  const clearUnread = useNotificationStore(s => s.clearUnread);
-  const navigationRoutes = useNavigationState(state => state?.routes);
-
-  useEffect(() => {
-    try {
-      getNotifications().then(() => {
-        CrashReporter.logEvent('Fetched notifications', {
-          count: notifications?.length || 0,
-        });
-      });
-    } catch (error) {
-      CrashReporter.reportScreenError('NotificationScreen', error, {
-        reason: 'Fetching notifications failed',
-      });
-    }
-  }, [navigation]);
-
-  useEffect(() => {
-    if (route.params?.fromNotification) {
-      clearUnread();
-      CrashReporter.logEvent('Cleared unread notifications', {
-        triggeredBy: 'fromNotification',
-      });
-    }
-  }, [route]);
+  const {
+    notifications,
+    selectedNotification,
+    isNotificationsLoading,
+    setSelectedNotification,
+  } = useNotificationController();
 
   const renderNotificationGroup = useCallback(
     ({item}: {item: NotificationGroup}) => (
@@ -105,8 +69,6 @@ const NotificationScreen = () => {
   return (
     <Content headerText="Notifications">
       <View style={{flex: 1}}>
-        <BannerAdComponent adUnitId={adUnits.notificationBanner} />
-
         <FlatList
           data={notifications}
           showsVerticalScrollIndicator={false}
@@ -117,6 +79,7 @@ const NotificationScreen = () => {
           }
         />
       </View>
+      <BannerAdComponent adUnitId={adUnits.notificationBanner} />
     </Content>
   );
 };

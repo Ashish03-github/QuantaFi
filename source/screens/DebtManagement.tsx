@@ -235,8 +235,6 @@ const DebtManagement = () => {
           }}
         />
 
-        <BannerAdComponent adUnitId={adUnits.debtManagementBanner} />
-
         <PaymentSchedule loading={isLoading} />
 
         <DebtChart
@@ -248,6 +246,8 @@ const DebtManagement = () => {
             CrashReporter.logEvent('Opened custom filter calendar');
           }}
         />
+
+        <BannerAdComponent adUnitId={adUnits.debtManagementBanner} />
       </View>
     </Content>
   );

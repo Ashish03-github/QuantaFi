@@ -426,8 +426,6 @@ const ExpensesScreen = () => {
           handleDelete={handleDelete}
         />
 
-        <BannerAdComponent adUnitId={adUnits.expensesBanner} />
-
         <ExpenseChart
           chartData={chartData}
           setfilterDates={setfilterDates}
@@ -443,6 +441,8 @@ const ExpensesScreen = () => {
           getSummaryTableLoading={getExpensesHistoryLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
+
+        <BannerAdComponent adUnitId={adUnits.expensesBanner} />
       </View>
     </Content>
   );

@@ -509,8 +509,6 @@ const BudgetTrackingScreen = () => {
           handleDelete={handleDelete}
         />
 
-        <BannerAdComponent adUnitId={adUnits.budgetBanner} />
-
         <BudgetChart
           chartData={chartData}
           filterDates={filterDates}
@@ -526,6 +524,8 @@ const BudgetTrackingScreen = () => {
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
+
+        <BannerAdComponent adUnitId={adUnits.budgetBanner} />
       </View>
     </Content>
   );

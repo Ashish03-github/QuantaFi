@@ -7,6 +7,8 @@ import {scale} from '../../../../theme/scale';
 
 import useDashboardStyle from '../../styles/useDashboardStyle';
 import {useDebtStatusSectionController} from '../../controllers';
+import {BannerAdComponent} from '../../../../components/common';
+import adUnits from '../../../../utils/bannerAdsId';
 
 interface IDebtStatusSection {
   loading: boolean;

@@ -4,7 +4,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
 import {moderateScale, scale} from '../../../theme/scale';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
-import { isPlatformIos } from '../../../utils/helper';
+import {isPlatformIos} from '../../../utils/helper';
 
 const useDashboardStyle = () => {
   const {Layout, Fonts, Colors} = useTheme();
@@ -19,8 +19,8 @@ const useDashboardStyle = () => {
 const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
   StyleSheet.create({
     container: {
-      flex:1,
-      paddingBottom:scale(30)
+      flex: 1,
+      paddingBottom: scale(30),
     },
     welcomeSection: {
       ...Layout.row,
@@ -34,13 +34,12 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     trendIndicatiorContainer: {
       flex: 0.5,
       ...Layout.justifyContentCenter,
-      ...Layout.alignItemsEnd
+      ...Layout.alignItemsEnd,
     },
     welcomeText: {
       ...Fonts.sz15,
       ...Fonts.font500,
       color: Colors.white,
-
     },
     nameText: {
       ...Fonts.sz24,
@@ -127,9 +126,9 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       ...Layout.row,
       marginTop: scale(10),
     },
-    sectionHeadingContainer:{
+    sectionHeadingContainer: {
       ...Layout.row,
-      ...Layout.justifyContentBetween
+      ...Layout.justifyContentBetween,
     },
     sectionHeadingText: {
       ...Fonts.sz15,
@@ -163,11 +162,10 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     // Debt status
     debtSectionContainer: {
       marginTop: scale(20),
+      paddingBottom: scale(20),
       marginHorizontal: 20,
-      height: scale(216),
       borderBottomWidth: 1,
       borderBottomColor: Colors.backgroundColor2,
-      // overflow:"hidden"
     },
     sectionHeadingUnderlineText: {
       ...Fonts.sz12,
@@ -283,7 +281,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       backgroundColor: Colors.black50,
       paddingHorizontal: scale(12),
       paddingVertical: scale(3),
-      justifyContent:"center",
+      justifyContent: 'center',
       // height:scale(16),
       borderRadius: scale(20),
       marginHorizontal: scale(3),
@@ -310,7 +308,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
     },
     billPriceContainer: {
       flexDirection: 'row',
-      marginTop:scale(5)
+      marginTop: scale(5),
     },
     priceAndDueDateContainer: {
       flex: 0.5,

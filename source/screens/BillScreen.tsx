@@ -267,7 +267,6 @@ const BillScreen = () => {
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: scale(60)}}
         renderItem={({item}) => (
           <BillCard
             item={item}
@@ -322,9 +321,6 @@ const BillScreen = () => {
           setIsSortingVisible={() => setIsSortingVisible(false)}
         />
 
-        {/* Banner */}
-        <BannerAdComponent adUnitId={adUnits.billsBanner} />
-
         {/* Bills List */}
         {isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />
@@ -336,6 +332,9 @@ const BillScreen = () => {
             <Text style={styles.messageText}>{getEmptyMessage()}</Text>
           </View>
         )}
+
+        {/* Banner */}
+        <BannerAdComponent adUnitId={adUnits.billsBanner} />
       </View>
     </Content>
   );

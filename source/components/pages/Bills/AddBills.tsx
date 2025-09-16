@@ -309,8 +309,6 @@ const AddBills = () => {
           }
         />
 
-        <BannerAdComponent adUnitId={adUnits.addBillsBanner} />
-
         <DropdownComponent
           data={[]}
           label="Due date"
@@ -426,6 +424,8 @@ const AddBills = () => {
           style={styles.saveButtonStyle}
         />
       </View>
+
+      <BannerAdComponent adUnitId={adUnits.addBillsBanner} />
     </Content>
   );
 };

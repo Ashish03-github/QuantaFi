@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { CustomizableSkeleton } from '../../common';
-import useNotificationStyle from './useNotificationStyle';
+import { CustomizableSkeleton } from '../../../components/common';
+import { useNotificationStyle } from '../styles';
 import { scale } from '../../../theme/scale';
 
 const dummyData = [

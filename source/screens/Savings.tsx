@@ -89,9 +89,9 @@ const Savings = () => {
           isLoading={loading}
         />
 
-        <BannerAdComponent adUnitId={adUnits.savingsBanner} />
-
         <GoalsHistory isLoading={loading} />
+
+        <BannerAdComponent adUnitId={adUnits.savingsBanner} />
       </View>
     </Content>
   );

@@ -3,10 +3,14 @@ import React, {Fragment} from 'react';
 import useDashboardStyle from '../../styles/useDashboardStyle';
 import {moderateScale, scale, verticalScale} from '../../../../theme/scale';
 import RecentExpensesCard from './RecentExpensesCard';
-import {CustomizableSkeleton} from '../../../../components/common';
+import {
+  BannerAdComponent,
+  CustomizableSkeleton,
+} from '../../../../components/common';
 import {RecentExpense} from '../../types';
 import {SCREEN_WIDTH} from '../../../../theme/layout';
 import {useRecentExpensesSectionController} from '../../controllers';
+import adUnits from '../../../../utils/bannerAdsId';
 interface IRecentExpensesSection {
   loading: boolean;
 }
@@ -76,6 +80,8 @@ const RecentExpensesSection: React.FC<IRecentExpensesSection> = ({loading}) => {
           : !loading && recentExpenses.length === 0
           ? renderNoDataAvailable()
           : null}
+
+        <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
       </View>
     </Fragment>
   );

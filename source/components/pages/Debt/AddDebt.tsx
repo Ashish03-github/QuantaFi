@@ -317,8 +317,6 @@ const AddDebt = () => {
           }
         />
 
-        <BannerAdComponent adUnitId={adUnits.addDebtsBanner} />
-
         <DropdownComponent
           data={[]}
           onChange={() => {}}
@@ -365,6 +363,8 @@ const AddDebt = () => {
           textStyle={styles.saveButtonTextStyle}
         />
       </View>
+
+      <BannerAdComponent adUnitId={adUnits.addDebtsBanner} />
     </Content>
   );
 };

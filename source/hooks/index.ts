@@ -29,7 +29,7 @@ export { default as useDeleteExpenses } from './useDeleteExpenses';
 export { default as useGetOrSaveBudget } from './useGetOrSaveBudget';
 export { useRegisterAccount } from '../modules/Auth/Index';
 export { useSignInWithGoogle } from '../modules/Auth/Index';
-export { default as useGetNotifications } from './useGetNotifications';
+export { useGetNotifications } from '../modules/Notification';
 export { default as useGetBudgetSummary } from './useGetBudgetSummary';
 export { default as useGetExpensesChart } from './useGetExpensesChart';
 export { default as useGetRecentExpenses } from './useGetRecentExpenses';

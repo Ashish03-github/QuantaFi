@@ -1,11 +1,11 @@
 import React, { useMemo, memo, Dispatch, SetStateAction } from 'react';
 import { View, Text, TouchableOpacity, Pressable } from 'react-native';
-import useNotificationStyle from './useNotificationStyle';
-import { Notification } from '../../../hooks/index.type';
+import { useNotificationStyle } from '../styles';
+import { Notification } from '../types';
 import { btnOpacity } from '../../../theme/variables';
 import { useNavigation } from '@react-navigation/native';
-import { DrawerNavigation } from '../../../navigation';
-import { Button } from '../../common';
+import { DrawerNavigation, RootDrawerParamList } from '../../../navigation';
+import { Button } from '../../../components/common';
 import { useTheme } from '../../../hooks';
 
 export interface INotificationCardProps {
@@ -27,18 +27,18 @@ const NotificationCard = ({
 
   const isSelected = useMemo(() => selectedNotification === data._id, [selectedNotification, data._id]);
 
-  const handleNavigate = (type:string) => {
-    const screenMap = {
+  const handleNavigate = (type: string) => {
+    const screenMap: { [key: string]: keyof RootDrawerParamList } = {
       bill: 'Bills',
       debt: 'Debt',
       budget: 'Budget',
       savingsGoal: 'Savings',
-      expenseReminder:"Expenses"
+      expenseReminder: "Expenses"
     };
     // console.log("Notification type =>",type)
 
     const screen = screenMap[type];
-    if (screen) navigation.navigate(screen);
+    if (screen) navigation.navigate(screen as any);
   };
 
   const renderCardIcon = () => (
