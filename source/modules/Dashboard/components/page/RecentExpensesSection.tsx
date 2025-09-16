@@ -80,9 +80,9 @@ const RecentExpensesSection: React.FC<IRecentExpensesSection> = ({loading}) => {
           : !loading && recentExpenses.length === 0
           ? renderNoDataAvailable()
           : null}
-
-        <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
       </View>
+
+      <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
     </Fragment>
   );
 };
