@@ -14,15 +14,7 @@ import {
 } from 'react-native-plaid-link-sdk';
 import {useTheme} from '../../../hooks';
 import {usePlaidLink} from '../hooks';
-
-interface PlaidLinkComponentProps {
-  onSuccess?: (publicToken: string, metadata: any) => void;
-  onExit?: (error: any, metadata: any) => void;
-  onEvent?: (event: any) => void;
-  children?: React.ReactNode;
-  disabled?: boolean;
-  style?: any;
-}
+import {PlaidLinkComponentProps} from '../types';
 
 export const PlaidLinkComponent: React.FC<PlaidLinkComponentProps> = ({
   onSuccess,
