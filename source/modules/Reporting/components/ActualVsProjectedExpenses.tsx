@@ -1,22 +1,15 @@
 import {View, Text} from 'react-native';
 import React from 'react';
-import {Dropdown} from '../../common';
-import {
-  useGetActualVsProjectedChartData,
-  useGetExpensesCategories,
-  useTheme,
-} from '../../../hooks';
+import {Dropdown} from '../../../components/common';
+import {useGetExpensesCategories, useTheme} from '../../../hooks';
+import {useGetActualVsProjectedChartData} from '../hooks';
 import {fontScale, scale} from '../../../theme/scale';
 import {DropdownIcon} from '../../../../assets/icons';
-import useReportingStyle from './useReportingStyle';
+import useReportingStyle from '../styles/useReportingStyle';
 import ActualVsProjectedExpensesChart from './ActualVsProjectedExpensesChart';
 import ActualVsProjectedExpensesChartSkeleton from './ActualVsProjectedExpensesChartSkeleton';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
-
-interface IDropdownData {
-  label: string;
-  value: string;
-}
+import {IDropdownData} from '../types';
 
 const ActualVsProjectedExpenses = () => {
   const [categories, setCategories] = React.useState<IDropdownData[]>([]);

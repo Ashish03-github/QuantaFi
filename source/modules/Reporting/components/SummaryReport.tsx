@@ -8,12 +8,13 @@ import React, {
 import {View, Text} from 'react-native';
 import dayjs from 'dayjs';
 import {scale} from '../../../theme/scale';
-import {Dropdown} from '../../common';
+import {Dropdown} from '../../../components/common';
 import {DropdownIcon} from '../../../../assets/icons';
-import useReportingStyle from './useReportingStyle';
-import {useGetReportingSumaryTableData, useTheme} from '../../../hooks';
+import useReportingStyle from '../styles/useReportingStyle';
+import {useTheme} from '../../../hooks';
+import {useGetReportingSumaryTableData} from '../hooks';
 import SummaryReportSkeleton from './SummaryReportSkeleton';
-import {MonthlySummary} from '../../../hooks/index.type';
+import {MonthlySummary} from '../types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 type SummaryTableItem = {
@@ -199,7 +200,7 @@ const SummaryReport = () => {
                   onLayout={() =>
                     CrashReporter.logEvent('No summary data', {dateRange})
                   }>
-                  We couldn’t find a saving and remaining budget for the period.
+                  We couldn't find a saving and remaining budget for the period.
                 </Text>
               )}
             </View>

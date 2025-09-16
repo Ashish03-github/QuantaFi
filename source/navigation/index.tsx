@@ -14,7 +14,6 @@ import {
   LoginScreen,
   // MyProfile,
   RegisterScreen,
-  Reporting,
   SavingScreen,
   SetupBudgetScreen,
   StartScreen,
@@ -70,6 +69,7 @@ import {HomeScreen} from '../modules/Dashboard';
 
 // Analytics imports
 import {analyticsService} from '../utils/analytics';
+import {ReportingScreen} from '../modules/Reporting';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -127,7 +127,7 @@ function Root() {
       <Drawer.Screen name="Savings" component={Savings} />
       <Drawer.Screen name="Bills" component={BillScreen} />
       <Drawer.Screen name="AddBill" component={AddBills} />
-      <Drawer.Screen name="Reporting" component={Reporting} />
+      <Drawer.Screen name="Reporting" component={ReportingScreen} />
       <Drawer.Screen name="MyProfile" component={MyProfile} />
       <Drawer.Screen name="Debt" component={DebtManagement} />
       <Drawer.Screen name="AddDebt" component={AddDebt} />

@@ -1,8 +1,8 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import { MonthlySummary, ReportingSummaryResponse} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import { MonthlySummary, ReportingSummaryResponse} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 

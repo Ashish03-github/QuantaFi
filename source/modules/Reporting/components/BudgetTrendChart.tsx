@@ -1,14 +1,15 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {View, Text, processColor} from 'react-native';
-import {useBudgetStyles} from '../BudgetTracking';
+import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
 import {LineDataset, LineDatasetConfig} from 'react-native-charts-wrapper';
-import {Chart, DropdownSkeleton} from '../../common';
-import {useGetBudgetTrends, useTheme} from '../../../hooks';
+import {Chart, DropdownSkeleton} from '../../../components/common';
+import {useTheme} from '../../../hooks';
+import {useGetBudgetTrends} from '../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
-import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
+import BudgetChartSkeleton from '../../../components/pages/BudgetTracking/BudgetChartSkeleton';
 import {scale} from '../../../theme/scale';
-import Button from '../../common/Button';
-import useReportingStyle from './useReportingStyle';
+import {Button} from '../../../components/common';
+import useReportingStyle from '../styles/useReportingStyle';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 const BudgetTrendChart: React.FC = () => {

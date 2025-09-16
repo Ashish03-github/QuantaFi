@@ -5,7 +5,7 @@ import {
   ActualVsProjectedExpenses,
   BudgetTrendChart,
   SummaryReport,
-} from '../components/pages/Reporting';
+} from '../modules/Reporting';
 const Reporting = () => {
   return (
     <Content headerText="Reporting">

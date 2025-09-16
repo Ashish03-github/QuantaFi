@@ -1,14 +1,14 @@
-import { Text, View, processColor } from 'react-native';
+import {Text, View, processColor} from 'react-native';
 import React from 'react';
-import { BarChart } from 'react-native-gifted-charts';
-import useReportingStyle from './useReportingStyle';
-import { useTheme } from '../../../hooks';
-import { CategoryExpenseResponse } from '../../../hooks/index.type';
-import { SCREEN_WIDTH } from '../../../theme/layout';
-import { moderateScale, scale } from '../../../theme/scale';
+import {BarChart} from 'react-native-gifted-charts';
+import useReportingStyle from '../styles/useReportingStyle';
+import {useTheme} from '../../../hooks';
+import {CategoryExpenseResponse} from '../types';
+import {SCREEN_WIDTH} from '../../../theme/layout';
+import {moderateScale, scale} from '../../../theme/scale';
 
 interface ChartProps {
-  testID?:string;
+  testID?: string;
   xAxisData: string[];
   actualVsProjectedExpenseChartData?: CategoryExpenseResponse;
 }
@@ -18,10 +18,23 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   xAxisData,
   actualVsProjectedExpenseChartData,
 }) => {
-  const { styles } = useReportingStyle();
-  const { Colors } = useTheme();
+  const {styles} = useReportingStyle();
+  const {Colors} = useTheme();
 
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
   const now = new Date();
 
   // const dummyData = Array.from({ length: 6 }).map((_, i) => {
@@ -35,21 +48,51 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   // });
 
   const dummyData = [
-    {value: 0, frontColor: '#006DFF', gradientColor: '#009FFF', spacing: 6, label:'Transportation'},
+    {
+      value: 0,
+      frontColor: '#006DFF',
+      gradientColor: '#009FFF',
+      spacing: 6,
+      label: 'Transportation',
+    },
     {value: 0, frontColor: '#3BE9DE', gradientColor: '#93FCF8'},
 
-    {value: 0, frontColor: '#006DFF', gradientColor: '#009FFF', spacing: 6, label:'Entertainment'},
+    {
+      value: 0,
+      frontColor: '#006DFF',
+      gradientColor: '#009FFF',
+      spacing: 6,
+      label: 'Entertainment',
+    },
     {value: 0, frontColor: '#3BE9DE', gradientColor: '#93FCF8'},
 
-    {value: 0, frontColor: '#006DFF', gradientColor: '#009FFF', spacing: 6, label:'Utilities'},
+    {
+      value: 0,
+      frontColor: '#006DFF',
+      gradientColor: '#009FFF',
+      spacing: 6,
+      label: 'Utilities',
+    },
     {value: 0, frontColor: '#3BE9DE', gradientColor: '#93FCF8'},
 
-    {value: 0, frontColor: '#006DFF', gradientColor: '#009FFF', spacing: 6, label:'Groceries'},
+    {
+      value: 0,
+      frontColor: '#006DFF',
+      gradientColor: '#009FFF',
+      spacing: 6,
+      label: 'Groceries',
+    },
     {value: 0, frontColor: '#3BE9DE', gradientColor: '#93FCF8'},
 
-    {value: 0, frontColor: '#006DFF', gradientColor: '#009FFF', spacing: 6, label:'Rent'},
+    {
+      value: 0,
+      frontColor: '#006DFF',
+      gradientColor: '#009FFF',
+      spacing: 6,
+      label: 'Rent',
+    },
     {value: 0, frontColor: '#3BE9DE', gradientColor: '#93FCF8'},
-  ]
+  ];
 
   const hasValidChartData =
     Array.isArray(actualVsProjectedExpenseChartData?.data) &&
@@ -58,7 +101,11 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   return (
     <View testID={testID} style={styles.barCharContainer}>
       <BarChart
-        data={hasValidChartData ? actualVsProjectedExpenseChartData?.data : dummyData}
+        data={
+          hasValidChartData
+            ? actualVsProjectedExpenseChartData?.data
+            : dummyData
+        }
         barWidth={moderateScale(21)}
         width={SCREEN_WIDTH - scale(60)}
         spacing={moderateScale(25)}
@@ -75,7 +122,10 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
         yAxisTextStyle={styles.graphLabelMarkerTextStyle}
         xAxisLabelTextStyle={styles.graphLabelMarkerTextStyle}
         labelWidth={moderateScale(50)}
-        renderTooltip={(item: { value: number; label: string; marker: string }, index: number) =>
+        renderTooltip={(
+          item: {value: number; label: string; marker: string},
+          index: number,
+        ) =>
           hasValidChartData ? (
             //console.log(item)
             <View
@@ -84,9 +134,10 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
                 item.value === 0
                   ? styles.graphLabelContainerWithoutValue
                   : styles.graphLabelContainerStyle
-              }
-            >
-              <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
+              }>
+              <Text style={styles.graphLabelMarkerTextStyle}>
+                {item.marker}
+              </Text>
             </View>
           ) : null
         }

@@ -27,7 +27,6 @@ export { default as useDeleteBudget } from './useDeleteBudget';
 export { default as useSnoozeReminder } from './useSnoozeReminder';
 export { default as useDeleteExpenses } from './useDeleteExpenses';
 export { default as useGetOrSaveBudget } from './useGetOrSaveBudget';
-export { default as useGetBudgetTrends } from './useGetBudgetTrends';
 export { useRegisterAccount } from '../modules/Auth/Index';
 export { useSignInWithGoogle } from '../modules/Auth/Index';
 export { default as useGetNotifications } from './useGetNotifications';
@@ -45,6 +44,4 @@ export { default as useGetExpensesCategories } from './useGetExpensesCategories'
 export { default as useUpdatePaymentStatusNew } from './useUpdatePaymentStatusNew';
 export { default as useUpdateDebtPaymentStatus } from './useUpdateDebtPaymentStatus';
 export { default as useGetExpensesAgainstBudget } from './useGetExpensesAgainstBudget';
-export { default as useGetReportingSumaryTableData } from './useGetReportingSumaryTableData';
 export { default as useUpdateNotificationPreference } from './useUpdateNotificationPreference';
-export { default as useGetActualVsProjectedChartData } from './useGetActualVsProjectedChartData';

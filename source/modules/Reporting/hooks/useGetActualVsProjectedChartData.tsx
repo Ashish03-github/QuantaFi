@@ -1,7 +1,7 @@
 import React, {useCallback, useState} from 'react';
-import useApi from './useApi';
-import {CategoryExpenseResponse} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {CategoryExpenseResponse} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetActualVsProjectedChartData = (category: string = '') => {
