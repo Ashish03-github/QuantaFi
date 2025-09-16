@@ -252,7 +252,7 @@ const BudgetTrackingScreen = () => {
           await getChartData();
           await getSummaryTable();
           handleCloseAddEditBottomSheet();
-          if (currentBudgetItem.category === 'addNew') await getCategories();
+          if (currentBudgetItem.category === 'addNew') {await getCategories();}
 
           // Log analytics for budget creation/update
           if (currentBudgetItem._id) {
@@ -420,7 +420,7 @@ const BudgetTrackingScreen = () => {
   };
 
   const shouldShowAddBtn = React.useMemo(() => {
-    if (currentBudget !== 'Monthly') return false;
+    if (currentBudget !== 'Monthly') {return false;}
     const selectedMonthIndex = getMonthIndex(currentMonth);
     const today = new Date();
     const currentMonthIndex = today.getMonth();
@@ -486,8 +486,8 @@ const BudgetTrackingScreen = () => {
               if (monInd === 11) {
                 setCurrentMonth(getMonthName(0));
                 setCurrentYear(prev => prev + 1);
-              } else setCurrentMonth(getMonthName(monInd + 1));
-            } else setCurrentYear(prev => prev + 1);
+              } else {setCurrentMonth(getMonthName(monInd + 1));}
+            } else {setCurrentYear(prev => prev + 1);}
             CrashReporter.logEvent('Month/Year Navigated Next', {
               currentMonth,
               currentYear,
@@ -499,8 +499,8 @@ const BudgetTrackingScreen = () => {
               if (monInd === 0) {
                 setCurrentMonth(getMonthName(11));
                 setCurrentYear(prev => prev - 1);
-              } else setCurrentMonth(getMonthName(monInd - 1));
-            } else setCurrentYear(prev => prev - 1);
+              } else {setCurrentMonth(getMonthName(monInd - 1));}
+            } else {setCurrentYear(prev => prev - 1);}
             CrashReporter.logEvent('Month/Year Navigated Previous', {
               currentMonth,
               currentYear,

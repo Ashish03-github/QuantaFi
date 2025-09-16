@@ -19,7 +19,7 @@ export const initialGoalState:Debt = {
   user: '',
   timeOfDay:'',
   daysBefore:'',
-}
+};
 
 const useGetDebtDetailsById = (id?:string) => {
   const [debt, setDebt] = React.useState<Debt>(initialGoalState);

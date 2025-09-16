@@ -15,25 +15,25 @@ import { formatCurrency } from '../../../utils/formattedText';
 
 interface BillCardProps {
   item: IBills;
-  selectedTab?:"Upcoming Bills" | "Past Bills";
+  selectedTab?:'Upcoming Bills' | 'Past Bills';
   onEditPress?: (event: GestureResponderEvent) => void;
   onMarkPaidPress?: () => void;
 }
 
 const BillCard = ({
   item,
-  selectedTab, 
-  onEditPress, 
-  onMarkPaidPress
+  selectedTab,
+  onEditPress,
+  onMarkPaidPress,
 }: BillCardProps) => {
-  const { showToast } = useToast()
+  const { showToast } = useToast();
   const {Colors, Fonts} = useTheme();
   const {styles} = useBillStyles();
-  
-  let paymentStatus = item.status === "Unpaid" ? "Mark as Paid" : item.status
+
+  let paymentStatus = item.status === 'Unpaid' ? 'Mark as Paid' : item.status;
   const showAlert = () =>{
-    showToast("error",`${item.name} bill is already paid.`)
-  }
+    showToast('error',`${item.name} bill is already paid.`);
+  };
 
   return (
     <View style={styles.billItemContainer}>
@@ -68,7 +68,7 @@ const BillCard = ({
         </View>
         <View style={styles.editAndMarkAsPaidContainer}>
 
-          { selectedTab === "Upcoming Bills" ? (
+          { selectedTab === 'Upcoming Bills' ? (
             <TouchableOpacity
               activeOpacity={btnOpacity}
               // onPress={() => navigateToUpdateBills(item)}
@@ -76,13 +76,13 @@ const BillCard = ({
               style={styles.editIconButton}>
               <EditIcon width={16} height={16}/>
             </TouchableOpacity>
-          ) :null }
+          ) : null }
 
           <TouchableOpacity
             activeOpacity={btnOpacity}
-            disabled={item.status === "Unpaid" ? false : true}
+            disabled={item.status === 'Unpaid' ? false : true}
             // onPress={() => updatePaymentStatus(item)}
-            onPress={item.status === "Unpaid" ? onMarkPaidPress : showAlert}
+            onPress={item.status === 'Unpaid' ? onMarkPaidPress : showAlert}
             style={[styles.editIconButton, {backgroundColor: Colors.green}]}>
             <Text style={styles.markAsPaidText}>{paymentStatus}</Text>
           </TouchableOpacity>

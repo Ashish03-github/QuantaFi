@@ -1,7 +1,7 @@
-import useApi from './useApi';
-import { IActiveGoalsRes, ISaveGoalsRes, IActiveGoals } from './index.type';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import { ISaveGoalsRes, IActiveGoals } from '../types';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
 
 const useSaveGoals = (id?: string) => {
   const { loading: isSavingOrEditingInProgress, makeApiCall } = useApi({

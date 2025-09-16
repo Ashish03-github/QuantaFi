@@ -1,14 +1,15 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React, {useEffect} from 'react';
 import useSavingStyle from './useSavingStyle';
-import {btnOpacity} from '../../../theme/variables';
-import {useGetActiveGoals} from '../../../hooks';
-import GoalsCard from './GoalsCard';
-import {scale} from '../../../theme/scale';
+import {IActiveGoals} from '../types';
+import {useGetActiveGoals} from '../hooks';
 import useGoalsStore from '../../../zustang/store/goalStore';
-import {CustomizableSkeleton} from '../../common';
-import {IActiveGoals} from '../../../hooks/index.type';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import {CustomizableSkeleton} from '../../../components/common';
+import {scale} from '../../../theme/scale';
+import {SCREEN_WIDTH} from '../../../theme/layout';
+import GoalsCard from './GoalsCard';
+import {btnOpacity} from '../../../theme/variables';
 
 export interface IActiveGoalSection {
   testID?: string;
@@ -55,7 +56,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
   const renderSkeletonLoader = () => (
     <CustomizableSkeleton
       card={4}
-      cardWidth="100%"
+      cardWidth={SCREEN_WIDTH - scale(40)}
       borderRadius={20}
       cardHeight={72}
       testID="goal-card-skeleton"
@@ -67,7 +68,7 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
     <View testID="active-goal-list-section">
       {activeGoals.map((item, index) => (
         <GoalsCard
-          item={item}
+          item={item.values}
           key={index}
           index={index}
           state={state}

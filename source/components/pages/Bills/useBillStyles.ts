@@ -55,7 +55,7 @@ const stylesFn = (
       // marginHorizontal:0,
       paddingVertical: scale(6),
       borderWidth: 1,
-      borderRadius:scale(100)
+      borderRadius:scale(100),
     },
     sortAndFilterContainer: {
       ...Layout.row,
@@ -141,7 +141,7 @@ const stylesFn = (
     },
     dropdownStyle:{
       width: scale(140),
-      left:"60%"
+      left:'60%',
     },
     categoryContainer: {
       flex: 0.47,
@@ -192,7 +192,7 @@ const stylesFn = (
     },
     billDetailsTextContainer: {
       ...Layout.row,
-      ...Layout.justifyContentCenter
+      ...Layout.justifyContentCenter,
     },
     billDetailsText: {
       ...Fonts.sz11,
@@ -218,7 +218,7 @@ const stylesFn = (
       ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
-      marginTop:verticalScale(2)
+      marginTop:verticalScale(2),
     },
     editAndMarkAsPaidContainer: {
       flex: 0.5,
@@ -239,7 +239,7 @@ const stylesFn = (
       ...Fonts.font500,
     },
     sortingDropdwonContainer:{
-      position: "absolute",
+      position: 'absolute',
       marginTop: scale(20),
       zIndex: 10,
       backgroundColor: Colors.backgroundColor2,
@@ -252,7 +252,7 @@ const stylesFn = (
     },
     sortOptionText: {
       ...Fonts.smallFontSize,
-      ...Fonts.font500
+      ...Fonts.font500,
     },
   });
 

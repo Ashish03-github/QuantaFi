@@ -7,7 +7,7 @@ export const validateOnlyChacters = (name: string = '') => {
   return safeInput
     .replace(/[^\p{L}\s]/gu, '')
     .replace(/\s+/g, ' ')
-    .trim();  
+    .trim();
 };
 
 export const validateOnlyNumbers = (number: string) => {

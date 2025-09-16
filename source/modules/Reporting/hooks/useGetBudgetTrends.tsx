@@ -33,7 +33,7 @@ const useGetBudgetTrends = (type: string) => {
 
   useFocusEffect(
     useCallback(() => {
-      if (type) getExpenseChartData();
+      if (type) {getExpenseChartData();}
     }, [type]),
   );
 

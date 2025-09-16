@@ -65,7 +65,7 @@ const stylesFn = (
       ...Layout.fill,
       borderBottomWidth: 1,
       borderBottomColor: Colors.grey,
-      borderStyle: isPlatformIos()? 'solid' : 'dashed',
+      borderStyle: isPlatformIos() ? 'solid' : 'dashed',
       borderRadius: 20,
       marginHorizontal: 10,
     },
@@ -89,7 +89,7 @@ const stylesFn = (
     },
     legend: {
       ...Layout.rowHCenter,
-      marginTop:verticalScale(5)
+      marginTop:verticalScale(5),
     },
     legendBox: {
       height: 17,
@@ -105,7 +105,7 @@ const stylesFn = (
 
     tavleContainer: {
       marginTop: 15,
-      paddingBottom:scale(10)
+      paddingBottom:scale(10),
     },
     rowBox: {
       borderBottomWidth: 1,
@@ -134,13 +134,13 @@ const stylesFn = (
       ...Fonts.sz10,
       ...Fonts.font500Italic,
       color:Colors.white,
-      zIndex:10001
+      zIndex:10001,
     },
     graphLabelContainerWithoutValue:{
       marginBottom: verticalScale(16),
       marginLeft: moderateScale(-22),
       // position:"absolute"
-    }
+    },
   });
 
 export default useBudgetStyles;

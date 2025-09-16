@@ -9,4 +9,4 @@ const usePlaidEvents = (onEvent?: (event: any) => void) => {
     });
 };
 
-export default usePlaidEvents
+export default usePlaidEvents;

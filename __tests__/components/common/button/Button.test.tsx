@@ -12,7 +12,7 @@ import { Provider } from 'react-redux';
 const renderWithRedux = (component:React.ReactNode) =>{
   const store = createMockStore();
   return render(<Provider store={store}>{component}</Provider>);
-}
+};
 
 describe('Button Component', () => {
 

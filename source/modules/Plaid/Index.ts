@@ -28,7 +28,7 @@ export { usePlaidController as usePlaid } from './controllers';
 // export default {
 //   // Services
 //   PlaidService,
-  
+
 //   // Hooks
 //   usePlaidLink,
 //   useBankAccounts,
@@ -37,25 +37,25 @@ export { usePlaidController as usePlaid } from './controllers';
 //   usePlaidConnection,
 //   useTotalBalance,
 //   useAccountById,
-  
+
 //   // Components
 //   PlaidLinkButton,
 //   BankAccountCard,
 //   BankAccountList,
 //   ConnectionStatus,
-  
+
 //   // Controllers
 //   usePlaidLinkController,
 //   useBankAccountController,
 //   useTransactionController,
 //   useBalanceController,
 //   usePlaidController,
-  
+
 //   // Screens
 //   BankAccountsScreen,
 //   PlaidLinkScreen,
 //   AccountDetailsScreen,
-  
+
 //   // Main hook
 //   usePlaid,
 // };

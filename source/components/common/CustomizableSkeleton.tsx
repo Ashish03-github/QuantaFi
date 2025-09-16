@@ -20,7 +20,7 @@ const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({
   cardWidth = SCREEN_WIDTH - 40,
   cardHeight =  SCREEN_HEIGHT / 6.5,
   borderRadius = 30,
-  style
+  style,
 }) => {
   const { Colors } = useTheme();
   return (
@@ -37,8 +37,8 @@ const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({
             <View
               style={{
                 height: scale(cardHeight),
-                width: scale(cardWidth)
-              }}></View>
+                width: scale(cardWidth),
+              }} />
           </SkeletonPlaceholder>
         </View>
       ))}
@@ -48,9 +48,9 @@ const BillScreenSkeleton: React.FC<BillScreenSkeletonProps> = ({
 
 const styles = StyleSheet.create({
   cardContainerStyle:{
-      borderRadius: 30, 
-      overflow: 'hidden'
-    }
-})
+      borderRadius: 30,
+      overflow: 'hidden',
+    },
+});
 
 export default BillScreenSkeleton;

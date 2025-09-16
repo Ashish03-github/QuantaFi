@@ -28,14 +28,14 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
 
     if (response?.success) {
       showToast('success', response.message);
-      
+
       // Log analytics for budget update
       if (oldBudgetDetails) {
         // Find the updated category in the form data
-        const updatedCategory = formData.categories?.find(cat => 
+        const updatedCategory = formData.categories?.find(cat =>
           cat.name === oldBudgetDetails.category
         );
-        
+
         if (updatedCategory) {
           analyticsService.logBudgetEdited(
             budgetId || 'unknown',
@@ -47,7 +47,7 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
           );
         }
       }
-      
+
       return response;
     }
 

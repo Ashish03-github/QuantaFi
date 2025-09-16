@@ -46,10 +46,10 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   React.useEffect(() => {
     let hasFilter = false;
     Object.keys(filterState).forEach(key => {
-      if (filterState[key]) hasFilter = true;
+      if (filterState[key]) {hasFilter = true;}
     });
-    if (hasFilter) setFilterText('Clear Filter');
-    else setFilterText('Filter By');
+    if (hasFilter) {setFilterText('Clear Filter');}
+    else {setFilterText('Filter By');}
   }, [filterState]);
 
   const renderSortDropdown = () => (

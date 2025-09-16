@@ -6,7 +6,7 @@ import * as redux from 'react-redux';
 import { createMockStore } from '../../__mocks__/mockStore';
 
 
-jest.mock("react-native-gesture-handler", () => ({
+jest.mock('react-native-gesture-handler', () => ({
   GestureHandlerRootView: ({ children }: { children: React.ReactNode }) => children,
   GestureDetector: ({ children }: { children: React.ReactNode }) => children,
   Gesture: {

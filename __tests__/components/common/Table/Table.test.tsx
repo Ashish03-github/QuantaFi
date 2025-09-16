@@ -16,13 +16,13 @@ jest.mock('../../../../source/components/common/TableSkeleton', () => {
 });
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 describe('Table Component', () => {
 
@@ -64,10 +64,10 @@ describe('Table Component', () => {
 
 //   it('renders skeleton when loading is true', () => {
 //     const {getByTestId} = wrapper(
-//         <Table 
-//             tableHead={['Name']} 
-//             tableBody={[]} 
-//             loading={true} 
+//         <Table
+//             tableHead={['Name']}
+//             tableBody={[]}
+//             loading={true}
 //         />
 //     );
 //     expect(getByTestId('table-skeleton')).toBeTruthy();

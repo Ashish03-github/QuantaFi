@@ -60,7 +60,7 @@ const useSaveBills = (billId?: string) => {
         formData.paymentMethod,
       );
     }
-  }
+  };
 
   const saveBill = async (formData: IBillDetails) => {
     let { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(
@@ -71,7 +71,7 @@ const useSaveBills = (billId?: string) => {
       showToast('success', response.message);
       addbillsDetailsToAnalytics(formData, response);
       if (response.warning) {
-        showToast("warning", response.warning);
+        showToast('warning', response.warning);
       }
     } else {
       if (!response?.success && response?.message) {

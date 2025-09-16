@@ -33,12 +33,12 @@ const NotificationCard = ({
       debt: 'Debt',
       budget: 'Budget',
       savingsGoal: 'Savings',
-      expenseReminder: "Expenses"
+      expenseReminder: 'Expenses',
     };
     // console.log("Notification type =>",type)
 
     const screen = screenMap[type];
-    if (screen) navigation.navigate(screen as any);
+    if (screen) {navigation.navigate(screen as any);}
   };
 
   const renderCardIcon = () => (
@@ -79,8 +79,8 @@ const NotificationCard = ({
             onPress={()=>handleNavigate(data.type)}
           />
         </View>
-    ) : null)
-  }
+    ) : null);
+  };
 
   return (
     <Pressable

@@ -7,7 +7,7 @@ import {useFocusEffect} from '@react-navigation/native';
 
 const useGetDebtChartData = () => {
   const [debtChartData, setDebtChartData] = React.useState<DebtProgressResponse>();
-  const [labels, setLabels] = useState<string[]>()
+  const [labels, setLabels] = useState<string[]>();
   const {loading:isDebtChartDataLoading , makeApiCall} = useApi({
     url: '/auth/debts/progress',
     method: 'GET',
@@ -18,16 +18,16 @@ const useGetDebtChartData = () => {
     const {response, error} = await makeApiCall<DebtProgressDataset,DebtProgressResponse>();
 
     if (response?.success) {
-      setLabels(response.xAxisData)
+      setLabels(response.xAxisData);
       setDebtChartData(response);
     }
 
     if (!response?.success && response?.message) {
-      setLabels(undefined)
+      setLabels(undefined);
       setDebtChartData(undefined);
     }
     if (error) {
-      setLabels(undefined)
+      setLabels(undefined);
       setDebtChartData(undefined);
     }
   };
@@ -41,8 +41,8 @@ const useGetDebtChartData = () => {
   return {
     labels,
     debtChartData,
-    getDebtChartData, 
-    isDebtChartDataLoading
+    getDebtChartData,
+    isDebtChartDataLoading,
   };
 };
 

@@ -1,14 +1,14 @@
-import React, {useEffect, useState, useMemo, useCallback} from 'react';
+import React, {useState, useMemo, useCallback} from 'react';
 import {View, Text} from 'react-native';
 import useSavingStyle from './useSavingStyle';
-import {Dropdown} from '../../common';
 import {filterHistoryDropdown} from './constants';
-import {scale} from '../../../theme/scale';
-import {DropdownIcon} from '../../../../assets/icons';
-import {GoalsHistorySkeleton} from './index';
-import useGetGoalsHistory from '../../../hooks/useGetGoalsHistory';
-import {formatCurrency} from '../../../utils/formattedText';
+import {useGetGoalsHistory} from '../hooks';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import {formatCurrency} from '../../../utils/formattedText';
+import GoalsHistorySkeleton from './GoalsHistorySkeleton';
+import {scale} from '../../../theme/scale';
+import {Dropdown} from '../../../components/common';
+import {DropdownIcon} from '../../../../assets/icons';
 
 interface IGoalsHistory {
   isLoading: boolean;
@@ -82,7 +82,9 @@ const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
     );
   }, [status, styles.noGoalsHistoryText]);
 
-  if (isGoalsHistoryLoading) return <GoalsHistorySkeleton />;
+  if (isGoalsHistoryLoading) {
+    return <GoalsHistorySkeleton />;
+  }
 
   return (
     <View

@@ -73,7 +73,7 @@ const stylesFn = (
     remainingDebtAndInterestContainer: {
       ...Layout.row,
       ...Layout.justifyContentBetween,
-      ...Layout.alignItemsCenter
+      ...Layout.alignItemsCenter,
     },
     remainingDebtAndInterestItem: {
       width: '47%',

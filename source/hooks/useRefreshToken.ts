@@ -12,7 +12,7 @@ const useRefreshToken = () => {
     const dateNow = new Date();
 
     if (decodedToken.exp && decodedToken.exp * 1000 < dateNow.getTime())
-      isExpired = true;
+      {isExpired = true;}
 
     return isExpired;
   };

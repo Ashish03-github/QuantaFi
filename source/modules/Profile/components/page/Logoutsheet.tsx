@@ -29,7 +29,7 @@ const Logoutsheet = ({
   const dispatch = useDispatch();
 
   const handleLogout = async () => {
-    await signOut()
+    await signOut();
     dispatch(logoutUser());
     dispatch(resetLoggedInData());
     setCurrentBottomSheet('');

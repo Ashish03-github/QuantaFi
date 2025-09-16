@@ -35,7 +35,7 @@ jest.mock('../../../source/hooks', () => ({
     Fonts: {
       sz12: {fontSize: 12},
     },
-    Layout:{}
+    Layout:{},
   })),
   useUpdateDebtPaymentStatus: jest.fn(() => ({
     updateDebtPaymentStatus: jest.fn(() => Promise.resolve()),
@@ -60,9 +60,9 @@ jest.mock('../../../source/components/pages/Debt', () => ({
 
 jest.mock('../../../source/components/common', () => ({
   Button: ({onPress, label, testID}:{onPress:any, label:any, testID:any}) => {
-    const React = require('react')
-    const { Button } = require('react-native')
-    return <Button testID={testID} title={label} onPress={onPress}/>
+    const React = require('react');
+    const { Button } = require('react-native');
+    return <Button testID={testID} title={label} onPress={onPress}/>;
   },
   Content: ({children}:{children:any}) => <>{children}</>,
   CustomizableSkeleton: () => <></>,

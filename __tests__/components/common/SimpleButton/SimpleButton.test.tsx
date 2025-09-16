@@ -5,13 +5,13 @@ import { createMockStore } from '../../../__mocks__/mockStore';
 import { Provider } from 'react-redux';
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 describe('SimpleButton Component', () => {
   it('renders with label correctly', () => {
     const {getByText} = wrapper(<SimpleButton label="Submit" />);

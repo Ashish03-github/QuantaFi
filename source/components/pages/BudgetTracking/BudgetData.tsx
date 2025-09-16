@@ -47,7 +47,7 @@ const BudgetData: React.FC<BudgetDataProps> = ({
   showAddBtn = true,
   handleNext,
   handleEdit,
-  handleDelete
+  handleDelete,
 }) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
@@ -58,22 +58,22 @@ const BudgetData: React.FC<BudgetDataProps> = ({
   );
 
   return (
-    <View testID='budget-data-section' style={styles.budgetItemBox}>
+    <View testID="budget-data-section" style={styles.budgetItemBox}>
       <View style={Layout.row}>
         {buttons.map(button => (
           <Button testID={button.label} key={button.label} {...button} />
         ))}
       </View>
-      <Text testID='heading-text' style={[styles.budgetHeaderText]}>{headingText}</Text>
+      <Text testID="heading-text" style={[styles.budgetHeaderText]}>{headingText}</Text>
 
       <View style={styles.budgetItems}>
         <View style={Layout.rowHCenter}>
-          <TouchableOpacity testID='pre-btn' style={{paddingRight: 10}} onPress={handlePrevious}>
+          <TouchableOpacity testID="pre-btn" style={{paddingRight: 10}} onPress={handlePrevious}>
             <Icon name="chevron-left" color={Colors.white} size={25} />
           </TouchableOpacity>
 
           {loading ? (
-            <Loader testID='loader' />
+            <Loader testID="loader" />
           ) : (
             <Animated.View
               testID={'budget-details-section'}
@@ -84,9 +84,9 @@ const BudgetData: React.FC<BudgetDataProps> = ({
                 budgetData?.budget.categories.map((item, ind) => (
                   <View key={item._id || ind} style={styles.budgetItem}>
                     <Text style={styles.budgetItemText}>{item.name}</Text>
-                    <View style={styles.budgetItemLine}></View>
+                    <View style={styles.budgetItemLine} />
                     <TouchableOpacity
-                      testID='edit-budget-btn'
+                      testID="edit-budget-btn"
                       style={[Layout.rowHCenter]}
                       activeOpacity={0.8}
                       onPress={() => showAddBtn && handleEdit(item)}>
@@ -102,18 +102,18 @@ const BudgetData: React.FC<BudgetDataProps> = ({
                         />
                       ) : null}
                     </TouchableOpacity>
-                    
+
                     { showAddBtn ? (
-                        <TouchableOpacity 
-                          testID='delete-budget-btn'
+                        <TouchableOpacity
+                          testID="delete-budget-btn"
                           activeOpacity={btnOpacity}
                           onPress={()=>{
                             handleDelete({
                               budgetId:budgetData.budget._id,
                               categoryId:item._id || '',
-                              text:`Budget of ${formatCurrency(item.budgetedAmount)} in category ${item.name} will be deleted.`
-                            })
-                          }} 
+                              text:`Budget of ${formatCurrency(item.budgetedAmount)} in category ${item.name} will be deleted.`,
+                            });
+                          }}
                         >
                           <Icon
                             name="delete-outline"
@@ -127,14 +127,14 @@ const BudgetData: React.FC<BudgetDataProps> = ({
                   </View>
                 ))
               ) : (
-                <Text testID='empty-budget-section-text' style={styles.nodata}>
+                <Text testID="empty-budget-section-text" style={styles.nodata}>
                   Add some budget to show here...
                 </Text>
               )}
             </Animated.View>
           )}
 
-          <TouchableOpacity testID='next-btn' style={{paddingLeft: 10}} onPress={handleNext}>
+          <TouchableOpacity testID="next-btn" style={{paddingLeft: 10}} onPress={handleNext}>
             <Icon name="chevron-right" color={Colors.white} size={25} />
           </TouchableOpacity>
         </View>
@@ -142,7 +142,7 @@ const BudgetData: React.FC<BudgetDataProps> = ({
         <View style={{marginHorizontal: 35}}>
           {showAddBtn ? (
             <SimpleButton
-              testID='add-more-btn'
+              testID="add-more-btn"
               label="Add More +"
               style={[Layout.selfEnd, {marginVertical: 15}]}
               labelStyle={{
@@ -155,8 +155,8 @@ const BudgetData: React.FC<BudgetDataProps> = ({
           {budgetData?.budget.categories.length ? (
             <View style={[styles.budgetItem, {marginBottom: 0}]}>
               <Text style={styles.budgetItemText}>Total Budget</Text>
-              <View style={styles.budgetItemLine}></View>
-              <Text testID='budget-amount' style={styles.budgetItemText}>${totalBudget}</Text>
+              <View style={styles.budgetItemLine} />
+              <Text testID="budget-amount" style={styles.budgetItemText}>${totalBudget}</Text>
             </View>
           ) : null}
         </View>

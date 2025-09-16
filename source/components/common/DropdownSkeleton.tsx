@@ -7,7 +7,7 @@ interface DropdownSkeletonProps {
   testID?:string
 }
 const DropdownSkeleton:React.FC<DropdownSkeletonProps> = ({
-  testID
+  testID,
 }) => {
   const {Colors, Layout} = useTheme();
 
@@ -21,7 +21,7 @@ const DropdownSkeleton:React.FC<DropdownSkeletonProps> = ({
           style={{
             width: Layout.screenWidth.width / 2,
             height: 40,
-          }}></View>
+          }} />
       </SkeletonPlaceholder>
     </View>
   );

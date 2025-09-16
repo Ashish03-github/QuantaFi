@@ -22,7 +22,7 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
         summaryTableDataFormatted.length > 0 ?
           <View>
             <View style={[Layout.row, Layout.scrollSpaceBetween]}>
-              <Text testID='section-heading' style={styles.heading}>Summary Table</Text>
+              <Text testID="section-heading" style={styles.heading}>Summary Table</Text>
               {/* <SimpleButton
                 label="Generate Report"
                 labelStyle={{color: Colors.primaryColor}}
@@ -30,12 +30,12 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
             </View>
 
             <Table
-              testID='budget-table'
-              noDataText='We couldn’t find a budget for that period'
+              testID="budget-table"
+              noDataText="We couldn’t find a budget for that period"
               loading={getSummaryTableLoading}
               tableHead={['Month', 'Savings']}
               tableBody={summaryTableDataFormatted}
-              containerStyle={styles.tavleContainer}></Table>
+              containerStyle={styles.tavleContainer} />
           </View>
         : null }
     </Fragment>

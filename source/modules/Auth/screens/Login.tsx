@@ -98,9 +98,9 @@ const LoginScreen = () => {
         </View>
 
         <View style={styles.lineContent}>
-          <View style={styles.line}></View>
+          <View style={styles.line} />
           <Text style={styles.lineText}>OR</Text>
-          <View style={styles.line}></View>
+          <View style={styles.line} />
         </View>
 
         <View style={[styles.lineContent, {marginVertical: verticalScale(5)}]}>

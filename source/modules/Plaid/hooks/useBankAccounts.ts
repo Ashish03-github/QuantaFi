@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import { View, Text } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
 import { BankAccount, PlaidError } from '../types';
 import { RootState } from '../../../redux/store';
 import { useSelector } from 'react-redux';
@@ -12,7 +12,7 @@ const useBankAccounts = () => {
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
 
     const fetchAccounts = useCallback(async () => {
-        if (!userDetails?.accessToken) return;
+        if (!userDetails?.accessToken) {return;}
 
         try {
             setLoading(true);
@@ -31,7 +31,7 @@ const useBankAccounts = () => {
     }, [userDetails?.accessToken]);
 
     const disconnectAccount = useCallback(async (accountId: string) => {
-        if (!userDetails?.accessToken) return;
+        if (!userDetails?.accessToken) {return;}
 
         try {
             setLoading(true);
@@ -54,7 +54,7 @@ const useBankAccounts = () => {
         accountId: string,
         settings: { isActive: boolean; name?: string }
     ) => {
-        if (!userDetails?.accessToken) return;
+        if (!userDetails?.accessToken) {return;}
 
         try {
             setLoading(true);

@@ -8,7 +8,7 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
 import {useTheme} from '../../hooks';
 import {ThemeLayout} from '../../theme/theme.type';
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 type ContentLoginProps = PropsWithChildren<{}>;
 
@@ -69,8 +69,8 @@ const stylesFn = (Layout: ThemeLayout) =>
     },
     loginContainer: {
       ...Layout.fill,
-      paddingBottom: Platform.OS ==="ios"? 0 : 16,
-      paddingHorizontal: Platform.OS ==="ios"? 0 : 16,
+      paddingBottom: Platform.OS === 'ios' ? 0 : 16,
+      paddingHorizontal: Platform.OS === 'ios' ? 0 : 16,
     },
     loginContainerInside: {
       ...Layout.fill,

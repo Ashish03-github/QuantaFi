@@ -1,21 +1,21 @@
-import React, { useCallback, useState } from 'react'
-import useApi from '../../../hooks/useApi'
-import { useFocusEffect } from '@react-navigation/native'
-import { useToast } from '../../../hooks'
+import React, { useCallback, useState } from 'react';
+import useApi from '../../../hooks/useApi';
+import { useFocusEffect } from '@react-navigation/native';
+import { useToast } from '../../../hooks';
 import {
-    DebtStatusResponse
-} from '../types'
+    DebtStatusResponse,
+} from '../types';
 
 const useGetDebtStatus = () => {
-    const [debtStatus, setDebtStatus] = useState<DebtStatusResponse>()
+    const [debtStatus, setDebtStatus] = useState<DebtStatusResponse>();
     const { loading: isDebtStatusLoading, makeApiCall } = useApi({
-        url: "/auth/debt/summary",
-        method: "GET"
-    })
-    const { showToast } = useToast()
+        url: '/auth/debt/summary',
+        method: 'GET',
+    });
+    const { showToast } = useToast();
 
     const getDebtStatus = async () => {
-        let { response, error } = await makeApiCall<undefined, DebtStatusResponse>()
+        let { response, error } = await makeApiCall<undefined, DebtStatusResponse>();
         if (response?.success) {
             setDebtStatus(response);
         }
@@ -28,19 +28,19 @@ const useGetDebtStatus = () => {
             // showToast('error', error.message);
             setDebtStatus(undefined);
         }
-    }
+    };
 
     useFocusEffect(
         useCallback(() => {
-            getDebtStatus()
+            getDebtStatus();
         }, [])
-    )
+    );
 
     return {
         debtStatus,
         getDebtStatus,
-        isDebtStatusLoading
-    }
-}
+        isDebtStatusLoading,
+    };
+};
 
-export default useGetDebtStatus
+export default useGetDebtStatus;

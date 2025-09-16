@@ -1,9 +1,9 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import useApi from './useApi'
-import useToast from './useToast'
-import { useFocusEffect } from '@react-navigation/native'
-import { SnoozeResponse } from './index.type'
+import { View, Text } from 'react-native';
+import React from 'react';
+import useApi from './useApi';
+import useToast from './useToast';
+import { useFocusEffect } from '@react-navigation/native';
+import { SnoozeResponse } from './index.type';
 
 
 interface IDeleteGoalRes{
@@ -19,22 +19,22 @@ interface SnoozePayload {
 
 const useSnoozeReminder = () => {
     const { loading:isSnoozing, makeApiCall } = useApi({
-        url:`/auth/snooze`,
-        method:"PUT"
-    })
-    const { showToast } = useToast()
+        url:'/auth/snooze',
+        method:'PUT',
+    });
+    const { showToast } = useToast();
 
     const snoozeReminder = async (formData:SnoozePayload) =>{
-    
+
         // console.log("REMINDER PAYLOAD =>",formData);
-        
+
         const { response, error } = await makeApiCall<{days:number}, SnoozeResponse>({days:formData.days}, `/auth/snooze/${formData.reminderId}`);
 
         // console.log("response",response)
         if (response?.success) {
             showToast('success', response.message);
         }
-        
+
         if (!response?.success && response?.message) {
             // showToast('error', response.message);
         }
@@ -44,9 +44,9 @@ const useSnoozeReminder = () => {
         }
 
         //     return { response, isSnoozing }
-    }
+    };
 
-    return { snoozeReminder, isSnoozing }
-}
+    return { snoozeReminder, isSnoozing };
+};
 
-export default useSnoozeReminder
+export default useSnoozeReminder;

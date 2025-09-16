@@ -29,7 +29,7 @@ const CustomDateRange: React.FC<CustomDateRangeProps> = ({
     date: Date | null,
     type?: 'START_DATE' | 'END_DATE'
   ) => {
-    if (!date) return;
+    if (!date) {return;}
     const formatted = date.toISOString().split('T')[0];
 
     setCalendarDate(prev => {

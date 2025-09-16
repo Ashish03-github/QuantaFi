@@ -1,30 +1,30 @@
-import { View, Text, StyleSheet } from 'react-native'
-import React, { useCallback } from 'react'
-import { useTheme } from '../../../../hooks'
-import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../../theme/theme.type'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../theme/layout'
-import { scale } from '../../../../theme/scale'
+import { View, Text, StyleSheet } from 'react-native';
+import React, { useCallback } from 'react';
+import { useTheme } from '../../../../hooks';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../../theme/theme.type';
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../theme/layout';
+import { scale } from '../../../../theme/scale';
 
 const useProfileStyle = () => {
 
-    const { Colors, Fonts, Layout } = useTheme()
+    const { Colors, Fonts, Layout } = useTheme();
     const styles = React.useMemo(
         ()=> styleFn(Colors, Fonts, Layout),
         [Colors, Fonts, Layout]
-    )
+    );
 
-    return { styles }
-}
+    return { styles };
+};
 
 const styleFn = (
-    Colors:ThemeColors, 
-    Fonts:ThemeFonts, 
+    Colors:ThemeColors,
+    Fonts:ThemeFonts,
     Layout:ThemeLayout
 ) => StyleSheet.create({
 
     // Main Screen
     container:{
-        ...Layout.fill
+        ...Layout.fill,
     },
     userDetailsContainer:{
         height:SCREEN_HEIGHT * 0.35,
@@ -38,13 +38,13 @@ const styleFn = (
         borderWidth:1,
         backgroundColor:Colors.backgroundColor2,
         borderColor:Colors.primaryColor,
-        ...Layout.colCenter
+        ...Layout.colCenter,
     },
     usernameText:{
         ...Fonts.font600,
         ...Fonts.sz16,
         color:Colors.white,
-        marginTop:scale(10)
+        marginTop:scale(10),
     },
     emailText:{
         ...Fonts.font500,
@@ -69,28 +69,28 @@ const styleFn = (
         // height:SCREEN_HEIGHT * 0.7,
         borderTopWidth:scale(1),
         borderTopColor:Colors.grey,
-        paddingTop:scale(10)
+        paddingTop:scale(10),
     },
     notificationPreferenceHeadingText:{
         ...Fonts.font500,
         ...Fonts.defaultFontSize,
-        color:Colors.white
+        color:Colors.white,
     },
     notificationPreferenceBodyText:{
         ...Fonts.font500Italic,
         ...Fonts.sz10,
-        color:Colors.white
+        color:Colors.white,
     },
     notificationContainer:{
         ...Layout.row,
     },
     notificationItemContainer:{
         flex:0.8,
-        ...Layout.justifyContentCenter
+        ...Layout.justifyContentCenter,
     },
     toogleButtonContainer:{
         flex:0.2,
-        ...Layout.alignItemsCenter
+        ...Layout.alignItemsCenter,
     },
     toggleButtonOuterContainer:{
         width: 33,
@@ -104,7 +104,7 @@ const styleFn = (
     },
     editDetailsInputFieldContainer:{
         marginTop:scale(14),
-        backgroundColor:Colors.backgroundColor2
+        backgroundColor:Colors.backgroundColor2,
     },
     dropdownItemContainerStyle: {
         width: Layout.screenWidth.width - 60,
@@ -148,7 +148,7 @@ const styleFn = (
         width: SCREEN_WIDTH - scale(60),
         marginTop:scale(20),
         ...Layout.row,
-        ...Layout.justifyContentBetween
+        ...Layout.justifyContentBetween,
     },
     saveProfileDetailsButton:{
         width:scale(127),
@@ -165,10 +165,10 @@ const styleFn = (
         ...Fonts.sz13,
         ...Fonts.font600,
         color:Colors.lightRed,
-        ...Fonts.textCenter
+        ...Fonts.textCenter,
     },
     cancelButton:{
-        ...Layout.alignItemSelfCenter
+        ...Layout.alignItemSelfCenter,
     },
     deleteButton:{
         width: scale(177),
@@ -176,7 +176,7 @@ const styleFn = (
         paddingVertical: scale(10),
         paddingHorizontal: scale(10),
         backgroundColor: Colors.lightRed,
-    }
-})
+    },
+});
 
-export default useProfileStyle
+export default useProfileStyle;

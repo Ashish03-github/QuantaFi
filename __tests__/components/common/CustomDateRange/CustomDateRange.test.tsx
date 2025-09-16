@@ -4,7 +4,7 @@ import CustomDateRange from '../../../../source/components/common/CustomDateRang
 import { Provider } from 'react-redux';
 import { createMockStore } from '../../../__mocks__/mockStore';
 
-let hookDir = require("../../../../source/hooks")
+let hookDir = require('../../../../source/hooks');
 jest.mock( hookDir, () => ({
   useTheme: () => ({
     Colors: { white: '#ffffff' },

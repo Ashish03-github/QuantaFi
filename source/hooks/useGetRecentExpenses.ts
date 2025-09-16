@@ -12,7 +12,7 @@ const useGetRecentExpenses = () => {
   );
 
   const {loading: isRecentExpenseLoading, makeApiCall} = useApi({
-    url: `/auth/expense/recent`,
+    url: '/auth/expense/recent',
     method: 'GET',
   });
 

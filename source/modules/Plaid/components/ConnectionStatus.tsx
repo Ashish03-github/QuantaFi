@@ -16,7 +16,7 @@ const ConnectionStatus: React.FC<{
   );
 
   const formatLastSync = (dateString?: string) => {
-    if (!dateString) return 'Never synced';
+    if (!dateString) {return 'Never synced';}
 
     const date = new Date(dateString);
     const now = new Date();
@@ -24,9 +24,9 @@ const ConnectionStatus: React.FC<{
       (now.getTime() - date.getTime()) / (1000 * 60),
     );
 
-    if (diffInMinutes < 1) return 'Just now';
-    if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
-    if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)}h ago`;
+    if (diffInMinutes < 1) {return 'Just now';}
+    if (diffInMinutes < 60) {return `${diffInMinutes}m ago`;}
+    if (diffInMinutes < 1440) {return `${Math.floor(diffInMinutes / 60)}h ago`;}
     return `${Math.floor(diffInMinutes / 1440)}d ago`;
   };
 

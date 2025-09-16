@@ -9,21 +9,21 @@ interface IGoalBottomSheet {
     onPress: () => void;
     onDeletePress?: () => void
     onClose?: () => void
-    type:"Add" | "Edit" | "Delete" | "Edit Goal Details";
+    type:'Add' | 'Edit' | 'Delete' | 'Edit Goal Details';
     state:IActiveGoals,
     dropDownCategories: BillCategories[];
     isLoading?: boolean
     setState:React.Dispatch<React.SetStateAction<IActiveGoals>>
 }
 
-const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({ 
+const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
     dropDownCategories,
     onPress,
     onClose,
-    type = "Add",
+    type = 'Add',
     setState,
     state,
-    isLoading
+    isLoading,
 }) => {
     // Component logic simplified by using separated components
     switch (type) {
@@ -67,7 +67,7 @@ const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
                 />
             );
     }
-        
+
 };
 
 export default React.memo(GoalBottomSheet);

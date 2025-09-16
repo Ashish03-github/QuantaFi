@@ -1,2 +1,2 @@
 // all controllers should be exported from here
-export { default as useNotificationController } from './useNotificationController'
+export { default as useNotificationController } from './useNotificationController';

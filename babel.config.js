@@ -4,7 +4,7 @@ module.exports = {
     ['module:react-native-dotenv', {
       moduleName: '@env',
       path: '.env',
-    }
+    },
   ],
-  ['react-native-reanimated/plugin']
-],};
+  ['react-native-reanimated/plugin'],
+]};

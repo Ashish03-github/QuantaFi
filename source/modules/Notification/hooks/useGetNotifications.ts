@@ -9,7 +9,7 @@ const useGetNotifications = () => {
     const [notifications, setNotifications] = React.useState<NotificationGroup[]>([]);
 
     const {loading: isNotificationsLoading, makeApiCall} = useApi({
-        url: `/auth/notifications`,
+        url: '/auth/notifications',
         method: 'GET',
     });
 
@@ -19,9 +19,9 @@ const useGetNotifications = () => {
         const {response, error} = await makeApiCall<undefined, NotificationsResponse>();
 
         //console.log("Notification list =>",response);
-        
-        if (response?.success) { 
-            setNotifications (response.data) 
+
+        if (response?.success) {
+            setNotifications(response.data);
         }
 
         if (!response?.success && response?.message) {
@@ -39,11 +39,11 @@ const useGetNotifications = () => {
         }, []),
     );
 
-    return {  
-        notifications, 
+    return {
+        notifications,
         getNotifications,
         isNotificationsLoading,
     };
 };
 
-export default useGetNotifications
+export default useGetNotifications;

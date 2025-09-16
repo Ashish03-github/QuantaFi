@@ -15,11 +15,11 @@ export async function registerFCMToken() {
 
     // Get the token
     const token = await messaging().getToken();
-      
+
     await messaging()
-      .subscribeToTopic("QuantaFIGrp")
+      .subscribeToTopic('QuantaFIGrp')
       .then(() => {
-        console.log(`Subscribed to topic: QuantaFIGrp`);
+        console.log('Subscribed to topic: QuantaFIGrp');
       })
       .catch(error => {
         console.error('Error subscribing to topic:', error);

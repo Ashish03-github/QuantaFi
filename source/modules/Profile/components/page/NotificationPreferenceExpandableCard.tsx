@@ -26,7 +26,7 @@ const NotificationPreferenceExpandableCard: React.FC<
   }, [loggedInUser]);
 
   const toggleNotificationType = async (type: 'email' | 'push') => {
-    if (!Array.isArray(notificationPref)) return;
+    if (!Array.isArray(notificationPref)) {return;}
 
     let updatedPref: string[] = [];
 

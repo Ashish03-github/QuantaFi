@@ -14,8 +14,8 @@ const initialState = {
     lastName: '',
     phoneNumber: '',
     password: '',
-    notificationMethods: []
-}
+    notificationMethods: [],
+};
 
 const useGetReportingSumaryTableData = (startDate:string, endDate:string) => {
     const [sumaryData, setSumaryData] = React.useState<MonthlySummary[]>();
@@ -48,10 +48,10 @@ const useGetReportingSumaryTableData = (startDate:string, endDate:string) => {
         }, [startDate,endDate]),
     );
 
-    return {  
-        sumaryData, 
+    return {
+        sumaryData,
         isSumaryLoading,
-        getSumaryTableData, 
+        getSumaryTableData,
     };
 };
 

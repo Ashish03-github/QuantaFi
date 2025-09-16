@@ -29,15 +29,15 @@ jest.mock('../../../../source/components/common', () => ({
 }));
 
 const mockGoal: IGoalById = {
-    _id:"1",
-    __v:"123",
+    _id:'1',
+    __v:'123',
     name:'Testing Goal',
     userId:'12345',
-    category:"Food",
-    status:"completed",
-    targetMonth:"June",
-    targetYear:"2026",
-    paymentFrequency:"Monthly",
+    category:'Food',
+    status:'completed',
+    targetMonth:'June',
+    targetYear:'2026',
+    paymentFrequency:'Monthly',
   percentage: '50%',
   targetAmount: '10000',
   currentAmount: '5000',

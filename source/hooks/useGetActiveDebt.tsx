@@ -34,9 +34,9 @@ const useGetActiveDebt = () => {
     );
 
   return {
-        activeDebt, 
-        getActiveDebts, 
-        isActiveDebtLoading
+        activeDebt,
+        getActiveDebts,
+        isActiveDebtLoading,
     };
 };
 

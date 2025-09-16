@@ -1,31 +1,31 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useState } from 'react'
-import useApi from './useApi'
-import { useFocusEffect } from '@react-navigation/native'
-import useToast from './useToast'
-import { 
+import { View, Text } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import useApi from './useApi';
+import { useFocusEffect } from '@react-navigation/native';
+import useToast from './useToast';
+import {
     DebtSummary,
     DebtMethodInfo,
     DebtSummaryResponse,
     DebtComparisonResponse,
     DebtStatus,
-    DebtStatusResponse, 
-} from './index.type'
+    DebtStatusResponse,
+} from './index.type';
 
 const useGetDebtStatus = () => {
-    const [ debtStatus, setDebtStatus] = useState<DebtStatusResponse>()
+    const [ debtStatus, setDebtStatus] = useState<DebtStatusResponse>();
     const { loading:isDebtStatusLoading, makeApiCall } = useApi({
-        url:"/auth/debt/summary",
-        method:"GET"
-    })
-    const { showToast } = useToast()
+        url:'/auth/debt/summary',
+        method:'GET',
+    });
+    const { showToast } = useToast();
 
     const getDebtStatus = async () =>{
-        let { response, error } = await makeApiCall<undefined,DebtStatusResponse>()
+        let { response, error } = await makeApiCall<undefined,DebtStatusResponse>();
         if (response?.success) {
             setDebtStatus(response);
           }
-      
+
         if (!response?.success && response?.message) {
             // showToast('error', response.message);
             setDebtStatus(undefined);
@@ -34,19 +34,19 @@ const useGetDebtStatus = () => {
             // showToast('error', error.message);
             setDebtStatus(undefined);
         }
-    }
+    };
 
     useFocusEffect(
         useCallback(()=>{
-            getDebtStatus()
+            getDebtStatus();
         },[])
-    )
+    );
 
     return {
         debtStatus,
         getDebtStatus,
-        isDebtStatusLoading
-    }
-}
+        isDebtStatusLoading,
+    };
+};
 
-export default useGetDebtStatus
+export default useGetDebtStatus;

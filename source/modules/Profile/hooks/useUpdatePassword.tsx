@@ -13,7 +13,7 @@ interface IPayload {
 const useUpdatePassword = () => {
   let isPasswordChanged = false;
   const {loading: updatePasswordLoading, makeApiCall} = useApi({
-    url: `/auth/change-password`,
+    url: '/auth/change-password',
     method: 'PUT',
   });
   const {showToast} = useToast();

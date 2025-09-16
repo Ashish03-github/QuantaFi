@@ -1,5 +1,5 @@
 import {Address} from '../redux/reducers/user/index.types';
-import moment from "moment"
+import moment from 'moment';
 
 export const formatAddress = (address: Address) => {
   const addressWoZip = [
@@ -69,11 +69,11 @@ export const formatNumber = (num: number) => {
   // const formatter = Intl.NumberFormat('en', {notation: 'compact'});
   // return formatter.format(num);
 
-  if (num < 1e3) return num;
-  if (num >= 1e3 && num < 1e6) return +(num / 1e3).toFixed(2) + 'K';
-  if (num >= 1e6 && num < 1e9) return +(num / 1e6).toFixed(2) + 'M';
-  if (num >= 1e9 && num < 1e12) return +(num / 1e9).toFixed(2) + 'B';
-  if (num >= 1e12) return +(num / 1e12).toFixed(2) + 'T';
+  if (num < 1e3) {return num;}
+  if (num >= 1e3 && num < 1e6) {return +(num / 1e3).toFixed(2) + 'K';}
+  if (num >= 1e6 && num < 1e9) {return +(num / 1e6).toFixed(2) + 'M';}
+  if (num >= 1e9 && num < 1e12) {return +(num / 1e9).toFixed(2) + 'B';}
+  if (num >= 1e12) {return +(num / 1e12).toFixed(2) + 'T';}
 };
 export function removeDups(names: string[]) {
   let unique_array = [];
@@ -122,7 +122,7 @@ export const formatCurrency = (
     ? parseFloat(value.replace(/[^0-9.]/g, ''))
     : Number(value);
 
-  if (isNaN(numeric)) return withSymbol ? '$0' : '0';
+  if (isNaN(numeric)) {return withSymbol ? '$0' : '0';}
 
   // Format to max 2 decimal digits (rounded)
   const result = numeric.toLocaleString('en-US', {

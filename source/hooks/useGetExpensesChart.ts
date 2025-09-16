@@ -43,7 +43,7 @@ const useGetExpensesChart = ({
 
   useFocusEffect(
     useCallback(() => {
-      if (startDate && endDate) getChartData();
+      if (startDate && endDate) {getChartData();}
     }, [startDate, endDate]),
   );
 

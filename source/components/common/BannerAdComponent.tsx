@@ -97,7 +97,7 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
     setIsLoading(false);
     setHasError(false);
     setIsLoaded(true);
-    if (debug) console.log('BannerAd: Ad loaded successfully');
+    if (debug) {console.log('BannerAd: Ad loaded successfully');}
     onAdLoaded?.();
   }, [onAdLoaded, debug]);
 
@@ -106,7 +106,7 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
       setIsLoading(false);
       setHasError(true);
       setIsLoaded(false);
-      if (debug) console.error('BannerAd: Failed to load:', error);
+      if (debug) {console.error('BannerAd: Failed to load:', error);}
       onAdFailedToLoad?.(error);
     },
     [onAdFailedToLoad, debug],

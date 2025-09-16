@@ -1,5 +1,5 @@
-import React from "react";
-import { useGetBudgetSummary } from "../hooks";
+import React from 'react';
+import { useGetBudgetSummary } from '../hooks';
 
 const useBudgetSectionController = () => {
     const currentMonth = new Date().toLocaleString('default', { month: 'long' });
@@ -22,7 +22,7 @@ const useBudgetSectionController = () => {
         budgetSummary,
         getBudgetSummary,
         isBudgetSummaryLoading,
-    }
-}
+    };
+};
 
-export default useBudgetSectionController
+export default useBudgetSectionController;

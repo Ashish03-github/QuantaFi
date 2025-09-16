@@ -22,7 +22,7 @@ const BudgetChartSkeleton: React.FC<BudgetChartSkeletonProps> = props => {
           style={{
             height: SCREEN_HEIGHT / 4,
             width: SCREEN_WIDTH - 40,
-          }}></View>
+          }} />
       </SkeletonPlaceholder>
     </View>
   );

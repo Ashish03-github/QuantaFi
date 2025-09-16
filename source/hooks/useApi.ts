@@ -36,7 +36,7 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
   const dispatch = useDispatch();
   const { userDetails } = useSelector(loginSliceValue);
   const loggedInUser = useSelector(loggedInUserSliceValue);
-  const { showToast } = useToast()
+  const { showToast } = useToast();
   const [loading, setLoading] = useState(false);
   const [reachable, setReachable] = useState(true);
 
@@ -102,8 +102,8 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           method: config.method,
           status: error.response?.status,
           reason: error,
-          userId: loggedInUser.user?.userProfile._id || "",
-          email: loggedInUser.user?.userProfile.email || "",
+          userId: loggedInUser.user?.userProfile._id || '',
+          email: loggedInUser.user?.userProfile.email || '',
         });
 
         if (error.response?.status === 401 && !isTokenExpired) {
@@ -111,10 +111,10 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           isTokenExpired = true;
 
           // Show toast only once
-          showToast('error', 'Your session has expired. Please log in again.')
+          showToast('error', 'Your session has expired. Please log in again.');
 
           // Perform logout operations
-          await signOut()
+          await signOut();
           dispatch(logoutUser());
           dispatch(resetLoggedInData());
 

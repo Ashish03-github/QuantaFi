@@ -28,13 +28,13 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 
 describe('Welcome Component', () => {
@@ -66,11 +66,11 @@ describe('Welcome Component', () => {
 
     it('renders welcome text and user full name', () => {
         const { getByText, getByTestId } = render(<Welcome />);
-        const welcomeSection = getByTestId('welcome-section')
-        expect(welcomeSection).toBeTruthy()
+        const welcomeSection = getByTestId('welcome-section');
+        expect(welcomeSection).toBeTruthy();
 
-        const userName = getByTestId('user-name')
-        expect(userName).toBeTruthy()
+        const userName = getByTestId('user-name');
+        expect(userName).toBeTruthy();
         expect(getByText('Test User')).toBeTruthy();
     });
 

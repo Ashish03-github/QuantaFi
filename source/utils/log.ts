@@ -9,11 +9,11 @@ const logStep = async (msg: string, params?: {[key: string]: any}) => {
     .replace(/\s+/g, '_')
     .replace(/[^a-zA-Z0-9_]/g, '');
   console.log(msg, params);
-  
+
   try {
     // Log to Crashlytics
     crashlytics().log(msg);
-    
+
     // Log to Analytics as custom event
     await analytics().logEvent(msgFormatted.substring(0, 40), {
       dt: convertDateTimeToDate(new Date()),

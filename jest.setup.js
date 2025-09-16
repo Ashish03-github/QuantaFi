@@ -126,9 +126,9 @@ jest.mock('@react-native-firebase/auth', () => ({
 jest.mock('@react-native-google-signin/google-signin', () => ({
   GoogleSignin: {
     configure:jest.fn().mockResolvedValue({
-      webClientId: "123456",
-      iosClientId: "123456",
-      forceCodeForRefreshToken: true
+      webClientId: '123456',
+      iosClientId: '123456',
+      forceCodeForRefreshToken: true,
     }),
     hasPlayServices: jest.fn().mockResolvedValue(true),
     signIn: jest.fn().mockResolvedValue({

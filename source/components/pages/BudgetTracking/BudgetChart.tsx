@@ -213,7 +213,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
                   style={[
                     styles.legendBox,
                     {backgroundColor: Colors.green},
-                  ]}></View>
+                  ]} />
                 <Text style={styles.legendText}>Budget</Text>
               </View>
               <View style={styles.legend}>
@@ -221,7 +221,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
                   style={[
                     styles.legendBox,
                     {backgroundColor: Colors.primaryColor},
-                  ]}></View>
+                  ]} />
                 <Text style={styles.legendText}>Expense</Text>
               </View>
             </View>

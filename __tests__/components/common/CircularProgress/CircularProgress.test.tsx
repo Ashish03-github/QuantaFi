@@ -21,7 +21,7 @@ jest.mock('react-native-svg', () => {
   };
 });
 
-let hookDir = require("../../../../source/hooks")
+let hookDir = require('../../../../source/hooks');
 jest.mock( hookDir, () => ({
   useTheme: () => ({
     Colors: { white: '#ffffff' },
@@ -63,7 +63,7 @@ describe('CircularProgress', () => {
     );
     expect(getByText('25%')).toBeTruthy();
 
-    const store = createMockStore()
+    const store = createMockStore();
     rerender(
       <Provider store={store}>
         <CircularProgress size={100} strokeWidth={10} progress={0.5} />

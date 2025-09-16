@@ -19,7 +19,7 @@ jest.mock('../../../../source/components/common', () => {
   const React = require('react');
   const { Text } = require('react-native');
   return {
-    CustomizableSkeleton: ({ style }: any) => <Text>Skeleton</Text>
+    CustomizableSkeleton: ({ style }: any) => <Text>Skeleton</Text>,
   };
 });
 

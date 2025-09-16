@@ -7,8 +7,8 @@ export { default as WelcomeScreen } from './WelcomeScreen';
 export { default as SetupBudgetScreen } from './SetupBudget';
 export { ForgotPasswordScreen } from '../modules/Auth/Index';
 export { default as BudgetTrackingScreen } from './BudgetTracking';
-export { default as SavingScreen } from './Savings'
-export { default as DebtManagement } from './DebtManagement'
+export { SavingsScreen as SavingScreen } from '../modules/Savings/Index';
+export { default as DebtManagement } from './DebtManagement';
 // export { MyProfileScreen as MyProfile } from '../modules/Profile/Index'
-export { default as Reporting } from './Reporting'
+export { default as Reporting } from './Reporting';
 // export { NotificationScreen } from '../modules/Notification'

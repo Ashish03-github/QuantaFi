@@ -173,7 +173,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
                   style={[
                     styles.legendBox,
                     {backgroundColor: Colors.green},
-                  ]}></View>
+                  ]} />
                 <Text style={styles.legendText}>Snowball</Text>
               </View>
               <View testID="legend-avalanche" style={styles.legend}>
@@ -181,7 +181,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
                   style={[
                     styles.legendBox,
                     {backgroundColor: Colors.primaryColor},
-                  ]}></View>
+                  ]} />
                 <Text style={styles.legendText}>Avalanche</Text>
               </View>
             </View>

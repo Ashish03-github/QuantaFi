@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View, Text } from 'react-native';
+import React from 'react';
 import useAccountBalances from './useAccountBalances';
 
 const useTotalBalance = () => {
@@ -21,4 +21,4 @@ const useTotalBalance = () => {
     };
 };
 
-export default useTotalBalance
+export default useTotalBalance;

@@ -1,23 +1,26 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import {BannerAdComponent, Content, CustomizableSkeleton} from '../../common';
 import useSavingStyle from './useSavingStyle';
-import {scale, verticalScale} from '../../../theme/scale';
-import {btnOpacity} from '../../../theme/variables';
-import GoalBottomSheet from '../../common/GoalBottomSheet';
 import useGoalsStore, {
   initialGoalState,
 } from '../../../zustang/store/goalStore';
-import {BillCategories} from '../Bills/AddBills';
 import {RouteProp, useRoute} from '@react-navigation/native';
-import {IActiveGoals} from '../../../hooks/index.type';
-import {formatCurrency} from '../../../utils/formattedText';
-import GoalsDetailsChart from './GoalsDetailsChart';
-import Icon from 'react-native-vector-icons/AntDesign';
-import useGetGoalById from '../../../hooks/useGetGoalById';
-import useGoalProgress from '../../../hooks/useGoalProgress';
+import {useGetGoalById, useGoalProgress} from '../hooks';
+import {IActiveGoals} from '../types';
+import {BillCategories} from '../../../components/pages/Bills/AddBills';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import {scale, verticalScale} from '../../../theme/scale';
+import GoalBottomSheet from '../../../components/common/GoalBottomSheet';
+import {
+  BannerAdComponent,
+  Content,
+  CustomizableSkeleton,
+} from '../../../components/common';
+import {btnOpacity} from '../../../theme/variables';
+import Icon from 'react-native-vector-icons/AntDesign';
+import {formatCurrency} from '../../../utils/formattedText';
 import adUnits from '../../../utils/bannerAdsId';
+import GoalsDetailsChart from './GoalsDetailsChart';
 
 const GoalDetails = () => {
   const {styles} = useSavingStyle();
@@ -138,12 +141,12 @@ const GoalDetails = () => {
 
   return (
     <Content
+      headerText="Goal Details"
       bottomSheetTitle={bottomSheetDetails.text}
       bottomSheetHeight={bottomSheetDetails.contentHeight}
       bottomSheetContent={bottomSheetDetails.content}
       showBottomSheet={currentBottomSheet !== ''}
-      onCloseBottomSheet={bottomSheetDetails.handleClose}
-      headerText="Goal Details">
+      onCloseBottomSheet={bottomSheetDetails.handleClose}>
       <View style={styles.container}>
         {!isGoalLoading ? (
           <>
@@ -178,11 +181,11 @@ const GoalDetails = () => {
           renderGoalsDetailsSkeleton()
         )}
 
-        <BannerAdComponent adUnitId={adUnits.goalsDetailsBanner} />
-
         {/* Chart */}
         <GoalsDetailsChart loading={isGoalLoading} goal={goal} />
       </View>
+
+      <BannerAdComponent adUnitId={adUnits.goalsDetailsBanner} />
     </Content>
   );
 };

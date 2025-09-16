@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import { View, Text } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
 import { PlaidError, Transaction } from '../types';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/store';
@@ -18,7 +18,7 @@ const useTransactions = (accountId?: string) => {
         endDate?: string,
         resetPage: boolean = false
     ) => {
-        if (!userDetails?.accessToken || !accountId) return;
+        if (!userDetails?.accessToken || !accountId) {return;}
 
         try {
             setLoading(true);

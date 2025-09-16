@@ -40,7 +40,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
   handlePrevious,
   handleNext,
   handleEdit,
-  handleDelete
+  handleDelete,
 }) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
@@ -75,7 +75,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                 expensesData?.expenses.map((item, ind) => (
                   <View testID={`expense-item-${item._id}`} key={item._id} style={styles.budgetItem}>
                     <Text testID={`expense-category-${item._id}`} style={styles.budgetItemText}>{item.category}</Text>
-                    <View style={styles.budgetItemLine}></View>
+                    <View style={styles.budgetItemLine} />
                     <TouchableOpacity
                       testID={`edit-button-${item._id}`}
                       style={[Layout.rowHCenter]}
@@ -92,7 +92,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                       ) : null}
                     </TouchableOpacity>
                     {showAddBtn ? (
-                    <TouchableOpacity 
+                    <TouchableOpacity
                     testID={`delete-button-${item._id}`}
                     activeOpacity={btnOpacity}
                       onPress={
@@ -101,7 +101,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                             item._id,
                             `Expense of ${formatCurrency(item.amount)} in category ${item.category} will be deleted.`
                           )
-                      } 
+                      }
                     >
                         <Icon
                           name="delete-outline"
@@ -110,7 +110,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                           style={{marginLeft: 5}}
                         />
                     </TouchableOpacity>
-                    ):null}
+                    ) : null}
                   </View>
                 ))
               ) : (
@@ -142,7 +142,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
           {expensesData?.expenses.length ? (
             <View testID="total-expense-row" style={[styles.budgetItem, {marginBottom: 0}]}>
               <Text style={styles.budgetItemText}>Total Expenses</Text>
-              <View style={styles.budgetItemLine}></View>
+              <View style={styles.budgetItemLine} />
               <Text style={styles.budgetItemText}>${totalBudget}</Text>
             </View>
           ) : null}

@@ -1,18 +1,18 @@
-import { View, Text, StyleSheet } from 'react-native'
-import React from 'react'
-import { useTheme } from '../../../hooks'
-import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
-import { scale, verticalScale } from '../../../theme/scale'
-import layout, { SCREEN_HEIGHT } from '../../../theme/layout'
+import { View, Text, StyleSheet } from 'react-native';
+import React from 'react';
+import { useTheme } from '../../../hooks';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type';
+import { scale, verticalScale } from '../../../theme/scale';
+import layout, { SCREEN_HEIGHT } from '../../../theme/layout';
 
 const useNotificationStyle = () => {
 
-    let { Colors, Fonts, Layout } = useTheme()
+    let { Colors, Fonts, Layout } = useTheme();
     let styles = React.useMemo(()=>(
       styleFn(Colors, Fonts, Layout)
-    ),[Colors,Fonts,Layout])
-    return { styles }
-}
+    ),[Colors,Fonts,Layout]);
+    return { styles };
+};
 
 const styleFn = (
   Colors:ThemeColors,
@@ -20,7 +20,7 @@ const styleFn = (
   Layout:ThemeLayout
 ) =>StyleSheet.create({
   container:{
-    
+
   },
   cardDateText:{
     ...Fonts.sz13,
@@ -32,18 +32,18 @@ const styleFn = (
     height:scale(75),
     marginTop:scale(10),
     borderRadius:scale(20),
-    backgroundColor:Colors.backgroundColor2
+    backgroundColor:Colors.backgroundColor2,
   },
   bigCardContainer:{
     //...Layout.row,
     height:scale(140),
     marginTop:scale(10),
     borderRadius:scale(20),
-    backgroundColor:Colors.backgroundColor2
+    backgroundColor:Colors.backgroundColor2,
   },
   notificationContainer:{
     ...Layout.row,
-    ...Layout.alignItemsCenter
+    ...Layout.alignItemsCenter,
   },
   notificationButtonContainer:{
     flex:0.35,
@@ -56,7 +56,7 @@ const styleFn = (
     backgroundColor:Colors.primaryColor,
     paddingVertical:6,
     paddingHorizontal:16,
-    marginLeft:10
+    marginLeft:10,
   },
   closeNotificationButton:{
     backgroundColor:Colors.lightRed,
@@ -66,7 +66,7 @@ const styleFn = (
   cardIconContainer:{
     flex:0.2,
     ...Layout.justifyContentCenter,
-    ...Layout.alignItemsCenter
+    ...Layout.alignItemsCenter,
   },
   cardIcon:{
     width:scale(51),
@@ -74,22 +74,22 @@ const styleFn = (
     borderRadius:scale(51),
     ...Layout.justifyContentCenter,
     ...Layout.alignItemsCenter,
-    backgroundColor:Colors.backgroundColor
+    backgroundColor:Colors.backgroundColor,
   },
   cardIconText:{
     ...Fonts.sz24,
     ...Fonts.font700,
-    color:Colors.white
+    color:Colors.white,
   },
   notificationTextContainer:{
     flex:0.8,
     paddingRight:scale(5),
-    ...Layout.justifyContentCenter
+    ...Layout.justifyContentCenter,
   },
   notificationText:{
     ...Fonts.sz13,
     ...Fonts.font600,
-    color:Colors.white
+    color:Colors.white,
   },
   noNotificationContainer:{
     height: SCREEN_HEIGHT - verticalScale(194),
@@ -100,8 +100,8 @@ const styleFn = (
   noNotificationText:{
     ...Fonts.sz12,
     ...Fonts.font500,
-    color:Colors.white
-  }
-})
+    color:Colors.white,
+  },
+});
 
-export default useNotificationStyle
+export default useNotificationStyle;

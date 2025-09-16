@@ -6,14 +6,14 @@ import {useFocusEffect} from '@react-navigation/native';
 
 const useGetExpensesCategories = ({
   month,
-  year
+  year,
 }:{month?:number, year?:number}) => {
   // console.log("MONTH AND YEAR =>", month, year)
   const [expenseCategories, setExpenseCategories] = React.useState<string[]>(
     [],
   );
   const {loading: getExpenseCategoriesLoading, makeApiCall} = useApi({
-    url:  (month && year) ? `/auth/expense/getCategory?month=${month}&year=${year}` : `/auth/expense/getCategory`,
+    url:  (month && year) ? `/auth/expense/getCategory?month=${month}&year=${year}` : '/auth/expense/getCategory',
     method: 'GET',
   });
   const {showToast} = useToast();
@@ -25,7 +25,7 @@ const useGetExpensesCategories = ({
     >();
 
     // console.log("Expense categories response =>",response);
-    
+
 
     if (response?.success) {
       setExpenseCategories(response.categories);

@@ -1,6 +1,6 @@
-import useApi from './useApi';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
 
 interface IGoalProgress {
   amount: number;

@@ -116,8 +116,8 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       if (fullName) {
         const {givenName, familyName} = fullName;
 
-        if (givenName) firstName = givenName;
-        if (familyName) lastName = familyName;
+        if (givenName) {firstName = givenName;}
+        if (familyName) {lastName = familyName;}
 
         await AsyncStorage.setItem('appleFirstName', firstName);
         await AsyncStorage.setItem('appleLastName', lastName);
@@ -229,9 +229,9 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       </View>
 
       <View style={styles.lineContent}>
-        <View style={styles.line}></View>
+        <View style={styles.line} />
         <Text style={styles.lineText}>OR</Text>
-        <View style={styles.line}></View>
+        <View style={styles.line} />
       </View>
 
       <View style={[styles.lineContent, {marginVertical: 5}]}>

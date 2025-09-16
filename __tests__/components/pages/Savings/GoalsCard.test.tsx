@@ -76,7 +76,7 @@ const goal: IActiveGoals['values'] = {
 };
 
 describe('GoalsCard', () => {
-    
+
     it('renders goal name and progress correctly', () => {
         const { getByTestId } = render(
         <GoalsCard

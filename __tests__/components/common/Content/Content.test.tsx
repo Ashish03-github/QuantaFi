@@ -46,7 +46,7 @@ jest.mock('react-native-reanimated', () =>
   require('react-native-reanimated/mock'),
 );
 
-let bottomSheetDir = require('../../../../source/components/common/BottomSheet')
+let bottomSheetDir = require('../../../../source/components/common/BottomSheet');
 jest.mock(bottomSheetDir, () => ({
   __esModule: true,
   default: () => <></>,
@@ -107,7 +107,7 @@ describe('Content component', () => {
   it('shows custom bottom sheet if showBottomSheet and title are provided', () => {
     const { getByTestId } = wrapper(
       <Content
-        testID='content'
+        testID="content"
         showBottomSheet
         bottomSheetTitle="Custom Sheet"
         bottomSheetContent={<Text>Custom Content</Text>}

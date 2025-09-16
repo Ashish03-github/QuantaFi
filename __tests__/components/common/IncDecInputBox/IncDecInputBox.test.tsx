@@ -6,13 +6,13 @@ import { createMockStore } from '../../../__mocks__/mockStore';
 import { Provider } from 'react-redux';
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 describe('IncDecInputBox', () => {
   const mockOnIncrement = jest.fn();

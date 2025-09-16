@@ -12,7 +12,7 @@ interface IPayload {
 const useUpdateNotificationPreference = () => {
 
   const {loading: updatePreferenceLoading, makeApiCall} = useApi({
-    url: `/auth/update-reminder-settings`,
+    url: '/auth/update-reminder-settings',
     method: 'PUT',
   });
   const {showToast} = useToast();
@@ -40,4 +40,4 @@ const useUpdateNotificationPreference = () => {
 };
 
 
-export default useUpdateNotificationPreference
+export default useUpdateNotificationPreference;

@@ -1,8 +1,8 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import useApi from './useApi'
-import useToast from './useToast'
-import analyticsService from '../utils/analytics'
+import { View, Text } from 'react-native';
+import React from 'react';
+import useApi from './useApi';
+import useToast from './useToast';
+import analyticsService from '../utils/analytics';
 
 
 interface IDeleteGoalRes{
@@ -13,10 +13,10 @@ interface IDeleteGoalRes{
 const useDeleteExpenses = (expenseId:string) => {
   const { loading:isDeletingInProgress, makeApiCall } = useApi({
     url:`/auth/expense/${expenseId}`,
-    method:"DELETE"
-  })
-    const { showToast } = useToast()
-    
+    method:'DELETE',
+  });
+    const { showToast } = useToast();
+
     // Store expense details for analytics when deleting
     const [expenseDetails, setExpenseDetails] = React.useState<{
       category: string;
@@ -29,7 +29,7 @@ const useDeleteExpenses = (expenseId:string) => {
 
       if (response?.success) {
         showToast('success', response.message);
-        
+
         // Log analytics for expense deletion
         if (expenseDetails) {
           analyticsService.logExpenseDeleted(
@@ -40,7 +40,7 @@ const useDeleteExpenses = (expenseId:string) => {
           );
         }
       }
-    
+
       if (!response?.success && response?.message) {
         showToast('error', response.message);
       }
@@ -49,8 +49,8 @@ const useDeleteExpenses = (expenseId:string) => {
         showToast('error', error.message);
       }
 
-        return { response, isDeletingInProgress }
-    }
+        return { response, isDeletingInProgress };
+    };
 
     // Method to set expense details for analytics when deleting
     const setExpenseDetailsForAnalytics = React.useCallback(
@@ -64,7 +64,7 @@ const useDeleteExpenses = (expenseId:string) => {
       [],
     );
 
-    return { deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics }
-}
+    return { deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics };
+};
 
-export default useDeleteExpenses
+export default useDeleteExpenses;

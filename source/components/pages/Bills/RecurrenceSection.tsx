@@ -1,5 +1,5 @@
-import { View, Text, StyleSheet } from 'react-native'
-import React from 'react'
+import { View, Text, StyleSheet } from 'react-native';
+import React from 'react';
 import Button, { ButtonProps } from '../../common/Button';
 import { useTheme } from '../../../hooks';
 import { scale } from '../../../theme/scale';
@@ -7,14 +7,14 @@ import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
 import config from './config';
 
 interface RecurrenceSectionProps {
-    billDuration: "Monthly" | "Quaterly" | "Yearly" | "One-Time" | '' |  string;
-    setBillDuration: (value: "Monthly" | "Quarterly" | "Yearly" | "One-Time" |'' |string) => void;
+    billDuration: 'Monthly' | 'Quaterly' | 'Yearly' | 'One-Time' | '' |  string;
+    setBillDuration: (value: 'Monthly' | 'Quarterly' | 'Yearly' | 'One-Time' |'' |string) => void;
 }
 
 
 const RecurrenceSection:React.FC<RecurrenceSectionProps> = ({
     billDuration,
-    setBillDuration
+    setBillDuration,
 }) => {
     const {Colors, Fonts, Layout} = useTheme();
     const styles = React.useMemo(
@@ -105,8 +105,8 @@ const RecurrenceSection:React.FC<RecurrenceSectionProps> = ({
       </View>
       <Text style={styles.infoTextStyle}>{config.infoPlaceholder}</Text>
     </View>
-  )
-}
+  );
+};
 
 
 const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
@@ -123,7 +123,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
         paddingVertical: 3,
         paddingHorizontal: 15,
         borderWidth: 1,
-      }
+      },
     });
 
-export default RecurrenceSection
+export default RecurrenceSection;

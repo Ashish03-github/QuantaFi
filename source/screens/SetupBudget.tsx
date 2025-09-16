@@ -146,12 +146,12 @@ const SetupBudgetScreen = () => {
     //console.log(formData);
     // const data = await getOrSaveBudget(formData);
     const data = await updateBudget(formData);
-    if (data?.success) navigation.navigate('Home');
+    if (data?.success) {navigation.navigate('Home');}
   };
 
   return (
     <KeyboardAvoidingView
-      testID='setup-screen'
+      testID="setup-screen"
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       //contentContainerStyle={{ height:SCREEN_HEIGHT }}
       //enableOnAndroid={true}
@@ -166,13 +166,13 @@ const SetupBudgetScreen = () => {
       />
       <LinearGradient
         colors={Colors.postAuthGradient}
-        style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
+        style={[styles.image, StyleSheet.absoluteFill]} />
 
       <View style={styles.content}>
         <Image source={Colors.logo} style={styles.logo} />
-        <Text testID='screen-heading' style={styles.subheading}>Set up your</Text>
+        <Text testID="screen-heading" style={styles.subheading}>Set up your</Text>
         <Text style={styles.heading}>Budget</Text>
-        <View style={styles.hrLine}></View>
+        <View style={styles.hrLine} />
 
         <View style={Layout.row}>
           {buttons.map(button => (
@@ -185,7 +185,7 @@ const SetupBudgetScreen = () => {
             {budgetItems.map((item, index) => (
               <View key={item.name + index} style={styles.budgetItem}>
                 <Text style={styles.budgetItemText}>{item.name}</Text>
-                <View style={styles.budgetItemLine}></View>
+                <View style={styles.budgetItemLine} />
                 <Text style={styles.budgetItemText}>
                   ${item.budgetedAmount}
                 </Text>
@@ -195,7 +195,7 @@ const SetupBudgetScreen = () => {
         ) : null}
 
         <IncDecInputBox
-          testID='budget-input-field'
+          testID="budget-input-field"
           placeholder="0"
           value={currentBudgetItem.budget}
           keyboardType="number-pad"
@@ -226,7 +226,7 @@ const SetupBudgetScreen = () => {
         <View style={styles.dropdown}>
           <Text style={styles.dropdownLabel}>Category</Text>
           <Dropdown
-            testID='category-dropdown'
+            testID="category-dropdown"
             data={activeCategories}
             // dropdownPosition="auto"
             dropdownPosition="top"
@@ -256,7 +256,7 @@ const SetupBudgetScreen = () => {
           />
         )}
         <SimpleButton
-          testID='add-more-btn'
+          testID="add-more-btn"
           label="Add More +"
           style={[Layout.selfEnd, {marginVertical: 25}]}
           labelStyle={{
@@ -291,7 +291,7 @@ const SetupBudgetScreen = () => {
         />
 
         <Button
-          testID='save-btn'
+          testID="save-btn"
           label="Save"
           withGradient={false}
           style={{borderRadius: 100}}

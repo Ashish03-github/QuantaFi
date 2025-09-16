@@ -1,4 +1,4 @@
-import { LineValue } from "react-native-charts-wrapper";
+import { LineValue } from 'react-native-charts-wrapper';
 
 export interface IconProps {
     color?: string;

@@ -77,7 +77,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
               {...props}
               testID={props.testID}
               editable={editable}
-              autoCapitalize='none'
+              autoCapitalize="none"
               allowFontScaling={false}
               secureTextEntry={showPassword}
               style={[styles.textInput, props.style, {color: whiteColor}]}
@@ -101,7 +101,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
           ) : null}
           {props.secureTextEntry ? (
             <TouchableOpacity
-              testID='secure-toggle-btn'
+              testID="secure-toggle-btn"
               onPress={() => setShowPassword(prevVal => !prevVal)}>
               {showPassword ? (
                 <Ionicons
@@ -160,7 +160,7 @@ const stylesFn = (
       ...Fonts.mediumFontSize,
       color: Colors.grey,
       ...Fonts.font800,
-      marginTop: isPlatformIos()? scale(1) : scale(5),
+      marginTop: isPlatformIos() ? scale(1) : scale(5),
       marginRight: scale(5),
     },
     percentageIcon: {
@@ -173,7 +173,7 @@ const stylesFn = (
     label: {
       ...Fonts.font600,
       ...Fonts.sz13,
-      marginBottom: isPlatformIos () ? 8 : 0
+      marginBottom: isPlatformIos() ? 8 : 0,
     },
     textInput: {
       ...Fonts.font500,

@@ -27,7 +27,7 @@ const dummyData = [
       { _id: '680f5e8860e0264c7a4da059' },
       { _id: '680f5e8860e0264c7a4da058' },
     ],
-  }
+  },
 ];
 
 const SkeletonList = () => {

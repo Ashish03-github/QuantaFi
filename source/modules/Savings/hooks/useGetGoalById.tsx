@@ -1,46 +1,29 @@
 
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
+import { IGoalById } from '../types';
 
-export const initialGoalState:IGoalById  ={
-  _id: "",
-  userId: "",
-  name: "",
-  targetAmount: "",
-  currentAmount: "",
-  targetDate: "",
-  category: "",
-  status: "",
-  paymentFrequency: "",
+export const initialGoalState:IGoalById  = {
+  _id: '',
+  userId: '',
+  name: '',
+  targetAmount: '',
+  currentAmount: '',
+  targetDate: '',
+  category: '',
+  status: '',
+  paymentFrequency: '',
   milestones: [],
-  createdAt: "",
-  updatedAt: "",
-  __v: "",
-  percentage: "",
-  targetMonth: "",
-  targetYear: "",
-}
+  createdAt: '',
+  updatedAt: '',
+  __v: '',
+  percentage: '',
+  targetMonth: '',
+  targetYear: '',
+};
 
-export interface IGoalById {
-    _id: string;
-    userId: string;
-    name: string;
-    targetAmount: string;
-    currentAmount: string;
-    targetDate?: string;
-    category: string;
-    status: "in-progress" | "completed" | "cancelled" | ''; 
-    paymentFrequency: "Daily" | "Weekly" | "Bi-Weekly" | "Monthly" | "Yearly" | '';
-    milestones?: any[];
-    createdAt?: string;
-    updatedAt?: string;
-    __v?: string;
-    percentage: string;
-    targetMonth: string;
-    targetYear: string;
-}
 
 
 interface IGoalByIdRes {
@@ -84,6 +67,6 @@ const useGetGoalById = (id?:string) => {
 };
 
 
-// 
+//
 
 export default useGetGoalById;

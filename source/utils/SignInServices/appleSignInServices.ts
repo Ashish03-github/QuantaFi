@@ -1,10 +1,10 @@
-import { 
-    getAuth, 
-    revokeAccessToken, 
-    AppleAuthProvider, 
-    signInWithCredential 
+import {
+    getAuth,
+    revokeAccessToken,
+    AppleAuthProvider,
+    signInWithCredential,
 } from '@react-native-firebase/auth';
-import { appleAuth, AppleRequestResponse, } from '@invertase/react-native-apple-authentication';
+import { appleAuth, AppleRequestResponse } from '@invertase/react-native-apple-authentication';
 
 export async function signInWithApple() {
     try {
@@ -23,7 +23,7 @@ export async function signInWithApple() {
 
         // Successful sign-in
         // console.log('===========Apple Sign-In Success==========', appleAuthRequestResponse );
-        return appleAuthRequestResponse
+        return appleAuthRequestResponse;
 
     } catch (error: any) {
         // Error handling
@@ -39,7 +39,7 @@ export async function signInWithApple() {
         }
     }
 
-};
+}
 
 
 

@@ -11,4 +11,4 @@ const useAccountById = (accountId: string) => {
     };
 };
 
-export default useAccountById
+export default useAccountById;

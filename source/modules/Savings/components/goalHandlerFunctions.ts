@@ -1,11 +1,10 @@
 import { useState, useCallback } from 'react';
-import { validateSaveGoalsDetails } from '../../../utils/validations';
-import useSaveGoals from '../../../hooks/useSaveGoals';
-import useDeleteGoal from '../../../hooks/useDeleteGoal';
+import { IActiveGoals } from '../types';
+import { useDeleteGoal, useSaveGoals } from '../hooks';
 import useGoalsStore from '../../../zustang/store/goalStore';
-import { IActiveGoals } from '../../../hooks/index.type';
+import { validateSaveGoalsDetails } from '../../../utils/validations';
 
-export const goalHandlerFunctions = () => {
+export const useGoalHandlerFunctions = () => {
 
   const initialGoalState: IActiveGoals = {
     values: {
@@ -27,7 +26,7 @@ export const goalHandlerFunctions = () => {
       targetAmount: '',
       targetMonth: '',
       currentAmount: '',
-    }
+    },
   };
 
   const [state, setState] = useState<IActiveGoals>(initialGoalState);
@@ -39,11 +38,11 @@ export const goalHandlerFunctions = () => {
   const handleSave = useCallback(async () => {
     const { newState, valid } = validateSaveGoalsDetails(state);
     setState(newState);
-    if (!valid) return;
+    if (!valid) { return; }
 
     setLoading(true);
     try {
-      const result = await saveGoals({ values: { ...state.values }, errors: {} });
+      await saveGoals({ values: { ...state.values }, errors: {} });
       setCurrentBottomSheet('');
     } catch (e) {
       console.error('Save failed', e);
@@ -56,10 +55,10 @@ export const goalHandlerFunctions = () => {
     // console.log("Edit Goal State =>", state)
     const { newState, valid } = validateSaveGoalsDetails(state);
     setState(newState);
-    if (!valid) return;
+    if (!valid) { return; }
     setLoading(true);
     try {
-      const result = await saveGoals({ values: { ...state.values }, errors: {} });
+      await saveGoals({ values: { ...state.values }, errors: {} });
       setCurrentBottomSheet('');
     } catch (e) {
       console.error('Edit failed', e);

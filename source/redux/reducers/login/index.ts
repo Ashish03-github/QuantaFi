@@ -6,6 +6,7 @@ import { RootState } from '../../store';
 import { recordError } from '../../../utils/log';
 import { Alert } from 'react-native';
 import analyticsService from '../../../utils/analytics/AnalyticsService';
+import { EVENT_NAMES } from '../../../utils/analytics';
 
 const initialState: LoginState = {
   loading: false,
@@ -22,13 +23,6 @@ export const loginSlice = createSlice({
       state.loading = false;
       state.error = undefined;
       state.userDetails = action.payload;
-      // console.log("After Login =>", action.payload)
-
-      // Track successful login
-      analyticsService.logLogin('email', true);
-      if (action.payload.userProfile?._id) {
-        analyticsService.setUserId(action.payload.userProfile._id);
-      }
 
       storeUserData(action.payload)
         .then(res =>
@@ -84,9 +78,9 @@ export const loginSlice = createSlice({
       recordError(action.payload, 'Login.fail');
 
       // Track login failure
-      analyticsService.logEvent('login_failure', { 
-        method: 'email', 
-        reason: action.payload.message || 'Login failed' 
+      analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
+        method: 'email',
+        reason: action.payload.message || 'Login failed',
       });
 
       if (action.payload.message && action.payload.message.toLowerCase().includes('too many requests')) {
@@ -97,11 +91,11 @@ export const loginSlice = createSlice({
       state.loading = false;
       state.error = undefined;
       state.userDetails = undefined;
-      
+
       // Track logout
       analyticsService.logLogout();
       analyticsService.clearUserData();
-      
+
       clearStorage()
         .then(res => console.log('Logout Successful', res.status))
         .catch(err => console.log('There is an issue with clearing logout'));

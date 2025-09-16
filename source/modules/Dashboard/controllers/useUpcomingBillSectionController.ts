@@ -16,8 +16,8 @@ const useUpcomingBillSectionController = (loading: boolean) => {
         navigation,
         hasBill,
         notHaveBill,
-        bill
-    }
-}
+        bill,
+    };
+};
 
-export default useUpcomingBillSectionController
+export default useUpcomingBillSectionController;

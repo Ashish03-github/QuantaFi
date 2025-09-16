@@ -1,8 +1,7 @@
-import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {ICategoriesRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {ICategoriesRes} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetSavingGoalsCategories = () => {

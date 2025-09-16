@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import { View, Text } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
 import PlaidService from '../services';
 import { AccountBalance, PlaidError } from '../types';
 import { useSelector } from 'react-redux';
@@ -12,7 +12,7 @@ const useAccountBalances = () => {
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
 
     const fetchBalances = useCallback(async () => {
-        if (!userDetails?.accessToken) return;
+        if (!userDetails?.accessToken) {return;}
 
         try {
             setLoading(true);

@@ -114,7 +114,7 @@ describe('Setup Budget Screen', () => {
 
   it('should call updateBudget and navigate on save', async () => {
     const { getByTestId, getByText } = wrapper(<SetupBudgetScreen />);
-    const updateBudgetMock = jest.fn()
+    const updateBudgetMock = jest.fn();
 
     fireEvent.changeText(getByTestId('budget-input-field'), '250');
     fireEvent(getByTestId('category-dropdown'), 'onChange', {

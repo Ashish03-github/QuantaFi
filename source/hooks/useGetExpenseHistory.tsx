@@ -4,12 +4,12 @@ import {HExpense, IFilteredExpensesResponse } from './index.type';
 import useToast from './useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
-type FormattedExpenseRow = string[]; 
+type FormattedExpenseRow = string[];
 
 const useGetExpenseHistory = (
-  category = "groceries",
-  startDate = "2024-04-07",
-  endDate = "2025-05-07",
+  category = 'groceries',
+  startDate = '2024-04-07',
+  endDate = '2025-05-07',
 ) => {
   const [expensesHistory, setExpensesHistory] = React.useState<HExpense[]>([]);
   const [summaryTableDataFormatted, setSummaryTableDataFormatted] =
@@ -29,7 +29,7 @@ const useGetExpenseHistory = (
       response.expenses
         .filter(dat => dat.amount !== 0)
         .forEach(d => {
-          summaryTableDataFormattedTemp.push([d.monthYear, d.category, "$" + d.amount]);
+          summaryTableDataFormattedTemp.push([d.monthYear, d.category, '$' + d.amount]);
         });
       setSummaryTableDataFormatted(summaryTableDataFormattedTemp);
     }

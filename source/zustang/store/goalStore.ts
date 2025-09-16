@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { IActiveGoals } from '../../hooks/index.type';
 
-export const initialGoalState:IActiveGoals ={
+export const initialGoalState:IActiveGoals = {
     values:{
         _id: '',
         name: '',
@@ -10,7 +10,7 @@ export const initialGoalState:IActiveGoals ={
         percentage: '',
         targetMonth: '',
         targetYear: '',
-        category: ''
+        category: '',
     },
     errors:{
         _id: '',
@@ -20,13 +20,13 @@ export const initialGoalState:IActiveGoals ={
         percentage: '',
         targetMonth: '',
         targetYear: '',
-        category: ''
-    }
-} 
+        category: '',
+    },
+};
 interface GoalStore {
-    state: IActiveGoals["values"];
-    setState: (updater: (prev: IActiveGoals["values"]) => IActiveGoals["values"]) => void;
-    setPartialState: (partial: Partial<IActiveGoals["values"]>) => void;
+    state: IActiveGoals['values'];
+    setState: (updater: (prev: IActiveGoals['values']) => IActiveGoals['values']) => void;
+    setPartialState: (partial: Partial<IActiveGoals['values']>) => void;
 
     currentBottomSheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal';
     setCurrentBottomSheet: (sheet: '' | 'AddGoal' | 'EditGoal' | 'DeleteGoal') => void;
@@ -49,12 +49,12 @@ interface GoalStore {
 }
 
 const useGoalsStore = create<GoalStore>((set) => ({
-    state: initialGoalState["values"],
+    state: initialGoalState.values,
     setState: (updater) => set((s) => ({
-        state: updater(s.state)
+        state: updater(s.state),
     })),
     setPartialState: (partial) => set((s) => ({
-        state: { ...s.state, ...partial }
+        state: { ...s.state, ...partial },
     })),
 
     currentBottomSheet: '',
@@ -73,10 +73,10 @@ const useGoalsStore = create<GoalStore>((set) => ({
     selectedGoals: initialGoalState,
     setSelectedGoals: (goal) => set({ selectedGoals: goal }),
     setPartialSelectedGoals: (partial) => set((s) => ({
-        selectedGoals: { ...s.selectedGoals, ...partial }
+        selectedGoals: { ...s.selectedGoals, ...partial },
     })),
 
-    resetSelectedGoals: () => set({ selectedGoals: initialGoalState })
+    resetSelectedGoals: () => set({ selectedGoals: initialGoalState }),
 }));
 
 export default useGoalsStore;

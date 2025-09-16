@@ -34,12 +34,12 @@ jest.mock('../../../../source/components/pages/Debt/PaymentScheduleItem', () => 
 
 // Mock CustomizableSkeleton
 jest.mock('../../../../source/components/common/CustomizableSkeleton', () => {
-  const React = require('react')
-  const { Text } = require('react-native')
+  const React = require('react');
+  const { Text } = require('react-native');
   return {
     __esModule: true,
     default: () => <Text testID="skeleton-loader">Loading...</Text>,
-  }
+  };
 });
 
 describe('PaymentSchedule Component', () => {

@@ -39,10 +39,10 @@ import BillScreen from '../screens/BillScreen';
 import AddBills from '../components/pages/Bills/AddBills';
 import {MyProfile} from '../modules/Profile/Index';
 import {IBills} from '../hooks/index.type';
-import Savings from '../screens/Savings';
-import {GoalDetails} from '../components/pages/Savings';
+import Savings from '../modules/Savings/screens/Savings';
+import {GoalDetails} from '../modules/Savings/components';
 import AddDebt from '../components/pages/Debt/AddDebt';
-import { NotificationScreen } from '../modules/Notification';
+import {NotificationScreen} from '../modules/Notification';
 import BootSplash from 'react-native-bootsplash';
 import {RootState} from '../redux/store';
 
@@ -168,7 +168,9 @@ type NotifyData = {
 } | null;
 
 const trackScreenView = (navigationState: NavigationState | undefined) => {
-  if (!navigationState) return;
+  if (!navigationState) {
+    return;
+  }
 
   try {
     const currentRoute = navigationState.routes[navigationState.index];
@@ -394,7 +396,9 @@ export default function App() {
     });
 
     notifee.onForegroundEvent(async ({type, detail}) => {
-      if (!detail?.notification) return;
+      if (!detail?.notification) {
+        return;
+      }
 
       const {notification} = detail;
       const isSnoozeable = notification?.data?.isSnoozeable === 'true';

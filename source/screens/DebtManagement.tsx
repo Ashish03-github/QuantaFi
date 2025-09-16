@@ -75,7 +75,7 @@ const DebtManagement = () => {
     useUpdateDebtPaymentStatus(selectedBill?._id);
 
   useEffect(() => {
-    if (!selectedBill?._id) return;
+    if (!selectedBill?._id) {return;}
     const updateAndRefresh = async () => {
       try {
         await updateDebtPaymentStatus({

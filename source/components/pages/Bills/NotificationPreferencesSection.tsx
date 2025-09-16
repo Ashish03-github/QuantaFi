@@ -26,17 +26,17 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
 }) => {
   const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(() => styleFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
-  const [ notificationReminder, setNotificationReminder ] = useState<{label:string,value:string}>()
+  const [ notificationReminder, setNotificationReminder ] = useState<{label:string,value:string}>();
 
   // const timeOfTheDay = React.useMemo(() => {
   //   const timeSlots = generateTimeSlots();
   //   return timeSlots.find(item => item.value === state.timeOfDay.value) || { label: '', value: '' };
   // }, [state.timeOfDay.value, generateTimeSlots]);
-  
-  
+
+
   const dayBeforeTheDueDate = React.useMemo(()=>{
-    return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
-  },[state.daysBefore.value, DaysBeforeDueDate])
+    return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' };
+  },[state.daysBefore.value, DaysBeforeDueDate]);
 
   // React.useEffect(()=>{
   //   const GetNotificationReminderDays = () => {
@@ -47,7 +47,7 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
   //   GetNotificationReminderDays()
   // },[])
 
-  
+
   // const dayBeforeTheDueDate = DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
   // console.log("Days before due date",dayBeforeTheDueDate);
 
@@ -133,7 +133,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       color: Colors.white,
       ...Fonts.sz14,
       ...Fonts.font500,
-    }
+    },
   });
 
 export default NotificationPreferencesSection;

@@ -30,7 +30,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
   const {styles} = useBudgetStyles();
 
   const getGiftedChartData = () => {
-    if (!chartData || !chartData.data || !chartData.xAxisData) return {bar: [], line: []};
+    if (!chartData || !chartData.data || !chartData.xAxisData) {return {bar: [], line: []};}
 
     const xLabels = chartData.xAxisData;
     const barValues = chartData.data.barData?.dataSets?.[0]?.values || [];
@@ -98,21 +98,21 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
   return (
     <Fragment>
       { barData.length > 0 ?
-        <View testID='expense-chart-section' style={styles.chartContainer}>
-          <Text testID='expense-chart-heading' style={styles.heading}>Expenses</Text>
+        <View testID="expense-chart-section" style={styles.chartContainer}>
+          <Text testID="expense-chart-heading" style={styles.heading}>Expenses</Text>
 
           <View style={styles.dropdown}>
             {getChartDataLoading ? (
-              <DropdownSkeleton testID='dropdown-skeleton'  />
+              <DropdownSkeleton testID="dropdown-skeleton"  />
             ) : (
               <Dropdown
-                testID='month-dropdown'
+                testID="month-dropdown"
                 data={[
                   {label: 'Last 30 days', value: '30days'},
                   {label: 'Last 6 months', value: '6months'},
                   {label: 'Last 1 year', value: '1year'},
                 ]}
-                placeholder='select'
+                placeholder="select"
                 dropdownPosition="top"
                 value={currentChartData}
                 onChange={item => setCurrentChartData(item.value)}
@@ -122,13 +122,13 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               />
             )}
             <View>
-              <View testID='budget-legend' style={styles.legend}>
+              <View testID="budget-legend" style={styles.legend}>
                 <View
                   style={[styles.legendBox, {backgroundColor: Colors.backgroundColor2}]}
                 />
                 <Text style={styles.legendText}>Budget</Text>
               </View>
-              <View testID='expense-legend' style={styles.legend}>
+              <View testID="expense-legend" style={styles.legend}>
                 <View
                   style={[styles.legendBox, {backgroundColor: Colors.primaryColor}]}
                 />
@@ -138,7 +138,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
           </View>
 
           {getChartDataLoading ? (
-            <BudgetChartSkeleton testID='budget-chart-skeleton' />
+            <BudgetChartSkeleton testID="budget-chart-skeleton" />
           ) : barData.length > 0 ? (
             <BarChart
               data={barData}
@@ -168,7 +168,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               }
             />
           ) : null}
-        </View> 
+        </View>
         : null }
     </Fragment>
   );

@@ -14,7 +14,7 @@ const useMonthlyBudgetAndExpensesListController = () => {
 
     const generateColoredList = useCallback((data: MonthlyBudgetData[]) => {
         try {
-            CrashReporter.logEvent("Generating colored list", { count: data.length });
+            CrashReporter.logEvent('Generating colored list', { count: data.length });
 
             const colors = ['#006D32', '#B84B38', '#002C38'];
 
@@ -33,8 +33,8 @@ const useMonthlyBudgetAndExpensesListController = () => {
                 };
             });
         } catch (error) {
-            CrashReporter.reportScreenError("MonthlyBudgetAndExpensesList", error, {
-                reason: "generateColoredList failed",
+            CrashReporter.reportScreenError('MonthlyBudgetAndExpensesList', error, {
+                reason: 'generateColoredList failed',
             });
             return [];
         }
@@ -42,17 +42,17 @@ const useMonthlyBudgetAndExpensesListController = () => {
 
     const refreshData = useCallback(async () => {
         setRefreshing(true);
-        CrashReporter.logEvent("Refreshing budget vs expenses data");
+        CrashReporter.logEvent('Refreshing budget vs expenses data');
 
         try {
             await getBudgetVsExpenses();
-            CrashReporter.logEvent("Budget vs expenses data refresh completed");
+            CrashReporter.logEvent('Budget vs expenses data refresh completed');
         } catch (error) {
-            CrashReporter.reportApiFailure("getBudgetVsExpenses", error, {
-                screen: "MonthlyBudgetAndExpensesList",
-                reason: "Failed while refreshing",
-                method: "GET",
-                url: "/budget-vs-expenses",
+            CrashReporter.reportApiFailure('getBudgetVsExpenses', error, {
+                screen: 'MonthlyBudgetAndExpensesList',
+                reason: 'Failed while refreshing',
+                method: 'GET',
+                url: '/budget-vs-expenses',
             });
         } finally {
             setRefreshing(false);
@@ -62,23 +62,23 @@ const useMonthlyBudgetAndExpensesListController = () => {
 
     React.useEffect(() => {
         // console.log("Refreshing")
-        CrashReporter.logEvent("MonthlyBudgetAndExpensesList mounted");
+        CrashReporter.logEvent('MonthlyBudgetAndExpensesList mounted');
         refreshData();
         return () => {
-            CrashReporter.logEvent("MonthlyBudgetAndExpensesList unmounted");
+            CrashReporter.logEvent('MonthlyBudgetAndExpensesList unmounted');
         };
     }, []);
 
     React.useEffect(() => {
         if (budgetVsExpensesData?.length > 0) {
-            CrashReporter.logEvent("Budget data received", {
+            CrashReporter.logEvent('Budget data received', {
                 count: budgetVsExpensesData.length,
             });
 
             const coloredData = generateColoredList(budgetVsExpensesData);
             setListData(coloredData);
         } else {
-            CrashReporter.logEvent("No budget data available");
+            CrashReporter.logEvent('No budget data available');
         }
     }, [budgetVsExpensesData, generateColoredList]);
 

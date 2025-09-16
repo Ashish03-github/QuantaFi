@@ -385,7 +385,7 @@ const ModalBottomSheet: React.FC<ModalBottomSheetProps> = ({
     }
   }, [open]);
 
-  if (!open) return null;
+  if (!open) {return null;}
 
   return (
     <View style={styles.overlay}>
@@ -400,11 +400,11 @@ const ModalBottomSheet: React.FC<ModalBottomSheetProps> = ({
                 { transform: [{ scale: scaleAnim }] },
               ]}>
               <Text style={styles.title}>{title}</Text>
-              
+
               {children}
 
               <TouchableOpacity onPress={onClose} style={styles.closeIconBtn}>
-                <Icon name='close' size={16} color={"black"} />
+                <Icon name="close" size={16} color={'black'} />
               </TouchableOpacity>
             </Animated.View>
           </KeyboardAvoidingView>
@@ -462,14 +462,14 @@ const stylesFn = (
           width:scale(30),
           height:scale(30),
           borderRadius:scale(30),
-          backgroundColor:"#FFAA9B",
-          position:"absolute",
+          backgroundColor:'#FFAA9B',
+          position:'absolute',
           top:-scale(10),
           right:0,
           bottom:scale(30),
-          justifyContent:"center",
-          alignItems:"center"
-          }
+          justifyContent:'center',
+          alignItems:'center',
+          },
   });
 
 export default ModalBottomSheet;

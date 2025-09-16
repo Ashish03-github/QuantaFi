@@ -10,12 +10,12 @@ jest.mock('../../../../source/hooks',()=>({
             Fonts:{},
             Layout:{
                 screenWidth:{
-                    width : 370
-                }
-            }
-        }
-    }
-}))
+                    width : 370,
+                },
+            },
+        };
+    },
+}));
 
 describe('AddEditBudget Component', () => {
   const mockSetCurrentBudgetItem = jest.fn();
@@ -55,7 +55,7 @@ describe('AddEditBudget Component', () => {
   it('increments budget when increment button is pressed', () => {
     const { getByTestId } = render(<AddEditBudget {...defaultProps} />);
     fireEvent(getByTestId('budget-input'), 'onIncrement');
-    expect(getByTestId('budget-input').props.value).toBe('200')
+    expect(getByTestId('budget-input').props.value).toBe('200');
     expect(mockSetCurrentBudgetItem).toHaveBeenCalledWith(expect.any(Function));
   });
 

@@ -48,7 +48,7 @@ const BudgetTrendChart: React.FC = () => {
 
   useEffect(() => {
     try {
-      if (!expenseChartData) return;
+      if (!expenseChartData) {return;}
 
       const datasets = expenseChartData.datasets.map(dataset => ({
         ...dataset,

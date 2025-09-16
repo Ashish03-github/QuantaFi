@@ -78,7 +78,7 @@ const VerifyEmail = () => {
         loading={resendCodeLoading}
       />
       <Text style={styles.smallText}>
-        {`Secure code has been sent to your email.\nPlease enter code above.`}
+        {'Secure code has been sent to your email.\nPlease enter code above.'}
       </Text>
 
       <View style={[Layout.alignItemSelfCenter, {marginTop: 20}]}>

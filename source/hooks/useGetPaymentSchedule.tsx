@@ -34,9 +34,9 @@ const useGetPaymentSchedule = () => {
     );
 
   return {
-        schedules, 
-        getPaymentSchedule, 
-        isPaymentScheduleLoading
+        schedules,
+        getPaymentSchedule,
+        isPaymentScheduleLoading,
     };
 };
 

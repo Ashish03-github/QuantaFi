@@ -15,7 +15,7 @@ jest.mock('@react-navigation/native', () => ({
 
 describe('StartScreen Tests', () => {
   it('renders the StartScreen without crashing', () => {
-    const store = createMockStore()
+    const store = createMockStore();
     const { getByTestId } = render(
       <Provider store={store}>
         <StartScreen />
@@ -26,7 +26,7 @@ describe('StartScreen Tests', () => {
   });
 
   it('displays heading and descriptive texts correctly', () => {
-    const store = createMockStore()
+    const store = createMockStore();
     const { getByText, getByTestId } = render(
       <Provider store={store}>
         <StartScreen />
@@ -39,7 +39,7 @@ describe('StartScreen Tests', () => {
   });
 
   it('navigates to next screen on button press', () => {
-    const store = createMockStore()
+    const store = createMockStore();
     const { getByTestId } = render(
       <Provider store={store}>
         <StartScreen />

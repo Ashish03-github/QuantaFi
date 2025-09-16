@@ -81,7 +81,7 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
       {props.open && (
         <>
           <AnimatedPressable
-            testID='closable-backdrop'
+            testID="closable-backdrop"
             style={styles.backdrop}
             entering={FadeIn}
             exiting={FadeOut}
@@ -92,8 +92,8 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
               style={[styles.sheet, translateY]}
               entering={SlideInDown.springify().damping(15)}
               exiting={SlideOutDown}>
-              <View style={styles.topBar}></View>
-              <Text testID='sheet-title' style={styles.title}>{props.title}</Text>
+              <View style={styles.topBar} />
+              <Text testID="sheet-title" style={styles.title}>{props.title}</Text>
               {props.children}
             </Animated.View>
           </GestureDetector>

@@ -1,1 +1,1 @@
-export { default as MyProfile } from "./screens/MyProfile"
+export { default as MyProfile } from './screens/MyProfile';

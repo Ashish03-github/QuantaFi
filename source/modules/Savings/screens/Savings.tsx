@@ -1,22 +1,18 @@
 import React from 'react';
 import {View} from 'react-native';
-import {BannerAdComponent, Content} from '../components/common';
-import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection';
-import GoalsHistory from '../components/pages/Savings/GoalsHistory';
-import useSavingStyle from '../components/pages/Savings/useSavingStyle';
+import {BannerAdComponent, Content} from '../../../components/common';
+import ActiveGoalSection from '../components/ActiveGoalSection';
+import GoalsHistory from '../components/GoalsHistory';
+import useSavingStyle from '../components/useSavingStyle';
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories';
 import {
-  goalHandlerFunctions,
+  useGoalHandlerFunctions,
   GoalBottomSheetManager,
-} from '../components/pages/Savings';
-import useGoalsStore from '../zustang/store/goalStore';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import adUnits from '../utils/bannerAdsId';
-
-export type SavingsCategories = {
-  label: string;
-  value: string;
-};
+} from '../components';
+import useGoalsStore from '../../../zustang/store/goalStore';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
+import { SavingsCategories } from '../types';
 
 const Savings = () => {
   const {styles} = useSavingStyle();
@@ -31,7 +27,7 @@ const Savings = () => {
     handleEdit,
     handleDelete,
     // handleAddNewGoal
-  } = goalHandlerFunctions();
+  } = useGoalHandlerFunctions();
 
   const [dropDownCategories, setDropDownCategories] = React.useState<
     SavingsCategories[]

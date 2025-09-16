@@ -1,11 +1,11 @@
 import React, {useCallback, useMemo} from 'react';
-import {scale} from '../../../theme/scale';
-import GoalBottomSheet from '../../common/GoalBottomSheet';
+import {IActiveGoals} from '../types';
+import {BillCategories} from '../../../components/pages/Bills/AddBills';
 import useGoalsStore from '../../../zustang/store/goalStore';
-import {IActiveGoals} from '../../../hooks/index.type';
-import {BillCategories} from '../Bills/AddBills';
 import {useFocusEffect} from '@react-navigation/native';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import {scale} from '../../../theme/scale';
+import GoalBottomSheet from '../../../components/common/GoalBottomSheet';
 
 interface GoalBottomSheetManagerProps {
   state: IActiveGoals;

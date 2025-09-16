@@ -8,7 +8,7 @@ const useUpdatePaymentStatusNew = () => {
   const { showToast } = useToast();
 
   const { loading: updatePaymentStatusLoading, makeApiCall } = useApi({
-    url: `/auth/bills`,
+    url: '/auth/bills',
     method: 'PUT',
   });
   const updatePaymentStatus = async (formData: IBills) => {

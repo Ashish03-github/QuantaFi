@@ -26,8 +26,8 @@ const useDebtStatusSectionController = () => {
         totalRemainingDebt,
         estimatedDebtFreeTime,
         avalancheInterest,
-        snowballInterest
-    }
-}
+        snowballInterest,
+    };
+};
 
-export default useDebtStatusSectionController
+export default useDebtStatusSectionController;

@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 import { useGetBudgetSummary, useGetBudgetVsExpenses, useGetDebtStatus, useGetNextUpcomingBills, useGetRecentExpenses } from '../hooks';
 import { useGetProfileInfo } from '../../Profile/hooks';
 
@@ -29,8 +29,8 @@ const useHomeScreenController = () => {
     ]);
 
     return {
-        isLoading
-    }
-}
+        isLoading,
+    };
+};
 
-export default useHomeScreenController
+export default useHomeScreenController;

@@ -35,7 +35,7 @@ const BudgetCategoryItem = ({item, index}: BudgetCategoryItemProps) => {
   };
 
   const getBgColor = () => {
-    if (item.totalSpent > item.budgeted) return '#B84B38';
+    if (item.totalSpent > item.budgeted) {return '#B84B38';}
     return '#006D32';
   };
 

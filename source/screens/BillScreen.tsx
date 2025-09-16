@@ -179,7 +179,7 @@ const BillScreen = () => {
   };
 
   const handleMarkAsPaid = async (bill: IBills) => {
-    if (!bill?._id) return;
+    if (!bill?._id) {return;}
     const updatedBill = {...bill, status: 'Paid', type: 'email'};
     try {
       CrashReporter.logEvent('MarkBillAsPaid Attempted', {billId: bill._id});
@@ -255,9 +255,9 @@ const BillScreen = () => {
 
   const getEmptyMessage = () => {
     if (selectedTab === 'Upcoming Bills')
-      return "No upcoming bills are due soon. You're all caught up!";
+      {return "No upcoming bills are due soon. You're all caught up!";}
     if (selectedTab === 'Past Bills')
-      return "No past bills are available. You're all caught up!";
+      {return "No past bills are available. You're all caught up!";}
     return 'No bills found.';
   };
 

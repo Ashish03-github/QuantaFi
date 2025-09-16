@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React, { useEffect } from 'react'
+import { View, Text } from 'react-native';
+import React, { useEffect } from 'react';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import { useNotificationStore } from '../../../zustang/store/useNotificationStore';
 import { RouteProp, useNavigation, useNavigationState, useRoute } from '@react-navigation/native';
@@ -44,8 +44,8 @@ const useNotificationController = () => {
         isNotificationsLoading,
         notifications,
         selectedNotification,
-        setSelectedNotification
-    }
-}
+        setSelectedNotification,
+    };
+};
 
-export default useNotificationController
+export default useNotificationController;

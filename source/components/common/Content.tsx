@@ -135,7 +135,7 @@ const Content: FC<ContentProps> = props => {
       />
       <LinearGradient
         colors={Colors.contentGradient}
-        style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
+        style={[styles.image, StyleSheet.absoluteFill]} />
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <KeyboardAwareScrollView

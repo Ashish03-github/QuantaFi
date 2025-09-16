@@ -15,14 +15,14 @@ const initialState = {
     lastName: '',
     phoneNumber: '',
     password: '',
-    notificationMethods: []
-}
+    notificationMethods: [],
+};
 
 const useGetProfileInfo = () => {
     const [profileInfo, setProfileInfo] = React.useState<UserProfile>();
 
     const {loading: isProfileLoading, makeApiCall} = useApi({
-        url: `/auth/profile`,
+        url: '/auth/profile',
         method: 'GET',
     });
 
@@ -50,11 +50,11 @@ const useGetProfileInfo = () => {
         }, []),
     );
 
-    return {  
-        profileInfo, 
-        getProfileInfo, 
-        isProfileLoading
+    return {
+        profileInfo,
+        getProfileInfo,
+        isProfileLoading,
     };
 };
 
-export default useGetProfileInfo;;
+export default useGetProfileInfo;

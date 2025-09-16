@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useState } from 'react'
+import { View, Text } from 'react-native';
+import React, { useCallback, useState } from 'react';
 import { PlaidError, PlaidExchangeTokenRequest } from '../types';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/store';
@@ -11,7 +11,7 @@ const usePlaidConnection = () => {
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
 
     const connectBankAccount = useCallback(async (exchangeData: PlaidExchangeTokenRequest) => {
-        if (!userDetails?.accessToken) return;
+        if (!userDetails?.accessToken) {return;}
 
         try {
             setIsConnecting(true);
@@ -38,4 +38,4 @@ const usePlaidConnection = () => {
 };
 
 
-export default usePlaidConnection
+export default usePlaidConnection;

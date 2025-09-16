@@ -1,11 +1,11 @@
-import React from "react";
-import { render, waitFor } from "@testing-library/react-native";
-import { HomeScreen } from "../../../source/screens";
-import { Provider, useSelector } from "react-redux";
-import { createMockStore } from "../../__mocks__/mockStore";
-import { NavigationContainer, useNavigation } from "@react-navigation/native";
+import React from 'react';
+import { render, waitFor } from '@testing-library/react-native';
+import { HomeScreen } from '../../../source/screens';
+import { Provider, useSelector } from 'react-redux';
+import { createMockStore } from '../../__mocks__/mockStore';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
 
-jest.mock("react-native-gesture-handler", () => ({
+jest.mock('react-native-gesture-handler', () => ({
   GestureHandlerRootView: ({ children }: { children: React.ReactNode }) => children,
   GestureDetector: ({ children }: { children: React.ReactNode }) => children,
   Gesture: {
@@ -17,22 +17,22 @@ jest.mock("react-native-gesture-handler", () => ({
   },
 }));
 
-jest.mock("../../../source/hooks/useGetRecentExpenses", () => ({
+jest.mock('../../../source/hooks/useGetRecentExpenses', () => ({
   __esModule: true,
   default: () => ({ isRecentExpenseLoading: false }),
 }));
 
-jest.mock("../../../source/hooks/useGetDebtStatus", () => ({
+jest.mock('../../../source/hooks/useGetDebtStatus', () => ({
   __esModule: true,
   default: () => ({ isDebtStatusLoading: false }),
 }));
 
-jest.mock("../../../source/hooks/useKeyboard", () => ({
+jest.mock('../../../source/hooks/useKeyboard', () => ({
   __esModule: true,
   default: () => ({ keyboardOpen: false }),
 }));
 
-jest.mock("../../../source/hooks", () => ({
+jest.mock('../../../source/hooks', () => ({
   __esModule: true,
   useGetProfileInfo: () => ({ isProfileLoading: false }),
   useGetBudgetSummary: () => ({
@@ -51,87 +51,87 @@ jest.mock("../../../source/hooks", () => ({
   }),
 }));
 
-jest.mock("../../../source/components/pages/Home/Welcome", () => ({
+jest.mock('../../../source/components/pages/Home/Welcome', () => ({
   __esModule: true,
   default: ({ children }: { children?: React.ReactNode }) => {
-    const React = require('react')
-    const { View } = require('react-native')
-    return (<View testID='welcome-section'>{children}</View>)
+    const React = require('react');
+    const { View } = require('react-native');
+    return (<View testID="welcome-section">{children}</View>);
   },
 }));
-jest.mock("../../../source/components/pages/Home/MonthlyBudgetAndExpensesList", () => ({
+jest.mock('../../../source/components/pages/Home/MonthlyBudgetAndExpensesList', () => ({
   __esModule: true,
   default: ({ children }: { children?: React.ReactNode }) => {
-    const React = require('react')
-    const { View } = require('react-native')
-    return (<View testID='monthly-budget-and-expeses-list'>{children}</View>)
+    const React = require('react');
+    const { View } = require('react-native');
+    return (<View testID="monthly-budget-and-expeses-list">{children}</View>);
   },
 }));
-jest.mock("../../../source/components/pages/Home/DebtStatusSection", () => ({
+jest.mock('../../../source/components/pages/Home/DebtStatusSection', () => ({
     __esModule: true,
     default: ({ children }: { children?: React.ReactNode }) => {
-        const React = require('react')
-        const { View } = require('react-native')
-        return (<View testID='debt-section'>{children}</View>)
+        const React = require('react');
+        const { View } = require('react-native');
+        return (<View testID="debt-section">{children}</View>);
     },
 }));
-jest.mock("../../../source/components/pages/Home/UpcomingBillSection", () => ({
+jest.mock('../../../source/components/pages/Home/UpcomingBillSection', () => ({
     __esModule: true,
     default: ({ children }: { children?: React.ReactNode }) => {
-        const React = require('react')
-        const { View } = require('react-native')
-        return (<View testID='upcoming-bill-section'>{children}</View>)
+        const React = require('react');
+        const { View } = require('react-native');
+        return (<View testID="upcoming-bill-section">{children}</View>);
     },
 }));
-jest.mock("../../../source/components/pages/Home/RecentExpensesSection", () => ({
+jest.mock('../../../source/components/pages/Home/RecentExpensesSection', () => ({
      __esModule: true,
     default: ({ children }: { children?: React.ReactNode }) => {
-        const React = require('react')
-        const { View } = require('react-native')
-        return (<View testID='recent-expense-section'>{children}</View>)
+        const React = require('react');
+        const { View } = require('react-native');
+        return (<View testID="recent-expense-section">{children}</View>);
     },
 }));
-jest.mock("../../../source/components/pages/Home/SavePersonalInfo", () => ({
+jest.mock('../../../source/components/pages/Home/SavePersonalInfo', () => ({
   __esModule: true,
   default: () => null,
 }));
 
-jest.mock("../../../source/components/common/Content", () => ({
+jest.mock('../../../source/components/common/Content', () => ({
   __esModule: true,
   default: ({ children, testID }: any) => {
-    const React = require("react");
-    const { View } = require("react-native");
+    const React = require('react');
+    const { View } = require('react-native');
     return <View testID={testID}>{children}</View>;
   },
 }));
-jest.mock("../../../source/components/common/BottomSheet", () => ({
+jest.mock('../../../source/components/common/BottomSheet', () => ({
   __esModule: true,
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
-jest.mock("../../../source/components/common/Header", () => ({
+jest.mock('../../../source/components/common/Header', () => ({
   __esModule: true,
   default: () => null,
 }));
-jest.mock("../../../source/components/common/BottomTab", () => ({
+jest.mock('../../../source/components/common/BottomTab', () => ({
   __esModule: true,
   default: () => null,
 }));
-jest.mock("../../../source/components/common/Button", () => ({
+jest.mock('../../../source/components/common/Button', () => ({
   __esModule: true,
   default: () => null,
 }));
 
-jest.mock("@react-navigation/native", () => {
-  const actualNav = jest.requireActual("@react-navigation/native");
+jest.mock('@react-navigation/native', () => {
+  const actualNav = jest.requireActual('@react-navigation/native');
   return {
     ...actualNav,
-    useRoute: () => ({ name: "Home" }),
+    useRoute: () => ({ name: 'Home' }),
     useNavigation: jest.fn(),
   };
 });
 
-jest.mock("react-redux", () => ({
-  ...jest.requireActual("react-redux"),
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
   useSelector: jest.fn(),
 }));
 
@@ -144,48 +144,48 @@ const wrapper = (children: React.ReactNode) => {
   );
 };
 
-describe("HomeScreen", () => {
+describe('HomeScreen', () => {
   const mockNavigate = jest.fn();
 
-  it("should render Home Screen properly", async () => {
+  it('should render Home Screen properly', async () => {
     const { getByTestId } = wrapper(<HomeScreen />);
     await waitFor(() => {
-      expect(getByTestId("home-screen")).toBeTruthy();
+      expect(getByTestId('home-screen')).toBeTruthy();
     });
   });
 
-  it("should render welcome component properly", async () => {
+  it('should render welcome component properly', async () => {
     const { getByTestId } = wrapper(<HomeScreen />);
     await waitFor(() => {
-      expect(getByTestId("welcome-section")).toBeTruthy();
+      expect(getByTestId('welcome-section')).toBeTruthy();
     });
   });
 
-  it("should render monthly budget and expenses component properly", async () => {
+  it('should render monthly budget and expenses component properly', async () => {
     const { getByTestId } = wrapper(<HomeScreen />);
     await waitFor(() => {
-      expect(getByTestId("home-screen")).toBeTruthy();
+      expect(getByTestId('home-screen')).toBeTruthy();
     });
   });
 
-  it("should render debt status section properly", async () => {
+  it('should render debt status section properly', async () => {
     const { getByTestId } = wrapper(<HomeScreen />);
     await waitFor(() => {
-      expect(getByTestId("home-screen")).toBeTruthy();
+      expect(getByTestId('home-screen')).toBeTruthy();
     });
   });
 
-  it("should render upcoming bill section properly", async () => {
+  it('should render upcoming bill section properly', async () => {
     const { getByTestId } = wrapper(<HomeScreen />);
     await waitFor(() => {
-      expect(getByTestId("home-screen")).toBeTruthy();
+      expect(getByTestId('home-screen')).toBeTruthy();
     });
   });
 
-  it("should render recent expenses properly", async () => {
+  it('should render recent expenses properly', async () => {
     const { getByTestId } = wrapper(<HomeScreen />);
     await waitFor(() => {
-      expect(getByTestId("home-screen")).toBeTruthy();
+      expect(getByTestId('home-screen')).toBeTruthy();
     });
   });
 });

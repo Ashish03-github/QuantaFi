@@ -27,22 +27,22 @@ export const useUpdatePaymentStatus = (billId:string) =>{
     const updatePaymentStatus = async (formData: IBillDetails) => {
       const { showToast } = useToast();
       const { response, error } = await makeApiCall<IBillDetails, ISaveBillRes>(formData);
-  
+
       if (response?.success) {
         showToast('success', response.message);
         return response;
       }
-  
+
       if (!response?.success && response?.message) {
         showToast('error', response.message);
         return response;
       }
-  
+
       if (error) {
         showToast('error', error.message);
       }
     };
 
-    return { updatePaymentStatus }
-}
+    return { updatePaymentStatus };
+};
 

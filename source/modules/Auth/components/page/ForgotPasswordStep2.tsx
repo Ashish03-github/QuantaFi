@@ -77,7 +77,7 @@ const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
         containerStyle={{marginBottom: 15}}
       />
       <Text style={styles.smallText}>
-        {`Secure code has been sent to your email.\nPlease enter code above.`}
+        {'Secure code has been sent to your email.\nPlease enter code above.'}
       </Text>
       <View
         style={[

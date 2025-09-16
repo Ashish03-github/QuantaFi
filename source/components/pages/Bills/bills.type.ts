@@ -2,7 +2,7 @@ export type BillCategory = {
     id: number;
     name: string;
 };
-  
+
 export type BillTypeProps = {
     id: number;
     name: string;

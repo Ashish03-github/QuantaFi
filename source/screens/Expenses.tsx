@@ -275,8 +275,8 @@ const ExpensesScreen = () => {
       if (monInd === 11) {
         setCurrentMonth(getMonthName(0));
         setCurrentYear(prev => prev + 1);
-      } else setCurrentMonth(getMonthName(monInd + 1));
-    } else setCurrentYear(prev => prev + 1);
+      } else {setCurrentMonth(getMonthName(monInd + 1));}
+    } else {setCurrentYear(prev => prev + 1);}
     CrashReporter.logEvent('Month/Year Navigated Next', {
       currentMonth,
       currentYear,
@@ -289,8 +289,8 @@ const ExpensesScreen = () => {
       if (monInd === 0) {
         setCurrentMonth(getMonthName(11));
         setCurrentYear(prev => prev - 1);
-      } else setCurrentMonth(getMonthName(monInd - 1));
-    } else setCurrentYear(prev => prev - 1);
+      } else {setCurrentMonth(getMonthName(monInd - 1));}
+    } else {setCurrentYear(prev => prev - 1);}
     CrashReporter.logEvent('Month/Year Navigated Previous', {
       currentMonth,
       currentYear,

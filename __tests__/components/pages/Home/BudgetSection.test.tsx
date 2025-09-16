@@ -30,10 +30,10 @@ jest.mock('../../../../source/components/pages/Home/useDashboardStyle', () => ({
 }));
 
 // Mock Dropdown icon
-let iconDir = require('../../../../assets/icons')
+let iconDir = require('../../../../assets/icons');
 jest.mock('../../../../source/components/common/Dropdown', () => {
-    const React = require('react')
-    const { Text } = require('react-native')
+    const React = require('react');
+    const { Text } = require('react-native');
   return {
     __esModule: true,
     default: ({onChange, data, value}:{onChange:any, data:any, value:any}) => (
@@ -60,8 +60,8 @@ jest.mock('../../../../source/components/common/Dropdown', () => {
 // }));
 
 jest.mock('../../../../source/components/common/Dropdown', () => {
-  const React = require('react')
-  const { Text } = require('react-native')
+  const React = require('react');
+  const { Text } = require('react-native');
   return {
     __esModule: true,
     default: ({onChange, value}:{onChange:any, value:any}) => (
@@ -74,20 +74,20 @@ jest.mock('../../../../source/components/common/Dropdown', () => {
 
 // Mock subcomponents
 jest.mock('../../../../source/components/pages/Home/BudgetCircularChart', () => {
-  const React = require('react')
-  const { Text } = require('react-native')
+  const React = require('react');
+  const { Text } = require('react-native');
   return () => <Text testID="mockCircularChart">Chart</Text>;
 });
 
 jest.mock('../../../../source/components/pages/Home/BudgetCategoryItem', () => {
-  const React = require('react')
-  const { Text } = require('react-native')
+  const React = require('react');
+  const { Text } = require('react-native');
   return ({item}:{item:any}) => <Text testID="mockCategoryItem">{item.name}</Text>;
 });
 
 jest.mock('../../../../source/components/pages/Home/BudgetSectionSkeleton', () => {
-  const React = require('react')
-  const { Text } = require('react-native')
+  const React = require('react');
+  const { Text } = require('react-native');
   return () => <Text testID="mockSkeleton">Loading...</Text>;
 });
 

@@ -84,7 +84,7 @@ export default function (Colors: ThemeColors) {
       justifyContent: 'center',
     },
     justifyContentEvenly:{
-      justifyContent:"space-evenly"
+      justifyContent:'space-evenly',
     },
     justifyContentAround: {
       justifyContent: 'space-around',
@@ -148,7 +148,7 @@ export default function (Colors: ThemeColors) {
       height: '100%',
     },
     halfHeight:{
-      height:"50%"
+      height:'50%',
     },
     minFullHeight: {
       minHeight: '100%',
