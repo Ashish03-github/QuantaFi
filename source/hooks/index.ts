@@ -22,7 +22,6 @@ export { default as useSaveExpense } from './useSaveExpense';
 export { default as useRefreshToken } from './useRefreshToken';
 export { default as useUpdateBudget } from './useUpdateBudget';
 export { default as useGetActiveDebt } from './useGetActiveDebt';
-export { useGetSavingGoalsCategories, useSaveGoals, useDeleteGoal, useGetActiveGoals, useGetGoalsHistory, useGetGoalById, useGoalProgress } from '../modules/Savings/Index';
 export { default as useDeleteBudget } from './useDeleteBudget';
 export { default as useSnoozeReminder } from './useSnoozeReminder';
 export { default as useDeleteExpenses } from './useDeleteExpenses';
