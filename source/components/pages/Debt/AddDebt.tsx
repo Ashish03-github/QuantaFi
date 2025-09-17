@@ -4,7 +4,10 @@ import {BannerAdComponent, Button, Content, InputBox} from '../../common';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useSaveDebt, useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import config, {DaysBeforeDueDate, generateTimeSlots} from '../Bills/config';
+import {
+  DaysBeforeDueDate,
+  generateTimeSlots,
+} from '../../../modules/Bills/components';
 import Calander from '../../../../assets/icons/Calander';
 import Dollar from '../../../../assets/icons/Dollar';
 import BillCheck from '../../../../assets/icons/BillCheck';
@@ -15,7 +18,7 @@ import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {validateAddDebtForm} from '../../../utils/validations';
 import SingleDatePicker from '../../common/SingleDatePicker';
 import {DrawerNavigation} from '../../../navigation';
-import NotificationPreferencesSection from '../Bills/NotificationPreferencesSection';
+import {NotificationPreferencesSection} from '../../../modules/Bills/components';
 import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
 import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';

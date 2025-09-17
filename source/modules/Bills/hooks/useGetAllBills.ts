@@ -1,8 +1,8 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {IAllBillsRes, IBills, ICategoriesRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IAllBillsRes, IBills, ICategoriesRes} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetAllBills = () => {
@@ -19,7 +19,7 @@ const useGetAllBills = () => {
     // console.log(response, error);
 
     if (response?.success) {
-        setAllBills(response.bills);
+        setAllBills(response.upcomingBills);
     }
 
     if (!response?.success && response?.message) {

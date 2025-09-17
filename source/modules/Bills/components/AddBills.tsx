@@ -1,22 +1,27 @@
 import {View, StyleSheet} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {scale, verticalScale} from '../../../theme/scale';
-import {IBills} from '../../../hooks/index.type';
+import {IBills} from '../types';
 import Note from '../../../../assets/icons/Note';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import RecurrenceSection from './RecurrenceSection';
 import Dollar from '../../../../assets/icons/Dollar';
-import DropdownComponent from '../../common/Dropdown';
+import DropdownComponent from '../../../components/common/Dropdown';
 import Payment from '../../../../assets/icons/Payment';
-import useSaveBills from '../../../hooks/useSaveBills';
+import {useSaveBills} from '../hooks';
 import {useGetCategory, useTheme} from '../../../hooks';
 import {DrawerNavigation} from '../../../navigation';
 import {validateForm} from '../../../utils/validations';
-import {BannerAdComponent, Button, Content, InputBox} from '../../common';
+import {
+  BannerAdComponent,
+  Button,
+  Content,
+  InputBox,
+} from '../../../components/common';
 import Calander from '../../../../assets/icons/Calander';
 import Material from '../../../../assets/icons/Material';
 import BillCheck from '../../../../assets/icons/BillCheck';
-import SingleDatePicker from '../../common/SingleDatePicker';
+import SingleDatePicker from '../../../components/common/SingleDatePicker';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
 import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
 import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';

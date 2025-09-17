@@ -6,7 +6,7 @@ import {SCREEN_WIDTH} from '../../../../theme/layout';
 import {formatCurrency} from '../../../../utils/formattedText';
 import {moderateScale, verticalScale} from '../../../../theme/scale';
 import {CustomizableSkeleton} from '../../../../components/common';
-import {formatDate} from '../../../../components/pages/Bills/config';
+import {formatDate} from '../../../Bills/components';
 import {useUpcomingBillSectionController} from '../../controllers';
 interface IUpcomingBillSection {
   loading: boolean;

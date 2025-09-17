@@ -1,8 +1,9 @@
 import React from 'react';
-import useApi from './useApi';
-import { ISaveBillRes, IBills } from './index.type';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import { IBills } from '../types';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
+import { ISaveBillRes } from '../../../hooks/index.type';
 
 const useUpdatePaymentStatusNew = () => {
   const { showToast } = useToast();

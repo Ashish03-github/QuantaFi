@@ -1,10 +1,10 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {IAllBillsRes, IBills, ICategoriesRes} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {IAllBillsRes, IBills, ICategoriesRes} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
-import { IfilterState } from '../screens/BillScreen';
+import { IfilterState } from '../types';
 
 const useGetUpcomingBills = (filterState:IfilterState) => {
   const [upcomingBills, setUpcomingBills] = React.useState<IBills[] | undefined>([]);

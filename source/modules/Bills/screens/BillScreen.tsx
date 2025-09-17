@@ -1,24 +1,25 @@
 import {View, Text, FlatList} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
-import {BannerAdComponent, Button, Content} from '../components/common';
-import {ButtonProps} from '../components/common/Button';
-import {BillCategories} from '../components/pages/Bills/AddBills';
-import SingleDatePicker from '../components/common/SingleDatePicker';
+import {DrawerNavigation} from '../../../navigation';
+import {BannerAdComponent, Button, Content} from '../../../components/common';
+import {ButtonProps} from '../../../components/common/Button';
+import {BillCategories} from '../components/AddBills';
+import SingleDatePicker from '../../../components/common/SingleDatePicker';
 import {
   BillCard,
   FilterSection,
   useBillStyles,
   BillScreenSkeleton,
-} from '../components/pages/Bills';
-import {IBills} from '../hooks/index.type';
-import {useGetCategory, useTheme, useUpdatePaymentStatusNew} from '../hooks';
+} from '../components';
+import {IBills} from '../types';
+import {useUpdatePaymentStatusNew} from '../hooks';
+import {useGetCategory, useTheme} from '../../../hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
-import {scale, verticalScale} from '../theme/scale';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import adUnits from '../utils/bannerAdsId';
+import {scale, verticalScale} from '../../../theme/scale';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -179,7 +180,9 @@ const BillScreen = () => {
   };
 
   const handleMarkAsPaid = async (bill: IBills) => {
-    if (!bill?._id) {return;}
+    if (!bill?._id) {
+      return;
+    }
     const updatedBill = {...bill, status: 'Paid', type: 'email'};
     try {
       CrashReporter.logEvent('MarkBillAsPaid Attempted', {billId: bill._id});
@@ -254,10 +257,12 @@ const BillScreen = () => {
   };
 
   const getEmptyMessage = () => {
-    if (selectedTab === 'Upcoming Bills')
-      {return "No upcoming bills are due soon. You're all caught up!";}
-    if (selectedTab === 'Past Bills')
-      {return "No past bills are available. You're all caught up!";}
+    if (selectedTab === 'Upcoming Bills') {
+      return "No upcoming bills are due soon. You're all caught up!";
+    }
+    if (selectedTab === 'Past Bills') {
+      return "No past bills are available. You're all caught up!";
+    }
     return 'No bills found.';
   };
 

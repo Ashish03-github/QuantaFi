@@ -7,15 +7,15 @@ import {
 import React from 'react';
 import {useTheme, useToast} from '../../../hooks';
 import useBillStyles from './useBillStyles';
-import {IBills} from '../../../hooks/index.type';
+import {IBills} from '../types';
 import {formatDate} from './config';
 import {EditIcon} from '../../../../assets/icons';
 import {btnOpacity} from '../../../theme/variables';
-import { formatCurrency } from '../../../utils/formattedText';
+import {formatCurrency} from '../../../utils/formattedText';
 
 interface BillCardProps {
   item: IBills;
-  selectedTab?:'Upcoming Bills' | 'Past Bills';
+  selectedTab?: 'Upcoming Bills' | 'Past Bills';
   onEditPress?: (event: GestureResponderEvent) => void;
   onMarkPaidPress?: () => void;
 }
@@ -26,13 +26,13 @@ const BillCard = ({
   onEditPress,
   onMarkPaidPress,
 }: BillCardProps) => {
-  const { showToast } = useToast();
+  const {showToast} = useToast();
   const {Colors, Fonts} = useTheme();
   const {styles} = useBillStyles();
 
   let paymentStatus = item.status === 'Unpaid' ? 'Mark as Paid' : item.status;
-  const showAlert = () =>{
-    showToast('error',`${item.name} bill is already paid.`);
+  const showAlert = () => {
+    showToast('error', `${item.name} bill is already paid.`);
   };
 
   return (
@@ -67,16 +67,15 @@ const BillCard = ({
           </Text>
         </View>
         <View style={styles.editAndMarkAsPaidContainer}>
-
-          { selectedTab === 'Upcoming Bills' ? (
+          {selectedTab === 'Upcoming Bills' ? (
             <TouchableOpacity
               activeOpacity={btnOpacity}
               // onPress={() => navigateToUpdateBills(item)}
               onPress={onEditPress}
               style={styles.editIconButton}>
-              <EditIcon width={16} height={16}/>
+              <EditIcon width={16} height={16} />
             </TouchableOpacity>
-          ) : null }
+          ) : null}
 
           <TouchableOpacity
             activeOpacity={btnOpacity}

@@ -1,8 +1,9 @@
 import React from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
-import { IBills, ISaveBillRes } from './index.type';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
+import { IBills } from '../types';
+import analyticsService from '../../../utils/analytics';
+import { ISaveBillRes } from '../../../hooks/index.type';
 
 interface IBillDetails {
   name: string;

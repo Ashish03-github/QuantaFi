@@ -34,10 +34,9 @@ import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
 import {useDispatch, useSelector} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
-import BillScreen from '../screens/BillScreen';
-import AddBills from '../components/pages/Bills/AddBills';
+import {BillsScreen, AddBillsScreen} from '../modules/Bills';
 import {MyProfile} from '../modules/Profile/Index';
-import {IBills} from '../hooks/index.type';
+import {IBills} from '../modules/Bills/types';
 import Savings from '../modules/Savings/screens/Savings';
 import {GoalDetails} from '../modules/Savings/components';
 import AddDebt from '../components/pages/Debt/AddDebt';
@@ -125,8 +124,8 @@ function Root() {
 
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Savings" component={Savings} />
-      <Drawer.Screen name="Bills" component={BillScreen} />
-      <Drawer.Screen name="AddBill" component={AddBills} />
+      <Drawer.Screen name="Bills" component={BillsScreen} />
+      <Drawer.Screen name="AddBill" component={AddBillsScreen} />
       <Drawer.Screen name="Reporting" component={ReportingScreen} />
       <Drawer.Screen name="MyProfile" component={MyProfile} />
       <Drawer.Screen name="Debt" component={DebtManagement} />

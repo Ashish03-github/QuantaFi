@@ -3,14 +3,19 @@ import React from 'react';
 import useBillStyles from './useBillStyles';
 import {useTheme} from '../../../hooks';
 import {DropdownIcon, SortIcon} from '../../../../assets/icons';
-import {Dropdown} from '../../common';
+import {Dropdown} from '../../../components/common';
 import {paymentStatus} from './config';
 import {scale} from '../../../theme/scale';
-import {IfilterState} from '../../../screens/BillScreen';
+import {IfilterState} from '../screens/BillScreen';
 import {BillCategories} from './AddBills';
 import {btnOpacity} from '../../../theme/variables';
 
-type BottomSheetType = '' | 'selectStartDate' | 'selectEndDate' | 'addEdit' | 'calendar';
+type BottomSheetType =
+  | ''
+  | 'selectStartDate'
+  | 'selectEndDate'
+  | 'addEdit'
+  | 'calendar';
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
   filterState: IfilterState;
@@ -46,10 +51,15 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   React.useEffect(() => {
     let hasFilter = false;
     Object.keys(filterState).forEach(key => {
-      if (filterState[key]) {hasFilter = true;}
+      if (filterState[key]) {
+        hasFilter = true;
+      }
     });
-    if (hasFilter) {setFilterText('Clear Filter');}
-    else {setFilterText('Filter By');}
+    if (hasFilter) {
+      setFilterText('Clear Filter');
+    } else {
+      setFilterText('Filter By');
+    }
   }, [filterState]);
 
   const renderSortDropdown = () => (
@@ -161,7 +171,11 @@ const FilterSection: React.FC<FilterSectionProps> = ({
             <Dropdown
               data={[]}
               value=""
-              placeholder={ filterState.startDate ? filterState.startDate.toString() : 'yyyy-mm-dd' }
+              placeholder={
+                filterState.startDate
+                  ? filterState.startDate.toString()
+                  : 'yyyy-mm-dd'
+              }
               onChange={() => {}}
               onFocus={() => setCurrentBottomSheet('selectStartDate')}
               selectedTextStyle={styles.dropdownTextStyle}
@@ -180,7 +194,11 @@ const FilterSection: React.FC<FilterSectionProps> = ({
               selectedTextStyle={styles.dropdownTextStyle}
               placeholderTextStyle={styles.dropdownTextStyle}
               onFocus={() => setCurrentBottomSheet('selectEndDate')}
-              placeholder={ filterState.endDate ? filterState.endDate.toString() : 'yyyy-mm-dd' }
+              placeholder={
+                filterState.endDate
+                  ? filterState.endDate.toString()
+                  : 'yyyy-mm-dd'
+              }
             />
           </View>
         </View>

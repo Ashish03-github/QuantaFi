@@ -43,17 +43,7 @@ export interface ISaveBudgetRes {
   success: boolean;
   message: string;
 }
-export interface ICategoriesRes {
-  categories: string[];
-  success: boolean;
-  message: string;
-}
-
-export interface IPaymentCategoriesRes {
-  success: boolean;
-  paymentMethods: string[];
-  message: string;
-}
+// ICategoriesRes and IPaymentCategoriesRes moved to modules/Bills/types/index.ts
 
 export interface IBillDetails {
   name: string;
@@ -180,57 +170,7 @@ export interface IChartDataRes {
 //   ],
 // };
 
-export interface IBills {
-  _id: string;
-  user?: string;
-  name: string;
-  amount?: any;
-  dueDate: string;
-  recurrence?: string;
-  category?: string;
-  paymentMethod?: string;
-  notes?: string;
-  status?: string;
-  createdAt?: string;
-  daysBefore?: string;
-  timeOfDay?: string;
-  type?: string;
-  __v?: number;
-}
-
-export interface IAllBillsRes {
-  success: boolean;
-  message: string;
-  totalBills: number;
-  totalPages: number;
-  currentPage: number;
-  limit: number;
-  sortBy: string;
-  order: 'asc' | 'desc';
-  upcomingBills: IBills[];
-}
-
-export interface IPastBill {
-  _id: string;
-  user: string;
-  name: string;
-  amount: number;
-  dueDate: string;
-  recurrence: string;
-  category: string;
-  paymentMethod: string;
-  notes: string;
-  status: string;
-  createdAt: string;
-  __v: number;
-}
-
-export interface IPastBillsRes {
-  success: boolean;
-  count: number;
-  message: string;
-  pastBills: IBills[];
-}
+// IBills, IAllBillsRes, IPastBill, IPastBillsRes moved to modules/Bills/types/index.ts
 
 // Saving Screen Props
 export interface IActiveGoals {
@@ -460,27 +400,7 @@ export interface MonthlyBudgetResponse {
 
 // RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
-export interface NextUpcomingBill {
-  _id: string;
-  user: string;
-  name: string;
-  amount: number;
-  dueDate: string;
-  recurrence: string;
-  category: string;
-  paymentMethod: string;
-  notes: string;
-  status: string;
-  createdAt: string;
-  __v: number;
-}
-
-export interface NextUpcomingBillResponse {
-  success: boolean;
-  message: string;
-  count: number;
-  upcomingBills: NextUpcomingBill[];
-}
+// NextUpcomingBill and NextUpcomingBillResponse moved to modules/Bills/types/index.ts
 
 export interface DebtRepaymentMethod {
   totalInterestPaid: string; // e.g., "$41282.97"

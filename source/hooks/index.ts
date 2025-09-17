@@ -10,7 +10,7 @@ export { default as useKeyboard } from './useKeyboard';
 // API HOOKS
 // ====================
 export { default as useSaveDebt } from './useSaveDebt';
-export { default as useSaveBills } from './useSaveBills';
+// useSaveBills moved to modules/Bills/hooks
 export { useCheckEmail } from '../modules/Auth/Index';
 export { useVerifyCode } from '../modules/Auth/Index';
 export { useResendCode } from '../modules/Auth/Index';
@@ -38,9 +38,9 @@ export { default as useBudgetSummaryTable } from './useBudgetSummaryTable';
 export { default as useGetPaymentSchedule } from './useGetPaymentSchedule';
 export { default as useGetDebtComparision } from './useGetDebtComparision';
 // useGetBudgetVsExpenses moved to modules/Expenses/hooks
-export { default as useGetNextUpcomingBills } from './useGetNextUpcomingBills';
+// useGetNextUpcomingBills moved to modules/Bills/hooks
 // useGetExpensesCategories moved to modules/Expenses/hooks
-export { default as useUpdatePaymentStatusNew } from './useUpdatePaymentStatusNew';
+// useUpdatePaymentStatusNew moved to modules/Bills/hooks
 export { default as useUpdateDebtPaymentStatus } from './useUpdateDebtPaymentStatus';
 // useGetExpensesAgainstBudget moved to modules/Expenses/hooks
 export { default as useUpdateNotificationPreference } from './useUpdateNotificationPreference';

@@ -1,19 +1,18 @@
 import React from 'react';
-import {useTheme} from '../../../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {StyleSheet} from 'react-native';
-import {scale, verticalScale} from '../../../theme/scale';
-import { isPlatformIos } from '../../../utils/helper';
+import { useTheme } from '../../../hooks';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type';
+import { StyleSheet } from 'react-native';
+import { scale, verticalScale } from '../../../theme/scale';
 
 const useBillStyles = () => {
-  const {Colors, Fonts, Layout} = useTheme();
+  const { Colors, Fonts, Layout } = useTheme();
 
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
 
-  return {styles};
+  return { styles };
 };
 
 const stylesFn = (
@@ -55,7 +54,7 @@ const stylesFn = (
       // marginHorizontal:0,
       paddingVertical: scale(6),
       borderWidth: 1,
-      borderRadius:scale(100),
+      borderRadius: scale(100),
     },
     sortAndFilterContainer: {
       ...Layout.row,
@@ -139,9 +138,9 @@ const stylesFn = (
       marginTop: 0,
       right: 0,
     },
-    dropdownStyle:{
+    dropdownStyle: {
       width: scale(140),
-      left:'60%',
+      left: '60%',
     },
     categoryContainer: {
       flex: 0.47,
@@ -201,7 +200,7 @@ const stylesFn = (
     },
     billPriceContainer: {
       flexDirection: 'row',
-      marginTop:scale(5),
+      marginTop: scale(5),
       // backgroundColor:"red"
     },
     priceAndDueDateContainer: {
@@ -218,7 +217,7 @@ const stylesFn = (
       ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
-      marginTop:verticalScale(2),
+      marginTop: verticalScale(2),
     },
     editAndMarkAsPaidContainer: {
       flex: 0.5,
@@ -228,9 +227,9 @@ const stylesFn = (
     },
     editIconButton: {
       ...Layout.center,
-      paddingVertical:scale(4),
+      paddingVertical: scale(4),
       borderRadius: scale(20),
-      marginHorizontal:scale(5),
+      marginHorizontal: scale(5),
       paddingHorizontal: scale(12),
       backgroundColor: Colors.primaryColor,
     },
@@ -238,17 +237,17 @@ const stylesFn = (
       ...Fonts.sz10,
       ...Fonts.font500,
     },
-    sortingDropdwonContainer:{
+    sortingDropdwonContainer: {
       position: 'absolute',
       marginTop: scale(20),
       zIndex: 10,
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
-      width:scale(120),
-      height:scale(80),
+      width: scale(120),
+      height: scale(80),
     },
     sortOptionButton: {
-      flex:1,
+      flex: 1,
     },
     sortOptionText: {
       ...Fonts.smallFontSize,
