@@ -154,51 +154,7 @@ export interface IChartDataRes {
     };
   };
 }
-export interface IExpense {
-  amount: number;
-  category: string;
-  date: string;
-  isCustomCategory: boolean;
-  source: string;
-  userId: string;
-  __v: number;
-  _id: string;
-}
-export interface IGetExpensesRes {
-  categories: {amount: number; category: string}[];
-  expenses: IExpense[];
-  period: string;
-  message: string;
-  success: boolean;
-  totalExpenses: number;
-}
-export interface ISaveExpensesReq {
-  category: string;
-  amount: string;
-  date: string;
-}
-
-export interface HExpense {
-  _id: string;
-  userId: string;
-  amount: number;
-  category: string;
-  date: string;
-  isCustomCategory: boolean;
-  source: string;
-  linkedId?: string; // Optional since "Groceries" doesn't have it
-  __v: number;
-  monthYear: string;
-}
-
-export interface IFilteredExpensesResponse {
-  success: boolean;
-  message: string;
-  startDate: string;
-  endDate: string;
-  totalExpenses: number;
-  expenses: HExpense[];
-}
+// Expenses types moved to modules/Expenses/types/index.ts
 
 // const data = {
 //   success: true,
@@ -474,11 +430,7 @@ export interface INotificationPreferenceResponse {
 
 // Reporting types moved to modules/Reporting/types/index.ts
 
-export interface ExpenseCategoriesResponse {
-  success: boolean;
-  message: string;
-  categories: string[];
-}
+// ExpenseCategoriesResponse moved to modules/Expenses/types/index.ts
 
 // Dashboard Screen
 
@@ -506,22 +458,7 @@ export interface MonthlyBudgetResponse {
   data: MonthlyBudgetData[];
 }
 
-export interface RecentExpense {
-  _id: string;
-  userId: string;
-  amount: number;
-  category: string;
-  date: string; // ISO string format
-  isCustomCategory: boolean;
-  source: string;
-  __v: number;
-}
-
-export interface RecentExpensesResponse {
-  success: boolean;
-  message: string;
-  expenses: RecentExpense[];
-}
+// RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
 export interface NextUpcomingBill {
   _id: string;

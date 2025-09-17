@@ -1,12 +1,12 @@
 import {View, Text} from 'react-native';
 import React, {Fragment} from 'react';
 import {useTheme} from '../../../hooks';
-import {useBudgetStyles} from '../BudgetTracking';
+import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
 import {
   CustomizableSkeleton,
   Dropdown,
   Table,
-} from '../../common';
+} from '../../../components/common';
 import {moderateScale, scale} from '../../../theme/scale';
 
 export interface BudgetTableProps {
@@ -58,10 +58,17 @@ const ExpenseTable: React.FC<BudgetTableProps> = ({
               Layout.scrollSpaceBetween,
               Layout.alignItemsCenter,
             ]}>
-            <Text testID="section-heading" style={styles.heading}>Expense history</Text>
+            <Text testID="section-heading" style={styles.heading}>
+              Expense history
+            </Text>
             {getSummaryTableLoading ? (
               <>
-                <CustomizableSkeleton testID="customizable-skeleton-1" card={1} cardWidth={60} cardHeight={25} />
+                <CustomizableSkeleton
+                  testID="customizable-skeleton-1"
+                  card={1}
+                  cardWidth={60}
+                  cardHeight={25}
+                />
                 <CustomizableSkeleton
                   testID="customizable-skeleton-2"
                   card={1}

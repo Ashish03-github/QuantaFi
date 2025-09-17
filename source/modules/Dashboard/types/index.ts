@@ -18,22 +18,7 @@ export interface MonthlyBudgetResponse {
     data: MonthlyBudgetData[];
 }
 
-export interface RecentExpense {
-    _id: string;
-    userId: string;
-    amount: number;
-    category: string;
-    date: string; // ISO string format
-    isCustomCategory: boolean;
-    source: string;
-    __v: number;
-}
-
-export interface RecentExpensesResponse {
-    success: boolean;
-    message: string;
-    expenses: RecentExpense[];
-}
+// RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
 interface DatasetConfig {
     color: string;
@@ -92,22 +77,7 @@ export interface DebtStatusResponse {
     summary: DebtStatus;
 }
 
-export interface RecentExpense {
-    _id: string;
-    userId: string;
-    amount: number;
-    category: string;
-    date: string; // ISO string format
-    isCustomCategory: boolean;
-    source: string;
-    __v: number;
-}
-
-export interface RecentExpensesResponse {
-    success: boolean;
-    message: string;
-    expenses: RecentExpense[];
-}
+// RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
 export interface CategoryExpenditure {
     category: string;

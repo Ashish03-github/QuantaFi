@@ -1,8 +1,8 @@
 import { View, Text } from 'react-native';
 import React from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
 
 
 interface IDeleteGoalRes{

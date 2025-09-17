@@ -3,7 +3,7 @@ import useApi from './useApi';
 import {
   RecentExpense,
   RecentExpensesResponse,
-} from './index.type';
+} from '../modules/Expenses/types';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetRecentExpenses = () => {

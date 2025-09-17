@@ -1,9 +1,10 @@
 import { View, Text } from 'react-native';
 import React from 'react';
-import useApi from './useApi';
-import { ISaveExpensesReq, ISaveBudgetRes } from './index.type';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import { ISaveExpensesReq } from '../types';
+import { ISaveBudgetRes } from '../../../hooks/index.type';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
 
 const useSaveExpense = ({ id }: { id?: string }) => {
   const { loading: getOrSaveExpenseLoading, makeApiCall } = useApi({

@@ -1,8 +1,8 @@
 import { View, Text } from 'react-native';
 import React, { useCallback } from 'react';
-import { MonthlyBudgetData, MonthlyBudgetResponse } from './index.type';
-import useToast from './useToast';
-import useApi from './useApi';
+import { MonthlyBudgetData, MonthlyBudgetResponse } from '../../../hooks/index.type';
+import useToast from '../../../hooks/useToast';
+import useApi from '../../../hooks/useApi';
 import { useFocusEffect } from '@react-navigation/native';
 
 const useGetBudgetVsExpenses = () => {

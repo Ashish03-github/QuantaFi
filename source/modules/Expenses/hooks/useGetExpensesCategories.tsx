@@ -1,7 +1,7 @@
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {ExpenseCategoriesResponse} from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {ExpenseCategoriesResponse} from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetExpensesCategories = ({

@@ -1,7 +1,7 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
 import {useProfileStyle} from '../../../modules/Profile/components/page';
-import {Button} from '../../common';
+import {Button} from '../../../components/common';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
 import {btnOpacity} from '../../../theme/variables';

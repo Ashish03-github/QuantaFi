@@ -1,6 +1,11 @@
 import {View, Text, StyleSheet, GestureResponderEvent} from 'react-native';
 import React from 'react';
-import {Button, Dropdown, IncDecInputBox, InputBox} from '../../common';
+import {
+  Button,
+  Dropdown,
+  IncDecInputBox,
+  InputBox,
+} from '../../../components/common';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';

@@ -1,7 +1,7 @@
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {HExpense, IFilteredExpensesResponse } from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {HExpense, IFilteredExpensesResponse } from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 type FormattedExpenseRow = string[];

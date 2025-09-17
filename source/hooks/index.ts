@@ -14,33 +14,33 @@ export { default as useSaveBills } from './useSaveBills';
 export { useCheckEmail } from '../modules/Auth/Index';
 export { useVerifyCode } from '../modules/Auth/Index';
 export { useResendCode } from '../modules/Auth/Index';
-export { default as useGetExpenses } from './useGetExpenses';
+// useGetExpenses moved to modules/Expenses/hooks
 export { default as useGetCategory } from './useGetCategory';
 export { default as useGetDebtStatus } from './useGetDebtStatus';
 export { useVerifyEmail } from '../modules/Auth/Index';
-export { default as useSaveExpense } from './useSaveExpense';
+// useSaveExpense moved to modules/Expenses/hooks
 export { default as useRefreshToken } from './useRefreshToken';
 export { default as useUpdateBudget } from './useUpdateBudget';
 export { default as useGetActiveDebt } from './useGetActiveDebt';
 export { default as useDeleteBudget } from './useDeleteBudget';
 export { default as useSnoozeReminder } from './useSnoozeReminder';
-export { default as useDeleteExpenses } from './useDeleteExpenses';
+// useDeleteExpenses moved to modules/Expenses/hooks
 export { default as useGetOrSaveBudget } from './useGetOrSaveBudget';
 export { useRegisterAccount } from '../modules/Auth/Index';
 export { useSignInWithGoogle } from '../modules/Auth/Index';
 export { useGetNotifications } from '../modules/Notification';
 export { default as useGetBudgetSummary } from './useGetBudgetSummary';
-export { default as useGetExpensesChart } from './useGetExpensesChart';
+// useGetExpensesChart moved to modules/Expenses/hooks
 export { default as useGetRecentExpenses } from './useGetRecentExpenses';
 export { default as useUpdateDeviceToken } from './useUpdateDeviceToken';
-export { default as useGetExpenseHistory } from './useGetExpenseHistory';
+// useGetExpenseHistory moved to modules/Expenses/hooks
 export { default as useBudgetSummaryTable } from './useBudgetSummaryTable';
 export { default as useGetPaymentSchedule } from './useGetPaymentSchedule';
 export { default as useGetDebtComparision } from './useGetDebtComparision';
-export { default as useGetBudgetVsExpenses } from './useGetBudgetVsExpenses';
+// useGetBudgetVsExpenses moved to modules/Expenses/hooks
 export { default as useGetNextUpcomingBills } from './useGetNextUpcomingBills';
-export { default as useGetExpensesCategories } from './useGetExpensesCategories';
+// useGetExpensesCategories moved to modules/Expenses/hooks
 export { default as useUpdatePaymentStatusNew } from './useUpdatePaymentStatusNew';
 export { default as useUpdateDebtPaymentStatus } from './useUpdateDebtPaymentStatus';
-export { default as useGetExpensesAgainstBudget } from './useGetExpensesAgainstBudget';
+// useGetExpensesAgainstBudget moved to modules/Expenses/hooks
 export { default as useUpdateNotificationPreference } from './useUpdateNotificationPreference';

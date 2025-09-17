@@ -1,9 +1,9 @@
 import React, {Fragment, useCallback, useEffect, useState} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
-import {Dropdown, DropdownSkeleton} from '../../common';
-import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
-import useBudgetStyles from '../BudgetTracking/useBudgetStyles';
+import {Dropdown, DropdownSkeleton} from '../../../components/common';
+import BudgetChartSkeleton from '../../../components/pages/BudgetTracking/BudgetChartSkeleton';
+import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../theme/layout';
@@ -30,7 +30,9 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
   const {styles} = useBudgetStyles();
 
   const getGiftedChartData = () => {
-    if (!chartData || !chartData.data || !chartData.xAxisData) {return {bar: [], line: []};}
+    if (!chartData || !chartData.data || !chartData.xAxisData) {
+      return {bar: [], line: []};
+    }
 
     const xLabels = chartData.xAxisData;
     const barValues = chartData.data.barData?.dataSets?.[0]?.values || [];
@@ -84,7 +86,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
         startDate: fromDate.toISOString().split('T')[0],
         endDate: toDate.toISOString().split('T')[0],
       });
-    }, [currentChartData])
+    }, [currentChartData]),
   );
 
   const lineConfig = {
@@ -97,13 +99,15 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
 
   return (
     <Fragment>
-      { barData.length > 0 ?
+      {barData.length > 0 ? (
         <View testID="expense-chart-section" style={styles.chartContainer}>
-          <Text testID="expense-chart-heading" style={styles.heading}>Expenses</Text>
+          <Text testID="expense-chart-heading" style={styles.heading}>
+            Expenses
+          </Text>
 
           <View style={styles.dropdown}>
             {getChartDataLoading ? (
-              <DropdownSkeleton testID="dropdown-skeleton"  />
+              <DropdownSkeleton testID="dropdown-skeleton" />
             ) : (
               <Dropdown
                 testID="month-dropdown"
@@ -124,13 +128,19 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
             <View>
               <View testID="budget-legend" style={styles.legend}>
                 <View
-                  style={[styles.legendBox, {backgroundColor: Colors.backgroundColor2}]}
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.backgroundColor2},
+                  ]}
                 />
                 <Text style={styles.legendText}>Budget</Text>
               </View>
               <View testID="expense-legend" style={styles.legend}>
                 <View
-                  style={[styles.legendBox, {backgroundColor: Colors.primaryColor}]}
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.primaryColor},
+                  ]}
                 />
                 <Text style={styles.legendText}>Expense</Text>
               </View>
@@ -159,17 +169,24 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               spacing={(SCREEN_WIDTH - scale(40)) / 5 - scale(35)}
               xAxisLabelTextStyle={styles.graphLabelMarkerTextStyle}
               lineConfig={lineConfig}
-              renderTooltip={(item:{ value:number,marker:string }, index:number) =>
+              renderTooltip={(
+                item: {value: number; marker: string},
+                index: number,
+              ) =>
                 item.value === 0 ? null : (
-                  <View key={index.toString()} style={styles.graphLabelContainerStyle}>
-                    <Text style={styles.graphLabelMarkerTextStyle}>{item.marker}</Text>
+                  <View
+                    key={index.toString()}
+                    style={styles.graphLabelContainerStyle}>
+                    <Text style={styles.graphLabelMarkerTextStyle}>
+                      {item.marker}
+                    </Text>
                   </View>
                 )
               }
             />
           ) : null}
         </View>
-        : null }
+      ) : null}
     </Fragment>
   );
 };
@@ -196,4 +213,3 @@ const styles = StyleSheet.create({
 });
 
 export default ExpenseChart;
-

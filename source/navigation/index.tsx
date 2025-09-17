@@ -8,7 +8,6 @@ import {
 import {
   BudgetTrackingScreen,
   DebtManagement,
-  ExpensesScreen,
   ForgotPasswordScreen,
   // HomeScreen,
   LoginScreen,
@@ -70,6 +69,7 @@ import {HomeScreen} from '../modules/Dashboard';
 // Analytics imports
 import {analyticsService} from '../utils/analytics';
 import {ReportingScreen} from '../modules/Reporting';
+import {ExpensesScreen} from '../modules/Expenses';
 
 export type RootStackParamList = {
   Root: undefined;

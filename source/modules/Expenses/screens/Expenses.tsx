@@ -1,32 +1,33 @@
 import {View} from 'react-native';
 import React from 'react';
-import {Content, BannerAdComponent} from '../components/common';
-import {ButtonProps} from '../components/common/Button';
-import {getMonthIndex, getMonthName, monthToIndex} from '../utils/datetime';
+import {Content, BannerAdComponent} from '../../../components/common';
+import {ButtonProps} from '../../../components/common/Button';
 import {
-  useBudgetSummaryTable,
+  getMonthIndex,
+  getMonthName,
+  monthToIndex,
+} from '../../../utils/datetime';
+import {
   useDeleteExpenses,
-  useGetCategory,
   useGetExpenseHistory,
   useGetExpenses,
   useGetExpensesCategories,
   useGetExpensesChart,
   useSaveExpense,
-  useTheme,
 } from '../hooks';
-import {BudgetTable, useBudgetStyles} from '../components/pages/BudgetTracking';
+import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
 import {
   AddEditExpense,
   DeleteExpenses,
   ExpenseChart,
   ExpensesData,
   ExpenseTable,
-} from '../components/pages/Expenses';
-import {SCREEN_HEIGHT} from '../theme/layout';
-import {ISaveBudgetRes, ISaveExpensesReq} from '../hooks/index.type';
-import {scale, verticalScale} from '../theme/scale';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import adUnits from '../utils/bannerAdsId';
+} from '../components';
+import {useTheme} from '../../../hooks';
+import {ISaveExpensesReq} from '../../../hooks/index.type';
+import {scale, verticalScale} from '../../../theme/scale';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
 
 interface ICategory {
   label: string;
@@ -275,8 +276,12 @@ const ExpensesScreen = () => {
       if (monInd === 11) {
         setCurrentMonth(getMonthName(0));
         setCurrentYear(prev => prev + 1);
-      } else {setCurrentMonth(getMonthName(monInd + 1));}
-    } else {setCurrentYear(prev => prev + 1);}
+      } else {
+        setCurrentMonth(getMonthName(monInd + 1));
+      }
+    } else {
+      setCurrentYear(prev => prev + 1);
+    }
     CrashReporter.logEvent('Month/Year Navigated Next', {
       currentMonth,
       currentYear,
@@ -289,8 +294,12 @@ const ExpensesScreen = () => {
       if (monInd === 0) {
         setCurrentMonth(getMonthName(11));
         setCurrentYear(prev => prev - 1);
-      } else {setCurrentMonth(getMonthName(monInd - 1));}
-    } else {setCurrentYear(prev => prev - 1);}
+      } else {
+        setCurrentMonth(getMonthName(monInd - 1));
+      }
+    } else {
+      setCurrentYear(prev => prev - 1);
+    }
     CrashReporter.logEvent('Month/Year Navigated Previous', {
       currentMonth,
       currentYear,
