@@ -222,84 +222,7 @@ export interface ISaveGoalsRes {
   };
 }
 
-// Debt Management
-export interface Debt {
-  _id: string;
-  name: string;
-  initialAmount: number;
-  interestRate: number;
-  minimumPayment: number;
-  status: string;
-  dueDate: string;
-  createdAt: string;
-  updatedAt: string;
-  user: string;
-  timeOfDay:string;
-  daysBefore:string;
-  __v: number;
-}
-
-export interface DebtsByIdResponse {
-  success: boolean;
-  message: string;
-  strategy: string;
-  debt: Debt;
-}
-
-export interface DebtsResponse {
-  success: boolean;
-  message: string;
-  warning?:string
-  strategy: string;
-  debt: Debt[];
-}
-
-export interface DebtMethod {
-  totalInterestPaid: string;
-}
-
-export interface DebtSummary {
-  totalRemainingDebt: string;
-  estimatedDebtFreeTime: string;
-  totalInterestSaved: string;
-  methods: {
-    snowball: DebtMethod;
-    avalanche: DebtMethod;
-  };
-}
-
-export interface DebtSummaryResponse {
-  success: boolean;
-  message: string;
-  summary: DebtSummary;
-}
-
-export interface DebtComparisonResponse {
-  success: boolean;
-  message: string;
-  totalRemainingDebt: string;
-  snowballMethod: DebtMethodInfo;
-  avalancheMethod: DebtMethodInfo;
-}
-
-export interface DebtMethodInfo {
-  totalInterestPaid: string;
-  estimatedTimeToDebtFree: string;
-  totalInterestSaved: string;
-}
-
-export interface PaymentSchedule {
-  debtName: string;
-  interest: string;
-  month: string;
-  principal: string;
-}
-
-export interface PaymentScheduleResponse {
-  success: boolean;
-  message: string;
-  schedule: PaymentSchedule[];
-}
+// Debt Management types moved to modules/Debt/types/index.ts
 
 interface DatasetConfig {
   color: string;
@@ -316,26 +239,7 @@ interface Dataset {
   label: string;
   values: DatasetValue[];
 }
-export interface DebtProgressDataset {
-  label: string;
-  data: number[];
-  datasets: Dataset[];
-  borderColor: string;
-  backgroundColor: string;
-  tension: number;
-}
-export interface DebtProgressResponse {
-  success: boolean;
-  message: string;
-  labels: string[];
-  xAxisData: string[];
-  // datasets: Dataset[];
-  datasets: {
-    config: {circleColor: string; color: string};
-    label: string;
-    values?: Array<number | LineValue>;
-  }[];
-}
+// DebtProgressDataset and DebtProgressResponse moved to modules/Debt/types/index.ts
 
 // Profile
 export interface UserProfileResponse {
@@ -402,25 +306,7 @@ export interface MonthlyBudgetResponse {
 
 // NextUpcomingBill and NextUpcomingBillResponse moved to modules/Bills/types/index.ts
 
-export interface DebtRepaymentMethod {
-  totalInterestPaid: string; // e.g., "$41282.97"
-}
-
-export interface DebtStatus {
-  totalRemainingDebt: string;
-  estimatedDebtFreeTime: string;
-  methods: {
-    snowball: DebtRepaymentMethod;
-    avalanche: DebtRepaymentMethod;
-  };
-  totalInterestSaved: string;
-}
-
-export interface DebtStatusResponse {
-  success: boolean;
-  message: string;
-  summary: DebtStatus;
-}
+// DebtRepaymentMethod, DebtStatus, and DebtStatusResponse moved to modules/Debt/types/index.ts
 
 export interface CategoryExpenditure {
   category: string;

@@ -1,18 +1,15 @@
 import {View, Text, processColor} from 'react-native';
 import React, {useCallback} from 'react';
-import {useBudgetStyles} from '../BudgetTracking';
+import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
 import {LineDataset, LineDatasetConfig} from 'react-native-charts-wrapper';
-import {Chart} from '../../common';
-import {
-  useGetActiveDebt,
-  useGetExpensesAgainstBudget,
-  useTheme,
-} from '../../../hooks';
+import {Chart} from '../../../components/common';
+import {useGetActiveDebt, useGetDebtChartData} from '../hooks';
+import {useGetExpensesAgainstBudget} from '../../Expenses/hooks';
+import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
-import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
+import BudgetChartSkeleton from '../../../components/pages/BudgetTracking/BudgetChartSkeleton';
 import {scale} from '../../../theme/scale';
-import useGetDebtChartData from '../../../hooks/useGetDebtChartData';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface BudgetChartProps {
@@ -170,10 +167,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
             <View>
               <View testID="legend-snowball" style={styles.legend}>
                 <View
-                  style={[
-                    styles.legendBox,
-                    {backgroundColor: Colors.green},
-                  ]} />
+                  style={[styles.legendBox, {backgroundColor: Colors.green}]}
+                />
                 <Text style={styles.legendText}>Snowball</Text>
               </View>
               <View testID="legend-avalanche" style={styles.legend}>
@@ -181,7 +176,8 @@ const DebtChart: React.FC<BudgetChartProps> = ({
                   style={[
                     styles.legendBox,
                     {backgroundColor: Colors.primaryColor},
-                  ]} />
+                  ]}
+                />
                 <Text style={styles.legendText}>Avalanche</Text>
               </View>
             </View>

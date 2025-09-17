@@ -7,13 +7,11 @@ import {
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
   BudgetTrackingScreen,
-  DebtManagement,
   ForgotPasswordScreen,
   // HomeScreen,
   LoginScreen,
   // MyProfile,
   RegisterScreen,
-  SavingScreen,
   SetupBudgetScreen,
   StartScreen,
   WelcomeScreen,
@@ -39,7 +37,6 @@ import {MyProfile} from '../modules/Profile/Index';
 import {IBills} from '../modules/Bills/types';
 import Savings from '../modules/Savings/screens/Savings';
 import {GoalDetails} from '../modules/Savings/components';
-import AddDebt from '../components/pages/Debt/AddDebt';
 import {NotificationScreen} from '../modules/Notification';
 import BootSplash from 'react-native-bootsplash';
 import {RootState} from '../redux/store';
@@ -69,6 +66,8 @@ import {HomeScreen} from '../modules/Dashboard';
 import {analyticsService} from '../utils/analytics';
 import {ReportingScreen} from '../modules/Reporting';
 import {ExpensesScreen} from '../modules/Expenses';
+import {SavingsScreen} from '../modules/Savings';
+import {DebtManagementScreen, AddDebtScreen} from '../modules/Debt';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -128,8 +127,8 @@ function Root() {
       <Drawer.Screen name="AddBill" component={AddBillsScreen} />
       <Drawer.Screen name="Reporting" component={ReportingScreen} />
       <Drawer.Screen name="MyProfile" component={MyProfile} />
-      <Drawer.Screen name="Debt" component={DebtManagement} />
-      <Drawer.Screen name="AddDebt" component={AddDebt} />
+      <Drawer.Screen name="Debt" component={DebtManagementScreen} />
+      <Drawer.Screen name="AddDebt" component={AddDebtScreen} />
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />

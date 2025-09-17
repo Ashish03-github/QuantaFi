@@ -1,8 +1,8 @@
 import { View, Text } from 'react-native';
 import React, { useCallback, useState } from 'react';
-import useApi from './useApi';
+import useApi from '../../../hooks/useApi';
 import { useFocusEffect } from '@react-navigation/native';
-import useToast from './useToast';
+import useToast from '../../../hooks/useToast';
 import {
     DebtSummary,
     DebtMethodInfo,
@@ -10,7 +10,7 @@ import {
     DebtComparisonResponse,
     DebtStatus,
     DebtStatusResponse,
-} from './index.type';
+} from '../types';
 
 const useGetDebtStatus = () => {
     const [ debtStatus, setDebtStatus] = useState<DebtStatusResponse>();

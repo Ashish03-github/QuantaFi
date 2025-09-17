@@ -2,13 +2,9 @@ import {View, Text, FlatList} from 'react-native';
 import React from 'react';
 import useDebtStyle from './useDebtStyle';
 import {scale} from '../../../theme/scale';
-import {
-  useGetActiveDebt,
-  useGetDebtComparision,
-  useGetPaymentSchedule,
-} from '../../../hooks';
+import {useGetActiveDebt, useGetPaymentSchedule} from '../hooks';
 import PaymentScheduleItem from './PaymentScheduleItem';
-import {CustomizableSkeleton} from '../../common';
+import {CustomizableSkeleton} from '../../../components/common';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface IPaymentSchedule {

@@ -1,9 +1,9 @@
 
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
-import { Debt, DebtsByIdResponse, DebtsResponse } from './index.type';
+import { Debt, DebtsByIdResponse, DebtsResponse } from '../types';
 
 export const initialGoalState:Debt = {
   __v: 0,

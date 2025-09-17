@@ -1,8 +1,8 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {Debt, DebtsResponse, PaymentSchedule, PaymentScheduleResponse } from './index.type';
-import useToast from './useToast';
+import useApi from '../../../hooks/useApi';
+import {Debt, DebtsResponse, PaymentSchedule, PaymentScheduleResponse } from '../types';
+import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
 const useGetPaymentSchedule = () => {

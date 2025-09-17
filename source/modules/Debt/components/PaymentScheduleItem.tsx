@@ -1,7 +1,7 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import useDebtStyle from './useDebtStyle';
-import {PaymentSchedule} from '../../../hooks/index.type';
+import {PaymentSchedule} from '../types';
 import {formatCurrency} from '../../../utils/formattedText';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 

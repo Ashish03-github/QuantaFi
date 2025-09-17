@@ -1,8 +1,9 @@
 import React from 'react';
-import useApi from './useApi';
-import {ISaveBillRes, IBills} from './index.type';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import {ISaveBillRes} from '../../../hooks/index.type';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
+import {IBills} from '../../Bills/types';
 
 const useUpdateDebtPaymentStatus = (debtId?: string) => {
   const {loading: updatePaymentStatusLoading, makeApiCall} = useApi({

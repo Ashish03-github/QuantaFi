@@ -2,35 +2,34 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 
-import {DrawerNavigation} from '../navigation';
+import {DrawerNavigation} from '../../../navigation';
 import {
   BannerAdComponent,
   Button,
   Content,
   CustomizableSkeleton,
-} from '../components/common';
-import {ButtonProps} from '../components/common/Button';
+} from '../../../components/common';
+import {ButtonProps} from '../../../components/common/Button';
 import {
   useGetActiveDebt,
   useGetDebtComparision,
   useGetPaymentSchedule,
-  useTheme,
   useUpdateDebtPaymentStatus,
 } from '../hooks';
 import useGetDebtChartData from '../hooks/useGetDebtChartData';
-import {IBills} from '../hooks/index.type';
-
-import {verticalScale} from '../theme/scale';
-import useDebtStyle from '../components/pages/Debt/useDebtStyle';
+import {verticalScale} from '../../../theme/scale';
+import {useDebtStyle} from '../components';
 import {
   ActiveDebts,
   DebtSummary,
   PaymentSchedule,
-} from '../components/pages/Debt';
-import DebtChart from '../components/pages/Debt/DebtChart';
-import {isPlatformIos} from '../utils/helper';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import adUnits from '../utils/bannerAdsId';
+  DebtChart,
+} from '../components';
+import {isPlatformIos} from '../../../utils/helper';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
+import {useTheme} from '../../../hooks';
+import {IBills} from '../../Bills/types';
 
 export interface IfilterState {
   startDate: string;
@@ -75,7 +74,9 @@ const DebtManagement = () => {
     useUpdateDebtPaymentStatus(selectedBill?._id);
 
   useEffect(() => {
-    if (!selectedBill?._id) {return;}
+    if (!selectedBill?._id) {
+      return;
+    }
     const updateAndRefresh = async () => {
       try {
         await updateDebtPaymentStatus({

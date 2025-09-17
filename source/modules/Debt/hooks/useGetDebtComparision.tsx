@@ -1,14 +1,14 @@
 import {View, Text} from 'react-native';
 import React, {useCallback, useState} from 'react';
-import useApi from './useApi';
+import useApi from '../../../hooks/useApi';
 import {useFocusEffect} from '@react-navigation/native';
-import useToast from './useToast';
+import useToast from '../../../hooks/useToast';
 import {
   DebtSummary,
   DebtMethodInfo,
   DebtSummaryResponse,
   DebtComparisonResponse,
-} from './index.type';
+} from '../types';
 
 const useGetDebtComparision = () => {
   const [comparisonData, setComparisionData] =

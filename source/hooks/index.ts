@@ -9,19 +9,19 @@ export { default as useKeyboard } from './useKeyboard';
 // ====================
 // API HOOKS
 // ====================
-export { default as useSaveDebt } from './useSaveDebt';
+// useSaveDebt moved to modules/Debt/hooks
 // useSaveBills moved to modules/Bills/hooks
 export { useCheckEmail } from '../modules/Auth/Index';
 export { useVerifyCode } from '../modules/Auth/Index';
 export { useResendCode } from '../modules/Auth/Index';
 // useGetExpenses moved to modules/Expenses/hooks
 export { default as useGetCategory } from './useGetCategory';
-export { default as useGetDebtStatus } from './useGetDebtStatus';
+// useGetDebtStatus moved to modules/Debt/hooks
 export { useVerifyEmail } from '../modules/Auth/Index';
 // useSaveExpense moved to modules/Expenses/hooks
 export { default as useRefreshToken } from './useRefreshToken';
 export { default as useUpdateBudget } from './useUpdateBudget';
-export { default as useGetActiveDebt } from './useGetActiveDebt';
+// useGetActiveDebt moved to modules/Debt/hooks
 export { default as useDeleteBudget } from './useDeleteBudget';
 export { default as useSnoozeReminder } from './useSnoozeReminder';
 // useDeleteExpenses moved to modules/Expenses/hooks
@@ -35,12 +35,12 @@ export { default as useGetRecentExpenses } from './useGetRecentExpenses';
 export { default as useUpdateDeviceToken } from './useUpdateDeviceToken';
 // useGetExpenseHistory moved to modules/Expenses/hooks
 export { default as useBudgetSummaryTable } from './useBudgetSummaryTable';
-export { default as useGetPaymentSchedule } from './useGetPaymentSchedule';
-export { default as useGetDebtComparision } from './useGetDebtComparision';
+// useGetPaymentSchedule moved to modules/Debt/hooks
+// useGetDebtComparision moved to modules/Debt/hooks
 // useGetBudgetVsExpenses moved to modules/Expenses/hooks
 // useGetNextUpcomingBills moved to modules/Bills/hooks
 // useGetExpensesCategories moved to modules/Expenses/hooks
 // useUpdatePaymentStatusNew moved to modules/Bills/hooks
-export { default as useUpdateDebtPaymentStatus } from './useUpdateDebtPaymentStatus';
+// useUpdateDebtPaymentStatus moved to modules/Debt/hooks
 // useGetExpensesAgainstBudget moved to modules/Expenses/hooks
 export { default as useUpdateNotificationPreference } from './useUpdateNotificationPreference';

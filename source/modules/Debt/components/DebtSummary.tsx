@@ -1,9 +1,9 @@
 import {View, Text, StyleProp, ViewStyle} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import useDebtStyle from './useDebtStyle';
-import {useGetActiveDebt, useGetDebtComparision} from '../../../hooks';
-import {CustomizableSkeleton} from '../../common';
-import {DebtMethodInfo} from '../../../hooks/index.type';
+import {useGetActiveDebt, useGetDebtComparision} from '../hooks';
+import {CustomizableSkeleton} from '../../../components/common';
+import {DebtMethodInfo} from '../types';
 import {formatCurrency} from '../../../utils/formattedText';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 

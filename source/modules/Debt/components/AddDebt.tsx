@@ -1,8 +1,14 @@
 import {View, StyleSheet} from 'react-native';
 import React from 'react';
-import {BannerAdComponent, Button, Content, InputBox} from '../../common';
+import {
+  BannerAdComponent,
+  Button,
+  Content,
+  InputBox,
+} from '../../../components/common';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
-import {useSaveDebt, useTheme} from '../../../hooks';
+import {useSaveDebt, useGetDebtDetailsById} from '../hooks';
+import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {
   DaysBeforeDueDate,
@@ -11,17 +17,16 @@ import {
 import Calander from '../../../../assets/icons/Calander';
 import Dollar from '../../../../assets/icons/Dollar';
 import BillCheck from '../../../../assets/icons/BillCheck';
-import DropdownComponent from '../../common/Dropdown';
+import DropdownComponent from '../../../components/common/Dropdown';
 import {scale, verticalScale} from '../../../theme/scale';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {validateAddDebtForm} from '../../../utils/validations';
-import SingleDatePicker from '../../common/SingleDatePicker';
+import SingleDatePicker from '../../../components/common/SingleDatePicker';
 import {DrawerNavigation} from '../../../navigation';
 import {NotificationPreferencesSection} from '../../../modules/Bills/components';
 import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
-import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
 import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';

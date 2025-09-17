@@ -1,8 +1,9 @@
 import React from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
-import {DebtsResponse, IBills, ISaveBillRes} from './index.type';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
+import {DebtsResponse} from '../types';
+import {IBills, ISaveBillRes} from '../../../hooks/index.type';
+import analyticsService from '../../../utils/analytics';
 
 interface DebtPayload {
   name: string;

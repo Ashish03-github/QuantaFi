@@ -4,7 +4,7 @@ import useDebtStyle from './useDebtStyle';
 import {EditIcon} from '../../../../assets/icons';
 import {btnOpacity} from '../../../theme/variables';
 import {useTheme, useToast} from '../../../hooks';
-import {Debt} from '../../../hooks/index.type';
+import {Debt} from '../types';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import {formatCurrency} from '../../../utils/formattedText';
@@ -48,7 +48,10 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
 
       <View style={styles.billDetailsTextContainer}>
         <View style={{flex: 0.8}}>
-          <Text testID="debt-min-label" ellipsizeMode="tail" style={styles.billDetailsText}>
+          <Text
+            testID="debt-min-label"
+            ellipsizeMode="tail"
+            style={styles.billDetailsText}>
             Minimum Payment
           </Text>
         </View>

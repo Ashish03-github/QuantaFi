@@ -1,11 +1,11 @@
 import {View, Text, FlatList} from 'react-native';
 import React from 'react';
 import {scale} from '../../../theme/scale';
-import {useGetActiveDebt} from '../../../hooks';
+import {useGetActiveDebt} from '../hooks';
 import DebtCard from './DebtCard';
-import {CustomizableSkeleton} from '../../common';
+import {CustomizableSkeleton} from '../../../components/common';
 import useDebtStyle from './useDebtStyle';
-import {IBills} from '../../../hooks/index.type';
+import {IBills} from '../../Bills/types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface IActiveDebts {
