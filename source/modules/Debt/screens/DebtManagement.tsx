@@ -29,7 +29,7 @@ import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import adUnits from '../../../utils/bannerAdsId';
 import {useTheme} from '../../../hooks';
-import {IBills} from '../../Bills/types';
+import {Debt} from '../types';
 
 export interface IfilterState {
   startDate: string;
@@ -58,7 +58,7 @@ const DebtManagement = () => {
   const [selectedTab, setSelectedTab] = useState<
     'snowballMethod' | 'avalancheMethod'
   >('snowballMethod');
-  const [selectedBill, setSelectedBill] = useState<IBills | null>(null);
+  const [selectedBill, setSelectedBill] = useState<Debt | null>(null);
   const [currentBottomSheet, setCurrentBottomSheet] = useState<
     'addEdit' | 'calendar' | 'selectStartDate' | 'selectEndDate' | ''
   >('');
@@ -79,16 +79,12 @@ const DebtManagement = () => {
     }
     const updateAndRefresh = async () => {
       try {
-        await updateDebtPaymentStatus({
-          ...selectedBill,
-          status: 'Paid',
-          type: 'email',
-        });
+        await updateDebtPaymentStatus(selectedBill);
 
         CrashReporter.logEvent('Debt marked as paid', {
           debtId: selectedBill._id,
           name: selectedBill.name,
-          amount: selectedBill.amount,
+          minimumPayment: selectedBill.minimumPayment,
         });
 
         setSelectedBill(null);
@@ -221,17 +217,17 @@ const DebtManagement = () => {
           </View>
         </LoadingOrContent>
 
-        <DebtSummary loading={isLoading} activeTab={selectedTab} />
+        <DebtSummary loading={isLoading} activeTab={selectedTab} activeDebt={activeDebt} />
 
         <ActiveDebts
           loading={isLoading}
           activeDebt={activeDebt}
-          onMarkPaid={bill => {
-            setSelectedBill(bill);
+          onMarkPaid={debt => {
+            setSelectedBill(debt);
             getActiveDebts();
             CrashReporter.logEvent('Triggered mark as paid', {
-              debtId: bill._id,
-              name: bill.name,
+              debtId: debt._id,
+              name: debt.name,
             });
           }}
         />

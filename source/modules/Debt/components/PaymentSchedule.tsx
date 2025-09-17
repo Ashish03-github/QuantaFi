@@ -37,7 +37,7 @@ const PaymentSchedule = ({loading}: IPaymentSchedule) => {
 
   return (
     <>
-      {schedules?.length > 0 && activeDebt.length > 0 ? (
+      {schedules?.length > 0 && activeDebt && activeDebt.length > 0 ? (
         <View style={{marginBottom: scale(20)}}>
           <Text testID="monthly-heading" style={styles.monthlyHeadingText}>
             Monthly Payment Schedule

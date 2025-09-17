@@ -64,11 +64,7 @@ export const useDebtController = ({
 
   const handleUpdateDebtPaymentStatus = React.useCallback(async (debt: Debt) => {
     try {
-      await updateDebtPaymentStatus({
-        ...debt,
-        status: 'Paid',
-        type: 'email',
-      });
+      await updateDebtPaymentStatus(debt);
       // Refresh all debt data after updating
       await refreshAllDebtData();
     } catch (error) {

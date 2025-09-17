@@ -5,7 +5,7 @@ import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 import { Debt, DebtsByIdResponse, DebtsResponse } from '../types';
 
-export const initialGoalState:Debt = {
+export const initialDebtState: Debt = {
   __v: 0,
   _id: '',
   name: '',
@@ -17,12 +17,13 @@ export const initialGoalState:Debt = {
   createdAt: '',
   updatedAt: '',
   user: '',
-  timeOfDay:'',
-  daysBefore:'',
+  timeOfDay: '',
+  daysBefore: '',
+  type: '',
 };
 
 const useGetDebtDetailsById = (id?:string) => {
-  const [debt, setDebt] = React.useState<Debt>(initialGoalState);
+  const [debt, setDebt] = React.useState<Debt>(initialDebtState);
   const {loading:isDebtLoading , makeApiCall} = useApi({
     url: `/auth/debts/${id}`,
     method: 'GET',
@@ -36,10 +37,10 @@ const useGetDebtDetailsById = (id?:string) => {
     }
 
     if (!response?.success && response?.message) {
-      setDebt(initialGoalState);
+      setDebt(initialDebtState);
     }
     if (error) {
-      setDebt(initialGoalState);
+      setDebt(initialDebtState);
     }
   };
 

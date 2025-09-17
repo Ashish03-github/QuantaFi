@@ -10,6 +10,7 @@ import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useSaveDebt, useGetDebtDetailsById} from '../hooks';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {DebtFormData} from '../types';
 import {
   DaysBeforeDueDate,
   generateTimeSlots,
@@ -148,8 +149,8 @@ const AddDebt = () => {
         dueDate: state.dueDate.value,
         daysBefore: state.daysBefore.value,
         interestRate: state.interestRate.value,
-        initialAmount: state.initialAmount.numericValue,
-        minimumPayment: state.minimumPayment.numericValue,
+        initialAmount: state.initialAmount.numericValue.toString(),
+        minimumPayment: state.minimumPayment.numericValue.toString(),
       };
 
       try {
@@ -157,7 +158,7 @@ const AddDebt = () => {
         let {response} = await saveDebt(data);
         if (response?.success) {
           CrashReporter.logEvent('Debt saved successfully', {
-            id: response.debt,
+            id: response.debts,
           });
           setState(initialState);
           navigation.navigate('Debt');

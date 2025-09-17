@@ -153,6 +153,7 @@ const DebtChart: React.FC<BudgetChartProps> = ({
     <>
       {!getChartDataLoading &&
       chartDatasets.length > 0 &&
+      activeDebt &&
       activeDebt.length > 0 ? (
         <View style={styles.chartContainer}>
           <View style={styles.dropdown}>

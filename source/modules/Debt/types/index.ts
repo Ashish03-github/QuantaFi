@@ -10,6 +10,10 @@ export interface Debt {
   type: string;
   daysBefore: string;
   createdAt: string;
+  updatedAt?: string;
+  status?: string;
+  user?: string;
+  timeOfDay?: string;
   __v: number;
 }
 
@@ -25,11 +29,13 @@ export interface DebtsResponse {
   message: string;
   warning?: string;
   strategy: string;
-  debt: Debt[];
+  debts: Debt[];
 }
 
 export interface DebtMethod {
   totalInterestPaid: string;
+  estimatedTimeToDebtFree?: string;
+  totalInterestSaved?: string;
 }
 
 export interface DebtSummary {
@@ -66,8 +72,8 @@ export interface PaymentSchedule {
   debtName: string;
   month: string;
   paymentAmount: number;
-  principalAmount: number;
-  interestAmount: number;
+  principal: string;
+  interest: string;
   remainingBalance: number;
 }
 
@@ -188,17 +194,17 @@ export interface UseDebtControllerReturn {
 }
 
 // Dataset types for charts
-interface DatasetConfig {
+export interface DatasetConfig {
   color: string;
   circleColor: string;
 }
 
-interface DatasetValue {
+export interface DatasetValue {
   date: string;
   amount: number;
 }
 
-interface Dataset {
+export interface Dataset {
   config: DatasetConfig;
   label: string;
   values: DatasetValue[];

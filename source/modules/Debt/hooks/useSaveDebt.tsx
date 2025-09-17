@@ -1,20 +1,11 @@
 import React from 'react';
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
-import {DebtsResponse} from '../types';
-import {IBills, ISaveBillRes} from '../../../hooks/index.type';
+import {DebtsResponse, DebtPayload} from '../types';
+import {ISaveBillRes} from '../../../hooks/index.type';
 import analyticsService from '../../../utils/analytics';
 
-interface DebtPayload {
-  name: string;
-  initialAmount: string | number;
-  interestRate: string | number;
-  minimumPayment: string | number;
-  dueDate: string;
-  daysBefore: string;
-  // timeOfDay: string;
-  type: string;
-}
+// Using DebtPayload from types instead of local interface
 
 const useSaveDebt = (debtId?: string) => {
   const {loading, makeApiCall} = useApi({
@@ -53,11 +44,11 @@ const useSaveDebt = (debtId?: string) => {
           oldDebtDetails?.minimumPayment,
           oldDebtDetails?.dueDate,
           oldDebtDetails?.interestRate,
-          oldDebtDetails?.daysBefore,
+          Number(oldDebtDetails?.daysBefore),
         );
       } else {
         analyticsService.logDebtAdded(
-          response.debt?.[0]?._id || 'unknown',
+          response.debts?.[0]?._id || 'unknown',
           Number(formData.initialAmount),
           formData.type,
           formData.dueDate,

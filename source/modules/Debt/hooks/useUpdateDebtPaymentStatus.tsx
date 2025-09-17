@@ -3,7 +3,7 @@ import useApi from '../../../hooks/useApi';
 import {ISaveBillRes} from '../../../hooks/index.type';
 import useToast from '../../../hooks/useToast';
 import analyticsService from '../../../utils/analytics';
-import {IBills} from '../../Bills/types';
+import {Debt} from '../types';
 
 const useUpdateDebtPaymentStatus = (debtId?: string) => {
   const {loading: updatePaymentStatusLoading, makeApiCall} = useApi({
@@ -12,15 +12,15 @@ const useUpdateDebtPaymentStatus = (debtId?: string) => {
   });
   const {showToast} = useToast();
 
-  const updateDebtPaymentStatus = async (formData: IBills) => {
-    const {response, error} = await makeApiCall<IBills, ISaveBillRes>(formData);
+  const updateDebtPaymentStatus = async (formData: Debt) => {
+    const {response, error} = await makeApiCall<Debt, ISaveBillRes>(formData);
 
     if (response?.success) {
       showToast('success', response.message);
       analyticsService.logDebtPaymentMade(
         debtId || '',
-        formData.amount,
-        formData.paymentMethod || 'not available',
+        formData.minimumPayment,
+        formData.type || 'not available',
       );
       return response;
     }

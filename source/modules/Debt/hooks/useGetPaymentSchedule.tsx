@@ -1,7 +1,12 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useApi from '../../../hooks/useApi';
-import {Debt, DebtsResponse, PaymentSchedule, PaymentScheduleResponse } from '../types';
+import {
+  Debt,
+  DebtsResponse,
+  PaymentSchedule,
+  PaymentScheduleResponse,
+} from '../types';
 import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
 
@@ -13,31 +18,34 @@ const useGetPaymentSchedule = () => {
   });
   const {showToast} = useToast();
 
-    const getPaymentSchedule = async () => {
-        const {response, error} = await makeApiCall<undefined,PaymentScheduleResponse>();
-        if (response?.success) {
-            setSchedules(response.schedule);
-        }
+  const getPaymentSchedule = async () => {
+    const {response, error} = await makeApiCall<
+      undefined,
+      PaymentScheduleResponse
+    >();
+    if (response?.success) {
+      setSchedules(response.schedule);
+    }
 
-        if (!response?.success && response?.message) {
-            setSchedules([]);
-        }
-        if (error) {
-            setSchedules([]);
-        }
-    };
+    if (!response?.success && response?.message) {
+      setSchedules([]);
+    }
+    if (error) {
+      setSchedules([]);
+    }
+  };
 
-    useFocusEffect(
-        useCallback(() => {
-            getPaymentSchedule();
-        }, []),
-    );
+  useFocusEffect(
+    useCallback(() => {
+      getPaymentSchedule();
+    }, []),
+  );
 
   return {
-        schedules,
-        getPaymentSchedule,
-        isPaymentScheduleLoading,
-    };
+    schedules,
+    getPaymentSchedule,
+    isPaymentScheduleLoading,
+  };
 };
 
 export default useGetPaymentSchedule;

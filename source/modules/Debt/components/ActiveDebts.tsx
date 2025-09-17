@@ -5,13 +5,13 @@ import {useGetActiveDebt} from '../hooks';
 import DebtCard from './DebtCard';
 import {CustomizableSkeleton} from '../../../components/common';
 import useDebtStyle from './useDebtStyle';
-import {IBills} from '../../Bills/types';
+import {Debt} from '../types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface IActiveDebts {
   loading: boolean;
-  activeDebt: IBills[];
-  onMarkPaid: (bill: IBills) => void;
+  activeDebt: Debt[];
+  onMarkPaid: (debt: Debt) => void;
 }
 const ActiveDebts = ({loading, activeDebt, onMarkPaid}: IActiveDebts) => {
   const {styles} = useDebtStyle();
@@ -19,7 +19,7 @@ const ActiveDebts = ({loading, activeDebt, onMarkPaid}: IActiveDebts) => {
 
   React.useEffect(() => {
     CrashReporter.logEvent('Opened ActiveDebts component.', {
-      activeDebtCount: activeDebt.length,
+      activeDebtCount: activeDebt?.length || 0,
     });
   }, []);
 

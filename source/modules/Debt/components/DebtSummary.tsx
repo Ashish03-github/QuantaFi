@@ -1,9 +1,9 @@
 import {View, Text, StyleProp, ViewStyle} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import useDebtStyle from './useDebtStyle';
-import {useGetActiveDebt, useGetDebtComparision} from '../hooks';
+import {useGetDebtComparision} from '../hooks';
 import {CustomizableSkeleton} from '../../../components/common';
-import {DebtMethodInfo} from '../types';
+import {DebtMethodInfo, Debt} from '../types';
 import {formatCurrency} from '../../../utils/formattedText';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
@@ -16,14 +16,14 @@ interface LoaderProps {
 interface IDebtSummary {
   activeTab: 'snowballMethod' | 'avalancheMethod';
   loading: boolean;
+  activeDebt: Debt[];
 }
 
-const DebtSummary = ({activeTab, loading}: IDebtSummary) => {
+const DebtSummary = ({activeTab, loading, activeDebt}: IDebtSummary) => {
   const {styles} = useDebtStyle();
   const [data, setData] = useState<DebtMethodInfo>();
 
   // hooks
-  const {activeDebt, getActiveDebts} = useGetActiveDebt();
   const {comparisonData, getDebtComparision} = useGetDebtComparision();
 
   useEffect(() => {
@@ -31,19 +31,26 @@ const DebtSummary = ({activeTab, loading}: IDebtSummary) => {
   }, []);
 
   useEffect(() => {
-    if (activeDebt.length > 0) {
+    if (activeDebt && activeDebt.length > 0) {
       CrashReporter.logEvent('Fetching debt comparison data', {activeTab});
       getDebtComparision();
+    } else {
+      // Clear data when no active debts
+      setData(undefined);
+      CrashReporter.logEvent('No active debts, clearing summary data');
     }
-  }, [loading]);
+  }, [loading, activeDebt]);
 
   useEffect(() => {
     try {
-      if (comparisonData) {
-        setData(comparisonData[activeTab]);
+      if (comparisonData && activeDebt && activeDebt.length > 0) {
+        const methodData = activeTab === 'snowballMethod' 
+          ? comparisonData.snowballMethod 
+          : comparisonData.avalancheMethod;
+        setData(methodData);
         CrashReporter.logEvent('Comparison data updated', {
           activeTab,
-          hasData: !!comparisonData[activeTab],
+          hasData: !!methodData,
         });
       }
     } catch (error) {
@@ -51,7 +58,7 @@ const DebtSummary = ({activeTab, loading}: IDebtSummary) => {
         reason: 'Error while updating comparisonData state',
       });
     }
-  }, [activeTab, comparisonData]);
+  }, [activeTab, comparisonData, activeDebt]);
 
   const LoaderOrContent = ({loading, skeletonStyle, children}: LoaderProps) =>
     loading ? (
@@ -60,11 +67,16 @@ const DebtSummary = ({activeTab, loading}: IDebtSummary) => {
       <>{children}</>
     );
 
-  const shouldRenderSummary =
-    activeDebt.length > 0 &&
-    !!data?.estimatedTimeToDebtFree &&
-    !!data?.totalInterestPaid &&
-    !!data?.totalInterestSaved;
+  const shouldRenderSummary = React.useMemo(() => {
+    const shouldRender = (
+      activeDebt &&
+      activeDebt.length > 0 &&
+      !!data?.estimatedTimeToDebtFree &&
+      !!data?.totalInterestPaid &&
+      !!data?.totalInterestSaved
+    );    
+    return shouldRender;
+  }, [activeDebt, data]);
 
   return (
     <>
