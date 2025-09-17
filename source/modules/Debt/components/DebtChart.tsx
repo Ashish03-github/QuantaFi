@@ -1,6 +1,6 @@
 import {View, Text, processColor} from 'react-native';
 import React, {useCallback} from 'react';
-import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
+import {useBudgetStyles} from '../../Budget/components';
 import {LineDataset, LineDatasetConfig} from 'react-native-charts-wrapper';
 import {Chart} from '../../../components/common';
 import {useGetActiveDebt, useGetDebtChartData} from '../hooks';
@@ -8,7 +8,7 @@ import {useGetExpensesAgainstBudget} from '../../Expenses/hooks';
 import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
-import BudgetChartSkeleton from '../../../components/pages/BudgetTracking/BudgetChartSkeleton';
+import {BudgetChartSkeleton} from '../../Budget/components';
 import {scale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 

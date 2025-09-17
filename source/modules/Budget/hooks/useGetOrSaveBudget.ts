@@ -1,9 +1,9 @@
 import {View, Text} from 'react-native';
 import React from 'react';
-import useApi from './useApi';
-import {ISaveBudgetReq, ISaveBudgetRes} from './index.type';
-import useToast from './useToast';
-import analyticsService from '../utils/analytics';
+import useApi from '../../../hooks/useApi';
+import {ISaveBudgetReq, ISaveBudgetRes} from '../types';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
 
 const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
   const [budgetData, setBudgetData] = React.useState<ISaveBudgetRes>();

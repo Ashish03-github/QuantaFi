@@ -15,17 +15,17 @@ export { useCheckEmail } from '../modules/Auth/Index';
 export { useVerifyCode } from '../modules/Auth/Index';
 export { useResendCode } from '../modules/Auth/Index';
 // useGetExpenses moved to modules/Expenses/hooks
-export { default as useGetCategory } from './useGetCategory';
+// useGetCategory moved to modules/Budget/hooks
 // useGetDebtStatus moved to modules/Debt/hooks
 export { useVerifyEmail } from '../modules/Auth/Index';
 // useSaveExpense moved to modules/Expenses/hooks
 export { default as useRefreshToken } from './useRefreshToken';
-export { default as useUpdateBudget } from './useUpdateBudget';
+// useUpdateBudget moved to modules/Budget/hooks
 // useGetActiveDebt moved to modules/Debt/hooks
-export { default as useDeleteBudget } from './useDeleteBudget';
+// useDeleteBudget moved to modules/Budget/hooks
 export { default as useSnoozeReminder } from './useSnoozeReminder';
 // useDeleteExpenses moved to modules/Expenses/hooks
-export { default as useGetOrSaveBudget } from './useGetOrSaveBudget';
+// useGetOrSaveBudget moved to modules/Budget/hooks
 export { useRegisterAccount } from '../modules/Auth/Index';
 export { useSignInWithGoogle } from '../modules/Auth/Index';
 export { useGetNotifications } from '../modules/Notification';
@@ -34,7 +34,7 @@ export { default as useGetBudgetSummary } from './useGetBudgetSummary';
 export { default as useGetRecentExpenses } from './useGetRecentExpenses';
 export { default as useUpdateDeviceToken } from './useUpdateDeviceToken';
 // useGetExpenseHistory moved to modules/Expenses/hooks
-export { default as useBudgetSummaryTable } from './useBudgetSummaryTable';
+// useBudgetSummaryTable moved to modules/Budget/hooks
 // useGetPaymentSchedule moved to modules/Debt/hooks
 // useGetDebtComparision moved to modules/Debt/hooks
 // useGetBudgetVsExpenses moved to modules/Expenses/hooks

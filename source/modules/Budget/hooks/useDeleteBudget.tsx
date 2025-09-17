@@ -1,22 +1,14 @@
-import { View, Text } from 'react-native';
-import React, { useCallback } from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
-import { useFocusEffect } from '@react-navigation/native';
-import { IDeleteBudgetResponse } from './index.type';
-import analyticsService from '../utils/analytics';
-
-
-interface IDeleteGoalRes{
-  message:string;
-  success:boolean;
-}
+import {View, Text} from 'react-native';
+import React, {useCallback} from 'react';
+import useApi from '../../../hooks/useApi';
+import {IDeleteBudgetResponse} from '../types';
+import useToast from '../../../hooks/useToast';
+import analyticsService from '../../../utils/analytics';
 
 interface IDeleteBudget {
   budgetId:string,
   categoryId:string
 }
-
 
 const useDeleteBudget = ({
     budgetId,

@@ -6,16 +6,13 @@ import {
   LineDatasetConfig,
   LineValue,
 } from 'react-native-charts-wrapper';
-import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {
-  useBudgetSummaryTable,
-  useGetExpensesAgainstBudget,
-  useTheme,
-} from '../../../hooks';
+import {Chart, Dropdown, DropdownSkeleton} from '../../../components/common';
+import {useBudgetSummaryTable} from '../hooks';
+import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
-import {IBudgetChartDataRes} from '../../../hooks/index.type';
+import {IBudgetChartDataRes} from '../types';
 
 interface BudgetChartProps {
   chartData?: IBudgetChartDataRes;
@@ -210,10 +207,8 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
             <View>
               <View style={styles.legend}>
                 <View
-                  style={[
-                    styles.legendBox,
-                    {backgroundColor: Colors.green},
-                  ]} />
+                  style={[styles.legendBox, {backgroundColor: Colors.green}]}
+                />
                 <Text style={styles.legendText}>Budget</Text>
               </View>
               <View style={styles.legend}>
@@ -221,7 +216,8 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
                   style={[
                     styles.legendBox,
                     {backgroundColor: Colors.primaryColor},
-                  ]} />
+                  ]}
+                />
                 <Text style={styles.legendText}>Expense</Text>
               </View>
             </View>

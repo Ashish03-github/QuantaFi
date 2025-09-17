@@ -9,7 +9,8 @@ import Dollar from '../../../../assets/icons/Dollar';
 import DropdownComponent from '../../../components/common/Dropdown';
 import Payment from '../../../../assets/icons/Payment';
 import {useSaveBills} from '../hooks';
-import {useGetCategory, useTheme} from '../../../hooks';
+import {useTheme} from '../../../hooks';
+import {useGetCategory} from '../../Budget/hooks';
 import {DrawerNavigation} from '../../../navigation';
 import {validateForm} from '../../../utils/validations';
 import {

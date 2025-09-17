@@ -8,12 +8,12 @@ import {
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
-import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
+import {useBudgetStyles} from '../../Budget/components';
 import {Button, SimpleButton} from '../../../components/common';
 import {ButtonProps} from '../../../components/common/Button';
 import {IExpense, IGetExpensesRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
-import Loader from '../../../components/pages/BudgetTracking/Loader';
+import {Loader} from '../../Budget/components';
 import {btnOpacity} from '../../../theme/variables';
 import {formatCurrency} from '../../../utils/formattedText';
 

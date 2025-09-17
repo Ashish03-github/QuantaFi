@@ -15,7 +15,7 @@ import {
   useGetExpensesChart,
   useSaveExpense,
 } from '../hooks';
-import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
+import {useBudgetStyles} from '../../Budget/components';
 import {
   AddEditExpense,
   DeleteExpenses,

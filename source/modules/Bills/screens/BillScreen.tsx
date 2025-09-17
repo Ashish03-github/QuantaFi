@@ -14,7 +14,8 @@ import {
 } from '../components';
 import {IBills} from '../types';
 import {useUpdatePaymentStatusNew} from '../hooks';
-import {useGetCategory, useTheme} from '../../../hooks';
+import {useTheme} from '../../../hooks';
+import {useGetCategory} from '../../Budget/hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../../../theme/scale';

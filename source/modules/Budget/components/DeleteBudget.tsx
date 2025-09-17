@@ -1,12 +1,11 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
-import {useProfileStyle} from '../../../modules/Profile/components/page';
-import {Button} from '../../common';
+import {useProfileStyle} from '../../Profile/components/page';
+import {Button} from '../../../components/common';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
 import {btnOpacity} from '../../../theme/variables';
-
-export type BottomSheetType = 'addEdit' | 'delete' | 'calendar' | '';
+import {BottomSheetType} from '../types';
 
 interface IDeletesheet {
   text: any;

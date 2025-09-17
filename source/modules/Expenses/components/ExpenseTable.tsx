@@ -1,7 +1,7 @@
 import {View, Text} from 'react-native';
 import React, {Fragment} from 'react';
 import {useTheme} from '../../../hooks';
-import {useBudgetStyles} from '../../../components/pages/BudgetTracking';
+import {useBudgetStyles} from '../../Budget/components';
 import {
   CustomizableSkeleton,
   Dropdown,

@@ -3,12 +3,12 @@ import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../navigation';
+import {useTheme} from '../hooks';
 import {
   useGetCategory,
   useGetOrSaveBudget,
-  useTheme,
   useUpdateBudget,
-} from '../hooks';
+} from '../modules/Budget/hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../theme/layout';
 import {

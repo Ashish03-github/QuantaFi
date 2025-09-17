@@ -1,17 +1,18 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {ISaveBudgetReq, IRegisterAccountRes} from './index.type';
-import useToast from './useToast';
-import {useFocusEffect} from '@react-navigation/native';
-import analyticsService from '../utils/analytics';
+import { View, Text } from 'react-native';
+import React, { useCallback } from 'react';
+import useApi from '../../../hooks/useApi';
+import { ISaveBudgetReq } from '../types';
+import useToast from '../../../hooks/useToast';
+import { useFocusEffect } from '@react-navigation/native';
+import analyticsService from '../../../utils/analytics';
+import { IRegisterAccountRes } from '../../Auth/types';
 
-const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
-  const {loading: updateBudgetLoading, makeApiCall} = useApi({
+const useUpdateBudget = ({ budgetId }: { budgetId?: string }) => {
+  const { loading: updateBudgetLoading, makeApiCall } = useApi({
     url: `/auth/budgets/${budgetId}`,
     method: 'PUT',
   });
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
   // Store old budget details for analytics when editing
   const [oldBudgetDetails, setOldBudgetDetails] = React.useState<{
@@ -21,7 +22,7 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
   } | null>(null);
 
   const updateBudget = async (formData: ISaveBudgetReq) => {
-    const {response, error} = await makeApiCall<
+    const { response, error } = await makeApiCall<
       ISaveBudgetReq,
       IRegisterAccountRes
     >(formData);
@@ -72,7 +73,7 @@ const useUpdateBudget = ({budgetId}: {budgetId?: string}) => {
     [],
   );
 
-  return {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics};
+  return { updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics };
 };
 
 export default useUpdateBudget;

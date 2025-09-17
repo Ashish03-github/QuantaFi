@@ -4,16 +4,16 @@ import {
   BannerAdComponent,
   Content,
   CustomDateRange,
-} from '../components/common';
-import {ButtonProps} from '../components/common/Button';
+} from '../../../components/common';
+import {ButtonProps} from '../../../components/common/Button';
 import {
   useBudgetSummaryTable,
   useDeleteBudget,
   useGetCategory,
   useGetOrSaveBudget,
-  useTheme,
   useUpdateBudget,
 } from '../hooks';
+import {useTheme} from '../../../hooks';
 import {
   AddEditBudget,
   BudgetChart,
@@ -21,15 +21,15 @@ import {
   BudgetTable,
   DeleteBudget,
   useBudgetStyles,
-} from '../components/pages/BudgetTracking';
+} from '../components';
 import {useFocusEffect} from '@react-navigation/native';
-import {ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
-import {getMonthIndex, getMonthName} from '../utils/datetime';
-import {scale, verticalScale} from '../theme/scale';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
-import analyticsService from '../utils/analytics';
-import adUnits from '../utils/bannerAdsId';
-import {useGetExpensesAgainstBudget} from '../modules/Expenses/hooks';
+import {ISaveBudgetReq, ISaveBudgetRes} from '../types';
+import {getMonthIndex, getMonthName} from '../../../utils/datetime';
+import {scale, verticalScale} from '../../../theme/scale';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import analyticsService from '../../../utils/analytics';
+import adUnits from '../../../utils/bannerAdsId';
+import {useGetExpensesAgainstBudget} from '../../Expenses/hooks';
 
 interface ICategory {
   label: string;

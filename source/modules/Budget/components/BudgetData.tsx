@@ -7,16 +7,15 @@ import {
 } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {useDeleteExpenses, useTheme} from '../../../hooks';
+import {useTheme} from '../../../hooks';
 import useBudgetStyles from './useBudgetStyles';
-import {Button, SimpleButton} from '../../common';
-import {ButtonProps} from '../../common/Button';
-import {ICategory, ISaveBudgetRes} from '../../../hooks/index.type';
+import {Button, SimpleButton} from '../../../components/common';
+import {ButtonProps} from '../../../components/common/Button';
+import {ICategory, ISaveBudgetRes} from '../types';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import Loader from './Loader';
 import { btnOpacity } from '../../../theme/variables';
 import { formatCurrency } from '../../../utils/formattedText';
-
 
 interface IDeleteBudget {
   budgetId:string,

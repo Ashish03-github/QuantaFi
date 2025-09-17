@@ -2,7 +2,7 @@ import {View, Text} from 'react-native';
 import React, { Fragment } from 'react';
 import {useTheme} from '../../../hooks';
 import useBudgetStyles from './useBudgetStyles';
-import {SimpleButton, Table} from '../../common';
+import {SimpleButton, Table} from '../../../components/common';
 
 interface BudgetTableProps {
   getSummaryTableLoading?: boolean;
@@ -31,7 +31,7 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
 
             <Table
               testID="budget-table"
-              noDataText="We couldn’t find a budget for that period"
+              noDataText="We couldn't find a budget for that period"
               loading={getSummaryTableLoading}
               tableHead={['Month', 'Savings']}
               tableBody={summaryTableDataFormatted}
