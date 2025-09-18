@@ -10,14 +10,7 @@ import {btnOpacity} from '../../../../theme/variables';
 import {logoutUser} from '../../../../redux/reducers/login/index.action';
 import {resetLoggedInData} from '../../../../redux/reducers/user';
 import { signOut } from '../../../../utils/helper';
-
-interface ILogoutsheet {
-  setState: any;
-  initialState: any;
-  setCurrentBottomSheet: React.Dispatch<
-    React.SetStateAction<'' | 'delete' | 'logout' | 'edit' | 'calendar'>
-  >;
-}
+import {ILogoutsheet} from '../../types';
 
 const Logoutsheet = ({
   setState,

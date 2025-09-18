@@ -5,11 +5,7 @@ import {ISaveBudgetReq} from '../../../hooks/index.type';
 import {IRegisterAccountRes} from '../../Auth/types';
 import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
-
-interface IPayload {
-  currentPassword: string;
-  newPassword: string;
-}
+import {IPayload} from '../types';
 const useUpdatePassword = () => {
   let isPasswordChanged = false;
   const {loading: updatePasswordLoading, makeApiCall} = useApi({

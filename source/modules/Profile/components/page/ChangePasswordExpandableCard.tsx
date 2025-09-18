@@ -8,12 +8,7 @@ import useProfileStyle from './useProfileStyle';
 import {scale} from '../../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../../theme/layout';
 import CrashReporter from '../../../../utils/Crashlytics/CrashReporter';
-
-interface IChangePasswordExpandableCard {
-  password: any;
-  setPassword: any;
-  onPress: () => void;
-}
+import {IChangePasswordExpandableCard} from '../../types';
 
 const ChangePasswordExpandableCard = ({
   password,

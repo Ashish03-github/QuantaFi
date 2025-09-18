@@ -2,11 +2,7 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
-
-interface IDeleteResponse {
-  message:string
-  success: boolean
-}
+import {IDeleteResponse} from '../types';
 
 
 const useDeleteMyAccount = () => {

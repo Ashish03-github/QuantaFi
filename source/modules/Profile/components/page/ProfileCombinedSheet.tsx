@@ -1,17 +1,7 @@
 import React from 'react';
 import {Logoutsheet, Deletesheet, UpdateUserInfo} from './index';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {BottomSheetType, IProfileState} from '../../types';
-
-interface Props {
-  currentBottomSheet: string;
-  state: IProfileState;
-  setState: React.Dispatch<React.SetStateAction<IProfileState>>;
-  initialState: IProfileState;
-  setCurrentBottomSheet: React.Dispatch<React.SetStateAction<BottomSheetType>>;
-  handleSubmitProfileDetails: () => void;
-  handleDeleteAccountPress: () => void;
-}
+import {BottomSheetType, IProfileState, ProfileCombinedSheetProps} from '../../types';
 
 const ProfileCombinedSheet = ({
   currentBottomSheet,
@@ -21,7 +11,7 @@ const ProfileCombinedSheet = ({
   setCurrentBottomSheet,
   handleSubmitProfileDetails,
   handleDeleteAccountPress,
-}: Props) => {
+}: ProfileCombinedSheetProps) => {
   switch (currentBottomSheet) {
     case 'edit':
       return {

@@ -10,14 +10,7 @@ import Calander from '../../../../../assets/icons/Calander';
 import {DropdownIcon, UserIcon} from '../../../../../assets/icons';
 import {BottomSheetType, IProfileState} from '../../types';
 import {inputPhoneMasking, returnOnlyNumber} from '../../../../utils/validations';
-
-interface IUpdateUserInfo {
-  state: IProfileState;
-  setState: React.Dispatch<React.SetStateAction<IProfileState>>;
-  initialState: IProfileState;
-  setCurrentBottomSheet: React.Dispatch<React.SetStateAction<BottomSheetType>>;
-  handleSubmitProfileDetails: any;
-}
+import {IUpdateUserInfo} from '../../types';
 const UpdateUserInfo = ({
   state,
   setState,

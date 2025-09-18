@@ -13,13 +13,7 @@ import {
 
 // ✅ import crashlytics
 import CrashReporter from '../../../../utils/Crashlytics/CrashReporter';
-
-interface IUserDetailsCard {
-  loading: boolean;
-  setCurrentBottomSheet: React.Dispatch<
-    React.SetStateAction<'' | 'edit' | 'logout' | 'delete' | 'calendar'>
-  >;
-}
+import {IUserDetailsCard} from '../../types';
 
 const UserDetailsCard = ({
   loading,

@@ -5,15 +5,7 @@ import {Button} from '../../../../components/common';
 import {useTheme} from '../../../../hooks';
 import {scale} from '../../../../theme/scale';
 import {btnOpacity} from '../../../../theme/variables';
-
-interface IDeletesheet {
-  setState: any;
-  initialState: any;
-  onPress: () => void;
-  setCurrentBottomSheet: React.Dispatch<
-    React.SetStateAction<'' | 'delete' | 'logout' | 'edit' | 'calendar'>
-  >;
-}
+import {IDeletesheet} from '../../types';
 const Deletesheet = ({
   setState,
   initialState,

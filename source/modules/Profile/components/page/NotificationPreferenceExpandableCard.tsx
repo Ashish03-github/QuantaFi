@@ -5,11 +5,10 @@ import {BellIcon} from '../../../../../assets/icons';
 import useProfileStyle from './useProfileStyle';
 import SwitchToggle from 'react-native-switch-toggle';
 import {scale} from '../../../../theme/scale';
-import {useUpdateNotificationPreference} from '../../../../hooks';
+import {useUpdateNotificationPreference} from '../../../Notification/hooks';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/store';
-
-interface INotificationPreferenceExpandableCard {}
+import {INotificationPreferenceExpandableCard} from '../../types';
 
 const NotificationPreferenceExpandableCard: React.FC<
   INotificationPreferenceExpandableCard
@@ -26,7 +25,9 @@ const NotificationPreferenceExpandableCard: React.FC<
   }, [loggedInUser]);
 
   const toggleNotificationType = async (type: 'email' | 'push') => {
-    if (!Array.isArray(notificationPref)) {return;}
+    if (!Array.isArray(notificationPref)) {
+      return;
+    }
 
     let updatedPref: string[] = [];
 
