@@ -2,10 +2,7 @@ import {View, Text} from 'react-native';
 import React from 'react';
 import {CustomizableSkeleton} from '../../../components/common';
 import useReportingStyle from '../styles/useReportingStyle';
-
-interface ActualVsProjectedExpensesChartSkeletonProps {
-  testID?: string;
-}
+import {ActualVsProjectedExpensesChartSkeletonProps} from '../types';
 
 const ActualVsProjectedExpensesChartSkeleton: React.FC<
   ActualVsProjectedExpensesChartSkeletonProps

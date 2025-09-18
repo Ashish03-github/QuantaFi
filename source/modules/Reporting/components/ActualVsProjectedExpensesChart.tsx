@@ -3,15 +3,9 @@ import React from 'react';
 import {BarChart} from 'react-native-gifted-charts';
 import useReportingStyle from '../styles/useReportingStyle';
 import {useTheme} from '../../../hooks';
-import {CategoryExpenseResponse} from '../types';
+import {CategoryExpenseResponse, ChartProps} from '../types';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import {moderateScale, scale} from '../../../theme/scale';
-
-interface ChartProps {
-  testID?: string;
-  xAxisData: string[];
-  actualVsProjectedExpenseChartData?: CategoryExpenseResponse;
-}
 
 const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
   testID,

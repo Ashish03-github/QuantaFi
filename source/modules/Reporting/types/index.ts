@@ -77,3 +77,14 @@ export interface ReportingDuration {
   label: string;
   value: string;
 }
+
+// Component Types
+export interface ChartProps {
+  testID?: string;
+  xAxisData: string[];
+  actualVsProjectedExpenseChartData?: CategoryExpenseResponse;
+}
+
+export interface ActualVsProjectedExpensesChartSkeletonProps {
+  testID?: string;
+}
