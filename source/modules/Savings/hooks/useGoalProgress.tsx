@@ -1,16 +1,7 @@
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
 import analyticsService from '../../../utils/analytics';
-
-interface IGoalProgress {
-  amount: number;
-}
-
-interface IGoalProgressRes {
-  success: boolean;
-  message: string;
-  goal: IGoalProgress;
-}
+import {IGoalProgress, IGoalProgressRes} from '../types';
 
 const useGoalProgress = (id?: string) => {
   const {loading: updateGoalProgressLoading, makeApiCall} = useApi({

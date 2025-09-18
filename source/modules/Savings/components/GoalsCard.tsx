@@ -1,7 +1,7 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
 import useSavingStyle from '../styles/useSavingStyle';
-import {IActiveGoals} from '../types';
+import {IActiveGoals, IActiveGoalCardProps} from '../types';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import {useTheme} from '../../../hooks';
@@ -12,15 +12,6 @@ import CircularProgress from '../../../components/common/CircularProgress';
 import {scale} from '../../../theme/scale';
 import Edit from '../../../../assets/icons/Edit';
 import Delete from '../../../../assets/icons/Delete';
-
-interface IActiveGoalCardProps {
-  testID?: string;
-  index?: number;
-  item: IActiveGoals['values'];
-  isDeletable?: boolean;
-  state: IActiveGoals;
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
-}
 
 const GoalsCard: React.FC<IActiveGoalCardProps> = ({
   item,

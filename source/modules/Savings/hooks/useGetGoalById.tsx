@@ -3,7 +3,7 @@ import React, {useCallback} from 'react';
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
-import { IGoalById } from '../types';
+import { IGoalById, IGoalByIdRes } from '../types';
 
 export const initialGoalState:IGoalById  = {
   _id: '',
@@ -25,12 +25,6 @@ export const initialGoalState:IGoalById  = {
 };
 
 
-
-interface IGoalByIdRes {
-    success: boolean;
-    message: string;
-    goal:IGoalById
-}
 
 const useGetGoalById = (id?:string) => {
   const [goal, setGoal] = React.useState<IGoalById>(initialGoalState);

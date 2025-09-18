@@ -10,19 +10,10 @@ import DropdownComponent from '../../../components/common/Dropdown';
 import {scale} from '../../../theme/scale';
 import {DropdownIcon} from '../../../../assets/icons';
 import Button from '../../../components/common/Button';
-import {BillCategories} from '../../Bills/components/AddBills';
 import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
-import {IActiveGoals} from '../../../hooks/index.type';
+import {IAddEditGoalSheet} from '../types';
 import {Dropdown, IncDecInputBox} from '../../../components/common';
 import {returnOnlyNumber} from '../../../utils/validations';
-
-interface IAddEditGoalSheet {
-  state: IActiveGoals;
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
-  dropDownCategories: BillCategories[];
-  isLoading?: boolean;
-  onPress: () => void;
-}
 
 const AddEditGoalSheet: React.FC<IAddEditGoalSheet> = ({
   state,

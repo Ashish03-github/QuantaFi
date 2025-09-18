@@ -10,14 +10,7 @@ import {scale} from '../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import GoalsCard from './GoalsCard';
 import {btnOpacity} from '../../../theme/variables';
-
-export interface IActiveGoalSection {
-  testID?: string;
-  isLoading?: boolean;
-  refresh?: boolean;
-  state: IActiveGoals;
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
-}
+import {IActiveGoalSection} from '../types';
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
   testID,

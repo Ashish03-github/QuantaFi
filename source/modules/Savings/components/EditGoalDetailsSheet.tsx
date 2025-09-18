@@ -5,14 +5,7 @@ import {formatCurrency} from '../../../utils/formattedText';
 import Button from '../../../components/common/Button';
 import {IncDecInputBox} from '../../../components/common';
 import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
-import {IActiveGoals} from '../../../hooks/index.type';
-
-interface IEditGoalDetailsSheet {
-  state: IActiveGoals;
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
-  isLoading?: boolean;
-  onPress: () => void;
-}
+import {IActiveGoals, IEditGoalDetailsSheet} from '../types';
 
 const EditGoalDetailsSheet: React.FC<IEditGoalDetailsSheet> = ({
   state,

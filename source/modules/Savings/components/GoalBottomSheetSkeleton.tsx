@@ -4,10 +4,7 @@ import useSavingStyle from '../styles/useSavingStyle';
 import {CustomizableSkeleton} from '../../../components/common';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import {scale} from '../../../theme/scale';
-
-interface IGoalBottomSheetSkeleton {
-  type?: 'Edit Goals Details' | 'Edit' | 'Add' | '';
-}
+import {IGoalBottomSheetSkeleton} from '../types';
 
 const GoalBottomSheetSkeleton: React.FC<IGoalBottomSheetSkeleton> = ({
   type,

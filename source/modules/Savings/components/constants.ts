@@ -1,4 +1,6 @@
-export const filterHistoryDropdown = [
+import {FilterHistoryDropdownItem} from '../types';
+
+export const filterHistoryDropdown: FilterHistoryDropdownItem[] = [
     {
         label:'Completed',
         value:'completed',

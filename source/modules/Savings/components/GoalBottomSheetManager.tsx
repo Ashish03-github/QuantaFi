@@ -1,21 +1,11 @@
 import React, {useCallback, useMemo} from 'react';
-import {IActiveGoals} from '../types';
+import {IActiveGoals, GoalBottomSheetManagerProps} from '../types';
 import {BillCategories} from '../../Bills/types';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import {useFocusEffect} from '@react-navigation/native';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import {scale} from '../../../theme/scale';
 import GoalBottomSheet from './GoalBottomSheet';
-
-interface GoalBottomSheetManagerProps {
-  state: IActiveGoals;
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
-  dropDownCategories: BillCategories[];
-  onSaveGoals: () => Promise<void>;
-  onEditGoalPress: () => Promise<void>;
-  onDeleteGoalPress: () => Promise<void>;
-  loading: boolean;
-}
 
 const GoalBottomSheetManager = ({
   state,

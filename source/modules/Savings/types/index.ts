@@ -1,4 +1,6 @@
 // Savings Module Types
+import React from 'react';
+import {BillCategories} from '../../Bills/types';
 
 export interface IActiveGoals {
   values: {
@@ -84,4 +86,116 @@ export interface IGoalsData {
   'name': string,
   'targetAmount': number,
   'currentAmount': number
+}
+
+// Component Types
+export interface IAddEditGoalSheet {
+  state: IActiveGoals;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
+  dropDownCategories: BillCategories[];
+  isLoading?: boolean;
+  onPress: () => void;
+}
+
+export interface IActiveGoalCardProps {
+  testID?: string;
+  index?: number;
+  item: IActiveGoals['values'];
+  isDeletable?: boolean;
+  state: IActiveGoals;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
+}
+
+export interface IGraphLine {
+  count: number;
+  height: number;
+}
+
+export interface IGoalsDetailsChart {
+  goal: IGoalById;
+  loading?: boolean;
+}
+
+export interface IGoalsHistory {
+  isLoading: boolean;
+}
+
+export interface IGoalBottomSheet {
+  onPress: () => void;
+  onDeletePress?: () => void;
+  onClose?: () => void;
+  type: 'Add' | 'Edit' | 'Delete' | 'Edit Goal Details';
+  state: IActiveGoals;
+  dropDownCategories: BillCategories[];
+  isLoading?: boolean;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
+}
+
+export interface GoalBottomSheetManagerProps {
+  state: IActiveGoals;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
+  dropDownCategories: BillCategories[];
+  onSaveGoals: () => Promise<void>;
+  onEditGoalPress: () => Promise<void>;
+  onDeleteGoalPress: () => Promise<void>;
+  loading: boolean;
+}
+
+export interface IActiveGoalSection {
+  testID?: string;
+  isLoading?: boolean;
+  refresh?: boolean;
+  state: IActiveGoals;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
+}
+
+export interface IDeleteGoalSheet {
+  state: IActiveGoals;
+  isLoading?: boolean;
+  onPress: () => void;
+  onClose?: () => void;
+}
+
+export interface IEditGoalDetailsSheet {
+  state: IActiveGoals;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
+  isLoading?: boolean;
+  onPress: () => void;
+}
+
+// Hook Types
+export interface IGoalByIdRes {
+  success: boolean;
+  message: string;
+  goal: IGoalById;
+}
+
+export interface IGoalProgress {
+  amount: number;
+}
+
+export interface IGoalProgressRes {
+  success: boolean;
+  message: string;
+  goal: IGoalProgress;
+}
+
+export interface IGoalsHistoryRes {
+  success: boolean;
+  goals: IGoalsData[];
+}
+
+export interface IDeleteGoalRes {
+  message: string;
+  success: boolean;
+}
+
+// Constants Types
+export interface FilterHistoryDropdownItem {
+  label: string;
+  value: string;
+}
+
+export interface IGoalBottomSheetSkeleton {
+  type?: 'Edit Goals Details' | 'Edit' | 'Add' | '';
 }

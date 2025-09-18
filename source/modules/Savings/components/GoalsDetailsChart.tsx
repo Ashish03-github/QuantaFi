@@ -2,15 +2,11 @@ import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useSavingStyle from '../styles/useSavingStyle';
 import {scale} from '../../../theme/scale';
-import {IGoalById} from '../types';
+import {IGoalById, IGraphLine, IGoalsDetailsChart} from '../types';
 import {CustomizableSkeleton} from '../../../components/common';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import {formatCurrency} from '../../../utils/formattedText';
 
-interface IGraphLine {
-  count: number;
-  height: number;
-}
 // Graph Line
 const GraphLine = ({count = 25, height}: IGraphLine) => {
   const {styles} = useSavingStyle();
@@ -25,11 +21,6 @@ const GraphLine = ({count = 25, height}: IGraphLine) => {
     </>
   );
 };
-
-interface IGoalsDetailsChart {
-  goal: IGoalById;
-  loading?: boolean;
-}
 
 const GoalsDetailsChart: React.FC<IGoalsDetailsChart> = ({goal, loading}) => {
   let {styles} = useSavingStyle();

@@ -1,12 +1,7 @@
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
 import analyticsService from '../../../utils/analytics';
-
-
-interface IDeleteGoalRes{
-  message:string;
-  success:boolean;
-}
+import {IDeleteGoalRes} from '../types';
 
 const useDeleteGoal = () => {
   const { loading:isDeletingInProgress, makeApiCall } = useApi({

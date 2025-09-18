@@ -9,10 +9,7 @@ import GoalsHistorySkeleton from './GoalsHistorySkeleton';
 import {scale} from '../../../theme/scale';
 import {Dropdown} from '../../../components/common';
 import {DropdownIcon} from '../../../../assets/icons';
-
-interface IGoalsHistory {
-  isLoading: boolean;
-}
+import {IGoalsHistory} from '../types';
 
 const GoalsHistory: React.FC<IGoalsHistory> = ({isLoading}) => {
   const {styles} = useSavingStyle();

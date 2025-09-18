@@ -1,20 +1,9 @@
 import React from 'react';
 import {BillCategories} from '../../Bills/components/AddBills';
-import {IActiveGoals} from '../../../hooks/index.type';
+import {IActiveGoals, IGoalBottomSheet} from '../types';
 import DeleteGoalSheet from './DeleteGoalSheet';
 import EditGoalDetailsSheet from './EditGoalDetailsSheet';
 import AddEditGoalSheet from './AddEditGoalSheet';
-
-interface IGoalBottomSheet {
-  onPress: () => void;
-  onDeletePress?: () => void;
-  onClose?: () => void;
-  type: 'Add' | 'Edit' | 'Delete' | 'Edit Goal Details';
-  state: IActiveGoals;
-  dropDownCategories: BillCategories[];
-  isLoading?: boolean;
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
-}
 
 const GoalBottomSheet: React.FC<IGoalBottomSheet> = ({
   dropDownCategories,

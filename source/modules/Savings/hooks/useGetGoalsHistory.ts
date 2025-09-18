@@ -2,12 +2,7 @@ import React, { useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import useToast from '../../../hooks/useToast';
 import useApi from '../../../hooks/useApi';
-import { IGoalsData } from '../types';
-
-interface IGoalsHistoryRes{
-  'success':boolean,
-  'goals': IGoalsData
-}
+import { IGoalsData, IGoalsHistoryRes } from '../types';
 
 const useGetGoalsHistory = (status:string = 'in-progress') => {
     const [goalsHistory, setGoalsHistory] = React.useState<IGoalsData[]>([]);

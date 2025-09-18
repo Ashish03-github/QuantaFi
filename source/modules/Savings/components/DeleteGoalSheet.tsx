@@ -9,14 +9,7 @@ import {CustomizableSkeleton} from '../../../components/common';
 import {useTheme} from '../../../hooks';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import CircularProgress from '../../../components/common/CircularProgress';
-import {IActiveGoals} from '../../../hooks/index.type';
-
-interface IDeleteGoalSheet {
-  state: IActiveGoals;
-  isLoading?: boolean;
-  onPress: () => void;
-  onClose?: () => void;
-}
+import {IDeleteGoalSheet} from '../types';
 
 const DeleteGoalSheet: React.FC<IDeleteGoalSheet> = ({
   state,
