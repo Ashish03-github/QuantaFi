@@ -1,6 +1,6 @@
 import {View} from 'react-native';
 import React from 'react';
-import useSavingStyle from './useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import {CustomizableSkeleton} from '../../../components/common';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import {scale} from '../../../theme/scale';

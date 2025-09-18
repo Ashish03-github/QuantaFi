@@ -17,5 +17,4 @@ export { default as ModalBottomSheet } from './ModalBottomSheet';
 export { default as BannerAdComponent } from './BannerAdComponent';
 export { default as useBottomSheetStyles } from './useBottomSheetStyles';
 export { default as KayboardAvoidingWrapper } from './KayboardAvoidingWrapper';
-export { default as GoalBottomSheetSkeleton } from './GoalBottomSheetSkeleton';
 export { default as CustomizableSkeleton } from './CustomizableSkeleton';

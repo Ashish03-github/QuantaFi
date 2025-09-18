@@ -1,10 +1,9 @@
 import {View, Text} from 'react-native';
 import React from 'react';
-import {BillScreenSkeleton} from '../pages/Bills';
-import useSavingStyle from '../../modules/Savings/components/useSavingStyle';
-import {CustomizableSkeleton} from '.';
-import {SCREEN_WIDTH} from '../../theme/layout';
-import {scale} from '../../theme/scale';
+import useSavingStyle from '../styles/useSavingStyle';
+import {CustomizableSkeleton} from '../../../components/common';
+import {SCREEN_WIDTH} from '../../../theme/layout';
+import {scale} from '../../../theme/scale';
 
 interface IGoalBottomSheetSkeleton {
   type?: 'Edit Goals Details' | 'Edit' | 'Add' | '';

@@ -1,6 +1,6 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
-import useSavingStyle from './useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import {IActiveGoals} from '../types';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';

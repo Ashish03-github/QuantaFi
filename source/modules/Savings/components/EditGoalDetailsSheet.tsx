@@ -1,11 +1,11 @@
 import React from 'react';
 import {ScrollView} from 'react-native';
-import useSavingStyle from '../../modules/Savings/components/useSavingStyle';
-import {formatCurrency} from '../../utils/formattedText';
-import Button from './Button';
-import {IncDecInputBox} from '.';
+import useSavingStyle from '../styles/useSavingStyle';
+import {formatCurrency} from '../../../utils/formattedText';
+import Button from '../../../components/common/Button';
+import {IncDecInputBox} from '../../../components/common';
 import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
-import {IActiveGoals} from '../../hooks/index.type';
+import {IActiveGoals} from '../../../hooks/index.type';
 
 interface IEditGoalDetailsSheet {
   state: IActiveGoals;

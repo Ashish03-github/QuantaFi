@@ -1,16 +1,16 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import useSavingStyle from './useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import useGoalsStore, {
   initialGoalState,
 } from '../../../zustang/store/goalStore';
 import {RouteProp, useRoute} from '@react-navigation/native';
 import {useGetGoalById, useGoalProgress} from '../hooks';
 import {IActiveGoals} from '../types';
-import {BillCategories} from '../../../components/pages/Bills/AddBills';
+import {BillCategories} from '../../Bills/types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import {scale, verticalScale} from '../../../theme/scale';
-import GoalBottomSheet from '../../../components/common/GoalBottomSheet';
+import GoalBottomSheet from './GoalBottomSheet';
 import {
   BannerAdComponent,
   Content,

@@ -1,20 +1,20 @@
 import React from 'react';
 import {View, Text} from 'react-native';
-import useSavingStyle from '../../modules/Savings/components/useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import {
   formatCurrency,
   generateMonths,
   generateYears,
-} from '../../utils/formattedText';
-import DropdownComponent from './Dropdown';
-import {scale} from '../../theme/scale';
-import {DropdownIcon} from '../../../assets/icons';
-import Button from './Button';
-import {BillCategories} from '../pages/Bills/AddBills';
+} from '../../../utils/formattedText';
+import DropdownComponent from '../../../components/common/Dropdown';
+import {scale} from '../../../theme/scale';
+import {DropdownIcon} from '../../../../assets/icons';
+import Button from '../../../components/common/Button';
+import {BillCategories} from '../../Bills/components/AddBills';
 import GoalBottomSheetSkeleton from './GoalBottomSheetSkeleton';
-import {IActiveGoals} from '../../hooks/index.type';
-import {Dropdown, IncDecInputBox} from '.';
-import {returnOnlyNumber} from '../../utils/validations';
+import {IActiveGoals} from '../../../hooks/index.type';
+import {Dropdown, IncDecInputBox} from '../../../components/common';
+import {returnOnlyNumber} from '../../../utils/validations';
 
 interface IAddEditGoalSheet {
   state: IActiveGoals;

@@ -1,6 +1,6 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React, {useEffect} from 'react';
-import useSavingStyle from './useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import {IActiveGoals} from '../types';
 import {useGetActiveGoals} from '../hooks';
 import useGoalsStore from '../../../zustang/store/goalStore';

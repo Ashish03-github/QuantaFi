@@ -1,15 +1,15 @@
 import React from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
-import {btnOpacity} from '../../theme/variables';
-import useSavingStyle from '../../modules/Savings/components/useSavingStyle';
-import {formatCurrency} from '../../utils/formattedText';
-import {scale} from '../../theme/scale';
-import Button from './Button';
-import {CustomizableSkeleton} from '.';
-import {useTheme} from '../../hooks';
-import {SCREEN_WIDTH} from '../../theme/layout';
-import CircularProgress from './CircularProgress';
-import {IActiveGoals} from '../../hooks/index.type';
+import {btnOpacity} from '../../../theme/variables';
+import useSavingStyle from '../styles/useSavingStyle';
+import {formatCurrency} from '../../../utils/formattedText';
+import {scale} from '../../../theme/scale';
+import Button from '../../../components/common/Button';
+import {CustomizableSkeleton} from '../../../components/common';
+import {useTheme} from '../../../hooks';
+import {SCREEN_WIDTH} from '../../../theme/layout';
+import CircularProgress from '../../../components/common/CircularProgress';
+import {IActiveGoals} from '../../../hooks/index.type';
 
 interface IDeleteGoalSheet {
   state: IActiveGoals;

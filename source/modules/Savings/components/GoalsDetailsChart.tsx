@@ -1,6 +1,6 @@
 import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
-import useSavingStyle from './useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import {scale} from '../../../theme/scale';
 import {IGoalById} from '../types';
 import {CustomizableSkeleton} from '../../../components/common';

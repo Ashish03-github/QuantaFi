@@ -3,16 +3,13 @@ import {View} from 'react-native';
 import {BannerAdComponent, Content} from '../../../components/common';
 import ActiveGoalSection from '../components/ActiveGoalSection';
 import GoalsHistory from '../components/GoalsHistory';
-import useSavingStyle from '../components/useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories';
-import {
-  useGoalHandlerFunctions,
-  GoalBottomSheetManager,
-} from '../components';
+import {useGoalHandlerFunctions, GoalBottomSheetManager} from '../components';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import adUnits from '../../../utils/bannerAdsId';
-import { SavingsCategories } from '../types';
+import {SavingsCategories} from '../types';
 
 const Savings = () => {
   const {styles} = useSavingStyle();

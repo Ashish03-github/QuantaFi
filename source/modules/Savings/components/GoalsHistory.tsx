@@ -1,6 +1,6 @@
 import React, {useState, useMemo, useCallback} from 'react';
 import {View, Text} from 'react-native';
-import useSavingStyle from './useSavingStyle';
+import useSavingStyle from '../styles/useSavingStyle';
 import {filterHistoryDropdown} from './constants';
 import {useGetGoalsHistory} from '../hooks';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
