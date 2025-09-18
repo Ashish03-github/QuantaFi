@@ -6,8 +6,8 @@ import {DropdownIcon, SortIcon} from '../../../../assets/icons';
 import {Dropdown} from '../../../components/common';
 import {paymentStatus} from './config';
 import {scale} from '../../../theme/scale';
-import {IfilterState} from '../screens/BillScreen';
-import {BillCategories} from './AddBills';
+import {IBillsControllerFilterState} from '../controllers/useBillsController';
+import {BillCategories} from '../controllers/useAddBillsController';
 import {btnOpacity} from '../../../theme/variables';
 
 type BottomSheetType =
@@ -18,12 +18,13 @@ type BottomSheetType =
   | 'calendar';
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
-  filterState: IfilterState;
-  setFilterState: (value: React.SetStateAction<IfilterState>) => void;
+  filterState: IBillsControllerFilterState;
+  setFilterState: (value: React.SetStateAction<IBillsControllerFilterState>) => void;
   setCurrentBottomSheet: (value: React.SetStateAction<BottomSheetType>) => void;
   onSortPress: () => void;
   isSortingVisible: boolean;
   setIsSortingVisible: () => void;
+  selectedTab: 'Upcoming Bills' | 'Past Bills';
 }
 
 const FilterSection: React.FC<FilterSectionProps> = ({
@@ -34,12 +35,13 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   onSortPress,
   isSortingVisible,
   setIsSortingVisible,
+  selectedTab,
 }) => {
   const [filterText, setFilterText] = React.useState('Filter By');
   const {Colors} = useTheme();
   const {styles} = useBillStyles();
 
-  const initialFilterState: IfilterState = {
+  const initialFilterState: IBillsControllerFilterState = {
     startDate: '',
     endDate: '',
     status: '',
@@ -51,7 +53,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   React.useEffect(() => {
     let hasFilter = false;
     Object.keys(filterState).forEach(key => {
-      if (filterState[key]) {
+      if (filterState[key as keyof IBillsControllerFilterState]) {
         hasFilter = true;
       }
     });
