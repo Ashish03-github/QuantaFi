@@ -1,20 +1,20 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {IPaymentCategoriesRes} from './index.type';
-import useToast from './useToast';
-import {useFocusEffect} from '@react-navigation/native';
+import { View, Text } from 'react-native';
+import React, { useCallback } from 'react';
+import useApi from '../../../hooks/useApi';
+import { IPaymentCategoriesRes } from '../types';
+import useToast from '../../../hooks/useToast';
+import { useFocusEffect } from '@react-navigation/native';
 
 const useGetPaymentCategories = () => {
   const [paymentCategories, setPaymentCategories] = React.useState<IPaymentCategoriesRes>();
-  const {loading: getPaymentCategoriesLoading, makeApiCall} = useApi({
+  const { loading: getPaymentCategoriesLoading, makeApiCall } = useApi({
     url: '/auth/payment-categories',
     method: 'GET',
   });
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
   const getPaymentCategories = async () => {
-    const {response, error} = await makeApiCall<undefined, IPaymentCategoriesRes>();
+    const { response, error } = await makeApiCall<undefined, IPaymentCategoriesRes>();
 
     if (response?.success) {
       setPaymentCategories(response);
@@ -33,11 +33,11 @@ const useGetPaymentCategories = () => {
 
   useFocusEffect(
     useCallback(() => {
-        getPaymentCategories();
+      getPaymentCategories();
     }, []),
   );
 
-  return {getPaymentCategoriesLoading, getPaymentCategories, paymentCategories};
+  return { getPaymentCategoriesLoading, getPaymentCategories, paymentCategories };
 };
 
 export default useGetPaymentCategories;

@@ -6,7 +6,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import {useTheme, useToast} from '../../../hooks';
-import useBillStyles from './useBillStyles';
+import { useBillStyles } from '../styles';
 import {IBills} from '../types';
 import {formatDate} from './config';
 import {EditIcon} from '../../../../assets/icons';

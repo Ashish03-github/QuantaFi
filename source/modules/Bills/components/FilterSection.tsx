@@ -1,6 +1,6 @@
 import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
-import useBillStyles from './useBillStyles';
+import { useBillStyles } from '../styles';
 import {useTheme} from '../../../hooks';
 import {DropdownIcon, SortIcon} from '../../../../assets/icons';
 import {Dropdown} from '../../../components/common';

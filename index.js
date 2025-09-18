@@ -9,11 +9,7 @@ import {name as appName} from './app.json';
 import {store} from './source/redux/store';
 import {Provider} from 'react-redux';
 import messaging from '@react-native-firebase/messaging';
-import notifee, {
-  AndroidColor,
-  EventType,
-  TimestampTrigger,
-} from '@notifee/react-native';
+import notifee, {EventType} from '@notifee/react-native';
 import React from 'react';
 
 const handleNotification = remoteMessage => {

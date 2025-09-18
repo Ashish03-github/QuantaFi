@@ -1,24 +1,22 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
-import useApi from './useApi';
-import {ISaveBudgetReq, IRegisterAccountRes, INotificationPreferenceResponse} from './index.type';
-import useToast from './useToast';
-import {useFocusEffect} from '@react-navigation/native';
-
+import useApi from '../../../hooks/useApi';
+import {INotificationPreferenceResponse} from '../../../hooks/index.type';
+import useToast from '../../../hooks/useToast';
 
 interface IPayload {
-  notificationMethods : string[]
+  notificationMethods: string[];
 }
 const useUpdateNotificationPreference = () => {
-
   const {loading: updatePreferenceLoading, makeApiCall} = useApi({
     url: '/auth/update-reminder-settings',
     method: 'PUT',
   });
   const {showToast} = useToast();
 
-  const updateNotificationPreference = async (data:IPayload) => {
-    const {response, error} = await makeApiCall<IPayload, INotificationPreferenceResponse>(data);
+  const updateNotificationPreference = async (data: IPayload) => {
+    const {response, error} = await makeApiCall<
+      IPayload,
+      INotificationPreferenceResponse
+    >(data);
 
     if (response?.success) {
       showToast('success', response.message);
@@ -36,8 +34,7 @@ const useUpdateNotificationPreference = () => {
     }
   };
 
-  return { updatePreferenceLoading, updateNotificationPreference};
+  return {updatePreferenceLoading, updateNotificationPreference};
 };
-
 
 export default useUpdateNotificationPreference;

@@ -1,34 +1,30 @@
-import { View, Text } from 'react-native';
-import React from 'react';
-import useApi from './useApi';
-import useToast from './useToast';
-import { useFocusEffect } from '@react-navigation/native';
-import { SnoozeResponse } from './index.type';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
+import { SnoozeResponse } from '../../../hooks/index.type';
 
-
-interface IDeleteGoalRes{
-  message:string;
-  success:boolean;
+interface IDeleteGoalRes {
+    message: string;
+    success: boolean;
 }
 
 interface SnoozePayload {
-    reminderId:number,
+    reminderId: number,
     days: number,
     //timeOfDay: string
 }
 
 const useSnoozeReminder = () => {
-    const { loading:isSnoozing, makeApiCall } = useApi({
-        url:'/auth/snooze',
-        method:'PUT',
+    const { loading: isSnoozing, makeApiCall } = useApi({
+        url: '/auth/snooze',
+        method: 'PUT',
     });
     const { showToast } = useToast();
 
-    const snoozeReminder = async (formData:SnoozePayload) =>{
+    const snoozeReminder = async (formData: SnoozePayload) => {
 
         // console.log("REMINDER PAYLOAD =>",formData);
 
-        const { response, error } = await makeApiCall<{days:number}, SnoozeResponse>({days:formData.days}, `/auth/snooze/${formData.reminderId}`);
+        const { response, error } = await makeApiCall<{ days: number }, SnoozeResponse>({ days: formData.days }, `/auth/snooze/${formData.reminderId}`);
 
         // console.log("response",response)
         if (response?.success) {

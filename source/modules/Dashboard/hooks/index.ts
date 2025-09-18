@@ -5,3 +5,4 @@ export { default as useGetDebtStatus } from './useGetDebtStatus';
 export { default as useGetRecentExpenses } from './useGetRecentExpenses';
 export { default as useGetBudgetSummary } from './useGetBudgetSummary';
 export { default as useGetNextUpcomingBills } from './useGetNextUpcomingBills';
+export { default as useSnoozeReminder } from '../../Notification/hooks/useSnoozeReminder';

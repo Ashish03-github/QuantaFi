@@ -9,9 +9,9 @@ import SingleDatePicker from '../../../components/common/SingleDatePicker';
 import {
   BillCard,
   FilterSection,
-  useBillStyles,
   BillScreenSkeleton,
 } from '../components';
+import { useBillStyles } from '../styles';
 import {IBills} from '../types';
 import {useUpdatePaymentStatusNew} from '../hooks';
 import {useTheme} from '../../../hooks';

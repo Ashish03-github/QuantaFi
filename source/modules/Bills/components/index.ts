@@ -10,4 +10,3 @@ export { default as RecurrenceSection } from './RecurrenceSection';
 // Re-export types and utilities
 export * from './bills.type';
 export * from './config';
-export { default as useBillStyles } from './useBillStyles';

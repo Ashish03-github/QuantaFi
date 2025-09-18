@@ -1,21 +1,8 @@
-import React from 'react';
-import { useTheme } from '../../../hooks';
-import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type';
 import { StyleSheet } from 'react-native';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type';
 import { scale, verticalScale } from '../../../theme/scale';
 
-const useBillStyles = () => {
-  const { Colors, Fonts, Layout } = useTheme();
-
-  const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout),
-    [Colors, Fonts, Layout],
-  );
-
-  return { styles };
-};
-
-const stylesFn = (
+export const billStyles = (
   Colors: ThemeColors,
   Fonts: ThemeFonts,
   Layout: ThemeLayout,
@@ -254,5 +241,3 @@ const stylesFn = (
       ...Fonts.font500,
     },
   });
-
-export default useBillStyles;

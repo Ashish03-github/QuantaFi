@@ -8,7 +8,7 @@ import RecurrenceSection from './RecurrenceSection';
 import Dollar from '../../../../assets/icons/Dollar';
 import DropdownComponent from '../../../components/common/Dropdown';
 import Payment from '../../../../assets/icons/Payment';
-import {useSaveBills} from '../hooks';
+import {useSaveBills, useGetPaymentCategories} from '../hooks';
 import {useTheme} from '../../../hooks';
 import {useGetCategory} from '../../Budget/hooks';
 import {DrawerNavigation} from '../../../navigation';
@@ -25,7 +25,6 @@ import BillCheck from '../../../../assets/icons/BillCheck';
 import SingleDatePicker from '../../../components/common/SingleDatePicker';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
 import config, {DaysBeforeDueDate, generateTimeSlots} from './config';
-import useGetPaymentCategories from '../../../hooks/useGetPaymentCategories';
 import NotificationPreferencesSection from './NotificationPreferencesSection';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {
