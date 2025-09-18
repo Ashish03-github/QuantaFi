@@ -6,12 +6,8 @@ import {BannerAdComponent, Button, Content} from '../../../components/common';
 import {ButtonProps} from '../../../components/common/Button';
 import {BillCategories} from '../components/AddBills';
 import SingleDatePicker from '../../../components/common/SingleDatePicker';
-import {
-  BillCard,
-  FilterSection,
-  BillScreenSkeleton,
-} from '../components';
-import { useBillStyles } from '../styles';
+import {BillCard, FilterSection, BillScreenSkeleton} from '../components';
+import {useBillStyles} from '../styles';
 import {IBills} from '../types';
 import {useUpdatePaymentStatusNew} from '../hooks';
 import {useTheme} from '../../../hooks';
@@ -318,6 +314,7 @@ const BillScreen = () => {
 
         {/* filter section */}
         <FilterSection
+          selectedTab={selectedTab}
           filterState={filterState}
           onSortPress={onSortPress}
           setFilterState={setFilterState}
