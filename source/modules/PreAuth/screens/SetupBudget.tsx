@@ -1,28 +1,39 @@
-import {View, Text, Image, StyleSheet, KeyboardAvoidingView, Platform} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
-import {useTheme} from '../hooks';
+import {DrawerNavigation} from '../../../navigation';
+import {useTheme} from '../../../hooks';
 import {
   useGetCategory,
   useGetOrSaveBudget,
   useUpdateBudget,
-} from '../modules/Budget/hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
-import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../theme/layout';
+} from '../../Budget/hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../theme/layout';
 import {
   Button,
   Dropdown,
   IncDecInputBox,
   InputBox,
   SimpleButton,
-} from '../components/common';
-import {ButtonProps} from '../components/common/Button';
-import {returnOnlyNumber} from '../utils/validations';
-import {getMonthName} from '../utils/datetime';
-import {ICategory, ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+} from '../../../components/common';
+import {ButtonProps} from '../../../components/common/Button';
+import {returnOnlyNumber} from '../../../utils/validations';
+import {getMonthName} from '../../../utils/datetime';
+import {
+  ICategory,
+  ISaveBudgetReq,
+  ISaveBudgetRes,
+} from '../../../hooks/index.type';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 interface ICat {
   label: string;
@@ -146,7 +157,9 @@ const SetupBudgetScreen = () => {
     //console.log(formData);
     // const data = await getOrSaveBudget(formData);
     const data = await updateBudget(formData);
-    if (data?.success) {navigation.navigate('Home');}
+    if (data?.success) {
+      navigation.navigate('Home');
+    }
   };
 
   return (
@@ -158,19 +171,21 @@ const SetupBudgetScreen = () => {
       //extraScrollHeight={100}
       //keyboardShouldPersistTaps="handled"
       //showsVerticalScrollIndicator={false}
-      style={styles.container}
-      >
+      style={styles.container}>
       <Image
-        source={require('../../assets/images/budget.jpg')}
+        source={require('../../../../assets/images/budget.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
       />
       <LinearGradient
         colors={Colors.postAuthGradient}
-        style={[styles.image, StyleSheet.absoluteFill]} />
+        style={[styles.image, StyleSheet.absoluteFill]}
+      />
 
       <View style={styles.content}>
         <Image source={Colors.logo} style={styles.logo} />
-        <Text testID="screen-heading" style={styles.subheading}>Set up your</Text>
+        <Text testID="screen-heading" style={styles.subheading}>
+          Set up your
+        </Text>
         <Text style={styles.heading}>Budget</Text>
         <View style={styles.hrLine} />
 

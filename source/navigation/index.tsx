@@ -5,14 +5,14 @@ import {
   useNavigation,
 } from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {
-  ForgotPasswordScreen,
-  LoginScreen,
-  RegisterScreen,
-  SetupBudgetScreen,
-  StartScreen,
-  WelcomeScreen,
-} from '../screens';
+// import {
+//   ForgotPasswordScreen,
+//   LoginScreen,
+//   RegisterScreen,
+//   SetupBudgetScreen,
+//   StartScreen,
+//   WelcomeScreen,
+// } from '../screens';
 import {
   createStackNavigator,
   StackNavigationProp,
@@ -64,6 +64,16 @@ import {ExpensesScreen} from '../modules/Expenses';
 import {SavingsScreen} from '../modules/Savings/Index';
 import {DebtManagementScreen, AddDebtScreen} from '../modules/Debt';
 import {BudgetTrackingScreen} from '../modules/Budget';
+import {
+  SetupBudgetScreen,
+  StartScreen,
+  WelcomeScreen,
+} from '../modules/PreAuth';
+import {
+  ForgotPasswordScreen,
+  LoginScreen,
+  RegisterScreen,
+} from '../modules/Auth/Index';
 
 export type RootStackParamList = {
   Root: undefined;

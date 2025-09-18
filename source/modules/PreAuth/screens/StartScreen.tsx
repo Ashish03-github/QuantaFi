@@ -1,14 +1,10 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
-import {useTheme} from '../hooks';
-import {usePreAuthStyles} from '../modules/Auth/components/page';
-import {Button, ContentLogin} from '../components/common';
-import crashlytics, {
-  getCrashlytics,
-  log as crashlyticsLog,
-} from '@react-native-firebase/crashlytics';
+import {useTheme} from '../../../hooks';
+import {usePreAuthStyles} from '../../Auth/Index';
+import {Button, ContentLogin} from '../../../components/common';
+import {DrawerNavigation} from '../../../navigation';
 
 const StartScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();

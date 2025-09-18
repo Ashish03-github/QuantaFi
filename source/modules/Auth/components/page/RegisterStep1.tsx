@@ -12,10 +12,10 @@ import Animated, {SlideOutLeft} from 'react-native-reanimated';
 import {DrawerNavigation} from '../../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
 import {useTheme, useToast} from '../../../../hooks';
-import {useSaveProfileInfo} from '../../../Profile/Index';
+import {useSaveProfileInfo} from '../../../Profile/hooks';
 import {Button, InputBox, SimpleButton} from '../../../../components/common';
 import {EmailIcon, LockIcon} from '../../../../../assets/icons';
-import { IForgotPasswordState } from '.';
+import {IForgotPasswordState} from '.';
 import {
   GoogleSignin,
   isErrorWithCode,
@@ -116,8 +116,12 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       if (fullName) {
         const {givenName, familyName} = fullName;
 
-        if (givenName) {firstName = givenName;}
-        if (familyName) {lastName = familyName;}
+        if (givenName) {
+          firstName = givenName;
+        }
+        if (familyName) {
+          lastName = familyName;
+        }
 
         await AsyncStorage.setItem('appleFirstName', firstName);
         await AsyncStorage.setItem('appleLastName', lastName);

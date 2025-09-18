@@ -1,15 +1,15 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
-import {ImageCarousel} from '../components/common';
+import {DrawerNavigation} from '../../../navigation';
+import {ImageCarousel} from '../../../components/common';
 
 const WelcomeScreen = () => {
   const navigation = useNavigation<DrawerNavigation>();
 
   const headerImages = [
-    require('../../assets/images/Welcome1.png'),
-    require('../../assets/images/Welcome1.png'),
+    require('../../../../assets/images/Welcome1.png'),
+    require('../../../../assets/images/Welcome1.png'),
   ];
   const headerTexts = [
     {
