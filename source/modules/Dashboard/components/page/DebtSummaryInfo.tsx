@@ -6,7 +6,7 @@ import useDashboardStyle from '../../styles/useDashboardStyle';
 import {CustomizableSkeleton} from '../../../../components/common';
 
 interface IDebtSummaryInfo {
-  totalRemainingDebt?: number;
+  totalRemainingDebt?: string | null;
   estimatedDebtFreeTime?: string;
   loading: boolean;
 }
@@ -32,18 +32,14 @@ const DebtSummaryInfo: React.FC<IDebtSummaryInfo> = ({
           style={styles.remainingAmountTextSkeleton}
         />
       ) : (
-        <Text
-          testID="remaining-debt"
-          style={styles.remainingDebtAmountText}>
+        <Text testID="remaining-debt" style={styles.remainingDebtAmountText}>
           {formatCurrency(totalRemainingDebt ?? 0)}
         </Text>
       )}
 
       <Text style={styles.estimatedTimeText}>
         Estimated time to become debt-free is
-        <Text
-          testID="estimated-time"
-          style={styles.monthAndSavedAmountText}>
+        <Text testID="estimated-time" style={styles.monthAndSavedAmountText}>
           {' '}
           {estimatedDebtFreeTime}
         </Text>

@@ -5,8 +5,8 @@ import useDashboardStyle from '../../styles/useDashboardStyle';
 import {CustomizableSkeleton} from '../../../../components/common';
 
 interface IDebtInterestComparison {
-  avalancheInterest?: number;
-  snowballInterest?: number;
+  avalancheInterest?: string | null;
+  snowballInterest?: string | null;
   loading: boolean;
 }
 
@@ -19,7 +19,7 @@ const DebtInterestComparison: React.FC<IDebtInterestComparison> = ({
 
   const renderInterestItem = (
     method: string,
-    amount?: number,
+    amount?: string | null,
     testID?: string,
   ) => (
     <View style={styles.remainingDebtAndInterestItem}>
@@ -42,6 +42,7 @@ const DebtInterestComparison: React.FC<IDebtInterestComparison> = ({
     <View style={styles.remainingDebtAndInterestContainer}>
       {loading ? (
         <CustomizableSkeleton
+          card={1}
           testID="skeleton-loader"
           style={styles.remainingDebtAndInterestItem}
         />
@@ -55,6 +56,7 @@ const DebtInterestComparison: React.FC<IDebtInterestComparison> = ({
 
       {loading ? (
         <CustomizableSkeleton
+          card={1}
           testID="skeleton-loader"
           style={styles.remainingDebtAndInterestItem}
         />

@@ -1,7 +1,7 @@
 import {View, Text} from 'react-native';
 import React from 'react';
 import {Dropdown} from '../../../components/common';
-import {useGetExpensesCategories, useTheme} from '../../../hooks';
+import {useTheme} from '../../../hooks';
 import {useGetActualVsProjectedChartData} from '../hooks';
 import {fontScale, scale} from '../../../theme/scale';
 import {DropdownIcon} from '../../../../assets/icons';
@@ -10,6 +10,7 @@ import ActualVsProjectedExpensesChart from './ActualVsProjectedExpensesChart';
 import ActualVsProjectedExpensesChartSkeleton from './ActualVsProjectedExpensesChartSkeleton';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import {IDropdownData} from '../types';
+import { useGetExpensesCategories } from '../../Expenses/hooks';
 
 const ActualVsProjectedExpenses = () => {
   const [categories, setCategories] = React.useState<IDropdownData[]>([]);
