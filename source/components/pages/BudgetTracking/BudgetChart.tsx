@@ -1,5 +1,5 @@
 import {View, Text, processColor} from 'react-native';
-import React, {useCallback} from 'react';
+import React, {Fragment, useCallback} from 'react';
 import useBudgetStyles from './useBudgetStyles';
 import {
   LineDataset,
@@ -7,7 +7,11 @@ import {
   LineValue,
 } from 'react-native-charts-wrapper';
 import {Chart, Dropdown, DropdownSkeleton} from '../../common';
-import {useGetExpensesAgainstBudget, useTheme} from '../../../hooks';
+import {
+  useBudgetSummaryTable,
+  useGetExpensesAgainstBudget,
+  useTheme,
+} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
@@ -40,7 +44,8 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     React.useState<string>('6months');
 
   const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
-
+  const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
+    useBudgetSummaryTable();
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
 
@@ -89,32 +94,63 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     useCallback(() => {
       const today = new Date(Date.now());
       let fromDate = new Date();
-      fromDate.setHours(0, 0, 0, 0);
-
       let toDate = new Date();
-      toDate.setHours(0, 0, 0, 0);
 
       if (currentChartData) {
         switch (currentChartData) {
           case '6months':
-            fromDate.setDate(today.getDate() - 150);
-            toDate.setDate(today.getDate());
+            // Calculate 6 months back from current month (not today's date)
+            let targetMonth = today.getMonth() - 5; // -5 to get 6 months including current
+            let targetYear = today.getFullYear();
+
+            // Handle negative months by adjusting year
+            if (targetMonth < 0) {
+              targetMonth += 12;
+              targetYear -= 1;
+            }
+
+            // Set start date to 1st of target month
+            fromDate.setFullYear(targetYear);
+            fromDate.setMonth(targetMonth);
+            fromDate.setDate(1);
+            fromDate.setHours(0, 0, 0, 0);
+
+            // Set end date to last day of current month
+            toDate.setFullYear(today.getFullYear());
+            toDate.setMonth(today.getMonth() + 1);
+            toDate.setDate(0); // This sets to last day of current month
+            toDate.setHours(23, 59, 59, 999);
+
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
               endDate: toDate.toISOString().split('T')[0],
             });
             break;
           case '1year':
-            fromDate.setDate(today.getDate() - 365);
-            toDate.setDate(today.getDate());
+            // Go back exactly 1 year from current month
+            fromDate.setFullYear(today.getFullYear() - 1);
+            fromDate.setMonth(today.getMonth());
+            fromDate.setDate(1);
+            fromDate.setHours(0, 0, 0, 0);
+
+            // Set end date to last day of current month
+            toDate.setFullYear(today.getFullYear());
+            toDate.setMonth(today.getMonth() + 1);
+            toDate.setDate(0); // This sets to last day of current month
+            toDate.setHours(23, 59, 59, 999);
+
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
               endDate: toDate.toISOString().split('T')[0],
             });
             break;
           case '30days':
-            fromDate.setDate(today.getDate() - 30);
+            // Go back exactly 30 days from today
+            fromDate.setTime(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+            fromDate.setHours(0, 0, 0, 0);
             toDate.setDate(today.getDate());
+            toDate.setHours(23, 59, 59, 999);
+
             setfilterDates({
               startDate: fromDate.toISOString().split('T')[0],
               endDate: toDate.toISOString().split('T')[0],
@@ -135,67 +171,75 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
   );
 
   return (
-    <View style={styles.chartContainer}>
-      <Text style={styles.heading}>Expenses against the projected budget</Text>
+    <Fragment>
+      {summaryTableDataFormatted.length > 0 ? (
+        <View style={styles.chartContainer}>
+          <Text style={styles.heading}>
+            Expenses against the projected budget
+          </Text>
 
-      <View style={styles.dropdown}>
-        {getChartDataLoading ? (
-          <DropdownSkeleton />
-        ) : (
-          <View>
-            <Dropdown
-              data={activeCategories}
-              dropdownPosition="top"
-              value={currentChartData}
-              placeholder="Select Category"
-              onChange={item => setCurrentChartData(item.value)}
-              containerStyle={{width: Layout.screenWidth.width / 2}}
-              dropDownStyle={{width: Layout.screenWidth.width / 3}}
-              style={{paddingVertical: 5}}
-            />
-            {currentChartData === 'custom' ? (
-              <View style={[{marginTop: 10}]}>
-                <Text style={styles.subHeading}>
-                  Start Date: {filterDates.startDate}
-                </Text>
-                <Text style={styles.subHeading}>
-                  End Date: {filterDates.endDate}
-                </Text>
+          <View style={styles.dropdown}>
+            {getChartDataLoading ? (
+              <DropdownSkeleton />
+            ) : (
+              <View>
+                <Dropdown
+                  testID="chart-dropdown"
+                  data={activeCategories}
+                  dropdownPosition="top"
+                  value={currentChartData}
+                  placeholder="Select Category"
+                  onChange={item => setCurrentChartData(item.value)}
+                  containerStyle={{width: Layout.screenWidth.width / 2}}
+                  dropDownStyle={{width: Layout.screenWidth.width / 3}}
+                  style={{paddingVertical: 5}}
+                />
+                {currentChartData === 'custom' ? (
+                  <View style={[{marginTop: 10}]}>
+                    <Text testID="start-date" style={styles.subHeading}>
+                      Start Date: {filterDates.startDate}
+                    </Text>
+                    <Text testID="end-date" style={styles.subHeading}>
+                      End Date: {filterDates.endDate}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
-            ) : null}
-          </View>
-        )}
+            )}
 
-        <View>
-          <View style={styles.legend}>
-            <View
-              style={[
-                styles.legendBox,
-                {backgroundColor: Colors.green},
-              ]}></View>
-            <Text style={styles.legendText}>Budget</Text>
+            <View>
+              <View style={styles.legend}>
+                <View
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.green},
+                  ]}></View>
+                <Text style={styles.legendText}>Budget</Text>
+              </View>
+              <View style={styles.legend}>
+                <View
+                  style={[
+                    styles.legendBox,
+                    {backgroundColor: Colors.primaryColor},
+                  ]}></View>
+                <Text style={styles.legendText}>Expense</Text>
+              </View>
+            </View>
           </View>
-          <View style={styles.legend}>
-            <View
-              style={[
-                styles.legendBox,
-                {backgroundColor: Colors.primaryColor},
-              ]}></View>
-            <Text style={styles.legendText}>Expense</Text>
-          </View>
+
+          {getChartDataLoading ? (
+            <BudgetChartSkeleton />
+          ) : chartDatasets.length ? (
+            <Chart
+              testID="budget-chart"
+              datasets={chartDatasets}
+              xAxisData={chartData?.xAxisData}
+              style={{height: SCREEN_HEIGHT / 4}}
+            />
+          ) : null}
         </View>
-      </View>
-
-      {getChartDataLoading ? (
-        <BudgetChartSkeleton />
-      ) : chartDatasets.length ? (
-        <Chart
-          datasets={chartDatasets}
-          xAxisData={chartData?.xAxisData}
-          style={{height: SCREEN_HEIGHT / 4}}
-        />
       ) : null}
-    </View>
+    </Fragment>
   );
 };
 

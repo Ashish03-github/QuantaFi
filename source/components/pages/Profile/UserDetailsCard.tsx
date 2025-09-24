@@ -6,7 +6,13 @@ import {btnOpacity} from '../../../theme/variables';
 import UserDetailsCardSkeleton from './UserDetailsCardSkeleton';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/store';
-import {inputPhoneMasking} from '../../../utils/validations';
+import {
+  inputPhoneMasking,
+  validateOnlyChacters,
+} from '../../../utils/validations';
+
+// ✅ import crashlytics
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface IUserDetailsCard {
   loading: boolean;
@@ -14,6 +20,7 @@ interface IUserDetailsCard {
     React.SetStateAction<'' | 'edit' | 'logout' | 'delete' | 'calendar'>
   >;
 }
+
 const UserDetailsCard = ({
   loading,
   setCurrentBottomSheet,
@@ -21,31 +28,43 @@ const UserDetailsCard = ({
   const {styles} = useProfileStyle();
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
 
+  React.useEffect(() => {
+    CrashReporter.logEvent('UserDetailsCard mounted');
+    if (loggedInUser?.user?.userProfile?.email) {
+      CrashReporter.logEvent('', {
+        userId: loggedInUser?.user?.userProfile.email,
+      });
+    }
+  }, [loggedInUser]);
+
   return (
     <>
       {!loading ? (
-        <View style={styles.userDetailsContainer}>
+        <View testID="user-details-card" style={styles.userDetailsContainer}>
           <View style={styles.userIconContainer}>
             <UserIcon height={44} color="#88E1FA" />
           </View>
 
-          <Text
-            style={
-              styles.usernameText
-            }>{`${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile.lastName}`}</Text>
-          <Text style={styles.emailText}>
+          <Text testID="user-name" style={styles.usernameText}>
+            {validateOnlyChacters(
+              `${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile.lastName}`,
+            )}
+          </Text>
+          <Text testID="user-email" style={styles.emailText}>
             {loggedInUser.user?.userProfile.email}
           </Text>
-          <Text style={styles.emailText}>
+          <Text testID="user-phone" style={styles.emailText}>
             {inputPhoneMasking(
               loggedInUser.user?.userProfile.phoneNumber || '',
             )}
           </Text>
 
           <TouchableOpacity
+            testID="edit-btn"
             style={styles.editButton}
             activeOpacity={btnOpacity}
             onPress={() => {
+              CrashReporter.logEvent('Edit Profile button clicked');
               setCurrentBottomSheet('edit');
             }}>
             <Text style={styles.editButtonText}>Edit Profile</Text>

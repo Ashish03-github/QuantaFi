@@ -1,4 +1,12 @@
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+
+import {
+  Keyboard,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import Animated, {
@@ -13,37 +21,46 @@ import Animated, {
   useAnimatedStyle,
 } from 'react-native-reanimated';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
-import {useTheme} from '../../hooks';
+import {useKeyboard, useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
-
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
-const OVERDRAG = 20;
-
+// const OVERDRAG = 20;
 type BottomSheetProps = PropsWithChildren<{
+  testID?:string
   open: boolean;
   title: string;
   height?: number;
+  keyboardAware?: boolean;
   onClose?: () => void;
 }>;
-
 const BottomSheet: React.FC<BottomSheetProps> = props => {
+  const [OVERDRAG, SETOVERDRAG] = React.useState(20);
   const HEIGHT = props.height ? props.height : 280;
   const {Colors, Fonts, Layout} = useTheme();
+  const {keyboardOpen, keyboardHeight} = useKeyboard();
   const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout, HEIGHT),
-    [Colors, Fonts, Layout, HEIGHT],
+    () => stylesFn(Colors, Fonts, Layout, HEIGHT, OVERDRAG),
+    [Colors, Fonts, Layout, HEIGHT, OVERDRAG],
   );
+  React.useEffect(() => {
+    if (Platform.OS === 'ios' && props.keyboardAware && keyboardOpen) {
+      SETOVERDRAG(-keyboardHeight + 40);
+    } else {
+      SETOVERDRAG(20);
+    }
+  }, [keyboardOpen, props.keyboardAware]);
   const offset = useSharedValue(0);
   const toggleSheet = () => {
-    props.onClose && props.onClose();
-    offset.value = 0;
+    if (!keyboardOpen) {
+      props.onClose && props.onClose();
+      offset.value = 0;
+    } else {
+      Keyboard.dismiss();
+    }
   };
-
   const pan = Gesture.Pan()
     .onChange(event => {
       const offsetDelta = event.changeY + offset.value;
-
       const clamp = Math.max(-OVERDRAG, offsetDelta);
       offset.value = offsetDelta > 0 ? offsetDelta : withSpring(clamp);
     })
@@ -56,16 +73,15 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
         });
       }
     });
-
   const translateY = useAnimatedStyle(() => ({
     transform: [{translateY: offset.value}],
   }));
-
   return (
     <>
       {props.open && (
         <>
           <AnimatedPressable
+            testID='closable-backdrop'
             style={styles.backdrop}
             entering={FadeIn}
             exiting={FadeOut}
@@ -77,7 +93,7 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
               entering={SlideInDown.springify().damping(15)}
               exiting={SlideOutDown}>
               <View style={styles.topBar}></View>
-              <Text style={styles.title}>{props.title}</Text>
+              <Text testID='sheet-title' style={styles.title}>{props.title}</Text>
               {props.children}
             </Animated.View>
           </GestureDetector>
@@ -86,12 +102,12 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
     </>
   );
 };
-
 const stylesFn = (
   Colors: ThemeColors,
   Fonts: ThemeFonts,
   Layout: ThemeLayout,
   HEIGHT: number,
+  OVERDRAG: number,
 ) =>
   StyleSheet.create({
     backdrop: {
@@ -126,5 +142,4 @@ const stylesFn = (
       marginBottom: 10,
     },
   });
-
 export default BottomSheet;

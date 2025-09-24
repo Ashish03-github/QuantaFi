@@ -16,10 +16,13 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
 import {BellIcon, DebtIcon, LogoutIcon, ProfileIcon} from '../../assets/icons';
 import {useDispatch, useSelector} from 'react-redux';
 import {logoutUser} from '../redux/reducers/login/index.action';
+import {logout} from '../redux/reducers/login';
 import {
   loggedInUserSliceValue,
   resetLoggedInData,
 } from '../redux/reducers/user';
+import {signOut} from '../utils/helper';
+import {validateOnlyChacters} from '../utils/validations';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
@@ -31,6 +34,10 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
 
   // hook
   const loggedInUser = useSelector(loggedInUserSliceValue);
+  const firstName = loggedInUser.user?.userProfile?.firstName || '';
+  const lastName = loggedInUser.user?.userProfile?.lastName || '';
+  const rawName = `${firstName} ${lastName}`.trim();
+  const cleanName = validateOnlyChacters(rawName) || '';
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -39,10 +46,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
           <Image source={Colors.logo} style={styles.logo} />
           {!loggedInUser.loading ? (
             <>
-              <Text
-                style={
-                  styles.userName
-                }>{`${loggedInUser.user?.userProfile.firstName} ${loggedInUser.user?.userProfile?.lastName}`}</Text>
+              <Text style={styles.userName}>{cleanName}</Text>
               <Text
                 style={
                   styles.userEmail
@@ -77,7 +81,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
                     styles.buttonTextSub,
                     {color: props.focused ? Colors.primaryColor : Colors.white},
                   ]}>
-                  Sed ut perspiciatis unde omnis iste natus.
+                  Create or adjust your debt tracking profile here
                 </Text>
               </>
             )}
@@ -103,7 +107,7 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
                     styles.buttonTextSub,
                     {color: props.focused ? Colors.primaryColor : Colors.white},
                   ]}>
-                  Sed ut perspiciatis unde omnis iste natus.
+                  Enable push or email notifications here
                 </Text>
               </>
             )}
@@ -163,7 +167,8 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
               </Text>
             </>
           )}
-          onPress={() => [
+          onPress={async () => [
+            await signOut(),
             dispatch(logoutUser()),
             dispatch(resetLoggedInData()),
           ]}

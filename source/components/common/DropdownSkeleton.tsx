@@ -3,11 +3,16 @@ import React from 'react';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 import {useTheme} from '../../hooks';
 
-const DropdownSkeleton = () => {
+interface DropdownSkeletonProps {
+  testID?:string
+}
+const DropdownSkeleton:React.FC<DropdownSkeletonProps> = ({
+  testID
+}) => {
   const {Colors, Layout} = useTheme();
 
   return (
-    <View style={{borderRadius: 100, overflow: 'hidden'}}>
+    <View testID={testID} style={{borderRadius: 100, overflow: 'hidden'}}>
       <SkeletonPlaceholder
         borderRadius={4}
         backgroundColor={Colors.skeletonBackground}

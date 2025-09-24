@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {View, ScrollView, StyleProp, ViewStyle} from 'react-native';
-import {useNavigation, useFocusEffect} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
 import {DrawerNavigation} from '../navigation';
 import {Button, Content, CustomizableSkeleton} from '../components/common';
@@ -15,8 +15,7 @@ import {
 import useGetDebtChartData from '../hooks/useGetDebtChartData';
 import {IBills} from '../hooks/index.type';
 
-import {SCREEN_HEIGHT} from '../theme/layout';
-import {scale} from '../theme/scale';
+import {verticalScale} from '../theme/scale';
 import useDebtStyle from '../components/pages/Debt/useDebtStyle';
 import {
   ActiveDebts,
@@ -24,6 +23,8 @@ import {
   PaymentSchedule,
 } from '../components/pages/Debt';
 import DebtChart from '../components/pages/Debt/DebtChart';
+import {isPlatformIos} from '../utils/helper';
+import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
 export interface IfilterState {
   startDate: string;
@@ -37,6 +38,8 @@ export interface IfilterState {
 export interface LoaderProps {
   loading: boolean;
   skeletonStyle: StyleProp<ViewStyle>;
+  cardWidth?: number;
+  cardHeight?: number;
   children: React.ReactNode;
   card?: number;
 }
@@ -65,28 +68,40 @@ const DebtManagement = () => {
   const {updateDebtPaymentStatus, updatePaymentStatusLoading} =
     useUpdateDebtPaymentStatus(selectedBill?._id);
 
-  // Side Effects
   useEffect(() => {
     if (!selectedBill?._id) return;
-
     const updateAndRefresh = async () => {
-      await updateDebtPaymentStatus({
-        ...selectedBill,
-        status: 'Paid',
-        type: 'email',
-      });
-      setSelectedBill(null);
-      await Promise.all([
-        getActiveDebts(),
-        getDebtChartData(),
-        getDebtComparision(),
-      ]);
-    };
+      try {
+        await updateDebtPaymentStatus({
+          ...selectedBill,
+          status: 'Paid',
+          type: 'email',
+        });
 
+        CrashReporter.logEvent('Debt marked as paid', {
+          debtId: selectedBill._id,
+          name: selectedBill.name,
+          amount: selectedBill.amount,
+        });
+
+        setSelectedBill(null);
+
+        await Promise.all([
+          getActiveDebts(),
+          getDebtChartData(),
+          getDebtComparision(),
+        ]);
+
+        CrashReporter.logEvent('Debt data refreshed after payment');
+      } catch (error) {
+        CrashReporter.reportScreenError('DebtManagement', error, {
+          reason: 'Failed to update debt payment',
+        });
+      }
+    };
     updateAndRefresh();
   }, [selectedBill]);
 
-  // Aggregate loading state
   const isLoading = useMemo(
     () =>
       isActiveDebtLoading ||
@@ -103,12 +118,12 @@ const DebtManagement = () => {
     ],
   );
 
-  // Button Tabs
   const tabButtons: ButtonProps[] = (
     ['snowballMethod', 'avalancheMethod'] as const
   ).map(type => ({
     label: type === 'snowballMethod' ? 'Snowball Method' : 'Avalanche Method',
     withGradient: false,
+    containerStyle: [isPlatformIos() ? {} : {width: '46%'}],
     style: [
       styles.button,
       {
@@ -124,10 +139,10 @@ const DebtManagement = () => {
     onPress: () => {
       setSelectedTab(type);
       setCurrentBottomSheet('');
+      CrashReporter.logEvent('Changed DebtManagement tab', {tab: type});
     },
   }));
 
-  // Bottom Sheet Logic
   const getBottomSheetDetails = () => {
     const emptyContent = <></>;
     let text = '';
@@ -137,11 +152,20 @@ const DebtManagement = () => {
       text = 'Select end date';
     }
 
+    if (currentBottomSheet) {
+      CrashReporter.logEvent('Opened bottom sheet', {
+        sheet: currentBottomSheet,
+      });
+    }
+
     return {
       text,
       content: emptyContent,
-      contentHeight: 500,
-      handleClose: () => setCurrentBottomSheet(''),
+      contentHeight: verticalScale(560),
+      handleClose: () => {
+        setCurrentBottomSheet('');
+        CrashReporter.logEvent('Closed bottom sheet');
+      },
     };
   };
 
@@ -152,25 +176,27 @@ const DebtManagement = () => {
       <>{children}</>
     );
 
-  // Render
   return (
     <Content
-      onBackPress={() => navigation.goBack()}
+      onBackPress={() => {
+        navigation.goBack();
+        CrashReporter.logEvent('Navigated back from DebtManagement');
+      }}
       headerText="Debt Management"
       bottomSheetTitle={getBottomSheetDetails().text}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={!!currentBottomSheet}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        nestedScrollEnabled={false}
-        showsVerticalScrollIndicator={false}
-        style={{height: SCREEN_HEIGHT - scale(185)}}>
+      <View style={{flex: 1}}>
         <LoadingOrContent
           loading={isLoading}
           skeletonStyle={styles.addDebtButtonSkeleton}>
           <Button
-            onPress={() => navigation.navigate('AddDebt', {id: undefined})}
+            onPress={() => {
+              navigation.navigate('AddDebt', {id: undefined});
+              CrashReporter.logEvent('Navigated to AddDebt');
+            }}
             withGradient={false}
             style={styles.addDebtButton}
             label="Add a Debt +"
@@ -196,6 +222,10 @@ const DebtManagement = () => {
           onMarkPaid={bill => {
             setSelectedBill(bill);
             getActiveDebts();
+            CrashReporter.logEvent('Triggered mark as paid', {
+              debtId: bill._id,
+              name: bill.name,
+            });
           }}
         />
 
@@ -205,9 +235,12 @@ const DebtManagement = () => {
           loading={isLoading}
           filterDates={filterDates}
           setfilterDates={setFilterDates}
-          handleCustomFilter={() => setCurrentBottomSheet('calendar')}
+          handleCustomFilter={() => {
+            setCurrentBottomSheet('calendar');
+            CrashReporter.logEvent('Opened custom filter calendar');
+          }}
         />
-      </ScrollView>
+      </View>
     </Content>
   );
 };

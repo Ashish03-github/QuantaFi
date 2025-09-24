@@ -1,28 +1,28 @@
 import {StatusBar, StyleSheet} from 'react-native';
-import React from 'react';
-
-// import {useTheme} from './hooks';
+import React, {useEffect} from 'react';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
+import {configureGoogleSignIn} from './utils/SignInServices/googleSignInServices';
+import CrashReporter from './utils/Crashlytics/CrashReporter';
 
 const App = () => {
-  // const {currentTheme} = useTheme();
+  // google sign in
+  configureGoogleSignIn();
 
-  // const barStyle =
-  //   currentTheme === 'default' ? 'dark-content' : 'light-content';
+  React.useEffect(() => {
+    CrashReporter.setupGlobalHandler();
+  }, []);
 
   return (
     <GestureHandlerRootView style={styles.container}>
       <SafeAreaProvider>
         <StatusBar
           barStyle="light-content"
-          // barStyle={barStyle}
           backgroundColor="rgba(0,0,0,0)"
           translucent
         />
-
         <Navigation />
         <FlashMessage position="top" />
       </SafeAreaProvider>

@@ -50,12 +50,13 @@ const NotificationPreferenceExpandableCard: React.FC<
           <Text style={styles.notificationPreferenceHeadingText}>
             Email notifications
           </Text>
-          <Text style={styles.notificationPreferenceBodyText}>
+          {/* <Text style={styles.notificationPreferenceBodyText}>
             Ut enim ad minima veniam, quis nostrum {'\n'}exercitationem
-          </Text>
+          </Text> */}
         </View>
         <View style={styles.toogleButtonContainer}>
           <SwitchToggle
+            testID="email-toggle"
             switchOn={
               Array.isArray(notificationPref) &&
               notificationPref.includes('email')
@@ -85,12 +86,13 @@ const NotificationPreferenceExpandableCard: React.FC<
           <Text style={styles.notificationPreferenceHeadingText}>
             Push notifications
           </Text>
-          <Text style={styles.notificationPreferenceBodyText}>
+          {/* <Text style={styles.notificationPreferenceBodyText}>
             Ut enim ad minima veniam, quis nostrum {'\n'}exercitationem
-          </Text>
+          </Text> */}
         </View>
         <View style={styles.toogleButtonContainer}>
           <SwitchToggle
+            testID="push-toggle"
             circleColorOff="#002C38"
             circleColorOn="#002C38"
             backgroundColorOn="#88E1FA"

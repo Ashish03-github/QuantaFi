@@ -3,6 +3,7 @@ import React from 'react';
 import useApi from './useApi';
 import {ISaveBudgetReq, ISaveBudgetRes} from './index.type';
 import useToast from './useToast';
+import analyticsService from '../utils/analytics';
 
 const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
   const [budgetData, setBudgetData] = React.useState<ISaveBudgetRes>();
@@ -20,6 +21,10 @@ const useGetOrSaveBudget = ({noToast}: {noToast?: boolean}) => {
     if (response?.success) {
       noToast ? null : showToast('success', response.message);
       setBudgetData(response);
+
+      // Note: We don't log analytics here because this hook is used for both fetching and creating
+      // Analytics for budget creation should be handled in the specific creation flows
+      // Analytics for budget editing is handled in useUpdateBudget hook
 
       return response;
     }

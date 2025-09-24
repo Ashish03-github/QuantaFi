@@ -15,6 +15,7 @@ import {ThemeColors, ThemeFonts} from '../../theme/theme.type';
 import {btnOpacity} from '../../theme/variables';
 
 interface SimpleButtonProps {
+  testID?:string;
   label: string;
   disabled?: boolean;
   loading?: boolean;
@@ -30,6 +31,7 @@ const SimpleButton: React.FC<SimpleButtonProps> = props => {
 
   return (
     <TouchableOpacity
+      testID={props.testID}
       activeOpacity={btnOpacity}
       onPress={props.onPress}
       disabled={props.disabled}

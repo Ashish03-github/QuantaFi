@@ -4,6 +4,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {StyleSheet} from 'react-native';
 import {scale} from '../../../theme/scale';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
+import { isPlatformIos } from '../../../utils/helper';
 
 const useDebtStyle = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -41,14 +42,14 @@ const stylesFn = (
       color: Colors.black,
     },
     tabContainer: {
-      ...Layout.fullWidth,
       ...Layout.row,
-      height: scale(53),
-      backgroundColor: Colors.black,
-      marginTop: scale(16),
-      borderRadius: scale(20),
-      ...Layout.justifyContentAround,
+      ...Layout.fullWidth,
       ...Layout.alignItemsCenter,
+      height: scale(53),
+      marginTop: scale(16),
+      borderRadius: scale(30),
+      backgroundColor: Colors.black,
+      ...Layout.justifyContentAround,
     },
     tabContainerSkeleton: {
       ...Layout.fullWidth,
@@ -65,13 +66,14 @@ const stylesFn = (
     },
     button: {
       // marginHorizontal:0,
-      paddingVertical: scale(6),
+      paddingHorizontal: isPlatformIos() ? scale(25) : 0,
+      paddingVertical: scale(7),
       borderWidth: 1,
     },
     remainingDebtAndInterestContainer: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      ...Layout.row,
+      ...Layout.justifyContentBetween,
+      ...Layout.alignItemsCenter
     },
     remainingDebtAndInterestItem: {
       width: '47%',
@@ -86,7 +88,7 @@ const stylesFn = (
       height: scale(68),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(20),
-      justifyContent: 'center',
+      ...Layout.justifyContentCenter,
       paddingLeft: scale(14),
     },
     remainingDebtText: {

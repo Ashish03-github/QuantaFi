@@ -2,7 +2,8 @@ import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {useTheme} from '../../../hooks';
-import { scale } from '../../../theme/scale';
+import { moderateScale, scale, verticalScale } from '../../../theme/scale';
+import { isPlatformIos } from '../../../utils/helper';
 
 const useBudgetStyles = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -63,8 +64,8 @@ const stylesFn = (
     budgetItemLine: {
       ...Layout.fill,
       borderBottomWidth: 1,
-      borderBottomColor: Colors.lightGrey,
-      borderStyle: 'dashed',
+      borderBottomColor: Colors.grey,
+      borderStyle: isPlatformIos()? 'solid' : 'dashed',
       borderRadius: 20,
       marginHorizontal: 10,
     },
@@ -88,6 +89,7 @@ const stylesFn = (
     },
     legend: {
       ...Layout.rowHCenter,
+      marginTop:verticalScale(5)
     },
     legendBox: {
       height: 17,
@@ -123,6 +125,22 @@ const stylesFn = (
       color: Colors.white,
       textAlign: 'right',
     },
+    graphLabelContainerStyle:{
+      marginBottom: verticalScale(-20),
+      marginLeft: moderateScale(-22),
+      // position:"absolute"
+    },
+    graphLabelMarkerTextStyle:{
+      ...Fonts.sz10,
+      ...Fonts.font500Italic,
+      color:Colors.white,
+      zIndex:10001
+    },
+    graphLabelContainerWithoutValue:{
+      marginBottom: verticalScale(16),
+      marginLeft: moderateScale(-22),
+      // position:"absolute"
+    }
   });
 
 export default useBudgetStyles;

@@ -1,5 +1,13 @@
-import {View, StyleSheet, GestureResponderEvent, Image} from 'react-native';
-import React from 'react';
+import {
+  View,
+  StyleSheet,
+  GestureResponderEvent,
+  Image,
+  SafeAreaView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import React, {useState} from 'react';
 import type {FC, PropsWithChildren} from 'react';
 import {
   useFocusEffect,
@@ -18,9 +26,17 @@ import {DrawerNavigation} from '../../navigation';
 import LinearGradient from 'react-native-linear-gradient';
 import {getLoggedinUserDetails} from '../../redux/reducers/user/index.actions';
 import BottomSheet from './BottomSheet';
-import {VerifyEmail, SavePersonalInfo} from '../pages/Home';
+import {
+  VerifyEmail,
+  SavePersonalInfo,
+} from '../../modules/Dashboard/components/page';
+import {isPlatformIos} from '../../utils/helper';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {scale, verticalScale} from '../../theme/scale';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type ContentProps = PropsWithChildren<{
+  testID?: string;
   loading?: boolean;
   noBottom?: boolean;
   headerText?: string;
@@ -40,6 +56,7 @@ const Content: FC<ContentProps> = props => {
   const route = useRoute();
   const {keyboardOpen} = useKeyboard();
   const {Colors, Fonts, Layout} = useTheme();
+  const [loginProvider, setLoginProvider] = useState('');
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
@@ -55,7 +72,6 @@ const Content: FC<ContentProps> = props => {
     'MyProfile',
     'Reporting',
     'GoalDetails',
-    ,
     'Notifications',
   ];
 
@@ -63,6 +79,15 @@ const Content: FC<ContentProps> = props => {
   const navigation = useNavigation<DrawerNavigation>();
   const loginReducer = useSelector((state: RootState) => state.loginReducer);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
+  const userProfile = loggedInUser.user?.userProfile;
+  const showSaveInfoSheet =
+    userProfile &&
+    (!userProfile.firstName || !userProfile.phoneNumber) &&
+    loginProvider !== 'google' &&
+    loginProvider !== 'apple';
+
+  const firstNameMissing = userProfile && !userProfile.firstName;
+  const phoneMissing = userProfile && !userProfile.phoneNumber;
 
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
@@ -71,8 +96,20 @@ const Content: FC<ContentProps> = props => {
   }, [loginReducer, dispatch]);
 
   // React.useEffect(() => {
-  //   console.log(loggedInUser);
+  //    console.log(loggedInUser);
   // }, [loggedInUser]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const getLoggedInProvider = async () => {
+        const provider = await AsyncStorage.getItem('loginProvider');
+        if (provider) {
+          setLoginProvider(provider);
+        }
+      };
+      getLoggedInProvider();
+    }, []),
+  );
 
   useFocusEffect(
     React.useCallback(() => {
@@ -84,7 +121,14 @@ const Content: FC<ContentProps> = props => {
   );
 
   return (
-    <View style={[styles.container]}>
+    <SafeAreaView
+      testID={props.testID}
+      style={[
+        styles.container,
+        bottomTabs.includes(route?.name)
+          ? {paddingBottom: verticalScale(80)}
+          : {paddingBottom: verticalScale(5)},
+      ]}>
       <Image
         source={require('../../../assets/images/contentbg.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
@@ -94,13 +138,21 @@ const Content: FC<ContentProps> = props => {
         style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
-      <View
+      <KeyboardAwareScrollView
+        testID="render-content"
+        contentContainerStyle={{flexGrow: 1, paddingBottom: verticalScale(30)}}
+        enableOnAndroid={true}
+        extraScrollHeight={100}
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={false}
+        showsVerticalScrollIndicator={false}
         style={{
+          flex: 1,
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
             : 20,
           paddingBottom: keyboardOpen
-            ? 20
+            ? 30
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
             ? 190
             : props.bottomButtonLabel
@@ -108,9 +160,7 @@ const Content: FC<ContentProps> = props => {
             : 20,
         }}>
         {props.children}
-      </View>
-
-      {/* {props.loading ? <FishingIconLoader /> : null} */}
+      </KeyboardAwareScrollView>
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
           route.name,
@@ -128,28 +178,33 @@ const Content: FC<ContentProps> = props => {
       ) : null}
 
       {!loginReducer.userDetails?.emailVerified ? (
-        <BottomSheet open height={340} title="Verfiy your email">
+        <BottomSheet
+          keyboardAware={true}
+          open
+          height={verticalScale(350)}
+          title="Verfiy your email">
           <VerifyEmail />
         </BottomSheet>
-      ) : !loggedInUser.loading &&
-        !(
-          loggedInUser.user?.userProfile.firstName ||
-          loggedInUser.user?.userProfile.lastName ||
-          loggedInUser.user?.userProfile.phoneNumber
-        ) ? (
-        <BottomSheet open={true} height={480} title="Save your profile details">
+      ) : showSaveInfoSheet ? (
+        <BottomSheet
+          open={true}
+          keyboardAware={true}
+          height={firstNameMissing ? verticalScale(480) : verticalScale(280)}
+          title="Save your profile details">
           <SavePersonalInfo />
         </BottomSheet>
       ) : props.showBottomSheet && props.bottomSheetTitle ? (
         <BottomSheet
+          testID="sheet-text"
           open={props.showBottomSheet}
           onClose={props.onCloseBottomSheet}
           height={props.bottomSheetHeight}
+          keyboardAware={true}
           title={props.bottomSheetTitle}>
           {props.bottomSheetContent}
         </BottomSheet>
       ) : null}
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -162,7 +217,8 @@ const stylesFn = (
     container: {
       flex: 1,
       backgroundColor: Colors.backgroundColor,
-      paddingTop: 10,
+      //backgroundColor:"red",
+      paddingTop: isPlatformIos() ? 0 : 20,
       position: 'relative',
     },
     image: {

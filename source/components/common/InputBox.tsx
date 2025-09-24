@@ -17,6 +17,8 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Dollar from '../../../assets/icons/Dollar';
 import {scale} from '../../theme/scale';
 import Info from '../../../assets/icons/Info';
+import { isPlatformIos } from '../../utils/helper';
+import { SCREEN_HEIGHT } from '../../theme/layout';
 
 interface InputBoxProps extends TextInputProps {
   label: string;
@@ -69,11 +71,14 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
           )}
           <View style={{flexDirection: 'row'}}>
             {props.showCurrencyIcon && (
-              <Text style={styles.dollarTextStyle}>$</Text>
+              <Text allowFontScaling={false} style={styles.dollarTextStyle}>$</Text>
             )}
             <TextInput
               {...props}
+              testID={props.testID}
               editable={editable}
+              autoCapitalize='none'
+              allowFontScaling={false}
               secureTextEntry={showPassword}
               style={[styles.textInput, props.style, {color: whiteColor}]}
               placeholderTextColor={Colors.lightGrey}
@@ -96,6 +101,7 @@ const InputBox: React.FC<InputBoxProps> = ({editable = true, ...props}) => {
           ) : null}
           {props.secureTextEntry ? (
             <TouchableOpacity
+              testID='secure-toggle-btn'
               onPress={() => setShowPassword(prevVal => !prevVal)}>
               {showPassword ? (
                 <Ionicons
@@ -144,15 +150,17 @@ const stylesFn = (
 
       width: Layout.screenWidth.width - 60,
       backgroundColor: Colors.textBoxBg1,
+      //backgroundColor:"red",
       paddingTop: 10,
       paddingHorizontal: 20,
+      paddingBottom: isPlatformIos() ? 12 : 0,
       borderRadius: 20,
     },
     dollarTextStyle: {
       ...Fonts.mediumFontSize,
       color: Colors.grey,
       ...Fonts.font800,
-      marginTop: scale(5),
+      marginTop: isPlatformIos()? scale(1) : scale(5),
       marginRight: scale(5),
     },
     percentageIcon: {
@@ -165,11 +173,12 @@ const stylesFn = (
     label: {
       ...Fonts.font600,
       ...Fonts.sz13,
+      marginBottom: isPlatformIos () ? 8 : 0
     },
     textInput: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
-      marginTop: -5,
+      marginTop: isPlatformIos() ? 0 : -5,
       paddingLeft: -10,
       width: showPercentageIcon ? 'auto' : '100%',
     },

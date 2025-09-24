@@ -4,7 +4,7 @@ import { CustomizableSkeleton } from '../../common'
 
 const SummaryReportSkeleton = () => {
   return (
-    <View>
+    <View testID='summary-skeleton'>
         <CustomizableSkeleton card={1} cardWidth={130} cardHeight={33} style={{alignSelf:"flex-end"}} />
         <CustomizableSkeleton card={1} cardHeight={100} style={{marginTop:10}} />
     </View>

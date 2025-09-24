@@ -1,49 +1,53 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useState } from 'react'
-import useApi from './useApi'
-import { useFocusEffect } from '@react-navigation/native'
-import useToast from './useToast'
-import { 
-    DebtSummary,
-    DebtMethodInfo, 
-    DebtSummaryResponse,
-    DebtComparisonResponse,
-} from './index.type'
+import {View, Text} from 'react-native';
+import React, {useCallback, useState} from 'react';
+import useApi from './useApi';
+import {useFocusEffect} from '@react-navigation/native';
+import useToast from './useToast';
+import {
+  DebtSummary,
+  DebtMethodInfo,
+  DebtSummaryResponse,
+  DebtComparisonResponse,
+} from './index.type';
 
 const useGetDebtComparision = () => {
-    const [comparisonData, setComparisionData] = useState<DebtComparisonResponse>()
-    const { loading:isDebtComparisionLoading, makeApiCall } = useApi({
-        url:"/auth/debt/comparison",
-        method:"GET"
-    })
-    const { showToast } = useToast()
+  const [comparisonData, setComparisionData] =
+    useState<DebtComparisonResponse>();
+  const {loading: isDebtComparisionLoading, makeApiCall} = useApi({
+    url: '/auth/debt/comparison',
+    method: 'GET',
+  });
+  const {showToast} = useToast();
 
-    const getDebtComparision = async () =>{
-        let { response, error } = await makeApiCall<DebtMethodInfo,DebtComparisonResponse>()
-        
-        if (response?.success) {
-            setComparisionData(response);
-          }
-      
-        if (!response?.success && response?.message) {
-            setComparisionData(undefined);
-        }
-        if (error) {
-            setComparisionData(undefined);
-        }
+  const getDebtComparision = async () => {
+    let {response, error} = await makeApiCall<
+      DebtMethodInfo,
+      DebtComparisonResponse
+    >();
+    // console.log("Response =>",response)
+    if (response?.success) {
+      setComparisionData(response);
     }
 
-    useFocusEffect(
-        useCallback(()=>{
-            getDebtComparision()
-        },[])
-    )
-
-    return {
-        comparisonData,
-        getDebtComparision,
-        isDebtComparisionLoading
+    if (!response?.success && response?.message) {
+      setComparisionData(undefined);
     }
-}
+    if (error) {
+      setComparisionData(undefined);
+    }
+  };
 
-export default useGetDebtComparision
+  useFocusEffect(
+    useCallback(() => {
+      getDebtComparision();
+    }, []),
+  );
+
+  return {
+    comparisonData,
+    getDebtComparision,
+    isDebtComparisionLoading,
+  };
+};
+
+export default useGetDebtComparision;

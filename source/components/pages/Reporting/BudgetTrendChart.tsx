@@ -9,9 +9,9 @@ import BudgetChartSkeleton from '../BudgetTracking/BudgetChartSkeleton';
 import {scale} from '../../../theme/scale';
 import Button from '../../common/Button';
 import useReportingStyle from './useReportingStyle';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 const BudgetTrendChart: React.FC = () => {
-  // const [currentChartData] = useState('6months'); // Still used if later extended
   const [chartDatasets, setChartDatasets] = useState<LineDataset[]>([]);
   const [currentExpenses, setCurrentExpenses] = useState<'Monthly' | 'Yearly'>(
     'Monthly',
@@ -39,24 +39,47 @@ const BudgetTrendChart: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!expenseChartData) return;
+    CrashReporter.setScreen('BudgetTrendChart');
+    CrashReporter.logEvent('Opened BudgetTrendChart screen', {
+      defaultView: currentExpenses,
+    });
+  }, []);
 
-    const datasets = expenseChartData.datasets.map(dataset => ({
-      ...dataset,
-      config: {
-        ...staticConfig,
-        color: processColor(dataset.config.borderColor),
-        circleColor: processColor(dataset.config.backgroundColor),
-      },
-    }));
+  useEffect(() => {
+    try {
+      if (!expenseChartData) return;
 
-    setChartDatasets(datasets);
+      const datasets = expenseChartData.datasets.map(dataset => ({
+        ...dataset,
+        config: {
+          ...staticConfig,
+          color: processColor(dataset.config.borderColor),
+          circleColor: processColor(dataset.config.backgroundColor),
+        },
+      }));
+
+      setChartDatasets(datasets);
+
+      CrashReporter.logEvent('Loaded budget trend chart data', {
+        view: currentExpenses,
+        points: expenseChartData?.xAxisData?.length || 0,
+      });
+    } catch (error) {
+      CrashReporter.reportScreenError('BudgetTrendChart', error, {
+        reason: 'Failed to prepare chart datasets',
+      });
+    }
   }, [expenseChartData]);
+
+  useEffect(() => {
+    CrashReporter.logEvent('Changed expense view', {view: currentExpenses});
+  }, [currentExpenses]);
 
   const buttons = useMemo(
     () => [
       {
         label: 'Monthly',
+        tesID: 'button-Monthly',
         withGradient: false,
         style: [
           styles.button,
@@ -75,6 +98,7 @@ const BudgetTrendChart: React.FC = () => {
       },
       {
         label: 'Yearly',
+        testID: 'button-Yearly',
         withGradient: false,
         style: [
           styles.button,
@@ -104,7 +128,7 @@ const BudgetTrendChart: React.FC = () => {
         </Text>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           {isExpenseChartLoading ? (
-            <DropdownSkeleton />
+            <DropdownSkeleton testID="dropdown-skeleton" />
           ) : (
             buttons.map(button => <Button key={button.label} {...button} />)
           )}
@@ -112,7 +136,7 @@ const BudgetTrendChart: React.FC = () => {
       </View>
 
       {isExpenseChartLoading ? (
-        <BudgetChartSkeleton />
+        <BudgetChartSkeleton testID="budget-chart-skeleton" />
       ) : (
         chartDatasets.length > 0 && (
           <Chart

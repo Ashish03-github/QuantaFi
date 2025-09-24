@@ -14,6 +14,8 @@ import {ButtonProps} from '../../common/Button';
 import {IExpense, IGetExpensesRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import Loader from '../BudgetTracking/Loader';
+import { btnOpacity } from '../../../theme/variables';
+import { formatCurrency } from '../../../utils/formattedText';
 
 interface ExpensesDataProps {
   loading?: boolean;
@@ -25,6 +27,7 @@ interface ExpensesDataProps {
   onAddMore?: (event: GestureResponderEvent) => void;
   handlePrevious?: (event: GestureResponderEvent) => void;
   handleNext?: (event: GestureResponderEvent) => void;
+  handleDelete: (expenseId: string, text:string) => void
 }
 
 const ExpensesData: React.FC<ExpensesDataProps> = ({
@@ -37,6 +40,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
   handlePrevious,
   handleNext,
   handleEdit,
+  handleDelete
 }) => {
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
@@ -45,33 +49,35 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
   expensesData?.expenses.forEach(cat => (totalBudget += cat.amount));
 
   return (
-    <View style={styles.budgetItemBox}>
-      <View style={Layout.row}>
+    <View testID="expenses-data" style={styles.budgetItemBox}>
+      <View testID="expenses-buttons-row" style={Layout.row}>
         {buttons.map(button => (
-          <Button key={button.label} {...button} />
+          <Button testID={`button-${button.label}`} key={button.label} {...button} />
         ))}
       </View>
-      <Text style={[styles.budgetHeaderText]}>{headingText}</Text>
+      <Text testID="expenses-heading" style={[styles.budgetHeaderText]}>{headingText}</Text>
 
-      <View style={styles.budgetItems}>
-        <View style={Layout.rowHCenter}>
-          <TouchableOpacity style={{paddingRight: 10}} onPress={handlePrevious}>
+      <View testID="expenses-items-wrapper" style={styles.budgetItems}>
+        <View testID="navigation-row" style={Layout.rowHCenter}>
+          <TouchableOpacity testID="previous-button" style={{paddingRight: 10}} onPress={handlePrevious}>
             <Icon name="chevron-left" color={Colors.white} size={25} />
           </TouchableOpacity>
 
           {loading ? (
-            <Loader />
+            <Loader testID="loader"  />
           ) : (
             <Animated.View
+              testID="expenses-animated-container"
               style={Layout.fill}
               entering={SlideInRight.duration(500)}
               exiting={SlideOutLeft.duration(500)}>
               {expensesData?.expenses.length ? (
                 expensesData?.expenses.map((item, ind) => (
-                  <View key={item._id} style={styles.budgetItem}>
-                    <Text style={styles.budgetItemText}>{item.category}</Text>
+                  <View testID={`expense-item-${item._id}`} key={item._id} style={styles.budgetItem}>
+                    <Text testID={`expense-category-${item._id}`} style={styles.budgetItemText}>{item.category}</Text>
                     <View style={styles.budgetItemLine}></View>
                     <TouchableOpacity
+                      testID={`edit-button-${item._id}`}
                       style={[Layout.rowHCenter]}
                       activeOpacity={0.8}
                       onPress={() => showAddBtn && handleEdit(item)}>
@@ -80,30 +86,51 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
                         <Icon
                           name="pencil-outline"
                           color={Colors.white}
-                          size={13}
+                          size={16}
                           style={{marginLeft: 5}}
                         />
                       ) : null}
                     </TouchableOpacity>
+                    {showAddBtn ? (
+                    <TouchableOpacity 
+                    testID={`delete-button-${item._id}`}
+                    activeOpacity={btnOpacity}
+                      onPress={
+                        ()=>
+                          handleDelete(
+                            item._id,
+                            `Expense of ${formatCurrency(item.amount)} in category ${item.category} will be deleted.`
+                          )
+                      } 
+                    >
+                        <Icon
+                          name="delete-outline"
+                          color={Colors.lightRed}
+                          size={16}
+                          style={{marginLeft: 5}}
+                        />
+                    </TouchableOpacity>
+                    ):null}
                   </View>
                 ))
               ) : (
-                <Text style={styles.nodata}>
+                <Text testID="no-data-text" style={styles.nodata}>
                   Add some expense to show here...
                 </Text>
               )}
             </Animated.View>
           )}
 
-          <TouchableOpacity style={{paddingLeft: 10}} onPress={handleNext}>
+          <TouchableOpacity testID="next-button" style={{paddingLeft: 10}} onPress={handleNext}>
             <Icon name="chevron-right" color={Colors.white} size={25} />
           </TouchableOpacity>
         </View>
 
-        <View style={{marginHorizontal: 35}}>
+        <View testID="footer-section" style={{marginHorizontal: 35}}>
           {showAddBtn ? (
             <SimpleButton
               label="Add More +"
+              testID="add-more-button"
               style={[Layout.selfEnd, {marginVertical: 15}]}
               labelStyle={{
                 color: Colors.primaryColor,
@@ -113,8 +140,8 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
             />
           ) : null}
           {expensesData?.expenses.length ? (
-            <View style={[styles.budgetItem, {marginBottom: 0}]}>
-              <Text style={styles.budgetItemText}>Total Budget</Text>
+            <View testID="total-expense-row" style={[styles.budgetItem, {marginBottom: 0}]}>
+              <Text style={styles.budgetItemText}>Total Expenses</Text>
               <View style={styles.budgetItemLine}></View>
               <Text style={styles.budgetItemText}>${totalBudget}</Text>
             </View>

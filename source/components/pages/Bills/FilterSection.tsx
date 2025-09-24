@@ -161,7 +161,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
             <Dropdown
               data={[]}
               value=""
-              placeholder={ filterState.startDate ? filterState.startDate.toString() : 'mm-dd-yyyy' }
+              placeholder={ filterState.startDate ? filterState.startDate.toString() : 'yyyy-mm-dd' }
               onChange={() => {}}
               onFocus={() => setCurrentBottomSheet('selectStartDate')}
               selectedTextStyle={styles.dropdownTextStyle}
@@ -180,7 +180,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
               selectedTextStyle={styles.dropdownTextStyle}
               placeholderTextStyle={styles.dropdownTextStyle}
               onFocus={() => setCurrentBottomSheet('selectEndDate')}
-              placeholder={ filterState.endDate ? filterState.endDate.toString() : 'mm-dd-yyyy' }
+              placeholder={ filterState.endDate ? filterState.endDate.toString() : 'yyyy-mm-dd' }
             />
           </View>
         </View>

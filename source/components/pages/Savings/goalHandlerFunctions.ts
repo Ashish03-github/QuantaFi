@@ -2,12 +2,8 @@ import { useState, useCallback } from 'react';
 import { validateSaveGoalsDetails } from '../../../utils/validations';
 import useSaveGoals from '../../../hooks/useSaveGoals';
 import useDeleteGoal from '../../../hooks/useDeleteGoal';
-// import { initialGoalState } from '../../../zustang/store/goalStore';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import { IActiveGoals } from '../../../hooks/index.type';
-
-
-
 
 export const goalHandlerFunctions = () => {
 
@@ -16,21 +12,21 @@ export const goalHandlerFunctions = () => {
       _id: '',
       name: '',
       category: '',
-      percentage:'',
-      targetYear:'',
+      percentage: '',
+      targetYear: '',
       targetAmount: '',
       targetMonth: '',
-      currentAmount:'',
+      currentAmount: '',
     },
     errors: {
       _id: '',
       name: '',
       category: '',
-      percentage:'',
-      targetYear:'',
+      percentage: '',
+      targetYear: '',
       targetAmount: '',
       targetMonth: '',
-      currentAmount:'',
+      currentAmount: '',
     }
   };
 
@@ -47,7 +43,7 @@ export const goalHandlerFunctions = () => {
 
     setLoading(true);
     try {
-      await saveGoals({ values: { ...state.values }, errors: {} });
+      const result = await saveGoals({ values: { ...state.values }, errors: {} });
       setCurrentBottomSheet('');
     } catch (e) {
       console.error('Save failed', e);
@@ -57,13 +53,13 @@ export const goalHandlerFunctions = () => {
   }, [state]);
 
   const handleEdit = useCallback(async () => {
+    // console.log("Edit Goal State =>", state)
     const { newState, valid } = validateSaveGoalsDetails(state);
     setState(newState);
     if (!valid) return;
-
     setLoading(true);
     try {
-      await saveGoals({ values: { ...state.values }, errors: {} });
+      const result = await saveGoals({ values: { ...state.values }, errors: {} });
       setCurrentBottomSheet('');
     } catch (e) {
       console.error('Edit failed', e);
@@ -75,7 +71,8 @@ export const goalHandlerFunctions = () => {
   const handleDelete = useCallback(async () => {
     setLoading(true);
     try {
-      await deleteGoal(selectedGoals?.values._id);
+      const goalId = selectedGoals?.values._id;
+      await deleteGoal(goalId);
     } catch (e) {
       console.error('Delete failed', e);
     } finally {

@@ -1,0 +1,65 @@
+Should render the logo and heading
+    Given the screen is mounted
+    When it renders
+    Then the app logo and heading text should be visible
+
+Should render email and password input fields
+    Given the component renders
+    When nothing is typed
+    Then both input fields should be visible with placeholders
+
+Should update email and clear error on change
+    Given an invalid email with an error is shown
+    When the user changes the email input
+    Then the error message should be cleared
+
+Should update password and clear error on change
+    Given an invalid password with an error is shown
+    When the user changes the password input
+    Then the error message should be cleared
+
+Should show error when email is invalid on login
+    Given an invalid email and valid password
+    When the login button is pressed
+    Then an email validation error should appear
+
+Should show error when password is invalid on login
+    Given a valid email and invalid password
+    When the login button is pressed
+    Then a password validation error should appear
+
+Should dispatch loginUser on valid credentials
+    Given a valid email and valid password
+    When the login button is pressed
+    Then loginUser action should be dispatched once
+
+Should show loader inside login button when loading is true
+    Given loginReducer.loading is true
+    When the component renders
+    Then ActivityIndicator should be rendered instead of arrow icon
+
+Should navigate to ForgotPassword screen
+    Given the screen is rendered
+    When the "Forgot Password?" button is pressed
+    Then navigation to 'ForgotPassword' should be triggered
+
+Should navigate to Register screen
+    Given the screen is rendered
+    When the "Register Now" button is pressed
+    Then navigation to 'Register' should be triggered
+
+//Should trigger signInWithGoogle on Google button press
+//    Given the user taps on “Sign in with Google”
+//    When Google sign-in succeeds
+//    Then loginWithGoogle should be dispatched
+
+//Should show toast when Apple login fails on Android
+//    Given the user is on Android
+//    When Apple login fails
+//    Then toast message should be shown with error
+
+//Should dispatch loginWithApple on successful Apple login
+//    Given Apple login returns a valid identity token
+//    When Apple sign-in completes
+//    Then loginWithApple should be dispatched
+

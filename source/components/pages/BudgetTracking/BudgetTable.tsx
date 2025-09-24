@@ -1,5 +1,5 @@
 import {View, Text} from 'react-native';
-import React from 'react';
+import React, { Fragment } from 'react';
 import {useTheme} from '../../../hooks';
 import useBudgetStyles from './useBudgetStyles';
 import {SimpleButton, Table} from '../../common';
@@ -17,21 +17,28 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
   const {styles} = useBudgetStyles();
 
   return (
-    <View>
-      <View style={[Layout.row, Layout.scrollSpaceBetween]}>
-        <Text style={styles.heading}>Summary Table</Text>
-        <SimpleButton
-          label="Generate Report"
-          labelStyle={{color: Colors.primaryColor}}
-        />
-      </View>
+    <Fragment>
+      {
+        summaryTableDataFormatted.length > 0 ?
+          <View>
+            <View style={[Layout.row, Layout.scrollSpaceBetween]}>
+              <Text testID='section-heading' style={styles.heading}>Summary Table</Text>
+              {/* <SimpleButton
+                label="Generate Report"
+                labelStyle={{color: Colors.primaryColor}}
+              /> */}
+            </View>
 
-      <Table
-        loading={getSummaryTableLoading}
-        tableHead={['Month', 'Savings']}
-        tableBody={summaryTableDataFormatted}
-        containerStyle={styles.tavleContainer}></Table>
-    </View>
+            <Table
+              testID='budget-table'
+              noDataText='We couldn’t find a budget for that period'
+              loading={getSummaryTableLoading}
+              tableHead={['Month', 'Savings']}
+              tableBody={summaryTableDataFormatted}
+              containerStyle={styles.tavleContainer}></Table>
+          </View>
+        : null }
+    </Fragment>
   );
 };
 

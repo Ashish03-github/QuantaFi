@@ -5,11 +5,12 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 
 interface TableSkeletonProps {
+  testID?:string
   items?: number;
   rows?: number;
 }
 
-const TableSkeleton: React.FC<TableSkeletonProps> = ({items = 5, rows = 2}) => {
+const TableSkeleton: React.FC<TableSkeletonProps> = ({items = 5, rows = 2, testID}) => {
   const [totalItems, setTotalItems] = React.useState<number[]>([]);
   const [totalRows, setTotalRows] = React.useState<number[]>([]);
 
@@ -30,7 +31,7 @@ const TableSkeleton: React.FC<TableSkeletonProps> = ({items = 5, rows = 2}) => {
   );
 
   return (
-    <View>
+    <View testID='table-skeleton'>
       {totalItems.map((item, ind) => (
         <View key={item.toString() + ind} style={styles.tableBody}>
           {totalRows.map((_, ind) => (

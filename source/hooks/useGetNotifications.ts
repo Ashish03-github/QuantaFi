@@ -19,6 +19,8 @@ const useGetNotifications = () => {
     const getNotifications = async () => {
         const {response, error} = await makeApiCall<undefined, NotificationsResponse>();
 
+        //console.log("Notification list =>",response);
+        
         if (response?.success) { 
             setNotifications (response.data) 
         }

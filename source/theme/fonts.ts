@@ -2,7 +2,7 @@ import {StyleSheet} from 'react-native';
 
 import {FontSize} from './variables';
 import {ThemeColors} from './theme.type';
-import { moderateScale, scale } from './scale';
+import {fontScale, scale} from './scale';
 
 export default function (Colors: ThemeColors) {
   return StyleSheet.create({
@@ -102,131 +102,131 @@ export default function (Colors: ThemeColors) {
     textRight: {
       textAlign: 'right',
     },
-    extraSmallFontSize: {fontSize: moderateScale(10)},
-    smallFontSize: {fontSize: moderateScale(12)},
-    defaultFontSize: {fontSize: moderateScale(14)},
-    mediumFontSize: {fontSize: moderateScale(15)},
-    bigFontSize: {fontSize: moderateScale(18)},
-    hugeFontSize: {fontSize: moderateScale(25)},
+    extraSmallFontSize: {fontSize: fontScale(10)},
+    smallFontSize: {fontSize: fontScale(12)},
+    defaultFontSize: {fontSize: fontScale(14)},
+    mediumFontSize: {fontSize: fontScale(15)},
+    bigFontSize: {fontSize: fontScale(18)},
+    hugeFontSize: {fontSize: fontScale(25)},
     sz1: {
-      fontSize: 1,
+      fontSize: fontScale(1),
     },
     sz2: {
-      fontSize: 2,
+      fontSize: fontScale(2),
     },
     sz3: {
-      fontSize: 3,
+      fontSize: fontScale(3),
     },
     sz4: {
-      fontSize: 4,
+      fontSize: fontScale(4),
     },
     sz5: {
-      fontSize: 5,
+      fontSize: fontScale(5),
     },
     sz6: {
-      fontSize: 6,
+      fontSize: fontScale(6),
     },
     sz7: {
-      fontSize: 7,
+      fontSize: fontScale(7),
     },
     sz8: {
-      fontSize: 8,
+      fontSize: fontScale(8),
     },
     sz9: {
-      fontSize: 9,
+      fontSize: fontScale(9),
     },
     sz10: {
-      fontSize: 10,
+      fontSize: fontScale(10),
     },
     sz11: {
-      fontSize: moderateScale(11),
+      fontSize: fontScale(11),
     },
     sz12: {
-      fontSize: 12,
+      fontSize: fontScale(12),
     },
     sz13: {
-      fontSize: moderateScale(13),
+      fontSize: fontScale(13),
     },
     sz14: {
-      fontSize: 14,
+      fontSize: fontScale(14),
     },
     sz15: {
-      fontSize: moderateScale(15),
+      fontSize: fontScale(15),
     },
     sz16: {
-      fontSize: moderateScale(16),
+      fontSize: fontScale(16),
     },
     sz17: {
-      fontSize: 17,
+      fontSize: fontScale(17),
     },
     sz18: {
-      fontSize: 18,
+      fontSize: fontScale(18),
     },
     sz19: {
-      fontSize: 19,
+      fontSize: fontScale(19),
     },
     sz20: {
-      fontSize: moderateScale(20),
+      fontSize: fontScale(20),
     },
     sz21: {
-      fontSize: 21,
+      fontSize: fontScale(21),
     },
     sz22: {
-      fontSize: 22,
+      fontSize: fontScale(22),
     },
     sz23: {
-      fontSize: 23,
+      fontSize: fontScale(23),
     },
     sz24: {
-      fontSize: moderateScale(24),
+      fontSize: fontScale(24),
     },
     sz25: {
-      fontSize: 25,
+      fontSize: fontScale(25),
     },
     sz26: {
-      fontSize: 26,
+      fontSize: fontScale(26),
     },
     sz27: {
-      fontSize: 27,
+      fontSize: fontScale(27),
     },
     sz28: {
-      fontSize: 28,
+      fontSize: fontScale(28),
     },
     sz29: {
-      fontSize: 29,
+      fontSize: fontScale(29),
     },
     sz30: {
-      fontSize: 30,
+      fontSize: fontScale(30),
     },
     sz31: {
-      fontSize: 31,
+      fontSize: fontScale(31),
     },
     sz32: {
-      fontSize: 32,
+      fontSize: fontScale(32),
     },
     sz33: {
-      fontSize: 33,
+      fontSize: fontScale(33),
     },
     sz34: {
-      fontSize: 34,
+      fontSize: fontScale(34),
     },
     sz35: {
-      fontSize: 35,
+      fontSize: fontScale(35),
     },
     sz36: {
-      fontSize: 36,
+      fontSize: fontScale(36),
     },
     sz37: {
-      fontSize: 37,
+      fontSize: fontScale(37),
     },
     sz38: {
-      fontSize: 38,
+      fontSize: fontScale(38),
     },
     sz39: {
-      fontSize: 39,
+      fontSize: fontScale(39),
     },
     sz40: {
-      fontSize: moderateScale(40),
+      fontSize: fontScale(40),
     },
   });
 }

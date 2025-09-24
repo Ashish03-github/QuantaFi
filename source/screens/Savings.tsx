@@ -1,23 +1,26 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import { Content } from '../components/common';
+import React from 'react';
+import {View} from 'react-native';
+import {Content} from '../components/common';
 import ActiveGoalSection from '../components/pages/Savings/ActiveGoalSection';
 import GoalsHistory from '../components/pages/Savings/GoalsHistory';
 import useSavingStyle from '../components/pages/Savings/useSavingStyle';
 import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories';
-import { goalHandlerFunctions, GoalBottomSheetManager } from '../components/pages/Savings';
+import {
+  goalHandlerFunctions,
+  GoalBottomSheetManager,
+} from '../components/pages/Savings';
 import useGoalsStore from '../zustang/store/goalStore';
-
+import CrashReporter from '../utils/Crashlytics/CrashReporter';
 
 export type SavingsCategories = {
-    label: string;
-    value: string;
+  label: string;
+  value: string;
 };
 
 const Savings = () => {
-  const { styles } = useSavingStyle();
-  const { categories } = useGetSavingGoalsCategories();
-  const { resetSelectedGoals, currentBottomSheet } = useGoalsStore();
+  const {styles} = useSavingStyle();
+  const {categories} = useGetSavingGoalsCategories();
+  const {resetSelectedGoals, currentBottomSheet} = useGoalsStore();
 
   const {
     state,
@@ -29,22 +32,33 @@ const Savings = () => {
     // handleAddNewGoal
   } = goalHandlerFunctions();
 
-  const [dropDownCategories, setDropDownCategories] = React.useState<SavingsCategories[]>([]);
+  const [dropDownCategories, setDropDownCategories] = React.useState<
+    SavingsCategories[]
+  >([]);
 
   React.useEffect(() => {
     if (categories?.categories?.length) {
       setDropDownCategories(
-        categories.categories.map((cat) => ({
+        categories.categories.map(cat => ({
           label: cat,
           value: cat,
-        }))
+        })),
       );
+
+      CrashReporter.logEvent('Savings Categories Loaded', {
+        categories: categories.categories,
+        count: categories.categories.length,
+      });
     }
   }, [categories]);
 
   React.useEffect(() => {
     if (!currentBottomSheet) {
       resetSelectedGoals();
+
+      CrashReporter.logEvent('Bottom Sheet Closed - Reset Selected Goals', {
+        timestamp: new Date().toISOString(),
+      });
     }
   }, [currentBottomSheet]);
 
@@ -60,19 +74,22 @@ const Savings = () => {
 
   return (
     <Content
+      testID="saving-screen"
       headerText="Savings"
       showBottomSheet={bottomSheet.show}
       bottomSheetTitle={bottomSheet.title}
       bottomSheetHeight={bottomSheet.height}
       bottomSheetContent={bottomSheet.content}
-      onCloseBottomSheet={bottomSheet.handleClose}
-    >
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
-
-        <ActiveGoalSection state={state} setState={setState} isLoading={loading} />
+      onCloseBottomSheet={bottomSheet.handleClose}>
+      <View style={styles.container}>
+        <ActiveGoalSection
+          state={state}
+          setState={setState}
+          isLoading={loading}
+        />
 
         <GoalsHistory isLoading={loading} />
-      </ScrollView>
+      </View>
     </Content>
   );
 };

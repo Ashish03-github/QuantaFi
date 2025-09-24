@@ -9,7 +9,7 @@ import { scale } from '../../../theme/scale'
 const UserDetailsCardSkeleton = () => {
     const { styles } = useProfileStyle()
     return (
-        <View style={styles.userDetailsContainer}>
+        <View testID='skeleton-loader' style={styles.userDetailsContainer}>
             <CustomizableSkeleton card={1} borderRadius={100} style={styles.userIconContainer} />
 
             <CustomizableSkeleton card={1} style={[styles.editButton,{marginTop:scale(50)}]} />

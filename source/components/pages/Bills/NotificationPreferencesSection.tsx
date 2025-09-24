@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Dropdown from '../../common/Dropdown'; // adjust path if needed
 import { useTheme } from '../../../hooks';
@@ -6,11 +6,12 @@ import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type'
 import { scale } from '../../../theme/scale';
 import config from './config';
 import DropdownComponent from '../../common/Dropdown';
+import { DaysBeforeDueDate as WeekList } from './config';
 
 interface NotificationPreferencesSectionProps {
   state: {
     daysBefore: { value: string; error: string };
-    timeOfDay: { value: string; error: string };
+    // timeOfDay: { value: string; error: string };
   };
   setState: React.Dispatch<React.SetStateAction<any>>;
   DaysBeforeDueDate: Array<{ label: string; value: string }>;
@@ -25,6 +26,30 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
 }) => {
   const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(() => styleFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
+  const [ notificationReminder, setNotificationReminder ] = useState<{label:string,value:string}>()
+
+  // const timeOfTheDay = React.useMemo(() => {
+  //   const timeSlots = generateTimeSlots();
+  //   return timeSlots.find(item => item.value === state.timeOfDay.value) || { label: '', value: '' };
+  // }, [state.timeOfDay.value, generateTimeSlots]);
+  
+  
+  const dayBeforeTheDueDate = React.useMemo(()=>{
+    return DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
+  },[state.daysBefore.value, DaysBeforeDueDate])
+
+  // React.useEffect(()=>{
+  //   const GetNotificationReminderDays = () => {
+  //     setNotificationReminder(
+  //       DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
+  //     )
+  //   }
+  //   GetNotificationReminderDays()
+  // },[])
+
+  
+  // const dayBeforeTheDueDate = DaysBeforeDueDate.find(item => item.value === state.daysBefore.value) || { label:'', value:'' }
+  // console.log("Days before due date",dayBeforeTheDueDate);
 
   return (
     <View style={{ marginTop: 20 }}>
@@ -35,41 +60,41 @@ const NotificationPreferencesSection: React.FC<NotificationPreferencesSectionPro
         <View style={{ flex: 0.5 }}>
           <Text style={styles.userNotificationPreferenc}>{config.dayBeforeDate}</Text>
           <Dropdown
+            data={DaysBeforeDueDate}
             value={state.daysBefore.value}
-            placeholder={state.daysBefore.value}
+            placeholder={dayBeforeTheDueDate.label}
             onChange={item =>
-              setState(prev => ({
+              setState((prev:NotificationPreferencesSectionProps['state']) => ({
                 ...prev,
                 daysBefore: { value: item.value, error: '' },
               }))
             }
             dropdownPosition="top"
-            data={DaysBeforeDueDate}
             placeholderTextStyle={styles.selectedTextStyle}
             selectedTextStyle={styles.selectedTextStyle}
             containerStyle={styles.dropDownContainerStyle}
             style={styles.dropDownStyle}
           />
         </View>
-        <View style={{ flex: 0.5 }}>
+        {/* <View style={{ flex: 0.5 }}>
           <Text style={styles.userNotificationPreferenc}>{config.timeForNotification}</Text>
           <Dropdown
             dropdownPosition="top"
-            value={state.timeOfDay.value}
-            placeholder={state.timeOfDay.value}
+            data={generateTimeSlots()}
+            value={state.timeOfDay.value ? timeOfTheDay.value : "11:00"}
+            placeholder={state.timeOfDay.value ? timeOfTheDay.label : "11:00 AM"}
             onChange={item =>
               setState(prev => ({
                 ...prev,
                 timeOfDay: { value: item.value, error: '' },
               }))
             }
-            data={generateTimeSlots()}
             placeholderTextStyle={styles.selectedTextStyle}
             selectedTextStyle={styles.selectedTextStyle}
             containerStyle={styles.dropDownContainerStyle}
             style={styles.dropDownStyle}
           />
-        </View>
+        </View> */}
       </View>
     </View>
   );

@@ -7,6 +7,9 @@ import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
+import android.content.res.Configuration
+import android.content.res.Resources
+
 class MainActivity : ReactActivity() {
 
   /**
@@ -18,6 +21,14 @@ class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     RNBootSplash.init(this, R.style.BootTheme); // ⬅️ initialize the splash screen
     super.onCreate(null)
+  }
+
+  override fun getResources(): Resources {
+    val res = super.getResources()
+    val config = Configuration(res.configuration)
+    config.fontScale = 1.0f
+    res.updateConfiguration(config, res.displayMetrics)
+    return res
   }
 
   /**

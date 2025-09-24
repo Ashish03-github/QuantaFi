@@ -4,33 +4,9 @@ export interface dropDownProps {
   label: string;
   value: string;
 }
-export interface IRegisterAccountReq {
-  email: string;
-  password: string;
-}
-export interface IRegisterAccountRes {
-  success: boolean;
-  message: string;
-  otp: string;
-}
-export interface IForgotPasswordReq {
-  email?: string;
-}
-export interface IVerifyCodeReq {
-  email?: string;
-  otp: string;
-}
-export interface IResetPasswordReq {
-  email: string;
-  newPassword: string;
-}
+// moved to Auth module: source/module/Auth/types/index.ts
 
-export interface IForgotPasswordRes {
-  data: boolean | {otp_code: number};
-  otp: string;
-  message: string;
-  success: boolean;
-}
+// moved to Auth module: source/module/Auth/types/index.ts
 export interface ISaveProfileReq {
   firstName?: string;
   lastName?: string;
@@ -95,6 +71,7 @@ export interface IBillDetails {
 export interface ISaveBillRes {
   success: boolean;
   message: string;
+  warning?:string;
   bill: {
     user: string;
     name: string;
@@ -130,6 +107,25 @@ export interface IBudgetChartDataRes {
     label: string;
     values?: Array<number | LineValue>;
   }[];
+}
+
+export interface IDeleteBudgetResponse {
+  success: boolean;
+  message: string;
+  budget: IDeleteBudget;
+}
+
+export interface IDeleteBudget {
+  _id: string;
+  userId: string;
+  period: 'Monthly' | 'Yearly' | string;
+  startDate: string;
+  endDate: string;
+  totalBudget: number;
+  totalSpent: number;
+  categories: ICategory[];
+  createdAt: string;
+  __v: number;
 }
 export interface IChartDataRes {
   success: boolean;
@@ -338,18 +334,28 @@ export interface Debt {
   interestRate: number;
   minimumPayment: number;
   status: string;
-  dueDate: string; // ISO string format
-  createdAt: string; // ISO string format
-  updatedAt: string; // ISO string format
+  dueDate: string;
+  createdAt: string;
+  updatedAt: string;
   user: string;
+  timeOfDay:string;
+  daysBefore:string;
   __v: number;
+}
+
+export interface DebtsByIdResponse {
+  success: boolean;
+  message: string;
+  strategy: string;
+  debt: Debt;
 }
 
 export interface DebtsResponse {
   success: boolean;
   message: string;
+  warning?:string
   strategy: string;
-  debts: Debt[];
+  debt: Debt[];
 }
 
 export interface DebtMethod {
@@ -518,38 +524,18 @@ export interface ChartConfig {
 //   data: ExpenseDataItem[];
 // }
 
+export interface CategoryExpense {
+  value: number;
+  frontColor: string;
+  spacing?: number;
+  label?: string;
+}
+
 export interface CategoryExpenseResponse {
   success: boolean;
   message: string;
-  xAxisData: string[];
   category: string;
-  monthwiseData: {
-    month: string;
-    budgeted: number;
-    spent: number;
-  }[];
-  data: {
-    barData: {
-      dataSets: {
-        values: number[];
-        label: string;
-        config: {
-          color: string;
-          highlightColor: string;
-        };
-      }[];
-    };
-    lineData: {
-      dataSets: {
-        values: number[];
-        label: string;
-        config: {
-          color: string;
-          circleColor: string;
-        };
-      }[];
-    };
-  };
+  data: CategoryExpense[];
 }
 
 export interface MonthlySummary {
@@ -618,7 +604,7 @@ export interface NextUpcomingBill {
   user: string;
   name: string;
   amount: number;
-  dueDate: string; // ISO string format
+  dueDate: string;
   recurrence: string;
   category: string;
   paymentMethod: string;
@@ -692,4 +678,59 @@ export interface NotificationsResponse {
   totalPages: number;
   totalNotifications: number;
   data: NotificationGroup[];
+}
+export interface IGetAllNotificationsRes {
+  data: {
+    items: {
+      docs: [];
+      limit: number;
+      page: number;
+      pages: number;
+      total: number;
+    };
+  };
+  message: string;
+  success: boolean;
+}
+
+export interface IUpdateDeviceTokenReq {
+  fcmToken?: string;
+  deviceType?: string;
+  timeZone?:string;
+}
+
+export interface IUpdateDeviceTokenRes {
+  message:string;
+  success:boolean
+}
+
+
+// Snooze
+export interface Reminder {
+  _id: string;
+  userId: string;
+  amount: number;
+  createdAt: string;
+  updatedAt: string;
+  dueDate: string;
+  snoozedUntil: string;
+  isSnoozed: boolean;
+  lastSentAt: string;
+  maxRetries: number;
+  retries: number;
+  status: 'pending' | 'completed' | 'failed';
+  type: 'bill' | 'event' | 'task';
+  repeat: 'none' | 'daily' | 'weekly' | 'monthly';
+  notificationMethods: ('in-app' | 'push' | 'email')[];
+  overdueEscalationLevel: number;
+  referenceId: string;
+  referenceStatus: 'in-progress' | 'completed' | 'cancelled';
+  referencedueDate: string;
+  __v: number;
+}
+
+export interface SnoozeResponse {
+  success: boolean;
+  message: string;
+  reminder: Reminder;
 }

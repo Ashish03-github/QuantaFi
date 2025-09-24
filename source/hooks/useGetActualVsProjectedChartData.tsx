@@ -24,18 +24,20 @@ const useGetActualVsProjectedChartData = (category: string = '') => {
     >();
 
     if (response?.success) {
-      setxAxisData(response.xAxisData);
+      //console.log("RESPONSE =>",response);
+      
+      //setxAxisData(response.xAxisData);
       setActualVsProjectedExpenseChartData(response);
     }
 
     if (!response?.success && response?.message) {
-      showToast('error', response.message);
+      //showToast('error', response.message);
       setxAxisData([]);
       setActualVsProjectedExpenseChartData(undefined);
     }
 
     if (error) {
-      showToast('error', error.message);
+      //showToast('error', error.message);
       setxAxisData([]);
       setActualVsProjectedExpenseChartData(undefined);
     }

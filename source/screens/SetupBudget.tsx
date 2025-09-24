@@ -1,4 +1,4 @@
-import {View, Text, Image, StyleSheet} from 'react-native';
+import {View, Text, Image, StyleSheet, KeyboardAvoidingView, Platform} from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
@@ -10,7 +10,7 @@ import {
   useUpdateBudget,
 } from '../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../theme/theme.type';
-import {SCREEN_WIDTH} from '../theme/layout';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../theme/layout';
 import {
   Button,
   Dropdown,
@@ -22,6 +22,7 @@ import {ButtonProps} from '../components/common/Button';
 import {returnOnlyNumber} from '../utils/validations';
 import {getMonthName} from '../utils/datetime';
 import {ICategory, ISaveBudgetReq, ISaveBudgetRes} from '../hooks/index.type';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface ICat {
   label: string;
@@ -142,14 +143,23 @@ const SetupBudgetScreen = () => {
       totalBudget,
       categories: budgetItems,
     };
-    console.log(formData);
+    //console.log(formData);
     // const data = await getOrSaveBudget(formData);
     const data = await updateBudget(formData);
     if (data?.success) navigation.navigate('Home');
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      testID='setup-screen'
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      //contentContainerStyle={{ height:SCREEN_HEIGHT }}
+      //enableOnAndroid={true}
+      //extraScrollHeight={100}
+      //keyboardShouldPersistTaps="handled"
+      //showsVerticalScrollIndicator={false}
+      style={styles.container}
+      >
       <Image
         source={require('../../assets/images/budget.jpg')}
         style={[styles.image, StyleSheet.absoluteFill]}
@@ -160,7 +170,7 @@ const SetupBudgetScreen = () => {
 
       <View style={styles.content}>
         <Image source={Colors.logo} style={styles.logo} />
-        <Text style={styles.subheading}>Set up your</Text>
+        <Text testID='screen-heading' style={styles.subheading}>Set up your</Text>
         <Text style={styles.heading}>Budget</Text>
         <View style={styles.hrLine}></View>
 
@@ -185,6 +195,7 @@ const SetupBudgetScreen = () => {
         ) : null}
 
         <IncDecInputBox
+          testID='budget-input-field'
           placeholder="0"
           value={currentBudgetItem.budget}
           keyboardType="number-pad"
@@ -215,6 +226,7 @@ const SetupBudgetScreen = () => {
         <View style={styles.dropdown}>
           <Text style={styles.dropdownLabel}>Category</Text>
           <Dropdown
+            testID='category-dropdown'
             data={activeCategories}
             // dropdownPosition="auto"
             dropdownPosition="top"
@@ -244,6 +256,7 @@ const SetupBudgetScreen = () => {
           />
         )}
         <SimpleButton
+          testID='add-more-btn'
           label="Add More +"
           style={[Layout.selfEnd, {marginVertical: 25}]}
           labelStyle={{
@@ -278,6 +291,7 @@ const SetupBudgetScreen = () => {
         />
 
         <Button
+          testID='save-btn'
           label="Save"
           withGradient={false}
           style={{borderRadius: 100}}
@@ -290,7 +304,7 @@ const SetupBudgetScreen = () => {
           onPress={handleSaveBudget}
         />
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

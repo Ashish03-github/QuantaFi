@@ -10,6 +10,7 @@ import {useTheme} from '../../hooks';
 import {SCREEN_HEIGHT} from '../../theme/layout';
 
 export interface ChartProps {
+  testID?: string;
   datasets: LineDataset[];
   xAxisData?: ValueFormatter;
   valueFormatterPattern?: string;
@@ -18,17 +19,18 @@ export interface ChartProps {
   drawXGridLines?: boolean;
   drawYGridLines?: boolean;
   valueFormatter?: ValueFormatter;
-  drawGridLines?:boolean;
-  drawAxisLine?:boolean;
-  drawLabels?:boolean;
+  drawGridLines?: boolean;
+  drawAxisLine?: boolean;
+  drawLabels?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
 const Chart: React.FC<ChartProps> = props => {
   const {Colors, Fonts} = useTheme();
-
+  // console.log('CHART =>', props.datasets);
   return (
     <LineChart
+      testID={props.testID}
       style={[styles.chart, props.style]}
       data={{
         dataSets: props.datasets,
@@ -45,6 +47,7 @@ const Chart: React.FC<ChartProps> = props => {
       xAxis={{
         enabled: true,
         granularity: 1,
+        axisLineWidth: 1,
         labelRotationAngle: props.labelRotationAngle,
         position: 'BOTTOM',
         fontFamily: Fonts.font600.fontFamily,
@@ -56,7 +59,7 @@ const Chart: React.FC<ChartProps> = props => {
         limitLines: props.limitLines,
         drawGridLines: false,
         drawAxisLine: true,
-        drawLabels: true, 
+        drawLabels: true,
       }}
       yAxis={{
         left: {
@@ -71,7 +74,7 @@ const Chart: React.FC<ChartProps> = props => {
           valueFormatter: props.valueFormatter,
           drawGridLines: false,
           drawAxisLine: true,
-          drawLabels: true,   
+          drawLabels: true,
         },
         right: {
           enabled: false,

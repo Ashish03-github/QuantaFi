@@ -3,7 +3,7 @@ import React from 'react';
 import {useTheme} from '../../../hooks';
 import layout, {SCREEN_WIDTH} from '../../../theme/layout';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {scale} from '../../../theme/scale';
+import {moderateScale, scale, verticalScale} from '../../../theme/scale';
 
 const useReportingStyle = () => {
   let {Colors, Fonts, Layout} = useTheme();
@@ -36,6 +36,7 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     legendContainer: {
       flexDirection: 'row',
       alignItems: 'center',
+      marginTop: verticalScale(5),
     },
     legend: {
       width: 11,
@@ -80,8 +81,27 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
 
     barCharContainer: {
       width: SCREEN_WIDTH - scale(40),
-      height: 175,
-      marginTop: scale(5),
+      marginTop: scale(20),
+      height: scale(200),
+      marginBottom: verticalScale(10),
+    },
+    graphLabelContainerStyle: {
+      marginBottom: verticalScale(16),
+      marginLeft: moderateScale(-22),
+      backgroundColor: Colors.backgroundColorLight,
+      position: 'absolute',
+    },
+    graphLabelMarkerTextStyle: {
+      ...Fonts.sz10,
+      ...Fonts.font500Italic,
+      color: Colors.white,
+      zIndex: 10001,
+    },
+    graphLabelContainerWithoutValue: {
+      marginBottom: verticalScale(16),
+      marginLeft: moderateScale(-22),
+      backgroundColor: Colors.backgroundColorLight,
+      // position:"absolute"
     },
   });
 

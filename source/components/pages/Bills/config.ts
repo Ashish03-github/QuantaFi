@@ -1,12 +1,12 @@
 const config = {
-    billName:"Enter Bill Name",
-    amount:"Enter Amount",
-    dueDatePlaceholder:"Enter Due Date",
+    billName:"Enter bill name",
+    amount:"Enter amount",
+    dueDatePlaceholder:"Enter due date",
     infoPlaceholder:"leave this un-selected to make one time bill. \n Tap on same button to make it un-selected",
     categoriesPlaceholder:"Select Category",
-    paymentPlaceholder:"Enter Payment Method",
-    notePlaceholder:"Enter Note",
-    preferenceText:"Set Reminder Preferences",
+    paymentPlaceholder:"Enter payment method",
+    notePlaceholder:"Enter note",
+    preferenceText:"Set Reminder Preference",
     dayBeforeDate:"Days before due date",
     timeForNotification:"Time of day for the notification"
 }
@@ -128,19 +128,23 @@ export const PastBillsData = [
 
 export const DaysBeforeDueDate = [
     {
-        value:"1",
+        value:"1 day",
+        label:"1 Day"
+    },
+    {
+        value:"1 week",
         label:"1 Week"
     },
     {
-        value:"2",
+        value:"2 week",
         label:"2 Week"
     },
     {
-        value:"3",
+        value:"3 week",
         label:"3 Week"
     },
     {
-        value:"4",
+        value:"4 week",
         label:"4 Week"
     }
 ]
@@ -154,8 +158,8 @@ export const generateTimeSlots = () => {
         const formattedMinute = minute.toString().padStart(2, '0');
         
         timeSlots.push({
-          value: `${hour}:${formattedMinute}`, // 24-hour format
-          label: `${formattedHour}:${formattedMinute} ${period}` // 12-hour format
+          value: `${hour}:${formattedMinute}`,
+          label: `${formattedHour}:${formattedMinute} ${period}`
         });
       }
     }

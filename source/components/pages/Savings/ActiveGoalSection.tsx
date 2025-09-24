@@ -1,40 +1,56 @@
-import { View, Text, TouchableOpacity } from 'react-native'
-import React, { useEffect } from 'react'
-import useSavingStyle from './useSavingStyle'
-import { btnOpacity } from '../../../theme/variables'
-import { useGetActiveGoals } from '../../../hooks'
-import GoalsCard from './GoalsCard'
-import { scale } from '../../../theme/scale'
-import useGoalsStore from '../../../zustang/store/goalStore'
-import { CustomizableSkeleton } from '../../common'
-import { IActiveGoals } from '../../../hooks/index.type'
+import {View, Text, TouchableOpacity} from 'react-native';
+import React, {useEffect} from 'react';
+import useSavingStyle from './useSavingStyle';
+import {btnOpacity} from '../../../theme/variables';
+import {useGetActiveGoals} from '../../../hooks';
+import GoalsCard from './GoalsCard';
+import {scale} from '../../../theme/scale';
+import useGoalsStore from '../../../zustang/store/goalStore';
+import {CustomizableSkeleton} from '../../common';
+import {IActiveGoals} from '../../../hooks/index.type';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
-interface IActiveGoalSection {
-  isLoading?: boolean,
-  refresh?: boolean,
-  state: IActiveGoals,
-  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>
+export interface IActiveGoalSection {
+  testID?: string;
+  isLoading?: boolean;
+  refresh?: boolean;
+  state: IActiveGoals;
+  setState: React.Dispatch<React.SetStateAction<IActiveGoals>>;
 }
 
 const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
+  testID,
   isLoading,
   refresh,
   state,
-  setState
+  setState,
 }) => {
-  const { styles } = useSavingStyle()
-  const { activeGoals, isActiveGoalsLoading, getActiveGoals } = useGetActiveGoals()
-  const { refreshGoals, setCurrentBottomSheet } = useGoalsStore()
+  const {styles} = useSavingStyle();
+  const {activeGoals, isActiveGoalsLoading, getActiveGoals} =
+    useGetActiveGoals();
+  const {refreshGoals, setCurrentBottomSheet} = useGoalsStore();
 
   useEffect(() => {
-    getActiveGoals()
-  }, [refresh, isLoading])
+    try {
+      getActiveGoals();
+      CrashReporter.logEvent('Fetch Active Goals - Start');
+    } catch (error) {
+      CrashReporter.logEvent('Fetch Active Goals - Failure', {error});
+    }
+  }, [refresh, isLoading]);
 
-  const renderNoActiveGoals = () => (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text style={styles.noGoalsHistoryText}>No Active Goals Found.</Text>
-    </View>
-  )
+  const renderNoActiveGoals = () => {
+    CrashReporter.logEvent('No Active Goals Found');
+    return (
+      <View
+        testID="no-goal-section"
+        style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <Text style={styles.noGoalsHistoryText}>
+          We couldn’t find any active goals.
+        </Text>
+      </View>
+    );
+  };
 
   const renderSkeletonLoader = () => (
     <CustomizableSkeleton
@@ -42,45 +58,60 @@ const ActiveGoalSection: React.FC<IActiveGoalSection> = ({
       cardWidth="100%"
       borderRadius={20}
       cardHeight={72}
-      style={{ marginTop: scale(14) }}
+      testID="goal-card-skeleton"
+      style={{marginTop: scale(14)}}
     />
-  )
+  );
 
   const renderActiveGoalsList = () => (
-    <View>
+    <View testID="active-goal-list-section">
       {activeGoals.map((item, index) => (
-        <GoalsCard key={index} state={state} setState={setState} item={item} />
+        <GoalsCard
+          item={item}
+          key={index}
+          index={index}
+          state={state}
+          testID={`goal-card-${index}`}
+          setState={setState}
+        />
       ))}
     </View>
-  )
+  );
 
-  const showGoals = !isActiveGoalsLoading && activeGoals.length > 0
-  const noGoals = !isActiveGoalsLoading && activeGoals.length === 0
+  const showGoals = !isActiveGoalsLoading && activeGoals.length > 0;
+  const noGoals = !isActiveGoalsLoading && activeGoals.length === 0;
 
   return (
-    <View style={[
-      styles.activeGoalsContainer,
-      (refreshGoals || noGoals) && { height: scale(400) }
-    ]}>
+    <View
+      testID="active-goal-section"
+      style={[
+        styles.activeGoalsContainer,
+        (refreshGoals || noGoals) && {height: scale(400)},
+      ]}>
       {/* Heading */}
       <View style={styles.activeAndAddGoalsContainer}>
-        <Text style={styles.activeText}>Active Goals</Text>
+        <Text testID="section-heading" style={styles.activeText}>
+          Active Goals
+        </Text>
         <TouchableOpacity
-          onPress={() => setCurrentBottomSheet('AddGoal')}
-          activeOpacity={btnOpacity}
-        >
+          testID="add-goal-btn"
+          onPress={() => {
+            setCurrentBottomSheet('AddGoal');
+            CrashReporter.logEvent('Add Goal Button Pressed');
+          }}
+          activeOpacity={btnOpacity}>
           <Text style={styles.addText}>Add Goal</Text>
         </TouchableOpacity>
       </View>
 
       {/* Content */}
-      {
-        showGoals ? renderActiveGoalsList()
-          : noGoals || refreshGoals ? renderNoActiveGoals()
-          : renderSkeletonLoader()
-      }
+      {showGoals
+        ? renderActiveGoalsList()
+        : noGoals || refreshGoals
+        ? renderNoActiveGoals()
+        : renderSkeletonLoader()}
     </View>
-  )
-}
+  );
+};
 
-export default ActiveGoalSection
+export default ActiveGoalSection;

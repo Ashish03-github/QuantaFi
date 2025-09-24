@@ -27,8 +27,9 @@ const styleFn = (
         ...Layout.fill
     },
     userDetailsContainer:{
-        height:SCREEN_HEIGHT * 0.3,
-        ...Layout.colCenter
+        height:SCREEN_HEIGHT * 0.35,
+        ...Layout.colCenter,
+        // backgroundColor:"red"
     },
     userIconContainer:{
         width:scale(86),
@@ -65,7 +66,7 @@ const styleFn = (
         color:Colors.black,
     },
     profileServicesDetailsContainer:{
-        height:SCREEN_HEIGHT * 0.7,
+        // height:SCREEN_HEIGHT * 0.7,
         borderTopWidth:scale(1),
         borderTopColor:Colors.grey,
         paddingTop:scale(10)
@@ -168,6 +169,13 @@ const styleFn = (
     },
     cancelButton:{
         ...Layout.alignItemSelfCenter
+    },
+    deleteButton:{
+        width: scale(177),
+        borderRadius: 100,
+        paddingVertical: scale(10),
+        paddingHorizontal: scale(10),
+        backgroundColor: Colors.lightRed,
     }
 })
 

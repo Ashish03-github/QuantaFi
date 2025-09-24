@@ -15,6 +15,7 @@ import {
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import {btnOpacity} from '../../theme/variables';
+import { moderateScale, verticalScale } from '../../theme/scale';
 
 const BottomTab = () => {
   const navigation = useNavigation<DrawerNavigation>();
@@ -74,6 +75,7 @@ const BottomTab = () => {
     <Animated.View
       // entering={FlipInXUp.delay(100)}
       // exiting={FlipOutXDown.delay(100)}
+      testID='bottom-tab'
       style={[styles.container]}>
       <TouchableOpacity
         activeOpacity={btnOpacity}
@@ -81,14 +83,15 @@ const BottomTab = () => {
         onPress={() => navigation.navigate('Savings')}
       >
         <SavingsIcon color={savingsIconColor} />
-        <Text style={[savingsLinkTextStyle]}>Savings</Text>
+        <Text numberOfLines={1} style={[savingsLinkTextStyle]}>Savings</Text>
       </TouchableOpacity>
+
       <TouchableOpacity
         activeOpacity={btnOpacity}
         style={[expensesContainerColor]}
         onPress={() => navigation.navigate('Expenses')}>
         <ExpensesIcon color={expensesIconColor} />
-        <Text style={[expensesLinkTextStyle]}>Expenses</Text>
+        <Text numberOfLines={1} style={[expensesLinkTextStyle]}>Expenses</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -96,7 +99,7 @@ const BottomTab = () => {
         style={[dashboardContainerColor]}
         onPress={() => navigation.navigate('Home')}>
         <DashboardIcon color={dashboardIconColor} />
-        <Text style={[dashboardLinkTextStyle]}>Dashboard</Text>
+        <Text numberOfLines={1} style={[dashboardLinkTextStyle]}>Dashboard</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -104,15 +107,16 @@ const BottomTab = () => {
         style={[budgetContainerColor]}
         onPress={() => navigation.navigate('Budget')}>
         <BudgetIcon color={budgetIconColor} />
-        <Text style={[budgetLinkTextStyle]}>Budget</Text>
+        <Text numberOfLines={1} style={[budgetLinkTextStyle]}>Budget</Text>
       </TouchableOpacity>
+      
       <TouchableOpacity
         activeOpacity={btnOpacity}
         style={[billsContainerColor]}
         onPress={() => navigation.navigate('Bills')}
       >
         <BillsIcon color={billsIconColor} />
-        <Text style={[billsLinkTextStyle]}>Bills</Text>
+        <Text numberOfLines={1} style={[billsLinkTextStyle]}>Bills</Text>
       </TouchableOpacity>
       {/* <TouchableOpacity
         style={[styles.link]}
@@ -132,12 +136,12 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       position: 'absolute',
-      bottom: 15,
-      left: 15,
-      right: 15,
+      bottom: verticalScale(15),
+      left: moderateScale(15),
+      right: moderateScale(15),
       borderRadius: 1000,
-      paddingVertical: 10,
-      paddingHorizontal: 10,
+      paddingVertical: moderateScale(10),
+      paddingHorizontal: moderateScale(8),
       backgroundColor: Colors.backgroundColor2,
       zIndex: 100,
       ...Layout.rowHCenter,
@@ -147,16 +151,16 @@ const stylesFn = (
     link: {
       ...Layout.alignItemsCenter,
       backgroundColor: Colors.backgroundColor,
-      paddingVertical: 5,
-      paddingHorizontal: 10,
+      paddingVertical: moderateScale(5),
+      paddingHorizontal: moderateScale(10),
       borderRadius: 40,
       width: '20%',
     },
     linkActive: {
       ...Layout.alignItemsCenter,
       backgroundColor: Colors.primaryColor,
-      paddingVertical: 5,
-      paddingHorizontal: 10,
+      paddingVertical: moderateScale(5),
+      paddingHorizontal: moderateScale(10),
       borderRadius: 40,
       width: '20%',
     },

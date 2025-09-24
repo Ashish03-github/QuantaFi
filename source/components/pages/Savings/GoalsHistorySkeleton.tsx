@@ -8,7 +8,7 @@ import { SCREEN_WIDTH } from '../../../theme/layout'
 const GoalsHistorySkeleton:React.FC = () => {
     const { styles } = useSavingStyle()
     return (
-        <View>
+        <View testID='skeleton-loader'>
             <View style={[styles.history_dropdownContainer,{alignSelf:"flex-end"}]}>
                 <CustomizableSkeleton card={1} style={{width:scale(117),height:scale(33)}} />
             </View>

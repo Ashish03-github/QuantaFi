@@ -1,4 +1,4 @@
-import {ImageBackground, StyleSheet, ScrollView} from 'react-native';
+import {ImageBackground, StyleSheet, ScrollView, Platform} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import LinearGradient from 'react-native-linear-gradient';
@@ -8,6 +8,7 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
 import {useTheme} from '../../hooks';
 import {ThemeLayout} from '../../theme/theme.type';
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"
 
 type ContentLoginProps = PropsWithChildren<{}>;
 
@@ -29,7 +30,7 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
         navigation.navigate(
           loginReducer.userDetails.newUser ||
             !loginReducer.userDetails.emailVerified
-            ? 'Welcome'
+            ? 'SetupBudget'
             : 'Home',
         );
       }
@@ -43,8 +44,10 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
       <LinearGradient
         colors={Colors.preAuthGradient}
         style={[styles.loginContainer]}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
+        <KeyboardAwareScrollView
+          //enableOnAndroid={true}
+          enableAutomaticScroll={true}
+          extraScrollHeight={Platform.OS === 'ios' ? 80 : 50}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             ...Layout.fill,
@@ -52,7 +55,7 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
             ...Layout.justifyContentEnd,
           }}>
           {props.children}
-        </ScrollView>
+        </KeyboardAwareScrollView>
       </LinearGradient>
     </ImageBackground>
   );
@@ -66,8 +69,8 @@ const stylesFn = (Layout: ThemeLayout) =>
     },
     loginContainer: {
       ...Layout.fill,
-      paddingBottom: 20,
-      paddingHorizontal: 25,
+      paddingBottom: Platform.OS ==="ios"? 0 : 16,
+      paddingHorizontal: Platform.OS ==="ios"? 0 : 16,
     },
     loginContainerInside: {
       ...Layout.fill,

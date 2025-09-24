@@ -33,6 +33,7 @@ const height = SCREEN_HEIGHT;
 const DOT_WIDTH = 10;
 
 interface ImageCarouselProps {
+  testID?:string;
   loop?: boolean;
   width?: number;
   height?: number;
@@ -67,7 +68,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = props => {
   if (!props.headerImages.length) return null;
 
   return (
-    <View style={[styles.container, props.containerStyle]}>
+    <View testID='image-caousel' style={[styles.container, props.containerStyle]}>
       <Carousel
         loop={props.loop}
         pagingEnabled={props.pagingEnabled ? props.pagingEnabled : true}
@@ -97,17 +98,18 @@ const ImageCarousel: React.FC<ImageCarouselProps> = props => {
             {props.headerTexts && (
               <View style={styles.texts}>
                 <Image source={Colors.logo} style={styles.logo} />
-                <Text style={styles.imageLabelHeading}>
+                <Text testID={`heading-text-${index}`} style={styles.imageLabelHeading}>
                   {props.headerTexts[index].heading}
                 </Text>
-                <Text style={styles.imageLabelSubHeading}>
+                <Text testID='subheading-text' style={styles.imageLabelSubHeading}>
                   {props.headerTexts[index].subHeading}
                 </Text>
-                <Text style={[styles.imageLabelText, {marginBottom: 60}]}>
+                <Text testID='description-text' style={[styles.imageLabelText, {marginBottom: 60}]}>
                   {props.headerTexts[index].text}
                 </Text>
 
                 <Button
+                  testID='carousel-button'
                   icon="arrowright"
                   onPress={props.headerTexts[index].onPress}
                   style={Layout.alignItemSelfCenter}
@@ -175,7 +177,7 @@ const PaginationItem: React.FC<{
     };
   }, [animValue, index, length]);
   return (
-    <View style={styles.dotContainer}>
+    <View testID="pagination-dot" style={styles.dotContainer}>
       <Animated.View style={[styles.dot, animStyle]} />
     </View>
   );

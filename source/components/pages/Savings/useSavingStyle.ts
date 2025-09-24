@@ -24,7 +24,9 @@ const styleFn = (
     Layout:ThemeLayout
 ) => StyleSheet.create({
     container:{
-        width:SCREEN_WIDTH - scale(40)
+        flex:1,
+        // width:SCREEN_WIDTH - scale(40),
+        // backgroundColor:"red"
     },
     activeGoalsContainer:{
         ...Layout.fullWidth,
@@ -60,7 +62,7 @@ const styleFn = (
         backgroundColor:Colors.backgroundColor
     },
     circularGraphContainer:{
-        flex:0.22,
+        flex:0.25,
         ...Layout.colCenter
     },
     goalsDetailsContainer:{
@@ -118,9 +120,9 @@ const styleFn = (
     },
     saveButtonStyle: {
         backgroundColor: Colors.backgroundColor2,
-        height: scale(72),
+        //height: scale(72),
         borderRadius: scale(100),
-        marginTop: scale(20),
+        marginTop: scale(30),
     },
     saveButtonTextStyle: {
         ...Fonts.sz20,
@@ -128,6 +130,7 @@ const styleFn = (
     },
     bottomSheetContainer:{
         ...Layout.fullWidth,
+        // backgroundColor:'red'
     },
     dollarIconText:{
         ...Fonts.sz40,
@@ -197,7 +200,7 @@ const styleFn = (
     dropdownCategoriesText:{
         ...Fonts.font500,
         color:Colors.white,
-        ...Fonts.sz14
+        ...Fonts.sz12
     },
     categoryDropdownSkeletonContainer:{
         width:scale(133),

@@ -1,7 +1,5 @@
-import {ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import React from 'react';
-import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
 import {Button, Content} from '../components/common';
 import {
   DebtStatusSection,
@@ -10,17 +8,16 @@ import {
   UpcomingBillSection,
   useDashboardStyle,
   Welcome,
-} from '../components/pages/Home';
-import BudgetSection from '../components/pages/Home/BudgetSection';
+} from '../modules/Dashboard/components/page';
+import BudgetSection from '../modules/Dashboard/components/page/BudgetSection';
 import {
   useGetBudgetSummary,
   useGetBudgetVsExpenses,
   useGetNextUpcomingBills,
   useGetProfileInfo,
+  useGetDebtStatus,
+  useGetRecentExpenses,
 } from '../hooks';
-import useGetDebtStatus from '../hooks/useGetDebtStatus';
-import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
-import {scale} from '../theme/scale';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
@@ -51,11 +48,8 @@ const HomeScreen = () => {
   ]);
 
   return (
-    <Content containerPadding={1}>
-      <ScrollView
-        style={styles.container}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: scale(40)}}>
+    <Content testID="home-screen" containerPadding={1}>
+      <View style={styles.container}>
         <Welcome />
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />
@@ -67,7 +61,7 @@ const HomeScreen = () => {
         <UpcomingBillSection loading={isLoading} />
 
         <RecentExpensesSection loading={isLoading} />
-      </ScrollView>
+      </View>
     </Content>
   );
 };

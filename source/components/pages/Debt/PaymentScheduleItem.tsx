@@ -3,12 +3,19 @@ import React from 'react';
 import useDebtStyle from './useDebtStyle';
 import {PaymentSchedule} from '../../../hooks/index.type';
 import {formatCurrency} from '../../../utils/formattedText';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 
 interface IPaymentScheduleItem {
   item: PaymentSchedule;
 }
 const PaymentScheduleItem = ({item}: IPaymentScheduleItem) => {
   const {styles} = useDebtStyle();
+  React.useEffect(() => {
+    CrashReporter.logEvent('Opened PaymentScheduleItem component', {
+      item: item,
+    });
+  }, []);
+
   return (
     <View style={styles.headingContainer}>
       <View style={styles.monthHeadingContainer}>

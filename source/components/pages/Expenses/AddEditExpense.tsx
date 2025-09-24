@@ -6,7 +6,7 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {LockIcon} from '../../../../assets/icons';
 
-interface AddEditExpenseProps {
+export interface AddEditExpenseProps {
   disabled?: boolean;
   currentExpenseItem: {
     _id?: string;
@@ -22,6 +22,7 @@ interface AddEditExpenseProps {
   >;
   activeCategories: {label: string; value: string}[];
   handleSaveExpense?: (event: GestureResponderEvent) => void;
+  //setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const AddEditExpense: React.FC<AddEditExpenseProps> = ({
@@ -30,6 +31,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
   setCurrentExpenseItem,
   activeCategories,
   handleSaveExpense,
+  //setIsSheetInputInFocus
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -38,11 +40,14 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
   );
 
   return (
-    <View style={{width: '100%'}}>
+    <View testID='add-edit-expense' style={{width: '100%'}}>
       <IncDecInputBox
+        testID='amount-input'
         placeholder="0"
         value={currentExpenseItem.expense}
         keyboardType="number-pad"
+        // onFocus={()=> setIsSheetInputInFocus(true) }
+        // onBlur={()=> setIsSheetInputInFocus(false) }
         onChangeText={data =>
           setCurrentExpenseItem(prevVal => ({
             ...prevVal,
@@ -72,6 +77,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
           <>
             <Text style={styles.dropdownLabel}>Category</Text>
             <Dropdown
+              testID='expense-category-dropdown'
               data={activeCategories}
               // dropdownPosition="auto"
               dropdownPosition="top"
@@ -94,6 +100,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
 
       <Button
         label="Save"
+        testID='save-btn'
         withGradient={false}
         style={{borderRadius: 100}}
         textStyle={Fonts.mediumFontSize}

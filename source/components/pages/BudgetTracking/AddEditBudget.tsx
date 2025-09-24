@@ -32,6 +32,7 @@ interface AddEditBudgetProps {
   >;
   activeCategories: {label: string; value: string}[];
   handleSaveBudget?: (event: GestureResponderEvent) => void;
+  //setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const AddEditBudget: React.FC<AddEditBudgetProps> = ({
@@ -42,6 +43,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
   setCurrentBudgetItem,
   activeCategories,
   handleSaveBudget,
+  //setIsSheetInputInFocus
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -52,8 +54,11 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
   return (
     <View style={{width: '100%'}}>
       <IncDecInputBox
+        testID='budget-input'
         placeholder="0"
         value={currentBudgetItem.budget}
+        // onFocus={()=> setIsSheetInputInFocus(true) }
+        // onBlur={()=> setIsSheetInputInFocus(false) }
         keyboardType="number-pad"
         onChangeText={data =>
           setCurrentBudgetItem(prevVal => ({
@@ -84,6 +89,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
           <>
             <Text style={styles.dropdownLabel}>Category</Text>
             <Dropdown
+              testID="category-dropdown"
               data={activeCategories}
               // dropdownPosition="auto"
               dropdownPosition="top"
@@ -106,6 +112,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
 
       {currentBudgetItem.category === 'addNew' && (
         <InputBox
+          testID="new-category-input"
           label="New Category Name"
           placeholder="Category Name"
           value={customCategoryName.value}
@@ -117,6 +124,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
       )}
 
       <Button
+        testID="save-button"
         label="Save"
         withGradient={false}
         style={{borderRadius: 100}}

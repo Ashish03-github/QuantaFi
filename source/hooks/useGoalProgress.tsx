@@ -1,19 +1,16 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
 import useApi from './useApi';
-import {ISaveBudgetReq, IRegisterAccountRes} from './index.type';
 import useToast from './useToast';
-import {useFocusEffect} from '@react-navigation/native';
+import analyticsService from '../utils/analytics';
 
-interface IGoalProgress{
-    amount:number
+interface IGoalProgress {
+  amount: number;
 }
 
-interface IGoalProgressRes{
-    success: boolean;
-    message: string;
-    goal: IGoalProgress;
-};
+interface IGoalProgressRes {
+  success: boolean;
+  message: string;
+  goal: IGoalProgress;
+}
 
 const useGoalProgress = (id?: string) => {
   const {loading: updateGoalProgressLoading, makeApiCall} = useApi({
@@ -22,17 +19,17 @@ const useGoalProgress = (id?: string) => {
   });
   const {showToast} = useToast();
 
-  const updateGoalProgress = async (formData:IGoalProgress ) => {
+  const updateGoalProgress = async (formData: IGoalProgress) => {
     const {response, error} = await makeApiCall<
-        IGoalProgress,
+      IGoalProgress,
       IGoalProgressRes
     >(formData);
 
-
-    console.log("update goal progress ==>",response)
+    // console.log("update goal progress ==>",response)
 
     if (response?.success) {
       showToast('success', response.message);
+      analyticsService.logGoalProgress(id || '', formData.amount);
       return response;
     }
 

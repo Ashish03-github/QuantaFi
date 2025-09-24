@@ -1,15 +1,15 @@
-import {View, ScrollView, StyleSheet} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import React from 'react';
 import {Button, Content, InputBox} from '../../common';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
-import {useGetCategory, useSaveDebt, useTheme} from '../../../hooks';
+import {useSaveDebt, useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import config, {DaysBeforeDueDate, generateTimeSlots} from '../Bills/config';
 import Calander from '../../../../assets/icons/Calander';
 import Dollar from '../../../../assets/icons/Dollar';
 import BillCheck from '../../../../assets/icons/BillCheck';
 import DropdownComponent from '../../common/Dropdown';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import DropdownIcon from '../../../../assets/icons/DropdownIcon';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {validateAddDebtForm} from '../../../utils/validations';
@@ -20,16 +20,18 @@ import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
 import useGetDebtDetailsById from '../../../hooks/useGetDebtDetailsById';
 import {formatCurrency} from '../../../utils/formattedText';
+import {isPlatformIos} from '../../../utils/helper';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import analyticsService from '../../../utils/analytics';
 
 type DebtFormState = {
-  name: { value: string; error: string };
-  initialAmount: { value: string; error: string; numericValue: string };
-  interestRate: { value: string; error: string };
-  minimumPayment: { value: string; error: string; numericValue: string };
-  dueDate: { value: string; error: string };
-  daysBefore: { value: string; error: string };
-  timeOfDay: { value: string; error: string };
-  type: { value: string; error: string };
+  name: {value: string; error: string};
+  initialAmount: {value: string; error: string; numericValue: string | number};
+  interestRate: {value: string; error: string};
+  minimumPayment: {value: string; error: string; numericValue: string | number};
+  dueDate: {value: string; error: string};
+  daysBefore: {value: string; error: string};
+  type: {value: string; error: string};
 };
 
 const AddDebt = () => {
@@ -40,14 +42,13 @@ const AddDebt = () => {
     [Colors, Fonts, Layout],
   );
 
-  const initialState = {
+  const initialState: DebtFormState = {
     name: {value: '', error: ''},
     initialAmount: {value: '', error: '', numericValue: ''},
     interestRate: {value: '', error: ''},
     minimumPayment: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    daysBefore: {value: '1 day', error: ''},
     type: {value: 'email', error: ''},
   };
 
@@ -55,24 +56,37 @@ const AddDebt = () => {
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
     'addEdit' | 'calendar' | ''
   >('');
-  const [selectedDate, setSelectedDate] = React.useState<Date | string>(new Date().toISOString().split("T")[0]);
-  
 
   const route: RouteProp<{params: {id?: string}}, 'params'> = useRoute();
   const {id} = route.params || {id: '123456'};
 
-  // hooks
-  const {saveDebt} = useSaveDebt(id);
+  const {saveDebt, setOldDebtDetailsForAnalytics} = useSaveDebt(id);
   const {debt, getDebtById} = useGetDebtDetailsById(id);
 
   React.useEffect(() => {
+    CrashReporter.setScreen(id ? 'Edit Debt' : 'Add Debt');
+    const screenName = id ? 'Edit Debt Screen' : 'Add Debt Screen';
+    analyticsService.logScreenView(screenName);
+
     if (id) {
+      CrashReporter.logEvent('Fetching debt by ID', {id});
       getDebtById();
     }
   }, [id]);
 
   React.useEffect(() => {
     if (id && debt) {
+      CrashReporter.logEvent('Loaded debt for edit', {id, debt});
+
+      // Set old debt details for analytics tracking
+      setOldDebtDetailsForAnalytics({
+        initialAmount: debt.initialAmount,
+        minimumPayment: debt.minimumPayment,
+        dueDate: debt.dueDate,
+        interestRate: debt.interestRate,
+        daysBefore: debt.daysBefore,
+      });
+
       setState({
         name: {value: debt.name, error: ''},
         initialAmount: {
@@ -87,21 +101,25 @@ const AddDebt = () => {
           numericValue: debt.minimumPayment,
         },
         dueDate: {value: debt.dueDate, error: ''},
-        daysBefore: {value: '1', error: ''},
-        timeOfDay: {value: '11:00 AM', error: ''},
-        type: {value: 'email', error: ''},
+        daysBefore: {value: debt.daysBefore, error: ''},
+        type: {value: debt.type || 'email', error: ''},
       });
-    } else setState(initialState);
+    } else {
+      setState(initialState);
+      CrashReporter.logEvent('Reset debt form to initial state');
+    }
   }, [debt, id]);
 
-  // Logic
-
-  const formateAmount = (value: string, filed: string) => {
-    const rawValue = value.replace(/\D/g, '');
-    // const formattedValue = rawValue ? parseInt(rawValue, 10).toLocaleString('en-US') : '';
+  const formateAmount = (value: string, field: string) => {
+    CrashReporter.logEvent('Typing amount', {field, value});
+    let rawValue = value.replace(/[^0-9.]/g, '');
+    const parts = rawValue.split('.');
+    if (parts.length > 2) {
+      rawValue = parts[0] + '.' + parts[1];
+    }
     setState(prevVal => ({
       ...prevVal,
-      [filed]: {
+      [field]: {
         value: rawValue,
         error: '',
         numericValue: rawValue,
@@ -110,60 +128,87 @@ const AddDebt = () => {
   };
 
   const submitDebtForm = async () => {
+    CrashReporter.logEvent('Submit debt form attempt', {formState: state});
     let {isValid, newState} = validateAddDebtForm(state);
     setState(newState);
+
     if (isValid) {
       let data = {
         name: state.name.value,
         type: state.type.value,
         dueDate: state.dueDate.value,
-        timeOfDay: state.timeOfDay.value,
         daysBefore: state.daysBefore.value,
         interestRate: state.interestRate.value,
         initialAmount: state.initialAmount.numericValue,
         minimumPayment: state.minimumPayment.numericValue,
       };
 
-      let {response} = await saveDebt(data);
-      if (response?.success) {
-        setState(initialState);
-        navigation.navigate('Debt');
+      try {
+        CrashReporter.logEvent('Saving debt', data);
+        let {response} = await saveDebt(data);
+        if (response?.success) {
+          CrashReporter.logEvent('Debt saved successfully', {
+            id: response.debt,
+          });
+          setState(initialState);
+          navigation.navigate('Debt');
+        } else {
+          CrashReporter.reportApiFailure('saveDebt', response, {
+            reason: 'Save debt failed',
+            data: data,
+          });
+        }
+      } catch (error) {
+        CrashReporter.reportApiFailure('saveDebt', error, {
+          reason: 'Unhandled exception while saving debt',
+          data: state,
+        });
       }
+    } else {
+      CrashReporter.logEvent('Debt form validation failed', newState);
     }
   };
 
-  // Ui
   const getBottomSheetDetails = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 500,
+      contentHeight: verticalScale(560),
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
       case 'calendar':
+        CrashReporter.logEvent('Opened calendar bottom sheet');
         returnValue.text = 'Select bill due date:';
-        returnValue.handleClose = () => setCurrentBottomSheet('');
+        returnValue.handleClose = () => {
+          CrashReporter.logEvent('Closed calendar bottom sheet');
+          setCurrentBottomSheet('');
+        };
         returnValue.content = (
-        <SingleDatePicker
+          <SingleDatePicker
+            type="start"
             minDate={new Date()}
-            selectedDate={state.dueDate.value || new Date().toISOString().split('T')[0]}
+            selectedDate={
+              state.dueDate.value || new Date().toISOString().split('T')[0]
+            }
             allowBackwardRangeSelect={false}
             allowRangeSelection={false}
-            selectedDayColor={Colors.primaryColor}
-            setSelectedDate={(date) => {
+            setSelectedDate={date => {
               const formattedDate = new Date(date).toISOString().split('T')[0];
+              CrashReporter.logEvent('Selected due date', {
+                date: formattedDate,
+              });
               setState(prev => ({
                 ...prev,
-                dueDate: { value: formattedDate, error: '' },
+                dueDate: {value: formattedDate, error: ''},
               }));
             }}
-            handleSubmit={(date) => {
+            handleSubmit={date => {
               setCurrentBottomSheet('');
+              CrashReporter.logEvent('Confirmed due date', {date});
             }}
           />
         );
-        returnValue.contentHeight = 500;
         break;
       default:
         returnValue.text = '';
@@ -180,10 +225,9 @@ const AddDebt = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{height: SCREEN_HEIGHT}}>
+      <View style={{flex: 1}}>
         <InputBox
+          testID="debt-name-input"
           label="Debt name"
           value={state.name.value}
           error={state.name.error}
@@ -193,6 +237,7 @@ const AddDebt = () => {
           containerStyle={styles.containerStyle}
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => {
+            CrashReporter.logEvent('Debt name input', {value});
             setState(prevVal => ({
               ...prevVal,
               name: {value, error: ''},
@@ -202,9 +247,10 @@ const AddDebt = () => {
         />
 
         <InputBox
+          testID="initial-amount-input"
           icon={<Dollar />}
           showCurrencyIcon={true}
-          keyboardType="number-pad"
+          keyboardType="decimal-pad"
           label="Initial debt amount"
           style={{...Layout.fullWidth}}
           error={state.initialAmount.error}
@@ -214,18 +260,16 @@ const AddDebt = () => {
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => formateAmount(value, 'initialAmount')}
           value={
-            state.initialAmount.value == ''
+            state.initialAmount.value === '' ||
+            state.initialAmount.value.endsWith('.')
               ? state.initialAmount.value
               : formatCurrency(state.initialAmount.value, false)
           }
         />
 
         <InputBox
+          testID="interest-rate-input"
           icon={<Material />}
-          showCurrencyIcon={false}
-          isInfoIconVisible={true}
-          showPercentageIcon={true}
-          // style={{...Layout.fill}
           keyboardType="number-pad"
           label="Interest rate (APR)"
           error={state.interestRate.error}
@@ -251,19 +295,22 @@ const AddDebt = () => {
         />
 
         <InputBox
+          testID="minimum-payment-input"
           icon={<Payment />}
           showCurrencyIcon={true}
           style={{...Layout.fill}}
           keyboardType="number-pad"
           label="Minimum monthly payment"
           error={state.minimumPayment.error}
-          placeholder="Enter initial amount"
+          placeholder="Enter monthly payment"
           labelStyle={styles.inputLabelStyle}
           containerStyle={styles.containerStyle}
+          placeholderTextColor={Colors.white}
           subContainerStyle={styles.inputContainerStyle}
           onChangeText={value => formateAmount(value, 'minimumPayment')}
           value={
-            state.minimumPayment.value == ''
+            state.minimumPayment.value === '' ||
+            state.minimumPayment.value.endsWith('.')
               ? state.minimumPayment.value
               : formatCurrency(state.minimumPayment.value, false)
           }
@@ -307,13 +354,14 @@ const AddDebt = () => {
         />
 
         <Button
+          testID="submit-debt-button"
           label="Save"
           withGradient={false}
           onPress={submitDebtForm}
           style={styles.saveButtonStyle}
           textStyle={styles.saveButtonTextStyle}
         />
-      </ScrollView>
+      </View>
     </Content>
   );
 };
@@ -345,72 +393,20 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       ...Fonts.sz12,
       ...Fonts.font500,
     },
-    noteContainerStyle: {
-      ...Layout.alignItemSelfCenter,
-      marginTop: 12,
-    },
-    noteSubContainerStyle: {
-      height: SCREEN_HEIGHT * 0.13,
-      ...Layout.alignItemsStart,
-      backgroundColor: Colors.backgroundColor2,
-    },
-    durationFontText: {
-      ...Fonts.sz10,
-    },
-    durationButtonStyle: {
-      marginHorizontal: 4,
-      paddingVertical: 6,
-      paddingHorizontal: 16,
-    },
     placeholderTextStyle: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
       color: Colors.lightGrey,
-    },
-    infoTextStyle: {
-      alignSelf: 'flex-end',
-      color: Colors.white,
-      ...Fonts.sz10,
-      marginTop: 8,
-      lineHeight: 14,
+      marginTop: isPlatformIos() ? scale(8) : scale(5),
     },
     sepratorLineStyle: {
       marginTop: 30,
       borderWidth: 0.5,
       borderColor: Colors.backgroundColor2,
     },
-    dropDownStyle: {
-      paddingVertical: 4,
-      marginTop: 10,
-      paddingHorizontal: 10,
-    },
     dropdownItemContainerStyle: {
       width: Layout.screenWidth.width - 60,
       marginLeft: scale(-20),
-      // height:scale(200)
-    },
-    userNotificationPreferenc: {
-      color: Colors.white,
-      ...Fonts.font500,
-      ...Fonts.sz10,
-    },
-    dropDownContainerStyle: {
-      paddingVertical: 0,
-      width: 90,
-    },
-    selectedTextStyle: {
-      fontSize: 10,
-    },
-    preferenceText: {
-      // {color:"white",fontSize:14},
-      color: Colors.white,
-      ...Fonts.sz14,
-      ...Fonts.font500,
-    },
-    button: {
-      paddingVertical: 3,
-      paddingHorizontal: 15,
-      borderWidth: 1,
     },
     errorText: {
       ...Fonts.font500,
@@ -420,11 +416,9 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       marginHorizontal: scale(25),
     },
     saveButtonStyle: {
-      height: scale(72),
       marginTop: scale(30),
       borderRadius: scale(100),
       backgroundColor: Colors.backgroundColor2,
-      bottom: scale(-50),
     },
     saveButtonTextStyle: {
       ...Fonts.sz20,

@@ -1,6 +1,6 @@
-import {View, ScrollView, StyleSheet} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import React, {useCallback, useState} from 'react';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import {IBills} from '../../../hooks/index.type';
 import Note from '../../../../assets/icons/Note';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
@@ -29,72 +29,50 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
+import {isPlatformIos} from '../../../utils/helper';
+import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import analyticsService from '../../../utils/analytics';
 
-export type BillCategories = {
-  label: string;
-  value: string;
-};
+export type BillCategories = {label: string; value: string};
+export type PaymentCategories = {label: string; value: string};
 
-export type PaymentCategories = {
-  label: string;
-  value: string;
-};
-
-type FormField = { value: string; error: string; };
-type AmountField = FormField & { numericValue: string };
+type FormField = {value: string; error: string};
+type AmountField = FormField & {numericValue: string};
 
 type FormData = {
-    name: FormField,
-    amount: AmountField,
-    dueDate: FormField,
-    category: FormField,
-    paymentMethod: FormField,
-    recurrence: FormField,
-    notes: FormField,
-    status: string,
-    daysBefore: FormField,
-    timeOfDay: FormField,
-    type: FormField,
+  name: FormField;
+  amount: AmountField;
+  dueDate: FormField;
+  category: FormField;
+  paymentMethod: FormField;
+  recurrence: FormField;
+  notes: FormField;
+  status: string;
+  daysBefore: FormField;
+  type: FormField;
 };
 
 const AddBills = () => {
   const {Colors, Fonts, Layout} = useTheme();
-
+  const navigation = useNavigation<DrawerNavigation>();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
 
   const [isFormInvalid, setIsFormInvalid] = useState<boolean>(true);
-
   const [dropDownCategories, setDropDownCategories] = useState<
     BillCategories[]
   >([]);
   const [dropDownPaymentMethods, setDropDownPaymentMethods] = useState<
     PaymentCategories[]
   >([]);
-  const [currentButtomSheet, setCurrentBottomSheet] = React.useState<
+  const [currentButtomSheet, setCurrentBottomSheet] = useState<
     'addEdit' | 'calendar' | ''
   >('');
-  const [billDuration, setBillDuration] = React.useState<
-    'Monthly' | 'Quaterly' | 'Yearly' | 'One-Time' | string
-  >('');
+  const [billDuration, setBillDuration] = useState<string>('');
 
-  const initialState = {
-    name: {value: '', error: ''},
-    amount: {value: '', error: '', numericValue: ''},
-    dueDate: {value: '', error: ''},
-    category: {value: '', error: ''},
-    paymentMethod: {value: '', error: ''},
-    recurrence: {value: billDuration, error: ''},
-    notes: {value: '', error: ''},
-    status: 'Unpaid',
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
-    type: {value: 'email', error: ''},
-  };
-
-  const [state, setState] = React.useState<FormData>({
+  const getInitialState = (): FormData => ({
     name: {value: '', error: ''},
     amount: {value: '', error: '', numericValue: ''},
     dueDate: {value: '', error: ''},
@@ -103,31 +81,55 @@ const AddBills = () => {
     recurrence: {value: billDuration, error: ''},
     notes: {value: '', error: ''},
     status: 'Unpaid',
-    daysBefore: {value: '1', error: ''},
-    timeOfDay: {value: '11:00 AM', error: ''},
+    daysBefore: {value: '1 day', error: ''},
     type: {value: 'email', error: ''},
   });
 
-  const [selectedDate, setSelectedDate] = React.useState<Date | string>(new Date().toISOString().split("T")[0]);
-  
+  const [state, setState] = useState<FormData>(getInitialState());
+  const [selectedDate, setSelectedDate] = useState<Date | string>(
+    new Date().toISOString().split('T')[0],
+  );
 
   const {categories} = useGetCategory();
   const {paymentCategories} = useGetPaymentCategories();
 
-  // Edit Bills Details
+  // Edit Bills
   const route: RouteProp<{params: {data?: IBills}}, 'params'> = useRoute();
   const {data: EditBillData} = route.params || undefined;
+  const {saveBill, setOldBillDetailsForAnalytics} = useSaveBills(
+    EditBillData?._id,
+  );
 
-  const {saveBill} = useSaveBills(EditBillData?._id);
+  React.useEffect(() => {
+    CrashReporter.setScreen(EditBillData?._id ? 'Edit Bill' : 'Add Bill');
+    const screenName = EditBillData?._id
+      ? 'Edit Bill Screen'
+      : 'Add Bill Screen';
+    analyticsService.logScreenView(screenName);
+  }, [EditBillData]);
 
   useFocusEffect(
     useCallback(() => {
-      setState(initialState);
+      setState(getInitialState());
+      CrashReporter.logEvent('Reset form state', {billId: EditBillData?._id});
     }, [EditBillData]),
   );
 
   React.useEffect(() => {
     if (EditBillData) {
+      CrashReporter.logEvent('Editing existing bill', {
+        billId: EditBillData._id,
+      });
+
+      // Set old bill details for analytics tracking
+      setOldBillDetailsForAnalytics({
+        category: EditBillData.category || '',
+        amount: EditBillData.amount || 0,
+        dueDate: EditBillData.dueDate.split('T')[0] || '',
+        recurrence: EditBillData.recurrence || '',
+        paymentMethod: EditBillData.paymentMethod || '',
+      });
+
       setState({
         name: {value: EditBillData.name || '', error: ''},
         amount: {
@@ -142,7 +144,6 @@ const AddBills = () => {
         notes: {value: EditBillData.notes || '', error: ''},
         status: EditBillData.status || 'Unpaid',
         daysBefore: {value: EditBillData.daysBefore || '1', error: ''},
-        timeOfDay: {value: EditBillData.timeOfDay || '11:00 AM', error: ''},
         type: {value: EditBillData.type || 'email', error: ''},
       });
       setBillDuration(EditBillData.recurrence || '');
@@ -150,64 +151,96 @@ const AddBills = () => {
   }, [EditBillData]);
 
   React.useEffect(() => {
-    let temCategories: BillCategories[] = [];
     if (categories?.categories.length) {
-      temCategories = categories?.categories.map(cat => {
-        return {
-          label: cat,
-          value: cat,
-        };
-      });
+      setDropDownCategories(
+        categories.categories.map(cat => ({label: cat, value: cat})),
+      );
     }
-    setDropDownCategories(temCategories);
   }, [categories]);
 
   React.useEffect(() => {
-    let temCategories: PaymentCategories[] = [];
     if (paymentCategories?.paymentMethods.length) {
-      temCategories = paymentCategories?.paymentMethods.map(cat => {
-        return {
-          label: cat,
-          value: cat,
-        };
-      });
-      setDropDownPaymentMethods(temCategories);
+      setDropDownPaymentMethods(
+        paymentCategories.paymentMethods.map(cat => ({label: cat, value: cat})),
+      );
     }
   }, [paymentCategories]);
 
   const submitBill = async () => {
+    CrashReporter.logEvent('Attempted form submit', {state});
     let {isValid, newState} = validateForm(state);
+
     setIsFormInvalid(isValid);
     setState(newState);
+
     if (isValid) {
-      let data = {
-        name: state.name.value,
-        amount: state.amount.numericValue,
-        dueDate: state.dueDate.value,
-        recurrence: state.recurrence.value,
-        category: state.category.value,
-        paymentMethod: state.paymentMethod.value,
-        notes: state.notes.value,
-        status: state.status,
-        daysBefore: state.daysBefore.value,
-        timeOfDay: state.timeOfDay.value,
-        type: state.type.value,
-      };
-      // // @ts-ignore
-      let {response} = await saveBill(data);
-      if (response?.success) {
-        navigation.navigate('Bills');
+      try {
+        let payload = {
+          name: state.name.value,
+          amount: state.amount.numericValue,
+          dueDate: state.dueDate.value,
+          recurrence: state.recurrence.value,
+          category: state.category.value,
+          paymentMethod: state.paymentMethod.value,
+          notes: state.notes.value,
+          status: state.status,
+          daysBefore: state.daysBefore.value,
+          type: state.type.value,
+        };
+
+        CrashReporter.logEvent('Saving bill', payload);
+
+        let {response} = await saveBill(payload);
+
+        if (response?.success) {
+          CrashReporter.logEvent('Bill saved successfully', {
+            billId: response?.bill._id,
+          });
+          try {
+            navigation.navigate('Bills');
+          } catch (navError) {
+            CrashReporter.logEvent('Navigation failed, trying goBack', {
+              error: navError,
+            });
+            navigation.goBack();
+          }
+        } else {
+          CrashReporter.reportApiFailure('saveBill', response, {
+            screen: 'AddBills',
+            reason: 'Save bill failed',
+            data: payload,
+          });
+        }
+      } catch (error) {
+        CrashReporter.reportApiFailure('saveBill', error, {
+          screen: 'AddBills',
+          reason: 'Unhandled exception on bill submit',
+          data: state,
+        });
       }
+    } else {
+      CrashReporter.logEvent('Form validation failed', newState);
     }
   };
 
-  // ====================== UI =========================
+  const formateAmount = (value: string, field: string) => {
+    let rawValue = value.replace(/[^0-9.]/g, '');
+    const parts = rawValue.split('.');
+    if (parts.length > 2) {
+      rawValue = parts[0] + '.' + parts.slice(1).join('');
+    }
+    setState(prevVal => ({
+      ...prevVal,
+      [field]: {value: rawValue, error: '', numericValue: rawValue},
+    }));
+  };
 
+  // ====================== UI =========================
   const getBottomSheetDetails = () => {
     const returnValue = {
       text: '',
       content: <></>,
-      contentHeight: 500,
+      contentHeight: verticalScale(560),
       handleClose: () => {},
     };
     switch (currentButtomSheet) {
@@ -216,6 +249,7 @@ const AddBills = () => {
         returnValue.handleClose = () => setCurrentBottomSheet('');
         returnValue.content = (
           <SingleDatePicker
+            type="start"
             minDate={new Date()}
             selectedDate={selectedDate}
             allowBackwardRangeSelect={false}
@@ -226,38 +260,14 @@ const AddBills = () => {
                 dueDate: {value: date, error: ''},
               }));
             }}
-            selectedDayColor={Colors.primaryColor}
             allowRangeSelection={false}
-            handleSubmit={() => {
-              setCurrentBottomSheet('');
-            }}
+            handleSubmit={() => setCurrentBottomSheet('')}
           />
         );
-        returnValue.contentHeight = 500;
-        break;
-      default:
-        returnValue.text = '';
         break;
     }
     return returnValue;
   };
-
-  const formateAmount = (value: string) => {
-    const rawValue = value.replace(/\D/g, '');
-    const formattedValue = rawValue
-      ? parseInt(rawValue, 10).toLocaleString('en-US')
-      : '';
-    setState(prevVal => ({
-      ...prevVal,
-      amount: {
-        value: formattedValue,
-        error: '',
-        numericValue: rawValue,
-      },
-    }));
-  };
-
-  const navigation = useNavigation<DrawerNavigation>();
 
   return (
     <Content
@@ -267,21 +277,16 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <ScrollView
-        contentContainerStyle={{height: SCREEN_HEIGHT + 120}}
-        showsVerticalScrollIndicator={false}>
+      <View style={{flexGrow: 1}}>
         <InputBox
-          label="Bill Name"
+          label="Bill name"
           value={state.name.value}
           error={state.name.error}
           placeholder={config.billName}
           containerStyle={styles.containerStyle}
           subContainerStyle={styles.subContainerStyle}
           onChangeText={value => {
-            setState(prevVal => ({
-              ...prevVal,
-              name: {value, error: ''},
-            }));
+            setState(prevVal => ({...prevVal, name: {value, error: ''}}));
           }}
           icon={<BillCheck />}
         />
@@ -289,16 +294,15 @@ const AddBills = () => {
         <InputBox
           label="Amount"
           icon={<Dollar />}
-          showCurrencyIcon={true}
+          showCurrencyIcon
           keyboardType="number-pad"
           error={state.amount.error}
           placeholder={config.amount}
-          style={{...Layout.fullWidth}}
           containerStyle={styles.containerStyle}
-          onChangeText={value => formateAmount(value)}
+          onChangeText={value => formateAmount(value, 'amount')}
           subContainerStyle={styles.subContainerStyle}
           value={
-            state.amount.value == ''
+            state.amount.value === '' || state.amount.value.endsWith('.')
               ? state.amount.value
               : formatCurrency(state.amount.value, false)
           }
@@ -306,16 +310,19 @@ const AddBills = () => {
 
         <DropdownComponent
           data={[]}
-          label="Due Date"
+          label="Due date"
           value={state.dueDate.value}
           error={state.dueDate.error}
           onChange={() => {}}
-          isSpecialDropdown={true}
+          isSpecialDropdown
           style={styles.dropdownContainer}
           errorTextStyle={styles.errorText}
           renderCustomRightIcon={<Calander />}
           containerStyle={styles.containerStyle}
-          onFocus={() => setCurrentBottomSheet('calendar')}
+          onFocus={() => {
+            CrashReporter.logEvent('Opened calendar dropdown');
+            setCurrentBottomSheet('calendar');
+          }}
           placeholderTextStyle={styles.placeholderTextStyle}
           dropDownStyle={[styles.dropdownItemContainerStyle]}
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
@@ -329,15 +336,12 @@ const AddBills = () => {
           }
         />
 
-        {/* Recurrence Section  */}
+        {/* Recurrence Section */}
         <RecurrenceSection
           billDuration={state.recurrence.value}
-          setBillDuration={value =>
-            setState(prev => ({
-              ...prev,
-              recurrence: {value: value, error: ''},
-            }))
-          }
+          setBillDuration={value => {
+            setState(prev => ({...prev, recurrence: {value, error: ''}}));
+          }}
         />
 
         <DropdownComponent
@@ -345,19 +349,19 @@ const AddBills = () => {
           data={dropDownCategories}
           value={state.category.value}
           error={state.category.error}
-          placeholder="Select Category"
-          onChange={item =>
+          placeholder="Select category"
+          onChange={item => {
             setState(preVal => ({
               ...preVal,
               category: {value: item.value, error: ''},
-            }))
-          }
+            }));
+          }}
           dropDownStyle={styles.dropdownItemContainerStyle}
           selectedTextStyle={styles.placeholderTextStyle}
           placeholderTextStyle={styles.placeholderTextStyle}
           containerStyle={styles.containerStyle}
           style={styles.dropdownContainer}
-          isSpecialDropdown={true}
+          isSpecialDropdown
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
           renderCustomRightIcon={<Material />}
           errorTextStyle={styles.errorText}
@@ -367,21 +371,20 @@ const AddBills = () => {
           data={dropDownPaymentMethods}
           value={state.paymentMethod.value}
           error={state.paymentMethod.error}
-          placeholder="Select Payment Method"
-          label="Payment Method"
+          placeholder="Select payment method"
+          label="Payment method"
           selectedTextStyle={styles.placeholderTextStyle}
-          dropdownPosition="bottom"
-          onChange={item =>
+          onChange={item => {
             setState(preVal => ({
               ...preVal,
               paymentMethod: {value: item.value, error: ''},
-            }))
-          }
+            }));
+          }}
           placeholderTextStyle={styles.placeholderTextStyle}
           containerStyle={styles.containerStyle}
           dropDownStyle={[styles.dropdownItemContainerStyle]}
           style={styles.dropdownContainer}
-          isSpecialDropdown={true}
+          isSpecialDropdown
           renderRightIcon={() => <DropdownIcon width={14} height={14} />}
           renderCustomRightIcon={<Payment />}
           errorTextStyle={styles.errorText}
@@ -389,25 +392,22 @@ const AddBills = () => {
 
         <InputBox
           label="Note"
-          multiline={true}
+          multiline
           numberOfLines={3}
           value={state.notes.value}
           error={state.notes.error}
-          onChangeText={value =>
-            setState(preVal => ({
-              ...preVal,
-              notes: {value, error: ''},
-            }))
-          }
+          onChangeText={value => {
+            setState(preVal => ({...preVal, notes: {value, error: ''}}));
+          }}
           placeholder={config.notePlaceholder}
-          containerStyle={styles.containerStyle}
+          containerStyle={styles.noteContainerStyle}
           subContainerStyle={styles.noteSubContainerStyle}
           icon={<Note />}
         />
 
         <View style={styles.sepratorLineStyle} />
 
-        {/* Notification Preference Section  */}
+        {/* Notification Preference Section */}
         <NotificationPreferencesSection
           state={state}
           setState={setState}
@@ -422,11 +422,12 @@ const AddBills = () => {
           textStyle={styles.saveButtonTextStyle}
           style={styles.saveButtonStyle}
         />
-      </ScrollView>
+      </View>
     </Content>
   );
 };
 
+// Styles
 const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
   StyleSheet.create({
     containerStyle: {
@@ -460,63 +461,20 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
       width: Layout.screenWidth.width - 40,
       backgroundColor: Colors.backgroundColor2,
     },
-    durationFontText: {
-      ...Fonts.sz10,
-    },
-    durationButtonStyle: {
-      marginHorizontal: 4,
-      paddingVertical: 6,
-      paddingHorizontal: 16,
-    },
     placeholderTextStyle: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
+      marginTop: isPlatformIos() ? scale(8) : scale(5),
       color: Colors.lightGrey,
-    },
-    infoTextStyle: {
-      alignSelf: 'flex-end',
-      color: Colors.white,
-      ...Fonts.sz10,
-      marginTop: 8,
-      lineHeight: 14,
     },
     sepratorLineStyle: {
       marginTop: 30,
       borderWidth: 0.5,
       borderColor: Colors.backgroundColor2,
     },
-    dropDownStyle: {
-      paddingVertical: 4,
-      marginTop: 10,
-      paddingHorizontal: 10,
-    },
     dropdownItemContainerStyle: {
       width: Layout.screenWidth.width - 60,
       marginLeft: scale(-20),
-      // height:scale(200)
-    },
-    userNotificationPreferenc: {
-      color: Colors.white,
-      ...Fonts.font500,
-      ...Fonts.sz10,
-    },
-    dropDownContainerStyle: {
-      paddingVertical: 0,
-      width: 90,
-    },
-    selectedTextStyle: {
-      fontSize: 10,
-    },
-    preferenceText: {
-      // {color:"white",fontSize:14},
-      color: Colors.white,
-      ...Fonts.sz14,
-      ...Fonts.font500,
-    },
-    button: {
-      paddingVertical: 3,
-      paddingHorizontal: 15,
-      borderWidth: 1,
     },
     errorText: {
       ...Fonts.font500,
@@ -527,9 +485,8 @@ const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
     },
     saveButtonStyle: {
       backgroundColor: Colors.backgroundColor2,
-      height: 72,
-      borderRadius: 100,
-      marginTop: 30,
+      borderRadius: scale(100),
+      marginTop: verticalScale(30),
     },
     saveButtonTextStyle: {
       ...Fonts.sz20,

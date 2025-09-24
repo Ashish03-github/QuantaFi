@@ -33,7 +33,7 @@ const useRefreshToken = () => {
       setVerifyingToken(false);
       return response.data;
     } catch (error) {
-      console.log('Could not refresh token', error);
+      // console.log('Could not refresh token', error);
       return {success: false, message: 'Could not refresh token'};
     }
   };

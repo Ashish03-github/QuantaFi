@@ -3,6 +3,7 @@ import React from 'react'
 import useApi from './useApi'
 import useToast from './useToast'
 import { useFocusEffect } from '@react-navigation/native'
+import analyticsService from '../utils/analytics'
 
 
 interface IDeleteGoalRes{
@@ -21,6 +22,11 @@ const useDeleteGoal = () => {
 
       if (response?.success) {
         showToast('success', response.message);
+        
+        // Track analytics for goal deletion
+        if (id) {
+          await analyticsService.logGoalDeleted(id);
+        }
       }
     
       if (!response?.success && response?.message) {

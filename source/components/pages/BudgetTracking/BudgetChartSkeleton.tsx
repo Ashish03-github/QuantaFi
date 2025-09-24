@@ -5,13 +5,15 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../theme/layout';
 
-interface BudgetChartSkeletonProps {}
+interface BudgetChartSkeletonProps {
+  testID?:string
+}
 
 const BudgetChartSkeleton: React.FC<BudgetChartSkeletonProps> = props => {
   const {Colors} = useTheme();
 
   return (
-    <View style={{marginTop: 20, borderRadius: 30, overflow: 'hidden'}}>
+    <View testID={props.testID} style={{marginTop: 20, borderRadius: 30, overflow: 'hidden'}}>
       <SkeletonPlaceholder
         borderRadius={4}
         backgroundColor={Colors.skeletonBackground}
