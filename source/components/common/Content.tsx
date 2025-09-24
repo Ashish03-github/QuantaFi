@@ -146,7 +146,6 @@ const Content: FC<ContentProps> = props => {
         keyboardShouldPersistTaps="handled"
         nestedScrollEnabled={false}
         showsVerticalScrollIndicator={false}
-        //behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{
           flex: 1,
           paddingHorizontal: props.containerPadding
@@ -162,8 +161,6 @@ const Content: FC<ContentProps> = props => {
         }}>
         {props.children}
       </KeyboardAwareScrollView>
-
-      {/* {props.loading ? <FishingIconLoader /> : null} */}
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
           route.name,

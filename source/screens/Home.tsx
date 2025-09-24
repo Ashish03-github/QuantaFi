@@ -1,7 +1,5 @@
 import {ScrollView, View} from 'react-native';
 import React from 'react';
-import {useNavigation} from '@react-navigation/native';
-import {DrawerNavigation} from '../navigation';
 import {Button, Content} from '../components/common';
 import {
   DebtStatusSection,
@@ -20,8 +18,6 @@ import {
   useGetDebtStatus,
   useGetRecentExpenses,
 } from '../hooks';
-// import useGetDebtStatus from '../hooks/useGetDebtStatus';
-// import useGetRecentExpenses from '../hooks/useGetRecentExpenses';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();

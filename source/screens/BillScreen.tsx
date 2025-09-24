@@ -291,6 +291,7 @@ const BillScreen = () => {
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
       <View style={{flex: 1}}>
+        {/* Add Button */}
         <Button
           label={'Add Bill +'}
           withGradient={false}
@@ -301,11 +302,15 @@ const BillScreen = () => {
             CrashReporter.logEvent('AddBill Opened');
           }}
         />
+
+        {/* tab buttons */}
         <View style={styles.tabContainer}>
           {buttons.map(btn => (
             <Button key={btn.label} {...btn} />
           ))}
         </View>
+
+        {/* filter section */}
         <FilterSection
           filterState={filterState}
           onSortPress={onSortPress}
@@ -315,6 +320,8 @@ const BillScreen = () => {
           setCurrentBottomSheet={setCurrentBottomSheet}
           setIsSortingVisible={() => setIsSortingVisible(false)}
         />
+
+        {/* Bills List */}
         {isUpcomingBillsLoading || isPastBillsLoading ? (
           <BillScreenSkeleton />
         ) : (selectedTab === 'Upcoming Bills' && upcomingBills?.length) ||

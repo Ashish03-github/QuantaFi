@@ -1,4 +1,4 @@
-import {View, Text, ScrollView, Platform} from 'react-native';
+import {View} from 'react-native';
 import React from 'react';
 import {Content} from '../components/common';
 import {ButtonProps} from '../components/common/Button';
@@ -76,7 +76,11 @@ const ExpensesScreen = () => {
       month: monthToIndex[currentMonth],
       year: currentYear,
     });
-  const {getOrSaveExpenseLoading, saveExpense, setOldExpenseDetailsForAnalytics} = useSaveExpense({
+  const {
+    getOrSaveExpenseLoading,
+    saveExpense,
+    setOldExpenseDetailsForAnalytics,
+  } = useSaveExpense({
     id: currentExpenseItem._id,
   });
   const {getExpensesLoading, getExpenses, expenses} = useGetExpenses({
@@ -113,9 +117,8 @@ const ExpensesScreen = () => {
     startDate,
     endDate,
   );
-  const {deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics} = useDeleteExpenses(
-    deletableExpense.id,
-  );
+  const {deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics} =
+    useDeleteExpenses(deletableExpense.id);
 
   React.useEffect(() => {
     CrashReporter.logEvent('ScreenLoaded', {
@@ -265,35 +268,6 @@ const ExpensesScreen = () => {
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
-  // const handleAddExpense = async () => {
-  //   const formData: ISaveExpensesReq = {
-  //     category: currentExpenseItem.category,
-  //     amount: currentExpenseItem.expense,
-  //     date: `${currentYear}-${currentMonth}-1`,
-  //   };
-  //   try {
-  //     CrashReporter.logEvent('AddExpense Attempted', {
-  //       category: formData.category,
-  //       amount: formData.amount,
-  //     });
-  //     const data = await saveExpense(formData);
-  //     if (data?.success) {
-  //       await getExpenses();
-  //       await getChartData();
-  //       await getExpensesHistory();
-  //       handleCloseBottomSheet();
-  //       CrashReporter.logEvent('AddExpense Success', {
-  //         category: formData.category,
-  //         amount: formData.amount,
-  //       });
-  //     }
-  //   } catch (error) {
-  //     CrashReporter.logEvent('Expenses Screen', {
-  //       reason: 'AddExpense Failed',
-  //     });
-  //   }
-  // };
-
   const handleNext = () => {
     if (currentExpenseType === 'monthly') {
       const monInd = getMonthIndex(currentMonth);
@@ -324,7 +298,7 @@ const ExpensesScreen = () => {
   const handleDelete = (expenseId: string, text: string) => {
     setCurrentBottomSheet('Delete');
     setDeletableExpense({id: expenseId, text});
-    
+
     // Find the expense item to get its details for analytics
     const expenseItem = expenses?.expenses.find(exp => exp._id === expenseId);
     if (expenseItem) {
@@ -334,7 +308,7 @@ const ExpensesScreen = () => {
         date: `${currentYear}-${currentMonth}-1`,
       });
     }
-    
+
     CrashReporter.logEvent('DeleteExpense Opened', {expenseId, text});
   };
 
@@ -433,14 +407,14 @@ const ExpensesScreen = () => {
               category: item.category,
               expense: item.amount.toString(),
             });
-            
+
             // Set old expense details for analytics
             setOldExpenseDetailsForAnalytics({
               category: item.category,
               amount: item.amount,
               date: `${currentYear}-${currentMonth}-1`,
             });
-            
+
             CrashReporter.logEvent('OpenEditExpenseSheet', {
               id: item._id,
               category: item.category,
@@ -449,12 +423,6 @@ const ExpensesScreen = () => {
           handlePrevious={handlePrevious}
           handleNext={handleNext}
           handleDelete={handleDelete}
-
-          // handleDelete={(id, text) => {
-          //   setCurrentBottomSheet('Delete');
-          //   setDeletableExpense({id, text});
-          //   CrashReporter.logEvent('OpenDeleteExpenseSheet', {id, text});
-          // }}
         />
 
         <ExpenseChart

@@ -80,17 +80,19 @@ const BudgetTrackingScreen = () => {
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
   const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
     useGetOrSaveBudget({noToast: true});
-  const {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics} = useUpdateBudget({
-    budgetId: budgetData?.budget._id,
-  });
+  const {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics} =
+    useUpdateBudget({
+      budgetId: budgetData?.budget._id,
+    });
   const {getChartDataLoading, getChartData, chartData} =
     useGetExpensesAgainstBudget(filterDates);
   const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
     useBudgetSummaryTable();
-  const {isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics} = useDeleteBudget({
-    budgetId: deletableBudget.budgetId,
-    categoryId: deletableBudget.categoryId,
-  });
+  const {isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics} =
+    useDeleteBudget({
+      budgetId: deletableBudget.budgetId,
+      categoryId: deletableBudget.categoryId,
+    });
 
   // Log screen open
   React.useEffect(() => {
@@ -246,38 +248,39 @@ const BudgetTrackingScreen = () => {
           await getSummaryTable();
           handleCloseAddEditBottomSheet();
           if (currentBudgetItem.category === 'addNew') await getCategories();
-          
-                     // Log analytics for budget creation/update
-           if (currentBudgetItem._id) {
-             // This was an edit - analytics will be handled by the useUpdateBudget hook
-             // which will log budget_edited with old vs new data
-             CrashReporter.logEvent('SaveBudget Success', {
-               category: currentBudgetItem.category,
-               budget: currentBudgetItem.budget,
-               type: 'edit',
-             });
-           } else {
-             // This was a new budget category
-             const categoryName = currentBudgetItem.category === 'addNew' 
-               ? customCategoryName.value 
-               : currentBudgetItem.category;
-             
-             // Log budget creation analytics only for truly new categories
-             if (budgetData?.budget._id) {
-               analyticsService.logBudgetCreated(
-                 budgetData.budget._id,
-                 categoryName,
-                 Number(currentBudgetItem.budget),
-                 currentBudget
-               );
-             }
-             
-             CrashReporter.logEvent('SaveBudget Success', {
-               category: categoryName,
-               budget: currentBudgetItem.budget,
-               type: 'create',
-             });
-           }
+
+          // Log analytics for budget creation/update
+          if (currentBudgetItem._id) {
+            // This was an edit - analytics will be handled by the useUpdateBudget hook
+            // which will log budget_edited with old vs new data
+            CrashReporter.logEvent('SaveBudget Success', {
+              category: currentBudgetItem.category,
+              budget: currentBudgetItem.budget,
+              type: 'edit',
+            });
+          } else {
+            // This was a new budget category
+            const categoryName =
+              currentBudgetItem.category === 'addNew'
+                ? customCategoryName.value
+                : currentBudgetItem.category;
+
+            // Log budget creation analytics only for truly new categories
+            if (budgetData?.budget._id) {
+              analyticsService.logBudgetCreated(
+                budgetData.budget._id,
+                categoryName,
+                Number(currentBudgetItem.budget),
+                currentBudget,
+              );
+            }
+
+            CrashReporter.logEvent('SaveBudget Success', {
+              category: categoryName,
+              budget: currentBudgetItem.budget,
+              type: 'create',
+            });
+          }
         }
       } catch (error) {
         CrashReporter.logEvent('SaveBudget Failed', {
@@ -290,9 +293,11 @@ const BudgetTrackingScreen = () => {
   const handleDelete = ({budgetId, categoryId, text}: IDeleteBudget) => {
     setCurrentBottomSheet('delete');
     setDeletableBudget({budgetId, categoryId, text});
-    
+
     // Find the budget item to get its details for analytics
-    const budgetItem = budgetData?.budget.categories.find(cat => cat._id === categoryId);
+    const budgetItem = budgetData?.budget.categories.find(
+      cat => cat._id === categoryId,
+    );
     if (budgetItem) {
       setBudgetDetailsForAnalytics({
         category: budgetItem.name,
@@ -300,7 +305,7 @@ const BudgetTrackingScreen = () => {
         period: currentBudget,
       });
     }
-    
+
     CrashReporter.logEvent('DeleteBudget Opened', {budgetId, categoryId, text});
   };
 
@@ -408,7 +413,6 @@ const BudgetTrackingScreen = () => {
     }
     return returnValue;
   };
-  // console.log('Filter date =>', filterDates);
 
   const shouldShowAddBtn = React.useMemo(() => {
     if (currentBudget !== 'Monthly') return false;
@@ -458,14 +462,14 @@ const BudgetTrackingScreen = () => {
               category: item.name,
               budget: item.budgetedAmount.toString(),
             });
-            
+
             // Set old budget details for analytics
             setOldBudgetDetailsForAnalytics({
               category: item.name,
               amount: item.budgetedAmount,
               period: currentBudget,
             });
-            
+
             CrashReporter.logEvent('BottomSheet Opened', {
               type: 'edit',
               category: item.name,
@@ -499,6 +503,7 @@ const BudgetTrackingScreen = () => {
           }}
           handleDelete={handleDelete}
         />
+
         <BudgetChart
           chartData={chartData}
           filterDates={filterDates}
@@ -509,6 +514,7 @@ const BudgetTrackingScreen = () => {
             CrashReporter.logEvent('BottomSheet Opened', {type: 'calendar'});
           }}
         />
+
         <BudgetTable
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}

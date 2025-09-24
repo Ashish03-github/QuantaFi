@@ -5,13 +5,6 @@ import {SafeAreaProvider} from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
 import {configureGoogleSignIn} from './utils/SignInServices/googleSignInServices';
-
-import {getApp} from '@react-native-firebase/app';
-import {
-  getCrashlytics,
-  setCrashlyticsCollectionEnabled,
-  log as crashlyticsLog,
-} from '@react-native-firebase/crashlytics';
 import CrashReporter from './utils/Crashlytics/CrashReporter';
 
 const App = () => {
