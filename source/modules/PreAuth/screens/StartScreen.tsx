@@ -2,7 +2,7 @@ import {View, Text} from 'react-native';
 import React from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {useTheme} from '../../../hooks';
-import {usePreAuthStyles} from '../../Auth/Index';
+import {usePreAuthStyles} from '../../Auth';
 import {Button, ContentLogin} from '../../../components/common';
 import {DrawerNavigation} from '../../../navigation';
 
