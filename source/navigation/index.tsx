@@ -73,7 +73,7 @@ import {
   ForgotPasswordScreen,
   LoginScreen,
   RegisterScreen,
-} from '../modules/Auth';
+} from '../modules/Auth/Index';
 
 export type RootStackParamList = {
   Root: undefined;
