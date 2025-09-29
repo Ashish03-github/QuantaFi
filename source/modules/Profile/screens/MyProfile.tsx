@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, ScrollView} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import {BannerAdComponent, Content} from '../../../components/common';
+import {Content} from '../../../components/common';
 import ExpandableCard from '../../../components/common/ExpandableCard';
 import {LogoutIcon, UserIcon} from '../../../../assets/icons';
 import {
@@ -32,7 +32,7 @@ import {getLoggedinUserDetails} from '../../../redux/reducers/user/index.actions
 import {signOut} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import {getCrashlytics} from '@react-native-firebase/crashlytics';
-import adUnits from '../../../utils/bannerAdsId';
+
 import {BottomSheetType, IProfileState} from '../types';
 
 const MyProfile = () => {
@@ -244,8 +244,6 @@ const MyProfile = () => {
           <ServiceSectionSkeleton />
         )}
       </View>
-
-      <BannerAdComponent adUnitId={adUnits.profileBanner} />
     </Content>
   );
 };

@@ -11,15 +11,11 @@ import {BillCategories} from '../../Bills/types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import {scale, verticalScale} from '../../../theme/scale';
 import GoalBottomSheet from './GoalBottomSheet';
-import {
-  BannerAdComponent,
-  Content,
-  CustomizableSkeleton,
-} from '../../../components/common';
+import {Content, CustomizableSkeleton} from '../../../components/common';
 import {btnOpacity} from '../../../theme/variables';
 import Icon from 'react-native-vector-icons/AntDesign';
 import {formatCurrency} from '../../../utils/formattedText';
-import adUnits from '../../../utils/bannerAdsId';
+
 import GoalsDetailsChart from './GoalsDetailsChart';
 
 const GoalDetails = () => {
@@ -184,8 +180,6 @@ const GoalDetails = () => {
         {/* Chart */}
         <GoalsDetailsChart loading={isGoalLoading} goal={goal} />
       </View>
-
-      <BannerAdComponent adUnitId={adUnits.goalsDetailsBanner} />
     </Content>
   );
 };

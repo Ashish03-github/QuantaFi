@@ -1,6 +1,6 @@
 import {View} from 'react-native';
 import React from 'react';
-import {Content, BannerAdComponent} from '../../../components/common';
+import {Content} from '../../../components/common';
 import {ButtonProps} from '../../../components/common/Button';
 import {
   getMonthIndex,
@@ -24,10 +24,9 @@ import {
   ExpenseTable,
 } from '../components';
 import {useTheme} from '../../../hooks';
-import {ISaveExpensesReq} from '../../../hooks/index.type';
+import {ISaveExpensesReq} from '../types';
 import {scale, verticalScale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
-import adUnits from '../../../utils/bannerAdsId';
 
 interface ICategory {
   label: string;
@@ -450,8 +449,6 @@ const ExpensesScreen = () => {
           getSummaryTableLoading={getExpensesHistoryLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
-
-        <BannerAdComponent adUnitId={adUnits.expensesBanner} />
       </View>
     </Content>
   );

@@ -1,10 +1,6 @@
 import React, {useCallback} from 'react';
 import {View} from 'react-native';
-import {
-  BannerAdComponent,
-  Content,
-  CustomDateRange,
-} from '../../../components/common';
+import {Content, CustomDateRange} from '../../../components/common';
 import {ButtonProps} from '../../../components/common/Button';
 import {
   useBudgetSummaryTable,
@@ -28,7 +24,6 @@ import {getMonthIndex, getMonthName} from '../../../utils/datetime';
 import {scale, verticalScale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
-import adUnits from '../../../utils/bannerAdsId';
 import {useGetExpensesAgainstBudget} from '../../Expenses/hooks';
 
 interface ICategory {
@@ -536,8 +531,6 @@ const BudgetTrackingScreen = () => {
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
-
-        <BannerAdComponent adUnitId={adUnits.budgetBanner} />
       </View>
     </Content>
   );

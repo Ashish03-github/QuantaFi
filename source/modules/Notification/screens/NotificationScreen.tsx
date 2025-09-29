@@ -1,11 +1,11 @@
 import React, {useEffect, useCallback} from 'react';
 import {View, Text, FlatList, TouchableOpacity} from 'react-native';
 import {scale} from '../../../theme/scale';
-import {BannerAdComponent, Content} from '../../../components/common';
+import {Content} from '../../../components/common';
 import {SkeletonList, NotificationCard, useNotificationStyle} from '../index';
 import {NotificationGroup} from '../types';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
-import adUnits from '../../../utils/bannerAdsId';
+
 import {useNotificationController} from '../controllers';
 
 const NotificationScreen = () => {
@@ -79,7 +79,6 @@ const NotificationScreen = () => {
           }
         />
       </View>
-      <BannerAdComponent adUnitId={adUnits.notificationBanner} />
     </Content>
   );
 };

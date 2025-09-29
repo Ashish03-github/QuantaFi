@@ -2,7 +2,7 @@ import React from 'react';
 import {View} from 'react-native';
 import useDashboardStyle from '../../styles/useDashboardStyle';
 import {useDebtStatusSectionController} from '../../controllers';
-import {BannerAdComponent} from '../../../../components/common';
+import {} from '../../../../components/common';
 import DebtStatusHeader from './DebtStatusHeader';
 import DebtSummaryInfo from './DebtSummaryInfo';
 import DebtInterestComparison from './DebtInterestComparison';

@@ -1,11 +1,6 @@
 import {View, StyleSheet} from 'react-native';
 import React from 'react';
-import {
-  BannerAdComponent,
-  Button,
-  Content,
-  InputBox,
-} from '../../../components/common';
+import {Button, Content, InputBox} from '../../../components/common';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useSaveDebt, useGetDebtDetailsById} from '../hooks';
 import {useTheme} from '../../../hooks';
@@ -32,7 +27,6 @@ import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
-import adUnits from '../../../utils/bannerAdsId';
 
 type DebtFormState = {
   name: {value: string; error: string};
@@ -372,8 +366,6 @@ const AddDebt = () => {
           textStyle={styles.saveButtonTextStyle}
         />
       </View>
-
-      <BannerAdComponent adUnitId={adUnits.addDebtsBanner} />
     </Content>
   );
 };

@@ -13,12 +13,7 @@ import {useTheme} from '../../../hooks';
 import {useGetCategory} from '../../Budget/hooks';
 import {DrawerNavigation} from '../../../navigation';
 import {validateForm} from '../../../utils/validations';
-import {
-  BannerAdComponent,
-  Button,
-  Content,
-  InputBox,
-} from '../../../components/common';
+import {Button, Content, InputBox} from '../../../components/common';
 import Calander from '../../../../assets/icons/Calander';
 import Material from '../../../../assets/icons/Material';
 import BillCheck from '../../../../assets/icons/BillCheck';
@@ -37,7 +32,6 @@ import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
-import adUnits from '../../../utils/bannerAdsId';
 
 export type BillCategories = {label: string; value: string};
 export type PaymentCategories = {label: string; value: string};
@@ -429,8 +423,6 @@ const AddBills = () => {
           style={styles.saveButtonStyle}
         />
       </View>
-
-      <BannerAdComponent adUnitId={adUnits.addBillsBanner} />
     </Content>
   );
 };

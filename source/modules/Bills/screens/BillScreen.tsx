@@ -2,7 +2,7 @@ import {View, Text, FlatList} from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
-import {BannerAdComponent, Button, Content} from '../../../components/common';
+import {Button, Content} from '../../../components/common';
 import {ButtonProps} from '../../../components/common/Button';
 import {BillCategories} from '../components/AddBills';
 import SingleDatePicker from '../../../components/common/SingleDatePicker';
@@ -16,7 +16,6 @@ import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
-import adUnits from '../../../utils/bannerAdsId';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -335,9 +334,6 @@ const BillScreen = () => {
             <Text style={styles.messageText}>{getEmptyMessage()}</Text>
           </View>
         )}
-
-        {/* Banner */}
-        <BannerAdComponent adUnitId={adUnits.billsBanner} />
       </View>
     </Content>
   );
