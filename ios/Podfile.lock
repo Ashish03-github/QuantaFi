@@ -1998,7 +1998,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNSVG (15.12.0):
+  - RNSVG (15.8.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2018,9 +2018,9 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - RNSVG/common (= 15.12.0)
+    - RNSVG/common (= 15.8.0)
     - Yoga
-  - RNSVG/common (15.12.0):
+  - RNSVG/common (15.8.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2486,12 +2486,12 @@ SPEC CHECKSUMS:
   RNNotifee: 5e3b271e8ea7456a36eec994085543c9adca9168
   RNReanimated: 5b55896edb30f24afe430635cb6aecd110eb4b50
   RNScreens: 06f586c4bdfda2191dd03ee80fceeccf6a7ac6fb
-  RNSVG: 8f087a33d647b797e53fc6ed08803c7418175238
+  RNSVG: 3e108ca151039ab33ab448966f8f50b24d4b00fb
   RNVectorIcons: 1743deffb9c4b70f253704075dbac432cc802e74
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   SwiftyJSON: 36413e04c44ee145039d332b4f4e2d3e8d6c4db7
   Yoga: c34725819ab0a5962e85455b9e56679b306910ee
 
-PODFILE CHECKSUM: 2b275054eed2e5e7b7b6957103f9db483a3efc23
+PODFILE CHECKSUM: 957ff154d702ec432fb22ee6dd015beb0030570b
 
 COCOAPODS: 1.16.2

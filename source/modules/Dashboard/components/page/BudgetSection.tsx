@@ -40,7 +40,7 @@ const BudgetSection: React.FC<IBudgetSection> = ({loading}) => {
         dropdownPosition="bottom"
         style={styles.dropdownStyle}
         selectedTextStyle={{fontSize: 12}}
-        dropDownStyle={{width: scale(100)}}
+        dropDownStyle={{width: scale(110)}}
         placeholderTextStyle={{fontSize: 12}}
         renderRightIcon={() => <DropdownIcon />}
         containerStyle={styles.dropdownContainerStyle}

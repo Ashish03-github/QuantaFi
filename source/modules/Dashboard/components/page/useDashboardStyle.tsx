@@ -120,7 +120,7 @@ const styleFn = (Layout: ThemeLayout, Fonts: ThemeFonts, Colors: ThemeColors) =>
       paddingRight: 0,
     },
     dropdownContainerStyle: {
-      width: scale(100),
+      width: scale(110),
       backgroundColor: Colors.backgroundColor,
       borderRadius: 50,
     },
