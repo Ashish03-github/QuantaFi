@@ -32,6 +32,16 @@
 				<string>com.googleusercontent.apps.739922298425-l0okil2grdcjp7fa4elockg43kkabgkp</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>plaid</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+			<string>quantafi</string>
+			</array>
+  		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>

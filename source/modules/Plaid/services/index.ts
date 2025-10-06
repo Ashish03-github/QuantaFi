@@ -41,8 +41,11 @@ export const createLinkToken = async (accessToken: string): Promise<PlaidLinkTok
     const response = await axios(config);
     // console.log('Link Token Response:', response);
     if (response.data.success) {
-      // Alert.alert('Link Token Created', 'Successfully created link token.');
-      return response.data.link_token;
+      return {
+        link_token: response.data.link_token,
+        expiration: response.data.expiration,
+        request_id: response.data.request_id
+      };
     }
     throw new Error(response.data.message || 'Failed to create link token');
   } catch (error: any) {
@@ -56,9 +59,9 @@ export const exchangePublicToken = async (
   accessToken: string
 ): Promise<PlaidExchangeTokenResponse> => {
   try {
-    const config = createApiConfig('/plaid/public-token', 'POST', exchangeData, accessToken);
+    const config = createApiConfig('/plaid/exchange-token', 'POST', { publicToken: exchangeData.public_token }, accessToken);
     const response = await axios(config);
-
+    console.log('Exchange Token Response:', response);
     if (response.data.success) {
       return response.data;
     }
