@@ -15,7 +15,7 @@ import {useGetCategory} from '../../Budget/hooks';
 import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../../../theme/scale';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 export interface IfilterState {
   startDate: Date | string;

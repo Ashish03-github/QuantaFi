@@ -12,7 +12,7 @@ import {
 } from '../../../../utils/validations';
 
 // ✅ import crashlytics
-import CrashReporter from '../../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../../utils/crashlytics/CrashReporter';
 import {IUserDetailsCard} from '../../types';
 
 const UserDetailsCard = ({

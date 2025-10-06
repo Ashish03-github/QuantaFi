@@ -1,6 +1,6 @@
 import { View, Text } from 'react-native';
 import React, { useEffect } from 'react';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { useNotificationStore } from '../../../zustang/store/useNotificationStore';
 import { RouteProp, useNavigation, useNavigationState, useRoute } from '@react-navigation/native';
 import { useGetNotifications } from '../hooks';

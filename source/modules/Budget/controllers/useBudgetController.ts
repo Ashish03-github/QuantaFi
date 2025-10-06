@@ -1,5 +1,5 @@
-import React, {useCallback} from 'react';
-import {useFocusEffect} from '@react-navigation/native';
+import React, { useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   useBudgetSummaryTable,
   useDeleteBudget,
@@ -7,10 +7,10 @@ import {
   useGetOrSaveBudget,
   useUpdateBudget,
 } from '../hooks';
-import {useGetExpensesAgainstBudget} from '../../Expenses/hooks';
-import {ISaveBudgetReq, ISaveBudgetRes, IDeleteBudget, BottomSheetType} from '../types';
-import {getMonthIndex, getMonthName} from '../../../utils/datetime';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import { useGetExpensesAgainstBudget } from '../../Expenses/hooks';
+import { ISaveBudgetReq, ISaveBudgetRes, IDeleteBudget, BottomSheetType } from '../types';
+import { getMonthIndex, getMonthName } from '../../../utils/datetime';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
 
 interface ICategory {
@@ -64,18 +64,18 @@ export const useBudgetController = () => {
   });
 
   // Hooks
-  const {getCategoriesLoading, getCategories, categories} = useGetCategory();
-  const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
-    useGetOrSaveBudget({noToast: true});
-  const {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics} =
+  const { getCategoriesLoading, getCategories, categories } = useGetCategory();
+  const { getOrSaveBudgetLoading, getOrSaveBudget, budgetData } =
+    useGetOrSaveBudget({ noToast: true });
+  const { updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics } =
     useUpdateBudget({
       budgetId: budgetData?.budget._id,
     });
-  const {getChartDataLoading, getChartData, chartData} =
+  const { getChartDataLoading, getChartData, chartData } =
     useGetExpensesAgainstBudget(filterDates);
-  const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
+  const { getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted } =
     useBudgetSummaryTable();
-  const {isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics} =
+  const { isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics } =
     useDeleteBudget({
       budgetId: deletableBudget.budgetId,
       categoryId: deletableBudget.categoryId,
@@ -94,9 +94,9 @@ export const useBudgetController = () => {
     let tempCat: ICategory[] = [];
     if (categories?.categories.length) {
       categories.categories.forEach(cat =>
-        tempCat.push({label: cat, value: cat}),
+        tempCat.push({ label: cat, value: cat }),
       );
-      tempCat.push({label: 'Add New +', value: 'addNew'});
+      tempCat.push({ label: 'Add New +', value: 'addNew' });
 
       if (budgetData?.budget.categories.length) {
         budgetData?.budget.categories.forEach(category => {
@@ -121,8 +121,8 @@ export const useBudgetController = () => {
   // Handlers
   const handleCloseAddEditBottomSheet = () => {
     setCurrentBottomSheet('');
-    setCurrentBudgetItem({category: '', budget: ''});
-    setCustomCategoryName({value: '', error: ''});
+    setCurrentBudgetItem({ category: '', budget: '' });
+    setCustomCategoryName({ value: '', error: '' });
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
@@ -232,9 +232,9 @@ export const useBudgetController = () => {
     }
   };
 
-  const handleDelete = ({budgetId, categoryId, text}: IDeleteBudget) => {
+  const handleDelete = ({ budgetId, categoryId, text }: IDeleteBudget) => {
     setCurrentBottomSheet('delete');
-    setDeletableBudget({budgetId, categoryId, text});
+    setDeletableBudget({ budgetId, categoryId, text });
 
     const budgetItem = budgetData?.budget.categories.find(
       cat => cat._id === categoryId,
@@ -247,7 +247,7 @@ export const useBudgetController = () => {
       });
     }
 
-    CrashReporter.logEvent('DeleteBudget Opened', {budgetId, categoryId, text});
+    CrashReporter.logEvent('DeleteBudget Opened', { budgetId, categoryId, text });
   };
 
   const deleteSelectedBudget = async () => {
@@ -256,7 +256,7 @@ export const useBudgetController = () => {
         budgetId: deletableBudget.budgetId,
         categoryId: deletableBudget.categoryId,
       });
-      const {response} = await deleteBudget();
+      const { response } = await deleteBudget();
       if (response?.success) {
         await getOrSaveBudget({
           period: currentBudget,
@@ -265,7 +265,7 @@ export const useBudgetController = () => {
         });
         await getChartData();
         await getSummaryTable();
-        setDeletableBudget({budgetId: '', categoryId: '', text: ''});
+        setDeletableBudget({ budgetId: '', categoryId: '', text: '' });
         setCurrentBottomSheet('');
         CrashReporter.logEvent('DeleteBudget Success');
       }
@@ -366,13 +366,13 @@ export const useBudgetController = () => {
     setfilterDates,
     deletableBudget,
     shouldShowAddBtn,
-    
+
     // Data
     budgetData,
     chartData,
     summaryTableDataFormatted,
     categories,
-    
+
     // Loading states
     getCategoriesLoading,
     getOrSaveBudgetLoading,
@@ -380,7 +380,7 @@ export const useBudgetController = () => {
     getChartDataLoading,
     getSummaryTableLoading,
     isDeletingInProgress,
-    
+
     // Handlers
     handleCloseAddEditBottomSheet,
     handleSaveBudget,
@@ -389,7 +389,7 @@ export const useBudgetController = () => {
     handleNext,
     handlePrevious,
     handleEdit,
-    
+
     // Functions
     getOrSaveBudget,
     getChartData,

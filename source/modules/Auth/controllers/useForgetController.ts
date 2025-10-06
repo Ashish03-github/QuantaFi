@@ -4,7 +4,7 @@ import { useChangeForgotPassword, useCheckEmail, useResendCode, useVerifyCode } 
 import { DrawerNavigation } from '../../../navigation';
 import { useNavigation } from '@react-navigation/native';
 import { IForgotPasswordState } from '../Index';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
 
 const crashlytics = getCrashlytics();

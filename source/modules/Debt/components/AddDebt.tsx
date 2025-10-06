@@ -25,7 +25,7 @@ import Material from '../../../../assets/icons/Material';
 import Payment from '../../../../assets/icons/Payment';
 import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
 
 type DebtFormState = {

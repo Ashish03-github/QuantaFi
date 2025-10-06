@@ -24,14 +24,6 @@ const DebtStatusSection: React.FC<IDebtStatusSection> = ({loading}) => {
     snowballInterest,
   } = useDebtStatusSectionController();
 
-  console.log(
-    'TOTAL_REMAINING =>',
-    totalRemainingDebt,
-    estimatedDebtFreeTime,
-    avalancheInterest,
-    snowballInterest,
-  );
-
   return (
     <>
       {hasDebtData ? (

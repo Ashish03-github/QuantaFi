@@ -42,14 +42,14 @@ import notifee, {
   AuthorizationStatus,
   Notification,
 } from '@notifee/react-native';
-import {registerFCMToken} from '../utils/FCMService/FCMToken';
+import {registerFCMToken} from '../utils/fcmService/FCMToken';
 import messaging from '@react-native-firebase/messaging';
 import {getUniqueId} from 'react-native-device-info';
 import {DeviceEventEmitter} from 'react-native';
 import {useUpdateDeviceToken} from '../hooks';
 import {useSnoozeReminder} from '../modules/Dashboard/hooks';
 import {ModalBottomSheet, NotificationSheet} from '../components/common';
-import {createNotificationChannel} from '../utils/FCMService/NotificationUtils';
+import {createNotificationChannel} from '../utils/fcmService/NotificationUtils';
 import {timeZone} from '../utils/datetime';
 import {useNotificationStore} from '../zustang/store/useNotificationStore';
 import {verticalScale} from '../theme/scale';

@@ -30,7 +30,7 @@ import {
 } from '@react-navigation/native';
 import {formatCurrency} from '../../../utils/formattedText';
 import {isPlatformIos} from '../../../utils/helper';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
 
 export type BillCategories = {label: string; value: string};

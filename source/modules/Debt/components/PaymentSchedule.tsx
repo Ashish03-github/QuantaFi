@@ -5,7 +5,7 @@ import {scale} from '../../../theme/scale';
 import {useGetActiveDebt, useGetPaymentSchedule} from '../hooks';
 import PaymentScheduleItem from './PaymentScheduleItem';
 import {CustomizableSkeleton} from '../../../components/common';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface IPaymentSchedule {
   loading: boolean;

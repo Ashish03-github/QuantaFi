@@ -10,7 +10,7 @@ import {BudgetChartSkeleton} from '../../Budget/components';
 import {scale} from '../../../theme/scale';
 import {Button} from '../../../components/common';
 import useReportingStyle from '../styles/useReportingStyle';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 const BudgetTrendChart: React.FC = () => {
   const [chartDatasets, setChartDatasets] = useState<LineDataset[]>([]);
@@ -48,7 +48,9 @@ const BudgetTrendChart: React.FC = () => {
 
   useEffect(() => {
     try {
-      if (!expenseChartData) {return;}
+      if (!expenseChartData) {
+        return;
+      }
 
       const datasets = expenseChartData.datasets.map(dataset => ({
         ...dataset,

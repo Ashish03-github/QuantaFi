@@ -22,7 +22,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../types';
 import {getMonthIndex, getMonthName} from '../../../utils/datetime';
 import {scale, verticalScale} from '../../../theme/scale';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
 import {useGetExpensesAgainstBudget} from '../../Expenses/hooks';
 

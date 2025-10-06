@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import axios from 'axios';
 import {
@@ -21,7 +21,7 @@ const utcTimeOffset = new Date().getTimezoneOffset();
 
 // Base API configuration
 const createApiConfig = (url: string, method: string = 'GET', data?: any, accessToken?: string) => ({
-  url: `http://159.65.37.101:5009/api${url}`,
+  url: `http://159.65.37.101:5012/api${url}`,
   method,
   data: data ? { formData: data } : undefined,
   headers: {
@@ -37,11 +37,12 @@ const createApiConfig = (url: string, method: string = 'GET', data?: any, access
 
 export const createLinkToken = async (accessToken: string): Promise<PlaidLinkTokenResponse> => {
   try {
-    const config = createApiConfig('/plaid/create-link-token', 'POST', {}, accessToken);
+    const config = createApiConfig('/plaid/link-token', 'POST', {}, accessToken);
     const response = await axios(config);
-
+    // console.log('Link Token Response:', response);
     if (response.data.success) {
-      return response.data.data;
+      // Alert.alert('Link Token Created', 'Successfully created link token.');
+      return response.data.link_token;
     }
     throw new Error(response.data.message || 'Failed to create link token');
   } catch (error: any) {
@@ -55,7 +56,7 @@ export const exchangePublicToken = async (
   accessToken: string
 ): Promise<PlaidExchangeTokenResponse> => {
   try {
-    const config = createApiConfig('/plaid/exchange-token', 'POST', exchangeData, accessToken);
+    const config = createApiConfig('/plaid/public-token', 'POST', exchangeData, accessToken);
     const response = await axios(config);
 
     if (response.data.success) {

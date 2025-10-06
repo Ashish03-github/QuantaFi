@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { validateEmail, validatePassword } from '../../../utils/validations';
 import { getFirstAndLastName, isPlatformIos } from '../../../utils/helper';
 import { registerFCMToken } from '../../../utils/FCMService/FCMToken';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
 import { AppleSignInResult, GoogleSignInResult, LoginState, LoginValidationResult } from '../types';
 export { isPlatformIos } from '../../../utils/helper';
@@ -143,8 +143,8 @@ export const handleAppleSignIn = async (): Promise<AppleSignInResult> => {
 
     if (fullName) {
       const { givenName, familyName } = fullName;
-      if (givenName) {firstName = givenName;}
-      if (familyName) {lastName = familyName;}
+      if (givenName) { firstName = givenName; }
+      if (familyName) { lastName = familyName; }
       await AsyncStorage.setItem('appleFirstName', firstName);
       await AsyncStorage.setItem('appleLastName', lastName);
     } else {

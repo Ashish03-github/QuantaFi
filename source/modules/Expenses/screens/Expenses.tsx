@@ -26,7 +26,7 @@ import {
 import {useTheme} from '../../../hooks';
 import {ISaveExpensesReq} from '../types';
 import {scale, verticalScale} from '../../../theme/scale';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface ICategory {
   label: string;

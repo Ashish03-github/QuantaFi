@@ -5,7 +5,7 @@ import { registerUser } from '../../../redux/reducers/login/index.action';
 import { useResendCode } from '../hooks';
 import { useRegisterAccount } from '../hooks';
 import { RootState } from '../../../redux/store';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 const useRegisterController = () => {
     const dispatch = useDispatch();

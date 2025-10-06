@@ -3,7 +3,7 @@ import React from 'react';
 import useDebtStyle from './useDebtStyle';
 import {PaymentSchedule} from '../types';
 import {formatCurrency} from '../../../utils/formattedText';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface IPaymentScheduleItem {
   item: PaymentSchedule;

@@ -9,7 +9,7 @@ import { BASE_URL } from '../theme/variables';
 import { logoutUser } from '../redux/reducers/login/index.action';
 import { signOut } from '../utils/helper';
 import useToast from './useToast';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../utils/crashlytics/CrashReporter';
 
 // Global flag to prevent multiple 401 toasts
 let isTokenExpired = false;
