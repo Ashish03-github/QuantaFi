@@ -6,3 +6,5 @@ export { default as useTotalBalance } from './useTotalBalance';
 export { default as useBankAccounts } from './useBankAccounts';
 export { default as usePlaidConnection } from './usePlaidConnection';
 export { default as useAccountBalances } from './useAccountBalances';
+export { default as useCreatePlaidLinkToken } from './useCreatePlaidLinkToken';
+export { default as useExchangePlaidLinkToken } from './useExchangePlaidLinkToken';

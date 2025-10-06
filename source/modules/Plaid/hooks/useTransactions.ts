@@ -1,64 +1,86 @@
 import { View, Text } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { PlaidError, Transaction } from '../types';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../redux/store';
-import PlaidService from '../services';
+import { PlaidError, Transaction, PlaidTransactionsResponse } from '../types';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
 
 const useTransactions = (accountId?: string) => {
     const [transactions, setTransactions] = useState<Transaction[]>([]);
-    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<PlaidError | null>(null);
     const [hasMore, setHasMore] = useState(false);
     const [page, setPage] = useState(1);
-    const { userDetails } = useSelector((state: RootState) => state.loginReducer);
+    
+    const { loading: isFetchingTransactions, makeApiCall } = useApi({
+        url: '/plaid/transactions',
+        method: 'GET',
+    });
+    const { showToast } = useToast();
 
     const fetchTransactions = useCallback(async (
         startDate?: string,
         endDate?: string,
         resetPage: boolean = false
     ) => {
-        if (!userDetails?.accessToken || !accountId) {return;}
+        if (!accountId) {return;}
 
         try {
-            setLoading(true);
             setError(null);
 
             const currentPage = resetPage ? 1 : page;
-            const response = await PlaidService.getTransactions(
+            const params = {
                 accountId,
-                userDetails.accessToken,
-                startDate,
-                endDate,
-                currentPage,
-                50
-            );
+                page: currentPage,
+                limit: 50,
+                ...(startDate && { startDate }),
+                ...(endDate && { endDate }),
+            };
 
-            if (resetPage) {
-                setTransactions(response.transactions);
-                setPage(2);
-            } else {
-                setTransactions(prev => [...prev, ...response.transactions]);
-                setPage(prev => prev + 1);
+            const { response, error } = await makeApiCall<typeof params, any>(params);
+
+            if (response?.success && response.transactions) {
+                if (resetPage) {
+                    setTransactions(response.transactions);
+                    setPage(2);
+                } else {
+                    setTransactions(prev => [...prev, ...response.transactions]);
+                    setPage(prev => prev + 1);
+                }
+                setHasMore(response.hasMore || false);
+            } else if (response?.message) {
+                setError({
+                    errorType: 'API_ERROR',
+                    errorCode: 'FETCH_TRANSACTIONS_ERROR',
+                    errorMessage: response.message,
+                });
+                showToast('error', response.message);
+                setTransactions([]);
             }
-
-            setHasMore(response.hasMore);
+            
+            if (error) {
+                setError({
+                    errorType: 'API_ERROR',
+                    errorCode: 'FETCH_TRANSACTIONS_ERROR',
+                    errorMessage: error.message,
+                });
+                showToast('error', error.message);
+                setTransactions([]);
+            }
         } catch (err: any) {
             setError({
                 errorType: 'API_ERROR',
                 errorCode: 'FETCH_TRANSACTIONS_ERROR',
                 errorMessage: err.message,
             });
-        } finally {
-            setLoading(false);
+            showToast('error', err.message);
+            setTransactions([]);
         }
-    }, [userDetails?.accessToken, accountId, page]);
+    }, [accountId, page, makeApiCall, showToast]);
 
     const loadMoreTransactions = useCallback(() => {
-        if (hasMore && !loading) {
+        if (hasMore && !isFetchingTransactions) {
             fetchTransactions();
         }
-    }, [hasMore, loading, fetchTransactions]);
+    }, [hasMore, isFetchingTransactions, fetchTransactions]);
 
     const refreshTransactions = useCallback(() => {
         fetchTransactions(undefined, undefined, true);
@@ -72,7 +94,7 @@ const useTransactions = (accountId?: string) => {
 
     return {
         transactions,
-        loading,
+        loading: isFetchingTransactions,
         error,
         hasMore,
         fetchTransactions,

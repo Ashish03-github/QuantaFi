@@ -1,34 +1,56 @@
 import { View, Text } from 'react-native';
 import React, { useCallback, useState } from 'react';
-import { PlaidError, PlaidExchangeTokenRequest } from '../types';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../redux/store';
-import PlaidService from '../services';
+import { PlaidError, PlaidExchangeTokenRequest, PlaidExchangeTokenResponse } from '../types';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
 
 const usePlaidConnection = () => {
-    const [isConnecting, setIsConnecting] = useState(false);
     const [connectionError, setConnectionError] = useState<PlaidError | null>(null);
-    const { userDetails } = useSelector((state: RootState) => state.loginReducer);
+    
+    const { loading: isConnecting, makeApiCall } = useApi({
+        url: '/plaid/exchange-token',
+        method: 'POST',
+    });
+    const { showToast } = useToast();
 
     const connectBankAccount = useCallback(async (exchangeData: PlaidExchangeTokenRequest) => {
-        if (!userDetails?.accessToken) {return;}
-
         try {
-            setIsConnecting(true);
             setConnectionError(null);
-            const response = await PlaidService.exchangePublicToken(exchangeData, userDetails.accessToken);
-            return response;
+            const { response, error } = await makeApiCall<{ publicToken: string }, PlaidExchangeTokenResponse>({ publicToken: exchangeData.public_token });
+            
+            if (response?.success) {
+                showToast('success', response.message || 'Bank account connected successfully!');
+                return response;
+            } else if (response?.message) {
+                setConnectionError({
+                    errorType: 'API_ERROR',
+                    errorCode: 'CONNECT_ACCOUNT_ERROR',
+                    errorMessage: response.message,
+                });
+                showToast('error', response.message);
+                throw new Error(response.message);
+            }
+            
+            if (error) {
+                setConnectionError({
+                    errorType: 'API_ERROR',
+                    errorCode: 'CONNECT_ACCOUNT_ERROR',
+                    errorMessage: error.message,
+                });
+                showToast('error', error.message);
+                throw new Error(error.message);
+            }
         } catch (err: any) {
+            const errorMessage = err.message || 'Failed to connect bank account';
             setConnectionError({
                 errorType: 'API_ERROR',
                 errorCode: 'CONNECT_ACCOUNT_ERROR',
-                errorMessage: err.message,
+                errorMessage,
             });
+            showToast('error', errorMessage);
             throw err;
-        } finally {
-            setIsConnecting(false);
         }
-    }, [userDetails?.accessToken]);
+    }, [makeApiCall, showToast]);
 
     return {
         isConnecting,

@@ -1,35 +1,58 @@
 import { View, Text } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { PlaidError, UsePlaidLinkOptions, UsePlaidLinkReturn } from '../types';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../redux/store';
-import PlaidService from '../services';
+import { PlaidError, UsePlaidLinkOptions, UsePlaidLinkReturn, PlaidLinkTokenResponse } from '../types';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
 
 const usePlaidLink = (options: UsePlaidLinkOptions = {}): UsePlaidLinkReturn => {
     const [ready, setReady] = useState(false);
     const [error, setError] = useState<PlaidError | null>(null);
     const [linkToken, setLinkToken] = useState<string | null>(null);
-    const { userDetails } = useSelector((state: RootState) => state.loginReducer);
+    
+    const { loading: isCreatingLinkToken, makeApiCall } = useApi({
+        url: '/plaid/link-token',
+        method: 'POST',
+    });
+    const { showToast } = useToast();
 
     const initializeLinkToken = useCallback(async () => {
         try {
             setError(null);
-            if (!userDetails?.accessToken) {
-                throw new Error('User not authenticated');
+            
+            const { response, error } = await makeApiCall<undefined, any>();
+            
+            if (response?.success && response.link_token) {
+                setLinkToken(response.link_token);
+                setReady(true);
+            } else if (response?.message) {
+                const plaidError: PlaidError = {
+                    errorType: 'LINK_ERROR',
+                    errorCode: 'LINK_TOKEN_ERROR',
+                    errorMessage: response.message,
+                };
+                setError(plaidError);
+                showToast('error', response.message);
             }
-
-            // Create link token
-            const linkTokenResponse = await PlaidService.createLinkToken(userDetails.accessToken);
-            setLinkToken(linkTokenResponse.link_token);
-            setReady(true);
+            
+            if (error) {
+                const plaidError: PlaidError = {
+                    errorType: 'LINK_ERROR',
+                    errorCode: 'LINK_TOKEN_ERROR',
+                    errorMessage: error.message,
+                };
+                setError(plaidError);
+                showToast('error', error.message);
+            }
         } catch (err: any) {
-            setError({
+            const plaidError: PlaidError = {
                 errorType: 'LINK_ERROR',
                 errorCode: 'LINK_TOKEN_ERROR',
                 errorMessage: err.message,
-            });
+            };
+            setError(plaidError);
+            showToast('error', err.message);
         }
-    }, [userDetails?.accessToken]);
+    }, [makeApiCall, showToast]);
 
     const handleSuccess = useCallback((success: any) => {
         console.log('Plaid Link Success:', success);

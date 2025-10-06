@@ -4,9 +4,6 @@
 // Export all types
 export * from './types';
 
-// Export all services
-export * from './services';
-export { default as PlaidService } from './services';
 
 // Export all hooks
 export * from './hooks';
@@ -24,38 +21,3 @@ export * from './screens/index';
 // Main Plaid integration hook
 export { usePlaidController as usePlaid } from './controllers';
 
-// Default export for easy importing
-// export default {
-//   // Services
-//   PlaidService,
-
-//   // Hooks
-//   usePlaidLink,
-//   useBankAccounts,
-//   useTransactions,
-//   useAccountBalances,
-//   usePlaidConnection,
-//   useTotalBalance,
-//   useAccountById,
-
-//   // Components
-//   PlaidLinkButton,
-//   BankAccountCard,
-//   BankAccountList,
-//   ConnectionStatus,
-
-//   // Controllers
-//   usePlaidLinkController,
-//   useBankAccountController,
-//   useTransactionController,
-//   useBalanceController,
-//   usePlaidController,
-
-//   // Screens
-//   BankAccountsScreen,
-//   PlaidLinkScreen,
-//   AccountDetailsScreen,
-
-//   // Main hook
-//   usePlaid,
-// };

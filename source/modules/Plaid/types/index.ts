@@ -69,6 +69,8 @@ export interface Institution {
 }
 
 export interface PlaidLinkTokenResponse {
+  success: boolean;
+  message?: string;
   link_token: string;
   expiration: string;
   request_id: string;
