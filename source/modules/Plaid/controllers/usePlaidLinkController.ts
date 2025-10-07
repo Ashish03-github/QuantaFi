@@ -17,7 +17,7 @@ const usePlaidLinkController = () => {
             destroy()
             // Create link token
             const linkTokenResponse = await createLinkToken();
-            console.log('Link Token Response:', linkTokenResponse);
+            //console.log('Link Token Response:', linkTokenResponse);
             // Create Plaid Link configuration
             const tokenConfiguration = {
                 token: linkTokenResponse?.link_token || '',
@@ -42,7 +42,7 @@ const usePlaidLinkController = () => {
                 iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
                 logLevel: LinkLogLevel.ERROR,
             };
-
+            console.log("Plaid link open =>",openProps)
             create(tokenConfiguration);
             open(openProps);
 

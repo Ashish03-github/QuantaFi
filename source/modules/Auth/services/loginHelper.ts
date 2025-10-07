@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { validateEmail, validatePassword } from '../../../utils/validations';
 import { getFirstAndLastName, isPlatformIos } from '../../../utils/helper';
-import { registerFCMToken } from '../../../utils/FCMService/FCMToken';
+import { registerFCMToken } from '../../../utils/fcmService/FCMToken';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
 import { AppleSignInResult, GoogleSignInResult, LoginState, LoginValidationResult } from '../types';
