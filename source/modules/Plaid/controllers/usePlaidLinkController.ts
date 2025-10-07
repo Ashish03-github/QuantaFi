@@ -4,21 +4,41 @@ import { create, LinkIOSPresentationStyle, LinkLogLevel, open, destroy } from "r
 import { useToast } from "../../../hooks";
 import useCreatePlaidLinkToken from "../hooks/useCreatePlaidLinkToken";
 import useExchangePlaidLinkToken from "../hooks/useExchangePlaidLinkToken";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 const usePlaidLinkController = () => {
     const [error, setError] = useState<PlaidError | null>(null);
     const { createLinkToken, isLoading } = useCreatePlaidLinkToken()
     const { exchangePublicToken, isExchangingToken } = useExchangePlaidLinkToken()
     const { showToast } = useToast();
+    const [isPlaidLoading, setIsPlaidLoading] = useState(false);
+    const { userDetails } = useSelector((state: RootState) => state.loginReducer);
+
+
+    const linkBankAccount = async () => {
+        if (!userDetails?.accessToken) {
+            showToast('error', 'Please log in to connect your bank account.');
+            return;
+        }
+
+        try {
+            setIsPlaidLoading(true);
+            await openPlaidLink();
+        } catch (error) {
+            console.error('Error opening Plaid Link:', error);
+        } finally {
+            setIsPlaidLoading(false);
+        }
+    };
 
     const openPlaidLink = async () => {
         try {
             setError(null);
             destroy()
-            // Create link token
+
             const linkTokenResponse = await createLinkToken();
-            console.log('Link Token Response:', linkTokenResponse);
-            // Create Plaid Link configuration
+
             const tokenConfiguration = {
                 token: linkTokenResponse?.link_token || '',
                 logLevel: LinkLogLevel.ERROR,
@@ -59,9 +79,8 @@ const usePlaidLinkController = () => {
 
     return {
         error,
-        openPlaidLink,
-        createLinkToken,
-        isLoading: isLoading,
+        linkBankAccount,
+        isLoading: isLoading || isPlaidLoading,
     };
 };
 
