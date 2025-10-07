@@ -38,7 +38,6 @@ const usePlaidLinkController = () => {
             destroy()
 
             const linkTokenResponse = await createLinkToken();
-
             const tokenConfiguration = {
                 token: linkTokenResponse?.link_token || '',
                 logLevel: LinkLogLevel.ERROR,
@@ -62,7 +61,7 @@ const usePlaidLinkController = () => {
                 iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
                 logLevel: LinkLogLevel.ERROR,
             };
-
+            console.log("Plaid link open =>", openProps)
             create(tokenConfiguration);
             open(openProps);
 

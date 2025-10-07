@@ -19,7 +19,7 @@ const useCreatePlaidLinkToken = () => {
         try {
             setError(null);
             const { response, error } = await makeApiCall<undefined, PlaidLinkTokenResponse>();
-            console.log('Create Link Token Response:', response, error);
+            //console.log('Create Link Token Response:', response, error);
             if (response?.success && response.link_token) {
                 return response;
             }
