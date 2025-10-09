@@ -40,12 +40,6 @@ const useSyncTransactions = () => {
 
     }
 
-    // useFocusEffect(
-    //     useCallback(() => {
-    //         syncTransactions()
-    //     }, [])
-    // )
-
     return {
         syncTransactions,
         isTransactionSyncIsLoading,
