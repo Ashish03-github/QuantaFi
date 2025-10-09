@@ -212,3 +212,41 @@ export interface PaginatedResponse<T> {
   page: number;
   limit: number;
 }
+
+// Get Accounts API Response
+export interface PlaidLinkedAccountsResponse {
+  success: boolean;
+  accounts: InstitutionAccount[];
+}
+
+export interface InstitutionAccount {
+  itemId: string;
+  institutionName: string;
+  institutionId: string;
+  accounts: PlaidAccount[];
+  status: 'active' | 'disconnected' | string;
+  lastSyncAt: string;
+}
+
+export interface PlaidAccount {
+  accountId: string;
+  name: string;
+  type: string;
+  subtype: string;
+  mask: string;
+  isActive: boolean;
+  _id: string;
+}
+
+
+// Sync Transactions API
+export interface SyncTransactionsPayload {
+  itemId: string;
+  startDate: string; // ISO format date string (e.g. "2020-01-01")
+  endDate: string;   // ISO format date string (e.g. "2025-12-31")
+}
+export interface SyncTransactionsResponse {
+  success: boolean;
+  message: string;
+  count: number;
+}

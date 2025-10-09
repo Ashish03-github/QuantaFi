@@ -1,4 +1,4 @@
-import useBankAccounts from './useBankAccounts';
+import useBankAccounts from './useGetBankAccounts';
 
 const useAccountById = (accountId: string) => {
     const { accounts, loading } = useBankAccounts();

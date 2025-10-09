@@ -1,21 +1,28 @@
 import { PlaidError, PlaidExchangeTokenRequest } from "../types";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { create, LinkIOSPresentationStyle, LinkLogLevel, open, destroy } from "react-native-plaid-link-sdk";
 import { useToast } from "../../../hooks";
 import useCreatePlaidLinkToken from "../hooks/useCreatePlaidLinkToken";
 import useExchangePlaidLinkToken from "../hooks/useExchangePlaidLinkToken";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
+import { useGetBankAccounts, useSyncTransactions } from "../hooks";
 
 const usePlaidLinkController = () => {
     const [error, setError] = useState<PlaidError | null>(null);
-    const { createLinkToken, isLoading } = useCreatePlaidLinkToken()
-    const { exchangePublicToken, isExchangingToken } = useExchangePlaidLinkToken()
     const { showToast } = useToast();
     const [isPlaidLoading, setIsPlaidLoading] = useState(false);
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
+    const { createLinkToken, isLoading } = useCreatePlaidLinkToken()
+    const { exchangePublicToken, isExchangingToken } = useExchangePlaidLinkToken()
+    const { isFetchingAccounts, fetchAccounts } = useGetBankAccounts()
+    const { isTransactionSyncIsLoading, syncTransactions } = useSyncTransactions()
 
+    // useEffect(() => {
+    //     syncTransactions()
+    // }, [])
 
+    // initialize plaid link
     const linkBankAccount = async () => {
         if (!userDetails?.accessToken) {
             showToast('error', 'Please log in to connect your bank account.');
@@ -32,6 +39,7 @@ const usePlaidLinkController = () => {
         }
     };
 
+    // plaid bank linking
     const openPlaidLink = async () => {
         try {
             setError(null);
@@ -61,7 +69,7 @@ const usePlaidLinkController = () => {
                 iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
                 logLevel: LinkLogLevel.ERROR,
             };
-            console.log("Plaid link open =>", openProps)
+
             create(tokenConfiguration);
             open(openProps);
 
