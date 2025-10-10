@@ -1,12 +1,14 @@
-import { PlaidError, PlaidExchangeTokenRequest } from "../types";
-import { useCallback, useEffect, useState } from "react";
+import React from "react";
+import { PlaidError } from "../types";
+import { useState } from "react";
 import { create, LinkIOSPresentationStyle, LinkLogLevel, open, destroy } from "react-native-plaid-link-sdk";
 import { useToast } from "../../../hooks";
 import useCreatePlaidLinkToken from "../hooks/useCreatePlaidLinkToken";
 import useExchangePlaidLinkToken from "../hooks/useExchangePlaidLinkToken";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
-import { useGetBankAccounts, useSyncTransactions } from "../hooks";
+import { useGetBankAccounts, useGetBankTransactions, useSyncTransactions } from "../hooks";
+import useDisconnectBankAccount from "../hooks/useDisconnectBankAccount";
 
 const usePlaidLinkController = () => {
     const [error, setError] = useState<PlaidError | null>(null);
@@ -14,12 +16,14 @@ const usePlaidLinkController = () => {
     const [isPlaidLoading, setIsPlaidLoading] = useState(false);
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
     const { createLinkToken, isLoading } = useCreatePlaidLinkToken()
-    const { exchangePublicToken, isExchangingToken } = useExchangePlaidLinkToken()
     const { isFetchingAccounts, fetchAccounts } = useGetBankAccounts()
+    const { isExchangingToken, exchangePublicToken } = useExchangePlaidLinkToken()
     const { isTransactionSyncIsLoading, syncTransactions } = useSyncTransactions()
+    const { isFetchingTransactions, fetchTransactions } = useGetBankTransactions()
+    // const { isDisconnectionInProgress, disconnectBankAccount } = useDisconnectBankAccount()
 
-    // useEffect(() => {
-    //     syncTransactions()
+    // React.useEffect(() => {
+    //     disconnectBankAccount()
     // }, [])
 
     // initialize plaid link

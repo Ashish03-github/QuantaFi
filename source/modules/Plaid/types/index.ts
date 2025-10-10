@@ -108,20 +108,20 @@ export interface PlaidTransactionsResponse {
   hasMore: boolean;
 }
 
-export interface Transaction {
-  id: string;
-  accountId: string;
-  amount: number;
-  date: string;
-  name: string;
-  merchantName?: string;
-  category?: string[];
-  subcategory?: string[];
-  pending: boolean;
-  transactionType: 'debit' | 'credit';
-  isoCurrencyCode?: string;
-  unofficialCurrencyCode?: string;
-}
+// export interface Transaction {
+//   id: string;
+//   accountId: string;
+//   amount: number;
+//   date: string;
+//   name: string;
+//   merchantName?: string;
+//   category?: string[];
+//   subcategory?: string[];
+//   pending: boolean;
+//   transactionType: 'debit' | 'credit';
+//   isoCurrencyCode?: string;
+//   unofficialCurrencyCode?: string;
+// }
 
 export interface PlaidBalanceResponse {
   success: boolean;
@@ -249,4 +249,45 @@ export interface SyncTransactionsResponse {
   success: boolean;
   message: string;
   count: number;
+}
+
+// Get Transactions
+export interface TransactionsResponse {
+  count: number;
+  success: boolean;
+  transactions: Transaction[];
+}
+
+export interface Transaction {
+  transactionId: string;
+  accountId: string;
+  amount: number;
+  date: string; // ISO date string
+  name: string;
+  merchantName: string | null;
+  category: string | null;
+  subcategory: string[];
+  pending: boolean;
+  paymentChannel: "online" | "in store" | "other" | string;
+  location: TransactionLocation;
+  personalFinanceCategory: PersonalFinanceCategory;
+  isExpense: boolean;
+  isIncome: boolean;
+  formattedAmount: string;
+  categoryString: string;
+}
+
+export interface TransactionLocation {
+  address: string | null;
+  city: string | null;
+  region: string | null;
+  postalCode: string | null;
+  country: string | null;
+  lat: number | null;
+  lon: number | null;
+}
+
+export interface PersonalFinanceCategory {
+  primary: string;
+  detailed: string;
 }
