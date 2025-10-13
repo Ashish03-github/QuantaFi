@@ -74,6 +74,7 @@ import {
   LoginScreen,
   RegisterScreen,
 } from '../modules/Auth/Index';
+import {BankAccountsScreen} from '../modules/Plaid/screens';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -98,6 +99,9 @@ export type RootDrawerParamList = {
   GoalDetails: {id?: string};
   Reporting: undefined;
   Notification: undefined;
+
+  // Banking
+  BankAccounts: undefined;
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -139,6 +143,9 @@ function Root() {
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
       <Drawer.Screen name="Notifications" component={NotificationScreen} />
+
+      {/* Banking Screen */}
+      <Drawer.Screen name="BankAccounts" component={BankAccountsScreen} />
     </Drawer.Navigator>
   );
 }

@@ -135,12 +135,13 @@ const Content: FC<ContentProps> = props => {
       />
       <LinearGradient
         colors={Colors.contentGradient}
-        style={[styles.image, StyleSheet.absoluteFill]} />
+        style={[styles.image, StyleSheet.absoluteFill]}
+      />
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <KeyboardAwareScrollView
         testID="render-content"
-        contentContainerStyle={{flexGrow: 1, paddingBottom: verticalScale(30)}}
+        contentContainerStyle={{flexGrow: 1}}
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"

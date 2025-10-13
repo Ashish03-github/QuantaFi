@@ -356,16 +356,15 @@ const AddDebt = () => {
           DaysBeforeDueDate={DaysBeforeDueDate}
           generateTimeSlots={generateTimeSlots}
         />
-
-        <Button
-          testID="submit-debt-button"
-          label="Save"
-          withGradient={false}
-          onPress={submitDebtForm}
-          style={styles.saveButtonStyle}
-          textStyle={styles.saveButtonTextStyle}
-        />
       </View>
+      <Button
+        testID="submit-debt-button"
+        label="Save"
+        withGradient={false}
+        onPress={submitDebtForm}
+        style={styles.saveButtonStyle}
+        textStyle={styles.saveButtonTextStyle}
+      />
     </Content>
   );
 };

@@ -277,7 +277,7 @@ const AddBills = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{flexGrow: 1}}>
+      <View style={{flex: 1, paddingBottom: scale(20)}}>
         <InputBox
           label="Bill name"
           value={state.name.value}

@@ -34,12 +34,12 @@ const HomeScreen = () => {
 
         <RecentExpensesSection loading={isLoading} />
 
-        <PlaidLinkButton
+        {/* <PlaidLinkButton
           title="Connect Bank Account"
           onPress={linkBankAccount}
           loading={isPlaidControllerLoading}
           disabled={isPlaidControllerLoading}
-        />
+        /> */}
       </View>
     </Content>
   );

@@ -1,3 +1,10 @@
+export interface IconProps {
+  testID?: string;
+  color?: string;
+  size?: number,
+  iconName?: string;
+}
+
 // Plaid Link SDK Types
 
 export interface PlaidLinkComponentProps {
@@ -56,6 +63,26 @@ export interface BankAccount {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface InstitutionAccount {
+  accountId: string;
+  name: string;
+  type: string;
+  subtype: string;
+  mask: string;
+  isActive: boolean;
+  _id: string;
+}
+
+export interface InstitutionConnection {
+  itemId: string;
+  institutionName: string;
+  institutionId: string;
+  accounts: InstitutionAccount[];
+  status: "connected" | "disconnected" | "error" | string;
+  lastSyncAt: string;
+}
+
 
 export interface Institution {
   id: string;
@@ -219,14 +246,14 @@ export interface PlaidLinkedAccountsResponse {
   accounts: InstitutionAccount[];
 }
 
-export interface InstitutionAccount {
-  itemId: string;
-  institutionName: string;
-  institutionId: string;
-  accounts: PlaidAccount[];
-  status: 'active' | 'disconnected' | string;
-  lastSyncAt: string;
-}
+// export interface InstitutionAccount {
+//   itemId: string;
+//   institutionName: string;
+//   institutionId: string;
+//   accounts: PlaidAccount[];
+//   status: 'active' | 'disconnected' | string;
+//   lastSyncAt: string;
+// }
 
 export interface PlaidAccount {
   accountId: string;
