@@ -74,7 +74,13 @@ import {
   LoginScreen,
   RegisterScreen,
 } from '../modules/Auth/Index';
-import {BankAccountsScreen} from '../modules/Plaid/screens';
+import {
+  AccountDetailsScreen,
+  BankAccountsScreen,
+  PlaidSuccessScreen,
+  PlaidErrorScreen,
+} from '../modules/Plaid/screens';
+import {InstitutionConnection} from '../modules/Plaid/types';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -102,6 +108,33 @@ export type RootDrawerParamList = {
 
   // Banking
   BankAccounts: undefined;
+  AccountDetails: {data: InstitutionConnection};
+  PlaidSuccess: {
+    institutionName?: string;
+    accountsCount?: number;
+    accounts?: any[];
+    recentTransactions?: any[];
+    totalBalance?: number;
+    connectionDate?: string;
+  };
+  PlaidError: {
+    errorType?:
+      | 'connection'
+      | 'authentication'
+      | 'server'
+      | 'timeout'
+      | 'item_login_required'
+      | 'invalid_credentials'
+      | 'institution_down'
+      | 'mfa_required'
+      | 'general';
+    errorMessage?: string;
+    errorCode?: string;
+    institutionName?: string;
+    timestamp?: string;
+    onRetry?: () => void;
+    technicalDetails?: string;
+  };
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -146,6 +179,9 @@ function Root() {
 
       {/* Banking Screen */}
       <Drawer.Screen name="BankAccounts" component={BankAccountsScreen} />
+      <Drawer.Screen name="AccountDetails" component={AccountDetailsScreen} />
+      {/* <Drawer.Screen name="PlaidSuccess" component={PlaidSuccessScreen} />
+      <Drawer.Screen name="PlaidError" component={PlaidErrorScreen} /> */}
     </Drawer.Navigator>
   );
 }

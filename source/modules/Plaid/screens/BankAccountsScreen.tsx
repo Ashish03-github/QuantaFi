@@ -9,7 +9,7 @@ import ConnectBank from '../components/ConnectBank';
 import MyBanksAccount from '../components/MyBankAccounts';
 
 const BankAccountsScreen = () => {
-  const [isBankLinked, setIsBankLinked] = useState(false);
+  const [isBankLinked, setIsBankLinked] = useState(true);
   const {styles} = useBankAccountsStyles();
 
   return (

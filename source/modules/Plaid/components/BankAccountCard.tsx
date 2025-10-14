@@ -12,6 +12,8 @@ import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import {Button} from '../../../components/common';
 import Bank from '../assets/Bank';
 import {formatDate} from '../../Bills/components';
+import {useNavigation} from '@react-navigation/native';
+import {DrawerNavigation} from '../../../navigation';
 
 const BankAccountCard: React.FC<InstitutionConnection> = ({
   itemId,
@@ -21,10 +23,18 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   lastSyncAt,
   status,
 }) => {
-  const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
-
+  const {styles} = useBankAccountsStyles();
+  const navigation = useNavigation<DrawerNavigation>();
   const isActive = status === 'active' ? true : false;
+  const data = {
+    itemId,
+    institutionId,
+    institutionName,
+    accounts,
+    lastSyncAt,
+    status,
+  };
 
   // const handleDelete = () => {
   //   Alert.alert(
@@ -38,7 +48,9 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   // };
 
   return (
-    <TouchableOpacity onPress={() => {}} activeOpacity={0.7}>
+    <TouchableOpacity
+      onPress={() => navigation.navigate('AccountDetails', {data})}
+      activeOpacity={0.7}>
       <View style={styles.bankContainer}>
         <View style={styles.bankIconContainer}>
           <View style={styles.bankIcon}>

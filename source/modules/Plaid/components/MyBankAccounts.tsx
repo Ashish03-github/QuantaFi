@@ -242,12 +242,12 @@ const BankAccountsList = () => {
       {uniqueAccount.map(account => {
         return (
           <BankAccountCard
+            status={account.status}
             itemId={account.itemId}
-            institutionId={account.institutionId}
-            institutionName={account.institutionName}
             accounts={account.accounts}
             lastSyncAt={account.lastSyncAt}
-            status={account.status}
+            institutionId={account.institutionId}
+            institutionName={account.institutionName}
           />
         );
       })}
@@ -260,9 +260,6 @@ const AddBankButton = () => {
   return (
     <View
       style={{
-        flex: 0,
-        // backgroundColor: 'red',
-        // justifyContent: 'flex-start',
         paddingBottom: scale(15),
       }}>
       <Button
