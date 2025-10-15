@@ -1,9 +1,19 @@
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet, ActivityIndicator} from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 
 interface PlaidAccountsHeaderProps {
   headerText: string;
@@ -29,28 +39,34 @@ const PlaidAccountsHeader: React.FC<PlaidAccountsHeaderProps> = ({
   return (
     <View style={styles.headerContainer}>
       <View style={styles.headerLeft}>
-        <Text style={styles.headingText}>{headerText}</Text>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <Text style={styles.headingText}>My Banks</Text>
+          <TouchableOpacity
+            style={styles.addBankButton}
+            onPress={onAddBank}
+            disabled={isLinking}
+            activeOpacity={0.7}>
+            {isLinking ? (
+              <ActivityIndicator size="small" color={Colors.primaryColor} />
+            ) : (
+              <>
+                <Icon
+                  name="plus-circle"
+                  size={24}
+                  color={Colors.primaryColor}
+                />
+                <Text style={styles.addBankButtonText}>Add Bank</Text>
+              </>
+            )}
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.subTextStyles}>
+          Manage and sync your bank account securely.
+        </Text>
         <Text style={styles.subTextStyles}>
           {accountCount} {accountCount === 1 ? 'bank' : 'banks'} connected
         </Text>
       </View>
-
-      {!compact && (
-        <TouchableOpacity
-          style={styles.addBankButton}
-          onPress={onAddBank}
-          disabled={isLinking}
-          activeOpacity={0.7}>
-          {isLinking ? (
-            <ActivityIndicator size="small" color={Colors.primaryColor} />
-          ) : (
-            <>
-              <Icon name="plus-circle" size={24} color={Colors.primaryColor} />
-              <Text style={styles.addBankButtonText}>Add Bank</Text>
-            </>
-          )}
-        </TouchableOpacity>
-      )}
     </View>
   );
 };
@@ -83,12 +99,15 @@ const stylesFn = (
     addBankButton: {
       ...Layout.row,
       ...Layout.alignItemsCenter,
-      backgroundColor: 'rgba(136, 225, 250, 0.15)',
-      paddingHorizontal: scale(16),
-      paddingVertical: verticalScale(10),
-      borderRadius: scale(12),
+      backgroundColor: Colors.backgroundColor2,
+      // paddingHorizontal: scale(16),
+      // paddingVertical: verticalScale(10),
+      width: scale(120),
+      height: scale(34),
+      borderRadius: scale(30),
+      ...Layout.justifyContentCenter,
       gap: scale(8),
-      borderWidth: scale(1.5),
+      borderWidth: scale(1),
       borderColor: Colors.primaryColor,
     },
     addBankButtonText: {
@@ -99,4 +118,3 @@ const stylesFn = (
   });
 
 export default PlaidAccountsHeader;
-

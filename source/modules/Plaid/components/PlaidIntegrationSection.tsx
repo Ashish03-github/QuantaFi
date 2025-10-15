@@ -53,8 +53,17 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   const navigation = useNavigation<DrawerNavigation>();
 
   // Hooks
-  const {linkBankAccount, isLoading: isLinking, error: linkError} = usePlaidLinkController();
-  const {accounts, isFetchingAccounts, error: fetchError, fetchAccounts} = useGetBankAccounts();
+  const {
+    linkBankAccount,
+    isLoading: isLinking,
+    error: linkError,
+  } = usePlaidLinkController();
+  const {
+    accounts,
+    isFetchingAccounts,
+    error: fetchError,
+    fetchAccounts,
+  } = useGetBankAccounts();
 
   // Local state
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
@@ -110,7 +119,9 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   // Success message (after adding account)
   if (showSuccessMessage) {
     return (
-      <PlaidSuccessMessage onViewAccounts={() => setShowSuccessMessage(false)} />
+      <PlaidSuccessMessage
+        onViewAccounts={() => setShowSuccessMessage(false)}
+      />
     );
   }
 
@@ -122,15 +133,13 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   // Has accounts state - Show account list
   return (
     <View style={styles.accountsContainer}>
-      {showHeader && (
-        <PlaidAccountsHeader
-          headerText={headerText}
-          accountCount={accounts.length}
-          compact={compact}
-          isLinking={isLinking}
-          onAddBank={handleLinkAccount}
-        />
-      )}
+      <PlaidAccountsHeader
+        headerText={headerText}
+        accountCount={accounts.length}
+        compact={compact}
+        isLinking={isLinking}
+        onAddBank={handleLinkAccount}
+      />
 
       <View style={styles.accountListContainer}>
         {displayAccounts.map((account, index) => (
@@ -165,7 +174,7 @@ const stylesFn = (Colors: ThemeColors) =>
       flex: 1,
     },
     accountListContainer: {
-      gap: scale(12),
+      // gap: scale(12),
     },
   });
 
