@@ -1,4 +1,10 @@
-import {View, Text, TouchableOpacity, ScrollView, Animated} from 'react-native';
+/**
+ * AccountDetailsScreen (Refactored)
+ * Displays detailed information about a connected bank institution
+ * Includes accounts list, transactions, sync status, and import functionality
+ */
+
+import {View, ScrollView, Animated} from 'react-native';
 import React, {useState, useRef, useEffect} from 'react';
 import {Content} from '../../../components/common';
 import {InstitutionConnection, HistoricalImportRequest} from '../types';
@@ -6,10 +12,7 @@ import {RouteProp, useRoute} from '@react-navigation/native';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import {
   InstitutionHeader,
-  AccountsList,
   TransactionsList,
-  ReconnectBanner,
-  SyncStatusIndicator,
   ImportProgressBottomSheet,
   AllTransactionsContent,
 } from '../components';
@@ -19,11 +22,15 @@ import {
   useHistoricalImport,
   useAccountBalances,
 } from '../hooks';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
+import {
+  ReconnectionBanner,
+  AccountsList,
+  MonthSelectionSheet,
+} from './AccountDetailsComponents';
 
 const AccountDetailsScreen: React.FC = () => {
   const route: RouteProp<{params: {data?: InstitutionConnection}}, 'params'> =
@@ -43,34 +50,10 @@ const AccountDetailsScreen: React.FC = () => {
   const slideAnim = useRef(new Animated.Value(50)).current;
 
   // Hooks
-  const {
-    syncAccount,
-    isSyncing,
-    syncStatus,
-    error: syncError,
-    lastSyncTime,
-    syncDuration,
-  } = useManualSync();
-
-  const {
-    initiateReconnection,
-    isReconnecting,
-    error: reconnectError,
-  } = useReconnectBank();
-
-  const {
-    startImport,
-    cancelImport,
-    progress: importProgress,
-    isImporting,
-    error: importError,
-  } = useHistoricalImport();
-
-  const {
-    balances,
-    getBalanceForAccount,
-    loading: balancesLoading,
-  } = useAccountBalances();
+  const {syncAccount, isSyncing} = useManualSync();
+  const {initiateReconnection} = useReconnectBank();
+  const {startImport, cancelImport, progress: importProgress} = useHistoricalImport();
+  const {getBalanceForAccount, loading: balancesLoading} = useAccountBalances();
 
   // Determine if reconnection is needed
   const requiresReconnection =
@@ -108,24 +91,7 @@ const AccountDetailsScreen: React.FC = () => {
     }
   }, [isSyncing, fadeAnim]);
 
-  const handleAccountPress = (account: any) => {
-    // Handle account press - navigate to account details or show more info
-    console.log('Account pressed:', account);
-  };
-
-  const handleViewAllTransactions = () => {
-    setShowAllTransactions(true);
-  };
-
-  const handleCloseAllTransactionsSheet = () => {
-    setShowAllTransactions(false);
-  };
-
-  const handleManualSync = async () => {
-    if (!data?.itemId) return;
-    await syncAccount(data.itemId);
-  };
-
+  // Event Handlers
   const handleReconnect = async () => {
     if (!data?.itemId || !data?.institutionId) return;
     await initiateReconnection(data.itemId, data.institutionId);
@@ -135,14 +101,9 @@ const AccountDetailsScreen: React.FC = () => {
     setReconnectDismissed(true);
   };
 
-  const handleShowMonthSelection = () => {
-    setShowMonthSelection(true);
-  };
-
   const handleStartImport = async (months: number) => {
     if (!data?.itemId) return;
 
-    // Calculate date range based on selected months
     const endDate = new Date();
     const startDate = new Date();
     startDate.setMonth(startDate.getMonth() - months);
@@ -161,22 +122,11 @@ const AccountDetailsScreen: React.FC = () => {
 
   const handleImportComplete = () => {
     setShowImportSheet(false);
-    // Refresh transactions after import
     console.log('Import completed, refresh transactions');
   };
 
-  const handleCancelImport = () => {
-    cancelImport();
-  };
-
-  const handleCloseImportSheet = () => {
-    setShowImportSheet(false);
-  };
-
   const handleImportFromTransactionSheet = async (months: number) => {
-    // Close the all transactions sheet
     setShowAllTransactions(false);
-    // Start the import process
     await handleStartImport(months);
   };
 
@@ -184,7 +134,6 @@ const AccountDetailsScreen: React.FC = () => {
     <Content
       containerPadding={1}
       headerText="Account Details"
-      // bottomSheetTitle={showAllTransactions ? 'All Transactions' : ''}
       bottomSheetTitle={' '}
       bottomSheetContent={
         showAllTransactions ? (
@@ -199,42 +148,23 @@ const AccountDetailsScreen: React.FC = () => {
       }
       bottomSheetHeight={scale(SCREEN_HEIGHT * 0.7)}
       showBottomSheet={showAllTransactions}
-      onCloseBottomSheet={handleCloseAllTransactionsSheet}>
+      onCloseBottomSheet={() => setShowAllTransactions(false)}>
       <Animated.ScrollView
         style={[
           styles.accountDetailsContainer,
           {opacity: fadeAnim, transform: [{translateY: slideAnim}]},
         ]}
         showsVerticalScrollIndicator={false}>
-        {/* Reconnection Banner - Compact Modern Design */}
+        {/* Reconnection Banner */}
         {requiresReconnection && !reconnectDismissed && (
-          <View style={styles.compactReconnectBanner}>
-            <View style={styles.reconnectBannerContent}>
-              <View style={styles.reconnectIconContainer}>
-                <Icon name="alert-circle" size={20} color={Colors.lightRed} />
-              </View>
-              <View style={styles.reconnectTextContent}>
-                <Text style={styles.reconnectBannerTitle}>Connection Lost</Text>
-                <Text style={styles.reconnectBannerMessage}>
-                  Reconnect {data?.institutionName} to sync
-                </Text>
-              </View>
-              <TouchableOpacity
-                style={styles.reconnectBannerButton}
-                onPress={handleReconnect}
-                activeOpacity={0.7}>
-                <Text style={styles.reconnectBannerButtonText}>Reconnect</Text>
-              </TouchableOpacity>
-            </View>
-            <TouchableOpacity
-              style={styles.reconnectDismissButton}
-              onPress={handleDismissReconnect}>
-              <Icon name="close" size={18} color={Colors.textGrey} />
-            </TouchableOpacity>
-          </View>
+          <ReconnectionBanner
+            institutionName={data?.institutionName || ''}
+            onReconnect={handleReconnect}
+            onDismiss={handleDismissReconnect}
+          />
         )}
 
-        {/* Institution Details Card with Gradient */}
+        {/* Institution Details Card */}
         <View style={styles.modernCard}>
           <LinearGradient
             colors={[Colors.backgroundColor2, Colors.backgroundColor]}
@@ -245,222 +175,38 @@ const AccountDetailsScreen: React.FC = () => {
           </LinearGradient>
         </View>
 
-        {/* Accounts Section - Clean List Design */}
-        <View style={styles.accountsListSection}>
-          <View style={styles.simpleHeader}>
-            <Text style={styles.simpleHeaderTitle}>Connected Accounts</Text>
-            <View style={styles.simpleCountBadge}>
-              <Text style={styles.simpleCountText}>
-                {data?.accounts?.length || 0}
-              </Text>
-            </View>
-          </View>
+        {/* Accounts List */}
+        <AccountsList
+          accounts={data?.accounts}
+          getBalanceForAccount={getBalanceForAccount}
+          balancesLoading={balancesLoading}
+        />
 
-          {data?.accounts && data.accounts.length > 0 ? (
-            data.accounts.map((account, index) => (
-              <View
-                key={account._id || index}
-                style={styles.accountCardWrapper}>
-                <View style={styles.accountCardMain}>
-                  <View style={styles.accountCardTop}>
-                    <View style={styles.accountCardLeft}>
-                      <View style={styles.accountIconCircle}>
-                        <Icon
-                          name={
-                            account.type === 'credit'
-                              ? 'credit-card'
-                              : account.type === 'depository' &&
-                                account.subtype === 'checking'
-                              ? 'checkbook'
-                              : account.type === 'depository' &&
-                                account.subtype === 'savings'
-                              ? 'piggy-bank'
-                              : 'bank'
-                          }
-                          size={24}
-                          color={Colors.primaryColor}
-                        />
-                      </View>
-                      <View style={styles.accountCardDetails}>
-                        <Text style={styles.accountCardName}>
-                          {account.name}
-                        </Text>
-                        <Text style={styles.accountCardType}>
-                          {account.subtype} ••••{account.mask}
-                        </Text>
-                      </View>
-                    </View>
-                    {/* <Icon
-                      name="chevron-right"
-                      size={20}
-                      color={Colors.textGrey}
-                    /> */}
-                  </View>
-
-                  {/* Balance Row */}
-                  <View style={styles.accountBalanceRow}>
-                    <View style={styles.balanceItem}>
-                      <Text style={styles.balanceItemLabel}>CURRENT</Text>
-                      <Text style={styles.balanceItemValue}>
-                        {balancesLoading
-                          ? '---'
-                          : `$${(
-                              getBalanceForAccount(account.accountId)
-                                ?.current || 0
-                            ).toFixed(2)}`}
-                      </Text>
-                    </View>
-                    <View style={styles.balanceDivider} />
-                    <View style={styles.balanceItem}>
-                      <Text style={styles.balanceItemLabel}>AVAILABLE</Text>
-                      <Text
-                        style={[
-                          styles.balanceItemValue,
-                          {color: Colors.green},
-                        ]}>
-                        {balancesLoading
-                          ? '---'
-                          : `$${(
-                              getBalanceForAccount(account.accountId)
-                                ?.available || 0
-                            ).toFixed(2)}`}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-              </View>
-            ))
-          ) : (
-            <View style={styles.emptyAccountsState}>
-              <Icon name="bank-off" size={48} color={Colors.textGrey} />
-              <Text style={styles.emptyStateText}>No accounts connected</Text>
-            </View>
-          )}
-        </View>
-
-        {/* Recent Transactions Section - Modern Card */}
+        {/* Recent Transactions */}
         <View style={[styles.modernCard, styles.lastCard]}>
           <TransactionsList
             itemId={data?.itemId}
-            onViewAllPress={handleViewAllTransactions}
+            onViewAllPress={() => setShowAllTransactions(true)}
             maxTransactions={3}
-            useMockData={true} // Set to true for testing, false for production
+            useMockData={true}
           />
         </View>
       </Animated.ScrollView>
 
       {/* Month Selection Bottom Sheet */}
-      <View
-        style={[
-          styles.monthSelectionOverlay,
-          {display: showMonthSelection ? 'flex' : 'none'},
-        ]}
-        pointerEvents={showMonthSelection ? 'auto' : 'none'}>
-        <TouchableOpacity
-          style={styles.monthSelectionBackdrop}
-          activeOpacity={1}
-          onPress={() => setShowMonthSelection(false)}
-        />
-        <Animated.View
-          style={[
-            styles.monthSelectionSheet,
-            {
-              transform: [
-                {
-                  translateY: showMonthSelection ? 0 : 500,
-                },
-              ],
-            },
-          ]}>
-          <View style={styles.monthSheetHandle} />
-          <Text style={styles.monthSheetTitle}>Select Import Duration</Text>
-          <Text style={styles.monthSheetSubtitle}>
-            Choose how many months of transaction history to import
-          </Text>
-
-          <TouchableOpacity
-            style={styles.monthOptionCard}
-            onPress={() => handleStartImport(3)}
-            activeOpacity={0.7}>
-            <LinearGradient
-              colors={[
-                'rgba(136, 225, 250, 0.15)',
-                'rgba(136, 225, 250, 0.05)',
-              ]}
-              style={styles.monthOptionGradient}>
-              <View style={styles.monthOptionContent}>
-                <View style={styles.monthOptionLeft}>
-                  <View style={styles.monthOptionIcon}>
-                    <Icon
-                      name="calendar-month"
-                      size={24}
-                      color={Colors.primaryColor}
-                    />
-                  </View>
-                  <View>
-                    <Text style={styles.monthOptionTitle}>3 Months</Text>
-                    <Text style={styles.monthOptionSubtext}>
-                      Recent transactions
-                    </Text>
-                  </View>
-                </View>
-                <Icon
-                  name="chevron-right"
-                  size={24}
-                  color={Colors.primaryColor}
-                />
-              </View>
-            </LinearGradient>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.monthOptionCard}
-            onPress={() => handleStartImport(6)}
-            activeOpacity={0.7}>
-            <LinearGradient
-              colors={['rgba(78, 210, 139, 0.15)', 'rgba(78, 210, 139, 0.05)']}
-              style={styles.monthOptionGradient}>
-              <View style={styles.monthOptionContent}>
-                <View style={styles.monthOptionLeft}>
-                  <View
-                    style={[
-                      styles.monthOptionIcon,
-                      {backgroundColor: 'rgba(78, 210, 139, 0.2)'},
-                    ]}>
-                    <Icon
-                      name="calendar-range"
-                      size={24}
-                      color={Colors.green}
-                    />
-                  </View>
-                  <View>
-                    <Text style={styles.monthOptionTitle}>6 Months</Text>
-                    <Text style={styles.monthOptionSubtext}>
-                      Extended history
-                    </Text>
-                  </View>
-                </View>
-                <Icon name="chevron-right" size={24} color={Colors.green} />
-              </View>
-            </LinearGradient>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.monthCancelButton}
-            onPress={() => setShowMonthSelection(false)}
-            activeOpacity={0.7}>
-            <Text style={styles.monthCancelText}>Cancel</Text>
-          </TouchableOpacity>
-        </Animated.View>
-      </View>
+      <MonthSelectionSheet
+        visible={showMonthSelection}
+        onSelectMonths={handleStartImport}
+        onClose={() => setShowMonthSelection(false)}
+      />
 
       {/* Import Progress Bottom Sheet */}
       <ImportProgressBottomSheet
         visible={showImportSheet}
         progress={importProgress}
-        onCancel={handleCancelImport}
+        onCancel={() => cancelImport()}
         onComplete={handleImportComplete}
-        onClose={handleCloseImportSheet}
+        onClose={() => setShowImportSheet(false)}
       />
     </Content>
   );
