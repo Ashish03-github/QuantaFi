@@ -17,26 +17,39 @@ interface TransactionItemProps {
 // Helper function to get category icon
 const getCategoryIcon = (category: string | null): string => {
   if (!category) return 'cash';
-  
+
   const categoryLower = category.toLowerCase();
-  
+
   // Food & Dining
-  if (categoryLower.includes('food') || categoryLower.includes('restaurant') || 
-      categoryLower.includes('dining') || categoryLower.includes('groceries')) {
+  if (
+    categoryLower.includes('food') ||
+    categoryLower.includes('restaurant') ||
+    categoryLower.includes('dining') ||
+    categoryLower.includes('groceries')
+  ) {
     return 'food-fork-drink';
   }
   // Transportation
-  if (categoryLower.includes('transport') || categoryLower.includes('gas') || 
-      categoryLower.includes('automotive')) {
+  if (
+    categoryLower.includes('transport') ||
+    categoryLower.includes('gas') ||
+    categoryLower.includes('automotive')
+  ) {
     return 'car';
   }
   // Shopping
-  if (categoryLower.includes('shop') || categoryLower.includes('retail') || 
-      categoryLower.includes('general_merchandise')) {
+  if (
+    categoryLower.includes('shop') ||
+    categoryLower.includes('retail') ||
+    categoryLower.includes('general_merchandise')
+  ) {
     return 'shopping';
   }
   // Entertainment
-  if (categoryLower.includes('entertainment') || categoryLower.includes('recreation')) {
+  if (
+    categoryLower.includes('entertainment') ||
+    categoryLower.includes('recreation')
+  ) {
     return 'movie-open';
   }
   // Bills & Utilities
@@ -51,7 +64,7 @@ const getCategoryIcon = (category: string | null): string => {
   if (categoryLower.includes('income') || categoryLower.includes('payroll')) {
     return 'cash-plus';
   }
-  
+
   return 'cash';
 };
 
@@ -96,7 +109,8 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
   const categoryIcon = getCategoryIcon(item.category);
   const paymentIcon = getPaymentChannelIcon(item.paymentChannel);
   const merchantName = item.merchantName || item.name;
-  const displayCategory = item.personalFinanceCategory?.detailed || item.category || 'Other';
+  const displayCategory =
+    item.personalFinanceCategory?.detailed || item.category || 'Other';
 
   return (
     <TouchableOpacity
@@ -112,7 +126,11 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
         <View
           style={[
             styles.transactionIconCircle,
-            {backgroundColor: item.isExpense ? 'rgba(255, 99, 71, 0.08)' : 'rgba(78, 210, 139, 0.08)'},
+            {
+              backgroundColor: item.isExpense
+                ? 'rgba(255, 99, 71, 0.08)'
+                : 'rgba(78, 210, 139, 0.08)',
+            },
           ]}>
           <Icon
             name={categoryIcon}
@@ -129,18 +147,18 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
             <Text style={styles.enhancedMerchantName} numberOfLines={1}>
               {merchantName}
             </Text>
-            
+
             {/* Status Badges - Minimalistic */}
             {(item.pending || showDuplicateWarning) && (
               <View style={styles.transactionBadgesRow}>
-                {item.pending && (
+                {/* {item.pending && (
                   <View style={styles.pendingBadge}>
                     <Icon name="clock-outline" size={8} color={Colors.orange} />
                     <Text style={styles.pendingBadgeText}>Pending</Text>
                   </View>
-                )}
-                
-                {showDuplicateWarning && (
+                )} */}
+
+                {true && (
                   <View style={styles.duplicateBadge}>
                     <Icon name="alert" size={8} color={Colors.orange} />
                     <Text style={styles.duplicateBadgeText}>Duplicate</Text>
@@ -181,4 +199,3 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
 };
 
 export default TransactionItem;
-

@@ -34,7 +34,9 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         ...Layout.row,
         height: scale(70),
         borderRadius: scale(20),
-        backgroundColor: Colors.backgroundColor2,
+        borderWidth: 1,
+        borderColor: Colors.backgroundColor2,
+        backgroundColor: Colors.backgroundColor,
         marginTop: scale(15),
         // paddingRight: scale(10)
     },

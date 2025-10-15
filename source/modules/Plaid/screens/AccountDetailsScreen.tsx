@@ -11,6 +11,7 @@ import {
   ReconnectBanner,
   SyncStatusIndicator,
   ImportProgressBottomSheet,
+  AllTransactionsContent,
 } from '../components';
 import {
   useManualSync,
@@ -21,6 +22,8 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
+import {scale} from '../../../theme/scale';
+import {SCREEN_HEIGHT} from '../../../theme/layout';
 
 const AccountDetailsScreen: React.FC = () => {
   const route: RouteProp<{params: {data?: InstitutionConnection}}, 'params'> =
@@ -33,6 +36,7 @@ const AccountDetailsScreen: React.FC = () => {
   const [showImportSheet, setShowImportSheet] = useState(false);
   const [showMonthSelection, setShowMonthSelection] = useState(false);
   const [reconnectDismissed, setReconnectDismissed] = useState(false);
+  const [showAllTransactions, setShowAllTransactions] = useState(false);
 
   // Animation values
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -110,8 +114,11 @@ const AccountDetailsScreen: React.FC = () => {
   };
 
   const handleViewAllTransactions = () => {
-    // Handle view all transactions press
-    console.log('View all transactions pressed');
+    setShowAllTransactions(true);
+  };
+
+  const handleCloseAllTransactionsSheet = () => {
+    setShowAllTransactions(false);
   };
 
   const handleManualSync = async () => {
@@ -166,8 +173,32 @@ const AccountDetailsScreen: React.FC = () => {
     setShowImportSheet(false);
   };
 
+  const handleImportFromTransactionSheet = async (months: number) => {
+    // Close the all transactions sheet
+    setShowAllTransactions(false);
+    // Start the import process
+    await handleStartImport(months);
+  };
+
   return (
-    <Content containerPadding={1} headerText="Account Details">
+    <Content
+      containerPadding={1}
+      headerText="Account Details"
+      bottomSheetTitle={showAllTransactions ? 'All Transactions' : ''}
+      bottomSheetContent={
+        showAllTransactions ? (
+          <AllTransactionsContent
+            itemId={data?.itemId}
+            onImport={handleImportFromTransactionSheet}
+            useMockData={true}
+          />
+        ) : (
+          <></>
+        )
+      }
+      bottomSheetHeight={scale(SCREEN_HEIGHT * 0.7)}
+      showBottomSheet={showAllTransactions}
+      onCloseBottomSheet={handleCloseAllTransactionsSheet}>
       <Animated.ScrollView
         style={[
           styles.accountDetailsContainer,
