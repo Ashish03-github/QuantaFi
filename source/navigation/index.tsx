@@ -75,11 +75,13 @@ import {
   RegisterScreen,
 } from '../modules/Auth/Index';
 import {
-  AccountDetailsScreen,
-  BankAccountsScreen,
+  // AccountDetailsScreen,
   PlaidSuccessScreen,
   PlaidErrorScreen,
+  // BankAccountsScreen,
 } from '../modules/Plaid/screens';
+import BankAccountsScreen from '../modules/Plaid/screens/BankAccountsScreen';
+import AccountDetailsScreen from '../modules/Plaid/screens/AccountDetailsScreen';
 import {InstitutionConnection} from '../modules/Plaid/types';
 
 export type RootStackParamList = {

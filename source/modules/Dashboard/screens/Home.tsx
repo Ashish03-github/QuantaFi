@@ -12,12 +12,11 @@ import useDashboardStyle from '../styles/useDashboardStyle';
 import BudgetSection from '../components/page/BudgetSection';
 
 import {useHomeScreenController} from '../controllers';
-import {PlaidLinkButton} from '../../Plaid/components';
+import {PlaidIntegrationSection} from '../../Plaid/components';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
-  const {isLoading, linkBankAccount, isPlaidControllerLoading} =
-    useHomeScreenController();
+  const {isLoading} = useHomeScreenController();
 
   return (
     <Content testID="home-screen" containerPadding={1}>
@@ -34,12 +33,13 @@ const HomeScreen = () => {
 
         <RecentExpensesSection loading={isLoading} />
 
-        {/* <PlaidLinkButton
-          title="Connect Bank Account"
-          onPress={linkBankAccount}
-          loading={isPlaidControllerLoading}
-          disabled={isPlaidControllerLoading}
-        /> */}
+        {/* Complete Plaid Integration Flow */}
+        <PlaidIntegrationSection 
+          compact={true} 
+          maxAccountsInCompact={2}
+          showHeader={true}
+          headerText="Bank Accounts"
+        />
       </View>
     </Content>
   );

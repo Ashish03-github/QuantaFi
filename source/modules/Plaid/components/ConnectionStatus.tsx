@@ -1,13 +1,35 @@
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
-import React from 'react';
+/**
+ * Enhanced ConnectionStatus Component
+ * Features: In-progress state, manual sync trigger, completion time
+ */
+
+import {View, Text, StyleSheet, TouchableOpacity, ActivityIndicator} from 'react-native';
+import React, {useState, useEffect} from 'react';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {SyncStatus} from '../types';
+import {scale, verticalScale} from '../../../theme/scale';
 
-const ConnectionStatus: React.FC<{
+interface ConnectionStatusProps {
   isConnected: boolean;
   lastSyncTime?: string;
   onRefresh?: () => void;
-}> = ({isConnected, lastSyncTime, onRefresh}) => {
+  syncStatus?: SyncStatus;
+  isSyncing?: boolean;
+  syncDuration?: number;
+  error?: string;
+}
+
+const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
+  isConnected,
+  lastSyncTime,
+  onRefresh,
+  syncStatus = 'idle',
+  isSyncing = false,
+  syncDuration,
+  error,
+}) => {
   const {Colors, Fonts, Layout} = useTheme();
 
   const styles = React.useMemo(
@@ -30,28 +52,81 @@ const ConnectionStatus: React.FC<{
     return `${Math.floor(diffInMinutes / 1440)}d ago`;
   };
 
+  const formatDuration = (ms?: number): string => {
+    if (!ms) return '';
+    const seconds = Math.floor(ms / 1000);
+    if (seconds < 60) return `${seconds}s`;
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}m ${remainingSeconds}s`;
+  };
+
+  const getStatusDisplay = () => {
+    if (isSyncing || syncStatus === 'syncing') {
+      return {
+        icon: <ActivityIndicator size="small" color={Colors.primaryColor} />,
+        color: Colors.primaryColor,
+        label: 'Syncing...',
+        showRefresh: false,
+      };
+    }
+
+    if (syncStatus === 'error' || !isConnected) {
+      return {
+        icon: <Icon name="alert-circle" size={20} color={Colors.lightRed} />,
+        color: Colors.lightRed,
+        label: error || 'Sync Failed',
+        showRefresh: true,
+      };
+    }
+
+    if (syncStatus === 'success') {
+      return {
+        icon: <Icon name="check-circle" size={20} color={Colors.green} />,
+        color: Colors.green,
+        label: 'Synced',
+        showRefresh: true,
+      };
+    }
+
+    return {
+      icon: <Icon name="sync" size={20} color={Colors.textGrey} />,
+      color: Colors.textGrey,
+      label: isConnected ? 'Connected' : 'Disconnected',
+      showRefresh: true,
+    };
+  };
+
+  const statusDisplay = getStatusDisplay();
+
   return (
     <View style={styles.container}>
       <View style={styles.statusContainer}>
-        <View
-          style={[
-            styles.statusDot,
-            {backgroundColor: isConnected ? Colors.green : Colors.red},
-          ]}
-        />
-        <View>
-          <Text style={styles.statusText}>
-            {isConnected ? 'Connected' : 'Disconnected'}
+        <View style={[styles.statusDot, {backgroundColor: statusDisplay.color}]}>
+          {statusDisplay.icon}
+        </View>
+        <View style={styles.statusTextContainer}>
+          <Text style={[styles.statusText, {color: statusDisplay.color}]}>
+            {statusDisplay.label}
           </Text>
           <Text style={styles.syncText}>
             Last sync: {formatLastSync(lastSyncTime)}
           </Text>
+          {syncStatus === 'success' && syncDuration && (
+            <Text style={styles.durationText}>
+              Completed in {formatDuration(syncDuration)}
+            </Text>
+          )}
         </View>
       </View>
 
-      {onRefresh && (
-        <TouchableOpacity style={styles.refreshButton} onPress={onRefresh}>
-          <Text style={styles.refreshButtonText}>Refresh</Text>
+      {onRefresh && statusDisplay.showRefresh && !isSyncing && (
+        <TouchableOpacity
+          style={[styles.refreshButton, {backgroundColor: statusDisplay.color}]}
+          onPress={onRefresh}
+          activeOpacity={0.7}>
+          <Icon name="refresh" size={18} color={Colors.white} />
+          <Text style={styles.refreshButtonText}>Sync</Text>
         </TouchableOpacity>
       )}
     </View>

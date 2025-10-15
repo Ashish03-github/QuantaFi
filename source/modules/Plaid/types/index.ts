@@ -243,7 +243,7 @@ export interface PaginatedResponse<T> {
 // Get Accounts API Response
 export interface PlaidLinkedAccountsResponse {
   success: boolean;
-  accounts: InstitutionAccount[];
+  accounts: InstitutionConnection[];
 }
 
 // export interface InstitutionAccount {
@@ -317,4 +317,349 @@ export interface TransactionLocation {
 export interface PersonalFinanceCategory {
   primary: string;
   detailed: string;
+}
+
+// ============================================
+// NEW TYPES FOR ENHANCED PLAID FEATURES
+// ============================================
+
+// Account Preferences and Visibility
+export interface AccountPreferences {
+  accountId: string;
+  isVisible: boolean;
+  customName?: string;
+  notificationsEnabled: boolean;
+  syncEnabled: boolean;
+  colorCode?: string;
+  icon?: string;
+  notes?: string;
+  lastModified: string;
+}
+
+export interface AccountVisibilityState {
+  [accountId: string]: boolean;
+}
+
+// Balance Information
+export interface ExtendedAccountBalance extends AccountBalance {
+  accountName: string;
+  accountType: string;
+  accountSubtype: string;
+  institutionName: string;
+  mask: string;
+  colorCode?: string;
+}
+
+export interface BalanceUpdate {
+  accountId: string;
+  current: number;
+  available?: number;
+  limit?: number;
+  lastUpdated: string;
+  syncStatus: SyncStatus;
+}
+
+// Sync Status and Progress
+export type SyncStatus = 'idle' | 'syncing' | 'success' | 'error' | 'pending';
+
+export interface SyncState {
+  status: SyncStatus;
+  progress?: number; // 0-100
+  message?: string;
+  lastSyncTime?: string;
+  nextSyncTime?: string;
+  error?: PlaidError;
+  syncDuration?: number; // milliseconds
+}
+
+export interface SyncProgress {
+  itemId: string;
+  accountId?: string;
+  status: SyncStatus;
+  currentStep: string;
+  totalSteps: number;
+  currentStepNumber: number;
+  percentage: number;
+  startTime: string;
+  estimatedCompletion?: string;
+  transactionsProcessed?: number;
+  transactionsTotal?: number;
+}
+
+export interface ManualSyncRequest {
+  itemId?: string;
+  accountId?: string;
+  forceRefresh?: boolean;
+}
+
+export interface ManualSyncResponse {
+  success: boolean;
+  message: string;
+  syncedAccounts: number;
+  newTransactions: number;
+  syncDuration: number;
+  timestamp: string;
+}
+
+// Historical Import
+export interface ImportProgress {
+  status: 'idle' | 'importing' | 'completed' | 'cancelled' | 'error';
+  percentage: number; // 0-100
+  currentBatch: number;
+  totalBatches: number;
+  transactionsImported: number;
+  transactionsTotal: number;
+  startTime: string;
+  estimatedTimeRemaining?: number; // seconds
+  currentDate?: string; // Current date being processed
+  errorCount: number;
+  duplicatesFound: number;
+}
+
+export interface HistoricalImportRequest {
+  itemId: string;
+  startDate: string; // ISO date
+  endDate: string; // ISO date
+  accountIds?: string[]; // Optional: specific accounts to import
+}
+
+export interface HistoricalImportResponse {
+  success: boolean;
+  message: string;
+  importId: string;
+  transactionsImported: number;
+  dateRange: {
+    start: string;
+    end: string;
+  };
+  duration: number;
+}
+
+// Duplicate Detection
+export interface DuplicateTransaction {
+  transaction1Id: string;
+  transaction2Id: string;
+  similarityScore: number; // 0-100
+  matchType: 'exact' | 'high' | 'medium' | 'low';
+  matchReasons: string[];
+  status: 'pending' | 'confirmed' | 'dismissed' | 'merged';
+  reviewedAt?: string;
+  reviewedBy?: string;
+}
+
+export interface DuplicateDetectionResult {
+  duplicatesFound: number;
+  highConfidence: number;
+  mediumConfidence: number;
+  lowConfidence: number;
+  duplicates: DuplicateTransaction[];
+}
+
+export interface MergeDuplicatesRequest {
+  primaryTransactionId: string;
+  duplicateTransactionIds: string[];
+  mergeStrategy: 'keep_primary' | 'keep_latest' | 'merge_data';
+}
+
+export interface MergeDuplicatesResponse {
+  success: boolean;
+  message: string;
+  mergedCount: number;
+  remainingTransactionId: string;
+}
+
+// Reconnection
+export interface ReconnectionRequired {
+  itemId: string;
+  institutionId: string;
+  institutionName: string;
+  reason: 'expired_token' | 'changed_credentials' | 'bank_maintenance' | 'security_update' | 'unknown';
+  requiredAt: string;
+  attemptCount: number;
+  lastAttemptAt?: string;
+  canAutoRetry: boolean;
+}
+
+export interface ReconnectionState {
+  isRequired: boolean;
+  itemId?: string;
+  reason?: string;
+  attemptCount: number;
+  nextRetryAt?: string;
+  maxAttemptsReached: boolean;
+}
+
+export interface UpdateTokenRequest {
+  itemId: string;
+  institutionId: string;
+}
+
+export interface UpdateTokenResponse {
+  success: boolean;
+  update_token: string;
+  expiration: string;
+  request_id: string;
+}
+
+export interface ReconnectionResult {
+  success: boolean;
+  message: string;
+  newItemId?: string;
+  reconnectedAt: string;
+  accountsRestored: number;
+  transactionsPreserved: boolean;
+}
+
+// Token Refresh
+export interface TokenRefreshState {
+  isRefreshing: boolean;
+  lastRefresh?: string;
+  nextRefresh?: string;
+  failureCount: number;
+  lastError?: string;
+}
+
+export interface TokenRefreshResult {
+  success: boolean;
+  refreshedAt: string;
+  expiresAt: string;
+  requiresUserAction: boolean;
+}
+
+// Webhook Events
+export type WebhookType =
+  | 'ITEM_LOGIN_REQUIRED'
+  | 'TRANSACTIONS_REMOVED'
+  | 'ERROR'
+  | 'PENDING_EXPIRATION'
+  | 'USER_PERMISSION_REVOKED'
+  | 'WEBHOOK_UPDATE_ACKNOWLEDGED'
+  | 'SYNC_UPDATES_AVAILABLE'
+  | 'DEFAULT_UPDATE';
+
+export interface WebhookPayload {
+  webhook_type: WebhookType;
+  webhook_code: string;
+  item_id: string;
+  error?: PlaidError;
+  new_transactions?: number;
+  removed_transactions?: string[];
+  timestamp: string;
+}
+
+export interface WebhookProcessingResult {
+  processed: boolean;
+  action: 'reconnect' | 'sync' | 'notify' | 'update' | 'none';
+  message: string;
+  itemsAffected: string[];
+}
+
+// Real-time Sync
+export interface RealtimeSyncConfig {
+  enabled: boolean;
+  intervalSeconds: number;
+  autoSyncOnAppForeground: boolean;
+  autoSyncOnNetworkReconnect: boolean;
+  notifyOnNewTransactions: boolean;
+}
+
+export interface RealtimeSyncEvent {
+  eventType: 'sync_started' | 'sync_completed' | 'sync_failed' | 'new_transactions' | 'balance_updated';
+  itemId: string;
+  accountId?: string;
+  data?: any;
+  timestamp: string;
+}
+
+// Component Props
+export interface ReconnectBannerProps {
+  itemId: string;
+  institutionName: string;
+  reason: string;
+  onReconnect: () => void;
+  onDismiss: () => void;
+  canDismiss?: boolean;
+}
+
+export interface ImportProgressBottomSheetProps {
+  visible: boolean;
+  progress: ImportProgress;
+  onCancel?: () => void;
+  onComplete?: () => void;
+  onClose: () => void;
+}
+
+export interface DuplicateConfirmationBottomSheetProps {
+  visible: boolean;
+  duplicate: DuplicateTransaction;
+  transaction1: Transaction;
+  transaction2: Transaction;
+  onKeepBoth: () => void;
+  onMerge: (primaryId: string) => void;
+  onDismiss: () => void;
+  onClose: () => void;
+}
+
+export interface SyncStatusIndicatorProps {
+  status: SyncStatus;
+  lastSyncTime?: string;
+  syncDuration?: number;
+  onSync?: () => void;
+  isLoading?: boolean;
+  error?: string;
+  size?: 'small' | 'medium' | 'large';
+}
+
+// Extended Types
+export interface ExtendedInstitutionAccount extends InstitutionAccount {
+  currentBalance?: number;
+  availableBalance?: number;
+  isVisible?: boolean;
+  lastSyncAt?: string;
+  syncStatus?: SyncStatus;
+  colorCode?: string;
+  preferences?: AccountPreferences;
+}
+
+export interface ExtendedInstitutionConnection extends InstitutionConnection {
+  requiresReconnection: boolean;
+  reconnectionReason?: string;
+  totalBalance?: number;
+  syncProgress?: SyncProgress;
+  lastError?: PlaidError;
+  accountCount: number;
+  visibleAccountCount: number;
+}
+
+// Statistics and Metrics
+export interface SyncStatistics {
+  totalSyncs: number;
+  successfulSyncs: number;
+  failedSyncs: number;
+  averageSyncDuration: number;
+  lastSuccessfulSync?: string;
+  successRate: number;
+}
+
+export interface ImportStatistics {
+  totalImports: number;
+  transactionsImported: number;
+  duplicatesDetected: number;
+  dateRangeStart: string;
+  dateRangeEnd: string;
+  averageImportDuration: number;
+}
+
+export interface AccountStatistics {
+  totalAccounts: number;
+  activeAccounts: number;
+  disconnectedAccounts: number;
+  totalBalance: number;
+  accountsByType: {
+    checking: number;
+    savings: number;
+    credit: number;
+    investment: number;
+    other: number;
+  };
 }

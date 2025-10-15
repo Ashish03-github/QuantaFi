@@ -1,28 +1,39 @@
-import {View, Text} from 'react-native';
+import {View, Text, ActivityIndicator} from 'react-native';
 import React from 'react';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import Bank from '../assets/Bank';
 import {Button} from '../../../components/common';
+import usePlaidLinkController from '../controllers/usePlaidLinkController';
+import {useTheme} from '../../../hooks';
 
 const ConnectBank = () => {
   const {styles} = useBankAccountsStyles();
+  const {Colors} = useTheme();
+  const {linkBankAccount, isLoading} = usePlaidLinkController();
+
   return (
     <View style={{flex: 1}}>
       <View style={styles.bankinAccountsContainer}>
         <View style={styles.backgroundBankAccount}>
-          <Bank iconName="bank-plus" size={55} />
+          <Bank iconName="bank-plus" size={55} color={Colors.primaryColor} />
         </View>
         <Text style={styles.linkBankAccountText}>
-          Link Your Bank {'\n'} Securely Via Plaid.
+          Link Your Bank {'\n'} Securely Via Plaid
+        </Text>
+        <Text
+          style={[styles.subTextStyles, {textAlign: 'center', marginTop: 10}]}>
+          Connect to 10,000+ financial institutions{'\n'}
+          Bank-grade security with AES-256 encryption
         </Text>
       </View>
       <View style={styles.linkButtonContainer}>
         <Button
-          label="Link Bank Account"
+          label={isLoading ? 'Connecting...' : 'Link Bank Account'}
           withGradient={false}
-          onPress={() => {}}
+          onPress={linkBankAccount}
           textStyle={styles.saveButtonTextStyle}
           style={styles.saveButtonStyle}
+          disabled={isLoading}
         />
       </View>
     </View>

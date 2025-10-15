@@ -1,11 +1,17 @@
+/**
+ * Enhanced PlaidErrorScreen
+ * Includes reconnection-specific error handling
+ */
+
 import React, {useState} from 'react';
-import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
+import {View, Text, ScrollView, TouchableOpacity, ActivityIndicator} from 'react-native';
 import {Content, Button} from '../../../components/common';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
+import useReconnectBank from '../hooks/useReconnectBank';
 
 interface PlaidErrorScreenProps {
   route?: {
@@ -43,6 +49,12 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
   const timestamp = route?.params?.timestamp || new Date().toLocaleString();
   const onRetry = route?.params?.onRetry;
   const technicalDetails = route?.params?.technicalDetails;
+
+  // Reconnection for item_login_required
+  const {initiateReconnection, isReconnecting} = useReconnectBank();
+  const itemId = (route?.params as any)?.itemId;
+  const institutionId = (route?.params as any)?.institutionId;
+  const isReconnectionError = errorType === 'item_login_required';
 
   const getErrorDetails = () => {
     switch (errorType) {
@@ -199,6 +211,20 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
     }
   };
 
+  const handleReconnect = async () => {
+    if (itemId && institutionId) {
+      await initiateReconnection(itemId, institutionId);
+    } else if (institutionName) {
+      // Navigate to dedicated reconnect screen
+      navigation.navigate('ReconnectBank', {
+        itemId: itemId || '',
+        institutionId: institutionId || '',
+        institutionName: institutionName,
+        reason: 'expired_token',
+      });
+    }
+  };
+
   const handleGoBack = () => {
     navigation.navigate('BankAccounts');
   };
@@ -350,7 +376,23 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
 
         {/* Action Buttons */}
         <View style={styles.statusButtonsContainer}>
-          {errorDetails.retryable && (
+          {isReconnectionError ? (
+            <Button
+              label={isReconnecting ? 'Reconnecting...' : 'Reconnect Bank'}
+              withGradient={true}
+              onPress={handleReconnect}
+              disabled={isReconnecting}
+              textStyle={styles.statusButtonTextStyle}
+              style={styles.statusPrimaryButton}
+              icon={
+                isReconnecting ? (
+                  <ActivityIndicator size="small" color={Colors.white} />
+                ) : (
+                  <Icon name="refresh" size={20} color={Colors.white} />
+                )
+              }
+            />
+          ) : errorDetails.retryable ? (
             <Button
               label="Retry Connection"
               withGradient={true}
@@ -359,7 +401,7 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
               style={styles.statusPrimaryButton}
               icon={<Icon name="refresh" size={20} color={Colors.white} />}
             />
-          )}
+          ) : null}
 
           {/* <View style={styles.errorSecondaryButtonsRow}>
             <Button

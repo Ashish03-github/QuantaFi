@@ -1,12 +1,12 @@
 import { View, Text } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { BankAccount, PlaidError, PlaidAccountsResponse, PlaidLinkedAccountsResponse, InstitutionAccount } from '../types';
+import { BankAccount, PlaidError, PlaidAccountsResponse, PlaidLinkedAccountsResponse, InstitutionConnection } from '../types';
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
 import { useFocusEffect } from '@react-navigation/native';
 
 const useGetBankAccounts = () => {
-    const [accounts, setAccounts] = useState<InstitutionAccount[]>([]);
+    const [accounts, setAccounts] = useState<InstitutionConnection[]>([]);
     const [error, setError] = useState<PlaidError | null>(null);
 
     const { loading: isFetchingAccounts, makeApiCall: fetchAccountsApiCall } = useApi({

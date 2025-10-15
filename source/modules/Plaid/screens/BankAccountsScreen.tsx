@@ -5,17 +5,19 @@ import {Button, Content} from '../../../components/common';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import Bank from '../assets/Bank';
-import ConnectBank from '../components/ConnectBank';
-import MyBanksAccount from '../components/MyBankAccounts';
+import PlaidIntegrationSection from '../components/PlaidIntegrationSection';
 
-const BankAccountsScreen = () => {
-  const [isBankLinked, setIsBankLinked] = useState(true);
+const BankAccountsScreen: React.FC = () => {
   const {styles} = useBankAccountsStyles();
+
+  useEffect(() => {
+    CrashReporter.setScreen('Bank Accounts Screen');
+  }, []);
 
   return (
     <Content headerText="Bank Accounts">
-      {isBankLinked ? <MyBanksAccount /> : <ConnectBank />}
-      {/* <MyBanksAccount /> */}
+      {/* Full Plaid Integration Flow - Non-compact mode */}
+      <PlaidIntegrationSection compact={false} showHeader={false} />
     </Content>
   );
 };

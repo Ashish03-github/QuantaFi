@@ -4,6 +4,8 @@
 // Export all types
 export * from './types';
 
+// Export all utilities
+export * from './utils';
 
 // Export all hooks
 export * from './hooks';
@@ -17,6 +19,9 @@ export * from './controllers';
 
 // Export all screens
 export * from './screens/index';
+
+// Export services
+export { default as PlaidWebhookHandler } from './services/webhookHandler';
 
 // Main Plaid integration hook
 export { usePlaidController as usePlaid } from './controllers';

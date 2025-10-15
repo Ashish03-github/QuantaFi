@@ -1,4 +1,9 @@
-import React from 'react';
+r/**
+ * Enhanced PlaidSuccessScreen
+ * Triggers historical import with progress display after connection
+ */
+
+import React, {useState, useEffect} from 'react';
 import {View, Text, ScrollView} from 'react-native';
 import {Content, Button} from '../../../components/common';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
@@ -6,6 +11,8 @@ import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
+import ImportProgressBottomSheet from '../components/ImportProgressBottomSheet';
+import useHistoricalImport from '../hooks/useHistoricalImport';
 
 interface Account {
   id: string;
@@ -50,12 +57,34 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
   const connectionDate =
     route?.params?.connectionDate || new Date().toLocaleDateString();
 
+  // Historical Import State
+  const [showImportSheet, setShowImportSheet] = useState(false);
+  const {startImport, progress, isImporting} = useHistoricalImport();
+
+  // Auto-trigger historical import on mount (optional)
+  // useEffect(() => {
+  //   const itemId = route?.params?.itemId; // You'll need to pass this from connection
+  //   if (itemId) {
+  //     setShowImportSheet(true);
+  //     startImport({
+  //       itemId,
+  //       startDate: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString(), // 6 months ago
+  //       endDate: new Date().toISOString(),
+  //     });
+  //   }
+  // }, []);
+
   const handleViewAccounts = () => {
     navigation.navigate('BankAccounts');
   };
 
   const handleGoHome = () => {
     navigation.navigate('Home');
+  };
+
+  const handleImportComplete = () => {
+    setShowImportSheet(false);
+    handleViewAccounts();
   };
 
   const formatCurrency = (amount?: number) => {
@@ -249,6 +278,15 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
           />
         </View> */}
       </ScrollView>
+
+      {/* Historical Import Progress Bottom Sheet */}
+      <ImportProgressBottomSheet
+        visible={showImportSheet}
+        progress={progress}
+        onCancel={() => setShowImportSheet(false)}
+        onComplete={handleImportComplete}
+        onClose={() => setShowImportSheet(false)}
+      />
     </Content>
   );
 };
