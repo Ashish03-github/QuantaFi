@@ -12,7 +12,12 @@ import {
   SyncStatusIndicator,
   ImportProgressBottomSheet,
 } from '../components';
-import {useManualSync, useReconnectBank, useHistoricalImport} from '../hooks';
+import {
+  useManualSync,
+  useReconnectBank,
+  useHistoricalImport,
+  useAccountBalances,
+} from '../hooks';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
@@ -56,6 +61,12 @@ const AccountDetailsScreen: React.FC = () => {
     isImporting,
     error: importError,
   } = useHistoricalImport();
+
+  const {
+    balances,
+    getBalanceForAccount,
+    loading: balancesLoading,
+  } = useAccountBalances();
 
   // Determine if reconnection is needed
   const requiresReconnection =
@@ -202,40 +213,6 @@ const AccountDetailsScreen: React.FC = () => {
           </LinearGradient>
         </View>
 
-        {/* Sync Status Section */}
-        {/* <View style={styles.accountsListSection}>
-          <Text style={styles.simpleHeaderTitle}>Sync Status</Text>
-          <SyncStatusIndicator
-            status={syncStatus}
-            lastSyncTime={lastSyncTime || data?.lastSyncAt}
-            syncDuration={syncDuration}
-            onSync={handleManualSync}
-            isLoading={isSyncing}
-            error={syncError?.errorMessage}
-            size="medium"
-          />
-        </View> */}
-
-        {/* Import Transactions */}
-        {/* <View style={styles.accountsListSection}>
-          <TouchableOpacity
-            style={styles.importTransactionsCard}
-            onPress={handleShowMonthSelection}
-            disabled={isImporting || requiresReconnection}
-            activeOpacity={0.7}>
-            <View style={styles.importCardContent}>
-              <View style={styles.importIconBadge}>
-                <Icon name="download" size={18} color={Colors.orange} />
-              </View>
-              <View style={styles.importInfo}>
-                <Text style={styles.importLabel}>Import Transactions</Text>
-                <Text style={styles.importSubtext}>Load historical data</Text>
-              </View>
-              <Icon name="chevron-right" size={20} color={Colors.textGrey} />
-            </View>
-          </TouchableOpacity>
-        </View> */}
-
         {/* Accounts Section - Clean List Design */}
         <View style={styles.accountsListSection}>
           <View style={styles.simpleHeader}>
@@ -252,10 +229,7 @@ const AccountDetailsScreen: React.FC = () => {
               <View
                 key={account._id || index}
                 style={styles.accountCardWrapper}>
-                <TouchableOpacity
-                  style={styles.accountCardMain}
-                  onPress={() => handleAccountPress(account)}
-                  activeOpacity={0.7}>
+                <View style={styles.accountCardMain}>
                   <View style={styles.accountCardTop}>
                     <View style={styles.accountCardLeft}>
                       <View style={styles.accountIconCircle}>
@@ -284,18 +258,25 @@ const AccountDetailsScreen: React.FC = () => {
                         </Text>
                       </View>
                     </View>
-                    <Icon
+                    {/* <Icon
                       name="chevron-right"
                       size={20}
                       color={Colors.textGrey}
-                    />
+                    /> */}
                   </View>
 
                   {/* Balance Row */}
                   <View style={styles.accountBalanceRow}>
                     <View style={styles.balanceItem}>
                       <Text style={styles.balanceItemLabel}>CURRENT</Text>
-                      <Text style={styles.balanceItemValue}>$2,345.67</Text>
+                      <Text style={styles.balanceItemValue}>
+                        {balancesLoading
+                          ? '---'
+                          : `$${(
+                              getBalanceForAccount(account.accountId)
+                                ?.current || 0
+                            ).toFixed(2)}`}
+                      </Text>
                     </View>
                     <View style={styles.balanceDivider} />
                     <View style={styles.balanceItem}>
@@ -305,11 +286,16 @@ const AccountDetailsScreen: React.FC = () => {
                           styles.balanceItemValue,
                           {color: Colors.green},
                         ]}>
-                        $2,000.00
+                        {balancesLoading
+                          ? '---'
+                          : `$${(
+                              getBalanceForAccount(account.accountId)
+                                ?.available || 0
+                            ).toFixed(2)}`}
                       </Text>
                     </View>
                   </View>
-                </TouchableOpacity>
+                </View>
               </View>
             ))
           ) : (
@@ -322,17 +308,12 @@ const AccountDetailsScreen: React.FC = () => {
 
         {/* Recent Transactions Section - Modern Card */}
         <View style={[styles.modernCard, styles.lastCard]}>
-          <View style={styles.modernCardHeader}>
-            <View style={styles.sectionTitleContainer}>
-              <View style={styles.iconBadge}>
-                <Icon name="history" size={18} color={Colors.orange} />
-              </View>
-              <Text style={styles.modernSectionTitle}>Recent Activity</Text>
-            </View>
-          </View>
-          <View style={styles.modernCardContent}>
-            <TransactionsList onViewAllPress={handleViewAllTransactions} />
-          </View>
+          <TransactionsList
+            itemId={data?.itemId}
+            onViewAllPress={handleViewAllTransactions}
+            maxTransactions={3}
+            useMockData={true} // Set to true for testing, false for production
+          />
         </View>
       </Animated.ScrollView>
 
