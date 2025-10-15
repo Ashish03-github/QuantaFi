@@ -184,7 +184,8 @@ const AccountDetailsScreen: React.FC = () => {
     <Content
       containerPadding={1}
       headerText="Account Details"
-      bottomSheetTitle={showAllTransactions ? 'All Transactions' : ''}
+      // bottomSheetTitle={showAllTransactions ? 'All Transactions' : ''}
+      bottomSheetTitle={' '}
       bottomSheetContent={
         showAllTransactions ? (
           <AllTransactionsContent

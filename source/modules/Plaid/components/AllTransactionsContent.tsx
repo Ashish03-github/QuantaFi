@@ -226,14 +226,14 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
         <TouchableOpacity
           style={[
             styles.filterButton,
-            timeRange === '3months' && styles.filterButtonActive,
+            timeRange !== '3months' && styles.filterButtonActive,
           ]}
           onPress={() => setTimeRange('3months')}
           activeOpacity={0.7}>
           <Text
             style={[
               styles.filterButtonText,
-              timeRange === '3months' && styles.filterButtonTextActive,
+              timeRange !== '3months' && styles.filterButtonTextActive,
             ]}>
             3 Months
           </Text>
@@ -241,14 +241,14 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
         <TouchableOpacity
           style={[
             styles.filterButton,
-            timeRange === '6months' && styles.filterButtonActive,
+            timeRange !== '6months' && styles.filterButtonActive,
           ]}
           onPress={() => setTimeRange('6months')}
           activeOpacity={0.7}>
           <Text
             style={[
               styles.filterButtonText,
-              timeRange === '6months' && styles.filterButtonTextActive,
+              timeRange !== '6months' && styles.filterButtonTextActive,
             ]}>
             6 Months
           </Text>
@@ -358,13 +358,12 @@ const stylesFn = (
       // flex: 1,
       gap: scale(8),
       ...Layout.row,
-      ...Layout.justifyContentCenter,
       marginBottom: verticalScale(12),
     },
     filterButton: {
       // flex: 1,
       paddingVertical: verticalScale(6),
-      paddingHorizontal: scale(40),
+      paddingHorizontal: scale(25),
       borderRadius: scale(50),
       borderWidth: 1,
       borderColor: Colors.backgroundColor2,
@@ -377,8 +376,8 @@ const stylesFn = (
       backgroundColor: 'rgba(136, 225, 250, 0.1)',
     },
     filterButtonText: {
-      ...Fonts.sz14,
-      ...Fonts.font600,
+      ...Fonts.sz12,
+      ...Fonts.font500,
       color: Colors.white,
     },
     filterButtonTextActive: {
