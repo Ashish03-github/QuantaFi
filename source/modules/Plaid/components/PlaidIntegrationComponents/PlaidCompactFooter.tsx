@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, ActivityIndicator, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {ChevronRight, Plus} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -36,7 +36,7 @@ const PlaidCompactFooter: React.FC<PlaidCompactFooterProps> = ({
           <Text style={styles.viewAllButtonText}>
             View All Banks ({totalAccountCount})
           </Text>
-          <Icon name="chevron-right" size={20} color={Colors.primaryColor} />
+          <ChevronRight size={20} color={Colors.primaryColor} />
         </TouchableOpacity>
       )}
 
@@ -52,7 +52,7 @@ const PlaidCompactFooter: React.FC<PlaidCompactFooterProps> = ({
           <ActivityIndicator size="small" color={Colors.white} />
         ) : (
           <>
-            <Icon name="plus" size={20} color={Colors.primaryColor} />
+            <Plus size={20} color={Colors.primaryColor} />
             <Text style={styles.addMoreButtonText}>Add Another Bank</Text>
           </>
         )}

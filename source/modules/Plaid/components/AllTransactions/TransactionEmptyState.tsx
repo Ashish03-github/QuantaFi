@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {ReceiptTextOutline, Download} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -20,7 +20,7 @@ const TransactionEmptyState: React.FC<TransactionEmptyStateProps> = ({
 
   return (
     <View style={styles.emptyTransactionsState}>
-      <Icon name="receipt-text-outline" size={64} color={Colors.textGrey} />
+      <ReceiptTextOutline size={64} color={Colors.textGrey} />
       <Text style={styles.emptyTransactionsTitle}>No Transactions Yet</Text>
       <Text style={styles.emptyTransactionsMessage}>
         Transactions will appear here once your account syncs
@@ -30,7 +30,7 @@ const TransactionEmptyState: React.FC<TransactionEmptyStateProps> = ({
           style={styles.importSuggestButton}
           onPress={onImportPress}
           activeOpacity={0.7}>
-          <Icon name="download" size={20} color={Colors.primaryColor} />
+          <Download size={20} color={Colors.primaryColor} />
           <Text style={styles.importSuggestText}>Import Historical Data</Text>
         </TouchableOpacity>
       )}

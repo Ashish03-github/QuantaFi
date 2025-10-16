@@ -6,7 +6,7 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {
@@ -50,7 +50,7 @@ const PlaidAccountsHeader: React.FC<PlaidAccountsHeaderProps> = ({
               <ActivityIndicator size="small" color={Colors.primaryColor} />
             ) : (
               <>
-                <Icon
+                <MaterialCommunityIcons
                   name="plus-circle"
                   size={24}
                   color={Colors.primaryColor}

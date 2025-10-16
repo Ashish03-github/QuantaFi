@@ -83,14 +83,14 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     }
   };
 
-  // No connected accounts state
-  if (!hasAccounts) {
-    return <ConnectBank />;
-  }
-
   // Screen loading
   if (isFetchingAccounts && !hasAccounts) {
     return <PlaidLoadingState />;
+  }
+
+  // No connected accounts state
+  if (!hasAccounts) {
+    return <ConnectBank />;
   }
 
   // Connection Success

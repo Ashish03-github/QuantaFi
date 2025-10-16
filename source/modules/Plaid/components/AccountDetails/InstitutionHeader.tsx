@@ -3,7 +3,7 @@ import React, {useState} from 'react';
 import {InstitutionConnection} from '../../types';
 import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import Bank from '../../assets/Bank';
-import Icon from 'react-native-vector-icons/Feather';
+import {RefreshCw} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale} from '../../../../theme/scale';
 import SyncStatusIndicator from '../SyncStatusIndicator';
@@ -103,7 +103,7 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
                 onPress={handleSync}
                 disabled={!isActive}
                 activeOpacity={0.7}>
-                <Icon name="refresh-cw" size={16} color={Colors.primaryColor} />
+                <RefreshCw size={16} color={Colors.primaryColor} />
               </TouchableOpacity>
             )}
           </View>

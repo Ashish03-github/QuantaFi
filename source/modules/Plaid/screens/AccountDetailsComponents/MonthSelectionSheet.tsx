@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, Animated, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {CalendarMonth, ChevronRight, CalendarRange} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
@@ -55,14 +55,14 @@ const MonthSelectionSheet: React.FC<MonthSelectionSheetProps> = ({
             <View style={styles.monthOptionContent}>
               <View style={styles.monthOptionLeft}>
                 <View style={styles.monthOptionIcon}>
-                  <Icon name="calendar-month" size={24} color={Colors.primaryColor} />
+                  <CalendarMonth size={24} color={Colors.primaryColor} />
                 </View>
                 <View>
                   <Text style={styles.monthOptionTitle}>3 Months</Text>
                   <Text style={styles.monthOptionSubtext}>Recent transactions</Text>
                 </View>
               </View>
-              <Icon name="chevron-right" size={24} color={Colors.primaryColor} />
+              <ChevronRight size={24} color={Colors.primaryColor} />
             </View>
           </LinearGradient>
         </TouchableOpacity>
@@ -81,14 +81,14 @@ const MonthSelectionSheet: React.FC<MonthSelectionSheetProps> = ({
                     styles.monthOptionIcon,
                     {backgroundColor: 'rgba(78, 210, 139, 0.2)'},
                   ]}>
-                  <Icon name="calendar-range" size={24} color={Colors.green} />
+                  <CalendarRange size={24} color={Colors.green} />
                 </View>
                 <View>
                   <Text style={styles.monthOptionTitle}>6 Months</Text>
                   <Text style={styles.monthOptionSubtext}>Extended history</Text>
                 </View>
               </View>
-              <Icon name="chevron-right" size={24} color={Colors.green} />
+              <ChevronRight size={24} color={Colors.green} />
             </View>
           </LinearGradient>
         </TouchableOpacity>

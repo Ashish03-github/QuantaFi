@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {AlertCircle, Close} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -26,7 +26,7 @@ const ReconnectionBanner: React.FC<ReconnectionBannerProps> = ({
     <View style={styles.compactReconnectBanner}>
       <View style={styles.reconnectBannerContent}>
         <View style={styles.reconnectIconContainer}>
-          <Icon name="alert-circle" size={20} color={Colors.lightRed} />
+          <AlertCircle size={20} color={Colors.lightRed} />
         </View>
         <View style={styles.reconnectTextContent}>
           <Text style={styles.reconnectBannerTitle}>Connection Lost</Text>
@@ -42,7 +42,7 @@ const ReconnectionBanner: React.FC<ReconnectionBannerProps> = ({
         </TouchableOpacity>
       </View>
       <TouchableOpacity style={styles.reconnectDismissButton} onPress={onDismiss}>
-        <Icon name="close" size={18} color={Colors.textGrey} />
+        <Close size={18} color={Colors.textGrey} />
       </TouchableOpacity>
     </View>
   );

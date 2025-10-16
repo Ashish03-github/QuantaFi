@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {Alert} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -26,7 +26,7 @@ const TransactionDuplicateAlert: React.FC<TransactionDuplicateAlertProps> = ({
 
   return (
     <View style={styles.duplicateAlertBanner}>
-      <Icon name="alert" size={18} color={Colors.orange} />
+      <Alert size={18} color={Colors.orange} />
       <Text style={styles.duplicateAlertText}>
         {duplicateCount} potential duplicate{duplicateCount > 1 ? 's' : ''}{' '}
         detected

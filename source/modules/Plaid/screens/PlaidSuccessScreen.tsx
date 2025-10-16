@@ -4,7 +4,14 @@ import {Content, Button} from '../../../components/common';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {
+  CheckCircle,
+  Bank,
+  CalendarCheck,
+  CashMultiple,
+  ShieldCheck,
+} from '../assets';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
 import ImportProgressBottomSheet from '../components/ImportProgressBottomSheet';
 import useHistoricalImport from '../hooks/useHistoricalImport';
@@ -112,7 +119,7 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
             styles.statusIconBackground,
             {backgroundColor: Colors.darkGreen},
           ]}>
-          <Icon name="check-circle" size={80} color={Colors.green} />
+          <CheckCircle size={80} color={Colors.green} />
         </View>
       </View>
 
@@ -125,19 +132,19 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
 
         <View style={styles.statusDetailsBox}>
           <View style={styles.statusDetailRow}>
-            <Icon name="bank" size={20} color={Colors.primaryColor} />
+            <Bank size={20} color={Colors.primaryColor} />
             <Text style={styles.statusDetailLabel}>Institution:</Text>
             <Text style={styles.statusDetailValue}>{institutionName}</Text>
           </View>
 
           <View style={styles.statusDetailRow}>
-            <Icon name="calendar-check" size={20} color={Colors.primaryColor} />
+            <CalendarCheck size={20} color={Colors.primaryColor} />
             <Text style={styles.statusDetailLabel}>Connected On:</Text>
             <Text style={styles.statusDetailValue}>{connectionDate}</Text>
           </View>
 
           <View style={styles.statusDetailRow}>
-            <Icon
+            <MaterialCommunityIcons
               name="credit-card-multiple"
               size={20}
               color={Colors.primaryColor}
@@ -150,7 +157,7 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
 
           {totalBalance !== undefined && (
             <View style={styles.statusDetailRow}>
-              <Icon name="cash-multiple" size={20} color={Colors.green} />
+              <CashMultiple size={20} color={Colors.green} />
               <Text style={styles.statusDetailLabel}>Total Balance:</Text>
               <Text style={[styles.statusDetailValue, {color: Colors.green}]}>
                 {formatCurrency(totalBalance)}
@@ -249,7 +256,7 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
                 )} */}
 
         <View style={styles.securityBadgeContainer}>
-          <Icon name="shield-check" size={18} color={Colors.green} />
+          <ShieldCheck size={18} color={Colors.green} />
           <Text style={styles.securityBadgeText}>
             256-bit encryption • Bank-level security • Data never stored
           </Text>

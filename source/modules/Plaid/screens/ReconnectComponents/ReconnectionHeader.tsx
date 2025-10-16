@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -27,7 +27,7 @@ const ReconnectionHeader: React.FC<ReconnectionHeaderProps> = ({
   return (
     <View style={styles.headerContainer}>
       <View style={[styles.iconBackground, {backgroundColor: `${iconColor}20`}]}>
-        <Icon name={icon} size={64} color={iconColor} />
+        <MaterialCommunityIcons name={icon} size={64} color={iconColor} />
       </View>
       <Text style={styles.titleText}>{title}</Text>
       <Text style={styles.institutionName}>{institutionName}</Text>

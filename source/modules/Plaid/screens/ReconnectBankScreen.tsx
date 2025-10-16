@@ -7,7 +7,8 @@
 import React from 'react';
 import {View, Text, ScrollView, StyleSheet} from 'react-native';
 import {Content, Button} from '../../../components/common';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {Information, Refresh} from '../assets';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
 import {scale, verticalScale} from '../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
@@ -97,7 +98,7 @@ const ReconnectBankScreen: React.FC = () => {
         {/* Attempt Information */}
         {reconnectionState.attemptCount > 0 && (
           <View style={styles.attemptContainer}>
-            <Icon name="information" size={16} color={Colors.primaryColor} />
+            <Information size={16} color={Colors.primaryColor} />
             <Text style={styles.attemptText}>
               Attempt {reconnectionState.attemptCount} of 3
               {reconnectionState.maxAttemptsReached &&
@@ -116,7 +117,7 @@ const ReconnectBankScreen: React.FC = () => {
             onPress={handleReconnect}
             disabled={isReconnecting || reconnectionState.maxAttemptsReached}
             style={styles.reconnectButton}
-            icon={<Icon name="refresh" size={20} color={Colors.white} />}
+            icon={<Refresh size={20} color={Colors.white} />}
           />
 
           {reconnectionState.maxAttemptsReached && (
@@ -126,7 +127,7 @@ const ReconnectBankScreen: React.FC = () => {
               onPress={handleContactSupport}
               style={styles.supportButton}
               icon={
-                <Icon
+                <MaterialCommunityIcons
                   name="help-circle"
                   size={20}
                   color={Colors.primaryColor}

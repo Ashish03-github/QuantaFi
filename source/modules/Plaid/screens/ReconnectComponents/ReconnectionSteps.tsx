@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {FormatListNumbered} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -19,7 +19,7 @@ const ReconnectionSteps: React.FC<ReconnectionStepsProps> = ({steps}) => {
   return (
     <View style={styles.sectionContainer}>
       <View style={styles.sectionHeader}>
-        <Icon name="format-list-numbered" size={20} color={Colors.primaryColor} />
+        <FormatListNumbered size={20} color={Colors.primaryColor} />
         <Text style={styles.sectionTitle}>Reconnection Steps</Text>
       </View>
 

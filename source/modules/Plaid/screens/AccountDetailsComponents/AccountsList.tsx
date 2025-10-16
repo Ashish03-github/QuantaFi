@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {BankOff} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -27,7 +27,7 @@ const AccountsList: React.FC<AccountsListProps> = ({
   if (!accounts || accounts.length === 0) {
     return (
       <View style={styles.emptyAccountsState}>
-        <Icon name="bank-off" size={48} color={Colors.textGrey} />
+        <BankOff size={48} color={Colors.textGrey} />
         <Text style={styles.emptyStateText}>No accounts connected</Text>
       </View>
     );

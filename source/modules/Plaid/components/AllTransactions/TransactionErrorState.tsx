@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {AlertCircleOutline, Refresh} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -22,7 +22,7 @@ const TransactionErrorState: React.FC<TransactionErrorStateProps> = ({
 
   return (
     <View style={styles.emptyTransactionsState}>
-      <Icon name="alert-circle-outline" size={64} color={Colors.lightRed} />
+      <AlertCircleOutline size={64} color={Colors.lightRed} />
       <Text style={styles.emptyTransactionsTitle}>Failed to Load</Text>
       <Text style={styles.emptyTransactionsMessage}>
         {errorMessage || 'Unable to fetch transactions'}
@@ -31,7 +31,7 @@ const TransactionErrorState: React.FC<TransactionErrorStateProps> = ({
         style={styles.retryButton}
         onPress={onRetry}
         activeOpacity={0.7}>
-        <Icon name="refresh" size={20} color={Colors.white} />
+        <Refresh size={20} color={Colors.white} />
         <Text style={styles.retryButtonText}>Retry</Text>
       </TouchableOpacity>
     </View>

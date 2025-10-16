@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {AlertCircle, Refresh} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -22,7 +22,7 @@ const PlaidErrorState: React.FC<PlaidErrorStateProps> = ({
 
   return (
     <View style={styles.errorContainer}>
-      <Icon name="alert-circle" size={48} color={Colors.lightRed} />
+      <AlertCircle size={48} color={Colors.lightRed} />
       <Text style={styles.errorTitle}>Unable to Load Accounts</Text>
       <Text style={styles.errorMessage}>
         {errorMessage || 'Something went wrong'}
@@ -31,7 +31,7 @@ const PlaidErrorState: React.FC<PlaidErrorStateProps> = ({
         style={styles.retryButton}
         onPress={onRetry}
         activeOpacity={0.7}>
-        <Icon name="refresh" size={20} color={Colors.white} />
+        <Refresh size={20} color={Colors.white} />
         <Text style={styles.retryButtonText}>Retry</Text>
       </TouchableOpacity>
     </View>

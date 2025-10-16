@@ -17,6 +17,7 @@ import {useTheme} from '../../../hooks';
 import {scale, verticalScale} from '../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {SyncStatusIndicatorProps} from '../types';
+import {Refresh, RefreshCw} from '../assets';
 
 const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
   status,
@@ -180,7 +181,7 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
           onPress={onSync}
           activeOpacity={0.7}
           disabled={isLoading}>
-          <Icon name="refresh" size={20} color={Colors.primaryColor} />
+          <RefreshCw size={20} color={Colors.primaryColor} />
         </TouchableOpacity>
       )}
     </View>

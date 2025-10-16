@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {LightbulbOnOutline, CheckCircle} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -19,13 +19,13 @@ const ReconnectionTips: React.FC<ReconnectionTipsProps> = ({tips}) => {
   return (
     <View style={styles.sectionContainer}>
       <View style={styles.sectionHeader}>
-        <Icon name="lightbulb-on-outline" size={20} color={Colors.orange} />
+        <LightbulbOnOutline size={20} color={Colors.orange} />
         <Text style={styles.sectionTitle}>Helpful Tips</Text>
       </View>
 
       {tips.map((tip, index) => (
         <View key={index} style={styles.tipItem}>
-          <Icon name="check-circle" size={16} color={Colors.green} />
+          <CheckCircle size={16} color={Colors.green} />
           <Text style={styles.tipText}>{tip}</Text>
         </View>
       ))}

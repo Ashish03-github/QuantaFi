@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {CheckCircle} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {
@@ -24,7 +24,7 @@ const PlaidSuccessMessage: React.FC<PlaidSuccessMessageProps> = ({
 
   return (
     <View style={styles.successContainer}>
-      <Icon name="check-circle" size={48} color={Colors.green} />
+      <CheckCircle size={48} color={Colors.green} />
       <Text style={styles.successTitle}>Bank Account Connected!</Text>
       <Text style={styles.successMessage}>
         Your account has been securely linked and transactions are being

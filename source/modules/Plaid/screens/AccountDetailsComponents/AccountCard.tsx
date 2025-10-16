@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -36,7 +36,7 @@ const AccountCard: React.FC<AccountCardProps> = ({
         <View style={styles.accountCardTop}>
           <View style={styles.accountCardLeft}>
             <View style={styles.accountIconCircle}>
-              <Icon
+              <MaterialCommunityIcons
                 name={getAccountIcon(account.type, account.subtype)}
                 size={24}
                 color={Colors.primaryColor}

@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {CheckCircle} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -26,7 +26,7 @@ const DuplicateEmptyState: React.FC<DuplicateEmptyStateProps> = ({filter}) => {
 
   return (
     <View style={styles.emptyState}>
-      <Icon name="check-circle" size={64} color={Colors.green} />
+      <CheckCircle size={64} color={Colors.green} />
       <Text style={styles.emptyStateTitle}>No Duplicates Found</Text>
       <Text style={styles.emptyStateMessage}>{getMessage()}</Text>
     </View>

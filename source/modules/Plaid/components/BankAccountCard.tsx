@@ -12,7 +12,6 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import React, {useState, useEffect} from 'react';
-import Icon from 'react-native-vector-icons/Feather';
 import {useTheme} from '../../../hooks';
 import {InstitutionConnection} from '../types';
 import {moderateScale, scale, verticalScale} from '../../../theme/scale';
@@ -29,6 +28,8 @@ import useManualSync from '../hooks/useManualSync';
 import useReconnectBank from '../hooks/useReconnectBank';
 import useAccountBalances from '../hooks/useAccountBalances';
 import SyncStatusIndicator from './SyncStatusIndicator';
+import Icon from 'react-native-vector-icons/Feather';
+import {Refresh, RefreshCw} from '../assets';
 
 /**
  * Format timestamp to relative time (e.g., "2 hours ago", "3 days ago")
@@ -339,11 +340,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                       style={[styles.syncIconButton]}
                       onPress={handleSync}
                       activeOpacity={0.7}>
-                      <Icon
-                        size={16}
-                        name="refresh-cw"
-                        color={Colors.primaryColor}
-                      />
+                      <Refresh size={16} color={Colors.primaryColor} />
                     </TouchableOpacity>
                     <View
                       style={{

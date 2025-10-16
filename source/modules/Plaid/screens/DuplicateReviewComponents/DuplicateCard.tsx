@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {ApproximatelyEqual} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -49,7 +49,7 @@ const DuplicateCard: React.FC<DuplicateCardProps> = ({duplicate, onPress}) => {
           </Text>
         </View>
 
-        <Icon name="approximately-equal" size={24} color={Colors.textGrey} />
+        <ApproximatelyEqual size={24} color={Colors.textGrey} />
 
         <View style={styles.transactionColumn}>
           <Text style={styles.merchantName} numberOfLines={1}>

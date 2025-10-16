@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {LightbulbOn, CheckCircle} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -22,13 +22,13 @@ const ErrorSuggestions: React.FC<ErrorSuggestionsProps> = ({suggestions}) => {
     <View style={styles.errorSuggestionsContainer}>
       <View style={styles.suggestionsTitleContainer}>
         <View style={styles.suggestionNumber}>
-          <Icon name="lightbulb-on" size={12} color={Colors.backgroundColor} />
+          <LightbulbOn size={12} color={Colors.backgroundColor} />
         </View>
         <Text style={styles.errorSuggestionsTitle}>Troubleshooting Tips</Text>
       </View>
       {suggestions.map((suggestion, index) => (
         <View key={index} style={styles.errorSuggestionItem}>
-          <Icon name="check-circle" size={16} color={Colors.primaryColor} />
+          <CheckCircle size={16} color={Colors.primaryColor} />
           <Text style={styles.errorSuggestionText}>{suggestion}</Text>
         </View>
       ))}

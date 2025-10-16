@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, TouchableOpacity, Text, StyleSheet, ActivityIndicator} from 'react-native';
-import Icon from 'react-native-vector-icons/Feather';
+import {RefreshCw} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -37,7 +37,7 @@ const BankCardActions: React.FC<BankCardActionsProps> = ({
           <ActivityIndicator size="small" color={Colors.white} />
         ) : (
           <>
-            <Icon name="refresh-cw" size={16} color={Colors.white} />
+            <RefreshCw size={16} color={Colors.white} />
             <Text style={styles.reconnectButtonText}>Reconnect</Text>
           </>
         )}
@@ -54,7 +54,7 @@ const BankCardActions: React.FC<BankCardActionsProps> = ({
       {isSyncing ? (
         <ActivityIndicator size="small" color={Colors.primaryColor} />
       ) : (
-        <Icon name="refresh-cw" size={16} color={Colors.primaryColor} />
+        <RefreshCw size={16} color={Colors.primaryColor} />
       )}
     </TouchableOpacity>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {ShieldCheck} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
@@ -14,7 +14,7 @@ const DataProtectionGuarantee: React.FC = () => {
 
   return (
     <View style={styles.guaranteeContainer}>
-      <Icon name="shield-check" size={20} color={Colors.green} />
+      <ShieldCheck size={20} color={Colors.green} />
       <View style={styles.guaranteeTextContainer}>
         <Text style={styles.guaranteeTitle}>Data Protection Guarantee</Text>
         <Text style={styles.guaranteeText}>

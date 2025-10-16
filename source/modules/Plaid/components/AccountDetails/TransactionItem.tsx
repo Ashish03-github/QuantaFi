@@ -3,7 +3,8 @@ import React from 'react';
 import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import {Transaction} from '../../types';
 import {useTheme} from '../../../../hooks';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {ClockOutline, Alert} from '../../assets';
 import {format, parseISO} from 'date-fns';
 
 interface TransactionItemProps {
@@ -132,7 +133,7 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
                 : 'rgba(78, 210, 139, 0.08)',
             },
           ]}>
-          <Icon
+          <MaterialCommunityIcons
             name={categoryIcon}
             size={16}
             color={item.isExpense ? Colors.lightRed : Colors.green}
@@ -153,14 +154,14 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
               <View style={styles.transactionBadgesRow}>
                 {/* {item.pending && (
                   <View style={styles.pendingBadge}>
-                    <Icon name="clock-outline" size={8} color={Colors.orange} />
+                    <ClockOutline size={8} color={Colors.orange} />
                     <Text style={styles.pendingBadgeText}>Pending</Text>
                   </View>
                 )} */}
 
                 {true && (
                   <View style={styles.duplicateBadge}>
-                    <Icon name="alert" size={8} color={Colors.orange} />
+                    <Alert size={8} color={Colors.orange} />
                     <Text style={styles.duplicateBadgeText}>Duplicate</Text>
                   </View>
                 )}

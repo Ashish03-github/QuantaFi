@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {ThemeLayout} from '../../../../theme/theme.type';
@@ -22,7 +22,7 @@ const ErrorIconDisplay: React.FC<ErrorIconDisplayProps> = ({
   return (
     <View style={styles.statusIconContainer}>
       <View style={[styles.statusIconBackground, {backgroundColor}]}>
-        <Icon name={iconName} size={80} color={iconColor} />
+        <MaterialCommunityIcons name={iconName} size={80} color={iconColor} />
       </View>
     </View>
   );

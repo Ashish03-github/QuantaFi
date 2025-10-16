@@ -1,7 +1,6 @@
 import React from 'react';
-import Svg, {G, Path, Polygon} from 'react-native-svg';
-import {IconProps} from '../types';
-import MaterialDesignIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {IconProps} from '../types/commonTypes';
 import {scale} from '../../../theme/scale';
 
 const Bank = ({
@@ -11,7 +10,12 @@ const Bank = ({
   color = '#88E1FA',
 }: IconProps) => {
   return (
-    <MaterialDesignIcons name={iconName} size={scale(size)} color={color} />
+    <MaterialCommunityIcons
+      testID={testID}
+      name={iconName}
+      size={scale(size)}
+      color={color}
+    />
   );
 };
 
