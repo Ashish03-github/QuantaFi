@@ -115,6 +115,13 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
         accountCount={accounts.length}
       />
 
+      <View style={styles.simpleHeader}>
+        <Text style={styles.simpleHeaderTitle}>Connected Banks</Text>
+        <View style={styles.simpleCountBadge}>
+          <Text style={styles.simpleCountText}>{accounts.length}</Text>
+        </View>
+      </View>
+
       <View style={styles.accountListContainer}>
         {displayAccounts.map((account, index) => (
           <BankAccountCard
@@ -168,6 +175,31 @@ const stylesFn = (
     //   lineHeight: scale(24),
     //   marginBottom: verticalScale(24),
     // },
+
+    simpleHeader: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentBetween,
+      // marginBottom: verticalScale(12),
+    },
+    simpleHeaderTitle: {
+      ...Fonts.sz14,
+      ...Fonts.font600,
+      color: Colors.white,
+    },
+    simpleCountBadge: {
+      width: scale(24),
+      height: scale(24),
+      borderRadius: scale(12),
+      backgroundColor: 'rgba(136, 225, 250, 0.2)',
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsCenter,
+    },
+    simpleCountText: {
+      ...Fonts.sz12,
+      ...Fonts.font600,
+      color: Colors.primaryColor,
+    },
 
     // Success
 

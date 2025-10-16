@@ -63,9 +63,9 @@ const PlaidAccountsHeader: React.FC<PlaidAccountsHeaderProps> = ({
         <Text style={styles.subTextStyles}>
           Manage and sync your bank account securely.
         </Text>
-        <Text style={styles.subTextStyles}>
+        {/* <Text style={styles.subTextStyles}>
           {accountCount} {accountCount === 1 ? 'bank' : 'banks'} connected
-        </Text>
+        </Text> */}
       </View>
     </View>
   );
