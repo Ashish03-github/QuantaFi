@@ -16,56 +16,132 @@ interface TransactionItemProps {
 }
 
 // Helper function to get category icon
+// Enhanced with comprehensive category-to-icon mapping
 const getCategoryIcon = (category: string | null): string => {
   if (!category) return 'cash';
 
   const categoryLower = category.toLowerCase();
 
-  // Food & Dining
+  // Income - Money related icons
   if (
-    categoryLower.includes('food') ||
-    categoryLower.includes('restaurant') ||
-    categoryLower.includes('dining') ||
-    categoryLower.includes('groceries')
+    categoryLower.includes('income') ||
+    categoryLower.includes('payroll') ||
+    categoryLower.includes('salary') ||
+    categoryLower.includes('deposit') ||
+    categoryLower.includes('refund') ||
+    categoryLower.includes('dividend') ||
+    categoryLower.includes('reimbursement')
   ) {
-    return 'food-fork-drink';
-  }
-  // Transportation
-  if (
-    categoryLower.includes('transport') ||
-    categoryLower.includes('gas') ||
-    categoryLower.includes('automotive')
-  ) {
-    return 'car';
-  }
-  // Shopping
-  if (
-    categoryLower.includes('shop') ||
-    categoryLower.includes('retail') ||
-    categoryLower.includes('general_merchandise')
-  ) {
-    return 'shopping';
-  }
-  // Entertainment
-  if (
-    categoryLower.includes('entertainment') ||
-    categoryLower.includes('recreation')
-  ) {
-    return 'movie-open';
-  }
-  // Bills & Utilities
-  if (categoryLower.includes('bill') || categoryLower.includes('utilities')) {
-    return 'receipt';
-  }
-  // Transfer
-  if (categoryLower.includes('transfer')) {
-    return 'bank-transfer';
-  }
-  // Income
-  if (categoryLower.includes('income') || categoryLower.includes('payroll')) {
     return 'cash-plus';
   }
 
+  // Food & Dining - Food related icons
+  if (
+    categoryLower.includes('food') ||
+    categoryLower.includes('drink') ||
+    categoryLower.includes('restaurant') ||
+    categoryLower.includes('dining') ||
+    categoryLower.includes('groceries') ||
+    categoryLower.includes('grocery') ||
+    categoryLower.includes('cafe') ||
+    categoryLower.includes('coffee') ||
+    categoryLower.includes('bakery') ||
+    categoryLower.includes('bar') ||
+    categoryLower.includes('pub')
+  ) {
+    return 'food-fork-drink';
+  }
+
+  // Transportation - Car/Vehicle related icons
+  if (
+    categoryLower.includes('transport') ||
+    categoryLower.includes('gas') ||
+    categoryLower.includes('fuel') ||
+    categoryLower.includes('automotive') ||
+    categoryLower.includes('auto') ||
+    categoryLower.includes('vehicle') ||
+    categoryLower.includes('parking') ||
+    categoryLower.includes('taxi') ||
+    categoryLower.includes('uber') ||
+    categoryLower.includes('lyft')
+  ) {
+    return 'car';
+  }
+
+  // Shopping - Shopping bag icon
+  if (
+    categoryLower.includes('shop') ||
+    categoryLower.includes('retail') ||
+    categoryLower.includes('general_merchandise') ||
+    categoryLower.includes('merchandise') ||
+    categoryLower.includes('store') ||
+    categoryLower.includes('mall')
+  ) {
+    return 'shopping';
+  }
+
+  // Entertainment - Entertainment icons
+  if (
+    categoryLower.includes('entertainment') ||
+    categoryLower.includes('recreation') ||
+    categoryLower.includes('movie') ||
+    categoryLower.includes('cinema') ||
+    categoryLower.includes('theater') ||
+    categoryLower.includes('game') ||
+    categoryLower.includes('sport') ||
+    categoryLower.includes('gym') ||
+    categoryLower.includes('fitness')
+  ) {
+    return 'movie-open';
+  }
+
+  // Bills & Utilities - Receipt icon
+  if (
+    categoryLower.includes('bill') ||
+    categoryLower.includes('utilities') ||
+    categoryLower.includes('utility') ||
+    categoryLower.includes('electric') ||
+    categoryLower.includes('water') ||
+    categoryLower.includes('internet') ||
+    categoryLower.includes('phone') ||
+    categoryLower.includes('insurance')
+  ) {
+    return 'receipt';
+  }
+
+  // Transfer - Bank transfer icon
+  if (
+    categoryLower.includes('transfer') ||
+    categoryLower.includes('payment') ||
+    categoryLower.includes('venmo') ||
+    categoryLower.includes('paypal') ||
+    categoryLower.includes('zelle')
+  ) {
+    return 'bank-transfer';
+  }
+
+  // Travel
+  if (
+    categoryLower.includes('travel') ||
+    categoryLower.includes('hotel') ||
+    categoryLower.includes('flight') ||
+    categoryLower.includes('airline')
+  ) {
+    return 'airplane';
+  }
+
+  // Healthcare
+  if (
+    categoryLower.includes('health') ||
+    categoryLower.includes('medical') ||
+    categoryLower.includes('pharmacy') ||
+    categoryLower.includes('doctor') ||
+    categoryLower.includes('hospital')
+  ) {
+    return 'medical-bag';
+  }
+
+  // Default - Generic cash icon
   return 'cash';
 };
 

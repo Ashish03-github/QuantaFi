@@ -1,5 +1,11 @@
 import React, {useState, useEffect} from 'react';
-import {View, StyleSheet, ScrollView, Text} from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {useTheme} from '../../../hooks';
 import {DrawerNavigation} from '../../../navigation';
@@ -14,6 +20,7 @@ import {
   PlaidAccountsHeader,
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 interface PlaidIntegrationSectionProps {
   /** Compact mode for dashboard/home screen */
@@ -139,6 +146,24 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
         </View>
       </View>
 
+      {/* <View style={styles.simpleHeader}>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <Text style={styles.simpleHeaderTitle}>Connected Banks</Text>
+          <View style={styles.simpleCountBadge}>
+            <Text style={styles.simpleCountText}>{accounts.length}</Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={styles.viewAllTransactionsButton}
+          onPress={() => {}}
+          activeOpacity={0.7}>
+          <Text style={styles.viewAllTransactionsText}>
+            View All Transactions
+          </Text>
+          <Icon name="chevron-right" size={20} color={Colors.primaryColor} />
+        </TouchableOpacity>
+      </View> */}
+
       <View style={styles.accountListContainer}>
         {displayAccounts.map((account, index) => (
           <BankAccountCard
@@ -207,6 +232,7 @@ const stylesFn = (
     simpleCountBadge: {
       width: scale(24),
       height: scale(24),
+      marginLeft: scale(10),
       borderRadius: scale(12),
       backgroundColor: 'rgba(136, 225, 250, 0.2)',
       ...Layout.justifyContentCenter,
@@ -216,6 +242,30 @@ const stylesFn = (
       ...Fonts.sz12,
       ...Fonts.font600,
       color: Colors.primaryColor,
+    },
+    viewAllTransactionsButton: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
+      backgroundColor: 'transparent',
+      borderRadius: 0,
+      // paddingVertical: verticalScale(14),
+      // marginTop: verticalScale(12),
+      marginBottom: 0,
+      // gap: scale(6),
+      borderWidth: 0,
+      borderTopWidth: 1,
+      borderTopColor: 'rgba(136, 225, 250, 0.08)',
+      shadowColor: 'transparent',
+      shadowOpacity: 0,
+      elevation: 0,
+    },
+    viewAllTransactionsText: {
+      ...Fonts.sz12,
+      ...Fonts.font500,
+      color: Colors.primaryColor,
+      letterSpacing: 0,
+      textTransform: 'none',
     },
 
     // Success

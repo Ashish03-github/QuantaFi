@@ -96,7 +96,7 @@ const stylesFn = (
       ...Layout.row,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentBetween,
-      paddingVertical: scale(14),
+      paddingVertical: scale(10),
       paddingHorizontal: scale(14),
       paddingBottom: scale(10),
     },
@@ -133,7 +133,7 @@ const stylesFn = (
     accountBalanceRow: {
       ...Layout.row,
       backgroundColor: 'rgba(0, 88, 113, 0.4)',
-      paddingVertical: verticalScale(6),
+      paddingVertical: verticalScale(4),
       paddingHorizontal: scale(14),
       borderTopWidth: scale(1),
       borderTopColor: 'rgba(136, 225, 250, 0.2)',

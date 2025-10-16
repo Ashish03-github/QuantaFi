@@ -28,7 +28,7 @@ interface AllTransactionsContentProps {
   itemId?: string;
   accountId?: string;
   onImport?: (months: number) => void;
-  useMockData?: boolean;
+  useMockData?: boolean; // Keep for backward compatibility, default to false
 }
 
 interface GroupedTransaction {
@@ -60,7 +60,8 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     error: transactionsError,
   } = useGetBankTransactions();
 
-  // Use mock data if enabled, otherwise use API data
+  // Use mock data only if explicitly enabled, otherwise use API data (default)
+  // The API data is now transformed to include all required UI fields
   const transactions = useMockData ? mockTransactions : apiTransactions;
 
   // Duplicate detection

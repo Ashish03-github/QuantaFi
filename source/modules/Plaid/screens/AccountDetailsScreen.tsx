@@ -140,7 +140,7 @@ const AccountDetailsScreen: React.FC = () => {
           <AllTransactionsContent
             itemId={data?.itemId}
             onImport={handleImportFromTransactionSheet}
-            useMockData={true}
+            useMockData={false} // Using real API data with automatic fallbacks
           />
         ) : (
           <></>
@@ -188,7 +188,7 @@ const AccountDetailsScreen: React.FC = () => {
             itemId={data?.itemId}
             onViewAllPress={() => setShowAllTransactions(true)}
             maxTransactions={3}
-            useMockData={true}
+            useMockData={false} // Using real API data with automatic fallbacks
           />
         </View>
       </Animated.ScrollView>
