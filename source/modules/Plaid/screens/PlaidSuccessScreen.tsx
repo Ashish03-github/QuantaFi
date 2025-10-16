@@ -35,10 +35,11 @@ interface Transaction {
 }
 
 type PlaidSuccessProps = {
-  data: LinkSuccess;
+  data?: LinkSuccess;
+  onGoBack?: () => void | Promise<void>;
 };
 
-const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
+const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data, onGoBack}) => {
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
@@ -71,7 +72,11 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
   };
 
   const handleGoBack = () => {
-    navigation.goBack();
+    if (onGoBack) {
+      onGoBack();
+    } else {
+      navigation.goBack();
+    }
   };
 
   const handleImportComplete = () => {
@@ -122,13 +127,13 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
 
         <View style={styles.statusDetailsBox}>
           <View style={styles.statusDetailRow}>
-            <Bank size={20} color={Colors.primaryColor} />
+            <Bank size={16} color={Colors.primaryColor} />
             <Text style={styles.statusDetailLabel}>Institution:</Text>
             <Text style={styles.statusDetailValue}>{institutionName}</Text>
           </View>
 
           <View style={styles.statusDetailRow}>
-            <CalendarCheck size={20} color={Colors.primaryColor} />
+            <CalendarCheck size={16} color={Colors.primaryColor} />
             <Text style={styles.statusDetailLabel}>Connected On:</Text>
             <Text style={styles.statusDetailValue}>{connectionDate}</Text>
           </View>
@@ -136,7 +141,7 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
           <View style={styles.statusDetailRow}>
             <MaterialCommunityIcons
               name="credit-card-multiple"
-              size={20}
+              size={16}
               color={Colors.primaryColor}
             />
             <Text style={styles.statusDetailLabel}>Accounts Linked:</Text>
@@ -147,7 +152,7 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
 
           {totalBalance !== undefined && (
             <View style={styles.statusDetailRow}>
-              <CashMultiple size={20} color={Colors.green} />
+              <CashMultiple size={16} color={Colors.green} />
               <Text style={styles.statusDetailLabel}>Total Balance:</Text>
               <Text style={[styles.statusDetailValue, {color: Colors.green}]}>
                 {formatCurrency(totalBalance)}
@@ -246,7 +251,7 @@ const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
                 )} */}
 
         <View style={styles.securityBadgeContainer}>
-          <ShieldCheck size={18} color={Colors.green} />
+          <ShieldCheck size={16} color={Colors.green} />
           <Text style={styles.securityBadgeText}>
             256-bit encryption • Bank-level security • Data never stored
           </Text>

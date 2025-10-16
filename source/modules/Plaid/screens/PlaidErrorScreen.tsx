@@ -22,7 +22,6 @@ import {
   getErrorDetails,
   ErrorType,
 } from './ErrorScreenComponents/errorDetailsHelper';
-import {usePlaidLinkController} from '../controllers';
 
 interface PlaidErrorScreenProps {
   route?: {
@@ -36,16 +35,16 @@ interface PlaidErrorScreenProps {
       technicalDetails?: string;
     };
   };
+  onGoBack?: () => void | Promise<void>;
 }
 
-const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
+const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route, onGoBack}) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
   const navigation = useNavigation<DrawerNavigation>();
-  const {setIsPlaidConnectionFailed} = usePlaidLinkController();
 
   const errorType = route?.params?.errorType || 'general';
   const customErrorMessage = route?.params?.errorMessage;
@@ -95,9 +94,11 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
   // };
 
   const handleGoBack = () => {
-    console.log('Back');
-    setIsPlaidConnectionFailed(false);
-    navigation.navigate('BankAccounts');
+    if (onGoBack) {
+      onGoBack();
+    } else {
+      navigation.navigate('BankAccounts');
+    }
   };
 
   return (

@@ -47,6 +47,8 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     isPlaidConnected,
     isLoading: isLinking,
     isPlaidConnectionFailed,
+    setIsplaidConnected,
+    setIsPlaidConnectionFailed,
   } = usePlaidLinkController();
 
   const {
@@ -84,6 +86,18 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     }
   };
 
+  // Handle go back from success screen
+  const handleSuccessGoBack = async () => {
+    setIsplaidConnected(false);
+    await fetchAccounts();
+  };
+
+  // Handle go back from error screen
+  const handleErrorGoBack = async () => {
+    setIsPlaidConnectionFailed(false);
+    await fetchAccounts();
+  };
+
   // Screen loading
   if (isFetchingAccounts && !hasAccounts) {
     return <PlaidLoadingState />;
@@ -95,14 +109,16 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   }
 
   // Connection Success
-  if (isPlaidConnected) {
-    return <PlaidSuccessScreen data={plaidData} />;
+  if (isPlaidConnected && plaidData) {
+    return (
+      <PlaidSuccessScreen data={plaidData} onGoBack={handleSuccessGoBack} />
+    );
   }
 
   // Connection Failure
   if (isPlaidConnectionFailed) {
     console.log('Plaid Connection Failed =>', isPlaidConnectionFailed);
-    return <PlaidErrorScreen />;
+    return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
   // Has bank account list
