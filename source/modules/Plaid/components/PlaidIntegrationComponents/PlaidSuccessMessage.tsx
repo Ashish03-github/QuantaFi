@@ -3,7 +3,11 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 
 interface PlaidSuccessMessageProps {
   onViewAccounts: () => void;
@@ -23,7 +27,8 @@ const PlaidSuccessMessage: React.FC<PlaidSuccessMessageProps> = ({
       <Icon name="check-circle" size={48} color={Colors.green} />
       <Text style={styles.successTitle}>Bank Account Connected!</Text>
       <Text style={styles.successMessage}>
-        Your account has been securely linked and transactions are being imported.
+        Your account has been securely linked and transactions are being
+        imported.
       </Text>
       <TouchableOpacity
         style={styles.successButton}
@@ -42,6 +47,7 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     successContainer: {
+      flex: 1,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
       paddingVertical: verticalScale(40),
@@ -78,4 +84,3 @@ const stylesFn = (
   });
 
 export default PlaidSuccessMessage;
-

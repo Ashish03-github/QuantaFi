@@ -314,19 +314,20 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     },
     securityBadgeContainer: {
         ...Layout.row,
-        ...Layout.alignItemsCenter,
-        ...Layout.justifyContentCenter,
+        // ...Layout.alignItemsCenter,
+        // ...Layout.justifyContentCenter,
         backgroundColor: 'rgba(78, 210, 139, 0.1)',
-        borderRadius: scale(20),
-        padding: scale(12),
+        borderRadius: scale(50),
+        paddingHorizontal: scale(20),
+        paddingVertical: scale(16),
         marginTop: verticalScale(20),
     },
     securityBadgeText: {
         ...Fonts.sz11,
         ...Fonts.font400,
         color: Colors.green,
-        marginLeft: scale(8),
-        textAlign: 'center',
+        // marginLeft: scale(8),
+        // textAlign: 'center',
     },
 })
 

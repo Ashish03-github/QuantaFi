@@ -1,97 +1,114 @@
-import React from "react";
+import React, { useState, useCallback, useRef } from "react";
 import { PlaidError } from "../types";
-import { useState } from "react";
-import { create, LinkIOSPresentationStyle, LinkLogLevel, open, destroy } from "react-native-plaid-link-sdk";
-import { useToast } from "../../../hooks";
-import useCreatePlaidLinkToken from "../hooks/useCreatePlaidLinkToken";
-import useExchangePlaidLinkToken from "../hooks/useExchangePlaidLinkToken";
+import { create, open, destroy, LinkIOSPresentationStyle, LinkLogLevel } from "react-native-plaid-link-sdk";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
+import { useToast } from "../../../hooks";
+
+import useCreatePlaidLinkToken from "../hooks/useCreatePlaidLinkToken";
+import useExchangePlaidLinkToken from "../hooks/useExchangePlaidLinkToken";
 import { useGetBankAccounts, useGetBankTransactions, useSyncTransactions } from "../hooks";
-import useDisconnectBankAccount from "../hooks/useDisconnectBankAccount";
+// import useDisconnectBankAccount from "../hooks/useDisconnectBankAccount";
 
 const usePlaidLinkController = () => {
     const [error, setError] = useState<PlaidError | null>(null);
-    const { showToast } = useToast();
     const [isPlaidLoading, setIsPlaidLoading] = useState(false);
+    const [isPlaidConnected, setIsplaidConnected] = useState(false)
+    const [isPlaidConnectionFailed, setIsPlaidConnectionFailed] = useState(false)
+    const { showToast } = useToast();
+
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
-    const { createLinkToken, isLoading } = useCreatePlaidLinkToken()
-    const { isFetchingAccounts, fetchAccounts } = useGetBankAccounts()
-    const { isExchangingToken, exchangePublicToken } = useExchangePlaidLinkToken()
-    const { isTransactionSyncIsLoading, syncTransactions } = useSyncTransactions()
-    const { isFetchingTransactions, fetchTransactions } = useGetBankTransactions()
-    // const { isDisconnectionInProgress, disconnectBankAccount } = useDisconnectBankAccount()
 
-    // React.useEffect(() => {
-    //     disconnectBankAccount()
-    // }, [])
+    const { createLinkToken, isLoading: isCreatingToken } = useCreatePlaidLinkToken();
+    const { exchangePublicToken, isExchangingToken } = useExchangePlaidLinkToken();
+    const { fetchAccounts } = useGetBankAccounts();
+    const { fetchTransactions } = useGetBankTransactions();
+    const { syncTransactions } = useSyncTransactions();
+    // const { disconnectBankAccount } = useDisconnectBankAccount();
 
-    // initialize plaid link
-    const linkBankAccount = async () => {
+    const cachedLinkToken = useRef<string | null>(null);
+
+    const preloadPlaidLink = useCallback(async () => {
+        if (cachedLinkToken.current) return;
+
+        try {
+            const res = await createLinkToken();
+            cachedLinkToken.current = res?.link_token || null;
+        } catch (err) {
+            console.error("Failed to preload Plaid Link:", err);
+        }
+    }, [createLinkToken]);
+
+
+    async function initiatateLinkProcess() {
         if (!userDetails?.accessToken) {
-            showToast('error', 'Please log in to connect your bank account.');
+            showToast("error", "Please log in to connect your bank account.");
             return;
         }
 
         try {
             setIsPlaidLoading(true);
-            await openPlaidLink();
-        } catch (error) {
-            console.error('Error opening Plaid Link:', error);
-        } finally {
-            setIsPlaidLoading(false);
-        }
-    };
 
-    // plaid bank linking
-    const openPlaidLink = async () => {
-        try {
-            setError(null);
-            destroy()
+            let linkToken = cachedLinkToken.current;
+            if (!linkToken) {
+                const res = await createLinkToken();
+                linkToken = res?.link_token || '';
+                cachedLinkToken.current = linkToken;
+            }
 
-            const linkTokenResponse = await createLinkToken();
-            const tokenConfiguration = {
-                token: linkTokenResponse?.link_token || '',
+            if (!linkToken) {
+                throw new Error("Failed to create Plaid link token.");
+            }
+
+            // Destroy any existing Plaid instances to avoid memory issues
+            destroy();
+
+            create({
+                token: linkToken,
                 logLevel: LinkLogLevel.ERROR,
-                noLoadingState: false,
-            };
+                noLoadingState: true,
+            });
 
-            const openProps = {
-                onSuccess: async (data: any) => {
-                    console.log('Plaid Link Success:', data);
-                    // if (onSuccess) {
-                    //     onSuccess(success.publicToken, success.metadata);
-                    // }
-                    await exchangePublicToken(data.publicToken)
-                },
-                onExit: (linkExit: any) => {
-                    console.log('Plaid Link Exit:', linkExit);
-                    // if (onExit) {
-                    //     onExit(linkExit.error, linkExit.metadata);
-                    // }
-                },
+            open({
                 iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
                 logLevel: LinkLogLevel.ERROR,
-            };
-
-            create(tokenConfiguration);
-            open(openProps);
-
+                onSuccess: async (plaidData: any) => {
+                    const { publicToken } = plaidData;
+                    console.log("Plaid Data ===>", plaidData)
+                    await exchangePublicToken(publicToken);
+                    await Promise.all([fetchAccounts(), fetchTransactions()]);
+                    setIsplaidConnected(true)
+                },
+                onExit: (exit) => {
+                    console.log("Plaid Link Exit:", exit);
+                    setIsPlaidConnectionFailed(true)
+                },
+            });
         } catch (err: any) {
+            console.error("Plaid Link Error:", err);
             const plaidError: PlaidError = {
-                errorType: 'LINK_ERROR',
-                errorCode: 'OPEN_LINK_FAILED',
+                errorType: "LINK_ERROR",
+                errorCode: "OPEN_LINK_FAILED",
                 errorMessage: err.message,
             };
             setError(plaidError);
-            showToast('error', err.message);
+            showToast("error", err.message);
+        } finally {
+            setIsPlaidLoading(false);
         }
     }
+
+    const linkBankAccount = useCallback(initiatateLinkProcess, [userDetails, showToast, createLinkToken, exchangePublicToken, fetchAccounts, fetchTransactions, syncTransactions]);
 
     return {
         error,
         linkBankAccount,
-        isLoading: isLoading || isPlaidLoading,
+        preloadPlaidLink,
+        isLoading: isCreatingToken || isPlaidLoading || isExchangingToken,
+        isPlaidConnected,
+        setIsplaidConnected,
+        isPlaidConnectionFailed,
+        setIsPlaidConnectionFailed
     };
 };
 

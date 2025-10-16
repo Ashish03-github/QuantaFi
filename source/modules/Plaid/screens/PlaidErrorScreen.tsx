@@ -79,18 +79,18 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
     }
   };
 
-  const handleReconnect = async () => {
-    if (itemId && institutionId) {
-      await initiateReconnection(itemId, institutionId);
-    } else if (institutionName) {
-      navigation.navigate('ReconnectBank', {
-        itemId: itemId || '',
-        institutionId: institutionId || '',
-        institutionName: institutionName,
-        reason: 'expired_token',
-      });
-    }
-  };
+  // const handleReconnect = async () => {
+  //   if (itemId && institutionId) {
+  //     await initiateReconnection(itemId, institutionId);
+  //   } else if (institutionName) {
+  //     navigation.navigate('ReconnectBank', {
+  //       itemId: itemId || '',
+  //       institutionId: institutionId || '',
+  //       institutionName: institutionName,
+  //       reason: 'expired_token',
+  //     });
+  //   }
+  // };
 
   const handleGoBack = () => {
     navigation.navigate('BankAccounts');
@@ -101,33 +101,24 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
   };
 
   return (
-    <Content headerText="Connection Issue" noBottom={true}>
-      <ScrollView
-        style={styles.statusScreenContainer}
-        showsVerticalScrollIndicator={false}>
-        <ErrorIconDisplay
-          iconName={errorDetails.icon}
-          iconColor={errorDetails.color}
-          backgroundColor={errorDetails.bgColor}
-        />
+    <ScrollView
+      style={styles.statusScreenContainer}
+      showsVerticalScrollIndicator={false}>
+      <ErrorIconDisplay
+        iconName={errorDetails.icon}
+        iconColor={errorDetails.color}
+        backgroundColor={errorDetails.bgColor}
+      />
 
-        <View style={styles.statusContentContainer}>
-          <Text style={styles.statusTitleText}>{errorDetails.title}</Text>
-          <Text style={styles.statusMessageText}>{errorDetails.message}</Text>
+      <View style={styles.statusContentContainer}>
+        <Text style={styles.statusTitleText}>{errorDetails.title}</Text>
+        <Text style={styles.statusMessageText}>{errorDetails.message}</Text>
 
-          <ErrorSuggestions suggestions={errorDetails.suggestions} />
-        </View>
+        <ErrorSuggestions suggestions={errorDetails.suggestions} />
+      </View>
 
-        <ErrorActions
-          isReconnectionError={isReconnectionError}
-          onTryAgain={handleTryAgain}
-          onReconnect={handleReconnect}
-          onGoBack={handleGoBack}
-          onContactSupport={handleContactSupport}
-          isReconnecting={isReconnecting}
-        />
-      </ScrollView>
-    </Content>
+      <ErrorActions onGoBack={handleGoBack} />
+    </ScrollView>
   );
 };
 

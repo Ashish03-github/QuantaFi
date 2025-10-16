@@ -178,13 +178,13 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
               //     ? 'bank-check'
               //     : 'bank'
               // }
-              color={
-                requiresReconnection
-                  ? Colors.lightRed
-                  : isActive
-                  ? accountColor.iconColor
-                  : Colors.textGrey
-              }
+              // color={
+              //   requiresReconnection
+              //     ? Colors.lightRed
+              //     : isActive
+              //     ? accountColor.iconColor
+              //     : Colors.textGrey
+              // }
             />
             {/* Requirement 1.4: Status indicator overlays */}
             <View
@@ -219,12 +219,11 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
               numberOfLines={1}
               style={[
                 styles.bankTypeText,
-                {
-                  color: accountColor.iconColor,
-                  fontWeight: '600',
-                },
+                isActive
+                  ? {color: accountColor.iconColor, fontWeight: '600'}
+                  : {color: Colors.lightRed, fontWeight: '600'},
               ]}>
-              {accountTypeLabel}
+              {isActive ? 'Connected' : 'Disconnected'}
             </Text>
             <View style={localStyles.dotSeparator} />
             <Text style={[styles.bankTypeText, {color: Colors.textGrey}]}>
@@ -392,9 +391,9 @@ const localStyles = StyleSheet.create({
     // borderColor: '#1A1A1A', // Dark background color
   },
   dotSeparator: {
-    width: scale(3),
-    height: scale(3),
-    borderRadius: scale(1.5),
+    width: scale(5),
+    height: scale(5),
+    borderRadius: scale(5),
     backgroundColor: '#666',
     marginHorizontal: scale(6),
   },

@@ -20,20 +20,20 @@ const ConnectBank = () => {
         <Text style={styles.linkBankAccountText}>
           Link Your Bank {'\n'} Securely Via Plaid
         </Text>
-        <Text
-          style={[styles.subTextStyles, {textAlign: 'center', marginTop: 10}]}>
-          Connect to 10,000+ financial institutions{'\n'}
-          Bank-grade security with AES-256 encryption
-        </Text>
+        <View style={styles.securityBadgeContainer}>
+          <Text style={[styles.subTextStyles]}>
+            Connect to 10,000+ financial institutions{'\n'}
+            Bank-grade security with AES-256 encryption
+          </Text>
+        </View>
       </View>
       <View style={styles.linkButtonContainer}>
         <Button
           label={isLoading ? 'Connecting...' : 'Link Bank Account'}
-          withGradient={false}
+          withGradient={true}
           onPress={linkBankAccount}
-          textStyle={styles.saveButtonTextStyle}
-          style={styles.saveButtonStyle}
-          disabled={isLoading}
+          textStyle={styles.statusButtonTextStyle}
+          style={styles.statusPrimaryButton}
         />
       </View>
     </View>

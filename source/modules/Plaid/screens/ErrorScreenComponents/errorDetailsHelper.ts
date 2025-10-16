@@ -104,8 +104,7 @@ export const getErrorDetails = ({
         title: 'Bank Unavailable',
         message:
           customErrorMessage ||
-          `${
-            institutionName || 'Your bank'
+          `${institutionName || 'Your bank'
           } is currently experiencing technical difficulties. Please try again later.`,
         icon: 'server-off',
         color: colors.textGrey,
@@ -171,7 +170,7 @@ export const getErrorDetails = ({
       };
     default:
       return {
-        title: 'Connection Error',
+        title: 'Connection Failed',
         message:
           customErrorMessage ||
           'An unexpected error occurred while connecting to your bank account. Please try again.',

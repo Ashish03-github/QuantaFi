@@ -17,7 +17,7 @@ const BankAccountsScreen: React.FC = () => {
   return (
     <Content headerText="Bank Accounts">
       {/* Full Plaid Integration Flow - Non-compact mode */}
-      <PlaidIntegrationSection compact={false} showHeader={false} />
+      <PlaidIntegrationSection compact={false} showHeader={true} />
     </Content>
   );
 };

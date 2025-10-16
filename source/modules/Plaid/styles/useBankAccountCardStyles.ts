@@ -109,7 +109,9 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         width: scale(130),
         height: scale(130),
         borderRadius: scale(130),
-        backgroundColor: Colors.backgroundColor2,
+        borderWidth: 1,
+        borderColor: Colors.primaryColor,
+        backgroundColor: Colors.backgroundColor,
         ...Layout.justifyContentCenter,
         ...Layout.alignItemsCenter
     },
