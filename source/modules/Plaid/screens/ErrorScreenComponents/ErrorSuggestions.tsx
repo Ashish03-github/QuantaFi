@@ -3,7 +3,11 @@ import {View, Text, StyleSheet} from 'react-native';
 import {LightbulbOn, CheckCircle} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 
 interface ErrorSuggestionsProps {
   suggestions: string[];
@@ -63,8 +67,8 @@ const stylesFn = (
       marginRight: scale(10),
     },
     errorSuggestionsTitle: {
-      ...Fonts.sz16,
-      ...Fonts.font600,
+      ...Fonts.sz14,
+      ...Fonts.font500,
       color: Colors.white,
     },
     errorSuggestionItem: {
@@ -73,7 +77,7 @@ const stylesFn = (
       marginBottom: scale(8),
     },
     errorSuggestionText: {
-      ...Fonts.sz14,
+      ...Fonts.sz10,
       ...Fonts.font400,
       color: Colors.textGrey,
       marginLeft: scale(8),
@@ -83,4 +87,3 @@ const stylesFn = (
   });
 
 export default ErrorSuggestions;
-

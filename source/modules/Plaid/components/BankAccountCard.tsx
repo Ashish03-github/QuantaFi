@@ -214,7 +214,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              marginTop: verticalScale(2),
+              // marginTop: verticalScale(2),
             }}>
             <Text
               numberOfLines={1}
@@ -224,7 +224,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                   ? {color: accountColor.iconColor, fontWeight: '600'}
                   : {color: Colors.lightRed, fontWeight: '600'},
               ]}>
-              {isActive ? 'Connected' : 'Disconnected'}
+              {primaryAccount.subtype}
             </Text>
             <View style={localStyles.dotSeparator} />
             <Text style={[styles.bankTypeText, {color: Colors.textGrey}]}>
@@ -350,15 +350,8 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                         // alignItems: 'flex-end',
                         marginTop: verticalScale(5),
                       }}>
-                      <Text style={[styles.accountNumberText, {fontSize: 10}]}>
-                        Last sync
-                      </Text>
-                      <Text
-                        numberOfLines={1}
-                        style={[
-                          styles.amountText,
-                          {fontSize: 12, fontWeight: '600'},
-                        ]}>
+                      <Text style={[styles.accountNumberText]}>Last sync</Text>
+                      <Text numberOfLines={1} style={[styles.amountText]}>
                         {getRelativeTime(lastSyncAt)}
                       </Text>
                     </View>

@@ -3,7 +3,11 @@ import {View, Text, StyleSheet} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 import {InstitutionAccount, AccountBalance} from '../../types';
 
 interface AccountCardProps {
@@ -38,7 +42,7 @@ const AccountCard: React.FC<AccountCardProps> = ({
             <View style={styles.accountIconCircle}>
               <MaterialCommunityIcons
                 name={getAccountIcon(account.type, account.subtype)}
-                size={24}
+                size={16}
                 color={Colors.primaryColor}
               />
             </View>
@@ -92,7 +96,8 @@ const stylesFn = (
       ...Layout.row,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentBetween,
-      padding: scale(14),
+      paddingVertical: scale(14),
+      paddingHorizontal: scale(14),
       paddingBottom: scale(10),
     },
     accountCardLeft: {
@@ -101,8 +106,8 @@ const stylesFn = (
       flex: 1,
     },
     accountIconCircle: {
-      width: scale(48),
-      height: scale(48),
+      width: scale(40),
+      height: scale(40),
       borderRadius: scale(24),
       backgroundColor: 'rgba(136, 225, 250, 0.15)',
       ...Layout.justifyContentCenter,
@@ -115,21 +120,21 @@ const stylesFn = (
       flex: 1,
     },
     accountCardName: {
-      ...Fonts.sz15,
+      ...Fonts.sz14,
       ...Fonts.font600,
       color: Colors.white,
-      marginBottom: verticalScale(3),
+      // marginBottom: verticalScale(3),
     },
     accountCardType: {
-      ...Fonts.sz13,
+      ...Fonts.sz11,
       ...Fonts.font400,
       color: Colors.textGrey,
     },
     accountBalanceRow: {
       ...Layout.row,
       backgroundColor: 'rgba(0, 88, 113, 0.4)',
-      paddingVertical: verticalScale(12),
-      paddingHorizontal: scale(16),
+      paddingVertical: verticalScale(6),
+      paddingHorizontal: scale(14),
       borderTopWidth: scale(1),
       borderTopColor: 'rgba(136, 225, 250, 0.2)',
     },
@@ -144,18 +149,17 @@ const stylesFn = (
       borderRadius: scale(1),
     },
     balanceItemLabel: {
-      ...Fonts.sz10,
+      ...Fonts.sz8,
       ...Fonts.font600,
       color: Colors.primaryColor,
       letterSpacing: 0.8,
       marginBottom: verticalScale(5),
     },
     balanceItemValue: {
-      ...Fonts.sz17,
-      ...Fonts.font700,
+      ...Fonts.sz16,
+      ...Fonts.font600,
       color: Colors.white,
     },
   });
 
 export default AccountCard;
-

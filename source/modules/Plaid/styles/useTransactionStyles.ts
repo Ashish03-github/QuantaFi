@@ -52,12 +52,12 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     enhancedTransactionItem: {
         ...Layout.row,
         backgroundColor: 'transparent',
-        paddingVertical: verticalScale(14),
+        paddingVertical: verticalScale(12),
         paddingHorizontal: 0,
         marginBottom: 0,
         ...Layout.alignItemsCenter,
         borderBottomWidth: 1,
-        borderBottomColor: 'rgba(136, 225, 250, 0.06)',
+        borderBottomColor: 'rgba(136, 225, 250, 0.2)',
     },
     lastTransactionItem: {
         borderBottomWidth: 0,
@@ -132,7 +132,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         color: Colors.orange,
     },
     enhancedTransactionAmount: {
-        ...Fonts.sz15,
+        ...Fonts.sz12,
         ...Fonts.font600,
         letterSpacing: 0,
     },
@@ -153,7 +153,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         borderRadius: 0,
     },
     transactionMetaText: {
-        ...Fonts.sz11,
+        ...Fonts.sz8,
         ...Fonts.font400,
         color: Colors.textGrey,
         textTransform: 'none',
@@ -323,7 +323,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         elevation: 0,
     },
     viewAllTransactionsText: {
-        ...Fonts.sz13,
+        ...Fonts.sz12,
         ...Fonts.font500,
         color: Colors.primaryColor,
         letterSpacing: 0,

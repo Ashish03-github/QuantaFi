@@ -22,6 +22,7 @@ import {
   getErrorDetails,
   ErrorType,
 } from './ErrorScreenComponents/errorDetailsHelper';
+import {usePlaidLinkController} from '../controllers';
 
 interface PlaidErrorScreenProps {
   route?: {
@@ -44,6 +45,7 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
     [Colors, Fonts, Layout],
   );
   const navigation = useNavigation<DrawerNavigation>();
+  const {setIsPlaidConnectionFailed} = usePlaidLinkController();
 
   const errorType = route?.params?.errorType || 'general';
   const customErrorMessage = route?.params?.errorMessage;
@@ -93,11 +95,9 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
   // };
 
   const handleGoBack = () => {
+    console.log('Back');
+    setIsPlaidConnectionFailed(false);
     navigation.navigate('BankAccounts');
-  };
-
-  const handleContactSupport = () => {
-    navigation.navigate('MyProfile');
   };
 
   return (
@@ -117,7 +117,7 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route}) => {
         <ErrorSuggestions suggestions={errorDetails.suggestions} />
       </View>
 
-      <ErrorActions onGoBack={handleGoBack} />
+      <ErrorActions onGoBack={() => handleGoBack()} />
     </ScrollView>
   );
 };
@@ -137,18 +137,18 @@ const stylesFn = (
       paddingHorizontal: scale(10),
     },
     statusTitleText: {
-      ...Fonts.sz28,
+      ...Fonts.sz22,
       ...Fonts.font600,
       color: Colors.white,
       textAlign: 'center',
       marginBottom: verticalScale(16),
     },
     statusMessageText: {
-      ...Fonts.sz16,
+      ...Fonts.sz12,
       ...Fonts.font400,
       color: Colors.textGrey,
       textAlign: 'center',
-      lineHeight: scale(24),
+      // lineHeight: scale(24),
       marginBottom: verticalScale(24),
     },
   });

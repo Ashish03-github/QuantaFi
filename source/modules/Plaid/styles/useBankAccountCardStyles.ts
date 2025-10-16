@@ -23,7 +23,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         marginTop: scale(15),
     },
     bankNameText: {
-        ...Fonts.sz15,
+        ...Fonts.sz14,
         ...Fonts.font600,
         color: Colors.white,
     },
@@ -58,8 +58,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         ...Layout.alignItemsEnd,
     },
     accountNumberText: {
-        ...Fonts.sz14,
-        ...Fonts.font500,
+        ...Fonts.sz8,
+        ...Fonts.font400,
         color: Colors.white,
         textAlign: 'right',
     },
@@ -69,13 +69,13 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         ...Layout.alignItemsEnd,
     },
     amountText: {
-        ...Fonts.sz16,
+        ...Fonts.sz10,
         ...Fonts.font600,
         color: Colors.white,
         textAlign: 'right',
     },
     balanceText: {
-        ...Fonts.sz14,
+        ...Fonts.sz12,
         ...Fonts.font600,
         marginTop: verticalScale(2),
     },

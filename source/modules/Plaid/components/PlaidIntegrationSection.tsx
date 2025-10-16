@@ -41,6 +41,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
 
   // Hooks
   const {
+    plaidData,
     linkBankAccount,
     error: linkError,
     isPlaidConnected,
@@ -95,7 +96,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
 
   // Connection Success
   if (isPlaidConnected) {
-    return <PlaidSuccessScreen />;
+    return <PlaidSuccessScreen data={plaidData} />;
   }
 
   // Connection Failure
@@ -183,7 +184,7 @@ const stylesFn = (
       // marginBottom: verticalScale(12),
     },
     simpleHeaderTitle: {
-      ...Fonts.sz14,
+      ...Fonts.sz12,
       ...Fonts.font600,
       color: Colors.white,
     },

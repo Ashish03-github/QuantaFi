@@ -3,7 +3,11 @@ import {View, Text, StyleSheet} from 'react-native';
 import {BankOff} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 import {InstitutionAccount, AccountBalance} from '../../types';
 import AccountCard from './AccountCard';
 
@@ -71,7 +75,7 @@ const stylesFn = (
       marginBottom: verticalScale(12),
     },
     simpleHeaderTitle: {
-      ...Fonts.sz16,
+      ...Fonts.sz12,
       ...Fonts.font600,
       color: Colors.white,
     },
@@ -102,4 +106,3 @@ const stylesFn = (
   });
 
 export default AccountsList;
-

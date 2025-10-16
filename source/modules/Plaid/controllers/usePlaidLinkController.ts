@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useRef } from "react";
 import { PlaidError } from "../types";
-import { create, open, destroy, LinkIOSPresentationStyle, LinkLogLevel } from "react-native-plaid-link-sdk";
+import { create, open, destroy, LinkIOSPresentationStyle, LinkLogLevel, LinkSuccess } from "react-native-plaid-link-sdk";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import { useToast } from "../../../hooks";
@@ -15,12 +15,13 @@ const usePlaidLinkController = () => {
     const [isPlaidLoading, setIsPlaidLoading] = useState(false);
     const [isPlaidConnected, setIsplaidConnected] = useState(false)
     const [isPlaidConnectionFailed, setIsPlaidConnectionFailed] = useState(false)
+    const [plaidData, setPlaidData] = useState<LinkSuccess>()
     const { showToast } = useToast();
 
     const { userDetails } = useSelector((state: RootState) => state.loginReducer);
 
-    const { createLinkToken, isLoading: isCreatingToken } = useCreatePlaidLinkToken();
     const { exchangePublicToken, isExchangingToken } = useExchangePlaidLinkToken();
+    const { createLinkToken, isLoading: isCreatingToken } = useCreatePlaidLinkToken();
     const { fetchAccounts } = useGetBankAccounts();
     const { fetchTransactions } = useGetBankTransactions();
     const { syncTransactions } = useSyncTransactions();
@@ -72,12 +73,13 @@ const usePlaidLinkController = () => {
             open({
                 iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
                 logLevel: LinkLogLevel.ERROR,
-                onSuccess: async (plaidData: any) => {
-                    const { publicToken } = plaidData;
+                onSuccess: async (plaidResponse) => {
+                    const { publicToken } = plaidResponse;
                     console.log("Plaid Data ===>", plaidData)
+                    setPlaidData(plaidResponse)
                     await exchangePublicToken(publicToken);
-                    await Promise.all([fetchAccounts(), fetchTransactions()]);
                     setIsplaidConnected(true)
+                    // await Promise.all([fetchAccounts(), fetchTransactions()]);
                 },
                 onExit: (exit) => {
                     console.log("Plaid Link Exit:", exit);
@@ -102,6 +104,7 @@ const usePlaidLinkController = () => {
 
     return {
         error,
+        plaidData,
         linkBankAccount,
         preloadPlaidLink,
         isLoading: isCreatingToken || isPlaidLoading || isExchangingToken,

@@ -52,7 +52,7 @@ const PlaidAccountsHeader: React.FC<PlaidAccountsHeaderProps> = ({
               <>
                 <MaterialCommunityIcons
                   name="plus-circle"
-                  size={24}
+                  size={16}
                   color={Colors.primaryColor}
                 />
                 <Text style={styles.addBankButtonText}>Add Bank</Text>
@@ -87,12 +87,12 @@ const stylesFn = (
       flex: 1,
     },
     headingText: {
-      ...Fonts.sz30,
+      ...Fonts.sz24,
       ...Fonts.font600,
       color: Colors.white,
     },
     subTextStyles: {
-      ...Fonts.sz14,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.textGrey,
     },
@@ -100,9 +100,9 @@ const stylesFn = (
       ...Layout.row,
       ...Layout.alignItemsCenter,
       backgroundColor: Colors.backgroundColor2,
-      // paddingHorizontal: scale(16),
+      paddingHorizontal: scale(16),
       // paddingVertical: verticalScale(10),
-      width: scale(120),
+      // width: scale(120),
       height: scale(34),
       borderRadius: scale(30),
       ...Layout.justifyContentCenter,
@@ -111,7 +111,7 @@ const stylesFn = (
       borderColor: Colors.primaryColor,
     },
     addBankButtonText: {
-      ...Fonts.sz14,
+      ...Fonts.sz12,
       ...Fonts.font600,
       color: Colors.primaryColor,
     },

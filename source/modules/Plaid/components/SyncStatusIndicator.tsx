@@ -219,17 +219,17 @@ const stylesFn = (
       flex: 1,
     },
     label: {
-      ...Fonts.sz14,
+      ...Fonts.sz10,
       ...Fonts.font600,
       marginBottom: verticalScale(2),
     },
     labelSmall: {
-      ...Fonts.sz12,
+      ...Fonts.sz8,
       ...Fonts.font500,
       marginLeft: scale(6),
     },
     timeText: {
-      ...Fonts.sz12,
+      ...Fonts.sz10,
       ...Fonts.font400,
       color: Colors.textGrey,
     },

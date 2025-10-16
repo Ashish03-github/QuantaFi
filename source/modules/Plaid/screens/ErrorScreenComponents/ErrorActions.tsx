@@ -33,7 +33,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
   StyleSheet.create({
     statusButtonsContainer: {
       flex: 1,
-      marginTop: verticalScale(90),
+      marginTop: verticalScale(30),
     },
     statusPrimaryButton: {
       borderRadius: scale(100),
@@ -44,7 +44,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
       marginBottom: verticalScale(12),
     },
     statusButtonTextStyle: {
-      ...Fonts.sz18,
+      ...Fonts.sz16,
       ...Fonts.font600,
     },
     statusSecondaryButtonTextStyle: {

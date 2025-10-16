@@ -15,6 +15,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import {useTheme} from '../../../hooks';
 import ImportProgressBottomSheet from '../components/ImportProgressBottomSheet';
 import useHistoricalImport from '../hooks/useHistoricalImport';
+import {LinkSuccess} from 'react-native-plaid-link-sdk';
 
 interface Account {
   id: string;
@@ -33,31 +34,20 @@ interface Transaction {
   category?: string;
 }
 
-interface PlaidSuccessScreenProps {
-  route?: {
-    params?: {
-      institutionName?: string;
-      accountsCount?: number;
-      accounts?: Account[];
-      recentTransactions?: Transaction[];
-      totalBalance?: number;
-      connectionDate?: string;
-    };
-  };
-}
+type PlaidSuccessProps = {
+  data: LinkSuccess;
+};
 
-const PlaidSuccessScreen: React.FC<PlaidSuccessScreenProps> = ({route}) => {
+const PlaidSuccessScreen: React.FC<PlaidSuccessProps> = ({data}) => {
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
   const navigation = useNavigation<DrawerNavigation>();
 
-  const institutionName = route?.params?.institutionName || 'Your bank';
-  const accountsCount = route?.params?.accountsCount || 1;
-  const accounts = route?.params?.accounts || [];
-  const recentTransactions = route?.params?.recentTransactions || [];
-  const totalBalance = route?.params?.totalBalance;
-  const connectionDate =
-    route?.params?.connectionDate || new Date().toLocaleDateString();
+  const institutionName = data?.metadata?.institution?.name || 'Your bank';
+  const accountsCount = data?.metadata?.accounts.length || 1;
+  const accounts = data?.metadata?.accounts || [];
+  const totalBalance = 50000;
+  const connectionDate = new Date().toLocaleDateString();
 
   // Historical Import State
   const [showImportSheet, setShowImportSheet] = useState(false);

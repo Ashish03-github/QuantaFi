@@ -32,14 +32,6 @@ const HomeScreen = () => {
         <UpcomingBillSection loading={isLoading} />
 
         <RecentExpensesSection loading={isLoading} />
-
-        {/* Complete Plaid Integration Flow */}
-        <PlaidIntegrationSection 
-          compact={true} 
-          maxAccountsInCompact={2}
-          showHeader={true}
-          headerText="Bank Accounts"
-        />
       </View>
     </Content>
   );

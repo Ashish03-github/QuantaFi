@@ -11,6 +11,7 @@ const useAccountDetailsStyles = () => {
     return { styles }
 }
 
+
 const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) => StyleSheet.create({
     accountDetailsContainer: {
         flex: 1,
@@ -18,8 +19,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     accountsListContainer: {
         backgroundColor: "black",
         borderRadius: scale(20),
-        marginHorizontal: scale(10),
-        paddingHorizontal: scale(12),
+        // marginHorizontal: scale(10),
+        // paddingHorizontal: scale(12),
         height: SCREEN_HEIGHT * 0.45,
     },
     accountsHeaderContainer: {
@@ -38,7 +39,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     institutionDetailsContainer: {
         flex: 1,
         ...Layout.row,
-        marginLeft: scale(-14)
+        marginLeft: scale(-14),
     },
     institutionSyncButton: {
         borderRadius: scale(8),
@@ -56,13 +57,13 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         ...Layout.justifyContentCenter
     },
     institutionNameText: {
-        ...Fonts.sz20,
+        ...Fonts.sz16,
         ...Fonts.font600,
         color: Colors.white,
-        marginBottom: scale(-5),
+        marginBottom: scale(-10),
     },
     institutionConnectionStatusText: {
-        ...Fonts.sz14,
+        ...Fonts.sz10,
         ...Fonts.font600,
         color: Colors.white,
         marginTop: scale(8)
@@ -197,7 +198,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         marginBottom: verticalScale(12),
     },
     simpleHeaderTitle: {
-        ...Fonts.sz16,
+        ...Fonts.sz12,
         ...Fonts.font600,
         color: Colors.white,
     },
