@@ -33,3 +33,25 @@ export interface TransactionsResponse {
   transactions: Transaction[];
 }
 
+// Institution Accounts with Balances
+export interface InstitutionAccountWithBalance {
+  accountId: string;
+  name: string;
+  type: string;
+  subtype: string;
+  mask: string;
+  balances: {
+    available: number | null;
+    current: number;
+    limit: number | null;
+    isoCurrencyCode: string | null;
+    unofficialCurrencyCode: string | null;
+  };
+}
+
+export interface InstitutionAccountsResponse {
+  success: boolean;
+  lastSyncAt: string;
+  accounts: InstitutionAccountWithBalance[];
+}
+

@@ -21,6 +21,7 @@ import {
   useReconnectBank,
   useHistoricalImport,
   useAccountBalances,
+  useGetInstitutionAccounts,
 } from '../hooks';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
@@ -57,6 +58,9 @@ const AccountDetailsScreen: React.FC = () => {
     progress: importProgress,
   } = useHistoricalImport();
   const {getBalanceForAccount, loading: balancesLoading} = useAccountBalances();
+
+  const {accounts: BankAccountsWithBalence, isFetchingAccounts} =
+    useGetInstitutionAccounts(data?.itemId);
 
   // Determine if reconnection is needed
   const requiresReconnection =
@@ -166,9 +170,9 @@ const AccountDetailsScreen: React.FC = () => {
 
         {/* Accounts List */}
         <AccountsList
-          accounts={data?.accounts}
-          getBalanceForAccount={getBalanceForAccount}
-          balancesLoading={balancesLoading}
+          accounts={BankAccountsWithBalence}
+          // getBalanceForAccount={getBalanceForAccount}
+          balancesLoading={isFetchingAccounts}
         />
 
         {/* Recent Transactions */}

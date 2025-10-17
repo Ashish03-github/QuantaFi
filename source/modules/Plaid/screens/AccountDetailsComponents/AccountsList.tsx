@@ -8,18 +8,22 @@ import {
   ThemeFonts,
   ThemeLayout,
 } from '../../../../theme/theme.type';
-import {InstitutionAccount, AccountBalance} from '../../types';
+import {
+  InstitutionAccount,
+  AccountBalance,
+  InstitutionAccountWithBalance,
+} from '../../types';
 import AccountCard from './AccountCard';
 
 interface AccountsListProps {
-  accounts?: InstitutionAccount[];
-  getBalanceForAccount: (accountId: string) => AccountBalance | undefined;
+  accounts?: InstitutionAccountWithBalance[];
+  // getBalanceForAccount: (accountId: string) => AccountBalance | undefined;
   balancesLoading: boolean;
 }
 
 const AccountsList: React.FC<AccountsListProps> = ({
   accounts,
-  getBalanceForAccount,
+  // getBalanceForAccount,
   balancesLoading,
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -48,9 +52,9 @@ const AccountsList: React.FC<AccountsListProps> = ({
 
       {accounts.map((account, index) => (
         <AccountCard
-          key={account._id || index}
+          key={account.accountId || index}
           account={account}
-          balance={getBalanceForAccount(account.accountId)}
+          // balance={getBalanceForAccount(account.accountId)}
           isLoading={balancesLoading}
         />
       ))}

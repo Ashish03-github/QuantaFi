@@ -8,10 +8,14 @@ import {
   ThemeFonts,
   ThemeLayout,
 } from '../../../../theme/theme.type';
-import {InstitutionAccount, AccountBalance} from '../../types';
+import {
+  InstitutionAccount,
+  AccountBalance,
+  InstitutionAccountWithBalance,
+} from '../../types';
 
 interface AccountCardProps {
-  account: InstitutionAccount;
+  account: InstitutionAccountWithBalance;
   balance?: AccountBalance;
   isLoading?: boolean;
 }
@@ -58,16 +62,20 @@ const AccountCard: React.FC<AccountCardProps> = ({
         {/* Balance Row */}
         <View style={styles.accountBalanceRow}>
           <View style={styles.balanceItem}>
-            <Text style={styles.balanceItemLabel}>CURRENT</Text>
-            <Text style={styles.balanceItemValue}>
-              {isLoading ? '---' : `$${(balance?.current || 0).toFixed(2)}`}
+            <Text style={styles.balanceItemLabel}>AVAILABLE</Text>
+            <Text style={[styles.balanceItemValue, {color: Colors.green}]}>
+              {isLoading
+                ? '---'
+                : `$${(account?.balances?.available || 0).toFixed(2)}`}
             </Text>
           </View>
           <View style={styles.balanceDivider} />
           <View style={styles.balanceItem}>
-            <Text style={styles.balanceItemLabel}>AVAILABLE</Text>
-            <Text style={[styles.balanceItemValue, {color: Colors.green}]}>
-              {isLoading ? '---' : `$${(balance?.available || 0).toFixed(2)}`}
+            <Text style={styles.balanceItemLabel}>CURRENT</Text>
+            <Text style={styles.balanceItemValue}>
+              {isLoading
+                ? '---'
+                : `$${(account?.balances?.current || 0).toFixed(2)}`}
             </Text>
           </View>
         </View>

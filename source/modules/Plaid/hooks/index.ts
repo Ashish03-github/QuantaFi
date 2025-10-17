@@ -4,6 +4,7 @@ export { default as usePlaidEvents } from './usePlaidEvents';
 export { default as useGetBankTransactions } from './useGetBankTransactions';
 export { default as useTotalBalance } from './useTotalBalance';
 export { default as useGetBankAccounts } from './useGetBankAccounts';
+export { default as useGetInstitutionAccounts } from './useGetInstitutionAccounts';
 export { default as useSyncTransactions } from './useSyncTransactions';
 export { default as useAccountBalances } from './useAccountBalances';
 export { default as useCreatePlaidLinkToken } from './useCreatePlaidLinkToken';

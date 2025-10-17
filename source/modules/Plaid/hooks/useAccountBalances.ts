@@ -1,10 +1,12 @@
 /**
- * useAccountBalances Hook - UI Only (No API calls)
- * Manages account balance state for UI display
+ * useAccountBalances Hook - Fetch account balances from API
+ * Manages account balance state and fetches data from backend
  */
 
 import { useCallback, useState } from 'react';
-import { AccountBalance, PlaidError, SyncStatus } from '../types';
+import { AccountBalance, PlaidError, SyncStatus, PlaidBalanceResponse } from '../types';
+import useApi from '../../../hooks/useApi';
+import useToast from '../../../hooks/useToast';
 
 const useAccountBalances = () => {
     const [balances, setBalances] = useState<AccountBalance[]>([]);
@@ -13,14 +15,62 @@ const useAccountBalances = () => {
     const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
     const [loading, setLoading] = useState(false);
 
+    const { makeApiCall } = useApi({
+        url: '/plaid/balances',
+        method: 'GET',
+    });
+
+    const { showToast } = useToast();
+
     /**
-     * Fetch balances - UI only, no API call
+     * Fetch balances from API for a specific institution
      */
-    const fetchBalances = useCallback(async (accountIds?: string[]) => {
-        // UI only - implement actual API call in your backend integration
-        setLoading(false);
-        setSyncStatus('idle');
-    }, []);
+    const fetchBalances = useCallback(async (institutionId: string) => {
+        try {
+            setLoading(true);
+            setSyncStatus('syncing');
+            setError(null);
+
+            // Use overrideUrl parameter to dynamically set the institution ID
+            const { response, error: apiError } = await makeApiCall<undefined, PlaidBalanceResponse>(
+                undefined,
+                `/plaid/balances/${institutionId}`
+            );
+
+            // console.log("Response")
+
+
+            if (response?.success && response.balances) {
+                setBalances(response.balances);
+                setLastUpdated(new Date().toISOString());
+                setSyncStatus('success');
+            }
+
+            if (apiError) {
+                const plaidError: PlaidError = {
+                    errorType: 'API_ERROR',
+                    errorCode: 'FETCH_BALANCES_ERROR',
+                    errorMessage: apiError.message,
+                };
+                setError(plaidError);
+                setSyncStatus('error');
+                showToast('error', apiError.message);
+                setBalances([]);
+            }
+        } catch (err: any) {
+            const plaidError: PlaidError = {
+                errorType: 'API_ERROR',
+                errorCode: 'FETCH_BALANCES_ERROR',
+                errorMessage: err.message || 'Failed to fetch balances',
+            };
+            setError(plaidError);
+            setSyncStatus('error');
+            showToast('error', err.message || 'Failed to fetch balances');
+            setBalances([]);
+        } finally {
+            setLoading(false);
+        }
+    }, [makeApiCall, showToast]);
 
     /**
      * Get balance for a specific account
@@ -48,11 +98,11 @@ const useAccountBalances = () => {
     }, [balances]);
 
     /**
-     * Refresh balance for a specific account
+     * Refresh balance for a specific account by fetching all balances for its institution
      */
-    const refreshBalance = useCallback(async (accountId: string) => {
-        // UI only - implement actual API call in your backend integration
-    }, []);
+    const refreshBalance = useCallback(async (institutionId: string) => {
+        await fetchBalances(institutionId);
+    }, [fetchBalances]);
 
     return {
         balances,
