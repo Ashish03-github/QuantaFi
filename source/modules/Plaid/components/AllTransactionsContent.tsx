@@ -6,8 +6,16 @@
  * Requirements: 1.2, 1.6 - Historical Transaction Import & Duplicate Detection
  */
 
-import React, {useState, useMemo} from 'react';
-import {View, Text, StyleSheet, FlatList, RefreshControl, ScrollView} from 'react-native';
+import React, {useState, useMemo, useEffect} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  RefreshControl,
+  ScrollView,
+  Animated,
+} from 'react-native';
 import {useTheme} from '../../../hooks';
 import {scale, verticalScale} from '../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
@@ -29,6 +37,11 @@ interface AllTransactionsContentProps {
   accountId?: string;
   onImport?: (months: number) => void;
   useMockData?: boolean; // Keep for backward compatibility, default to false
+  isImporting?: boolean; // Flag to indicate import in progress
+  importProgress?: {
+    current: number;
+    total: number;
+  };
 }
 
 interface GroupedTransaction {
@@ -36,11 +49,141 @@ interface GroupedTransaction {
   data: Transaction[];
 }
 
+interface ImportProgressProps {
+  current: number;
+  total: number;
+  timeRange: TimeRange;
+  Colors: ThemeColors;
+  Fonts: ThemeFonts;
+}
+
+/**
+ * Simple Import Progress Indicator
+ * Clean progress bar with minimal design
+ */
+const ImportProgressIndicator: React.FC<ImportProgressProps> = ({
+  current,
+  total,
+  timeRange,
+  Colors,
+  Fonts,
+}) => {
+  const progressAnim = React.useRef(new Animated.Value(0)).current;
+
+  const percentage = total > 0 ? (current / total) * 100 : 0;
+  const timeRangeText = timeRange === '3months' ? '3 Months' : '6 Months';
+  const isComplete = current >= total && total > 0;
+
+  useEffect(() => {
+    Animated.timing(progressAnim, {
+      toValue: percentage,
+      duration: 400,
+      useNativeDriver: false,
+    }).start();
+  }, [percentage]);
+
+  const progressWidth = progressAnim.interpolate({
+    inputRange: [0, 100],
+    outputRange: ['0%', '100%'],
+  });
+
+  return (
+    <View style={progressStyles.container}>
+      {/* Header Info */}
+      <View style={progressStyles.header}>
+        <Text
+          style={[
+            progressStyles.title,
+            {color: Colors.white, ...Fonts.sz13, ...Fonts.font600},
+          ]}>
+          {isComplete ? '✓ Import Complete' : 'Importing Transactions'}
+        </Text>
+        <Text
+          style={[
+            progressStyles.count,
+            {color: Colors.primaryColor, ...Fonts.sz13, ...Fonts.font700},
+          ]}>
+          {current.toLocaleString()} / {total.toLocaleString()}
+        </Text>
+      </View>
+
+      {/* Progress Bar */}
+      <View
+        style={[
+          progressStyles.progressTrack,
+          {backgroundColor: 'rgba(136, 225, 250, 0.15)'},
+        ]}>
+        <Animated.View
+          style={[
+            progressStyles.progressFill,
+            {
+              width: progressWidth,
+              backgroundColor: isComplete ? '#2ED573' : Colors.primaryColor,
+            },
+          ]}
+        />
+      </View>
+
+      {/* Progress Info */}
+      <View style={progressStyles.footer}>
+        <Text
+          style={[
+            progressStyles.infoText,
+            {color: Colors.textGrey, ...Fonts.sz11, ...Fonts.font500},
+          ]}>
+          {timeRangeText}
+        </Text>
+        <Text
+          style={[
+            progressStyles.percentage,
+            {color: Colors.textGrey, ...Fonts.sz11, ...Fonts.font600},
+          ]}>
+          {percentage.toFixed(0)}%
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+const progressStyles = StyleSheet.create({
+  container: {
+    // paddingHorizontal: scale(16),
+    paddingVertical: verticalScale(12),
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: verticalScale(8),
+  },
+  title: {},
+  count: {},
+  progressTrack: {
+    height: verticalScale(8),
+    borderRadius: scale(4),
+    overflow: 'hidden',
+    marginBottom: verticalScale(6),
+  },
+  progressFill: {
+    height: '100%',
+    borderRadius: scale(4),
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  infoText: {},
+  percentage: {},
+});
+
 const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   itemId,
   accountId,
   onImport,
   useMockData = false,
+  isImporting = false,
+  importProgress,
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -51,6 +194,16 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const [refreshing, setRefreshing] = useState(false);
   const [showImportOptions, setShowImportOptions] = useState(false);
   const [timeRange, setTimeRange] = useState<TimeRange>('3months');
+
+  // Calculate estimated total based on time range (for demo purposes)
+  // In production, this would come from the API or actual data
+  const estimatedTotal = useMemo(() => {
+    if (importProgress?.total) {
+      return importProgress.total;
+    }
+    // Fallback estimation based on time range
+    return timeRange === '3months' ? 3000 : 6000;
+  }, [timeRange, importProgress]);
 
   // Fetch transactions (or use mock data)
   const {
@@ -149,7 +302,9 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   };
 
   const renderTransaction = (transaction: Transaction, isLast: boolean) => {
-    const {isDuplicate, similarity} = getDuplicateInfo(transaction.transactionId);
+    const {isDuplicate, similarity} = getDuplicateInfo(
+      transaction.transactionId,
+    );
 
     return (
       <TransactionItem
@@ -168,14 +323,26 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     return <TransactionLoadingState />;
   }
 
-  // Render header
+  // Render header with optional progress indicator
   const renderHeader = () => (
-    <TransactionListHeader
-      selectedRange={timeRange}
-      onRangeChange={setTimeRange}
-      duplicateCount={detectedDuplicates.length}
-      onReviewDuplicates={handleReviewDuplicates}
-    />
+    <>
+      {/* Show progress indicator when importing */}
+      {isImporting && importProgress && (
+        <ImportProgressIndicator
+          current={importProgress.current}
+          total={importProgress.total || estimatedTotal}
+          timeRange={timeRange}
+          Colors={Colors}
+          Fonts={Fonts}
+        />
+      )}
+      <TransactionListHeader
+        selectedRange={timeRange}
+        onRangeChange={setTimeRange}
+        duplicateCount={detectedDuplicates.length}
+        onReviewDuplicates={handleReviewDuplicates}
+      />
+    </>
   );
 
   return (

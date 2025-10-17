@@ -2,7 +2,11 @@ import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 
 export type TimeRange = '3months' | '6months';
 
@@ -11,9 +15,10 @@ interface TransactionTimeRangeFilterProps {
   onRangeChange: (range: TimeRange) => void;
 }
 
-const TransactionTimeRangeFilter: React.FC<
-  TransactionTimeRangeFilterProps
-> = ({selectedRange, onRangeChange}) => {
+const TransactionTimeRangeFilter: React.FC<TransactionTimeRangeFilterProps> = ({
+  selectedRange,
+  onRangeChange,
+}) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
@@ -65,6 +70,7 @@ const stylesFn = (
     filterButtonsContainer: {
       gap: scale(8),
       ...Layout.row,
+      // ...Layout.justifyContentBetween,
       marginBottom: verticalScale(12),
     },
     filterButton: {
@@ -92,4 +98,3 @@ const stylesFn = (
   });
 
 export default TransactionTimeRangeFilter;
-

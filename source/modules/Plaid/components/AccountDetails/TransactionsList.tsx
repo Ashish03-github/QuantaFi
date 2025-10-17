@@ -22,7 +22,7 @@ interface TransactionsListProps {
   onViewAllPress?: () => void;
   maxTransactions?: number;
   showHeader?: boolean;
-  useMockData?: boolean; // Keep for backward compatibility, default to false
+  useMockData?: boolean;
 }
 
 interface GroupedTransaction {
@@ -169,7 +169,7 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
 
   const renderEmptyState = () => (
     <View style={styles.emptyTransactionsState}>
-      <Icon name="receipt-text-outline" size={64} color={Colors.textGrey} />
+      {/* <Icon name="receipt-text-outline" size={40} color={Colors.textGrey} /> */}
       <Text style={styles.emptyTransactionsTitle}>No Transactions Yet</Text>
       <Text style={styles.emptyTransactionsMessage}>
         Transactions will appear here once your account syncs
@@ -188,7 +188,7 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
         style={styles.retryButton}
         onPress={fetchTransactions}
         activeOpacity={0.7}>
-        <Icon name="refresh" size={20} color={Colors.white} />
+        <Icon name="refresh" size={16} color={Colors.white} />
         <Text style={styles.retryButtonText}>Retry</Text>
       </TouchableOpacity>
     </View>

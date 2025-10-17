@@ -8,13 +8,13 @@ import {View, ScrollView, Animated} from 'react-native';
 import React, {useState, useRef, useEffect} from 'react';
 import {Content} from '../../../components/common';
 import {InstitutionConnection, HistoricalImportRequest} from '../types';
-import {RouteProp, useRoute} from '@react-navigation/native';
+import {RouteProp, useRoute, useNavigation} from '@react-navigation/native';
+import {DrawerNavigation} from '../../../navigation';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import {
   InstitutionHeader,
   TransactionsList,
   ImportProgressBottomSheet,
-  AllTransactionsContent,
 } from '../components';
 import {
   useManualSync,
@@ -25,7 +25,6 @@ import {
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
-import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {
   ReconnectionBanner,
   AccountsList,
@@ -36,6 +35,7 @@ const AccountDetailsScreen: React.FC = () => {
   const route: RouteProp<{params: {data?: InstitutionConnection}}, 'params'> =
     useRoute();
   const {data} = route.params;
+  const navigation = useNavigation<DrawerNavigation>();
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
 
@@ -43,7 +43,6 @@ const AccountDetailsScreen: React.FC = () => {
   const [showImportSheet, setShowImportSheet] = useState(false);
   const [showMonthSelection, setShowMonthSelection] = useState(false);
   const [reconnectDismissed, setReconnectDismissed] = useState(false);
-  const [showAllTransactions, setShowAllTransactions] = useState(false);
 
   // Animation values
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -52,7 +51,11 @@ const AccountDetailsScreen: React.FC = () => {
   // Hooks
   const {syncAccount, isSyncing} = useManualSync();
   const {initiateReconnection} = useReconnectBank();
-  const {startImport, cancelImport, progress: importProgress} = useHistoricalImport();
+  const {
+    startImport,
+    cancelImport,
+    progress: importProgress,
+  } = useHistoricalImport();
   const {getBalanceForAccount, loading: balancesLoading} = useAccountBalances();
 
   // Determine if reconnection is needed
@@ -125,30 +128,16 @@ const AccountDetailsScreen: React.FC = () => {
     console.log('Import completed, refresh transactions');
   };
 
-  const handleImportFromTransactionSheet = async (months: number) => {
-    setShowAllTransactions(false);
-    await handleStartImport(months);
+  const handleViewAllTransactions = () => {
+    navigation.navigate('AllTransactions', {
+      itemId: data?.itemId,
+      institutionName: data?.institutionName,
+      useMockData: false,
+    });
   };
 
   return (
-    <Content
-      containerPadding={1}
-      headerText="Account Details"
-      bottomSheetTitle={' '}
-      bottomSheetContent={
-        showAllTransactions ? (
-          <AllTransactionsContent
-            itemId={data?.itemId}
-            onImport={handleImportFromTransactionSheet}
-            useMockData={false} // Using real API data with automatic fallbacks
-          />
-        ) : (
-          <></>
-        )
-      }
-      bottomSheetHeight={scale(SCREEN_HEIGHT * 0.7)}
-      showBottomSheet={showAllTransactions}
-      onCloseBottomSheet={() => setShowAllTransactions(false)}>
+    <Content containerPadding={1} headerText="Account Details">
       <Animated.ScrollView
         style={[
           styles.accountDetailsContainer,
@@ -185,29 +174,13 @@ const AccountDetailsScreen: React.FC = () => {
         {/* Recent Transactions */}
         <View style={[styles.modernCard, styles.lastCard]}>
           <TransactionsList
-            itemId={data?.itemId}
-            onViewAllPress={() => setShowAllTransactions(true)}
             maxTransactions={3}
             useMockData={false} // Using real API data with automatic fallbacks
+            itemId={data?.itemId}
+            onViewAllPress={handleViewAllTransactions}
           />
         </View>
       </Animated.ScrollView>
-
-      {/* Month Selection Bottom Sheet */}
-      <MonthSelectionSheet
-        visible={showMonthSelection}
-        onSelectMonths={handleStartImport}
-        onClose={() => setShowMonthSelection(false)}
-      />
-
-      {/* Import Progress Bottom Sheet */}
-      <ImportProgressBottomSheet
-        visible={showImportSheet}
-        progress={importProgress}
-        onCancel={() => cancelImport()}
-        onComplete={handleImportComplete}
-        onClose={() => setShowImportSheet(false)}
-      />
     </Content>
   );
 };

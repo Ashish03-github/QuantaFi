@@ -82,6 +82,7 @@ import {
 } from '../modules/Plaid/screens';
 import BankAccountsScreen from '../modules/Plaid/screens/BankAccountsScreen';
 import AccountDetailsScreen from '../modules/Plaid/screens/AccountDetailsScreen';
+import AllTransactionsScreen from '../modules/Plaid/screens/AllTransactionsScreen';
 import {InstitutionConnection} from '../modules/Plaid/types';
 
 export type RootStackParamList = {
@@ -111,6 +112,17 @@ export type RootDrawerParamList = {
   // Banking
   BankAccounts: undefined;
   AccountDetails: {data: InstitutionConnection};
+  AllTransactions: {
+    itemId?: string;
+    accountId?: string;
+    institutionName?: string;
+    useMockData?: boolean;
+    isImporting?: boolean;
+    importProgress?: {
+      current: number;
+      total: number;
+    };
+  };
   PlaidSuccess: {
     institutionName?: string;
     accountsCount?: number;
@@ -182,6 +194,7 @@ function Root() {
       {/* Banking Screen */}
       <Drawer.Screen name="BankAccounts" component={BankAccountsScreen} />
       <Drawer.Screen name="AccountDetails" component={AccountDetailsScreen} />
+      <Drawer.Screen name="AllTransactions" component={AllTransactionsScreen} />
       {/* <Drawer.Screen name="PlaidSuccess" component={PlaidSuccessScreen} />
       <Drawer.Screen name="PlaidError" component={PlaidErrorScreen} /> */}
     </Drawer.Navigator>
