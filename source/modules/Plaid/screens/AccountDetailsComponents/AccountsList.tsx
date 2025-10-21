@@ -52,10 +52,10 @@ const AccountsList: React.FC<AccountsListProps> = ({
 
       {accounts.map((account, index) => (
         <AccountCard
-          key={account.accountId || index}
           account={account}
-          // balance={getBalanceForAccount(account.accountId)}
           isLoading={balancesLoading}
+          key={account.accountId || index}
+          // balance={getBalanceForAccount(account.accountId)}
         />
       ))}
     </View>

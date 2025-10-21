@@ -246,7 +246,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         marginVertical: verticalScale(10),
     },
     loadingText: {
-        ...Fonts.sz12,
+        ...Fonts.sz10,
         ...Fonts.font500,
         color: Colors.primaryColor,
         marginTop: verticalScale(16),

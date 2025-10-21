@@ -43,7 +43,6 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
   const {Colors} = useTheme();
   const [refreshing, setRefreshing] = useState(false);
 
-  // Fetch transactions (or use mock data)
   const {
     transactions: apiTransactions,
     isFetchingTransactions,
@@ -51,15 +50,11 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
     error: transactionsError,
   } = useGetBankTransactions();
 
-  // Use mock data only if explicitly enabled, otherwise use API data (default)
-  // The API data is now transformed to include all required UI fields
   const transactions = useMockData ? mockTransactions : apiTransactions;
 
-  // Duplicate detection
   const {detectedDuplicates, detectInTransactions, isDetecting} =
     useDuplicateDetection();
 
-  // Filter transactions by account/item if specified
   const filteredTransactions = useMemo(() => {
     let filtered = transactions;
 
@@ -67,7 +62,6 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
       filtered = filtered.filter(t => t.accountId === accountId);
     }
 
-    // Limit to max transactions for preview
     return filtered.slice(0, maxTransactions);
   }, [transactions, accountId, maxTransactions]);
 

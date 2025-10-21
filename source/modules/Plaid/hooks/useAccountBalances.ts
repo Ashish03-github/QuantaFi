@@ -22,16 +22,12 @@ const useAccountBalances = () => {
 
     const { showToast } = useToast();
 
-    /**
-     * Fetch balances from API for a specific institution
-     */
     const fetchBalances = useCallback(async (institutionId: string) => {
         try {
             setLoading(true);
             setSyncStatus('syncing');
             setError(null);
 
-            // Use overrideUrl parameter to dynamically set the institution ID
             const { response, error: apiError } = await makeApiCall<undefined, PlaidBalanceResponse>(
                 undefined,
                 `/plaid/balances/${institutionId}`

@@ -29,6 +29,7 @@ import {scale} from '../../../theme/scale';
 import {
   ReconnectionBanner,
   AccountsList,
+  AccountsLoadingState,
   MonthSelectionSheet,
 } from './AccountDetailsComponents';
 
@@ -168,18 +169,23 @@ const AccountDetailsScreen: React.FC = () => {
           </LinearGradient>
         </View>
 
-        {/* Accounts List */}
-        <AccountsList
-          accounts={BankAccountsWithBalence}
-          // getBalanceForAccount={getBalanceForAccount}
-          balancesLoading={isFetchingAccounts}
-        />
+        {/* Accounts Section with Loading State */}
+        {isFetchingAccounts &&
+        (!BankAccountsWithBalence || BankAccountsWithBalence.length === 0) ? (
+          <AccountsLoadingState />
+        ) : (
+          <AccountsList
+            accounts={BankAccountsWithBalence}
+            // getBalanceForAccount={getBalanceForAccount}
+            balancesLoading={isFetchingAccounts}
+          />
+        )}
 
-        {/* Recent Transactions */}
+        {/* Transactions Section */}
         <View style={[styles.modernCard, styles.lastCard]}>
           <TransactionsList
             maxTransactions={3}
-            useMockData={false} // Using real API data with automatic fallbacks
+            useMockData={false}
             itemId={data?.itemId}
             onViewAllPress={handleViewAllTransactions}
           />
