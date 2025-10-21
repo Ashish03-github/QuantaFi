@@ -211,7 +211,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         letterSpacing: 0,
     },
     emptyTransactionsState: {
-        borderWidth: 1,
+        // borderWidth: 1,
         // borderStyle: 'dashed',
         borderRadius: scale(20),
         ...Layout.alignItemsCenter,
@@ -219,7 +219,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         marginVertical: verticalScale(10),
         paddingVertical: verticalScale(60),
         borderColor: 'rgba(136, 225, 250, 0.2)',
-        backgroundColor: 'rgba(136, 225, 250, 0.02)',
+        // backgroundColor: 'rgba(136, 225, 250, 0.02)',
     },
     emptyTransactionsTitle: {
         ...Fonts.sz12,
@@ -238,7 +238,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         letterSpacing: 0.2,
     },
     transactionsLoadingContainer: {
-        paddingVertical: verticalScale(60),
+        paddingVertical: verticalScale(100),
         ...Layout.alignItemsCenter,
         ...Layout.justifyContentCenter,
         backgroundColor: 'rgba(136, 225, 250, 0.03)',
@@ -255,20 +255,12 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     retryButton: {
         ...Layout.row,
         ...Layout.alignItemsCenter,
-        backgroundColor: Colors.primaryColor,
+        backgroundColor: Colors.backgroundColor2,
         paddingHorizontal: scale(24),
         paddingVertical: verticalScale(12),
         borderRadius: scale(12),
         marginTop: verticalScale(20),
         gap: scale(8),
-        shadowColor: Colors.primaryColor,
-        shadowOffset: {
-            width: 0,
-            height: 4,
-        },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 5,
     },
     retryButtonText: {
         ...Fonts.sz13,

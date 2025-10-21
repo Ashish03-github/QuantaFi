@@ -34,9 +34,15 @@ const AccountsList: React.FC<AccountsListProps> = ({
 
   if (!accounts || accounts.length === 0) {
     return (
-      <View style={styles.emptyAccountsState}>
-        <BankOff size={48} color={Colors.textGrey} />
-        <Text style={styles.emptyStateText}>No accounts connected</Text>
+      <View style={styles.accountsListSection}>
+        <View style={styles.simpleHeader}>
+          <Text style={styles.simpleHeaderTitle}>Connected Accounts</Text>
+        </View>
+
+        <View style={styles.emptyAccountsState}>
+          <BankOff size={30} color={Colors.textGrey} />
+          <Text style={styles.emptyStateText}>No accounts connected</Text>
+        </View>
       </View>
     );
   }
@@ -99,10 +105,10 @@ const stylesFn = (
     emptyAccountsState: {
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
-      paddingVertical: verticalScale(40),
+      paddingVertical: verticalScale(100),
     },
     emptyStateText: {
-      ...Fonts.sz14,
+      ...Fonts.sz10,
       ...Fonts.font400,
       color: Colors.textGrey,
       marginTop: verticalScale(12),

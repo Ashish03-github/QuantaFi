@@ -178,22 +178,25 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
       <Text style={styles.emptyTransactionsMessage}>
         {transactionsError?.errorMessage || 'Unable to fetch transactions'}
       </Text>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={styles.retryButton}
         onPress={fetchTransactions}
         activeOpacity={0.7}>
         <Icon name="refresh" size={16} color={Colors.white} />
         <Text style={styles.retryButtonText}>Retry</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 
   if (isFetchingTransactions && filteredTransactions.length === 0) {
     return (
-      <View style={styles.transactionsLoadingContainer}>
-        <ActivityIndicator size="large" color={Colors.primaryColor} />
-        <Text style={styles.loadingText}>Loading transactions...</Text>
-      </View>
+      <>
+        <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
+        <View style={styles.transactionsLoadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primaryColor} />
+          <Text style={styles.loadingText}>Loading transactions...</Text>
+        </View>
+      </>
     );
   }
 
@@ -204,7 +207,7 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
   return (
     <>
       {/* Duplicate Detection Alert */}
-      {detectedDuplicates.length > 0 && (
+      {/* {detectedDuplicates.length > 0 && (
         <View style={styles.duplicateAlertBanner}>
           <Icon name="alert" size={18} color={Colors.orange} />
           <Text style={styles.duplicateAlertText}>
@@ -215,7 +218,7 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
             <Text style={styles.duplicateAlertAction}>Review</Text>
           </TouchableOpacity>
         </View>
-      )}
+      )} */}
 
       <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
       {groupedTransactions.length === 0 ? (

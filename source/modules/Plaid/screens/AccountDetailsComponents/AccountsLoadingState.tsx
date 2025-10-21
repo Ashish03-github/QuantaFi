@@ -50,7 +50,7 @@ const stylesFn = (
       color: Colors.white,
     },
     loadingContainer: {
-      paddingVertical: verticalScale(80),
+      paddingVertical: verticalScale(100),
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
       backgroundColor: 'rgba(136, 225, 250, 0.03)',

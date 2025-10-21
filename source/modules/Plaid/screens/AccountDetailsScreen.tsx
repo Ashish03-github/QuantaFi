@@ -169,7 +169,6 @@ const AccountDetailsScreen: React.FC = () => {
           </LinearGradient>
         </View>
 
-        {/* Accounts Section with Loading State */}
         {isFetchingAccounts &&
         (!BankAccountsWithBalence || BankAccountsWithBalence.length === 0) ? (
           <AccountsLoadingState />
