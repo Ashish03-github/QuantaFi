@@ -63,7 +63,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         borderBottomWidth: 0,
     },
     duplicateTransactionItem: {
-        backgroundColor: 'rgba(255, 123, 1, 0.02)',
+        // backgroundColor: 'rgba(255, 123, 1, 0.02)',
     },
     transactionIconContainer: {
         marginRight: scale(12),

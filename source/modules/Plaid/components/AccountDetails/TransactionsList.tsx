@@ -11,7 +11,11 @@ import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import {useTheme} from '../../../../hooks';
 import TransactionItem from './TransactionItem';
 import {Transaction} from '../../types';
-import {useGetBankTransactions, useDuplicateDetection} from '../../hooks';
+import {
+  useGetBankTransactions,
+  useDuplicateDetection,
+  useGetRecentTransactions,
+} from '../../hooks';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {format, parseISO, isSameDay, isToday, isYesterday} from 'date-fns';
 import {mockTransactions} from '../../utils/mockTransactions';
@@ -22,7 +26,6 @@ interface TransactionsListProps {
   onViewAllPress?: () => void;
   maxTransactions?: number;
   showHeader?: boolean;
-  useMockData?: boolean;
 }
 
 interface GroupedTransaction {
@@ -35,9 +38,8 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
   accountId,
   itemId,
   onViewAllPress,
-  maxTransactions = 3,
+  maxTransactions = 5,
   showHeader = true,
-  useMockData = false,
 }) => {
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
@@ -50,13 +52,25 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
     error: transactionsError,
   } = useGetBankTransactions();
 
-  const transactions = useMockData ? mockTransactions : apiTransactions;
+  const {
+    recentTransactions,
+    isRecentTransactionLoading,
+    getRecentTransactions,
+    error: recentTransactionsError,
+  } = useGetRecentTransactions(itemId || '');
+
+  const transactions = useMemo(() => {
+    if (itemId) {
+      return recentTransactions || [];
+    }
+    return apiTransactions;
+  }, [itemId, recentTransactions, apiTransactions]);
 
   const {detectedDuplicates, detectInTransactions, isDetecting} =
     useDuplicateDetection();
 
   const filteredTransactions = useMemo(() => {
-    let filtered = transactions;
+    let filtered = transactions || [];
 
     if (accountId) {
       filtered = filtered.filter(t => t.accountId === accountId);
@@ -135,8 +149,17 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
 
   const handleRefresh = async () => {
     setRefreshing(true);
-    await fetchTransactions();
-    setRefreshing(false);
+    try {
+      if (itemId) {
+        await getRecentTransactions();
+      } else {
+        await fetchTransactions();
+      }
+    } catch (error) {
+      console.error('Error refreshing transactions:', error);
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   const handleTransactionPress = (transaction: Transaction) => {
@@ -151,12 +174,12 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
 
     return (
       <TransactionItem
-        key={transaction.transactionId}
+        isLast={isLast}
         item={transaction}
         onPress={handleTransactionPress}
-        showDuplicateWarning={isDuplicate}
+        key={transaction.transactionId}
         duplicateSimilarity={similarity}
-        isLast={isLast}
+        showDuplicateWarning={isDuplicate}
       />
     );
   };
@@ -171,24 +194,36 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
     </View>
   );
 
-  const renderErrorState = () => (
-    <View style={styles.emptyTransactionsState}>
-      <Icon name="alert-circle-outline" size={64} color={Colors.lightRed} />
-      <Text style={styles.emptyTransactionsTitle}>Failed to Load</Text>
-      <Text style={styles.emptyTransactionsMessage}>
-        {transactionsError?.errorMessage || 'Unable to fetch transactions'}
-      </Text>
-      {/* <TouchableOpacity
-        style={styles.retryButton}
-        onPress={fetchTransactions}
-        activeOpacity={0.7}>
-        <Icon name="refresh" size={16} color={Colors.white} />
-        <Text style={styles.retryButtonText}>Retry</Text>
-      </TouchableOpacity> */}
-    </View>
-  );
+  const renderErrorState = () => {
+    // Determine which error to display based on the active data source
+    const errorMessage = itemId
+      ? recentTransactionsError
+      : transactionsError?.errorMessage;
 
-  if (isFetchingTransactions && filteredTransactions.length === 0) {
+    return (
+      <View style={styles.emptyTransactionsState}>
+        <Icon name="alert-circle-outline" size={40} color={Colors.lightRed} />
+        <Text style={styles.emptyTransactionsTitle}>Failed to Load</Text>
+        <Text style={styles.emptyTransactionsMessage}>
+          {errorMessage || 'Unable to fetch transactions'}
+        </Text>
+        {/* <TouchableOpacity
+          style={styles.retryButton}
+          onPress={itemId ? getRecentTransactions : fetchTransactions}
+          activeOpacity={0.7}>
+          <Icon name="refresh" size={16} color={Colors.white} />
+          <Text style={styles.retryButtonText}>Retry</Text>
+        </TouchableOpacity> */}
+      </View>
+    );
+  };
+
+  const isLoading = itemId
+    ? isRecentTransactionLoading
+    : isFetchingTransactions;
+  const hasError = itemId ? recentTransactionsError : transactionsError;
+
+  if (isLoading && filteredTransactions.length === 0) {
     return (
       <>
         <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
@@ -200,26 +235,12 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
     );
   }
 
-  if (transactionsError && filteredTransactions.length === 0) {
+  if (hasError && filteredTransactions.length === 0) {
     return renderErrorState();
   }
 
   return (
     <>
-      {/* Duplicate Detection Alert */}
-      {/* {detectedDuplicates.length > 0 && (
-        <View style={styles.duplicateAlertBanner}>
-          <Icon name="alert" size={18} color={Colors.orange} />
-          <Text style={styles.duplicateAlertText}>
-            {detectedDuplicates.length} potential duplicate
-            {detectedDuplicates.length > 1 ? 's' : ''} detected
-          </Text>
-          <TouchableOpacity activeOpacity={0.7}>
-            <Text style={styles.duplicateAlertAction}>Review</Text>
-          </TouchableOpacity>
-        </View>
-      )} */}
-
       <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
       {groupedTransactions.length === 0 ? (
         renderEmptyState()

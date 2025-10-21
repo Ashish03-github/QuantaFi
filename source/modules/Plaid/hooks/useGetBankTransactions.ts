@@ -22,20 +22,8 @@ const useGetBankTransactions = () => {
             const { response, error } = await makeApiCall<undefined, TransactionsResponse>();
 
             if (response?.success && response.transactions) {
-                // Transform API transactions to ensure all required UI fields exist
                 const transformedTransactions = transformTransactions(response.transactions);
-
-                // Log missing fields report for first transaction (for debugging/documentation)
-                // if (response.transactions.length > 0 && __DEV__) {
-                //     const missingFields = getMissingFieldsReport(response.transactions[0]);
-                //     if (missingFields.length > 0) {
-                //         console.log('⚠️ API Missing Fields:', missingFields);
-                //         console.log('These fields are being filled with fallback data');
-                //     }
-                // }
-
                 setTransactions(transformedTransactions);
-                // showToast('success', 'Bank transactions fetched successfully.');
             }
 
             if (error) {

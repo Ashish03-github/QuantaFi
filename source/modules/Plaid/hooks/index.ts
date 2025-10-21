@@ -9,6 +9,7 @@ export { default as useSyncTransactions } from './useSyncTransactions';
 export { default as useAccountBalances } from './useAccountBalances';
 export { default as useCreatePlaidLinkToken } from './useCreatePlaidLinkToken';
 export { default as useExchangePlaidLinkToken } from './useExchangePlaidLinkToken';
+export { default as useGetRecentTransactions } from './useGetRecentTransactions';
 
 // Enhanced Hooks
 export { default as useAccountPreferences } from './useAccountPreferences';
@@ -18,3 +19,5 @@ export { default as useReconnectBank } from './useReconnectBank';
 export { default as useTokenRefresh } from './useTokenRefresh';
 export { default as useDuplicateDetection } from './useDuplicateDetection';
 export { default as useRealtimeSync } from './useRealtimeSync';
+export { default as useSyncData } from './useSyncData';
+export { default as useGetStatus } from './useGetStatus';

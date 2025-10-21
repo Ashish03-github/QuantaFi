@@ -2,6 +2,20 @@
  * Enhanced BankAccountCard Component
  * Features: Balance display, color coding, sync button, reconnect button
  * Aligned with Plaid Integration Requirements 1.3, 1.4, 1.5
+ *
+ * SYNC FLOW (Institution-Specific):
+ * --------------------------------
+ * Same as InstitutionHeader - each card can independently sync its institution
+ * 1. User clicks sync button on the card
+ * 2. Triggers POST /plaid/sync-data with this card's itemId
+ * 3. Polls GET /plaid/import-status/{itemId} every 3 seconds
+ * 4. Shows "Syncing..." indicator during import
+ * 5. Updates "Last Sync" time for THIS institution only
+ * 6. After 5 minutes of completion, hides indicator and shows sync button
+ * 7. During 5-minute cooldown, periodically checks status every 30 seconds
+ *
+ * NOTE: Syncing from the card or from InstitutionHeader uses the same APIs
+ * and both will update the same institution's sync status independently.
  */
 
 import {
@@ -11,7 +25,7 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {useTheme} from '../../../hooks';
 import {InstitutionConnection} from '../types';
 import {moderateScale, scale, verticalScale} from '../../../theme/scale';
@@ -24,9 +38,9 @@ import {
   getAccountColor,
   getAccountTypeLabel,
 } from '../utils/accountColorCoding';
-import useManualSync from '../hooks/useManualSync';
 import useReconnectBank from '../hooks/useReconnectBank';
 import useAccountBalances from '../hooks/useAccountBalances';
+import {useSyncData, useGetStatus} from '../hooks';
 import SyncStatusIndicator from './SyncStatusIndicator';
 import Icon from 'react-native-vector-icons/Feather';
 import {Refresh, RefreshCw} from '../assets';
@@ -85,11 +99,31 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   const {styles} = useBankAccountsStyles();
   const navigation = useNavigation<DrawerNavigation>();
   const [showSyncIndicator, setShowSyncIndicator] = useState(false);
+  const [syncStartTime, setSyncStartTime] = useState<number | null>(null);
+  const [syncCompletedAt, setSyncCompletedAt] = useState<number | null>(null);
+  const [lastSyncTimestamp, setLastSyncTimestamp] = useState<
+    string | undefined
+  >(lastSyncAt);
+  const [, forceUpdate] = useState({});
+  const statusCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Hooks
-  const {syncAccount, isSyncing, syncStatus, syncDuration} = useManualSync();
   const {initiateReconnection, isReconnecting} = useReconnectBank();
   const {balances, getBalanceForAccount} = useAccountBalances();
+
+  // Sync Data hooks (institution-specific)
+  const {syncData, isSyncLoading, syncError} = useSyncData();
+  const {
+    importStatus,
+    isPolling,
+    startPolling,
+    stopPolling,
+    getSyncStatus: fetchSyncStatus,
+  } = useGetStatus({
+    itemId: itemId,
+    autoStart: false,
+    pollingInterval: 3000,
+  });
 
   // Requirement 1.4: Status indicators - active, disconnected, error
   const isActive = status === 'active' || status === 'connected';
@@ -130,9 +164,25 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
 
   const handleSync = async (e: any) => {
     e.stopPropagation();
+    if (!itemId || !institutionName) return;
+
+    console.log(`🏦 [${institutionName}] User initiated sync from card`);
+
     setShowSyncIndicator(true);
-    await syncAccount(itemId);
-    setTimeout(() => setShowSyncIndicator(false), 3000);
+    setSyncStartTime(Date.now());
+
+    // Trigger sync API for this specific institution
+    const result = await syncData(itemId);
+
+    if (result.success) {
+      console.log(`🏦 [${institutionName}] Starting status polling...`);
+      // Start polling for status updates
+      startPolling();
+    } else {
+      console.error(`🏦 [${institutionName}] Sync failed:`, result.error);
+      // Hide indicator on immediate failure
+      setTimeout(() => setShowSyncIndicator(false), 2000);
+    }
   };
 
   const handleReconnect = async (e: any) => {
@@ -147,6 +197,236 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
     })}`;
   };
 
+  // Calculate sync duration when completed
+  const getSyncDuration = (): number | undefined => {
+    if (
+      syncStartTime &&
+      importStatus?.status === 'completed' &&
+      importStatus?.completedAt
+    ) {
+      const completedTime = new Date(importStatus.completedAt).getTime();
+      return completedTime - syncStartTime;
+    }
+    return undefined;
+  };
+
+  // Determine sync status for indicator (institution-specific)
+  const getSyncStatus = ():
+    | 'idle'
+    | 'syncing'
+    | 'success'
+    | 'error'
+    | 'pending' => {
+    if (syncError) return 'error';
+    if (isSyncLoading || importStatus?.status === 'in-progress' || isPolling) {
+      return 'syncing';
+    }
+    if (importStatus?.status === 'completed') return 'success';
+    if (importStatus?.status === 'failed') return 'error';
+    if (lastSyncAt) return 'success';
+    return 'idle';
+  };
+
+  // Reset sync states when institution changes (itemId changes)
+  // This ensures each card shows its own institution-specific state
+  useEffect(() => {
+    // Reset sync-related states for this institution
+    setShowSyncIndicator(false);
+    setSyncStartTime(null);
+    setSyncCompletedAt(null);
+    
+    // Update lastSyncTimestamp from institution data
+    if (lastSyncAt) {
+      setLastSyncTimestamp(lastSyncAt);
+    } else {
+      setLastSyncTimestamp(undefined);
+    }
+  }, [itemId]); // Only reset when itemId changes, not lastSyncAt
+  
+  // Update lastSyncTimestamp when lastSyncAt changes (without resetting sync states)
+  useEffect(() => {
+    if (lastSyncAt) {
+      setLastSyncTimestamp(lastSyncAt);
+    }
+  }, [lastSyncAt]);
+
+  useEffect(() => {
+    const checkInitialStatus = async () => {
+      const currentItemId = itemId;
+
+      if (!currentItemId || !fetchSyncStatus) {
+        console.log(
+          `🏦 [${institutionName}] Card: Skipping status check - no itemId`,
+        );
+        return;
+      }
+
+      console.log(
+        `🏦 [${institutionName}] Card: Checking initial sync status for itemId: ${currentItemId}`,
+      );
+      const status = await fetchSyncStatus();
+
+      if (!status) {
+        console.log(
+          `🏦 [${institutionName}] Card: No status returned from API`,
+        );
+        return;
+      }
+
+      console.log(`🏦 [${institutionName}] Card: Status check result:`, {
+        status: status.status,
+        completedAt: status.completedAt,
+        itemId: currentItemId,
+      });
+
+      // If sync is in progress FOR THIS INSTITUTION ONLY
+      if (status.status === 'in-progress') {
+        console.log(
+          `🏦 [${institutionName}] Card: Found ongoing sync for THIS institution`,
+        );
+        setShowSyncIndicator(true);
+        startPolling();
+      }
+      // If recently completed (within last 5 minutes) FOR THIS INSTITUTION ONLY
+      else if (status.status === 'completed' && status.completedAt) {
+        const completedTime = new Date(status.completedAt).getTime();
+        const now = Date.now();
+        const fiveMinutes = 5 * 60 * 1000;
+        const timeSinceCompletion = now - completedTime;
+
+        console.log(
+          `🏦 [${institutionName}] Card: Completed ${Math.floor(
+            timeSinceCompletion / 1000,
+          )}s ago`,
+        );
+
+        if (timeSinceCompletion < fiveMinutes && timeSinceCompletion >= 0) {
+          console.log(
+            `🏦 [${institutionName}] Card: Within 5-min window, showing Synced indicator`,
+          );
+          setLastSyncTimestamp(status.completedAt);
+          setShowSyncIndicator(true);
+          setSyncCompletedAt(completedTime);
+
+          // Continue showing "Synced" for remaining time
+          const remainingTime = fiveMinutes - timeSinceCompletion;
+          setTimeout(() => {
+            console.log(
+              `🏦 [${institutionName}] Card: Cooldown ended, hiding indicator`,
+            );
+            setShowSyncIndicator(false);
+            setSyncCompletedAt(null);
+          }, remainingTime);
+        } else {
+          console.log(
+            `🏦 [${institutionName}] Card: Outside 5-min window, not showing indicator`,
+          );
+        }
+      } else {
+        console.log(
+          `🏦 [${institutionName}] Card: Status: ${status.status}, no action needed`,
+        );
+      }
+    };
+
+    checkInitialStatus();
+  }, [itemId]); // Re-run if itemId changes
+
+  // Force UI refresh every minute to update relative time displays
+  useEffect(() => {
+    const interval = setInterval(() => {
+      forceUpdate({});
+    }, 60000); // Update every minute
+    
+    return () => clearInterval(interval);
+  }, []);
+
+  const getLastSyncTime = (): string | undefined => {
+    return lastSyncTimestamp || importStatus?.completedAt || lastSyncAt;
+  };
+
+  // Stop polling when completed or failed
+  useEffect(() => {
+    if (
+      importStatus?.status === 'completed' ||
+      importStatus?.status === 'failed'
+    ) {
+      stopPolling();
+
+      if (importStatus.status === 'completed') {
+        console.log(`🏦 [${institutionName}] ✅ Sync completed successfully!`);
+        console.log(
+          `   Processed: ${importStatus.processedTransactions}/${importStatus.totalTransactions} transactions`,
+        );
+
+        // Mark sync completion time
+        setSyncCompletedAt(Date.now());
+
+        // Immediately update last sync timestamp from API response
+        if (importStatus.completedAt) {
+          setLastSyncTimestamp(importStatus.completedAt);
+          console.log(
+            `🏦 [${institutionName}] Updated last sync time: ${importStatus.completedAt}`,
+          );
+        }
+
+        // Keep showing "Synced" indicator for 5 minutes
+        const fiveMinutes = 5 * 60 * 1000; // 300000ms
+        const hideTimeout = setTimeout(() => {
+          console.log(
+            `🏦 [${institutionName}] 5 minutes elapsed, showing sync button`,
+          );
+          setShowSyncIndicator(false);
+          setSyncStartTime(null);
+          setSyncCompletedAt(null);
+        }, fiveMinutes);
+
+        // Periodically check status during the 5-minute window (every 30 seconds)
+        statusCheckIntervalRef.current = setInterval(() => {
+          console.log(
+            `🏦 [${institutionName}] Periodic status check during cooldown`,
+          );
+          fetchSyncStatus();
+        }, 30000); // Check every 30 seconds
+
+        // Cleanup on completion
+        return () => {
+          clearTimeout(hideTimeout);
+          if (statusCheckIntervalRef.current) {
+            clearInterval(statusCheckIntervalRef.current);
+            statusCheckIntervalRef.current = null;
+          }
+        };
+      } else {
+        setTimeout(() => {
+          setShowSyncIndicator(false);
+          setSyncStartTime(null);
+        }, 2000);
+      }
+    }
+  }, [
+    importStatus?.status,
+    stopPolling,
+    institutionName,
+    importStatus?.processedTransactions,
+    importStatus?.totalTransactions,
+    fetchSyncStatus,
+  ]);
+
+  useEffect(() => {
+    const currentItemId = itemId;
+
+    return () => {
+      if (currentItemId) {
+        stopPolling();
+        if (statusCheckIntervalRef.current) {
+          clearInterval(statusCheckIntervalRef.current);
+          statusCheckIntervalRef.current = null;
+        }
+      }
+    };
+  }, [itemId, institutionName, stopPolling]);
+
   return (
     <TouchableOpacity
       onPress={() => navigation.navigate('AccountDetails', {data})}
@@ -157,7 +437,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
           {
             // borderLeftWidth: scale(5),
             // borderLeftColor: accountColor.borderColor,
-            height: requiresReconnection ? scale(90) : scale(85), // More space for reconnect button
+            height: scale(85), // More space for reconnect button
           },
         ]}>
         {/* Icon Container with Status Indicator */}
@@ -170,23 +450,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                   accountColor.backgroundColor || Colors.backgroundColor,
               },
             ]}>
-            <Bank
-              size={28}
-              // iconName={
-              //   requiresReconnection
-              //     ? 'bank-remove'
-              //     : isActive
-              //     ? 'bank-check'
-              //     : 'bank'
-              // }
-              // color={
-              //   requiresReconnection
-              //     ? Colors.lightRed
-              //     : isActive
-              //     ? accountColor.iconColor
-              //     : Colors.textGrey
-              // }
-            />
+            <Bank size={28} />
             {/* Requirement 1.4: Status indicator overlays */}
             <View
               style={[
@@ -290,11 +554,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                   backgroundColor: Colors.lightRed,
                   paddingVertical: verticalScale(6),
                   paddingHorizontal: scale(10),
-                  // elevation: 3,
-                  // shadowColor: Colors.darkOrange,
-                  // shadowOffset: {width: 0, height: 2},
-                  // shadowOpacity: 0.3,
-                  // shadowRadius: 4,
                   marginRight: moderateScale(10),
                 },
               ]}
@@ -318,14 +577,16 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
 
               <View
                 style={[
-                  (showSyncIndicator || isSyncing) && {marginRight: scale(10)},
+                  (showSyncIndicator || isSyncLoading || isPolling) && {
+                    marginRight: scale(10),
+                  },
                 ]}>
-                {showSyncIndicator || isSyncing ? (
+                {showSyncIndicator || isSyncLoading || isPolling ? (
                   <SyncStatusIndicator
                     size="small"
-                    status={syncStatus}
-                    lastSyncTime={lastSyncAt}
-                    syncDuration={syncDuration}
+                    status={getSyncStatus()}
+                    lastSyncTime={getLastSyncTime()}
+                    syncDuration={getSyncDuration()}
                   />
                 ) : (
                   <View
@@ -339,20 +600,20 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                     <TouchableOpacity
                       style={[styles.syncIconButton]}
                       onPress={handleSync}
+                      disabled={!isActive}
                       activeOpacity={0.7}>
-                      <Refresh size={16} color={Colors.primaryColor} />
+                      <RefreshCw size={16} color={Colors.primaryColor} />
                     </TouchableOpacity>
                     <View
                       style={{
-                        // flexDirection: 'row',
-                        // backgroundColor: 'red',
                         justifyContent: 'center',
-                        // alignItems: 'flex-end',
                         marginTop: verticalScale(5),
                       }}>
                       <Text style={[styles.accountNumberText]}>Last sync</Text>
                       <Text numberOfLines={1} style={[styles.amountText]}>
-                        {getRelativeTime(lastSyncAt)}
+                        {getLastSyncTime()
+                          ? getRelativeTime(getLastSyncTime()!)
+                          : 'Never'}
                       </Text>
                     </View>
                   </View>

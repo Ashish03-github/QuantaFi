@@ -58,7 +58,6 @@ const AccountDetailsScreen: React.FC = () => {
     cancelImport,
     progress: importProgress,
   } = useHistoricalImport();
-  const {getBalanceForAccount, loading: balancesLoading} = useAccountBalances();
 
   const {accounts: BankAccountsWithBalence, isFetchingAccounts} =
     useGetInstitutionAccounts(data?.itemId);
@@ -183,8 +182,7 @@ const AccountDetailsScreen: React.FC = () => {
         {/* Transactions Section */}
         <View style={[styles.modernCard, styles.lastCard]}>
           <TransactionsList
-            maxTransactions={3}
-            useMockData={false}
+            maxTransactions={5}
             itemId={data?.itemId}
             onViewAllPress={handleViewAllTransactions}
           />

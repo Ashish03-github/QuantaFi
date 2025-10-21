@@ -228,17 +228,17 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
             {/* Status Badges - Minimalistic */}
             {(item.pending || showDuplicateWarning) && (
               <View style={styles.transactionBadgesRow}>
-                {/* {item.pending && (
+                {item.pending && (
                   <View style={styles.pendingBadge}>
                     <ClockOutline size={8} color={Colors.orange} />
                     <Text style={styles.pendingBadgeText}>Pending</Text>
                   </View>
-                )} */}
+                )}
 
-                {true && (
+                {showDuplicateWarning && (
                   <View style={styles.duplicateBadge}>
                     <Alert size={8} color={Colors.orange} />
-                    <Text style={styles.duplicateBadgeText}>Duplicate</Text>
+                    <Text style={styles.duplicateBadgeText}>Duplicate {duplicateSimilarity}%</Text>
                   </View>
                 )}
               </View>
