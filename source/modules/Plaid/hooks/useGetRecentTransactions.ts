@@ -62,7 +62,6 @@ const transformRecentTransactionToTransaction = (recentTx: RecentTransaction): T
 };
 
 const useGetRecentTransactions = (initituitonId: string) => {
-    console.log("Intitution Id =>", initituitonId)
     const [recentTransactions, setRecentTransactions] = useState<Transaction[]>([])
     const [error, setError] = useState<string | null>(null);
 
@@ -75,7 +74,6 @@ const useGetRecentTransactions = (initituitonId: string) => {
         try {
             setError(null);
             const { response, error: apiError } = await fetchRecentTransactionsApiCall<undefined, RecentTransactionResponse>()
-            console.log(response)
             if (response?.success && response.transactions) {
                 const transformedTransactions = response.transactions.map(transformRecentTransactionToTransaction);
                 setRecentTransactions(transformedTransactions)

@@ -25,7 +25,7 @@ const useReconnectBankAccount = () => {
     });
     const { showToast } = useToast();
 
-    const getReconnectionToken = useCallback(async (itemId: string) => {
+    const getReconnectionToken = async (itemId: string) => {
         if (!itemId) {
             showToast('error', 'No account ID provided');
             return null;
@@ -37,8 +37,6 @@ const useReconnectBankAccount = () => {
             const { response, error } = await reconnectApiCall<Payload, UpdatePlaidLinkTokenResponse>({
                 itemId: itemId
             });
-
-            console.log(`Reconnet Response =>`, response, "error =>", error);
 
             if (response?.success && response.link_token) {
                 setReconnectionLinkToken(response.link_token);
@@ -61,7 +59,7 @@ const useReconnectBankAccount = () => {
             showToast('error', error?.message || 'An error occurred during reconnection');
             return null;
         }
-    }, [reconnectApiCall, showToast]);
+    }
 
     const clearToken = useCallback(() => {
         setReconnectionLinkToken('');

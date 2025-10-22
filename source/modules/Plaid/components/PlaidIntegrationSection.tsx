@@ -107,7 +107,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
 
   // Connection Success - Check this FIRST before checking hasAccounts
   if (isPlaidConnected && plaidData) {
-    console.log('✅ Showing PlaidSuccessScreen - Connection successful!');
     return (
       <PlaidSuccessScreen data={plaidData} onGoBack={handleSuccessGoBack} />
     );
@@ -161,17 +160,21 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
       </View> */}
 
       <View style={styles.accountListContainer}>
-        {displayAccounts.map((account, index) => (
-          <BankAccountCard
-            key={account.itemId || index}
-            itemId={account.itemId}
-            institutionId={account.institutionId}
-            institutionName={account.institutionName}
-            accounts={account.accounts}
-            status={account.status}
-            lastSyncAt={account.lastSyncAt}
-          />
-        ))}
+        {displayAccounts.map((account, index) => {
+          if (account.status !== 'disconnected') {
+            return (
+              <BankAccountCard
+                key={account.itemId || index}
+                itemId={account.itemId}
+                institutionId={account.institutionId}
+                institutionName={account.institutionName}
+                accounts={account.accounts}
+                status={account.status}
+                lastSyncAt={account.lastSyncAt}
+              />
+            );
+          }
+        })}
       </View>
     </View>
   );

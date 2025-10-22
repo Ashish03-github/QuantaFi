@@ -74,27 +74,15 @@ const usePlaidLinkController = () => {
                 iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
                 logLevel: LinkLogLevel.ERROR,
                 onSuccess: async (plaidResponse) => {
-                    console.log("✅ Plaid onSuccess called!");
                     const { publicToken } = plaidResponse;
-                    console.log("Plaid Response Data:", plaidResponse);
                     setPlaidData(plaidResponse);
-                    console.log("Setting isPlaidConnected to TRUE");
                     setIsplaidConnected(true);
                     await exchangePublicToken(publicToken);
-                    console.log("Public token exchanged successfully");
                     // await Promise.all([fetchAccounts(), fetchTransactions()]);
                 },
                 onExit: (exit) => {
-                    console.log("Plaid Link onExit called:", exit);
-                    console.log("Exit metadata status:", exit.metadata?.status);
-                    console.log("Exit error:", exit.error);
-                    // Only set error if user didn't successfully connect
-                    // exit.metadata.status will be undefined if user closed after success
                     if (exit.error || (exit.metadata && exit.metadata.status !== 'connected')) {
-                        console.log("❌ Setting isPlaidConnectionFailed to TRUE");
                         setIsPlaidConnectionFailed(true);
-                    } else {
-                        console.log("✅ Exit without error - user successfully connected or closed after success");
                     }
                 },
             });

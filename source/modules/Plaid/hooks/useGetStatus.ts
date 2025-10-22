@@ -78,7 +78,6 @@ const useGetStatus = ({
 
     currentItemIdRef.current = itemId;
     setIsPolling(true);
-    console.log(`🔄 Starting status polling for itemId: ${itemId}`);
 
     // Immediate first check
     getSyncStatus();
@@ -107,18 +106,12 @@ const useGetStatus = ({
   // Reset state when itemId changes
   useEffect(() => {
     if (currentItemIdRef.current !== itemId) {
-      console.log(`📌 ItemId changed from ${currentItemIdRef.current} to ${itemId}, resetting state`);
-
-      // Stop any ongoing polling
       stopPolling();
-
-      // Reset status for new itemId
       setImportStatus(null);
       currentItemIdRef.current = itemId;
     }
   }, [itemId, stopPolling]);
 
-  // Auto-start polling if enabled
   useEffect(() => {
     if (autoStart && itemId) {
       startPolling();

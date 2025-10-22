@@ -3,8 +3,8 @@
  * Features: 60s timeout handling, update mode support
  */
 
-import {useCallback, useEffect, useState, useRef} from 'react';
-import {PlaidError, UsePlaidLinkOptions, UsePlaidLinkReturn} from '../types';
+import { useCallback, useEffect, useState, useRef } from 'react';
+import { PlaidError, UsePlaidLinkOptions, UsePlaidLinkReturn } from '../types';
 
 const CONNECTION_TIMEOUT = 60000; // 60 seconds
 
@@ -42,46 +42,44 @@ const usePlaidLink = (
     }, CONNECTION_TIMEOUT);
   }, [linkToken]);
 
-    const handleSuccess = useCallback((success: any) => {
-        console.log('Plaid Link Success:', success);
-        if (options.onSuccess) {
-            options.onSuccess(success.publicToken, success.metadata);
-        }
-    }, [options]);
+  const handleSuccess = useCallback((success: any) => {
+    if (options.onSuccess) {
+      options.onSuccess(success.publicToken, success.metadata);
+    }
+  }, [options]);
 
-    const handleExit = useCallback((linkExit: any) => {
-        console.log('Plaid Link Exit:', linkExit);
-        if (options.onExit) {
-            options.onExit(linkExit.error, linkExit.metadata);
-        }
-    }, [options]);
+  const handleExit = useCallback((linkExit: any) => {
+    if (options.onExit) {
+      options.onExit(linkExit.error, linkExit.metadata);
+    }
+  }, [options]);
 
-    const handleEvent = useCallback((event: any) => {
-        console.log('Plaid Link Event:', event);
-        if (options.onEvent) {
-            options.onEvent(event);
-        }
-    }, [options]);
+  const handleEvent = useCallback((event: any) => {
+    console.log('Plaid Link Event:', event);
+    if (options.onEvent) {
+      options.onEvent(event);
+    }
+  }, [options]);
 
-    useEffect(() => {
-        initializeLinkToken();
+  useEffect(() => {
+    initializeLinkToken();
 
-        return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-    }, [initializeLinkToken]);
-
-    return {
-        ready,
-        error,
-        linkToken,
-        handleSuccess,
-        handleExit,
-        handleEvent,
-        initializeLinkToken,
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
     };
+  }, [initializeLinkToken]);
+
+  return {
+    ready,
+    error,
+    linkToken,
+    handleSuccess,
+    handleExit,
+    handleEvent,
+    initializeLinkToken,
+  };
 };
 
 export default usePlaidLink;

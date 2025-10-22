@@ -139,7 +139,8 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
 
   // Requirement 1.4: Status indicators - active, disconnected, error
   const isActive = status === 'active' || status === 'connected';
-  const requiresReconnection = status === 'disconnected' || status === 'error';
+  // const requiresReconnection = status === 'disconnected' || status === 'error';
+  const requiresReconnection = status === 'expired' || status === 'error';
 
   // Requirement 1.3: Account classification and color coding
   // Color coding: Green (Checking), Blue (Savings), Red (Credit), Orange (Investment)
@@ -177,9 +178,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   const handleSync = async (e: any) => {
     e.stopPropagation();
     if (!itemId || !institutionName) return;
-
-    console.log(`🏦 [${institutionName}] User initiated sync from card`);
-
     setShowSyncIndicator(true);
     setSyncStartTime(Date.now());
 
@@ -187,7 +185,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
     const result = await syncData(itemId);
 
     if (result.success) {
-      console.log(`🏦 [${institutionName}] Starting status polling...`);
       // Start polling for status updates
       startPolling();
     } else {
@@ -462,48 +459,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
               {accounts.length} {accounts.length === 1 ? 'account' : 'accounts'}
             </Text>
           </View>
-
-          {/* Requirement 1.3: Balance display with color coding */}
-          {/* {totalBalance > 0 && (
-            <Text
-              style={[
-                styles.balanceText,
-                {
-                  color: accountColor.iconColor,
-                  marginTop: verticalScale(4),
-                  fontWeight: '700',
-                },
-              ]}>
-              {formatCurrency(totalBalance)}
-            </Text>
-          )} */}
-
-          {/* Connection Status with Icon */}
-          {/* {!requiresReconnection && (
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                marginTop: verticalScale(3),
-              }}>
-              <Icon
-                name={isActive ? 'check-circle' : 'alert-circle-outline'}
-                size={12}
-                color={isActive ? Colors.green : Colors.textGrey}
-              />
-              <Text
-                style={[
-                  styles.bankTypeText,
-                  {
-                    marginLeft: scale(4),
-                    fontSize: 11,
-                    color: isActive ? Colors.green : Colors.textGrey,
-                  },
-                ]}>
-                {isActive ? 'Connected' : status}
-              </Text>
-            </View>
-          )} */}
         </View>
 
         {/* Action Buttons & Status */}

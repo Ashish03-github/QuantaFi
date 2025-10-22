@@ -49,11 +49,9 @@ const usePlaidReconnectController = (): UsePlaidReconnectControllerReturn => {
 
       // Refresh account data to reflect the updated connection status
       try {
-        console.log(`🔄 Refreshing accounts after reconnection...`);
         await fetchAccounts();
-        console.log(`✅ Accounts refreshed successfully`);
       } catch (error) {
-        console.error('Error refreshing accounts:', error);
+        //console.error('Error refreshing accounts:', error);
       }
 
       // Clear the reconnection token
@@ -148,17 +146,12 @@ const usePlaidReconnectController = (): UsePlaidReconnectControllerReturn => {
                 };
                 handleReconnectionError(plaidError, institutionName);
               } else if (exit.metadata?.status === 'requires_credentials') {
-                console.log(`⚠️ [${institutionName}] User exited before completing re-authentication`);
                 showToast('warning', 'Reconnection cancelled');
               } else if (exit.metadata?.status === 'requires_questions' ||
                 exit.metadata?.status === 'requires_selections' ||
                 exit.metadata?.status === 'requires_code') {
-                console.log(`⚠️ [${institutionName}] User exited during MFA flow`);
                 showToast('warning', 'Reconnection cancelled');
               } else if (exit.metadata?.status !== 'connected') {
-                console.log(`⚠️ [${institutionName}] User exited without reconnecting`);
-              } else {
-                console.log(`✅ [${institutionName}] User successfully reconnected or closed after success`);
               }
 
               setIsReconnecting(false);

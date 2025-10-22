@@ -30,8 +30,6 @@ const useDisconnectBankAccount = (itemId?: string) => {
                     `/plaid/accounts/${targetId}`
                 );
 
-            console.log('Disconnect bank account response:', response);
-
             if (response?.success) {
                 showToast('success', response?.message || 'Bank account disconnected successfully')
                 return { success: true, data: response };
