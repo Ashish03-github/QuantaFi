@@ -111,38 +111,38 @@ const AccountDetailsScreen: React.FC = () => {
   }, [isSyncing, fadeAnim]);
 
   // Event Handlers
-  const handleReconnect = async () => {
-    if (!data?.itemId || !data?.institutionId) return;
-    await initiateReconnection(data.itemId, data.institutionId);
-  };
+  // const handleReconnect = async () => {
+  //   if (!data?.itemId || !data?.institutionId) return;
+  //   await initiateReconnection(data.itemId, data.institutionId);
+  // };
 
-  const handleDismissReconnect = () => {
-    setReconnectDismissed(true);
-  };
+  // const handleDismissReconnect = () => {
+  //   setReconnectDismissed(true);
+  // };
 
-  const handleStartImport = async (months: number) => {
-    if (!data?.itemId) return;
+  // const handleStartImport = async (months: number) => {
+  //   if (!data?.itemId) return;
 
-    const endDate = new Date();
-    const startDate = new Date();
-    startDate.setMonth(startDate.getMonth() - months);
+  //   const endDate = new Date();
+  //   const startDate = new Date();
+  //   startDate.setMonth(startDate.getMonth() - months);
 
-    const importRequest: HistoricalImportRequest = {
-      itemId: data.itemId,
-      startDate: startDate.toISOString(),
-      endDate: endDate.toISOString(),
-      accountIds: data.accounts?.map(acc => acc.accountId),
-    };
+  //   const importRequest: HistoricalImportRequest = {
+  //     itemId: data.itemId,
+  //     startDate: startDate.toISOString(),
+  //     endDate: endDate.toISOString(),
+  //     accountIds: data.accounts?.map(acc => acc.accountId),
+  //   };
 
-    setShowMonthSelection(false);
-    setShowImportSheet(true);
-    await startImport(importRequest);
-  };
+  //   setShowMonthSelection(false);
+  //   setShowImportSheet(true);
+  //   await startImport(importRequest);
+  // };
 
-  const handleImportComplete = () => {
-    setShowImportSheet(false);
-    console.log('Import completed, refresh transactions');
-  };
+  // const handleImportComplete = () => {
+  //   setShowImportSheet(false);
+  //   console.log('Import completed, refresh transactions');
+  // };
 
   const handleViewAllTransactions = () => {
     navigation.navigate('AllTransactions', {
@@ -187,13 +187,13 @@ const AccountDetailsScreen: React.FC = () => {
         ]}
         showsVerticalScrollIndicator={false}>
         {/* Reconnection Banner */}
-        {requiresReconnection && !reconnectDismissed && (
+        {/* {requiresReconnection && !reconnectDismissed && (
           <ReconnectionBanner
             institutionName={data?.institutionName || ''}
             onReconnect={handleReconnect}
             onDismiss={handleDismissReconnect}
           />
-        )}
+        )} */}
 
         {/* Institution Details Card */}
         <View style={styles.modernCard}>
@@ -238,7 +238,9 @@ const AccountDetailsScreen: React.FC = () => {
             activeOpacity={0.7}>
             <BankOff size={18} color={Colors.lightRed} />
             <Text style={styles.disconnectButtonText}>
-              {isDisconnectionInProgress
+              {data?.status === 'disconnected'
+                ? 'Reconnect Bank'
+                : isDisconnectionInProgress
                 ? 'Disconnecting...'
                 : 'Disconnect Bank'}
             </Text>

@@ -16,6 +16,18 @@
  *
  * NOTE: Syncing from the card or from InstitutionHeader uses the same APIs
  * and both will update the same institution's sync status independently.
+ *
+ * RECONNECTION FLOW (Plaid Update Mode):
+ * --------------------------------------
+ * When account status is 'disconnected' or 'error', a reconnect button appears:
+ * 1. User clicks "Reconnect" button
+ * 2. Triggers usePlaidReconnectController.initiateReconnection(itemId, institutionId, institutionName)
+ * 3. Controller fetches reconnection link token: POST /plaid/reconnect-link-token
+ * 4. Plaid Link SDK opens in update mode with the token
+ * 5. User re-authenticates with their bank
+ * 6. On success: Account status updates to 'active', accounts list refreshes
+ * 7. Shows success feedback: "Connected" button with checkmark (3 seconds)
+ * 8. Button states: "Reconnect" (default) → Loading spinner → "Connected" ✓
  */
 
 import {
@@ -38,12 +50,12 @@ import {
   getAccountColor,
   getAccountTypeLabel,
 } from '../utils/accountColorCoding';
-import useReconnectBank from '../hooks/useReconnectBank';
 import useAccountBalances from '../hooks/useAccountBalances';
 import {useSyncData, useGetStatus} from '../hooks';
 import SyncStatusIndicator from './SyncStatusIndicator';
 import Icon from 'react-native-vector-icons/Feather';
 import {Refresh, RefreshCw} from '../assets';
+import usePlaidReconnectController from '../controllers/usePlaidReconnectController';
 
 /**
  * Format timestamp to relative time (e.g., "2 hours ago", "3 days ago")
@@ -108,10 +120,10 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   const statusCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Hooks
-  const {initiateReconnection, isReconnecting} = useReconnectBank();
+  const {initiateReconnection, isReconnecting, isReconnectionSuccess} =
+    usePlaidReconnectController();
   const {balances, getBalanceForAccount} = useAccountBalances();
 
-  // Sync Data hooks (institution-specific)
   const {syncData, isSyncLoading, syncError} = useSyncData();
   const {
     importStatus,
@@ -187,7 +199,14 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
 
   const handleReconnect = async (e: any) => {
     e.stopPropagation();
-    await initiateReconnection(itemId, institutionId);
+
+    try {
+      const result = await initiateReconnection(
+        itemId,
+        institutionId,
+        institutionName,
+      );
+    } catch (error: any) {}
   };
 
   const formatCurrency = (amount: number) => {
@@ -234,7 +253,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
     setShowSyncIndicator(false);
     setSyncStartTime(null);
     setSyncCompletedAt(null);
-    
+
     // Update lastSyncTimestamp from institution data
     if (lastSyncAt) {
       setLastSyncTimestamp(lastSyncAt);
@@ -242,7 +261,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
       setLastSyncTimestamp(undefined);
     }
   }, [itemId]); // Only reset when itemId changes, not lastSyncAt
-  
+
   // Update lastSyncTimestamp when lastSyncAt changes (without resetting sync states)
   useEffect(() => {
     if (lastSyncAt) {
@@ -260,84 +279,51 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
         );
         return;
       }
-
-      console.log(
-        `🏦 [${institutionName}] Card: Checking initial sync status for itemId: ${currentItemId}`,
-      );
       const status = await fetchSyncStatus();
 
       if (!status) {
-        console.log(
-          `🏦 [${institutionName}] Card: No status returned from API`,
-        );
         return;
       }
 
-      console.log(`🏦 [${institutionName}] Card: Status check result:`, {
-        status: status.status,
-        completedAt: status.completedAt,
-        itemId: currentItemId,
-      });
-
-      // If sync is in progress FOR THIS INSTITUTION ONLY
       if (status.status === 'in-progress') {
-        console.log(
-          `🏦 [${institutionName}] Card: Found ongoing sync for THIS institution`,
-        );
         setShowSyncIndicator(true);
         startPolling();
-      }
-      // If recently completed (within last 5 minutes) FOR THIS INSTITUTION ONLY
-      else if (status.status === 'completed' && status.completedAt) {
+      } else if (status.status === 'completed' && status.completedAt) {
         const completedTime = new Date(status.completedAt).getTime();
         const now = Date.now();
         const fiveMinutes = 5 * 60 * 1000;
         const timeSinceCompletion = now - completedTime;
 
-        console.log(
-          `🏦 [${institutionName}] Card: Completed ${Math.floor(
-            timeSinceCompletion / 1000,
-          )}s ago`,
-        );
-
         if (timeSinceCompletion < fiveMinutes && timeSinceCompletion >= 0) {
-          console.log(
-            `🏦 [${institutionName}] Card: Within 5-min window, showing Synced indicator`,
-          );
           setLastSyncTimestamp(status.completedAt);
           setShowSyncIndicator(true);
           setSyncCompletedAt(completedTime);
 
-          // Continue showing "Synced" for remaining time
           const remainingTime = fiveMinutes - timeSinceCompletion;
           setTimeout(() => {
-            console.log(
-              `🏦 [${institutionName}] Card: Cooldown ended, hiding indicator`,
-            );
             setShowSyncIndicator(false);
             setSyncCompletedAt(null);
           }, remainingTime);
         } else {
-          console.log(
-            `🏦 [${institutionName}] Card: Outside 5-min window, not showing indicator`,
-          );
+          // console.log(
+          //   `🏦 [${institutionName}] Card: Outside 5-min window, not showing indicator`,
+          // );
         }
       } else {
-        console.log(
-          `🏦 [${institutionName}] Card: Status: ${status.status}, no action needed`,
-        );
+        // console.log(
+        //   `🏦 [${institutionName}] Card: Status: ${status.status}, no action needed`,
+        // );
       }
     };
 
     checkInitialStatus();
-  }, [itemId]); // Re-run if itemId changes
+  }, [itemId]);
 
-  // Force UI refresh every minute to update relative time displays
   useEffect(() => {
     const interval = setInterval(() => {
       forceUpdate({});
-    }, 60000); // Update every minute
-    
+    }, 60000);
+
     return () => clearInterval(interval);
   }, []);
 
@@ -354,28 +340,13 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
       stopPolling();
 
       if (importStatus.status === 'completed') {
-        console.log(`🏦 [${institutionName}] ✅ Sync completed successfully!`);
-        console.log(
-          `   Processed: ${importStatus.processedTransactions}/${importStatus.totalTransactions} transactions`,
-        );
-
-        // Mark sync completion time
         setSyncCompletedAt(Date.now());
 
-        // Immediately update last sync timestamp from API response
         if (importStatus.completedAt) {
           setLastSyncTimestamp(importStatus.completedAt);
-          console.log(
-            `🏦 [${institutionName}] Updated last sync time: ${importStatus.completedAt}`,
-          );
         }
-
-        // Keep showing "Synced" indicator for 5 minutes
         const fiveMinutes = 5 * 60 * 1000; // 300000ms
         const hideTimeout = setTimeout(() => {
-          console.log(
-            `🏦 [${institutionName}] 5 minutes elapsed, showing sync button`,
-          );
           setShowSyncIndicator(false);
           setSyncStartTime(null);
           setSyncCompletedAt(null);
@@ -383,13 +354,9 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
 
         // Periodically check status during the 5-minute window (every 30 seconds)
         statusCheckIntervalRef.current = setInterval(() => {
-          console.log(
-            `🏦 [${institutionName}] Periodic status check during cooldown`,
-          );
           fetchSyncStatus();
-        }, 30000); // Check every 30 seconds
+        }, 30000);
 
-        // Cleanup on completion
         return () => {
           clearTimeout(hideTimeout);
           if (statusCheckIntervalRef.current) {
@@ -551,17 +518,30 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
               style={[
                 styles.reconnectButton,
                 {
-                  backgroundColor: Colors.lightRed,
+                  backgroundColor: isReconnectionSuccess
+                    ? Colors.green
+                    : Colors.lightRed,
                   paddingVertical: verticalScale(6),
                   paddingHorizontal: scale(10),
                   marginRight: moderateScale(10),
                 },
               ]}
               onPress={handleReconnect}
-              disabled={isReconnecting}
+              disabled={isReconnecting || isReconnectionSuccess}
               activeOpacity={0.7}>
               {isReconnecting ? (
                 <ActivityIndicator size="small" color={Colors.white} />
+              ) : isReconnectionSuccess ? (
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <Icon name="check" size={14} color={Colors.white} />
+                  <Text
+                    style={[
+                      styles.reconnectButtonText,
+                      {fontSize: 10, marginLeft: scale(4)},
+                    ]}>
+                    Connected
+                  </Text>
+                </View>
               ) : (
                 <>
                   {/* <Icon name="link-variant" size={18} color={Colors.black} /> */}
@@ -627,7 +607,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   );
 };
 
-// Local styles for enhanced UI elements
 const localStyles = StyleSheet.create({
   statusBadge: {
     position: 'absolute',

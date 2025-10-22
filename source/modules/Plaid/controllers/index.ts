@@ -26,6 +26,9 @@
 // Re-export the Plaid Link Controller (still in use)
 export { default as usePlaidLinkController } from './usePlaidLinkController';
 
+// Re-export the Plaid Reconnect Controller (handles update mode)
+export { default as usePlaidReconnectController } from './usePlaidReconnectController';
+
 // Export hooks for backward compatibility
 export {
   usePlaidLink,
@@ -34,6 +37,7 @@ export {
   useAccountBalances,
   useManualSync,
   useReconnectBank,
+  useReconnectBankAccount,
   useHistoricalImport,
   useDuplicateDetection,
   useCreatePlaidLinkToken,

@@ -113,23 +113,18 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     );
   }
 
-  // Connection Failure - Check this SECOND before checking hasAccounts
   if (isPlaidConnectionFailed) {
-    console.log('❌ Plaid Connection Failed =>', isPlaidConnectionFailed);
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
-  // Screen loading
   if (isFetchingAccounts && !hasAccounts) {
     return <PlaidLoadingState />;
   }
 
-  // No connected accounts state
   if (!hasAccounts) {
     return <ConnectBank />;
   }
 
-  // Has bank account list
   return (
     <View style={styles.accountsContainer}>
       <PlaidAccountsHeader

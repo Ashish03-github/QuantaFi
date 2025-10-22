@@ -82,7 +82,9 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
             : '',
         },
       };
-      
+
+      // console.log("CONFIG =>", config)
+
       try {
         const response = await axios(config);
         return {

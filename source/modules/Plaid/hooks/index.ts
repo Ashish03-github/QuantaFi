@@ -16,6 +16,7 @@ export { default as useAccountPreferences } from './useAccountPreferences';
 export { default as useManualSync } from './useManualSync';
 export { default as useHistoricalImport } from './useHistoricalImport';
 export { default as useReconnectBank } from './useReconnectBank';
+export { default as useReconnectBankAccount } from './useReconnectBankAccount';
 export { default as useTokenRefresh } from './useTokenRefresh';
 export { default as useDuplicateDetection } from './useDuplicateDetection';
 export { default as useRealtimeSync } from './useRealtimeSync';

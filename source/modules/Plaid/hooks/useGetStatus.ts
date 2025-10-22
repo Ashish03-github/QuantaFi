@@ -1,4 +1,4 @@
-import {useState, useEffect, useRef, useCallback} from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import useApi from '../../../hooks/useApi';
 
 export type ImportStatusResponse = {
@@ -34,7 +34,7 @@ const useGetStatus = ({
   const currentItemIdRef = useRef(itemId);
 
   // Create API hook without the itemId in URL initially
-  const {loading: isGetStatusLoading, makeApiCall: getStatusApiCall} = useApi({
+  const { loading: isGetStatusLoading, makeApiCall: getStatusApiCall } = useApi({
     url: '/plaid/import-status',
     method: 'GET',
   });
@@ -46,18 +46,18 @@ const useGetStatus = ({
     }
 
     // Make API call with dynamic itemId in URL
-    const {response, error} = await getStatusApiCall<
+    const { response, error } = await getStatusApiCall<
       undefined,
       ImportStatusResponse
     >(undefined, `/plaid/import-status/${itemId}`);
 
     if (error) {
-      console.error(`Error fetching sync status for itemId ${itemId}:`, error);
+      // console.error(`Error fetching sync status for itemId ${itemId}:`, error);
       return null;
     }
 
     if (response?.success && mountedRef.current) {
-      console.log(`✅ Sync status for ${itemId}:`, response.importStatus.status);
+      // console.log(`✅ Sync status for ${itemId}:`, response.importStatus.status);
       setImportStatus(response.importStatus);
       return response.importStatus;
     }
@@ -70,7 +70,7 @@ const useGetStatus = ({
       console.warn('Cannot start polling: itemId is required');
       return;
     }
-    
+
     if (isPolling) {
       console.log(`Already polling for itemId: ${itemId}`);
       return;
@@ -108,10 +108,10 @@ const useGetStatus = ({
   useEffect(() => {
     if (currentItemIdRef.current !== itemId) {
       console.log(`📌 ItemId changed from ${currentItemIdRef.current} to ${itemId}, resetting state`);
-      
+
       // Stop any ongoing polling
       stopPolling();
-      
+
       // Reset status for new itemId
       setImportStatus(null);
       currentItemIdRef.current = itemId;
