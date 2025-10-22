@@ -112,7 +112,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         opacity: 0.5,
     },
     lastCard: {
-        marginBottom: verticalScale(24),
+        // marginBottom: verticalScale(24),
         marginTop: scale(10),
         borderRadius: 0,
     },

@@ -4,7 +4,14 @@
  * Includes accounts list, transactions, sync status, and import functionality
  */
 
-import {View, ScrollView, Animated} from 'react-native';
+import {
+  View,
+  ScrollView,
+  Animated,
+  Alert,
+  TouchableOpacity,
+  Text,
+} from 'react-native';
 import React, {useState, useRef, useEffect} from 'react';
 import {Content} from '../../../components/common';
 import {InstitutionConnection, HistoricalImportRequest} from '../types';
@@ -22,6 +29,7 @@ import {
   useHistoricalImport,
   useAccountBalances,
   useGetInstitutionAccounts,
+  useDisconnectBankAccount,
 } from '../hooks';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
@@ -32,6 +40,7 @@ import {
   AccountsLoadingState,
   MonthSelectionSheet,
 } from './AccountDetailsComponents';
+import {BankOff} from '../assets';
 
 const AccountDetailsScreen: React.FC = () => {
   const route: RouteProp<{params: {data?: InstitutionConnection}}, 'params'> =
@@ -61,6 +70,9 @@ const AccountDetailsScreen: React.FC = () => {
 
   const {accounts: BankAccountsWithBalence, isFetchingAccounts} =
     useGetInstitutionAccounts(data?.itemId);
+
+  const {disconnectBankAccount, isDisconnectionInProgress} =
+    useDisconnectBankAccount(data?.itemId);
 
   // Determine if reconnection is needed
   const requiresReconnection =
@@ -140,6 +152,32 @@ const AccountDetailsScreen: React.FC = () => {
     });
   };
 
+  const handleDisconnect = () => {
+    Alert.alert(
+      'Disconnect Bank Account',
+      `Are you sure you want to disconnect ${data?.institutionName}? This will remove all linked accounts and stop syncing transactions.`,
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Disconnect',
+          style: 'destructive',
+          onPress: async () => {
+            const result = await disconnectBankAccount(data?.itemId);
+            if (result?.success) {
+              // Navigate back to bank accounts list after successful disconnect
+              setTimeout(() => {
+                navigation.goBack();
+              }, 1000);
+            }
+          },
+        },
+      ],
+    );
+  };
+
   return (
     <Content containerPadding={1} headerText="Account Details">
       <Animated.ScrollView
@@ -186,6 +224,25 @@ const AccountDetailsScreen: React.FC = () => {
             itemId={data?.itemId}
             onViewAllPress={handleViewAllTransactions}
           />
+        </View>
+
+        {/* Disconnect Button */}
+        <View style={styles.disconnectButtonContainer}>
+          <TouchableOpacity
+            style={[
+              styles.disconnectButton,
+              isDisconnectionInProgress && styles.disconnectButtonDisabled,
+            ]}
+            onPress={handleDisconnect}
+            disabled={isDisconnectionInProgress}
+            activeOpacity={0.7}>
+            <BankOff size={18} color={Colors.lightRed} />
+            <Text style={styles.disconnectButtonText}>
+              {isDisconnectionInProgress
+                ? 'Disconnecting...'
+                : 'Disconnect Bank'}
+            </Text>
+          </TouchableOpacity>
         </View>
       </Animated.ScrollView>
     </Content>

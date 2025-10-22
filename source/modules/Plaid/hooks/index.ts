@@ -21,3 +21,4 @@ export { default as useDuplicateDetection } from './useDuplicateDetection';
 export { default as useRealtimeSync } from './useRealtimeSync';
 export { default as useSyncData } from './useSyncData';
 export { default as useGetStatus } from './useGetStatus';
+export { default as useDisconnectBankAccount } from './useDisconnectBankAccount';

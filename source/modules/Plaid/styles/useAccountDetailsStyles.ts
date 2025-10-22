@@ -303,6 +303,32 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         color: Colors.textGrey,
         marginTop: verticalScale(12),
     },
+    disconnectButtonContainer: {
+        marginBottom: verticalScale(16),
+        paddingHorizontal: scale(16),
+    },
+    disconnectButton: {
+        ...Layout.row,
+        ...Layout.alignItemsCenter,
+        ...Layout.justifyContentCenter,
+        backgroundColor: 'rgba(255, 87, 87, 0.1)',
+        borderRadius: scale(30),
+        paddingVertical: verticalScale(12),
+        paddingHorizontal: scale(16),
+        borderWidth: scale(1.5),
+        borderColor: 'rgba(255, 87, 87, 0.3)',
+        gap: scale(8),
+    },
+    disconnectButtonDisabled: {
+        opacity: 0.5,
+        backgroundColor: 'rgba(255, 87, 87, 0.05)',
+    },
+    disconnectButtonText: {
+        ...Fonts.sz14,
+        ...Fonts.font600,
+        color: Colors.lightRed,
+        letterSpacing: 0.3,
+    },
 })
 
 export default useAccountDetailsStyles
