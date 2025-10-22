@@ -15,7 +15,12 @@ import {
 import React, {useState, useRef, useEffect} from 'react';
 import {Content} from '../../../components/common';
 import {InstitutionConnection, HistoricalImportRequest} from '../types';
-import {RouteProp, useRoute, useNavigation} from '@react-navigation/native';
+import {
+  RouteProp,
+  useRoute,
+  useNavigation,
+  useFocusEffect,
+} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import {
@@ -68,8 +73,11 @@ const AccountDetailsScreen: React.FC = () => {
     progress: importProgress,
   } = useHistoricalImport();
 
-  const {accounts: BankAccountsWithBalence, isFetchingAccounts} =
-    useGetInstitutionAccounts(data?.itemId);
+  const {
+    accounts: BankAccountsWithBalence,
+    isFetchingAccounts,
+    fetchAccounts: fetchInstitutionAccounts,
+  } = useGetInstitutionAccounts(data?.itemId);
 
   const {disconnectBankAccount, isDisconnectionInProgress} =
     useDisconnectBankAccount(data?.itemId);
@@ -96,6 +104,15 @@ const AccountDetailsScreen: React.FC = () => {
       }),
     ]).start();
   }, [fadeAnim, slideAnim]);
+
+  // Refresh institution accounts when screen comes into focus (useful after reconnection)
+  useFocusEffect(
+    React.useCallback(() => {
+      if (data?.itemId) {
+        fetchInstitutionAccounts();
+      }
+    }, []),
+  );
 
   // Sync loading animation
   useEffect(() => {
@@ -242,7 +259,7 @@ const AccountDetailsScreen: React.FC = () => {
                 ? 'Reconnect Bank'
                 : isDisconnectionInProgress
                 ? 'Disconnecting...'
-                : 'Disconnect Bank'}
+                : 'Remove Bank'}
             </Text>
           </TouchableOpacity>
         </View>

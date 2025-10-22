@@ -6,7 +6,7 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import {useTheme} from '../../../hooks';
 import {DrawerNavigation} from '../../../navigation';
 import {scale, verticalScale} from '../../../theme/scale';
@@ -77,6 +77,13 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     }
     setPreviousAccountCount(accounts.length);
   }, [accounts.length, previousAccountCount]);
+
+  // Refresh accounts when screen comes into focus (useful after reconnection)
+  useFocusEffect(
+    React.useCallback(() => {
+      fetchAccounts();
+    }, []),
+  );
 
   const hasAccounts = accounts && accounts.length > 0;
   const displayAccounts = compact

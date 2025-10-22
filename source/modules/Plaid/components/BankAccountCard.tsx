@@ -120,7 +120,7 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   const statusCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Hooks
-  const {initiateReconnection, isReconnecting, isReconnectionSuccess} =
+  const {initiateReconnection, isReconnecting, isReconnectionSuccess, resetReconnection} =
     usePlaidReconnectController();
   const {balances, getBalanceForAccount} = useAccountBalances();
 
@@ -258,6 +258,13 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
       setLastSyncTimestamp(undefined);
     }
   }, [itemId]); // Only reset when itemId changes, not lastSyncAt
+
+  // Reset reconnection state when component unmounts or itemId changes
+  useEffect(() => {
+    return () => {
+      resetReconnection();
+    };
+  }, [itemId, resetReconnection]);
 
   // Update lastSyncTimestamp when lastSyncAt changes (without resetting sync states)
   useEffect(() => {

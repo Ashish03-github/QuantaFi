@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import { useState } from 'react';
 import useApi from '../../../hooks/useApi';
 
 type Payload = {
@@ -19,7 +19,7 @@ const useSyncData = () => {
   const [lastSyncTime, setLastSyncTime] = useState<string | undefined>();
   const [syncError, setSyncError] = useState<string | undefined>();
 
-  const {loading: isSyncLoading, makeApiCall: syncDataApiCall} = useApi({
+  const { loading: isSyncLoading, makeApiCall: syncDataApiCall } = useApi({
     url: '/plaid/sync-data',
     method: 'POST',
   });
@@ -27,36 +27,28 @@ const useSyncData = () => {
   const syncData = async (itemId: string) => {
     if (!itemId) {
       const errorMsg = 'Item ID is required for sync';
-      console.error('❌', errorMsg);
       setSyncError(errorMsg);
-      return {success: false, error: errorMsg};
+      return { success: false, error: errorMsg };
     }
 
-    console.log(`🔄 Initiating sync for itemId: ${itemId}`);
     setSyncError(undefined);
 
-    const {response, error} = await syncDataApiCall<Payload, DataSyncResponse>({
+    const { response, error } = await syncDataApiCall<Payload, DataSyncResponse>({
       itemId,
     });
 
     if (error) {
-      console.error(`❌ Sync error for itemId ${itemId}:`, error);
       setSyncError(error.message || 'Failed to sync data');
-      return {success: false, error: error.message};
+      return { success: false, error: error.message };
     }
 
     if (response?.success) {
-      console.log(`✅ Sync initiated successfully for ${response.institutionName} (${itemId})`);
-      console.log(`   Status: ${response.syncStatus}`);
-      console.log(`   Period: ${response.startDate} to ${response.endDate}`);
-      
       setLastSyncTime(new Date().toISOString());
-      return {success: true, data: response};
+      return { success: true, data: response };
     }
 
     const unknownError = 'Unknown error occurred during sync';
-    console.error(`❌ ${unknownError} for itemId: ${itemId}`);
-    return {success: false, error: unknownError};
+    return { success: false, error: unknownError };
   };
 
   return {

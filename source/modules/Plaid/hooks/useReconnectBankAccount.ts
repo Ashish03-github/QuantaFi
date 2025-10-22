@@ -38,6 +38,8 @@ const useReconnectBankAccount = () => {
                 itemId: itemId
             });
 
+            console.log("RESPONSE =>", error)
+
             if (response?.success && response.link_token) {
                 setReconnectionLinkToken(response.link_token);
                 setInstitutionName(response.institutionName);

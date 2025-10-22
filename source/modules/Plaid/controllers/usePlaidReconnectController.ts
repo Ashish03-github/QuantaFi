@@ -22,7 +22,8 @@ import {
 import { useToast } from '../../../hooks';
 import { PlaidError } from '../types';
 import useReconnectBankAccount from '../hooks/useReconnectBankAccount';
-import { useGetBankAccounts } from '../hooks';
+import { useGetBankAccounts, useSyncData } from '../hooks';
+import useMarkReconnectionComplete from '../hooks/useMarkReconnectionComplete';
 
 interface UsePlaidReconnectControllerReturn {
   initiateReconnection: (itemId: string, institutionId: string, institutionName: string) => Promise<boolean>;
@@ -40,29 +41,36 @@ const usePlaidReconnectController = (): UsePlaidReconnectControllerReturn => {
   const { showToast } = useToast();
   const { getReconnectionToken, isLoadingToken, clearToken } = useReconnectBankAccount();
   const { fetchAccounts } = useGetBankAccounts();
+  const { isMarkReconnectionLoading, markReconnectComplete } = useMarkReconnectionComplete()
+  const { syncData } = useSyncData()
 
   const handleReconnectionSuccess = useCallback(
-    async (linkSuccess: LinkSuccess, institutionName: string) => {
-
+    async (linkSuccess: LinkSuccess, institutionName: string, itemId: string) => {
       setIsReconnectionSuccess(true);
-      showToast('success', `${institutionName} reconnected successfully!`);
-
-      // Refresh account data to reflect the updated connection status
       try {
+        // Step 1: Mark reconnection as complete
+        await markReconnectComplete(itemId);
+
+        // Step 2: Sync data for the reconnected institution
+        await syncData(itemId);
+
+        // Step 3: Refresh the accounts list to get updated status
         await fetchAccounts();
+
+        // showToast('success', `${institutionName} reconnected successfully`);
       } catch (error) {
-        //console.error('Error refreshing accounts:', error);
+        console.error('Error during reconnection completion:', error);
+        showToast('error', 'Reconnection completed but failed to refresh data');
       }
 
-      // Clear the reconnection token
       clearToken();
 
-      // Reset success state after a delay
+      // Hide success state after 3 seconds
       setTimeout(() => {
         setIsReconnectionSuccess(false);
       }, 3000);
     },
-    [showToast, fetchAccounts, clearToken]
+    [markReconnectComplete, syncData, fetchAccounts, clearToken, showToast]
   );
 
   const handleReconnectionError = useCallback(
@@ -128,8 +136,9 @@ const usePlaidReconnectController = (): UsePlaidReconnectControllerReturn => {
             iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
             logLevel: LinkLogLevel.ERROR,
             onSuccess: async (linkSuccess: LinkSuccess) => {
+              console.log("RECONNECTION PLAID RESPONSE =>", linkSuccess)
               try {
-                await handleReconnectionSuccess(linkSuccess, institutionName);
+                await handleReconnectionSuccess(linkSuccess, institutionName, itemId);
               } catch (successError) {
                 console.error(`❌ Error in success handler:`, successError);
               } finally {

@@ -14,16 +14,6 @@ const useGetBankAccounts = () => {
         method: 'GET',
     });
 
-    // const { loading: isDisconnectingAccount, makeApiCall: disconnectAccountApiCall } = useApi({
-    //     url: '/plaid/disconnect-account',
-    //     method: 'DELETE',
-    // });
-
-    // const { loading: isUpdatingAccount, makeApiCall: updateAccountApiCall } = useApi({
-    //     url: '/plaid/update-account',
-    //     method: 'PUT',
-    // });
-
     const { showToast } = useToast();
 
     const fetchAccounts = async () => {
@@ -32,18 +22,16 @@ const useGetBankAccounts = () => {
             const { response, error } = await fetchAccountsApiCall<undefined, PlaidLinkedAccountsResponse>();
 
             if (response?.success && response.accounts) {
-                // console.log('Fetched accounts:', response.accounts);
                 setAccounts(response.accounts);
-                // showToast('success', 'Bank accounts fetched successfully');
             }
 
             if (error) {
                 setError({
                     errorType: 'API_ERROR',
                     errorCode: 'FETCH_ACCOUNTS_ERROR',
-                    errorMessage: error.message,
+                    errorMessage: error.message || '',
                 });
-                showToast('error', error.message);
+                // showToast('error', error.message);
                 setAccounts([]);
             }
         } catch (err: any) {
@@ -52,85 +40,10 @@ const useGetBankAccounts = () => {
                 errorCode: 'FETCH_ACCOUNTS_ERROR',
                 errorMessage: err.message,
             });
-            showToast('error', err.message);
+            // showToast('error', err.message);
             setAccounts([]);
         }
     }
-
-    // const disconnectAccount = useCallback(async (accountId: string) => {
-    //     try {
-    //         setError(null);
-    //         const { response, error } = await disconnectAccountApiCall<{ accountId: string }, any>({ accountId });
-
-    //         if (response?.success) {
-    //             showToast('success', response.message || 'Account disconnected successfully');
-    //             // Refresh accounts list
-    //             await fetchAccounts();
-    //         } else if (response?.message) {
-    //             setError({
-    //                 errorType: 'API_ERROR',
-    //                 errorCode: 'DISCONNECT_ACCOUNT_ERROR',
-    //                 errorMessage: response.message,
-    //             });
-    //             showToast('error', response.message);
-    //         }
-
-    //         if (error) {
-    //             setError({
-    //                 errorType: 'API_ERROR',
-    //                 errorCode: 'DISCONNECT_ACCOUNT_ERROR',
-    //                 errorMessage: error.message,
-    //             });
-    //             showToast('error', error.message);
-    //         }
-    //     } catch (err: any) {
-    //         setError({
-    //             errorType: 'API_ERROR',
-    //             errorCode: 'DISCONNECT_ACCOUNT_ERROR',
-    //             errorMessage: err.message,
-    //         });
-    //         showToast('error', err.message);
-    //     }
-    // }, [disconnectAccountApiCall, fetchAccounts, showToast]);
-
-    // const updateAccountSettings = useCallback(async (
-    //     accountId: string,
-    //     settings: { isActive: boolean; name?: string }
-    // ) => {
-    //     try {
-    //         setError(null);
-    //         const { response, error } = await updateAccountApiCall<{ accountId: string; isActive: boolean; name?: string }, any>({ accountId, ...settings });
-
-    //         if (response?.success) {
-    //             showToast('success', response.message || 'Account updated successfully');
-    //             // Refresh accounts list
-    //             await fetchAccounts();
-    //         } else if (response?.message) {
-    //             setError({
-    //                 errorType: 'API_ERROR',
-    //                 errorCode: 'UPDATE_ACCOUNT_ERROR',
-    //                 errorMessage: response.message,
-    //             });
-    //             showToast('error', response.message);
-    //         }
-
-    //         if (error) {
-    //             setError({
-    //                 errorType: 'API_ERROR',
-    //                 errorCode: 'UPDATE_ACCOUNT_ERROR',
-    //                 errorMessage: error.message,
-    //             });
-    //             showToast('error', error.message);
-    //         }
-    //     } catch (err: any) {
-    //         setError({
-    //             errorType: 'API_ERROR',
-    //             errorCode: 'UPDATE_ACCOUNT_ERROR',
-    //             errorMessage: err.message,
-    //         });
-    //         showToast('error', err.message);
-    //     }
-    // }, [updateAccountApiCall, fetchAccounts, showToast]);
 
     useFocusEffect(
         useCallback(() => {
@@ -139,12 +52,10 @@ const useGetBankAccounts = () => {
     );
 
     return {
-        accounts,
-        isFetchingAccounts,
         error,
+        accounts,
         fetchAccounts,
-        // disconnectAccount,
-        // updateAccountSettings,
+        isFetchingAccounts,
     };
 };
 
