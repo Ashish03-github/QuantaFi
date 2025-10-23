@@ -1,36 +1,3 @@
-/**
- * InstitutionHeader Component
- *
- * Displays institution details with sync functionality
- *
- * SYNC FLOW (Institution-Specific):
- * --------------------------------
- * 1. User clicks sync button (RefreshCw icon)
- * 2. handleSync() triggers useSyncData for THIS itemId only
- * 3. API Call 1: POST /plaid/sync-data with {itemId}
- * 4. On success, starts polling via useGetStatus
- * 5. API Call 2: GET /plaid/import-status/{itemId} (every 3 seconds)
- * 6. Shows "Syncing..." indicator during import (in-progress)
- * 7. When status becomes "completed" or "failed":
- *    - Stops polling automatically
- *    - Updates "Last Synced" from importStatus.completedAt (THIS institution only)
- *    - Shows completion status for 3 seconds
- * 8. After 5 minutes, indicator hides and sync button reappears
- * 9. During 5-minute cooldown, periodically checks status every 30 seconds
- *
- * IMPORTANT: Each institution is synced independently
- * - Bank of America sync ≠ Chase Bank sync
- * - Each itemId has its own polling lifecycle
- * - Status updates are scoped to the specific itemId
- *
- * LAST SYNC TIME (Institution-Specific):
- * --------------------------------------
- * - During sync: Uses importStatus.completedAt from API
- * - After sync: Falls back to data.lastSyncAt (from institution data)
- * - DOES NOT use shared lastSyncTime to avoid cross-contamination
- * - Each institution shows its own last sync time independently
- */
-
 import {View, Text, TouchableOpacity, ActivityIndicator} from 'react-native';
 import React, {useState, useEffect, useRef} from 'react';
 import {InstitutionConnection} from '../../types';
@@ -179,14 +146,14 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
             </Text>
 
             {/* Last Sync Time - Only show when connected */}
-            {true && (
+
               <Text style={styles.lastSyncText}>
                 Last Synced:{' '}
                 {getLastSyncTime()
                   ? getRelativeTime(getLastSyncTime()!)
                   : 'Never'}
               </Text>
-            )}
+            
           </View>
           <View
             style={{

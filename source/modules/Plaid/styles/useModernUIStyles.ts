@@ -13,14 +13,14 @@ const useModernUIStyles = () => {
 const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) => StyleSheet.create({
     modernCard: {
         marginHorizontal: scale(16),
-        marginTop: verticalScale(16),
+        //marginTop: verticalScale(16),
         borderRadius: scale(20),
         overflow: 'hidden',
     },
     gradientCard: {
-        padding: scale(16),
+        //padding: scale(16),
         borderRadius: scale(20),
-        paddingVertical: scale(14)
+        //paddingVertical: scale(14)
     },
     modernCardHeader: {
         ...Layout.row,

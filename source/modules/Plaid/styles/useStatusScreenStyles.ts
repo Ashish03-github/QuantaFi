@@ -86,6 +86,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         paddingBottom: verticalScale(20),
     },
     statusPrimaryButton: {
+        width:"100%",
+        height:scale(50),
         borderRadius: scale(100),
         marginBottom: verticalScale(12),
     },

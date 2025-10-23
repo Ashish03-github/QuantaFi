@@ -299,39 +299,6 @@ const AccountDetailsScreen: React.FC = () => {
     return () => clearInterval(interval);
   }, [lastSyncTime, forceUpdate]);
 
-  // Event Handlers
-  // const handleReconnect = async () => {
-  //   if (!data?.itemId || !data?.institutionId) return;
-  //   await initiateReconnection(data.itemId, data.institutionId);
-  // };
-
-  // const handleDismissReconnect = () => {
-  //   setReconnectDismissed(true);
-  // };
-
-  // const handleStartImport = async (months: number) => {
-  //   if (!data?.itemId) return;
-
-  //   const endDate = new Date();
-  //   const startDate = new Date();
-  //   startDate.setMonth(startDate.getMonth() - months);
-
-  //   const importRequest: HistoricalImportRequest = {
-  //     itemId: data.itemId,
-  //     startDate: startDate.toISOString(),
-  //     endDate: endDate.toISOString(),
-  //     accountIds: data.accounts?.map(acc => acc.accountId),
-  //   };
-
-  //   setShowMonthSelection(false);
-  //   setShowImportSheet(true);
-  //   await startImport(importRequest);
-  // };
-
-  // const handleImportComplete = () => {
-  //   setShowImportSheet(false);
-  //   console.log('Import completed, refresh transactions');
-  // };
 
   const handleViewAllTransactions = () => {
     navigation.navigate('AllTransactions', {

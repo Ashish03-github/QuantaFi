@@ -48,6 +48,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     bankDetailsContainer: {
         flex: 0.5,
         ...Layout.justifyContentCenter,
+        //backgroundColor:"red"
     },
     AccountAndAmountContainer: {
         flex: 0.3,
