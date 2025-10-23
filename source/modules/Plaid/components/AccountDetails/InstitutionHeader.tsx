@@ -40,7 +40,6 @@ import {RefreshCw} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale} from '../../../../theme/scale';
 import SyncStatusIndicator from '../SyncStatusIndicator';
-import {useManualSync, useSyncData, useGetStatus} from '../../hooks';
 import {formatDate} from '../../../Bills/components';
 import Icon from 'react-native-vector-icons/Feather';
 
@@ -53,6 +52,13 @@ interface InstitutionHeaderProps {
   ) => Promise<void>;
   isReconnecting?: boolean;
   isReconnectionSuccess?: boolean;
+  onSync?: (e: any) => void;
+  showSyncIndicator?: boolean;
+  syncStatus?: 'idle' | 'syncing' | 'success' | 'error' | 'pending';
+  syncDuration?: number;
+  isSyncLoading?: boolean;
+  isPolling?: boolean;
+  importStatus?: any;
 }
 
 const getRelativeTime = (dateString: string): string => {
@@ -98,210 +104,31 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
   handleReconnect,
   isReconnecting = false,
   isReconnectionSuccess = false,
+  onSync,
+  showSyncIndicator = false,
+  syncStatus = 'idle',
+  syncDuration,
+  isSyncLoading = false,
+  isPolling = false,
+  importStatus,
 }) => {
   const {Colors} = useTheme();
   const {styles} = useBankAccountsStyles();
   const isActive = data?.status === 'active' || data?.status === 'connected';
   const requiresReconnection =
     data?.status === 'expired' || data?.status === 'error';
-  const [showSyncIndicator, setShowSyncIndicator] = useState(false);
-  const [syncStartTime, setSyncStartTime] = useState<number | null>(null);
-  const [syncCompletedAt, setSyncCompletedAt] = useState<number | null>(null);
-  const [lastSyncTimestamp, setLastSyncTimestamp] = useState<
-    string | undefined
-  >(data?.lastSyncAt);
   const [, forceUpdate] = useState({});
-  const statusCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const {syncData, isSyncLoading, syncError} = useSyncData();
-  const {
-    importStatus,
-    isPolling,
-    startPolling,
-    stopPolling,
-    getSyncStatus: fetchSyncStatus,
-  } = useGetStatus({
-    itemId: data?.itemId,
-    autoStart: false,
-    pollingInterval: 3000,
-  });
-
-  const handleSync = async (e: any) => {
+  const handleSync = (e: any) => {
     e?.stopPropagation?.();
-    if (!data?.itemId || !data?.institutionName) return;
-    setShowSyncIndicator(true);
-    setSyncStartTime(Date.now());
-    const result = await syncData(data.itemId);
-
-    if (result.success) {
-      startPolling();
-    } else {
-      setTimeout(() => setShowSyncIndicator(false), 2000);
-    }
+    onSync?.(e);
   };
 
-  // Calculate sync duration when completed
-  const getSyncDuration = (): number | undefined => {
-    if (
-      syncStartTime &&
-      importStatus?.status === 'completed' &&
-      importStatus?.completedAt
-    ) {
-      const completedTime = new Date(importStatus.completedAt).getTime();
-      return completedTime - syncStartTime;
-    }
-    return undefined;
+  // Get last sync time from data or import status
+  const getLastSyncTime = (): string | undefined => {
+    return data?.lastSyncAt || importStatus?.completedAt;
   };
 
-  // Determine sync status for indicator (institution-specific)
-  const getSyncStatus = ():
-    | 'idle'
-    | 'syncing'
-    | 'success'
-    | 'error'
-    | 'pending' => {
-    if (syncError) return 'error';
-    if (isSyncLoading || importStatus?.status === 'in-progress' || isPolling) {
-      return 'syncing';
-    }
-    if (importStatus?.status === 'completed') return 'success';
-    if (importStatus?.status === 'failed') return 'error';
-    if (data?.lastSyncAt) return 'success';
-    return 'idle';
-  };
-
-  // Stop polling when completed or failed
-  useEffect(() => {
-    if (
-      importStatus?.status === 'completed' ||
-      importStatus?.status === 'failed'
-    ) {
-      stopPolling();
-
-      if (importStatus.status === 'completed') {
-        setSyncCompletedAt(Date.now());
-
-        // Immediately update last sync timestamp from API response
-        if (importStatus.completedAt) {
-          setLastSyncTimestamp(importStatus.completedAt);
-        }
-
-        const fiveMinutes = 5 * 60 * 1000;
-        const hideTimeout = setTimeout(() => {
-          setShowSyncIndicator(false);
-          setSyncStartTime(null);
-          setSyncCompletedAt(null);
-        }, fiveMinutes);
-
-        statusCheckIntervalRef.current = setInterval(() => {
-          fetchSyncStatus();
-        }, 30000);
-
-        return () => {
-          clearTimeout(hideTimeout);
-          if (statusCheckIntervalRef.current) {
-            clearInterval(statusCheckIntervalRef.current);
-            statusCheckIntervalRef.current = null;
-          }
-        };
-      } else {
-        setTimeout(() => {
-          setShowSyncIndicator(false);
-          setSyncStartTime(null);
-        }, 2000);
-      }
-    }
-  }, [
-    importStatus?.status,
-    stopPolling,
-    data?.institutionName,
-    importStatus?.processedTransactions,
-    importStatus?.totalTransactions,
-    fetchSyncStatus,
-  ]);
-
-  useEffect(() => {
-    const currentItemId = data?.itemId;
-
-    return () => {
-      if (currentItemId) {
-        stopPolling();
-        if (statusCheckIntervalRef.current) {
-          clearInterval(statusCheckIntervalRef.current);
-          statusCheckIntervalRef.current = null;
-        }
-      }
-    };
-  }, [data?.itemId, data?.institutionName, stopPolling]);
-
-  useEffect(() => {
-    setShowSyncIndicator(false);
-    setSyncStartTime(null);
-    setSyncCompletedAt(null);
-
-    if (data?.lastSyncAt) {
-      setLastSyncTimestamp(data.lastSyncAt);
-    } else {
-      setLastSyncTimestamp(undefined);
-    }
-  }, [data?.itemId]);
-
-  useEffect(() => {
-    if (data?.lastSyncAt) {
-      setLastSyncTimestamp(data.lastSyncAt);
-    }
-  }, [data?.lastSyncAt]);
-
-  useEffect(() => {
-    const checkInitialStatus = async () => {
-      const currentItemId = data?.itemId;
-
-      if (!currentItemId || !fetchSyncStatus) {
-        return;
-      }
-      const status = await fetchSyncStatus();
-
-      if (!status) {
-        return;
-      }
-
-      // If sync is in progress FOR THIS INSTITUTION ONLY
-      if (status.status === 'in-progress') {
-        setShowSyncIndicator(true);
-        startPolling();
-      }
-      // If recently completed (within last 5 minutes) FOR THIS INSTITUTION ONLY
-      else if (status.status === 'completed' && status.completedAt) {
-        const completedTime = new Date(status.completedAt).getTime();
-        const now = Date.now();
-        const fiveMinutes = 5 * 60 * 1000;
-        const timeSinceCompletion = now - completedTime;
-
-        if (timeSinceCompletion < fiveMinutes && timeSinceCompletion >= 0) {
-          setLastSyncTimestamp(status.completedAt);
-          setShowSyncIndicator(true);
-          setSyncCompletedAt(completedTime);
-
-          // Continue showing "Synced" for remaining time
-          const remainingTime = fiveMinutes - timeSinceCompletion;
-          setTimeout(() => {
-            setShowSyncIndicator(false);
-            setSyncCompletedAt(null);
-          }, remainingTime);
-        } else {
-          // console.log(
-          //   `🏦 [${data.institutionName}] Outside 5-min window, not showing indicator`,
-          // );
-        }
-      } else {
-        // console.log(
-        //   `🏦 [${data.institutionName}] Status: ${status.status}, no action needed`,
-        // );
-      }
-    };
-
-    checkInitialStatus();
-  }, [data?.itemId]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -311,12 +138,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  const getLastSyncTime = (): string | undefined => {
-    const syncTime =
-      lastSyncTimestamp || importStatus?.completedAt || data?.lastSyncAt;
-
-    return syncTime;
-  };
 
   const startReconnectionProcess = async () => {
     try {
@@ -417,12 +238,11 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
               </TouchableOpacity>
             ) : isActive ? (
               (showSyncIndicator || isSyncLoading || isPolling) &&
-              (getSyncStatus() === 'syncing' ||
-                getSyncStatus() === 'success') ? (
+              (syncStatus === 'syncing' || syncStatus === 'success') ? (
                 <SyncStatusIndicator
-                  status={getSyncStatus()}
+                  status={syncStatus}
                   lastSyncTime={getLastSyncTime()}
-                  syncDuration={getSyncDuration()}
+                  syncDuration={syncDuration}
                   size="small"
                 />
               ) : (

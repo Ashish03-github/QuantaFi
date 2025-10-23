@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   Text,
 } from 'react-native';
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useRef, useEffect, useCallback} from 'react';
 import {Content} from '../../../components/common';
 import {InstitutionConnection, HistoricalImportRequest} from '../types';
 import {
@@ -35,6 +35,8 @@ import {
   useAccountBalances,
   useGetInstitutionAccounts,
   useDisconnectBankAccount,
+  useSyncData,
+  useGetStatus,
 } from '../hooks';
 import {usePlaidReconnectController} from '../controllers';
 import LinearGradient from 'react-native-linear-gradient';
@@ -60,6 +62,13 @@ const AccountDetailsScreen: React.FC = () => {
   const [showImportSheet, setShowImportSheet] = useState(false);
   const [showMonthSelection, setShowMonthSelection] = useState(false);
   const [reconnectDismissed, setReconnectDismissed] = useState(false);
+  const [institutionData, setInstitutionData] = useState(data);
+  
+  // Sync state management
+  const [showSyncIndicator, setShowSyncIndicator] = useState(false);
+  const [syncStartTime, setSyncStartTime] = useState<number | null>(null);
+  const [syncCompletedAt, setSyncCompletedAt] = useState<number | null>(null);
+  const [, forceUpdate] = useState({});
 
   // Animation values
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -90,6 +99,20 @@ const AccountDetailsScreen: React.FC = () => {
 
   const {disconnectBankAccount, isDisconnectionInProgress} =
     useDisconnectBankAccount(data?.itemId);
+
+  // Sync functionality
+  const {syncData, isSyncLoading, syncError} = useSyncData();
+  const {
+    importStatus,
+    isPolling,
+    startPolling,
+    stopPolling,
+    getSyncStatus: fetchSyncStatus,
+  } = useGetStatus({
+    itemId: data?.itemId,
+    autoStart: false,
+    pollingInterval: 3000,
+  });
 
   // Determine if reconnection is needed
   const requiresReconnection =
@@ -149,6 +172,24 @@ const AccountDetailsScreen: React.FC = () => {
     }, []),
   );
 
+  // Handle sync completion
+  const handleSyncComplete = useCallback((lastSyncAt: string) => {
+    // Update the institution data with the new sync time
+    setInstitutionData(prevData => {
+      if (!prevData) return prevData;
+      return {
+        ...prevData,
+        lastSyncAt,
+      };
+    });
+    
+    // Force a re-render to ensure UI updates immediately
+    forceUpdate({});
+    
+    // Also refresh the accounts to get updated data
+    fetchInstitutionAccounts();
+  }, [fetchInstitutionAccounts]);
+
   // Reset reconnection state when accounts change (after successful reconnection)
   useEffect(() => {
     if (
@@ -162,6 +203,48 @@ const AccountDetailsScreen: React.FC = () => {
       }, 3000);
     }
   }, [BankAccountsWithBalence, isReconnectionSuccess, resetReconnection]);
+
+  // Handle sync completion
+  useEffect(() => {
+    if (
+      importStatus?.status === 'completed' ||
+      importStatus?.status === 'failed'
+    ) {
+      stopPolling();
+
+      if (importStatus.status === 'completed') {
+        setSyncCompletedAt(Date.now());
+
+        // Immediately update last sync timestamp from API response
+        if (importStatus.completedAt) {
+          handleSyncComplete(importStatus.completedAt);
+        }
+
+        const fiveMinutes = 5 * 60 * 1000;
+        const hideTimeout = setTimeout(() => {
+          setShowSyncIndicator(false);
+          setSyncStartTime(null);
+          setSyncCompletedAt(null);
+        }, fiveMinutes);
+
+        return () => {
+          clearTimeout(hideTimeout);
+        };
+      } else {
+        setTimeout(() => {
+          setShowSyncIndicator(false);
+          setSyncStartTime(null);
+        }, 2000);
+      }
+    }
+  }, [
+    importStatus?.status,
+    stopPolling,
+    data?.institutionName,
+    importStatus?.processedTransactions,
+    importStatus?.totalTransactions,
+    handleSyncComplete,
+  ]);
 
   // Sync loading animation
   useEffect(() => {
@@ -218,6 +301,71 @@ const AccountDetailsScreen: React.FC = () => {
     });
   };
 
+  // Handle sync button press
+  const handleSync = async (e: any) => {
+    e?.stopPropagation?.();
+    if (!data?.itemId || !data?.institutionName) return;
+    
+    setShowSyncIndicator(true);
+    setSyncStartTime(Date.now());
+    
+    // Optimistically update the sync time immediately
+    const currentTime = new Date().toISOString();
+    setInstitutionData(prevData => {
+      if (!prevData) return prevData;
+      return {
+        ...prevData,
+        lastSyncAt: currentTime,
+      };
+    });
+    
+    const result = await syncData(data.itemId);
+
+    if (result.success) {
+      startPolling();
+    } else {
+      // Revert the optimistic update if sync failed
+      setInstitutionData(prevData => {
+        if (!prevData) return prevData;
+        return {
+          ...prevData,
+          lastSyncAt: data?.lastSyncAt, // Revert to original
+        };
+      });
+      setTimeout(() => setShowSyncIndicator(false), 2000);
+    }
+  };
+
+  // Calculate sync duration when completed
+  const getSyncDuration = (): number | undefined => {
+    if (
+      syncStartTime &&
+      importStatus?.status === 'completed' &&
+      importStatus?.completedAt
+    ) {
+      const completedTime = new Date(importStatus.completedAt).getTime();
+      return completedTime - syncStartTime;
+    }
+    return undefined;
+  };
+
+  // Determine sync status for indicator
+  const getSyncStatus = ():
+    | 'idle'
+    | 'syncing'
+    | 'success'
+    | 'error'
+    | 'pending' => {
+    if (syncError) return 'error';
+    if (isSyncLoading || importStatus?.status === 'in-progress' || isPolling) {
+      return 'syncing';
+    }
+    if (importStatus?.status === 'completed') return 'success';
+    if (importStatus?.status === 'failed') return 'error';
+    if (institutionData?.lastSyncAt) return 'success';
+    return 'idle';
+  };
+
   const handleDisconnect = () => {
     Alert.alert(
       'Disconnect Bank Account',
@@ -260,10 +408,17 @@ const AccountDetailsScreen: React.FC = () => {
             end={{x: 1, y: 1}}
             style={styles.gradientCard}>
             <InstitutionHeader
-              data={data}
+              data={institutionData}
               handleReconnect={handleReconnect}
               isReconnecting={isReconnecting}
               isReconnectionSuccess={isReconnectionSuccess}
+              onSync={handleSync}
+              showSyncIndicator={showSyncIndicator}
+              syncStatus={getSyncStatus()}
+              syncDuration={getSyncDuration()}
+              isSyncLoading={isSyncLoading}
+              isPolling={isPolling}
+              importStatus={importStatus}
             />
           </LinearGradient>
         </View>
