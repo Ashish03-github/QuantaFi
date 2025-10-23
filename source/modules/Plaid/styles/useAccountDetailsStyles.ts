@@ -54,19 +54,20 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     },
     institutionNameContainer: {
         flex: 0.8,
-        ...Layout.justifyContentCenter
+        ...Layout.row,
+        // ...Layout.justifyContentCenter
     },
     institutionNameText: {
         ...Fonts.sz16,
         ...Fonts.font600,
         color: Colors.white,
-        marginBottom: scale(-10),
+        // marginBottom: scale(-10),
     },
     institutionConnectionStatusText: {
         ...Fonts.sz10,
         ...Fonts.font600,
         color: Colors.white,
-        marginTop: scale(8)
+        // marginTop: scale(8)
     },
     lastSyncText: {
         ...Fonts.sz10,
@@ -74,9 +75,11 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         color: Colors.white,
     },
     institutionStatusContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
+        flex: 0.7,
+        // flexDirection: 'row',
+        // justifyContent: 'space-between',
+        // alignItems: 'center',
+        // backgroundColor: "yellow"
     },
     institutionNameFlex: {
         maxWidth: '78%',
@@ -86,6 +89,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         flexShrink: 0,
     },
     accountDetailsActiveGreen: {
+        marginTop: scale(5),
         color: Colors.green,
     },
     accountDetailsActiveRed: {

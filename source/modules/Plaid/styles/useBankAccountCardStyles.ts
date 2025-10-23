@@ -86,7 +86,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         borderRadius: scale(20),
     },
     reconnectButtonText: {
-        ...Fonts.sz13,
+        ...Fonts.sz8,
         ...Fonts.font600,
         color: Colors.white,
         marginLeft: scale(6),

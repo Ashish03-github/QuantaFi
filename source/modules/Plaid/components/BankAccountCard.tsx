@@ -30,20 +30,13 @@
  * 8. Button states: "Reconnect" (default) → Loading spinner → "Connected" ✓
  */
 
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native';
-import React, {useState, useEffect, useRef} from 'react';
+import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import React from 'react';
 import {useTheme} from '../../../hooks';
 import {InstitutionConnection} from '../types';
 import {moderateScale, scale, verticalScale} from '../../../theme/scale';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import Bank from '../assets/Bank';
-import {formatDate} from '../../Bills/components';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import {
@@ -51,52 +44,12 @@ import {
   getAccountTypeLabel,
 } from '../utils/accountColorCoding';
 import useAccountBalances from '../hooks/useAccountBalances';
-import {useSyncData, useGetStatus} from '../hooks';
-import SyncStatusIndicator from './SyncStatusIndicator';
 import Icon from 'react-native-vector-icons/Feather';
-import {Refresh, RefreshCw} from '../assets';
 
-const getRelativeTime = (dateString: string): string => {
-  try {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-
-    if (diffInSeconds < 60) {
-      return 'Just now';
-    }
-
-    const diffInMinutes = Math.floor(diffInSeconds / 60);
-    if (diffInMinutes < 60) {
-      return `${diffInMinutes} ${
-        diffInMinutes === 1 ? 'minute' : 'minutes'
-      } ago`;
-    }
-
-    const diffInHours = Math.floor(diffInMinutes / 60);
-    if (diffInHours < 24) {
-      return `${diffInHours} ${diffInHours === 1 ? 'hour' : 'hours'} ago`;
-    }
-
-    const diffInDays = Math.floor(diffInHours / 24);
-    if (diffInDays < 30) {
-      return `${diffInDays} ${diffInDays === 1 ? 'day' : 'days'} ago`;
-    }
-
-    const diffInMonths = Math.floor(diffInDays / 30);
-    if (diffInMonths < 12) {
-      return `${diffInMonths} ${diffInMonths === 1 ? 'month' : 'months'} ago`;
-    }
-
-    return formatDate(dateString);
-  } catch (error) {
-    return 'Unknown';
-  }
-};
+// getRelativeTime function removed - sync functionality moved to AccountDetailsScreen
 
 interface BankAccountCardProps extends InstitutionConnection {
-  isReconnecting?: boolean;
-  isReconnectionSuccess?: boolean;
+  // Removed reconnect props as they're now handled in AccountDetailsScreen
 }
 
 const BankAccountCard: React.FC<BankAccountCardProps> = ({
@@ -106,43 +59,16 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
   accounts,
   lastSyncAt,
   status,
-  handleReconnect,
-  isReconnecting = false,
-  isReconnectionSuccess = false,
 }) => {
   const {Colors} = useTheme();
   const {styles} = useBankAccountsStyles();
   const navigation = useNavigation<DrawerNavigation>();
-  const [showSyncIndicator, setShowSyncIndicator] = useState(false);
-  const [syncStartTime, setSyncStartTime] = useState<number | null>(null);
-  const [syncCompletedAt, setSyncCompletedAt] = useState<number | null>(null);
-  const [lastSyncTimestamp, setLastSyncTimestamp] = useState<
-    string | undefined
-  >(lastSyncAt);
-  const [, forceUpdate] = useState({});
-  const statusCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Hooks
   const {balances, getBalanceForAccount} = useAccountBalances();
 
-  const {syncData, isSyncLoading, syncError} = useSyncData();
-
-  const {
-    importStatus,
-    isPolling,
-    startPolling,
-    stopPolling,
-    getSyncStatus: fetchSyncStatus,
-  } = useGetStatus({
-    itemId: itemId,
-    autoStart: false,
-    pollingInterval: 3000,
-  });
-
-  // Requirement 1.4: Status indicators - active, disconnected, error
+  // Status indicators - active, disconnected, error
   const isActive = status === 'active' || status === 'connected';
-  // const requiresReconnection = status === 'disconnected' || status === 'error';
-  const requiresReconnection = status === 'expired' || status === 'error';
 
   // Requirement 1.3: Account classification and color coding
   // Color coding: Green (Checking), Blue (Savings), Red (Credit), Orange (Investment)
@@ -177,212 +103,9 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
     status,
   };
 
-  const handleSync = async (e: any) => {
-    e.stopPropagation();
-    if (!itemId || !institutionName) return;
-    setShowSyncIndicator(true);
-    setSyncStartTime(Date.now());
+  // Sync functionality removed - now handled in AccountDetailsScreen
 
-    // Trigger sync API for this specific institution
-    const result = await syncData(itemId);
-
-    if (result.success) {
-      // Start polling for status updates
-      startPolling();
-    } else {
-      console.error(`🏦 [${institutionName}] Sync failed:`, result.error);
-      // Hide indicator on immediate failure
-      setTimeout(() => setShowSyncIndicator(false), 2000);
-    }
-  };
-
-  // Calculate sync duration when completed
-  const getSyncDuration = (): number | undefined => {
-    if (
-      syncStartTime &&
-      importStatus?.status === 'completed' &&
-      importStatus?.completedAt
-    ) {
-      const completedTime = new Date(importStatus.completedAt).getTime();
-      return completedTime - syncStartTime;
-    }
-    return undefined;
-  };
-
-  // Determine sync status for indicator (institution-specific)
-  const getSyncStatus = ():
-    | 'idle'
-    | 'syncing'
-    | 'success'
-    | 'error'
-    | 'pending' => {
-    if (syncError) return 'error';
-    if (isSyncLoading || importStatus?.status === 'in-progress' || isPolling) {
-      return 'syncing';
-    }
-    if (importStatus?.status === 'completed') return 'success';
-    if (importStatus?.status === 'failed') return 'error';
-    if (lastSyncAt) return 'success';
-    return 'idle';
-  };
-
-  // Reset sync states when institution changes (itemId changes)
-  // This ensures each card shows its own institution-specific state
-  useEffect(() => {
-    // Reset sync-related states for this institution
-    setShowSyncIndicator(false);
-    setSyncStartTime(null);
-    setSyncCompletedAt(null);
-
-    // Update lastSyncTimestamp from institution data
-    if (lastSyncAt) {
-      setLastSyncTimestamp(lastSyncAt);
-    } else {
-      setLastSyncTimestamp(undefined);
-    }
-  }, [itemId]); // Only reset when itemId changes, not lastSyncAt
-
-  // Update lastSyncTimestamp when lastSyncAt changes (without resetting sync states)
-  useEffect(() => {
-    if (lastSyncAt) {
-      setLastSyncTimestamp(lastSyncAt);
-    }
-  }, [lastSyncAt]);
-
-  useEffect(() => {
-    const checkInitialStatus = async () => {
-      const currentItemId = itemId;
-
-      if (!currentItemId || !fetchSyncStatus) {
-        console.log(
-          `🏦 [${institutionName}] Card: Skipping status check - no itemId`,
-        );
-        return;
-      }
-      const status = await fetchSyncStatus();
-
-      if (!status) {
-        return;
-      }
-
-      if (status.status === 'in-progress') {
-        setShowSyncIndicator(true);
-        startPolling();
-      } else if (status.status === 'completed' && status.completedAt) {
-        const completedTime = new Date(status.completedAt).getTime();
-        const now = Date.now();
-        const fiveMinutes = 5 * 60 * 1000;
-        const timeSinceCompletion = now - completedTime;
-
-        if (timeSinceCompletion < fiveMinutes && timeSinceCompletion >= 0) {
-          setLastSyncTimestamp(status.completedAt);
-          setShowSyncIndicator(true);
-          setSyncCompletedAt(completedTime);
-
-          const remainingTime = fiveMinutes - timeSinceCompletion;
-          setTimeout(() => {
-            setShowSyncIndicator(false);
-            setSyncCompletedAt(null);
-          }, remainingTime);
-        } else {
-          // console.log(
-          //   `🏦 [${institutionName}] Card: Outside 5-min window, not showing indicator`,
-          // );
-        }
-      } else {
-        // console.log(
-        //   `🏦 [${institutionName}] Card: Status: ${status.status}, no action needed`,
-        // );
-      }
-    };
-
-    checkInitialStatus();
-  }, [itemId]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      forceUpdate({});
-    }, 60000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const getLastSyncTime = (): string | undefined => {
-    return lastSyncTimestamp || importStatus?.completedAt || lastSyncAt;
-  };
-
-  // Stop polling when completed or failed
-  useEffect(() => {
-    if (
-      importStatus?.status === 'completed' ||
-      importStatus?.status === 'failed'
-    ) {
-      stopPolling();
-
-      if (importStatus.status === 'completed') {
-        setSyncCompletedAt(Date.now());
-
-        if (importStatus.completedAt) {
-          setLastSyncTimestamp(importStatus.completedAt);
-        }
-        const fiveMinutes = 5 * 60 * 1000; // 300000ms
-        const hideTimeout = setTimeout(() => {
-          setShowSyncIndicator(false);
-          setSyncStartTime(null);
-          setSyncCompletedAt(null);
-        }, fiveMinutes);
-
-        // Periodically check status during the 5-minute window (every 30 seconds)
-        statusCheckIntervalRef.current = setInterval(() => {
-          fetchSyncStatus();
-        }, 30000);
-
-        return () => {
-          clearTimeout(hideTimeout);
-          if (statusCheckIntervalRef.current) {
-            clearInterval(statusCheckIntervalRef.current);
-            statusCheckIntervalRef.current = null;
-          }
-        };
-      } else {
-        setTimeout(() => {
-          setShowSyncIndicator(false);
-          setSyncStartTime(null);
-        }, 2000);
-      }
-    }
-  }, [
-    importStatus?.status,
-    stopPolling,
-    institutionName,
-    importStatus?.processedTransactions,
-    importStatus?.totalTransactions,
-    fetchSyncStatus,
-  ]);
-
-  useEffect(() => {
-    const currentItemId = itemId;
-
-    return () => {
-      if (currentItemId) {
-        stopPolling();
-        if (statusCheckIntervalRef.current) {
-          clearInterval(statusCheckIntervalRef.current);
-          statusCheckIntervalRef.current = null;
-        }
-      }
-    };
-  }, [itemId, institutionName, stopPolling]);
-
-  const startReconnectionProcess = async () => {
-    try {
-      if (handleReconnect) {
-        await handleReconnect(itemId, institutionId, institutionName);
-      }
-    } catch (error) {
-      console.error(`❌ [${institutionName}] Reconnection error:`, error);
-    }
-  };
+  // Sync and reconnect functionality removed - now handled in AccountDetailsScreen
 
   return (
     <TouchableOpacity
@@ -394,7 +117,7 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
           {
             // borderLeftWidth: scale(5),
             // borderLeftColor: accountColor.borderColor,
-            height: scale(85), // More space for reconnect button
+            height: scale(75), // More space for reconnect button
           },
         ]}>
         {/* Icon Container with Status Indicator */}
@@ -439,12 +162,7 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
             }}>
             <Text
               numberOfLines={1}
-              style={[
-                styles.bankTypeText,
-                isActive
-                  ? {color: accountColor.iconColor, fontWeight: '600'}
-                  : {color: Colors.lightRed, fontWeight: '600'},
-              ]}>
+              style={[styles.bankTypeText, {color: Colors.primaryColor}]}>
               {primaryAccount.subtype}
             </Text>
             <View style={localStyles.dotSeparator} />
@@ -454,98 +172,26 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
           </View>
         </View>
 
-        {/* Action Buttons & Status */}
+        {/* Account Balance Display */}
         <View
           style={[
             styles.AccountAndAmountContainer,
-            {justifyContent: 'center', alignItems: 'flex-end'},
+            // {justifyContent: 'center', alignItems: 'flex-end'},
           ]}>
-          {/* Requirement 1.5: Prominent "Reconnect" button when connection expires */}
-          {requiresReconnection ? (
-            <TouchableOpacity
+          <View
+            style={{
+              flex: 1,
+              padding: moderateScale(14),
+            }}>
+            <Text
+              numberOfLines={1}
               style={[
-                styles.reconnectButton,
-                {
-                  backgroundColor: isReconnectionSuccess
-                    ? Colors.green
-                    : Colors.lightRed,
-                  paddingHorizontal: scale(10),
-                  marginRight: moderateScale(10),
-                  paddingVertical: verticalScale(6),
-                },
-              ]}
-              onPress={startReconnectionProcess}
-              disabled={isReconnecting || isReconnectionSuccess}
-              activeOpacity={0.7}>
-              {isReconnecting ? (
-                <ActivityIndicator size="small" color={Colors.white} />
-              ) : isReconnectionSuccess ? (
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                  <Icon name="check" size={14} color={Colors.white} />
-                  <Text
-                    style={[
-                      styles.reconnectButtonText,
-                      {fontSize: 10, marginLeft: scale(4)},
-                    ]}>
-                    Connected
-                  </Text>
-                </View>
-              ) : (
-                <Text style={[styles.reconnectButtonText, {fontSize: 10}]}>
-                  Reconnect
-                </Text>
-              )}
-            </TouchableOpacity>
-          ) : (
-            <>
-              {/* Requirement 1.4: Display "Last Sync" timestamp with manual sync trigger */}
-
-              <View
-                style={[
-                  (showSyncIndicator || isSyncLoading || isPolling) && {
-                    marginRight: scale(10),
-                  },
-                ]}>
-                {showSyncIndicator || isSyncLoading || isPolling ? (
-                  <SyncStatusIndicator
-                    size="small"
-                    status={getSyncStatus()}
-                    lastSyncTime={getLastSyncTime()}
-                    syncDuration={getSyncDuration()}
-                  />
-                ) : (
-                  <View
-                    style={{
-                      flex: 1,
-                      justifyContent: 'center',
-                      alignItems: 'flex-end',
-                      paddingRight: moderateScale(16),
-                      // backgroundColor:"red"
-                    }}>
-                    <TouchableOpacity
-                      style={[styles.syncIconButton]}
-                      onPress={handleSync}
-                      disabled={!isActive}
-                      activeOpacity={0.7}>
-                      <RefreshCw size={16} color={Colors.primaryColor} />
-                    </TouchableOpacity>
-                    <View
-                      style={{
-                        justifyContent: 'center',
-                        marginTop: verticalScale(5),
-                      }}>
-                      <Text style={[styles.accountNumberText]}>Last sync</Text>
-                      <Text numberOfLines={1} style={[styles.amountText]}>
-                        {getLastSyncTime()
-                          ? getRelativeTime(getLastSyncTime()!)
-                          : 'Never'}
-                      </Text>
-                    </View>
-                  </View>
-                )}
-              </View>
-            </>
-          )}
+                styles.amountText,
+                isActive ? {color: Colors.green} : {color: Colors.lightRed},
+              ]}>
+              {isActive ? 'Active' : 'Expired'}
+            </Text>
+          </View>
         </View>
       </View>
     </TouchableOpacity>

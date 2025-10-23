@@ -31,7 +31,7 @@
  * - Each institution shows its own last sync time independently
  */
 
-import {View, Text, TouchableOpacity} from 'react-native';
+import {View, Text, TouchableOpacity, ActivityIndicator} from 'react-native';
 import React, {useState, useEffect, useRef} from 'react';
 import {InstitutionConnection} from '../../types';
 import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
@@ -42,9 +42,17 @@ import {scale} from '../../../../theme/scale';
 import SyncStatusIndicator from '../SyncStatusIndicator';
 import {useManualSync, useSyncData, useGetStatus} from '../../hooks';
 import {formatDate} from '../../../Bills/components';
+import Icon from 'react-native-vector-icons/Feather';
 
 interface InstitutionHeaderProps {
   data?: InstitutionConnection;
+  handleReconnect?: (
+    itemId: string,
+    institutionId: string,
+    institutionName: string,
+  ) => Promise<void>;
+  isReconnecting?: boolean;
+  isReconnectionSuccess?: boolean;
 }
 
 const getRelativeTime = (dateString: string): string => {
@@ -85,10 +93,17 @@ const getRelativeTime = (dateString: string): string => {
   }
 };
 
-const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
+const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
+  data,
+  handleReconnect,
+  isReconnecting = false,
+  isReconnectionSuccess = false,
+}) => {
   const {Colors} = useTheme();
   const {styles} = useBankAccountsStyles();
   const isActive = data?.status === 'active' || data?.status === 'connected';
+  const requiresReconnection =
+    data?.status === 'expired' || data?.status === 'error';
   const [showSyncIndicator, setShowSyncIndicator] = useState(false);
   const [syncStartTime, setSyncStartTime] = useState<number | null>(null);
   const [syncCompletedAt, setSyncCompletedAt] = useState<number | null>(null);
@@ -303,6 +318,25 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
     return syncTime;
   };
 
+  const startReconnectionProcess = async () => {
+    try {
+      if (
+        handleReconnect &&
+        data?.itemId &&
+        data?.institutionId &&
+        data?.institutionName
+      ) {
+        await handleReconnect(
+          data.itemId,
+          data.institutionId,
+          data.institutionName,
+        );
+      }
+    } catch (error) {
+      console.error(`❌ [${data?.institutionName}] Reconnection error:`, error);
+    }
+  };
+
   return (
     <View style={styles.institutionContainer}>
       <View style={styles.institutionDetailsContainer}>
@@ -324,49 +358,95 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
               {data?.institutionName}
             </Text>
 
-            {(showSyncIndicator || isSyncLoading || isPolling) &&
-            (getSyncStatus() === 'syncing' || getSyncStatus() === 'success') ? (
-              <SyncStatusIndicator
-                status={getSyncStatus()}
-                lastSyncTime={getLastSyncTime()}
-                syncDuration={getSyncDuration()}
-                size="small"
-              />
-            ) : (
-              <TouchableOpacity
-                style={[styles.syncIconButton]}
-                onPress={handleSync}
-                disabled={!isActive}
-                activeOpacity={0.7}>
-                <RefreshCw size={16} color={Colors.primaryColor} />
-              </TouchableOpacity>
+            {/* Last Sync Time - Only show when connected */}
+            {true && (
+              <Text style={styles.lastSyncText}>
+                Last Synced:{' '}
+                {getLastSyncTime()
+                  ? getRelativeTime(getLastSyncTime()!)
+                  : 'Never'}
+              </Text>
             )}
           </View>
           <View
             style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              flex: 0.3,
+              // flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'flex-end',
               // backgroundColor: 'red',
             }}>
-            {/* Last Sync Time */}
-            <Text style={styles.lastSyncText}>
-              Last Synced:{' '}
-              {getLastSyncTime()
-                ? getRelativeTime(getLastSyncTime()!)
-                : 'Never'}
-            </Text>
+            {requiresReconnection ? (
+              <TouchableOpacity
+                style={[
+                  styles.reconnectButton,
+                  {
+                    backgroundColor: isReconnectionSuccess
+                      ? Colors.green
+                      : Colors.lightRed,
+                    paddingHorizontal: scale(12),
+                    paddingVertical: scale(6),
+                    borderRadius: scale(16),
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  },
+                ]}
+                onPress={startReconnectionProcess}
+                disabled={isReconnecting || isReconnectionSuccess}
+                activeOpacity={0.7}>
+                {isReconnecting ? (
+                  <ActivityIndicator size="small" color={Colors.white} />
+                ) : isReconnectionSuccess ? (
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <Icon name="check" size={14} color={Colors.white} />
+                    <Text
+                      style={[
+                        styles.reconnectButtonText,
+                        {
+                          fontSize: 12,
+                          marginLeft: scale(4),
+                          color: Colors.white,
+                        },
+                      ]}>
+                      Connected
+                    </Text>
+                  </View>
+                ) : (
+                  <Text style={[styles.reconnectButtonText]}>Reconnect</Text>
+                )}
+              </TouchableOpacity>
+            ) : isActive ? (
+              (showSyncIndicator || isSyncLoading || isPolling) &&
+              (getSyncStatus() === 'syncing' ||
+                getSyncStatus() === 'success') ? (
+                <SyncStatusIndicator
+                  status={getSyncStatus()}
+                  lastSyncTime={getLastSyncTime()}
+                  syncDuration={getSyncDuration()}
+                  size="small"
+                />
+              ) : (
+                <TouchableOpacity
+                  style={[styles.syncIconButton]}
+                  onPress={handleSync}
+                  disabled={!isActive}
+                  activeOpacity={0.7}>
+                  <RefreshCw size={16} color={Colors.primaryColor} />
+                </TouchableOpacity>
+              )
+            ) : null}
 
-            <Text
-              style={[
-                styles.institutionConnectionStatusText,
-                styles.institutionStatusFlex,
-                isActive
-                  ? styles.accountDetailsActiveGreen
-                  : styles.accountDetailsActiveRed,
-              ]}>
-              {'\u25CF'} {data?.status}
-            </Text>
+            {/* Connection Status - Only show when connected */}
+            {isActive && (
+              <Text
+                style={[
+                  styles.institutionConnectionStatusText,
+                  styles.institutionStatusFlex,
+                  styles.accountDetailsActiveGreen,
+                ]}>
+                {'\u25CF'} {data?.status}
+              </Text>
+            )}
           </View>
         </View>
       </View>

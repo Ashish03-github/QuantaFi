@@ -36,6 +36,7 @@ import {
   useGetInstitutionAccounts,
   useDisconnectBankAccount,
 } from '../hooks';
+import {usePlaidReconnectController} from '../controllers';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
@@ -73,6 +74,14 @@ const AccountDetailsScreen: React.FC = () => {
     progress: importProgress,
   } = useHistoricalImport();
 
+  // Reconnect functionality
+  const {
+    initiateReconnection: initiateReconnectionWithController,
+    isReconnecting,
+    isReconnectionSuccess,
+    resetReconnection,
+  } = usePlaidReconnectController();
+
   const {
     accounts: BankAccountsWithBalence,
     isFetchingAccounts,
@@ -87,6 +96,32 @@ const AccountDetailsScreen: React.FC = () => {
     data?.status === 'disconnected' ||
     data?.status === 'error' ||
     data?.status === 'expired';
+
+  // Handle reconnection
+  const handleReconnect = async (
+    itemId: string,
+    institutionId: string,
+    institutionName: string,
+  ) => {
+    try {
+      const result = await initiateReconnectionWithController(
+        itemId,
+        institutionId,
+        institutionName,
+      );
+      if (result) {
+        // The usePlaidReconnectController will automatically:
+        // 1. Mark reconnection as complete
+        // 2. Sync data for the reconnected institution
+        // 3. Refresh accounts list via fetchAccounts()
+        await fetchInstitutionAccounts();
+      } else {
+        console.log(`❌ [${institutionName}] Reconnection failed to initiate`);
+      }
+    } catch (error: any) {
+      console.error(`❌ [${institutionName}] Reconnection error:`, error);
+    }
+  };
 
   // Entrance animations
   useEffect(() => {
@@ -113,6 +148,20 @@ const AccountDetailsScreen: React.FC = () => {
       }
     }, []),
   );
+
+  // Reset reconnection state when accounts change (after successful reconnection)
+  useEffect(() => {
+    if (
+      BankAccountsWithBalence &&
+      BankAccountsWithBalence.length > 0 &&
+      isReconnectionSuccess
+    ) {
+      // Reset reconnection success state after a brief delay to allow UI feedback
+      setTimeout(() => {
+        resetReconnection();
+      }, 3000);
+    }
+  }, [BankAccountsWithBalence, isReconnectionSuccess, resetReconnection]);
 
   // Sync loading animation
   useEffect(() => {
@@ -203,15 +252,6 @@ const AccountDetailsScreen: React.FC = () => {
           {opacity: fadeAnim, transform: [{translateY: slideAnim}]},
         ]}
         showsVerticalScrollIndicator={false}>
-        {/* Reconnection Banner */}
-        {/* {requiresReconnection && !reconnectDismissed && (
-          <ReconnectionBanner
-            institutionName={data?.institutionName || ''}
-            onReconnect={handleReconnect}
-            onDismiss={handleDismissReconnect}
-          />
-        )} */}
-
         {/* Institution Details Card */}
         <View style={styles.modernCard}>
           <LinearGradient
@@ -219,7 +259,12 @@ const AccountDetailsScreen: React.FC = () => {
             start={{x: 0, y: 0}}
             end={{x: 1, y: 1}}
             style={styles.gradientCard}>
-            <InstitutionHeader data={data} />
+            <InstitutionHeader
+              data={data}
+              handleReconnect={handleReconnect}
+              isReconnecting={isReconnecting}
+              isReconnectionSuccess={isReconnectionSuccess}
+            />
           </LinearGradient>
         </View>
 

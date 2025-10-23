@@ -21,7 +21,7 @@ import {
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {usePlaidReconnectController} from '../controllers';
+// usePlaidReconnectController moved to AccountDetailsScreen
 
 interface PlaidIntegrationSectionProps {
   /** Compact mode for dashboard/home screen */
@@ -63,13 +63,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     setIsPlaidConnectionFailed,
   } = usePlaidLinkController();
 
-  // Reconnect - moved to parent level for proper list refresh
-  const {
-    initiateReconnection,
-    isReconnecting,
-    isReconnectionSuccess,
-    resetReconnection,
-  } = usePlaidReconnectController();
+  // Reconnect functionality moved to AccountDetailsScreen
 
   const {
     accounts,
@@ -87,15 +81,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     setPreviousAccountCount(accounts.length);
   }, [accounts.length, previousAccountCount]);
 
-  // Reset reconnection state when accounts change (after successful reconnection)
-  useEffect(() => {
-    if (accounts.length > 0 && isReconnectionSuccess) {
-      // Reset reconnection success state after a brief delay to allow UI feedback
-      setTimeout(() => {
-        resetReconnection();
-      }, 3000);
-    }
-  }, [accounts.length, isReconnectionSuccess, resetReconnection]);
+  // Reconnection state management moved to AccountDetailsScreen
 
   const hasAccounts = accounts && accounts.length > 0;
   const displayAccounts = compact
@@ -111,30 +97,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     }
   };
 
-  const handleReconnect = async (
-    itemId: string,
-    institutionId: string,
-    institutionName: string,
-  ) => {
-    try {
-      const result = await initiateReconnection(
-        itemId,
-        institutionId,
-        institutionName,
-      );
-      if (result) {
-        // The usePlaidReconnectController will automatically:
-        // 1. Mark reconnection as complete
-        // 2. Sync data for the reconnected institution
-        // 3. Refresh accounts list via fetchAccounts()
-        await fetchAccounts();
-      } else {
-        console.log(`❌ [${institutionName}] Reconnection failed to initiate`);
-      }
-    } catch (error: any) {
-      console.error(`❌ [${institutionName}] Reconnection error:`, error);
-    }
-  };
+  // Reconnect functionality moved to AccountDetailsScreen
 
   // Handle go back from success screen
   const handleSuccessGoBack = async () => {
@@ -186,22 +149,17 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
 
       <View style={styles.accountListContainer}>
         {displayAccounts.map((account, index) => {
-          if (account.status !== 'disconnected') {
-            return (
-              <BankAccountCard
-                itemId={account.itemId}
-                status={account.status}
-                accounts={account.accounts}
-                key={account.itemId || index}
-                lastSyncAt={account.lastSyncAt}
-                handleReconnect={handleReconnect}
-                institutionId={account.institutionId}
-                institutionName={account.institutionName}
-                isReconnecting={isReconnecting}
-                isReconnectionSuccess={isReconnectionSuccess}
-              />
-            );
-          }
+          return (
+            <BankAccountCard
+              itemId={account.itemId}
+              status={account.status}
+              accounts={account.accounts}
+              key={account.itemId || index}
+              lastSyncAt={account.lastSyncAt}
+              institutionId={account.institutionId}
+              institutionName={account.institutionName}
+            />
+          );
         })}
       </View>
     </View>
