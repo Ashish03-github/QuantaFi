@@ -63,11 +63,21 @@ const AccountDetailsScreen: React.FC = () => {
   const [showMonthSelection, setShowMonthSelection] = useState(false);
   const [reconnectDismissed, setReconnectDismissed] = useState(false);
   const [institutionData, setInstitutionData] = useState(data);
-  
+
+  // Update institutionData when route params change
+  useEffect(() => {
+    if (data) {
+      setInstitutionData(data);
+    }
+  }, [data?.itemId, data?.institutionName, data?.institutionId]);
+
   // Sync state management
   const [showSyncIndicator, setShowSyncIndicator] = useState(false);
   const [syncStartTime, setSyncStartTime] = useState<number | null>(null);
   const [syncCompletedAt, setSyncCompletedAt] = useState<number | null>(null);
+  const [lastSyncTime, setLastSyncTime] = useState<number | null>(
+    data?.lastSyncAt ? new Date(data.lastSyncAt).getTime() : null,
+  );
   const [, forceUpdate] = useState({});
 
   // Animation values
@@ -76,12 +86,6 @@ const AccountDetailsScreen: React.FC = () => {
 
   // Hooks
   const {syncAccount, isSyncing} = useManualSync();
-  const {initiateReconnection} = useReconnectBank();
-  const {
-    startImport,
-    cancelImport,
-    progress: importProgress,
-  } = useHistoricalImport();
 
   // Reconnect functionality
   const {
@@ -166,29 +170,41 @@ const AccountDetailsScreen: React.FC = () => {
   // Refresh institution accounts when screen comes into focus (useful after reconnection)
   useFocusEffect(
     React.useCallback(() => {
+      console.log('🎯 AccountDetailsScreen focused with data:', data);
       if (data?.itemId) {
         fetchInstitutionAccounts();
       }
-    }, []),
+      // Update institutionData when screen comes into focus
+      if (data) {
+        setInstitutionData(data);
+      }
+    }, [data?.itemId, data?.institutionName]),
   );
 
   // Handle sync completion
-  const handleSyncComplete = useCallback((lastSyncAt: string) => {
-    // Update the institution data with the new sync time
-    setInstitutionData(prevData => {
-      if (!prevData) return prevData;
-      return {
-        ...prevData,
-        lastSyncAt,
-      };
-    });
-    
-    // Force a re-render to ensure UI updates immediately
-    forceUpdate({});
-    
-    // Also refresh the accounts to get updated data
-    fetchInstitutionAccounts();
-  }, [fetchInstitutionAccounts]);
+  const handleSyncComplete = useCallback(
+    (lastSyncAt: string) => {
+      // Update the institution data with the new sync time
+      setInstitutionData(prevData => {
+        if (!prevData) return prevData;
+        return {
+          ...prevData,
+          lastSyncAt,
+        };
+      });
+
+      // Track the actual sync completion time for cooldown logic
+      const syncTime = new Date(lastSyncAt).getTime();
+      setLastSyncTime(syncTime);
+
+      // Force a re-render to ensure UI updates immediately
+      forceUpdate({});
+
+      // Also refresh the accounts to get updated data
+      fetchInstitutionAccounts();
+    },
+    [fetchInstitutionAccounts],
+  );
 
   // Reset reconnection state when accounts change (after successful reconnection)
   useEffect(() => {
@@ -220,12 +236,12 @@ const AccountDetailsScreen: React.FC = () => {
           handleSyncComplete(importStatus.completedAt);
         }
 
-        const fiveMinutes = 5 * 60 * 1000;
+        const tenMinutes = 10 * 60 * 1000;
         const hideTimeout = setTimeout(() => {
           setShowSyncIndicator(false);
           setSyncStartTime(null);
           setSyncCompletedAt(null);
-        }, fiveMinutes);
+        }, tenMinutes);
 
         return () => {
           clearTimeout(hideTimeout);
@@ -258,6 +274,30 @@ const AccountDetailsScreen: React.FC = () => {
       ).start();
     }
   }, [isSyncing, fadeAnim]);
+
+  // Periodic check to update sync status when cooldown expires
+  useEffect(() => {
+    if (!lastSyncTime) return;
+
+    const checkCooldown = () => {
+      const now = Date.now();
+      const tenMinutes = 10 * 60 * 1000;
+      const timeSinceLastSync = now - lastSyncTime;
+
+      if (timeSinceLastSync >= tenMinutes) {
+        // Cooldown expired, force re-render to show sync button
+        forceUpdate({});
+      }
+    };
+
+    // Check immediately
+    checkCooldown();
+
+    // Set up interval to check every minute
+    const interval = setInterval(checkCooldown, 60000);
+
+    return () => clearInterval(interval);
+  }, [lastSyncTime, forceUpdate]);
 
   // Event Handlers
   // const handleReconnect = async () => {
@@ -305,12 +345,13 @@ const AccountDetailsScreen: React.FC = () => {
   const handleSync = async (e: any) => {
     e?.stopPropagation?.();
     if (!data?.itemId || !data?.institutionName) return;
-    
+
     setShowSyncIndicator(true);
     setSyncStartTime(Date.now());
-    
+
     // Optimistically update the sync time immediately
     const currentTime = new Date().toISOString();
+    const currentTimeMs = Date.now();
     setInstitutionData(prevData => {
       if (!prevData) return prevData;
       return {
@@ -318,7 +359,8 @@ const AccountDetailsScreen: React.FC = () => {
         lastSyncAt: currentTime,
       };
     });
-    
+    setLastSyncTime(currentTimeMs);
+
     const result = await syncData(data.itemId);
 
     if (result.success) {
@@ -332,6 +374,9 @@ const AccountDetailsScreen: React.FC = () => {
           lastSyncAt: data?.lastSyncAt, // Revert to original
         };
       });
+      setLastSyncTime(
+        data?.lastSyncAt ? new Date(data.lastSyncAt).getTime() : null,
+      );
       setTimeout(() => setShowSyncIndicator(false), 2000);
     }
   };
@@ -362,8 +407,19 @@ const AccountDetailsScreen: React.FC = () => {
     }
     if (importStatus?.status === 'completed') return 'success';
     if (importStatus?.status === 'failed') return 'error';
-    if (institutionData?.lastSyncAt) return 'success';
-    return 'idle';
+
+    // Check if we're within the 10-minute cooldown period
+    if (lastSyncTime) {
+      const now = Date.now();
+      const tenMinutes = 10 * 60 * 1000;
+      const timeSinceLastSync = now - lastSyncTime;
+
+      if (timeSinceLastSync < tenMinutes) {
+        return 'success'; // Still in cooldown, show "Synced" status
+      }
+    }
+
+    return 'idle'; // Cooldown expired, show sync button
   };
 
   const handleDisconnect = () => {

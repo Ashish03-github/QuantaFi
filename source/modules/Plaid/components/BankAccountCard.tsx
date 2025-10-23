@@ -103,13 +103,26 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
     status,
   };
 
+  // Debug: Log the data being passed to navigation
+  console.log('🔍 BankAccountCard navigating with data:', {
+    itemId,
+    institutionName,
+    institutionId,
+    status,
+    accountsCount: accounts?.length
+  });
+
   // Sync functionality removed - now handled in AccountDetailsScreen
 
   // Sync and reconnect functionality removed - now handled in AccountDetailsScreen
 
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('AccountDetails', {data})}
+      onPress={() => {
+        console.log('🚀 Navigating to AccountDetails with:', data);
+        // Use navigate with reset to ensure screen re-mounts with new data
+        navigation.navigate('AccountDetails', {data});
+      }}
       activeOpacity={0.7}>
       <View
         style={[

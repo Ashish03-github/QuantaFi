@@ -117,6 +117,7 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
   const isActive = data?.status === 'active' || data?.status === 'connected';
   const requiresReconnection =
     data?.status === 'expired' || data?.status === 'error';
+  // console.log('DATA STATUS =>', data);
   const [, forceUpdate] = useState({});
 
   const handleSync = (e: any) => {
@@ -129,7 +130,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
     return data?.lastSyncAt || importStatus?.completedAt;
   };
 
-
   useEffect(() => {
     const interval = setInterval(() => {
       forceUpdate({});
@@ -137,7 +137,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
 
     return () => clearInterval(interval);
   }, []);
-
 
   const startReconnectionProcess = async () => {
     try {
@@ -207,7 +206,7 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
                       : Colors.lightRed,
                     paddingHorizontal: scale(12),
                     paddingVertical: scale(6),
-                    borderRadius: scale(16),
+                    borderRadius: scale(40),
                     flexDirection: 'row',
                     alignItems: 'center',
                   },
@@ -219,18 +218,7 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
                   <ActivityIndicator size="small" color={Colors.white} />
                 ) : isReconnectionSuccess ? (
                   <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                    <Icon name="check" size={14} color={Colors.white} />
-                    <Text
-                      style={[
-                        styles.reconnectButtonText,
-                        {
-                          fontSize: 12,
-                          marginLeft: scale(4),
-                          color: Colors.white,
-                        },
-                      ]}>
-                      Connected
-                    </Text>
+                    <Text style={styles.reconnectButtonText}>Connected</Text>
                   </View>
                 ) : (
                   <Text style={[styles.reconnectButtonText]}>Reconnect</Text>
