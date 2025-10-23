@@ -55,12 +55,7 @@ import {useSyncData, useGetStatus} from '../hooks';
 import SyncStatusIndicator from './SyncStatusIndicator';
 import Icon from 'react-native-vector-icons/Feather';
 import {Refresh, RefreshCw} from '../assets';
-import usePlaidReconnectController from '../controllers/usePlaidReconnectController';
 
-/**
- * Format timestamp to relative time (e.g., "2 hours ago", "3 days ago")
- * Requirement 1.4: Timestamp format: "Last synced 2 hours ago"
- */
 const getRelativeTime = (dateString: string): string => {
   try {
     const date = new Date(dateString);
@@ -93,19 +88,27 @@ const getRelativeTime = (dateString: string): string => {
       return `${diffInMonths} ${diffInMonths === 1 ? 'month' : 'months'} ago`;
     }
 
-    return formatDate(dateString); // Fall back to formatted date for very old dates
+    return formatDate(dateString);
   } catch (error) {
     return 'Unknown';
   }
 };
 
-const BankAccountCard: React.FC<InstitutionConnection> = ({
+interface BankAccountCardProps extends InstitutionConnection {
+  isReconnecting?: boolean;
+  isReconnectionSuccess?: boolean;
+}
+
+const BankAccountCard: React.FC<BankAccountCardProps> = ({
   itemId,
   institutionId,
   institutionName,
   accounts,
   lastSyncAt,
   status,
+  handleReconnect,
+  isReconnecting = false,
+  isReconnectionSuccess = false,
 }) => {
   const {Colors} = useTheme();
   const {styles} = useBankAccountsStyles();
@@ -120,11 +123,10 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
   const statusCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Hooks
-  const {initiateReconnection, isReconnecting, isReconnectionSuccess, resetReconnection} =
-    usePlaidReconnectController();
   const {balances, getBalanceForAccount} = useAccountBalances();
 
   const {syncData, isSyncLoading, syncError} = useSyncData();
+
   const {
     importStatus,
     isPolling,
@@ -194,25 +196,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
     }
   };
 
-  const handleReconnect = async (e: any) => {
-    e.stopPropagation();
-
-    try {
-      const result = await initiateReconnection(
-        itemId,
-        institutionId,
-        institutionName,
-      );
-    } catch (error: any) {}
-  };
-
-  const formatCurrency = (amount: number) => {
-    return `$${Math.abs(amount).toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
-  };
-
   // Calculate sync duration when completed
   const getSyncDuration = (): number | undefined => {
     if (
@@ -258,13 +241,6 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
       setLastSyncTimestamp(undefined);
     }
   }, [itemId]); // Only reset when itemId changes, not lastSyncAt
-
-  // Reset reconnection state when component unmounts or itemId changes
-  useEffect(() => {
-    return () => {
-      resetReconnection();
-    };
-  }, [itemId, resetReconnection]);
 
   // Update lastSyncTimestamp when lastSyncAt changes (without resetting sync states)
   useEffect(() => {
@@ -398,6 +374,16 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
     };
   }, [itemId, institutionName, stopPolling]);
 
+  const startReconnectionProcess = async () => {
+    try {
+      if (handleReconnect) {
+        await handleReconnect(itemId, institutionId, institutionName);
+      }
+    } catch (error) {
+      console.error(`❌ [${institutionName}] Reconnection error:`, error);
+    }
+  };
+
   return (
     <TouchableOpacity
       onPress={() => navigation.navigate('AccountDetails', {data})}
@@ -483,12 +469,12 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                   backgroundColor: isReconnectionSuccess
                     ? Colors.green
                     : Colors.lightRed,
-                  paddingVertical: verticalScale(6),
                   paddingHorizontal: scale(10),
                   marginRight: moderateScale(10),
+                  paddingVertical: verticalScale(6),
                 },
               ]}
-              onPress={handleReconnect}
+              onPress={startReconnectionProcess}
               disabled={isReconnecting || isReconnectionSuccess}
               activeOpacity={0.7}>
               {isReconnecting ? (
@@ -505,12 +491,9 @@ const BankAccountCard: React.FC<InstitutionConnection> = ({
                   </Text>
                 </View>
               ) : (
-                <>
-                  {/* <Icon name="link-variant" size={18} color={Colors.black} /> */}
-                  <Text style={[styles.reconnectButtonText, {fontSize: 10}]}>
-                    Reconnect
-                  </Text>
-                </>
+                <Text style={[styles.reconnectButtonText, {fontSize: 10}]}>
+                  Reconnect
+                </Text>
               )}
             </TouchableOpacity>
           ) : (

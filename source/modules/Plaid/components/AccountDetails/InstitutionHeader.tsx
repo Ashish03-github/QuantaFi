@@ -151,7 +151,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
     }
     if (importStatus?.status === 'completed') return 'success';
     if (importStatus?.status === 'failed') return 'error';
-    // Only check institution's own lastSyncAt (not shared lastSyncTime)
     if (data?.lastSyncAt) return 'success';
     return 'idle';
   };
@@ -179,7 +178,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
           setSyncCompletedAt(null);
         }, fiveMinutes);
 
-        // Periodically check status during the 5-minute window (every 30 seconds)
         statusCheckIntervalRef.current = setInterval(() => {
           fetchSyncStatus();
         }, 30000);
@@ -207,7 +205,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
     fetchSyncStatus,
   ]);
 
-  // Cleanup on unmount or itemId change
   useEffect(() => {
     const currentItemId = data?.itemId;
 
@@ -223,28 +220,23 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
   }, [data?.itemId, data?.institutionName, stopPolling]);
 
   useEffect(() => {
-    // Reset all sync-related states when itemId changes
     setShowSyncIndicator(false);
     setSyncStartTime(null);
     setSyncCompletedAt(null);
 
-    // Update lastSyncTimestamp from new institution data
     if (data?.lastSyncAt) {
       setLastSyncTimestamp(data.lastSyncAt);
     } else {
       setLastSyncTimestamp(undefined);
     }
-  }, [data?.itemId]); // Only reset when itemId changes
+  }, [data?.itemId]);
 
-  // Update lastSyncTimestamp when lastSyncAt changes (without resetting sync states)
   useEffect(() => {
     if (data?.lastSyncAt) {
       setLastSyncTimestamp(data.lastSyncAt);
     }
   }, [data?.lastSyncAt]);
 
-  // Check sync status on mount to detect ongoing or recently completed syncs
-  // ONLY for THIS institution's itemId
   useEffect(() => {
     const checkInitialStatus = async () => {
       const currentItemId = data?.itemId;
@@ -294,26 +286,17 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({data}) => {
     };
 
     checkInitialStatus();
-  }, [data?.itemId]); // Re-run if itemId changes
+  }, [data?.itemId]);
 
-  // Force UI refresh every minute to update relative time displays
   useEffect(() => {
     const interval = setInterval(() => {
       forceUpdate({});
-    }, 60000); // Update every minute
+    }, 60000);
 
     return () => clearInterval(interval);
   }, []);
 
-  // Get the most recent sync time (institution-specific only)
   const getLastSyncTime = (): string | undefined => {
-    // Priority:
-    // 1. lastSyncTimestamp - locally tracked (updated from API immediately)
-    // 2. importStatus.completedAt - from current sync operation (if completed)
-    // 3. data.lastSyncAt - from institution data (persisted from backend)
-    // NOTE: We do NOT use lastSyncTime from useSyncData because it's shared
-    // across all institutions and would show same time for all banks
-
     const syncTime =
       lastSyncTimestamp || importStatus?.completedAt || data?.lastSyncAt;
 

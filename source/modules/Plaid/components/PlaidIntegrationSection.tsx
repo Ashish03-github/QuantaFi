@@ -21,6 +21,7 @@ import {
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {usePlaidReconnectController} from '../controllers';
 
 interface PlaidIntegrationSectionProps {
   /** Compact mode for dashboard/home screen */
@@ -46,6 +47,10 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   );
   const navigation = useNavigation<DrawerNavigation>();
 
+  // Local state
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [previousAccountCount, setPreviousAccountCount] = useState(0);
+
   // Hooks
   const {
     plaidData,
@@ -58,16 +63,20 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     setIsPlaidConnectionFailed,
   } = usePlaidLinkController();
 
+  // Reconnect - moved to parent level for proper list refresh
+  const {
+    initiateReconnection,
+    isReconnecting,
+    isReconnectionSuccess,
+    resetReconnection,
+  } = usePlaidReconnectController();
+
   const {
     accounts,
     isFetchingAccounts,
     error: fetchError,
     fetchAccounts,
   } = useGetBankAccounts();
-
-  // Local state
-  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
-  const [previousAccountCount, setPreviousAccountCount] = useState(0);
 
   // Detect successful account addition
   useEffect(() => {
@@ -78,18 +87,20 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     setPreviousAccountCount(accounts.length);
   }, [accounts.length, previousAccountCount]);
 
-  // Refresh accounts when screen comes into focus (useful after reconnection)
-  useFocusEffect(
-    React.useCallback(() => {
-      fetchAccounts();
-    }, []),
-  );
+  // Reset reconnection state when accounts change (after successful reconnection)
+  useEffect(() => {
+    if (accounts.length > 0 && isReconnectionSuccess) {
+      // Reset reconnection success state after a brief delay to allow UI feedback
+      setTimeout(() => {
+        resetReconnection();
+      }, 3000);
+    }
+  }, [accounts.length, isReconnectionSuccess, resetReconnection]);
 
   const hasAccounts = accounts && accounts.length > 0;
   const displayAccounts = compact
     ? accounts.slice(0, maxAccountsInCompact)
     : accounts;
-  // const hasMoreAccounts = compact && accounts.length > maxAccountsInCompact;
 
   const handleLinkAccount = async () => {
     try {
@@ -97,6 +108,31 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
       await fetchAccounts();
     } catch (error) {
       console.error('Error linking account:', error);
+    }
+  };
+
+  const handleReconnect = async (
+    itemId: string,
+    institutionId: string,
+    institutionName: string,
+  ) => {
+    try {
+      const result = await initiateReconnection(
+        itemId,
+        institutionId,
+        institutionName,
+      );
+      if (result) {
+        // The usePlaidReconnectController will automatically:
+        // 1. Mark reconnection as complete
+        // 2. Sync data for the reconnected institution
+        // 3. Refresh accounts list via fetchAccounts()
+        await fetchAccounts();
+      } else {
+        console.log(`❌ [${institutionName}] Reconnection failed to initiate`);
+      }
+    } catch (error: any) {
+      console.error(`❌ [${institutionName}] Reconnection error:`, error);
     }
   };
 
@@ -148,36 +184,21 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
         </View>
       </View>
 
-      {/* <View style={styles.simpleHeader}>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          <Text style={styles.simpleHeaderTitle}>Connected Banks</Text>
-          <View style={styles.simpleCountBadge}>
-            <Text style={styles.simpleCountText}>{accounts.length}</Text>
-          </View>
-        </View>
-        <TouchableOpacity
-          style={styles.viewAllTransactionsButton}
-          onPress={() => {}}
-          activeOpacity={0.7}>
-          <Text style={styles.viewAllTransactionsText}>
-            View All Transactions
-          </Text>
-          <Icon name="chevron-right" size={20} color={Colors.primaryColor} />
-        </TouchableOpacity>
-      </View> */}
-
       <View style={styles.accountListContainer}>
         {displayAccounts.map((account, index) => {
           if (account.status !== 'disconnected') {
             return (
               <BankAccountCard
-                key={account.itemId || index}
                 itemId={account.itemId}
+                status={account.status}
+                accounts={account.accounts}
+                key={account.itemId || index}
+                lastSyncAt={account.lastSyncAt}
+                handleReconnect={handleReconnect}
                 institutionId={account.institutionId}
                 institutionName={account.institutionName}
-                accounts={account.accounts}
-                status={account.status}
-                lastSyncAt={account.lastSyncAt}
+                isReconnecting={isReconnecting}
+                isReconnectionSuccess={isReconnectionSuccess}
               />
             );
           }
@@ -200,29 +221,6 @@ const stylesFn = (
     accountListContainer: {
       // gap: scale(12),
     },
-    // statusScreenContainer: {
-    //   flex: 1,
-    //   paddingVertical: scale(20),
-    // },
-    // statusContentContainer: {
-    //   marginTop: verticalScale(20),
-    //   paddingHorizontal: scale(10),
-    // },
-    // statusTitleText: {
-    //   ...Fonts.sz28,
-    //   ...Fonts.font600,
-    //   color: Colors.white,
-    //   textAlign: 'center',
-    //   marginBottom: verticalScale(16),
-    // },
-    // statusMessageText: {
-    //   ...Fonts.sz16,
-    //   ...Fonts.font400,
-    //   color: Colors.textGrey,
-    //   textAlign: 'center',
-    //   lineHeight: scale(24),
-    //   marginBottom: verticalScale(24),
-    // },
 
     simpleHeader: {
       ...Layout.row,
@@ -240,9 +238,9 @@ const stylesFn = (
       height: scale(24),
       marginLeft: scale(10),
       borderRadius: scale(12),
-      backgroundColor: 'rgba(136, 225, 250, 0.2)',
-      ...Layout.justifyContentCenter,
       ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
+      backgroundColor: 'rgba(136, 225, 250, 0.2)',
     },
     simpleCountText: {
       ...Fonts.sz12,
@@ -257,25 +255,24 @@ const stylesFn = (
       borderRadius: 0,
       // paddingVertical: verticalScale(14),
       // marginTop: verticalScale(12),
-      marginBottom: 0,
       // gap: scale(6),
-      borderWidth: 0,
-      borderTopWidth: 1,
-      borderTopColor: 'rgba(136, 225, 250, 0.08)',
-      shadowColor: 'transparent',
-      shadowOpacity: 0,
       elevation: 0,
+      borderWidth: 0,
+      marginBottom: 0,
+      shadowOpacity: 0,
+      borderTopWidth: 1,
+      shadowColor: 'transparent',
+      borderTopColor: 'rgba(136, 225, 250, 0.08)',
     },
     viewAllTransactionsText: {
       ...Fonts.sz12,
-      ...Fonts.font500,
-      color: Colors.primaryColor,
       letterSpacing: 0,
+      ...Fonts.font500,
       textTransform: 'none',
+      color: Colors.primaryColor,
     },
 
     // Success
-
     statusScreenContainer: {
       flex: 1,
       paddingVertical: scale(20),
@@ -290,12 +287,12 @@ const stylesFn = (
       width: scale(150),
       height: scale(150),
       borderRadius: scale(100),
-      ...Layout.justifyContentCenter,
       ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
     },
     statusContentContainer: {
-      marginTop: verticalScale(20),
       paddingHorizontal: scale(10),
+      marginTop: verticalScale(20),
     },
     statusTitleText: {
       ...Fonts.sz28,
@@ -340,8 +337,8 @@ const stylesFn = (
       ...Fonts.sz14,
       ...Fonts.font400,
       ...Fonts.textCenter,
-      color: Colors.lighterGrey,
       lineHeight: scale(20),
+      color: Colors.lighterGrey,
       marginTop: verticalScale(10),
     },
     statusButtonsContainer: {

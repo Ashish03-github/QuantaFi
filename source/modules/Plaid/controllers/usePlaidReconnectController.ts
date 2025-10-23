@@ -119,7 +119,6 @@ const usePlaidReconnectController = (): UsePlaidReconnectControllerReturn => {
             noLoadingState: false,
           });
         } catch (createError: any) {
-          console.error(`❌ [${institutionName}] Failed to create Plaid Link:`, createError);
           const plaidError: PlaidError = {
             errorType: 'LINK_CREATION_ERROR',
             errorCode: 'CREATE_FAILED',
@@ -136,7 +135,6 @@ const usePlaidReconnectController = (): UsePlaidReconnectControllerReturn => {
             iOSPresentationStyle: LinkIOSPresentationStyle.MODAL,
             logLevel: LinkLogLevel.ERROR,
             onSuccess: async (linkSuccess: LinkSuccess) => {
-              console.log("RECONNECTION PLAID RESPONSE =>", linkSuccess)
               try {
                 await handleReconnectionSuccess(linkSuccess, institutionName, itemId);
               } catch (successError) {

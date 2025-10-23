@@ -30,6 +30,7 @@ export interface InstitutionConnection {
   accounts: InstitutionAccount[];
   status: "connected" | "disconnected" | "error" | string;
   lastSyncAt: string;
+  handleReconnect?: (itemId: string, institutionId: string, institutionName: string) => Promise<void>
 }
 
 export interface Institution {
