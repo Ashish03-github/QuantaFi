@@ -4,14 +4,7 @@
  * Includes accounts list, transactions, sync status, and import functionality
  */
 
-import {
-  View,
-  ScrollView,
-  Animated,
-  Alert,
-  TouchableOpacity,
-  Text,
-} from 'react-native';
+import {View, ScrollView, Animated, TouchableOpacity, Text} from 'react-native';
 import React, {useState, useRef, useEffect, useCallback} from 'react';
 import {Content} from '../../../components/common';
 import {InstitutionConnection, HistoricalImportRequest} from '../types';
@@ -49,6 +42,8 @@ import {
   MonthSelectionSheet,
 } from './AccountDetailsComponents';
 import {BankOff} from '../assets';
+import DisconnectConfirmationSheet from '../components/DisconnectConfirmationSheet';
+import BottomSheet from '../../../components/common/BottomSheet';
 
 const AccountDetailsScreen: React.FC = () => {
   const route: RouteProp<{params: {data?: InstitutionConnection}}, 'params'> =
@@ -63,6 +58,7 @@ const AccountDetailsScreen: React.FC = () => {
   const [showMonthSelection, setShowMonthSelection] = useState(false);
   const [reconnectDismissed, setReconnectDismissed] = useState(false);
   const [institutionData, setInstitutionData] = useState(data);
+  const [showDisconnectSheet, setShowDisconnectSheet] = useState(false);
 
   // Update institutionData when route params change
   useEffect(() => {
@@ -299,7 +295,6 @@ const AccountDetailsScreen: React.FC = () => {
     return () => clearInterval(interval);
   }, [lastSyncTime, forceUpdate]);
 
-
   const handleViewAllTransactions = () => {
     navigation.navigate('AllTransactions', {
       itemId: data?.itemId,
@@ -390,29 +385,22 @@ const AccountDetailsScreen: React.FC = () => {
   };
 
   const handleDisconnect = () => {
-    Alert.alert(
-      'Disconnect Bank Account',
-      `Are you sure you want to disconnect ${data?.institutionName}? This will remove all linked accounts and stop syncing transactions.`,
-      [
-        {
-          text: 'Cancel',
-          style: 'cancel',
-        },
-        {
-          text: 'Disconnect',
-          style: 'destructive',
-          onPress: async () => {
-            const result = await disconnectBankAccount(data?.itemId);
-            if (result?.success) {
-              // Navigate back to bank accounts list after successful disconnect
-              setTimeout(() => {
-                navigation.goBack();
-              }, 1000);
-            }
-          },
-        },
-      ],
-    );
+    setShowDisconnectSheet(true);
+  };
+
+  const handleConfirmDisconnect = async () => {
+    const result = await disconnectBankAccount(data?.itemId);
+    if (result?.success) {
+      setShowDisconnectSheet(false);
+      // Navigate back to bank accounts list after successful disconnect
+      setTimeout(() => {
+        navigation.goBack();
+      }, 1000);
+    }
+  };
+
+  const handleCancelDisconnect = () => {
+    setShowDisconnectSheet(false);
   };
 
   return (
@@ -487,6 +475,20 @@ const AccountDetailsScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
       </Animated.ScrollView>
+
+      {/* Disconnect Confirmation Bottom Sheet */}
+      <BottomSheet
+        open={showDisconnectSheet}
+        onClose={handleCancelDisconnect}
+        title="Remove Bank"
+        height={240}>
+        <DisconnectConfirmationSheet
+          institutionName={data?.institutionName}
+          isDisconnectionInProgress={isDisconnectionInProgress}
+          onConfirm={handleConfirmDisconnect}
+          onCancel={handleCancelDisconnect}
+        />
+      </BottomSheet>
     </Content>
   );
 };

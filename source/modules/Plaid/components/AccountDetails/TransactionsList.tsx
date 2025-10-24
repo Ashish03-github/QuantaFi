@@ -19,6 +19,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {format, parseISO, isSameDay, isToday, isYesterday} from 'date-fns';
 import {mockTransactions} from '../../utils/mockTransactions';
+import {scale} from '../../../../theme/scale';
 
 interface TransactionsListProps {
   accountId?: string;
@@ -207,13 +208,6 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
         <Text style={styles.emptyTransactionsMessage}>
           {errorMessage || 'Unable to fetch transactions'}
         </Text>
-        {/* <TouchableOpacity
-          style={styles.retryButton}
-          onPress={itemId ? getRecentTransactions : fetchTransactions}
-          activeOpacity={0.7}>
-          <Icon name="refresh" size={16} color={Colors.white} />
-          <Text style={styles.retryButtonText}>Retry</Text>
-        </TouchableOpacity> */}
       </View>
     );
   };
@@ -226,7 +220,9 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
   if (isLoading && filteredTransactions.length === 0) {
     return (
       <>
-        <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
+        <View style={styles.recentTransactionHeaderContainer}>
+          <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
+        </View>
         <View style={styles.transactionsLoadingContainer}>
           <ActivityIndicator size="large" color={Colors.primaryColor} />
           <Text style={styles.loadingText}>Loading transactions...</Text>
@@ -241,7 +237,21 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
 
   return (
     <>
-      <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
+      <View style={styles.recentTransactionHeaderContainer}>
+        <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
+
+        {onViewAllPress && filteredTransactions.length >= maxTransactions ? (
+          <TouchableOpacity
+            style={styles.viewAllTransactionsButton}
+            onPress={onViewAllPress}
+            activeOpacity={0.7}>
+            <Text style={styles.viewAllTransactionsText}>
+              View All Transactions
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
+
       {groupedTransactions.length === 0 ? (
         renderEmptyState()
       ) : (
@@ -264,23 +274,6 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
               )}
             </View>
           )}
-          ListFooterComponent={
-            onViewAllPress && filteredTransactions.length >= maxTransactions ? (
-              <TouchableOpacity
-                style={styles.viewAllTransactionsButton}
-                onPress={onViewAllPress}
-                activeOpacity={0.7}>
-                <Text style={styles.viewAllTransactionsText}>
-                  View All Transactions
-                </Text>
-                <Icon
-                  name="chevron-right"
-                  size={20}
-                  color={Colors.primaryColor}
-                />
-              </TouchableOpacity>
-            ) : null
-          }
         />
       )}
     </>

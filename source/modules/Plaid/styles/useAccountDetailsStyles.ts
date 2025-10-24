@@ -33,8 +33,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     },
     institutionContainer: {
         //width:SCREEN_WIDTH,
-        height:scale(70),
-        paddingHorizontal:scale(16),
+        height: scale(70),
+        paddingHorizontal: scale(16),
         ...Layout.row,
         ...Layout.alignItemsCenter,
         ...Layout.justifyContentBetween,
@@ -77,13 +77,13 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         ...Fonts.sz10,
         ...Fonts.font400,
         color: Colors.white,
-        marginTop:scale(5)
+        marginTop: scale(5)
     },
     institutionStatusContainer: {
         flex: 0.7,
         // flexDirection: 'row',
-    //justifyContent: 'space-between',
-    ...Layout.justifyContentCenter,
+        //justifyContent: 'space-between',
+        ...Layout.justifyContentCenter,
         // alignItems: 'center',
         // backgroundColor: "yellow"
     },
@@ -207,6 +207,12 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         ...Layout.justifyContentBetween,
         marginBottom: verticalScale(12),
     },
+    recentTransactionHeaderContainer: {
+        ...Layout.row,
+        ...Layout.center,
+        ...Layout.justifyContentBetween,
+        marginBottom: verticalScale(16),
+    },
     simpleHeaderTitle: {
         ...Fonts.sz12,
         ...Fonts.font600,
@@ -314,6 +320,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         marginTop: verticalScale(12),
     },
     disconnectButtonContainer: {
+        marginTop: verticalScale(24),
         marginBottom: verticalScale(16),
         paddingHorizontal: scale(16),
     },
