@@ -203,7 +203,7 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
 
     return (
       <View style={styles.emptyTransactionsState}>
-        <Icon name="alert-circle-outline" size={40} color={Colors.lightRed} />
+        {/* <Icon name="alert-circle-outline" size={40} color={Colors.lightRed} /> */}
         <Text style={styles.emptyTransactionsTitle}>Failed to Load</Text>
         <Text style={styles.emptyTransactionsMessage}>
           {errorMessage || 'Unable to fetch transactions'}
@@ -246,7 +246,7 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
             onPress={onViewAllPress}
             activeOpacity={0.7}>
             <Text style={styles.viewAllTransactionsText}>
-              View All Transactions
+              View Transactions
             </Text>
           </TouchableOpacity>
         ) : null}

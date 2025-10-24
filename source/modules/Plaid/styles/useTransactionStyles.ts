@@ -307,11 +307,12 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
         borderTopColor: 'rgba(136, 225, 250, 0.08)',
     },
     viewAllTransactionsText: {
-        ...Fonts.sz12,
+        ...Fonts.sz10,
         ...Fonts.font500,
-        color: Colors.primaryColor,
         letterSpacing: 0,
         textTransform: 'none',
+        color: Colors.primaryColor,
+        textDecorationLine: "underline"
     },
 })
 
