@@ -36,10 +36,11 @@ const stylesFn = (
       paddingVertical: verticalScale(40),
     },
     loadingText: {
-      ...Fonts.sz14,
       ...Fonts.font500,
-      color: Colors.textGrey,
-      marginTop: verticalScale(10),
+      ...Fonts.sz12,
+      color: Colors.primaryColor,
+      marginTop: verticalScale(16),
+      letterSpacing: 0.3,
     },
   });
 

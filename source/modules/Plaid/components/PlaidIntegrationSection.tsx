@@ -63,8 +63,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     setIsPlaidConnectionFailed,
   } = usePlaidLinkController();
 
-  // Reconnect functionality moved to AccountDetailsScreen
-
   const {
     accounts,
     isFetchingAccounts,
@@ -72,7 +70,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     fetchAccounts,
   } = useGetBankAccounts();
 
-  // Detect successful account addition
   useEffect(() => {
     if (accounts.length > previousAccountCount && previousAccountCount > 0) {
       setShowSuccessMessage(true);
@@ -80,8 +77,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     }
     setPreviousAccountCount(accounts.length);
   }, [accounts.length, previousAccountCount]);
-
-  // Reconnection state management moved to AccountDetailsScreen
 
   const hasAccounts = accounts && accounts.length > 0;
   const displayAccounts = compact
