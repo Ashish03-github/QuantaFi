@@ -7,6 +7,7 @@ import {
   ThemeFonts,
   ThemeLayout,
 } from '../../../../theme/theme.type';
+import DropdownComponent from '../../../../components/common/Dropdown';
 
 export type TimeRange = '3months' | '6months';
 
@@ -68,24 +69,22 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     filterButtonsContainer: {
-      gap: scale(8),
       ...Layout.row,
-      // ...Layout.justifyContentBetween,
-      marginBottom: verticalScale(12),
+      gap: scale(8),
     },
     filterButton: {
-      paddingVertical: verticalScale(6),
-      paddingHorizontal: scale(25),
-      borderRadius: scale(50),
+      paddingHorizontal: scale(16),
+      paddingVertical: verticalScale(8),
+      borderRadius: scale(30),
+      backgroundColor: Colors.backgroundColor2,
       borderWidth: 1,
       borderColor: Colors.backgroundColor2,
-      backgroundColor: Colors.backgroundColor2,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
     },
     filterButtonActive: {
+      backgroundColor: Colors.primaryColor,
       borderColor: Colors.primaryColor,
-      backgroundColor: 'rgba(136, 225, 250, 0.1)',
     },
     filterButtonText: {
       ...Fonts.sz12,
@@ -93,7 +92,8 @@ const stylesFn = (
       color: Colors.white,
     },
     filterButtonTextActive: {
-      color: Colors.primaryColor,
+      color: Colors.backgroundColor,
+      ...Fonts.font600,
     },
   });
 

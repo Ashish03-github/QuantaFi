@@ -22,7 +22,11 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {Transaction} from '../types';
 import TransactionItem from './AccountDetails/TransactionItem';
 import {format, parseISO, isToday, isYesterday, subMonths} from 'date-fns';
-import {useGetBankTransactions, useDuplicateDetection} from '../hooks';
+import {
+  useGetBankTransactions,
+  useDuplicateDetection,
+  useGetInstitutionAccounts,
+} from '../hooks';
 import {mockTransactions} from '../utils/mockTransactions';
 import {
   TransactionListHeader,
@@ -194,6 +198,13 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const [refreshing, setRefreshing] = useState(false);
   const [showImportOptions, setShowImportOptions] = useState(false);
   const [timeRange, setTimeRange] = useState<TimeRange>('3months');
+  const [selectedAccountId, setSelectedAccountId] = useState<string | null>(
+    accountId || null,
+  );
+
+  // Fetch institution accounts if itemId is provided
+  const {accounts, isFetchingAccounts, fetchAccounts} =
+    useGetInstitutionAccounts(itemId || '');
 
   // Calculate estimated total based on time range (for demo purposes)
   // In production, this would come from the API or actual data
@@ -224,8 +235,9 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const filteredTransactions = useMemo(() => {
     let filtered = transactions;
 
-    if (accountId) {
-      filtered = filtered.filter(t => t.accountId === accountId);
+    // Filter by selected account (if dropdown selection is made)
+    if (selectedAccountId) {
+      filtered = filtered.filter(t => t.accountId === selectedAccountId);
     }
 
     // Filter by time range
@@ -239,7 +251,12 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     });
 
     return filtered;
-  }, [transactions, accountId, timeRange]);
+  }, [transactions, selectedAccountId, timeRange]);
+
+  // Handle account filter change
+  const handleAccountChange = (accountId: string | null) => {
+    setSelectedAccountId(accountId);
+  };
 
   // Group transactions by date
   const groupedTransactions = useMemo(() => {
@@ -326,6 +343,18 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   // Render header with optional progress indicator
   const renderHeader = () => (
     <>
+      <TransactionListHeader
+        itemId={itemId}
+        accounts={accounts}
+        selectedRange={timeRange}
+        onRangeChange={setTimeRange}
+        selectedAccountId={selectedAccountId}
+        onAccountChange={handleAccountChange}
+        isLoadingAccounts={isFetchingAccounts}
+        duplicateCount={detectedDuplicates.length}
+        onReviewDuplicates={handleReviewDuplicates}
+      />
+
       {/* Show progress indicator when importing */}
       {isImporting && importProgress && (
         <ImportProgressIndicator
@@ -336,12 +365,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
           Fonts={Fonts}
         />
       )}
-      <TransactionListHeader
-        selectedRange={timeRange}
-        onRangeChange={setTimeRange}
-        duplicateCount={detectedDuplicates.length}
-        onReviewDuplicates={handleReviewDuplicates}
-      />
     </>
   );
 
