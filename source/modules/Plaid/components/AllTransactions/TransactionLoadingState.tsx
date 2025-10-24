@@ -2,7 +2,11 @@ import React from 'react';
 import {View, Text, ActivityIndicator, StyleSheet} from 'react-native';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 
 const TransactionLoadingState: React.FC = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -29,17 +33,17 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       flex: 1,
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsCenter,
     },
     transactionsLoadingContainer: {
-      paddingVertical: verticalScale(60),
+      borderRadius: scale(20),
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
-      backgroundColor: 'rgba(136, 225, 250, 0.03)',
-      borderRadius: scale(20),
       marginVertical: verticalScale(10),
     },
     loadingText: {
-      ...Fonts.sz15,
+      ...Fonts.sz12,
       ...Fonts.font500,
       color: Colors.primaryColor,
       marginTop: verticalScale(16),
@@ -48,4 +52,3 @@ const stylesFn = (
   });
 
 export default TransactionLoadingState;
-

@@ -20,7 +20,6 @@ const useGetInstitutionAccounts = (itemId = '') => {
     });
 
     const { showToast } = useToast();
-
     const fetchAccounts = useCallback(async () => {
         if (!itemId) {
             console.log('No itemId provided, skipping fetch');

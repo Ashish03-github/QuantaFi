@@ -22,8 +22,8 @@ interface TransactionListHeaderProps {
   // Account filter props
   itemId?: string;
   accounts?: InstitutionAccountWithBalance[];
-  selectedAccountId?: string | null;
-  onAccountChange?: (accountId: string | null) => void;
+  selectedAccountId?: string;
+  onAccountChange?: (accountId: string) => void;
   isLoadingAccounts?: boolean;
 }
 
@@ -60,7 +60,7 @@ const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
             accounts={accounts}
             onAccountChange={onAccountChange}
             isLoadingAccounts={isLoadingAccounts}
-            selectedAccountId={selectedAccountId || null}
+            selectedAccountId={selectedAccountId || ''}
           />
         )}
       </View>

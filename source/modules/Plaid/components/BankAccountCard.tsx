@@ -103,24 +103,9 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
     status,
   };
 
-  // Debug: Log the data being passed to navigation
-  console.log('🔍 BankAccountCard navigating with data:', {
-    itemId,
-    institutionName,
-    institutionId,
-    status,
-    accountsCount: accounts?.length
-  });
-
-  // Sync functionality removed - now handled in AccountDetailsScreen
-
-  // Sync and reconnect functionality removed - now handled in AccountDetailsScreen
-
   return (
     <TouchableOpacity
       onPress={() => {
-        console.log('🚀 Navigating to AccountDetails with:', data);
-        // Use navigate with reset to ensure screen re-mounts with new data
         navigation.navigate('AccountDetails', {data});
       }}
       activeOpacity={0.7}>
@@ -128,12 +113,9 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
         style={[
           styles.bankContainer,
           {
-            // borderLeftWidth: scale(5),
-            // borderLeftColor: accountColor.borderColor,
-            height: scale(75), // More space for reconnect button
+            height: scale(75),
           },
         ]}>
-        {/* Icon Container with Status Indicator */}
         <View style={styles.bankIconContainer}>
           <View
             style={[
@@ -161,7 +143,6 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
 
         {/* Bank Details */}
         <View style={styles.bankDetailsContainer}>
-          {/* Institution Name */}
           <Text numberOfLines={1} style={styles.bankNameText}>
             {institutionName}
           </Text>
@@ -171,7 +152,6 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              // marginTop: verticalScale(2),
             }}>
             <Text
               numberOfLines={1}

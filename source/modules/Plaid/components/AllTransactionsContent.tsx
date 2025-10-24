@@ -198,9 +198,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const [refreshing, setRefreshing] = useState(false);
   const [showImportOptions, setShowImportOptions] = useState(false);
   const [timeRange, setTimeRange] = useState<TimeRange>('3months');
-  const [selectedAccountId, setSelectedAccountId] = useState<string | null>(
-    accountId || null,
-  );
+  const [selectedAccountId, setSelectedAccountId] = useState<string>('');
 
   // Fetch institution accounts if itemId is provided
   const {accounts, isFetchingAccounts, fetchAccounts} =
@@ -218,29 +216,20 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
 
   // Fetch transactions (or use mock data)
   const {
-    transactions: apiTransactions,
-    isFetchingTransactions,
     fetchTransactions,
+    isFetchingTransactions,
     error: transactionsError,
+    transactions: apiTransactions,
   } = useGetBankTransactions();
 
-  // Use mock data only if explicitly enabled, otherwise use API data (default)
-  // The API data is now transformed to include all required UI fields
   const transactions = useMockData ? mockTransactions : apiTransactions;
-
-  // Duplicate detection
   const {detectedDuplicates} = useDuplicateDetection();
 
-  // Filter transactions by account/item if specified and by time range
   const filteredTransactions = useMemo(() => {
     let filtered = transactions;
-
-    // Filter by selected account (if dropdown selection is made)
     if (selectedAccountId) {
       filtered = filtered.filter(t => t.accountId === selectedAccountId);
     }
-
-    // Filter by time range
     const now = new Date();
     const monthsToSubtract = timeRange === '3months' ? 3 : 6;
     const cutoffDate = subMonths(now, monthsToSubtract);
@@ -254,7 +243,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   }, [transactions, selectedAccountId, timeRange]);
 
   // Handle account filter change
-  const handleAccountChange = (accountId: string | null) => {
+  const handleAccountChange = (accountId: string) => {
     setSelectedAccountId(accountId);
   };
 
@@ -383,15 +372,12 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
         </ScrollView>
       ) : groupedTransactions.length === 0 ? (
         /* Empty State */
-        <ScrollView
-          style={styles.container}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}>
+        <View style={styles.container}>
           {renderHeader()}
           <TransactionEmptyState
             onImportPress={() => setShowImportOptions(true)}
           />
-        </ScrollView>
+        </View>
       ) : (
         /* Transactions List */
         <FlatList

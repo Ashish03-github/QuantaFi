@@ -13,8 +13,8 @@ import {InstitutionAccountWithBalance} from '../../types';
 interface TransactionAccountFilterProps {
   itemId?: string;
   accounts: InstitutionAccountWithBalance[];
-  selectedAccountId: string | null;
-  onAccountChange: (accountId: string | null) => void;
+  selectedAccountId: string;
+  onAccountChange: (accountId: string) => void;
   isLoadingAccounts?: boolean;
 }
 
@@ -56,7 +56,7 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
   // Handle dropdown change
   const handleDropdownChange = (item: {label: string; value: string}) => {
     if (item.value === 'all') {
-      onAccountChange(null);
+      onAccountChange('');
     } else {
       onAccountChange(item.value);
     }

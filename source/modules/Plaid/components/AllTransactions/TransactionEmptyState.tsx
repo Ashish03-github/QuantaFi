@@ -3,7 +3,11 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {ReceiptTextOutline, Download} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 
 interface TransactionEmptyStateProps {
   onImportPress?: () => void;
@@ -25,15 +29,6 @@ const TransactionEmptyState: React.FC<TransactionEmptyStateProps> = ({
       <Text style={styles.emptyTransactionsMessage}>
         Transactions will appear here once your account syncs
       </Text>
-      {onImportPress && (
-        <TouchableOpacity
-          style={styles.importSuggestButton}
-          onPress={onImportPress}
-          activeOpacity={0.7}>
-          <Download size={20} color={Colors.primaryColor} />
-          <Text style={styles.importSuggestText}>Import Historical Data</Text>
-        </TouchableOpacity>
-      )}
     </View>
   );
 };
@@ -92,4 +87,3 @@ const stylesFn = (
   });
 
 export default TransactionEmptyState;
-

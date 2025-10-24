@@ -166,11 +166,9 @@ const AccountDetailsScreen: React.FC = () => {
   // Refresh institution accounts when screen comes into focus (useful after reconnection)
   useFocusEffect(
     React.useCallback(() => {
-      console.log('🎯 AccountDetailsScreen focused with data:', data);
       if (data?.itemId) {
         fetchInstitutionAccounts();
       }
-      // Update institutionData when screen comes into focus
       if (data) {
         setInstitutionData(data);
       }
