@@ -53,10 +53,6 @@ const AccountDetailsScreen: React.FC = () => {
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
 
-  // State management
-  const [showImportSheet, setShowImportSheet] = useState(false);
-  const [showMonthSelection, setShowMonthSelection] = useState(false);
-  const [reconnectDismissed, setReconnectDismissed] = useState(false);
   const [institutionData, setInstitutionData] = useState(data);
   const [showDisconnectSheet, setShowDisconnectSheet] = useState(false);
 
@@ -114,12 +110,6 @@ const AccountDetailsScreen: React.FC = () => {
     pollingInterval: 3000,
   });
 
-  // Determine if reconnection is needed
-  const requiresReconnection =
-    data?.status === 'disconnected' ||
-    data?.status === 'error' ||
-    data?.status === 'expired';
-
   // Handle reconnection
   const handleReconnect = async (
     itemId: string,
@@ -139,10 +129,10 @@ const AccountDetailsScreen: React.FC = () => {
         // 3. Refresh accounts list via fetchAccounts()
         await fetchInstitutionAccounts();
       } else {
-        console.log(`❌ [${institutionName}] Reconnection failed to initiate`);
+        // console.log(`❌ [${institutionName}] Reconnection failed to initiate`);
       }
     } catch (error: any) {
-      console.error(`❌ [${institutionName}] Reconnection error:`, error);
+      // console.error(`❌ [${institutionName}] Reconnection error:`, error);
     }
   };
 
@@ -391,9 +381,9 @@ const AccountDetailsScreen: React.FC = () => {
     if (result?.success) {
       setShowDisconnectSheet(false);
       // Navigate back to bank accounts list after successful disconnect
-      setTimeout(() => {
-        navigation.goBack();
-      }, 1000);
+      // setTimeout(() => {
+      //   navigation.goBack();
+      // }, 1000);
     }
   };
 

@@ -1,8 +1,7 @@
-import { View, Text } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import useApi from '../../../hooks/useApi'
-import { useFocusEffect } from '@react-navigation/native';
 import { Transaction } from '../types';
+import { transformTransactions } from '../utils/transactionTransformer';
 
 export type RecentTransactionResponse = {
     success: boolean;
@@ -28,39 +27,6 @@ export type RecentTransaction = {
     formattedAmount: string;
 };
 
-// Transform RecentTransaction to Transaction type for UI compatibility
-const transformRecentTransactionToTransaction = (recentTx: RecentTransaction): Transaction => {
-    return {
-        transactionId: recentTx.transactionId,
-        accountId: recentTx.accountId,
-        amount: recentTx.amount,
-        date: recentTx.date,
-        name: recentTx.name,
-        merchantName: recentTx.merchantName,
-        category: recentTx.category,
-        subcategory: recentTx.category ? [recentTx.category] : [],
-        pending: recentTx.pending,
-        paymentChannel: recentTx.paymentChannel,
-        location: {
-            address: null,
-            city: null,
-            region: null,
-            postalCode: null,
-            country: null,
-            lat: null,
-            lon: null,
-        },
-        personalFinanceCategory: {
-            primary: recentTx.category || 'Other',
-            detailed: recentTx.category || 'Other',
-        },
-        isExpense: recentTx.isExpense,
-        isIncome: recentTx.isIncome,
-        formattedAmount: recentTx.formattedAmount,
-        categoryString: recentTx.category || 'Other',
-    };
-};
-
 const useGetRecentTransactions = (initituitonId: string) => {
     const [recentTransactions, setRecentTransactions] = useState<Transaction[]>([])
     const [error, setError] = useState<string | null>(null);
@@ -75,7 +41,7 @@ const useGetRecentTransactions = (initituitonId: string) => {
             setError(null);
             const { response, error: apiError } = await fetchRecentTransactionsApiCall<undefined, RecentTransactionResponse>()
             if (response?.success && response.transactions) {
-                const transformedTransactions = response.transactions.map(transformRecentTransactionToTransaction);
+                const transformedTransactions = transformTransactions(response.transactions);
                 setRecentTransactions(transformedTransactions)
             } else if (apiError) {
                 setError(apiError.message || 'Failed to fetch recent transactions');

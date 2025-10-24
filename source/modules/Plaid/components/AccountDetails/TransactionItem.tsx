@@ -238,7 +238,9 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
                 {showDuplicateWarning && (
                   <View style={styles.duplicateBadge}>
                     <Alert size={8} color={Colors.orange} />
-                    <Text style={styles.duplicateBadgeText}>Duplicate {duplicateSimilarity}%</Text>
+                    <Text style={styles.duplicateBadgeText}>
+                      Duplicate {duplicateSimilarity}%
+                    </Text>
                   </View>
                 )}
               </View>
