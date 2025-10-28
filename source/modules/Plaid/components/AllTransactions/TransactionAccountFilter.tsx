@@ -67,7 +67,7 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
 
   if (isLoadingAccounts) {
     return (
-      <View style={styles.loadingContainer}>
+      <View style={[styles.dropdown, {flexDirection: 'row', gap: scale(8)}]}>
         <ActivityIndicator size="small" color={Colors.primaryColor} />
         <Text style={styles.loadingText}>Loading accounts...</Text>
       </View>
@@ -115,8 +115,8 @@ const stylesFn = (
     },
     dropdown: {
       backgroundColor: Colors.backgroundColor,
-      borderColor: Colors.backgroundColor2,
-      borderWidth: 1,
+      borderWidth: 0.6,
+      borderColor: Colors.white,
       borderRadius: scale(30),
       paddingHorizontal: scale(10),
       paddingVertical: verticalScale(5),
@@ -125,7 +125,6 @@ const stylesFn = (
       width: scale(130),
       backgroundColor: Colors.backgroundColor2,
       borderRadius: scale(6),
-      borderWidth: 0,
     },
     placeholderText: {
       ...Fonts.sz12,

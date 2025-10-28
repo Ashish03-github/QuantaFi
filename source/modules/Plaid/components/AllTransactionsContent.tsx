@@ -220,7 +220,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     transactions: apiTransactions,
   } = useGetBankTransactions();
 
-  console.log('API TRANSACTIONS =>', apiTransactions);
+  // console.log('API TRANSACTIONS =>', apiTransactions);
 
   const transactions = useMockData ? mockTransactions : apiTransactions;
   const {detectedDuplicates} = useDuplicateDetection();
@@ -391,11 +391,14 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
           />
         </View>
       ) : groupedTransactions.length === 0 ? (
-        <View style={styles.transactionErrorStateContainer}>
-          <TransactionEmptyState
-            onImportPress={() => setShowImportOptions(true)}
-          />
-        </View>
+        <>
+          {renderHeader()}
+          <View style={styles.transactionErrorStateContainer}>
+            <TransactionEmptyState
+              onImportPress={() => setShowImportOptions(true)}
+            />
+          </View>
+        </>
       ) : (
         <FlatList
           data={groupedTransactions}

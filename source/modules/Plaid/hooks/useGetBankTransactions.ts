@@ -4,6 +4,7 @@ import { PlaidError, Transaction, PlaidTransactionsResponse, TransactionsRespons
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
 import { transformTransactions, getMissingFieldsReport } from '../utils/transactionTransformer';
+import { useFocusEffect } from '@react-navigation/native';
 
 const useGetBankTransactions = () => {
     const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -20,7 +21,6 @@ const useGetBankTransactions = () => {
             setError(null);
 
             const { response, error } = await makeApiCall<undefined, TransactionsResponse>();
-
             if (response?.success && response.transactions) {
                 const transformedTransactions = transformTransactions(response.transactions);
                 setTransactions(transformedTransactions);
@@ -46,9 +46,15 @@ const useGetBankTransactions = () => {
         }
     }
 
-    useEffect(() => {
-        fetchTransactions()
-    }, [])
+    // useFocusEffect(() => {
+    //     fetchTransactions()
+    // }, [])
+
+    useFocusEffect(
+        useCallback(() => {
+            fetchTransactions()
+        }, [])
+    )
 
     // const loadMoreTransactions = useCallback(() => {
     //     if (hasMore && !isFetchingTransactions) {
