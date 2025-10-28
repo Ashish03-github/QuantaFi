@@ -220,6 +220,8 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     transactions: apiTransactions,
   } = useGetBankTransactions();
 
+  console.log('API TRANSACTIONS =>', apiTransactions);
+
   const transactions = useMockData ? mockTransactions : apiTransactions;
   const {detectedDuplicates} = useDuplicateDetection();
 
@@ -325,7 +327,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
 
   const handleReviewDuplicates = () => {
     console.log('Review duplicates pressed');
-    // Navigate to duplicates review screen
   };
 
   const renderTransaction = (transaction: Transaction, isLast: boolean) => {
@@ -349,6 +350,8 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   if (isFetchingTransactions && filteredTransactions.length === 0) {
     return <TransactionLoadingState />;
   }
+
+  // console.log('DATA =>', );
 
   // Render header with optional progress indicator
   const renderHeader = () => (
@@ -380,27 +383,20 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Error State */}
       {transactionsError && filteredTransactions.length === 0 ? (
-        <ScrollView
-          style={styles.container}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}>
+        <View style={styles.transactionErrorStateContainer}>
           <TransactionErrorState
             errorMessage={transactionsError?.errorMessage}
             onRetry={fetchTransactions}
           />
-        </ScrollView>
+        </View>
       ) : groupedTransactions.length === 0 ? (
-        /* Empty State */
-        <View style={styles.container}>
-          {renderHeader()}
+        <View style={styles.transactionErrorStateContainer}>
           <TransactionEmptyState
             onImportPress={() => setShowImportOptions(true)}
           />
         </View>
       ) : (
-        /* Transactions List */
         <FlatList
           data={groupedTransactions}
           showsVerticalScrollIndicator={false}
@@ -444,6 +440,11 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       flex: 1,
+    },
+    transactionErrorStateContainer: {
+      flex: 1,
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsCenter,
     },
     scrollContent: {
       paddingHorizontal: scale(16),

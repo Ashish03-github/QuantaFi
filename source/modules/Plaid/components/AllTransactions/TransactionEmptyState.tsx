@@ -24,7 +24,7 @@ const TransactionEmptyState: React.FC<TransactionEmptyStateProps> = ({
 
   return (
     <View style={styles.emptyTransactionsState}>
-      <ReceiptTextOutline size={64} color={Colors.textGrey} />
+      {/* <ReceiptTextOutline size={64} color={Colors.textGrey} /> */}
       <Text style={styles.emptyTransactionsTitle}>No Transactions Yet</Text>
       <Text style={styles.emptyTransactionsMessage}>
         Transactions will appear here once your account syncs
@@ -43,28 +43,24 @@ const stylesFn = (
       paddingVertical: verticalScale(60),
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
-      backgroundColor: 'rgba(136, 225, 250, 0.03)',
       borderRadius: scale(20),
-      marginVertical: verticalScale(10),
-      borderWidth: 2,
-      borderStyle: 'dashed',
-      borderColor: 'rgba(136, 225, 250, 0.2)',
+      // marginVertical: verticalScale(10),
     },
     emptyTransactionsTitle: {
-      ...Fonts.sz20,
+      ...Fonts.sz12,
       ...Fonts.font700,
       color: Colors.white,
-      marginTop: verticalScale(20),
-      marginBottom: verticalScale(10),
+      // marginTop: verticalScale(20),
+      // marginBottom: verticalScale(10),
       letterSpacing: 0.5,
     },
     emptyTransactionsMessage: {
-      ...Fonts.sz14,
+      ...Fonts.sz10,
       ...Fonts.font400,
       color: Colors.textGrey,
       textAlign: 'center',
       paddingHorizontal: scale(50),
-      lineHeight: scale(22),
+      // lineHeight: scale(22),
       letterSpacing: 0.2,
     },
     importSuggestButton: {

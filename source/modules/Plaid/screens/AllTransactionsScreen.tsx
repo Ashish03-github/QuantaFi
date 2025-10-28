@@ -1,10 +1,3 @@
-/**
- * AllTransactionsScreen (New)
- * Full screen view for displaying all transactions
- * Replaces the bottom sheet approach with a dedicated screen
- * Features: time range filtering, duplicate detection, transaction import
- */
-
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {Content} from '../../../components/common';

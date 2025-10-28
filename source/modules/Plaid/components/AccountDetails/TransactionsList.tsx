@@ -60,6 +60,8 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
     error: recentTransactionsError,
   } = useGetRecentTransactions(itemId || '');
 
+  // console.log('API TRANSACTIONS =>', recentTransactions);
+
   const transactions = useMemo(() => {
     if (itemId) {
       return recentTransactions || [];
@@ -240,16 +242,14 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
       <View style={styles.recentTransactionHeaderContainer}>
         <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
 
-        {onViewAllPress && filteredTransactions.length >= maxTransactions ? (
-          <TouchableOpacity
-            style={styles.viewAllTransactionsButton}
-            onPress={onViewAllPress}
-            activeOpacity={0.7}>
-            <Text style={styles.viewAllTransactionsText}>
-              View Transactions
-            </Text>
-          </TouchableOpacity>
-        ) : null}
+        {/* {onViewAllPress && filteredTransactions.length >= maxTransactions ? ( */}
+        <TouchableOpacity
+          style={styles.viewAllTransactionsButton}
+          onPress={onViewAllPress}
+          activeOpacity={0.7}>
+          <Text style={styles.viewAllTransactionsText}>View Transactions</Text>
+        </TouchableOpacity>
+        {/* ) : null} */}
       </View>
 
       {groupedTransactions.length === 0 ? (
