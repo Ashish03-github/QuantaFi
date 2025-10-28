@@ -204,8 +204,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const {accounts, isFetchingAccounts, fetchAccounts} =
     useGetInstitutionAccounts(itemId || '');
 
-  // Calculate estimated total based on time range (for demo purposes)
-  // In production, this would come from the API or actual data
   const estimatedTotal = useMemo(() => {
     if (importProgress?.total) {
       return importProgress.total;
@@ -225,38 +223,24 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const transactions = useMockData ? mockTransactions : apiTransactions;
   const {detectedDuplicates} = useDuplicateDetection();
 
-  // Debug logging for filtering
-  console.log('🔍 Transaction Filtering Debug:', {
-    itemId,
-    accountId,
-    selectedAccountId,
-    totalTransactions: transactions.length,
-    institutionAccountsCount: accounts.length,
-    timeRange,
-  });
-
   const filteredTransactions = useMemo(() => {
     let filtered = transactions;
-    
+
     // Step 1: Filter by institution accounts (if itemId is provided)
     if (itemId && accounts.length > 0) {
       const institutionAccountIds = accounts.map(acc => acc.accountId);
-      filtered = filtered.filter(t => institutionAccountIds.includes(t.accountId));
-      console.log(`🏦 Filtered by institution accounts (${itemId}): ${filtered.length} transactions`);
+      filtered = filtered.filter(t =>
+        institutionAccountIds.includes(t.accountId),
+      );
     }
-    
+
     // Step 2: Filter by specific account (if selected)
     if (accountId) {
-      // If accountId prop is provided, filter by that specific account
       filtered = filtered.filter(t => t.accountId === accountId);
-      console.log(`💳 Filtered by accountId prop (${accountId}): ${filtered.length} transactions`);
     } else if (selectedAccountId) {
-      // If no accountId prop but selectedAccountId from dropdown, filter by that
       filtered = filtered.filter(t => t.accountId === selectedAccountId);
-      console.log(`💳 Filtered by selectedAccountId (${selectedAccountId}): ${filtered.length} transactions`);
     }
-    // If neither accountId prop nor selectedAccountId, show all accounts from the institution
-    
+
     // Step 3: Filter by time range
     const now = new Date();
     const monthsToSubtract = timeRange === '3months' ? 3 : 6;
@@ -267,35 +251,20 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
       return transactionDate >= cutoffDate;
     });
 
-    console.log('📊 Final Filtering Results:', {
-      originalCount: transactions.length,
-      itemId,
-      accountIdProp: accountId,
-      selectedAccountId,
-      institutionAccountsCount: accounts.length,
-      afterInstitutionFilter: itemId && accounts.length > 0 ? transactions.filter(t => accounts.some(acc => acc.accountId === t.accountId)).length : transactions.length,
-      afterAccountFilter: filtered.length,
-      finalCount: filtered.length,
-    });
-
     return filtered;
   }, [transactions, itemId, accountId, selectedAccountId, timeRange, accounts]);
 
   // Handle account filter change
   const handleAccountChange = (newAccountId: string) => {
-    // If we have a specific accountId prop, only allow switching to "All Accounts" (empty string)
     if (accountId && newAccountId !== '') {
-      console.log('⚠️ Cannot change account when specific accountId is provided');
       return;
     }
-    
+
     // If "All Accounts" is selected (empty string), clear the selection
     if (newAccountId === '') {
       setSelectedAccountId('');
-      console.log('📋 Showing all accounts from institution');
     } else {
       setSelectedAccountId(newAccountId);
-      console.log(`💳 Filtering by account: ${newAccountId}`);
     }
   };
 
@@ -389,11 +358,11 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
         accounts={accounts}
         selectedRange={timeRange}
         onRangeChange={setTimeRange}
-        selectedAccountId={accountId || selectedAccountId}
         onAccountChange={handleAccountChange}
         isLoadingAccounts={isFetchingAccounts}
         duplicateCount={detectedDuplicates.length}
         onReviewDuplicates={handleReviewDuplicates}
+        selectedAccountId={accountId || selectedAccountId}
       />
 
       {/* Show progress indicator when importing */}

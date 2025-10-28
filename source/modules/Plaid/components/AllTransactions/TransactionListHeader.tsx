@@ -46,13 +46,12 @@ const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
 
   return (
     <View style={styles.headerContainer}>
-      {/* Title and Account Filter */}
       <View style={styles.topRow}>
         {/* Time Range Filter */}
-        <TransactionTimeRangeFilter
+        {/* <TransactionTimeRangeFilter
           selectedRange={selectedRange}
           onRangeChange={onRangeChange}
-        />
+        /> */}
 
         {itemId && accounts && onAccountChange && (
           <TransactionAccountFilter
@@ -66,12 +65,12 @@ const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
       </View>
 
       {/* Duplicate Alert */}
-      {duplicateCount > 0 && (
+      {/* {duplicateCount > 0 && (
         <TransactionDuplicateAlert
           duplicateCount={duplicateCount}
           onReview={onReviewDuplicates}
         />
-      )}
+      )} */}
     </View>
   );
 };
@@ -85,12 +84,12 @@ const stylesFn = (
     headerContainer: {
       // backgroundColor: Colors.backgroundColor,
       // paddingHorizontal: scale(16),
-      paddingVertical: verticalScale(16),
+      // paddingVertical: verticalScale(16),
     },
     topRow: {
       ...Layout.row,
-      ...Layout.justifyContentBetween,
-      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentEnd,
+      ...Layout.alignItemsEnd,
       marginBottom: verticalScale(12),
     },
     headerTitle: {

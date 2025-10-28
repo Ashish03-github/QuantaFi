@@ -114,12 +114,12 @@ const stylesFn = (
       width: scale(150),
     },
     dropdown: {
-      backgroundColor: Colors.backgroundColor2,
+      backgroundColor: Colors.backgroundColor,
       borderColor: Colors.backgroundColor2,
       borderWidth: 1,
-      borderRadius: scale(6),
-      paddingHorizontal: scale(12),
-      paddingVertical: verticalScale(8),
+      borderRadius: scale(30),
+      paddingHorizontal: scale(10),
+      paddingVertical: verticalScale(5),
     },
     dropdownMenu: {
       width: scale(130),
