@@ -1,11 +1,11 @@
-import {View, Text} from 'react-native';
+import {View, Text, Alert} from 'react-native';
 import React from 'react';
 import ExpandableCard from '../../../../components/common/ExpandableCard';
 import {LockIcon} from '../../../../../assets/icons';
 import useProfileStyle from './useProfileStyle';
 import SwitchToggle from 'react-native-switch-toggle';
 import {scale} from '../../../../theme/scale';
-import {useUpdateSecurityPreference} from '../../../Security/hooks';
+
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/store';
 import {ISecurityPreferenceExpandableCard} from '../../types';
@@ -15,31 +15,16 @@ const SecurityPreferenceExpandableCard: React.FC<
 > = () => {
   const {styles} = useProfileStyle();
   const [securityPref, setSecurityPref] = React.useState<string[]>([]);
+  const [isRegistering, setIsRegistering] = React.useState(false);
   const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
-  const {updateSecurityPreference} = useUpdateSecurityPreference();
 
   React.useEffect(() => {
     if (!loggedInUser.loading && loggedInUser.user?.userProfile) {
-      setSecurityPref(loggedInUser.user.userProfile.securityMethods || []);
+      setSecurityPref(
+        (loggedInUser.user.userProfile as any).securityMethods || [],
+      );
     }
   }, [loggedInUser]);
-
-  const toggleSecurityType = async (type: 'fingerprint' | 'face') => {
-    if (!Array.isArray(securityPref)) {
-      return;
-    }
-
-    let updatedPref: string[] = [];
-
-    if (securityPref.includes(type)) {
-      updatedPref = securityPref.filter(method => method !== type);
-    } else {
-      updatedPref = [...securityPref, type];
-    }
-    setSecurityPref(updatedPref);
-    let payload = {securityMethods: updatedPref};
-    await updateSecurityPreference(payload);
-  };
 
   return (
     <ExpandableCard
@@ -62,7 +47,7 @@ const SecurityPreferenceExpandableCard: React.FC<
               Array.isArray(securityPref) &&
               securityPref.includes('fingerprint')
             }
-            onPress={() => toggleSecurityType('fingerprint')}
+            onPress={() => {}}
             circleColorOff="#002C38"
             circleColorOn="#002C38"
             backgroundColorOn="#88E1FA"
@@ -99,7 +84,7 @@ const SecurityPreferenceExpandableCard: React.FC<
             backgroundColorOn="#88E1FA"
             backgroundColorOff="#6C6C6C"
             circleStyle={styles.toggleButtonCircle}
-            onPress={() => toggleSecurityType('face')}
+            onPress={() => {}}
             containerStyle={{
               width: 33,
               height: 20,
