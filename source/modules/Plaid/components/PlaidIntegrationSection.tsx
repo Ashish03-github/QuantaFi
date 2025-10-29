@@ -114,7 +114,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   const handleLinkAccount = async () => {
     try {
       await linkBankAccount();
-      await fetchAccounts();
     } catch (error) {
       console.error('Error linking account:', error);
     }
@@ -150,7 +149,9 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   }
 
   if (!hasAccounts) {
-    return <ConnectBank />;
+    return (
+      <ConnectBank onLinkAccount={handleLinkAccount} isLoading={isLinking} />
+    );
   }
 
   return (
