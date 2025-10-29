@@ -11,6 +11,7 @@ import {
   UserDetailsCard,
 } from '../components/page';
 import NotificationPreferenceExpandableCard from '../components/page/NotificationPreferenceExpandableCard';
+import SecurityPreferenceExpandableCard from '../components/page/SecurityPreferenceExpandableCard';
 import ChangePasswordExpandableCard from '../components/page/ChangePasswordExpandableCard';
 import {
   useDeleteMyAccount,
@@ -213,12 +214,20 @@ const MyProfile = () => {
 
         {!loggedInUser.loading ? (
           <View style={styles.profileServicesDetailsContainer}>
+            {/* Notification */}
             <NotificationPreferenceExpandableCard />
+
+            {/* Security */}
+            <SecurityPreferenceExpandableCard />
+
+            {/* Password change */}
             <ChangePasswordExpandableCard
               password={password}
               setPassword={setPassword}
               onPress={updateUserPassword}
             />
+
+            {/* Log out */}
             <ExpandableCard
               header="Logout"
               isExpandable={false}
@@ -231,6 +240,7 @@ const MyProfile = () => {
               }}
               leftIcon={<LogoutIcon color="white" width={19} height={19} />}
             />
+
             <ExpandableCard
               isExpandable={false}
               headerColor={Colors.black}

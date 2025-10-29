@@ -55,6 +55,8 @@ export interface ILogoutsheet {
 
 export interface INotificationPreferenceExpandableCard {}
 
+export interface ISecurityPreferenceExpandableCard {}
+
 export interface ProfileCombinedSheetProps {
   currentBottomSheet: string;
   state: IProfileState;
