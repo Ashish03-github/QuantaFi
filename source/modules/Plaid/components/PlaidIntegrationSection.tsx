@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   StyleSheet,
@@ -20,17 +20,11 @@ import {
   PlaidAccountsHeader,
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-// usePlaidReconnectController moved to AccountDetailsScreen
 
 interface PlaidIntegrationSectionProps {
-  /** Compact mode for dashboard/home screen */
   compact?: boolean;
-  /** Maximum accounts to show in compact mode */
   maxAccountsInCompact?: number;
-  /** Show header text */
   showHeader?: boolean;
-  /** Custom header text */
   headerText?: string;
 }
 
@@ -50,6 +44,8 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   // Local state
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [previousAccountCount, setPreviousAccountCount] = useState(0);
+  const [isRefreshingAfterAdd, setIsRefreshingAfterAdd] = useState(false);
+  const hadNoAccountsRef = useRef(false);
 
   // Hooks
   const {
@@ -70,15 +66,47 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     fetchAccounts,
   } = useGetBankAccounts();
 
+  // Track when we enter success state - check if we had no accounts
+  useEffect(() => {
+    if (isPlaidConnected && accounts.length === 0) {
+      hadNoAccountsRef.current = true;
+    }
+  }, [isPlaidConnected, accounts.length]);
+
   useEffect(() => {
     if (accounts.length > previousAccountCount && previousAccountCount > 0) {
       setShowSuccessMessage(true);
       setTimeout(() => setShowSuccessMessage(false), 5000);
     }
+
+    if (
+      accounts.length > 0 &&
+      hadNoAccountsRef.current &&
+      isRefreshingAfterAdd
+    ) {
+      setIsRefreshingAfterAdd(false);
+      hadNoAccountsRef.current = false;
+    }
+
     setPreviousAccountCount(accounts.length);
-  }, [accounts.length, previousAccountCount]);
+  }, [accounts.length, previousAccountCount, isRefreshingAfterAdd]);
 
   const hasAccounts = accounts && accounts.length > 0;
+
+  // Clear refreshing flag when fetch completes (even if no accounts returned)
+  useEffect(() => {
+    if (isRefreshingAfterAdd && !isFetchingAccounts) {
+      const timeout = setTimeout(() => {
+        if (!hasAccounts) {
+          setIsRefreshingAfterAdd(false);
+          hadNoAccountsRef.current = false;
+        }
+      }, 500);
+
+      return () => clearTimeout(timeout);
+    }
+  }, [isFetchingAccounts, isRefreshingAfterAdd, hasAccounts]);
+
   const displayAccounts = compact
     ? accounts.slice(0, maxAccountsInCompact)
     : accounts;
@@ -92,11 +120,11 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     }
   };
 
-  // Reconnect functionality moved to AccountDetailsScreen
-
-  // Handle go back from success screen
   const handleSuccessGoBack = async () => {
     setIsplaidConnected(false);
+    if (hadNoAccountsRef.current) {
+      setIsRefreshingAfterAdd(true);
+    }
     await fetchAccounts();
   };
 
@@ -117,7 +145,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
-  if (isFetchingAccounts && !hasAccounts) {
+  if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
     return <PlaidLoadingState />;
   }
 
