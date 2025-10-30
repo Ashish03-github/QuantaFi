@@ -17,11 +17,11 @@ import {
   ErrorIconDisplay,
   ErrorSuggestions,
   ErrorActions,
-} from './ErrorScreenComponents';
+} from '../components/ErrorScreenComponents';
 import {
   getErrorDetails,
   ErrorType,
-} from './ErrorScreenComponents/errorDetailsHelper';
+} from '../components/ErrorScreenComponents/errorDetailsHelper';
 
 interface PlaidErrorScreenProps {
   route?: {
@@ -38,7 +38,10 @@ interface PlaidErrorScreenProps {
   onGoBack?: () => void | Promise<void>;
 }
 
-const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({route, onGoBack}) => {
+const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({
+  route,
+  onGoBack,
+}) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),

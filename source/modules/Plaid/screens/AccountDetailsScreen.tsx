@@ -40,7 +40,7 @@ import {
   AccountsList,
   AccountsLoadingState,
   MonthSelectionSheet,
-} from './AccountDetailsComponents';
+} from '../components/AccountDetailsComponents';
 import {BankOff} from '../assets';
 import DisconnectConfirmationSheet from '../components/DisconnectConfirmationSheet';
 import BottomSheet from '../../../components/common/BottomSheet';

@@ -131,7 +131,6 @@ const stylesFn = (
       ...Fonts.sz14,
       ...Fonts.font600,
       color: Colors.white,
-      // marginBottom: verticalScale(3),
     },
     accountCardType: {
       ...Fonts.sz11,
@@ -171,3 +170,5 @@ const stylesFn = (
   });
 
 export default AccountCard;
+
+

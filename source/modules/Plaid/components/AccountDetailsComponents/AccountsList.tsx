@@ -17,13 +17,11 @@ import AccountCard from './AccountCard';
 
 interface AccountsListProps {
   accounts?: InstitutionAccountWithBalance[];
-  // getBalanceForAccount: (accountId: string) => AccountBalance | undefined;
   balancesLoading: boolean;
 }
 
 const AccountsList: React.FC<AccountsListProps> = ({
   accounts,
-  // getBalanceForAccount,
   balancesLoading,
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -61,7 +59,6 @@ const AccountsList: React.FC<AccountsListProps> = ({
           account={account}
           isLoading={balancesLoading}
           key={account.accountId || index}
-          // balance={getBalanceForAccount(account.accountId)}
         />
       ))}
     </View>
@@ -116,3 +113,5 @@ const stylesFn = (
   });
 
 export default AccountsList;
+
+
