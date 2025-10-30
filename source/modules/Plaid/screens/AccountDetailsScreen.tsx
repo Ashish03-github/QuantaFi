@@ -35,13 +35,7 @@ import {usePlaidReconnectController} from '../controllers';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
-import {
-  ReconnectionBanner,
-  AccountsList,
-  AccountsLoadingState,
-  MonthSelectionSheet,
-  AccountsSectionSkeleton,
-} from '../components/AccountDetailsComponents';
+import {AccountsList} from '../components/AccountDetailsComponents';
 import {BankOff} from '../assets';
 import DisconnectConfirmationSheet from '../components/DisconnectConfirmationSheet';
 import BottomSheet from '../../../components/common/BottomSheet';

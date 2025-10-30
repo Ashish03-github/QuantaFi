@@ -32,7 +32,6 @@ import {
   TransactionListHeader,
   TransactionEmptyState,
   TransactionErrorState,
-  TransactionLoadingState,
   TimeRange,
 } from './AllTransactions';
 import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';

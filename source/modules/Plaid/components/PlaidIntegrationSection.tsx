@@ -144,11 +144,27 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
-  // (isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts
+  if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
+    return (
+      <>
+        <PlaidAccountsHeader
+          compact={compact}
+          isLinking={isLinking}
+          headerText={headerText}
+          onAddBank={handleLinkAccount}
+          accountCount={accounts.length}
+        />
 
-  // if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
-  //   return <PlaidAccountsSkeleton />;
-  // }
+        <View style={styles.simpleHeader}>
+          <Text style={styles.simpleHeaderTitle}>Connected Banks</Text>
+          <View style={styles.simpleCountBadge}>
+            <Text style={styles.simpleCountText}>{accounts.length}</Text>
+          </View>
+        </View>
+        <PlaidAccountsSkeleton count={7} />
+      </>
+    );
+  }
 
   if (!hasAccounts) {
     return (
@@ -174,25 +190,19 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
       </View>
 
       <View style={styles.accountListContainer}>
-        {(isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts ? (
-          <PlaidAccountsSkeleton count={7} />
-        ) : (
-          <>
-            {displayAccounts.map((account, index) => {
-              return (
-                <BankAccountCard
-                  itemId={account.itemId}
-                  status={account.status}
-                  accounts={account.accounts}
-                  key={account.itemId || index}
-                  lastSyncAt={account.lastSyncAt}
-                  institutionId={account.institutionId}
-                  institutionName={account.institutionName}
-                />
-              );
-            })}
-          </>
-        )}
+        {displayAccounts.map((account, index) => {
+          return (
+            <BankAccountCard
+              itemId={account.itemId}
+              status={account.status}
+              accounts={account.accounts}
+              key={account.itemId || index}
+              lastSyncAt={account.lastSyncAt}
+              institutionId={account.institutionId}
+              institutionName={account.institutionName}
+            />
+          );
+        })}
       </View>
     </View>
   );
