@@ -146,9 +146,9 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
 
   // (isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts
 
-  if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
-    return <PlaidAccountsSkeleton />;
-  }
+  // if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
+  //   return <PlaidAccountsSkeleton />;
+  // }
 
   if (!hasAccounts) {
     return (
@@ -174,19 +174,25 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
       </View>
 
       <View style={styles.accountListContainer}>
-        {displayAccounts.map((account, index) => {
-          return (
-            <BankAccountCard
-              itemId={account.itemId}
-              status={account.status}
-              accounts={account.accounts}
-              key={account.itemId || index}
-              lastSyncAt={account.lastSyncAt}
-              institutionId={account.institutionId}
-              institutionName={account.institutionName}
-            />
-          );
-        })}
+        {(isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts ? (
+          <PlaidAccountsSkeleton count={7} />
+        ) : (
+          <>
+            {displayAccounts.map((account, index) => {
+              return (
+                <BankAccountCard
+                  itemId={account.itemId}
+                  status={account.status}
+                  accounts={account.accounts}
+                  key={account.itemId || index}
+                  lastSyncAt={account.lastSyncAt}
+                  institutionId={account.institutionId}
+                  institutionName={account.institutionName}
+                />
+              );
+            })}
+          </>
+        )}
       </View>
     </View>
   );

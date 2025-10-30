@@ -2,19 +2,43 @@ import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {CustomizableSkeleton} from '../../../../components/common';
 import {scale} from '../../../../theme/scale';
-import {SCREEN_WIDTH} from '../../../../theme/layout';
+import {useBankAccountsStyles} from '../../styles';
 
-const PlaidAccountsSkeleton: React.FC = () => {
+type PlaidAccountsSkeletonProps = {
+  count?: number;
+};
+
+const PlaidAccountsSkeleton: React.FC<PlaidAccountsSkeletonProps> = ({
+  count = 5,
+}) => {
+  const {styles} = useBankAccountsStyles();
   return (
-    <View style={styles.list}>
-      <CustomizableSkeleton
-        card={7}
-        cardHeight={scale(75)}
-        borderRadius={scale(16)}
-        cardWidth={SCREEN_WIDTH}
-        style={styles.item}
-      />
-    </View>
+    <>
+      {[...Array(count)].map((_, index) => (
+        <View key={index} style={styles.bankContainer}>
+          <View style={styles.bankIconContainer}>
+            <CustomizableSkeleton
+              card={1}
+              cardWidth={50}
+              cardHeight={50}
+              borderRadius={50}
+            />
+          </View>
+
+          {/* Bank Details */}
+          <View style={styles.bankDetailsContainer}>
+            <CustomizableSkeleton
+              card={1}
+              style={{width: scale(100), height: 12}}
+            />
+            <CustomizableSkeleton
+              card={1}
+              style={{width: scale(180), height: 12, marginTop: scale(14)}}
+            />
+          </View>
+        </View>
+      ))}
+    </>
   );
 };
 

@@ -35,6 +35,7 @@ import {
   TransactionLoadingState,
   TimeRange,
 } from './AllTransactions';
+import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';
 
 interface AllTransactionsContentProps {
   itemId?: string;
@@ -347,8 +348,26 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   };
 
   // Loading state
+  // isFetchingTransactions && filteredTransactions.length === 0
   if (isFetchingTransactions && filteredTransactions.length === 0) {
-    return <TransactionLoadingState />;
+    return (
+      <>
+        <TransactionListHeader
+          itemId={itemId}
+          accounts={accounts}
+          selectedRange={timeRange}
+          onRangeChange={setTimeRange}
+          onAccountChange={handleAccountChange}
+          isLoadingAccounts={
+            isFetchingTransactions && filteredTransactions.length === 0
+          }
+          duplicateCount={detectedDuplicates.length}
+          onReviewDuplicates={handleReviewDuplicates}
+          selectedAccountId={accountId || selectedAccountId}
+        />
+        <TransactionsSkeleton count={10} />
+      </>
+    );
   }
 
   // console.log('DATA =>', );
