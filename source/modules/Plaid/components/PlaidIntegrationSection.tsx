@@ -16,7 +16,7 @@ import {useGetBankAccounts, useHistoricalImport} from '../hooks';
 import BankAccountCard from './BankAccountCard';
 import ConnectBank from './ConnectBank';
 import {
-  PlaidLoadingState,
+  PlaidAccountsSkeleton,
   PlaidAccountsHeader,
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
@@ -144,8 +144,10 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
+  // (isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts
+
   if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
-    return <PlaidLoadingState />;
+    return <PlaidAccountsSkeleton />;
   }
 
   if (!hasAccounts) {
