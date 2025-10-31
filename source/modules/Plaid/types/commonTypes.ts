@@ -38,3 +38,4 @@ export interface PlaidLinkError {
   display_message?: string;
 }
 
+

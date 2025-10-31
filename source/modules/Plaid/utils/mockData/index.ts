@@ -70,3 +70,4 @@ export const getExpenseTransactions = (): Transaction[] => {
   return mockTransactions.filter(t => t.isExpense);
 };
 
+

@@ -84,6 +84,7 @@ import BankAccountsScreen from '../modules/Plaid/screens/BankAccountsScreen';
 import AccountDetailsScreen from '../modules/Plaid/screens/AccountDetailsScreen';
 import AllTransactionsScreen from '../modules/Plaid/screens/AllTransactionsScreen';
 import {InstitutionConnection} from '../modules/Plaid/types';
+import BiometricAuthGuard from '../components/common/BiometricAuthGuard';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -532,6 +533,9 @@ export default function App() {
     notifee.decrementBadgeCount(1);
   }
 
+  // Check if user is logged in
+  const isUserLoggedIn = !!loginReducer.userDetails?.success;
+
   return (
     <NavigationContainer
       ref={navigationRef}
@@ -543,7 +547,9 @@ export default function App() {
         BootSplash.hide({fade: true});
         trackScreenView(navigationRef.current?.getRootState());
       }}>
-      <RootStack />
+      <BiometricAuthGuard isUserLoggedIn={isUserLoggedIn}>
+        <RootStack />
+      </BiometricAuthGuard>
 
       {notifyData !== null ? (
         <ModalBottomSheet

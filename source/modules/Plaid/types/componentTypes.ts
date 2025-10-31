@@ -54,3 +54,4 @@ export interface SyncStatusIndicatorProps {
   size?: 'small' | 'medium' | 'large';
 }
 
+
