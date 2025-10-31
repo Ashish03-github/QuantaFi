@@ -257,6 +257,7 @@ export interface UserProfile {
   phoneNumber: string;
   password: string;
   notificationMethods: string[];
+  securityMethods?: string[];
 }
 export interface IUser {
   _id: string;
@@ -267,6 +268,12 @@ export interface IUser {
 }
 
 export interface INotificationPreferenceResponse {
+  success: boolean;
+  message: string;
+  user: IUser;
+}
+
+export interface ISecurityPreferenceResponse {
   success: boolean;
   message: string;
   user: IUser;
