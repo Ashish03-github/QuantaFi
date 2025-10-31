@@ -28,8 +28,8 @@ const SecurityPreferenceExpandableCard: React.FC<
   }, [checkBiometricStatus]);
 
   const handleFingerprintToggle = async () => {
-    if (isLoading) return; // Prevent multiple simultaneous toggles
-    
+    if (isLoading) return;
+
     const newState = !isFingerprintEnabled;
     if (newState) {
       await enableBiometric('fingerprint');
@@ -39,8 +39,8 @@ const SecurityPreferenceExpandableCard: React.FC<
   };
 
   const handleFaceToggle = async () => {
-    if (isLoading) return; // Prevent multiple simultaneous toggles
-    
+    if (isLoading) return;
+
     const newState = !isFaceEnabled;
     if (newState) {
       await enableBiometric('face');

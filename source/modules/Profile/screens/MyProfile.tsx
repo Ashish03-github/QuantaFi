@@ -13,7 +13,6 @@ import {
 import NotificationPreferenceExpandableCard from '../components/page/NotificationPreferenceExpandableCard';
 import SecurityPreferenceExpandableCard from '../components/page/SecurityPreferenceExpandableCard';
 import ChangePasswordExpandableCard from '../components/page/ChangePasswordExpandableCard';
-import FingerprintExpandableCard from '../components/page/FingerprintExpandableCard';
 import {
   useDeleteMyAccount,
   useSaveProfileInfo,

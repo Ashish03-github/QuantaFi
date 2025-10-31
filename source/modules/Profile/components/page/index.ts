@@ -6,4 +6,3 @@ export { default as UserDetailsCard } from './UserDetailsCard';
 export { default as ProfileCombinedSheet } from './ProfileCombinedSheet';
 export { default as ServiceSectionSkeleton } from './ServiceSectionSkeleton';
 export { default as UserDetailsCardSkeleton } from './UserDetailsCardSkeleton';
-export { default as FingerprintExpandableCard } from './FingerprintExpandableCard';
