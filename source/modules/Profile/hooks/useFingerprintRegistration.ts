@@ -1,12 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import ReactNativeBiometrics, { BiometryType } from 'react-native-biometrics';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState } from '../../../redux/store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
-import { getLoggedinUserDetails } from '../../../redux/reducers/user/index.actions';
-import { ISecurityPreferenceResponse } from '../../../hooks/index.type';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 const BIOMETRIC_KEY = '@biometric_enabled';
@@ -27,13 +22,7 @@ interface BiometricStatus {
 }
 
 const useFingerprintRegistration = () => {
-  const dispatch = useDispatch();
-  const loggedInUser = useSelector((state: RootState) => state.loggedInUser);
   const { showToast } = useToast();
-  const { loading: updateLoading, makeApiCall } = useApi({
-    url: '/auth/profile',
-    method: 'PUT',
-  });
 
   const [status, setStatus] = useState<BiometricStatus>({
     isFingerprintEnabled: false,
@@ -96,31 +85,19 @@ const useFingerprintRegistration = () => {
         return;
       }
 
-      // Check stored biometric preferences from local storage
-      const [fingerprintEnabled, faceEnabled, publicKey, securityMethods] = await Promise.all([
+      // Check stored biometric preferences from local storage only
+      const [fingerprintEnabled, faceEnabled] = await Promise.all([
         AsyncStorage.getItem(FINGERPRINT_ENABLED_KEY),
         AsyncStorage.getItem(FACE_ENABLED_KEY),
-        AsyncStorage.getItem(BIOMETRIC_PUBLIC_KEY),
-        Promise.resolve(
-          (loggedInUser.user?.userProfile as any)?.securityMethods || [],
-        ),
       ]);
 
-      // Determine which specific method is enabled in local storage
-      const isFingerprintEnabledLocal = fingerprintEnabled === 'true' && !!publicKey;
-      const isFaceEnabledLocal = faceEnabled === 'true' && !!publicKey;
-
-      // Also check backend security methods for consistency
-      const isFingerprintInBackend = securityMethods.includes('fingerprint');
-      const isFaceInBackend = securityMethods.includes('face');
-
-      // Consider enabled if it's enabled in local storage AND backend
-      const fingerprintEnabledFinal = isFingerprintEnabledLocal && isFingerprintInBackend;
-      const faceEnabledFinal = isFaceEnabledLocal && isFaceInBackend;
+      // Determine which specific method is enabled based on AsyncStorage
+      const isFingerprintEnabledLocal = fingerprintEnabled === 'true';
+      const isFaceEnabledLocal = faceEnabled === 'true';
 
       setStatus({
-        isFingerprintEnabled: fingerprintEnabledFinal,
-        isFaceEnabled: faceEnabledFinal,
+        isFingerprintEnabled: isFingerprintEnabledLocal,
+        isFaceEnabled: isFaceEnabledLocal,
         isAvailable: available,
         biometricType: biometryType,
         isLoading: false,
@@ -150,108 +127,192 @@ const useFingerprintRegistration = () => {
         isLoading: false,
       });
     }
-  }, [loggedInUser]);
+  }, []);
 
   useEffect(() => {
     checkBiometricStatus();
   }, [checkBiometricStatus]);
 
-  // Update security methods in backend
-  const updateSecurityMethods = async (
-    methods: string[],
-    methodType: 'fingerprint' | 'face',
-  ) => {
-    try {
-      const currentMethods =
-        (loggedInUser.user?.userProfile as any)?.securityMethods || [];
-
-      // Remove the method type if disabling, add if enabling
-      let updatedMethods: string[];
-      if (methods.includes(methodType)) {
-        // Enabling - add method if not already present
-        updatedMethods = currentMethods.includes(methodType)
-          ? currentMethods
-          : [...currentMethods, methodType];
-      } else {
-        // Disabling - remove method
-        updatedMethods = currentMethods.filter((m: string) => m !== methodType);
-      }
-
-      const { response, error } = await makeApiCall<
-        { securityMethods: string[] },
-        ISecurityPreferenceResponse
-      >({
-        securityMethods: updatedMethods,
-      });
-
-      if (response?.success) {
-        // Refresh user profile to get updated security methods
-        dispatch(getLoggedinUserDetails());
-        return true;
-      }
-
-      if (error) {
-        showToast('error', error.message || 'Failed to update security preferences');
-      }
-      return false;
-    } catch (error: any) {
-      console.error('Error updating security methods:', error);
-      CrashReporter.reportScreenError(error, {
-        screen: 'useFingerprintRegistration',
-        reason: 'Failed to update security methods',
-      });
-      showToast('error', 'Failed to update security preferences');
-      return false;
-    }
-  };
 
   const enableBiometric = async (
     methodType: 'fingerprint' | 'face',
   ): Promise<boolean> => {
     try {
-      if (!status.isAvailable) {
-        showToast('error', 'Biometric authentication is not available on this device');
-        return false;
-      }
+      const isRequestingFingerprint = methodType === 'fingerprint';
+      const isRequestingFace = methodType === 'face';
+
+      // Check sensor availability and biometric type
+      let sensorResult;
+      let availableBiometryType: BiometryType | undefined;
 
       try {
-        const result = await rnBiometrics.isSensorAvailable();
-        if (!result.available) {
+        sensorResult = await rnBiometrics.isSensorAvailable();
+        if (sensorResult.available) {
+          availableBiometryType = sensorResult.biometryType;
+        }
+        // Even if sensor check returns false, we proceed to enrollment check
+        // because the sensor might exist but biometrics might not be enrolled
+        // The enrollment check will give us specific error messages
+      } catch (sensorError: any) {
+        // Only show generic error if sensor check throws an exception
+        // This indicates sensor truly doesn't exist (hardware/module issue)
+        if (
+          sensorError?.message?.includes('module') ||
+          sensorError?.message?.includes('Native') ||
+          sensorError?.code === 'MODULE_NOT_FOUND'
+        ) {
           showToast('error', 'Biometric authentication is not available on this device');
           return false;
         }
-      } catch (sensorError: any) {
-        showToast('error', 'Biometric authentication is not available on this device');
+        // For other errors, proceed to enrollment check for specific messages
+      }
+      // If we have biometry type info, check if it matches the requested method
+      if (availableBiometryType) {
+        const isFingerprintType =
+          availableBiometryType === 'Biometrics' || // Android fingerprint
+          availableBiometryType === 'TouchID';
+        const isFaceType =
+          availableBiometryType === 'FaceID';
+
+        // Check if the requested method type matches what's available on the device
+        if (isRequestingFingerprint && isFaceType) {
+          // Device has Face ID but user wants fingerprint
+          showToast('error', 'Fingerprint authentication is not available on this device. Please enable fingerprint authentication from device settings');
+          return false;
+        }
+
+        if (isRequestingFace && isFingerprintType) {
+          // Device has fingerprint/TouchID but user wants Face ID
+          showToast('error', 'Face authentication is not available on this device. Please enable face authentication (Face ID) from device settings');
+          return false;
+        }
+
+      }
+
+      let keysCreated = false;
+      try {
+        // First, ensure keys exist (create if they don't)
+        const keysResult = await rnBiometrics.createKeys();
+        if (keysResult.publicKey) {
+          keysCreated = true;
+          await AsyncStorage.setItem(BIOMETRIC_PUBLIC_KEY, keysResult.publicKey);
+        }
+      } catch (createError: any) {
+        // Check if error indicates biometric is not enrolled
+        const errorMessage = createError?.message?.toLowerCase() || '';
+        const errorCode = createError?.code || '';
+
+        if (
+          errorMessage.includes('not enrolled') ||
+          errorMessage.includes('no biometrics enrolled') ||
+          errorMessage.includes('no fingerprints') ||
+          errorMessage.includes('no face id') ||
+          errorMessage.includes('no faceid') ||
+          errorMessage.includes('no biometric') ||
+          errorCode === 'NOT_ENROLLED' ||
+          errorCode === 'BIOMETRICS_NOT_ENROLLED'
+        ) {
+          // Biometric is not enrolled on device - show method-specific message
+          if (isRequestingFingerprint) {
+            showToast('error', 'Fingerprint authentication is not enabled on your device. Please enable fingerprint authentication from device settings');
+          } else {
+            showToast('error', 'Face authentication is not enabled on your device. Please enable face authentication (Face ID) from device settings');
+          }
+          return false;
+        }
+
+        // If keys already exist, that's fine - we'll verify enrollment via prompt
+        const publicKey = await AsyncStorage.getItem(BIOMETRIC_PUBLIC_KEY);
+        if (!publicKey) {
+          // Keys don't exist and creation failed - assume not enrolled
+          if (isRequestingFingerprint) {
+            showToast('error', 'Fingerprint authentication is not enabled on your device. Please enable fingerprint authentication from device settings');
+          } else {
+            showToast('error', 'Face authentication is not enabled on your device. Please enable face authentication (Face ID) from device settings');
+          }
+          return false;
+        }
+      }
+
+      // Verify enrollment by attempting a biometric prompt
+      // This is the most reliable check - if biometric isn't enrolled, this will fail
+      try {
+        const promptMessage = isRequestingFingerprint
+          ? 'Verify fingerprint to enable this feature'
+          : 'Verify face authentication to enable this feature';
+
+        const promptResult = await rnBiometrics.simplePrompt({
+          promptMessage: promptMessage,
+          fallbackPromptMessage: 'Use passcode',
+        });
+
+        if (!promptResult.success) {
+          // User cancelled or authentication failed
+          // Don't show error for user cancellation, but don't enable either
+          return false;
+        }
+      } catch (promptError: any) {
+        // Check if error indicates biometrics not enrolled
+        const errorMessage = promptError?.message?.toLowerCase() || '';
+        const errorCode = promptError?.code || '';
+
+        if (
+          errorMessage.includes('not enrolled') ||
+          errorMessage.includes('no biometrics enrolled') ||
+          errorMessage.includes('no fingerprints') ||
+          errorMessage.includes('no face id') ||
+          errorMessage.includes('no faceid') ||
+          errorMessage.includes('no biometric') ||
+          errorCode === 'NOT_ENROLLED' ||
+          errorCode === 'BIOMETRICS_NOT_ENROLLED'
+        ) {
+          // Biometric is not enrolled on device - show method-specific message
+          if (isRequestingFingerprint) {
+            showToast('error', 'Fingerprint authentication is not enabled on your device. Please enable fingerprint authentication from device settings');
+          } else {
+            showToast('error', 'Face authentication is not enabled on your device. Please enable face authentication (Face ID) from device settings');
+          }
+          return false;
+        }
+
+        // If user cancelled, don't enable (but don't show error)
+        if (
+          promptError?.message?.includes('UserCancel') ||
+          promptError?.message?.includes('cancel') ||
+          errorCode === 'USER_CANCEL'
+        ) {
+          return false;
+        }
+
+        // For other errors, don't enable (could be hardware issue, etc.)
+        if (isRequestingFingerprint) {
+          showToast('error', 'Unable to verify fingerprint enrollment. Please check your device settings');
+        } else {
+          showToast('error', 'Unable to verify face authentication enrollment. Please check your device settings');
+        }
         return false;
       }
 
-      // Store enabled status - separate flags for fingerprint and face
+      // Store enabled status in AsyncStorage only - separate flags for fingerprint and face
       const storageKey = methodType === 'fingerprint' ? FINGERPRINT_ENABLED_KEY : FACE_ENABLED_KEY;
       await AsyncStorage.setItem(storageKey, 'true');
 
       // Also keep the general biometric key for backward compatibility
       await AsyncStorage.setItem(BIOMETRIC_KEY, 'true');
 
-      // Update backend with security method
-      const updateSuccess = await updateSecurityMethods(
-        [methodType],
-        methodType,
+      // Update state immediately based on AsyncStorage
+      setStatus(prev => ({
+        ...prev,
+        isFingerprintEnabled: methodType === 'fingerprint' ? true : prev.isFingerprintEnabled,
+        isFaceEnabled: methodType === 'face' ? true : prev.isFaceEnabled,
+      }));
+
+      showToast(
+        'success',
+        `${methodType === 'fingerprint' ? 'Fingerprint' : 'Face'} authentication enabled`,
       );
 
-      if (updateSuccess) {
-        showToast(
-          'success',
-          `${methodType === 'fingerprint' ? 'Fingerprint' : 'Face'} authentication enabled`,
-        );
-        await checkBiometricStatus();
-        return true;
-      }
-
-      // If backend update fails, clean up local storage
-      await AsyncStorage.removeItem(storageKey);
-      await AsyncStorage.removeItem(BIOMETRIC_KEY);
-
-      return false;
+      return true;
     } catch (error: any) {
       console.error('Error enabling biometric:', error);
 
@@ -284,22 +345,12 @@ const useFingerprintRegistration = () => {
     methodType: 'fingerprint' | 'face',
   ): Promise<boolean> => {
     try {
-      // Check if this is the last enabled method
-      const securityMethods =
-        (loggedInUser.user?.userProfile as any)?.securityMethods || [];
-      const otherMethod =
-        methodType === 'fingerprint' ? 'face' : 'fingerprint';
-      const hasOtherMethod = securityMethods.includes(otherMethod);
+      // Check if this is the last enabled method by checking AsyncStorage
+      const otherMethodKey = methodType === 'fingerprint' ? FACE_ENABLED_KEY : FINGERPRINT_ENABLED_KEY;
+      const otherMethodEnabled = await AsyncStorage.getItem(otherMethodKey);
+      const hasOtherMethod = otherMethodEnabled === 'true';
 
-      // Update backend first
-      const updateSuccess = await updateSecurityMethods([], methodType);
-
-      if (!updateSuccess) {
-        showToast('error', 'Failed to update security preferences');
-        return false;
-      }
-
-      // Remove the specific method's flag
+      // Remove the specific method's flag from AsyncStorage
       const storageKey = methodType === 'fingerprint' ? FINGERPRINT_ENABLED_KEY : FACE_ENABLED_KEY;
       await AsyncStorage.removeItem(storageKey);
 
@@ -321,12 +372,18 @@ const useFingerprintRegistration = () => {
         await AsyncStorage.removeItem(BIOMETRIC_PUBLIC_KEY);
       }
 
+      // Update state immediately based on AsyncStorage
+      setStatus(prev => ({
+        ...prev,
+        isFingerprintEnabled: methodType === 'fingerprint' ? false : prev.isFingerprintEnabled,
+        isFaceEnabled: methodType === 'face' ? false : prev.isFaceEnabled,
+      }));
+
       showToast(
         'success',
         `${methodType === 'fingerprint' ? 'Fingerprint' : 'Face'} authentication disabled`,
       );
 
-      await checkBiometricStatus();
       return true;
     } catch (error: any) {
       console.error('Error disabling biometric:', error);
@@ -514,7 +571,7 @@ const useFingerprintRegistration = () => {
     isFaceEnabled: status.isFaceEnabled,
     isAvailable: status.isAvailable,
     biometricType: status.biometricType,
-    isLoading: status.isLoading || updateLoading,
+    isLoading: status.isLoading,
     enableBiometric,
     disableBiometric,
     enableFingerprint: () => enableBiometric('fingerprint'),
