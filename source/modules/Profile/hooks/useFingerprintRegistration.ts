@@ -41,7 +41,7 @@ import {
 import type { BiometricMethodType } from '../utils/biometric/storage';
 
 const rnBiometrics = new ReactNativeBiometrics({
-  allowDeviceCredentials: false,
+  allowDeviceCredentials: true,
 });
 
 interface BiometricStatus {

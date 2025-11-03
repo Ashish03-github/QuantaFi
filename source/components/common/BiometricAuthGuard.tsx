@@ -395,20 +395,14 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
               </>
             ) : (
               <>
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   style={styles.retryButton}
                   onPress={handleRetry}
-                  activeOpacity={0.8}>
-                  <Text style={styles.retryButtonText}>Try Again</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.fallbackButton}
-                  onPress={handleFallbackToLogin}
-                  activeOpacity={0.8}>
-                  <Text style={styles.fallbackButtonText}>
-                    Trouble with Face ID or fingerprint? Log in manually.
-                  </Text>
-                </TouchableOpacity>
+                  activeOpacity={0.8}> */}
+                <Text onPress={handleRetry} style={styles.retryButtonText}>
+                  use fingerprint
+                </Text>
+                {/* </TouchableOpacity> */}
               </>
             )}
           </View>
@@ -475,7 +469,7 @@ const stylesFn = (
     retryButtonText: {
       ...Fonts.font600,
       ...Fonts.sz12,
-      color: Colors.black,
+      color: Colors.primaryColor,
     },
     fallbackButton: {
       marginTop: scale(15),
