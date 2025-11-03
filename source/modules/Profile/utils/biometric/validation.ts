@@ -37,6 +37,24 @@ export const isMethodTypeCompatible = (
   const isRequestingFingerprint = methodType === 'fingerprint';
   const isRequestingFace = methodType === 'face';
 
+  // For iOS, check exact type match
+  if (availableBiometryType === 'FaceID') {
+    // iOS Face ID device - only face is compatible
+    return isRequestingFace;
+  }
+
+  if (availableBiometryType === 'TouchID') {
+    // iOS Touch ID device - only fingerprint is compatible
+    return isRequestingFingerprint;
+  }
+
+  // For Android 'Biometrics' type, both methods might be available
+  // We allow both and let enrollment verification determine if the specific method works
+  if (availableBiometryType === 'Biometrics') {
+    return true; // Allow both fingerprint and face on Android
+  }
+
+  // Fallback checks
   if (isRequestingFingerprint) {
     return isFingerprintType(availableBiometryType);
   }

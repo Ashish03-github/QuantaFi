@@ -9,16 +9,11 @@ import {
   ActivityIndicator,
   TouchableOpacity,
 } from 'react-native';
-import {useDispatch} from 'react-redux';
 import {useFingerprintRegistration} from '../../modules/Profile/hooks';
 import {useTheme} from '../../hooks';
 import {LockIcon} from '../../../assets/icons';
 import {scale} from '../../theme/scale';
 import CrashReporter from '../../utils/crashlytics/CrashReporter';
-import {signOut} from '../../utils/helper';
-import {logoutUser} from '../../redux/reducers/login/index.action';
-import {resetLoggedInData} from '../../redux/reducers/user';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface BiometricAuthGuardProps {
   children: React.ReactNode;
@@ -31,8 +26,7 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
   isUserLoggedIn,
   dataLoading = false,
 }) => {
-  const dispatch = useDispatch();
-  const {Colors, Fonts, Layout} = useTheme();
+  const {Colors, Fonts} = useTheme();
   const {
     isFingerprintEnabled,
     isFaceEnabled,
@@ -57,10 +51,6 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
   const isAuthenticatingRef = useRef(false); // Prevent multiple simultaneous authentication attempts
   const isAppStartRef = useRef(true); // Track if this is the first mount (app start)
   const hasCheckedOnMountRef = useRef(false); // Track if we've attempted authentication on mount
-  const styles = React.useMemo(
-    () => stylesFn(Colors, Fonts, Layout),
-    [Fonts, Colors, Layout],
-  );
 
   // Reset authentication state when user logs out or app restarts
   useEffect(() => {
@@ -281,20 +271,66 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
     checkAuthentication();
   };
 
-  const handleFallbackToLogin = async () => {
-    try {
-      // Log out user and navigate to login screen
-      await signOut();
-      dispatch(logoutUser());
-      dispatch(resetLoggedInData());
-    } catch (error: any) {
-      console.error('Error during fallback logout:', error);
-      CrashReporter.reportScreenError(error, {
-        screen: 'BiometricAuthGuard',
-        reason: 'Failed to logout via fallback',
-      });
-    }
-  };
+  // Define styles before conditional returns
+  const styles = StyleSheet.create({
+    modalContainer: {
+      flex: 1,
+      backgroundColor: Colors.backgroundColor || '#002C38',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: scale(20),
+    },
+    contentContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+    },
+    iconContainer: {
+      marginBottom: scale(20),
+      backgroundColor: Colors.backgroundColor2 || 'rgba(136, 225, 250, 0.1)',
+      borderRadius: scale(50),
+      width: scale(100),
+      height: scale(100),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    title: {
+      ...Fonts.font600,
+      ...Fonts.sz22,
+      color: Colors.white,
+      marginBottom: scale(10),
+      textAlign: 'center',
+    },
+    message: {
+      ...Fonts.font500,
+      ...Fonts.sz14,
+      color: Colors.lightGrey || '#88E1FA',
+      textAlign: 'center',
+      marginBottom: scale(30),
+      paddingHorizontal: scale(20),
+      lineHeight: scale(20),
+    },
+    retryButton: {
+      backgroundColor: Colors.primaryColor || '#88E1FA',
+      paddingVertical: scale(14),
+      paddingHorizontal: scale(40),
+      borderRadius: scale(25),
+      marginTop: scale(20),
+      minWidth: scale(150),
+      alignItems: 'center',
+    },
+    retryButtonText: {
+      ...Fonts.font600,
+      ...Fonts.sz16,
+      color: Colors.black,
+    },
+    loadingText: {
+      ...Fonts.font500,
+      ...Fonts.sz14,
+      color: Colors.lightGrey || '#88E1FA',
+      marginTop: scale(15),
+    },
+  });
 
   // Don't show lock screen if:
   // - User is not logged in
@@ -394,16 +430,12 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
                 </Text>
               </>
             ) : (
-              <>
-                {/* <TouchableOpacity
-                  style={styles.retryButton}
-                  onPress={handleRetry}
-                  activeOpacity={0.8}> */}
-                <Text onPress={handleRetry} style={styles.retryButtonText}>
-                  use fingerprint
-                </Text>
-                {/* </TouchableOpacity> */}
-              </>
+              <TouchableOpacity
+                style={styles.retryButton}
+                onPress={handleRetry}
+                activeOpacity={0.8}>
+                <Text style={styles.retryButtonText}>Try Again</Text>
+              </TouchableOpacity>
             )}
           </View>
         </View>
@@ -412,84 +444,5 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
     </>
   );
 };
-
-// Define styles before conditional returns
-const stylesFn = (
-  Colors: ThemeColors,
-  Fonts: ThemeFonts,
-  Layout: ThemeLayout,
-) =>
-  StyleSheet.create({
-    modalContainer: {
-      flex: 1,
-      backgroundColor: Colors.backgroundColor || '#002C38',
-      justifyContent: 'center',
-      alignItems: 'center',
-      padding: scale(20),
-    },
-    contentContainer: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: '100%',
-    },
-    iconContainer: {
-      marginBottom: scale(20),
-      backgroundColor: Colors.backgroundColor2 || 'rgba(136, 225, 250, 0.1)',
-      borderRadius: scale(50),
-      width: scale(100),
-      height: scale(100),
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    title: {
-      ...Fonts.font600,
-      ...Fonts.sz18,
-      color: Colors.white,
-      marginBottom: scale(10),
-      textAlign: 'center',
-    },
-    message: {
-      ...Fonts.font500,
-      ...Fonts.sz12,
-      color: Colors.lightGrey || '#88E1FA',
-      textAlign: 'center',
-      marginBottom: scale(30),
-      paddingHorizontal: scale(20),
-      // lineHeight: scale(20),
-    },
-    retryButton: {
-      backgroundColor: Colors.primaryColor || '#88E1FA',
-      paddingVertical: scale(10),
-      paddingHorizontal: scale(60),
-      borderRadius: scale(60),
-      // marginTop: scale(20),
-      minWidth: scale(150),
-      alignItems: 'center',
-    },
-    retryButtonText: {
-      ...Fonts.font600,
-      ...Fonts.sz12,
-      color: Colors.primaryColor,
-    },
-    fallbackButton: {
-      marginTop: scale(15),
-      paddingVertical: scale(12),
-      paddingHorizontal: scale(30),
-      minWidth: scale(150),
-      alignItems: 'center',
-    },
-    fallbackButtonText: {
-      ...Fonts.font500,
-      ...Fonts.sz10,
-      color: Colors.primaryColor,
-      textDecorationLine: 'underline',
-    },
-    loadingText: {
-      ...Fonts.font500,
-      ...Fonts.sz10,
-      color: Colors.lightGrey || '#88E1FA',
-      marginTop: scale(15),
-    },
-  });
 
 export default BiometricAuthGuard;

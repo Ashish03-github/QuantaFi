@@ -69,7 +69,9 @@ export const getAuthenticationPromptMessage = (
   faceEnabled: boolean,
 ): string => {
   if (fingerprintEnabled && faceEnabled) {
-    return 'Authenticate to access QuantaFI';
+    // Both enabled - show message that allows either method
+    // The system will show the appropriate biometric prompt based on what's available
+    return 'Use fingerprint or Face ID to access QuantaFI';
   } else if (fingerprintEnabled) {
     return 'Touch fingerprint sensor to access QuantaFI';
   } else if (faceEnabled) {

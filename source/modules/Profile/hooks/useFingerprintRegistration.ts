@@ -150,48 +150,103 @@ const useFingerprintRegistration = () => {
     methodType: BiometricMethodType,
   ): Promise<boolean> => {
     try {
+      // First check if biometric is available
+      const sensorResult = await rnBiometrics.isSensorAvailable();
+      if (!sensorResult.available) {
+        console.log('[verifyBiometricEnrollment] Biometric sensor not available');
+        return false;
+      }
+
       // Try to create keys to verify enrollment
-      const keysResult = await rnBiometrics.createKeys();
-      if (keysResult.publicKey) {
-        await savePublicKeyToStorage(keysResult.publicKey);
+      // If keys already exist, delete them first to force fresh check
+      let keysCreated = false;
+      try {
+        // Try to delete existing keys first
+        try {
+          await rnBiometrics.deleteKeys();
+          await removePublicKeyFromStorage();
+        } catch (deleteError) {
+          // Keys might not exist, that's okay
+          console.log('[verifyBiometricEnrollment] No existing keys to delete');
+        }
+
+        const keysResult = await rnBiometrics.createKeys();
+        if (keysResult.publicKey) {
+          await savePublicKeyToStorage(keysResult.publicKey);
+          keysCreated = true;
+          console.log('[verifyBiometricEnrollment] Keys created successfully');
+        }
+      } catch (createError: any) {
+        console.log('[verifyBiometricEnrollment] Error creating keys:', createError?.message || createError);
+
+        // Check if error indicates not enrolled
+        if (isNotEnrolledError(createError)) {
+          console.log('[verifyBiometricEnrollment] Not enrolled error detected');
+          return false;
+        }
+
+        // If keys already exist error, try to use existing keys
+        // Some devices return this error when keys exist
+        const publicKey = await getPublicKeyFromStorage();
+        if (publicKey) {
+          console.log('[verifyBiometricEnrollment] Using existing keys');
+          keysCreated = true;
+        } else {
+          // Keys don't exist and creation failed with non-enrollment error
+          // This might be a temporary issue, so we'll still try to prompt
+          console.log('[verifyBiometricEnrollment] Keys don\'t exist but will try prompt anyway');
+        }
       }
-    } catch (createError: any) {
-      if (isNotEnrolledError(createError)) {
+
+      // Verify enrollment by attempting a biometric prompt
+      // This is the real test - if face/fingerprint is enrolled, prompt will work
+      try {
+        const promptMessage =
+          methodType === 'fingerprint'
+            ? BIOMETRIC_PROMPT_MESSAGES.ENABLE_FINGERPRINT
+            : BIOMETRIC_PROMPT_MESSAGES.ENABLE_FACE;
+
+        console.log('[verifyBiometricEnrollment] Attempting prompt with message:', promptMessage);
+
+        const promptResult = await rnBiometrics.simplePrompt({
+          promptMessage: promptMessage,
+          fallbackPromptMessage: BIOMETRIC_PROMPT_MESSAGES.FALLBACK,
+        });
+
+        console.log('[verifyBiometricEnrollment] Prompt result:', promptResult.success);
+        return promptResult.success;
+      } catch (promptError: any) {
+        console.log('[verifyBiometricEnrollment] Prompt error:', promptError?.message || promptError, promptError?.code);
+
+        // Check for not enrolled error
+        if (isNotEnrolledError(promptError)) {
+          console.log('[verifyBiometricEnrollment] Not enrolled error from prompt');
+          return false;
+        }
+
+        // User cancellation - return false but don't show error
+        if (isUserCancelError(promptError)) {
+          console.log('[verifyBiometricEnrollment] User cancelled');
+          return false;
+        }
+
+        // For other errors, log them but don't assume not enrolled
+        // Some errors might be temporary or unrelated to enrollment
+        console.error('[verifyBiometricEnrollment] Unexpected prompt error:', promptError);
+
+        // If we have keys but prompt failed with unknown error, 
+        // it might be a temporary issue - return false to be safe
+        return false;
+      }
+    } catch (error: any) {
+      console.error('[verifyBiometricEnrollment] Unexpected error:', error);
+
+      // Check if error indicates not enrolled
+      if (isNotEnrolledError(error)) {
         return false;
       }
 
-      // If keys already exist, that's fine - we'll verify via prompt
-      const publicKey = await getPublicKeyFromStorage();
-      if (!publicKey) {
-        // Keys don't exist and creation failed - assume not enrolled
-        return false;
-      }
-    }
-
-    // Verify enrollment by attempting a biometric prompt
-    try {
-      const promptMessage =
-        methodType === 'fingerprint'
-          ? BIOMETRIC_PROMPT_MESSAGES.ENABLE_FINGERPRINT
-          : BIOMETRIC_PROMPT_MESSAGES.ENABLE_FACE;
-
-      const promptResult = await rnBiometrics.simplePrompt({
-        promptMessage: promptMessage,
-        fallbackPromptMessage: BIOMETRIC_PROMPT_MESSAGES.FALLBACK,
-      });
-
-      return promptResult.success;
-    } catch (promptError: any) {
-      if (isNotEnrolledError(promptError)) {
-        return false;
-      }
-
-      // User cancellation - return false but don't show error
-      if (isUserCancelError(promptError)) {
-        return false;
-      }
-
-      // Other errors indicate enrollment verification failure
+      // For unknown errors, return false to be safe
       return false;
     }
   };
@@ -219,16 +274,28 @@ const useFingerprintRegistration = () => {
 
       // Check if requested method type is compatible with device
       if (availableBiometryType && !isMethodTypeCompatible(methodType, availableBiometryType)) {
+        console.log('[enableBiometric] Method incompatible:', {
+          methodType,
+          availableBiometryType,
+        });
         showToast('error', getIncompatibleTypeErrorMessage(methodType));
         return false;
       }
 
+      console.log('[enableBiometric] Starting verification for:', methodType);
+
       // Verify enrollment
+      console.log('[enableBiometric] Verifying enrollment for:', methodType);
       const isEnrolled = await verifyBiometricEnrollment(methodType);
+      console.log('[enableBiometric] Enrollment verification result:', isEnrolled);
+
       if (!isEnrolled) {
+        console.log('[enableBiometric] Enrollment verification failed, showing error message');
         showToast('error', getNotEnabledErrorMessage(methodType));
         return false;
       }
+
+      console.log('[enableBiometric] Enrollment verified successfully');
 
       // Store enabled status in AsyncStorage
       await enableBiometricInStorage(methodType);
@@ -307,29 +374,17 @@ const useFingerprintRegistration = () => {
     }
   };
 
-  // Authenticate with biometrics (for app unlock)
   const authenticateWithBiometrics = async (): Promise<boolean> => {
     try {
-      // Check which biometric is enabled
       const enabledType = await getEnabledBiometricTypeFromStorage();
-
-      // If neither is enabled, allow access
       if (!enabledType) {
-        console.log('[authenticateWithBiometrics] No biometric enabled in storage');
         return true;
       }
-
-      // Check availability at runtime
       const { available: isAvailableNow } = await checkSensorAvailability();
-
       if (!isAvailableNow) {
-        console.log('[authenticateWithBiometrics] Biometrics not available on device');
-        return true; // Allow access if biometrics not available
+        return true;
       }
-
-      // Check if keys exist, if not create them
       let publicKey = await getPublicKeyFromStorage();
-
       if (!publicKey) {
         try {
           const result = await rnBiometrics.createKeys();
@@ -337,22 +392,22 @@ const useFingerprintRegistration = () => {
             await savePublicKeyToStorage(result.publicKey);
             publicKey = result.publicKey;
           } else {
-            console.warn('Failed to create biometric keys');
             return true;
           }
         } catch (createError: any) {
-          console.warn('Error creating biometric keys:', createError);
           return true;
         }
       }
-
-      // Get prompt message based on enabled type
       const fingerprintEnabled = await isFingerprintEnabledInStorage();
       const faceEnabled = await isFaceEnabledInStorage();
-      const promptMessage = getAuthenticationPromptMessage(
+      let promptMessage = getAuthenticationPromptMessage(
         fingerprintEnabled,
         faceEnabled,
       );
+      const { biometryType } = await checkSensorAvailability();
+      if (fingerprintEnabled && faceEnabled && biometryType === 'Biometrics') {
+        promptMessage = 'Use fingerprint or face unlock to access QuantaFI';
+      }
 
       try {
         const result = await rnBiometrics.simplePrompt({
@@ -361,13 +416,11 @@ const useFingerprintRegistration = () => {
         });
         return result.success;
       } catch (promptError: any) {
-        // Handle module not available
         if (isModuleNotAvailableError(promptError)) {
           console.warn('Biometric module not available, allowing access');
           return true;
         }
 
-        // Check if biometrics not enrolled
         if (isNotEnrolledError(promptError)) {
           console.warn('Biometrics not enrolled, disabling flag');
           await cleanupBiometricStorage();
@@ -381,17 +434,13 @@ const useFingerprintRegistration = () => {
           return true; // Allow access
         }
 
-        // User cancellation - don't allow access
         if (isUserCancelError(promptError)) {
           return false;
         }
 
-        // Re-throw other errors
         throw promptError;
       }
     } catch (error: any) {
-      console.error('Error authenticating with biometrics:', error);
-
       if (shouldReportToCrashlytics(error)) {
         CrashReporter.reportScreenError(error, {
           screen: 'useFingerprintRegistration',
@@ -401,7 +450,6 @@ const useFingerprintRegistration = () => {
         });
       }
 
-      // On error, don't allow access (user can retry)
       return false;
     }
   };
