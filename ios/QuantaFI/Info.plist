@@ -41,7 +41,7 @@
 			<string>plaid</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>quantafi</string> <!-- 👈 must match your Plaid redirect_uri -->
+				<string>quantafi</string>
 			</array>
 		</dict>
 	</array>
