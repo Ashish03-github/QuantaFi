@@ -8,14 +8,19 @@ export const BIOMETRIC_STORAGE_KEYS = {
   BIOMETRIC_PUBLIC_KEY: '@biometric_public_key',
   FINGERPRINT_ENABLED_KEY: '@fingerprint_enabled',
   FACE_ENABLED_KEY: '@face_enabled',
+  PREFERRED_BIOMETRIC_METHOD: '@preferred_biometric_method', // Stores 'fingerprint' or 'face' for Android
 } as const;
 
 export const BIOMETRIC_PROMPT_MESSAGES = {
-  ENABLE_FINGERPRINT: 'Verify fingerprint to enable this feature',
-  ENABLE_FACE: 'Verify face authentication to enable this feature',
-  AUTHENTICATE_GENERIC: 'Authenticate to access QuantaFI',
-  AUTHENTICATE_FINGERPRINT: 'Touch fingerprint sensor to access QuantaFI',
-  AUTHENTICATE_FACE: 'Use Face ID to access QuantaFI',
+  // Messages for enabling biometric authentication
+  ENABLE_FINGERPRINT: 'Enable Fingerprint Authentication',
+  ENABLE_FACE: 'Enable Face Authentication',
+  ENABLE_FACE_ANDROID: 'Enable Face Authentication',
+  // Messages for authenticating (after app is reopened)
+  AUTHENTICATE_GENERIC: 'Unlock to use QuantaFI',
+  AUTHENTICATE_FINGERPRINT: 'Unlock to use QuantaFI',
+  AUTHENTICATE_FACE: 'Unlock to use QuantaFI',
+  AUTHENTICATE_FACE_ANDROID: 'Unlock to use QuantaFI',
   FALLBACK: 'Use passcode',
 } as const;
 

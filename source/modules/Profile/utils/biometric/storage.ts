@@ -112,21 +112,45 @@ export const removePublicKeyFromStorage = async (): Promise<void> => {
   await AsyncStorage.removeItem(BIOMETRIC_STORAGE_KEYS.BIOMETRIC_PUBLIC_KEY);
 };
 
-/**
- * Clean up all biometric storage (when last method is disabled)
- */
+// Clean up all biometric storage (when last method is disabled)
 export const cleanupBiometricStorage = async (): Promise<void> => {
   await AsyncStorage.removeItem(BIOMETRIC_STORAGE_KEYS.BIOMETRIC_KEY);
   await removePublicKeyFromStorage();
 };
 
-/**
- * Clean up specific method storage on error
- */
+// Clean up specific method storage on error
 export const cleanupMethodStorage = async (
   methodType: BiometricMethodType,
 ): Promise<void> => {
   const storageKey = getStorageKey(methodType);
   await AsyncStorage.removeItem(storageKey);
   await AsyncStorage.removeItem(BIOMETRIC_STORAGE_KEYS.BIOMETRIC_KEY);
+};
+
+// Save preferred biometric method (for Android when both are available)
+export const savePreferredBiometricMethod = async (
+  methodType: BiometricMethodType,
+): Promise<void> => {
+  await AsyncStorage.setItem(
+    BIOMETRIC_STORAGE_KEYS.PREFERRED_BIOMETRIC_METHOD,
+    methodType,
+  );
+};
+
+// Get preferred biometric method (for Android when both are available)
+export const getPreferredBiometricMethod = async (): Promise<
+  BiometricMethodType | null
+> => {
+  const value = await AsyncStorage.getItem(
+    BIOMETRIC_STORAGE_KEYS.PREFERRED_BIOMETRIC_METHOD,
+  );
+  if (value === 'fingerprint' || value === 'face') {
+    return value as BiometricMethodType;
+  }
+  return null;
+};
+
+// Remove preferred biometric method preference
+export const removePreferredBiometricMethod = async (): Promise<void> => {
+  await AsyncStorage.removeItem(BIOMETRIC_STORAGE_KEYS.PREFERRED_BIOMETRIC_METHOD);
 };

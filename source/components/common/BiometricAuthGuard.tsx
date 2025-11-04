@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, {useEffect, useState, useRef, useMemo} from 'react';
 import {
   View,
   Text,
@@ -8,12 +8,14 @@ import {
   StyleSheet,
   ActivityIndicator,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
-import {useFingerprintRegistration} from '../../modules/Profile/hooks';
+import {useBiometricAuthentication} from '../../modules/Profile/hooks';
 import {useTheme} from '../../hooks';
 import {LockIcon} from '../../../assets/icons';
 import {scale} from '../../theme/scale';
 import CrashReporter from '../../utils/crashlytics/CrashReporter';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 
 interface BiometricAuthGuardProps {
   children: React.ReactNode;
@@ -26,7 +28,7 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
   isUserLoggedIn,
   dataLoading = false,
 }) => {
-  const {Colors, Fonts} = useTheme();
+  const {Colors, Fonts, Layout} = useTheme();
   const {
     isFingerprintEnabled,
     isFaceEnabled,
@@ -36,7 +38,7 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
     isLoading: hookLoading,
     isAnyBiometricEnabled,
     getEnabledBiometricType,
-  } = useFingerprintRegistration();
+  } = useBiometricAuthentication();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isChecking, setIsChecking] = useState(true);
   const [isAuthenticating, setIsAuthenticating] = useState(false);
@@ -51,7 +53,10 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
   const isAuthenticatingRef = useRef(false); // Prevent multiple simultaneous authentication attempts
   const isAppStartRef = useRef(true); // Track if this is the first mount (app start)
   const hasCheckedOnMountRef = useRef(false); // Track if we've attempted authentication on mount
-
+  const styles = useMemo(
+    () => styleFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
   // Reset authentication state when user logs out or app restarts
   useEffect(() => {
     if (!isUserLoggedIn) {
@@ -227,11 +232,15 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
 
       // Ensure lock screen is visible with longer delay
       // This gives React Native time to render the modal fully
-      await new Promise(resolve => setTimeout(resolve, 300));
+      // Wait for modal to be fully visible before showing biometric prompt
+      await new Promise(resolve => setTimeout(resolve, 500));
 
       // Authenticate with biometrics - this will show the system biometric prompt
       // authenticateWithBiometrics() will check availability internally
+      console.log('[BiometricAuthGuard] Starting authentication...');
       const authenticated = await authenticateWithBiometrics();
+      console.log('[BiometricAuthGuard] Authentication result:', authenticated);
+      
       setIsAuthenticated(authenticated);
       isAuthenticatingRef.current = false;
 
@@ -271,67 +280,6 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
     checkAuthentication();
   };
 
-  // Define styles before conditional returns
-  const styles = StyleSheet.create({
-    modalContainer: {
-      flex: 1,
-      backgroundColor: Colors.backgroundColor || '#002C38',
-      justifyContent: 'center',
-      alignItems: 'center',
-      padding: scale(20),
-    },
-    contentContainer: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: '100%',
-    },
-    iconContainer: {
-      marginBottom: scale(20),
-      backgroundColor: Colors.backgroundColor2 || 'rgba(136, 225, 250, 0.1)',
-      borderRadius: scale(50),
-      width: scale(100),
-      height: scale(100),
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    title: {
-      ...Fonts.font600,
-      ...Fonts.sz22,
-      color: Colors.white,
-      marginBottom: scale(10),
-      textAlign: 'center',
-    },
-    message: {
-      ...Fonts.font500,
-      ...Fonts.sz14,
-      color: Colors.lightGrey || '#88E1FA',
-      textAlign: 'center',
-      marginBottom: scale(30),
-      paddingHorizontal: scale(20),
-      lineHeight: scale(20),
-    },
-    retryButton: {
-      backgroundColor: Colors.primaryColor || '#88E1FA',
-      paddingVertical: scale(14),
-      paddingHorizontal: scale(40),
-      borderRadius: scale(25),
-      marginTop: scale(20),
-      minWidth: scale(150),
-      alignItems: 'center',
-    },
-    retryButtonText: {
-      ...Fonts.font600,
-      ...Fonts.sz16,
-      color: Colors.black,
-    },
-    loadingText: {
-      ...Fonts.font500,
-      ...Fonts.sz14,
-      color: Colors.lightGrey || '#88E1FA',
-      marginTop: scale(15),
-    },
-  });
-
   // Don't show lock screen if:
   // - User is not logged in
   // - Data is still loading (show loading spinner)
@@ -361,34 +309,17 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
     );
   }
 
-  // If we've checked and no biometric is enabled, allow access
-  // OR if user is already authenticated, allow access
+  // Don't show lock screen if:
+  // - User is not logged in
+  // - Data is still loading (show loading spinner)
+  // - No biometric is enabled (null after checking) and we've checked
+  // - Already authenticated
   if (
     (hasCheckedOnMountRef.current && enabledBiometricType === null) ||
     isAuthenticated
   ) {
     return <>{children}</>;
   }
-
-  // At this point:
-  // - User is logged in
-  // - Data has loaded
-  // - Biometric is enabled (or we're checking)
-  // - User is not authenticated
-  // Show lock screen (it will handle showing loading state or retry button)
-
-  // console.log(
-  //   '[BiometricAuthGuard] Showing lock screen - checked:',
-  //   hasCheckedOnMountRef.current,
-  //   'enabledType:',
-  //   enabledBiometricType,
-  //   'authenticated:',
-  //   isAuthenticated,
-  //   'checking:',
-  //   isChecking,
-  //   'authenticating:',
-  //   isAuthenticating,
-  // );
 
   return (
     <>
@@ -412,9 +343,13 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
               {isChecking || isAuthenticating
                 ? 'Please authenticate to access QuantaFI'
                 : enabledBiometricType === 'both'
-                ? 'Please authenticate using fingerprint or Face ID to access QuantaFI'
+                ? Platform.OS === 'ios'
+                  ? 'Please authenticate using Touch ID or Face ID to access QuantaFI'
+                  : 'Please authenticate using fingerprint or face to access QuantaFI'
                 : enabledBiometricType === 'fingerprint'
-                ? 'Please touch the fingerprint sensor to access QuantaFI'
+                ? Platform.OS === 'ios'
+                  ? 'Please use Touch ID to access QuantaFI'
+                  : 'Please touch the fingerprint sensor to access QuantaFI'
                 : enabledBiometricType === 'face'
                 ? 'Please use Face ID to access QuantaFI'
                 : 'Please authenticate to access QuantaFI'}
@@ -430,12 +365,9 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
                 </Text>
               </>
             ) : (
-              <TouchableOpacity
-                style={styles.retryButton}
-                onPress={handleRetry}
-                activeOpacity={0.8}>
-                <Text style={styles.retryButtonText}>Try Again</Text>
-              </TouchableOpacity>
+              <Text onPress={handleRetry} style={styles.retryButtonText}>
+                Authenticate
+              </Text>
             )}
           </View>
         </View>
@@ -444,5 +376,68 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
     </>
   );
 };
+
+// Define styles before conditional returns
+const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
+  StyleSheet.create({
+    modalContainer: {
+      flex: 1,
+      backgroundColor: Colors.backgroundColor || '#002C38',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: scale(20),
+    },
+    contentContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+    },
+    iconContainer: {
+      marginBottom: scale(20),
+      backgroundColor: Colors.backgroundColor2 || 'rgba(136, 225, 250, 0.1)',
+      borderRadius: scale(50),
+      width: scale(100),
+      height: scale(100),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    title: {
+      ...Fonts.font600,
+      ...Fonts.sz22,
+      color: Colors.white,
+      // marginBottom: scale(10),
+      textAlign: 'center',
+    },
+    message: {
+      ...Fonts.font500,
+      ...Fonts.sz12,
+      color: Colors.lightGrey || '#88E1FA',
+      textAlign: 'center',
+      marginBottom: scale(30),
+      paddingHorizontal: scale(20),
+      // lineHeight: scale(20),
+    },
+    retryButton: {
+      backgroundColor: Colors.primaryColor || '#88E1FA',
+      paddingVertical: scale(14),
+      paddingHorizontal: scale(40),
+      borderRadius: scale(25),
+      marginTop: scale(20),
+      minWidth: scale(150),
+      alignItems: 'center',
+    },
+    retryButtonText: {
+      ...Fonts.sz12,
+      ...Fonts.font600,
+      color: Colors.primaryColor,
+      textDecorationLine: 'underline',
+    },
+    loadingText: {
+      ...Fonts.font500,
+      ...Fonts.sz10,
+      color: Colors.lightGrey || '#88E1FA',
+      marginTop: scale(15),
+    },
+  });
 
 export default BiometricAuthGuard;
