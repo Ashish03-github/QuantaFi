@@ -20,6 +20,7 @@ import {
   PlaidAccountsHeader,
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
+import {FetchErrorState} from './ErrorScreenComponents';
 
 interface PlaidIntegrationSectionProps {
   compact?: boolean;
@@ -144,6 +145,7 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
+  // Show loading skeleton when fetching and no accounts
   if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
     return (
       <>
@@ -166,7 +168,22 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     );
   }
 
-  if (!hasAccounts) {
+  // Show error state if there's a fetch error and no accounts
+  // This handles network errors, API errors, etc.
+  if (fetchError && !hasAccounts && !isFetchingAccounts) {
+    return (
+      <FetchErrorState
+        error={fetchError}
+        onRetry={() => {
+          fetchAccounts();
+        }}
+      />
+    );
+  }
+
+  // Show ConnectBank only when there's no error and no accounts
+  // This means the user hasn't connected any banks yet
+  if (!hasAccounts && !fetchError) {
     return (
       <ConnectBank onLinkAccount={handleLinkAccount} isLoading={isLinking} />
     );

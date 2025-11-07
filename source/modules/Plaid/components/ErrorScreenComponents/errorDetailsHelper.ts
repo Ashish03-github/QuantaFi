@@ -1,7 +1,5 @@
-/**
- * Error Details Helper
- * Provides error configuration based on error type
- */
+// Import PlaidError type
+import { PlaidError } from '../../types/commonTypes';
 
 export type ErrorType =
   | 'connection'
@@ -13,6 +11,95 @@ export type ErrorType =
   | 'institution_down'
   | 'mfa_required'
   | 'general';
+
+/**
+ * Maps PlaidError to ErrorType based on error message and code
+ */
+export const mapPlaidErrorToErrorType = (error: PlaidError | null): ErrorType => {
+  if (!error) return 'general';
+
+  const message = (error.errorMessage || '').toLowerCase();
+  const code = (error.errorCode || '').toLowerCase();
+  const errorType = (error.errorType || '').toLowerCase();
+
+  // Network/Connection errors
+  if (
+    message.includes('network') ||
+    message.includes('connection') ||
+    message.includes('fetch') ||
+    message.includes('failed to fetch') ||
+    message.includes('network request failed') ||
+    code === 'econnrefused' ||
+    code === 'network_error' ||
+    errorType === 'network_error'
+  ) {
+    return 'connection';
+  }
+
+  // Timeout errors
+  if (
+    message.includes('timeout') ||
+    message.includes('timed out') ||
+    code === 'etimedout' ||
+    code === 'timeout'
+  ) {
+    return 'timeout';
+  }
+
+  // Server errors
+  if (
+    message.includes('server') ||
+    message.includes('500') ||
+    message.includes('503') ||
+    code === '500' ||
+    code === '503' ||
+    errorType === 'server_error'
+  ) {
+    return 'server';
+  }
+
+  // Authentication errors
+  if (
+    message.includes('auth') ||
+    message.includes('credential') ||
+    message.includes('unauthorized') ||
+    message.includes('invalid_credentials') ||
+    code === '401' ||
+    errorType === 'authentication_error'
+  ) {
+    return 'authentication';
+  }
+
+  // Item login required
+  if (
+    message.includes('item_login_required') ||
+    code === 'item_login_required' ||
+    errorType === 'item_login_required'
+  ) {
+    return 'item_login_required';
+  }
+
+  // Institution down
+  if (
+    message.includes('institution_down') ||
+    message.includes('bank unavailable') ||
+    code === 'institution_down'
+  ) {
+    return 'institution_down';
+  }
+
+  // MFA required
+  if (
+    message.includes('mfa') ||
+    message.includes('multi-factor') ||
+    code === 'mfa_required'
+  ) {
+    return 'mfa_required';
+  }
+
+  // Default to general
+  return 'general';
+};
 
 export interface ErrorDetails {
   title: string;
