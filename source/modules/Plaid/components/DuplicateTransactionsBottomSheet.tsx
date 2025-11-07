@@ -20,6 +20,8 @@ import {
 import {useGetBankTransactions} from '../hooks';
 import {format, parseISO, isToday, isYesterday} from 'date-fns';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
+import DuplicateTransactionsSkeleton from './DuplicateTransactionsSkeleton';
+import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';
 
 interface DuplicateTransactionsBottomSheetProps {
   visible: boolean;
@@ -106,11 +108,8 @@ const DuplicateTransactionsBottomSheet: React.FC<
       });
 
       if (result.success) {
-        // Refresh duplicate transactions list
         await fetchDuplicateTransactions();
-        // Refresh all transactions
         await fetchTransactions();
-        // Call parent refresh if provided
         onRefresh?.();
       }
     } finally {
@@ -194,20 +193,18 @@ const DuplicateTransactionsBottomSheet: React.FC<
 
         {/* Action Options - Simple pressable text */}
         <View style={styles.actionOptionsContainer}>
-          <TouchableOpacity
+          <Text
             onPress={() =>
               handleAcceptDuplicate(
                 duplicate,
                 duplicate.transaction1.transactionId,
               )
             }
-            disabled={isProcessing}
-            activeOpacity={0.7}
-            style={styles.actionOption}>
-            <Text style={styles.actionOptionText}>Keep Transaction 1</Text>
-          </TouchableOpacity>
+            style={styles.actionOptionText}>
+            Keep Transactions
+          </Text>
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={() =>
               handleAcceptDuplicate(
                 duplicate,
@@ -218,17 +215,13 @@ const DuplicateTransactionsBottomSheet: React.FC<
             activeOpacity={0.7}
             style={styles.actionOption}>
             <Text style={styles.actionOptionText}>Keep Transaction 2</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
-          <TouchableOpacity
+          <Text
             onPress={() => handleRemoveDuplicate(duplicate)}
-            disabled={isProcessing}
-            activeOpacity={0.7}
-            style={styles.actionOption}>
-            <Text style={[styles.actionOptionText, styles.removeOptionText]}>
-              Remove Both
-            </Text>
-          </TouchableOpacity>
+            style={[styles.actionOptionText, styles.removeOptionText]}>
+            Remove Transactions
+          </Text>
         </View>
 
         {isProcessing && (
@@ -277,8 +270,7 @@ const DuplicateTransactionsBottomSheet: React.FC<
 
   const renderLoadingState = () => (
     <View style={styles.loadingState}>
-      <ActivityIndicator size="large" color={Colors.primaryColor} />
-      <Text style={styles.loadingText}>Loading duplicate transactions...</Text>
+      <TransactionsSkeleton count={10} />
     </View>
   );
 
@@ -324,15 +316,15 @@ const stylesFn = (
     actionOptionsContainer: {
       ...Layout.row,
       ...Layout.justifyContentBetween,
-      ...Layout.alignItemsCenter,
+      // ...Layout.alignItemsEnd,
       marginTop: verticalScale(10),
       // backgroundColor: 'red',
       // marginHorizontal: scale(16),
     },
     actionOption: {
       flex: 1,
-      ...Layout.justifyContentCenter,
-      ...Layout.alignItemsEnd,
+      // ...Layout.justifyContentCenter,
+      // ...Layout.alignItemsEnd,
     },
     actionOptionText: {
       ...Fonts.sz11,
@@ -376,14 +368,8 @@ const stylesFn = (
       textAlign: 'center',
     },
     loadingState: {
-      ...Layout.center,
-      paddingVertical: verticalScale(40),
-    },
-    loadingText: {
-      ...Fonts.sz14,
-      ...Fonts.font400,
-      color: Colors.textGrey,
-      marginTop: verticalScale(12),
+      paddingVertical: verticalScale(20),
+      // paddingHorizontal: scale(16),
     },
   });
 

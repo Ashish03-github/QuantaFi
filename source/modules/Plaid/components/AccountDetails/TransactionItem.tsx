@@ -18,7 +18,7 @@ interface TransactionItemProps {
 // Helper function to get category icon
 // Enhanced with comprehensive category-to-icon mapping
 const getCategoryIcon = (category: string | null): string => {
-  if (!category) return 'cash';
+  if (!category) return 'category not available';
 
   const categoryLower = category.toLowerCase();
 
@@ -186,8 +186,9 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
   const categoryIcon = getCategoryIcon(item.category);
   const paymentIcon = getPaymentChannelIcon(item.paymentChannel);
   const merchantName = item.merchantName || item.name;
-  const displayCategory =
-    item.personalFinanceCategory?.detailed || item.category || 'Other';
+  const displayCategory = String(
+    item.personalFinanceCategory?.detailed || item.category || 'Other',
+  );
 
   return (
     <TouchableOpacity

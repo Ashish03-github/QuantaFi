@@ -67,7 +67,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     fetchAccounts,
   } = useGetBankAccounts();
 
-  // Track when we enter success state - check if we had no accounts
   useEffect(() => {
     if (isPlaidConnected && accounts.length === 0) {
       hadNoAccountsRef.current = true;
@@ -94,7 +93,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
 
   const hasAccounts = accounts && accounts.length > 0;
 
-  // Clear refreshing flag when fetch completes (even if no accounts returned)
   useEffect(() => {
     if (isRefreshingAfterAdd && !isFetchingAccounts) {
       const timeout = setTimeout(() => {
@@ -128,13 +126,11 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     await fetchAccounts();
   };
 
-  // Handle go back from error screen
   const handleErrorGoBack = async () => {
     setIsPlaidConnectionFailed(false);
     await fetchAccounts();
   };
 
-  // Connection Success - Check this FIRST before checking hasAccounts
   if (isPlaidConnected && plaidData) {
     return (
       <PlaidSuccessScreen data={plaidData} onGoBack={handleSuccessGoBack} />
@@ -145,7 +141,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
-  // Show loading skeleton when fetching and no accounts
   if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
     return (
       <>
@@ -168,8 +163,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     );
   }
 
-  // Show error state if there's a fetch error and no accounts
-  // This handles network errors, API errors, etc.
   if (fetchError && !hasAccounts && !isFetchingAccounts) {
     return (
       <FetchErrorState
@@ -181,8 +174,6 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     );
   }
 
-  // Show ConnectBank only when there's no error and no accounts
-  // This means the user hasn't connected any banks yet
   if (!hasAccounts && !fetchError) {
     return (
       <ConnectBank onLinkAccount={handleLinkAccount} isLoading={isLinking} />

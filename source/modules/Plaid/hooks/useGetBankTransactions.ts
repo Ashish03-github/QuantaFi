@@ -46,31 +46,12 @@ const useGetBankTransactions = () => {
         }
     }
 
-    // useFocusEffect(() => {
-    //     fetchTransactions()
-    // }, [])
-
     useFocusEffect(
         useCallback(() => {
             fetchTransactions()
         }, [])
     )
 
-    // const loadMoreTransactions = useCallback(() => {
-    //     if (hasMore && !isFetchingTransactions) {
-    //         fetchTransactions();
-    //     }
-    // }, [hasMore, isFetchingTransactions, fetchTransactions]);
-
-    // const refreshTransactions = useCallback(() => {
-    //     fetchTransactions(undefined, undefined, true);
-    // }, [fetchTransactions]);
-
-    // useEffect(() => {
-    //     if (accountId) {
-    //         fetchTransactions(undefined, undefined, true);
-    //     }
-    // }, [accountId, fetchTransactions]);
 
     return {
         error,
