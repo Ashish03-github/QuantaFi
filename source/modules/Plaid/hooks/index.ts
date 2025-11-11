@@ -24,4 +24,4 @@ export { default as useSyncData } from './useSyncData';
 export { default as useGetStatus } from './useGetStatus';
 export { default as useDisconnectBankAccount } from './useDisconnectBankAccount';
 export { default as useGetDuplicateTransactions } from './useGetDuplicateTransactions';
-export { default as useHandleDuplicateTransaction } from './useHandleDuplicateTransaction';
+export { default as useConfirmDuplicateTransaction } from './useConfirmDuplicateTransaction';

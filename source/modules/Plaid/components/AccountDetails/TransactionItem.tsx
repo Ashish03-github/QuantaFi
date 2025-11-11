@@ -20,7 +20,7 @@ interface TransactionItemProps {
 const getCategoryIcon = (category: string | null): string => {
   if (!category) return 'category not available';
 
-  const categoryLower = category.toLowerCase();
+  const categoryLower = category?.toLowerCase() || 'other';
 
   // Income - Money related icons
   if (

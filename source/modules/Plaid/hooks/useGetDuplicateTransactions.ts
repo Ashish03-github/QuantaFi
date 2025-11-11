@@ -2,21 +2,56 @@ import React, {useState, useCallback} from 'react';
 import {PlaidError, Transaction} from '../types';
 import useApi from '../../../hooks/useApi';
 import useToast from '../../../hooks/useToast';
-import {transformTransactions} from '../utils/transactionTransformer';
-import {DuplicateMatch} from '../utils/duplicateDetection';
+import {transformTransaction} from '../utils/transactionTransformer';
+import {
+  DuplicateMatch,
+  getMatchReasons,
+  getMatchType,
+} from '../utils/duplicateDetection';
 import {mockDuplicateTransactions} from '../utils/mockDuplicateTransactions';
 
-export interface DuplicateTransactionsResponse {
-  success: boolean;
-  duplicates: Array<{
-    transaction1: Transaction;
-    transaction2: Transaction;
-    similarityScore: number;
-    matchType: 'exact' | 'high' | 'medium' | 'low';
-    matchReasons: string[];
-  }>;
-  count: number;
+interface PendingConfirmationTransaction {
+  transactionId: string;
+  amount: number;
+  date: string;
+  merchantName: string;
+  accountId: string;
 }
+
+interface PendingConfirmation {
+  confirmationId: string;
+  confidence: number;
+  createdAt: string;
+  newTransaction: PendingConfirmationTransaction;
+  matchedTransaction: PendingConfirmationTransaction;
+}
+
+interface PendingConfirmationsResponse {
+  success: boolean;
+  count: number;
+  confirmations: PendingConfirmation[];
+}
+
+const toTransaction = (
+  transaction: PendingConfirmationTransaction,
+): Transaction => {
+  return transformTransaction({
+    transactionId: transaction.transactionId,
+    accountId: transaction.accountId,
+    amount: transaction.amount,
+    date: transaction.date,
+    merchantName: transaction.merchantName,
+    name: transaction.merchantName,
+  });
+};
+
+const deriveMatchType = (confidence: number | undefined) => {
+  const score = typeof confidence === 'number' ? confidence : 0;
+  return {
+    similarityScore: score,
+    matchType: getMatchType(score),
+  };
+};
 
 const useGetDuplicateTransactions = () => {
   const [duplicateTransactions, setDuplicateTransactions] = useState<
@@ -25,7 +60,7 @@ const useGetDuplicateTransactions = () => {
   const [error, setError] = useState<PlaidError | null>(null);
 
   const {loading: isFetchingDuplicates, makeApiCall} = useApi({
-    url: '/plaid/transactions/duplicates',
+    url: '/plaid/transactions/pending-confirmations',
     method: 'GET',
   });
   const {showToast} = useToast();
@@ -36,27 +71,30 @@ const useGetDuplicateTransactions = () => {
 
       const {response, error: apiError} = await makeApiCall<
         undefined,
-        DuplicateTransactionsResponse
+        PendingConfirmationsResponse
       >();
 
-      if (response?.success && response.duplicates) {
-        // Transform the transactions in each duplicate pair
-        const transformedDuplicates: DuplicateMatch[] = response.duplicates.map(
-          dup => {
-            // Transform each transaction (transformTransactions expects an array)
-            const t1Array = transformTransactions([dup.transaction1]);
-            const t2Array = transformTransactions([dup.transaction2]);
-            
+      if (response?.success && Array.isArray(response.confirmations)) {
+        const transformedDuplicates: DuplicateMatch[] = response.confirmations.map(
+          confirmation => {
+            const transaction1 = toTransaction(confirmation.newTransaction);
+            const transaction2 = toTransaction(confirmation.matchedTransaction);
+            const {similarityScore, matchType} = deriveMatchType(
+              confirmation.confidence,
+            );
+
             return {
-              transaction1: t1Array[0] || dup.transaction1 as any,
-              transaction2: t2Array[0] || dup.transaction2 as any,
-              similarityScore: dup.similarityScore,
-              matchType: dup.matchType,
-              matchReasons: dup.matchReasons,
+              confirmationId: confirmation.confirmationId,
+              transaction1,
+              transaction2,
+              similarityScore,
+              matchType,
+              matchReasons: getMatchReasons(transaction1, transaction2),
             };
           },
         );
         setDuplicateTransactions(transformedDuplicates);
+        return;
       }
 
       if (apiError) {

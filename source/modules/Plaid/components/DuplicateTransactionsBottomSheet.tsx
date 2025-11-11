@@ -15,13 +15,14 @@ import {DuplicateMatch} from '../utils/duplicateDetection';
 import TransactionItem from './AccountDetails/TransactionItem';
 import {
   useGetDuplicateTransactions,
-  useHandleDuplicateTransaction,
+  useConfirmDuplicateTransaction,
+  useGetBankTransactions,
 } from '../hooks';
-import {useGetBankTransactions} from '../hooks';
 import {format, parseISO, isToday, isYesterday} from 'date-fns';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import DuplicateTransactionsSkeleton from './DuplicateTransactionsSkeleton';
 import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';
+import useToast from '../../../hooks/useToast';
 
 interface DuplicateTransactionsBottomSheetProps {
   visible: boolean;
@@ -45,10 +46,10 @@ const DuplicateTransactionsBottomSheet: React.FC<
     fetchDuplicateTransactions,
   } = useGetDuplicateTransactions();
 
-  const {acceptDuplicate, removeDuplicate, isProcessing} =
-    useHandleDuplicateTransaction();
+  const {confirmDuplicate} = useConfirmDuplicateTransaction();
 
   const {fetchTransactions} = useGetBankTransactions();
+  const {showToast} = useToast();
 
   const [processingIds, setProcessingIds] = useState<Set<string>>(new Set());
   const hasFetchedRef = React.useRef(false);
@@ -58,26 +59,29 @@ const DuplicateTransactionsBottomSheet: React.FC<
       hasFetchedRef.current = true;
       fetchDuplicateTransactions();
     } else if (!visible) {
-      // Reset the ref when sheet closes so it can fetch again when reopened
       hasFetchedRef.current = false;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
-  const handleAcceptDuplicate = async (
+  const handleDuplicateAction = async (
     duplicate: DuplicateMatch,
-    keepTransactionId: string,
+    action: 'confirm' | 'reject',
   ) => {
-    const pairId = `${duplicate.transaction1.transactionId}-${duplicate.transaction2.transactionId}`;
-    setProcessingIds(prev => new Set(prev).add(pairId));
+    const confirmationId = duplicate.confirmationId;
+    if (!confirmationId) {
+      showToast(
+        'error',
+        'Unable to update duplicate. Missing confirmation identifier.',
+      );
+      return;
+    }
+
+    setProcessingIds(prev => new Set(prev).add(confirmationId));
 
     try {
-      const result = await acceptDuplicate({
-        transactionId: keepTransactionId,
-        duplicateTransactionId:
-          keepTransactionId === duplicate.transaction1.transactionId
-            ? duplicate.transaction2.transactionId
-            : duplicate.transaction1.transactionId,
+      const result = await confirmDuplicate({
+        confirmationId,
+        action,
       });
 
       if (result.success) {
@@ -91,39 +95,22 @@ const DuplicateTransactionsBottomSheet: React.FC<
     } finally {
       setProcessingIds(prev => {
         const next = new Set(prev);
-        next.delete(pairId);
+        next.delete(confirmationId);
         return next;
       });
     }
   };
 
-  const handleRemoveDuplicate = async (duplicate: DuplicateMatch) => {
-    const pairId = `${duplicate.transaction1.transactionId}-${duplicate.transaction2.transactionId}`;
-    setProcessingIds(prev => new Set(prev).add(pairId));
+  const handleKeepTransactions = (duplicate: DuplicateMatch) =>
+    handleDuplicateAction(duplicate, 'reject');
 
-    try {
-      // Remove the first transaction (you can modify this logic)
-      const result = await removeDuplicate({
-        transactionId: duplicate.transaction1.transactionId,
-      });
-
-      if (result.success) {
-        await fetchDuplicateTransactions();
-        await fetchTransactions();
-        onRefresh?.();
-      }
-    } finally {
-      setProcessingIds(prev => {
-        const next = new Set(prev);
-        next.delete(pairId);
-        return next;
-      });
-    }
-  };
+  const handleRemoveTransactions = (duplicate: DuplicateMatch) =>
+    handleDuplicateAction(duplicate, 'confirm');
 
   const isProcessingPair = (duplicate: DuplicateMatch) => {
-    const pairId = `${duplicate.transaction1.transactionId}-${duplicate.transaction2.transactionId}`;
-    return processingIds.has(pairId);
+    return duplicate.confirmationId
+      ? processingIds.has(duplicate.confirmationId)
+      : false;
   };
 
   // Group duplicates by date (using the first transaction's date)
@@ -194,12 +181,12 @@ const DuplicateTransactionsBottomSheet: React.FC<
         {/* Action Options - Simple pressable text */}
         <View style={styles.actionOptionsContainer}>
           <Text
-            onPress={() =>
-              handleAcceptDuplicate(
-                duplicate,
-                duplicate.transaction1.transactionId,
-              )
-            }
+            onPress={() => {
+              if (isProcessing) {
+                return;
+              }
+              handleKeepTransactions(duplicate);
+            }}
             style={styles.actionOptionText}>
             Keep Transactions
           </Text>
@@ -218,7 +205,12 @@ const DuplicateTransactionsBottomSheet: React.FC<
           </TouchableOpacity> */}
 
           <Text
-            onPress={() => handleRemoveDuplicate(duplicate)}
+            onPress={() => {
+              if (isProcessing) {
+                return;
+              }
+              handleRemoveTransactions(duplicate);
+            }}
             style={[styles.actionOptionText, styles.removeOptionText]}>
             Remove Transactions
           </Text>
