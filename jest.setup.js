@@ -56,6 +56,27 @@ jest.mock('@react-native-firebase/app', () => ({
   },
 }));
 
+jest.mock('@react-native-firebase/analytics', () => ({
+  __esModule: true,
+  default: () => ({
+    logEvent: jest.fn(),
+    setAnalyticsCollectionEnabled: jest.fn(),
+    setUserId: jest.fn(),
+    setUserProperties: jest.fn(),
+    setUserProperty: jest.fn(),
+  }),
+}));
+
+jest.mock('@react-native-firebase/crashlytics', () => ({
+  __esModule: true,
+  default: () => ({
+    log: jest.fn(),
+    recordError: jest.fn(),
+    setAttribute: jest.fn(),
+    setUserId: jest.fn(),
+  }),
+}));
+
 jest.mock('@react-native-firebase/messaging', () => () => ({
   hasPermission: jest.fn(() => Promise.resolve(true)),
   requestPermission: jest.fn(() => Promise.resolve(true)),
