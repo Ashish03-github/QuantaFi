@@ -2,10 +2,10 @@ import React, {Fragment, useCallback} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import SwitchToggle from 'react-native-switch-toggle';
-import {Dropdown, DropdownSkeleton} from '../../../components/common';
 import {BudgetChartSkeleton, useBudgetStyles} from './index';
+import BudgetChartFilters from './BudgetChartFilters';
 import {useTheme} from '../../../hooks';
-import {fontScale, scale, verticalScale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import useGetCategoryWiseBudget from '../hooks/useGetCategoryWiseBudget';
 import {CategoryExpenditure} from '../../Dashboard/types';
@@ -242,12 +242,6 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
     [setfilterDates, handleCustomFilter],
   );
 
-  const timePeriodOptions = [
-    {label: 'Last 30 days', value: '30days'},
-    {label: 'Last 6 months', value: '6months'},
-    {label: 'Last 1 year', value: '1year'},
-    {label: 'Custom Date', value: 'custom'},
-  ];
 
   const maxValue = React.useMemo(() => {
     const data = prepareBarChartData;
@@ -261,10 +255,6 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
     return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
   }, [prepareBarChartData]);
 
-  const graphTypeOptions = [
-    {label: 'Budget vs Expenses', value: 'budgetVsExpenses'},
-    {label: 'Categories', value: 'categories'},
-  ];
 
   return (
     <Fragment>
@@ -274,57 +264,16 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
         </Text>
 
         {/* Dropdowns in row format */}
-        <View style={categoryStyles.dropdownRow}>
-          {/* Graph type dropdown */}
-          {getCategoryDataLoading ? (
-            <DropdownSkeleton />
-          ) : (
-            <Dropdown
-              testID="graph-type-dropdown-categories"
-              data={graphTypeOptions}
-              dropdownPosition="top"
-              value="categories"
-              placeholder="Select Graph Type"
-              placeholderTextStyle={{fontSize: fontScale(10)}}
-              onChange={item => onGraphTypeChange(item.value)}
-              containerStyle={{
-                width: Layout.screenWidth.width / 3,
-                // marginRight: scale(60),
-              }}
-              dropDownStyle={{
-                width: Layout.screenWidth.width / 3,
-                // paddingHorizontal: 0,
-              }}
-              style={{
-                paddingVertical: verticalScale(3),
-                paddingHorizontal: scale(10),
-              }}
-              selectedTextStyle={{fontSize: fontScale(10)}}
-            />
-          )}
-
-          {/* Time period dropdown */}
-          {getCategoryDataLoading ? (
-            <DropdownSkeleton />
-          ) : (
-            <Dropdown
-              testID="categories-chart-dropdown"
-              data={timePeriodOptions}
-              dropdownPosition="top"
-              value={currentChartData}
-              placeholder="Select Period"
-              onChange={item => handleTimePeriodChange(item.value)}
-              containerStyle={{width: Layout.screenWidth.width / 3}}
-              dropDownStyle={{width: Layout.screenWidth.width / 3}}
-              style={{
-                paddingVertical: verticalScale(3),
-                paddingHorizontal: scale(10),
-                marginLeft: scale(10),
-              }}
-              selectedTextStyle={{fontSize: fontScale(10)}}
-            />
-          )}
-        </View>
+        <BudgetChartFilters
+          isLoading={getCategoryDataLoading}
+          graphType="categories"
+          currentChartData={currentChartData}
+          onGraphTypeChange={onGraphTypeChange}
+          onTimePeriodChange={handleTimePeriodChange}
+          graphTypeTestID="graph-type-dropdown-categories"
+          timePeriodTestID="categories-chart-dropdown"
+          useCategoryStyles={true}
+        />
 
         {currentChartData === 'custom' ? (
           <View style={[{marginTop: 10}]}>
@@ -369,7 +318,7 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
           <View style={categoryStyles.chartWrapper}>
             <BarChart
               data={barData}
-              width={SCREEN_WIDTH - scale(80)}
+              width={SCREEN_WIDTH - scale(100)}
               height={verticalScale(200)}
               barWidth={scale(45)}
               barBorderRadius={scale(4)}
@@ -379,8 +328,8 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
               xAxisThickness={1}
               initialSpacing={scale(30)}
               endSpacing={scale(30)}
-              xAxisColor={Colors.white}
-              yAxisColor={Colors.white}
+              xAxisColor={Colors.grey}
+              yAxisColor={Colors.grey}
               yAxisTextStyle={styles.graphLabelMarkerTextStyle}
               showVerticalLines={false}
               maxValue={maxValue || 1000}

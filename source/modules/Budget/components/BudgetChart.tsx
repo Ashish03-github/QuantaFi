@@ -6,7 +6,7 @@ import {
   LineDatasetConfig,
   LineValue,
 } from 'react-native-charts-wrapper';
-import {Chart, Dropdown, DropdownSkeleton} from '../../../components/common';
+import {Chart} from '../../../components/common';
 import {useBudgetSummaryTable} from '../hooks';
 import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
@@ -14,6 +14,7 @@ import {fontScale, scale, verticalScale} from '../../../theme/scale';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
 import BudgetCategoriesChart from './BudgetCategoriesChart';
+import BudgetChartFilters from './BudgetChartFilters';
 import {IBudgetChartDataRes} from '../types';
 
 interface BudgetChartProps {
@@ -49,17 +50,6 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
   const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
 
-  const activeCategories = [
-    {label: 'Last 30 days', value: '30days'},
-    {label: 'Last 6 months', value: '6months'},
-    {label: 'Last 1 year', value: '1year'},
-    {label: 'Custom Date', value: 'custom'},
-  ];
-
-  const graphTypeOptions = [
-    {label: 'Budget vs Expenses', value: 'budgetVsExpenses'},
-    {label: 'Categories', value: 'categories'},
-  ];
 
   const petrel = 'rgb(59, 145, 153)';
   const staticConfig: LineDatasetConfig = {
@@ -180,13 +170,14 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     return (
       <BudgetCategoriesChart
         filterDates={filterDates}
+        onGraphTypeChange={setGraphType}
         setfilterDates={setfilterDates}
         currentChartData={currentChartData}
         handleCustomFilter={handleCustomFilter}
-        onGraphTypeChange={setGraphType}
       />
     );
   }
+
 
   // Default: Budget vs Expenses view (existing implementation)
   return (
@@ -198,58 +189,15 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
           </Text>
 
           {/* Dropdowns in row format */}
-          <View style={styles.dropdown}>
-            {/* Graph type dropdown */}
-            {getChartDataLoading ? (
-              <DropdownSkeleton />
-            ) : (
-              <View style={{alignItems: 'flex-end'}}>
-                <Dropdown
-                  testID="graph-type-dropdown"
-                  data={graphTypeOptions}
-                  dropdownPosition="top"
-                  value={graphType}
-                  placeholder="Select Graph Type"
-                  onChange={item => setGraphType(item.value)}
-                  containerStyle={{width: Layout.screenWidth.width / 3}}
-                  dropDownStyle={{width: Layout.screenWidth.width / 3}}
-                  style={{
-                    paddingVertical: verticalScale(3),
-                    paddingHorizontal: scale(10),
-                  }}
-                  selectedTextStyle={{fontSize: fontScale(10)}}
-                />
-              </View>
-            )}
-
-            {/* Time period dropdown */}
-            {getChartDataLoading ? (
-              <DropdownSkeleton />
-            ) : (
-              <View style={{alignItems: 'flex-end', marginLeft: scale(8)}}>
-                <Dropdown
-                  testID="chart-dropdown"
-                  data={activeCategories}
-                  dropdownPosition="top"
-                  value={currentChartData}
-                  placeholder="Select Period"
-                  onChange={item => setCurrentChartData(item.value)}
-                  containerStyle={{
-                    width: Layout.screenWidth.width / 3.2,
-                    paddingVertical: 10,
-                  }}
-                  dropDownStyle={{
-                    width: Layout.screenWidth.width / 3.2,
-                  }}
-                  style={{
-                    paddingVertical: verticalScale(3),
-                    paddingHorizontal: scale(10),
-                  }}
-                  selectedTextStyle={{fontSize: fontScale(10)}}
-                />
-              </View>
-            )}
-          </View>
+          <BudgetChartFilters
+            isLoading={getChartDataLoading}
+            graphType={graphType}
+            currentChartData={currentChartData}
+            onGraphTypeChange={setGraphType}
+            onTimePeriodChange={setCurrentChartData}
+            graphTypeTestID="graph-type-dropdown"
+            timePeriodTestID="chart-dropdown"
+          />
 
           {currentChartData === 'custom' ? (
             <View style={[{marginTop: 10}]}>
