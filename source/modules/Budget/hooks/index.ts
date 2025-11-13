@@ -4,3 +4,4 @@ export { default as useGetCategory } from './useGetCategory';
 export { default as useUpdateBudget } from './useUpdateBudget';
 export { default as useDeleteBudget } from './useDeleteBudget';
 export { default as useBudgetSummaryTable } from './useBudgetSummaryTable';
+export { default as useGetCategoryWiseBudget } from './useGetCategoryWiseBudget';

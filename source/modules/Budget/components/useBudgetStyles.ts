@@ -1,18 +1,18 @@
-import {View, Text, StyleSheet} from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {useTheme} from '../../../hooks';
-import { moderateScale, scale, verticalScale } from '../../../theme/scale';
+import { ThemeColors, ThemeFonts, ThemeLayout } from '../../../theme/theme.type';
+import { useTheme } from '../../../hooks';
+import { fontScale, moderateScale, scale, verticalScale } from '../../../theme/scale';
 import { isPlatformIos } from '../../../utils/helper';
 
 const useBudgetStyles = () => {
-  const {Colors, Fonts, Layout} = useTheme();
+  const { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
 
-  return {styles};
+  return { styles };
 };
 
 const stylesFn = (
@@ -70,7 +70,7 @@ const stylesFn = (
       marginHorizontal: 10,
     },
 
-    chartContainer: {paddingBottom: scale(20)},
+    chartContainer: { paddingBottom: scale(20) },
     heading: {
       ...Fonts.font500,
       ...Fonts.mediumFontSize,
@@ -80,32 +80,38 @@ const stylesFn = (
       ...Fonts.font500,
       ...Fonts.smallFontSize,
       color: Colors.white,
+      marginRight: scale(10)
     },
     dropdown: {
       ...Layout.row,
       ...Layout.alignItemsCenter,
-      ...Layout.justifyContentBetween,
+      ...Layout.justifyContentEnd,
       marginTop: 10,
+      // backgroundColor: 'red'
     },
     legend: {
-      ...Layout.rowHCenter,
-      marginTop:verticalScale(5),
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      // backgroundColor: "red"
+      // marginTop: verticalScale(5),
     },
     legendBox: {
-      height: 17,
-      width: 13,
-      borderRadius: 5,
+      height: scale(10),
+      width: scale(10),
+      borderRadius: scale(2),
+      marginHorizontal: scale(5)
     },
     legendText: {
       ...Fonts.font500,
-      ...Fonts.smallFontSize,
+      fontSize: fontScale(10),
+      marginTop: scale(3),
       color: Colors.white,
-      marginLeft: 5,
+      // marginLeft: 5,
     },
 
     tavleContainer: {
       marginTop: 15,
-      paddingBottom:scale(10),
+      paddingBottom: scale(10),
     },
     rowBox: {
       borderBottomWidth: 1,
@@ -125,18 +131,18 @@ const stylesFn = (
       color: Colors.white,
       textAlign: 'right',
     },
-    graphLabelContainerStyle:{
+    graphLabelContainerStyle: {
       marginBottom: verticalScale(-20),
       marginLeft: moderateScale(-22),
       // position:"absolute"
     },
-    graphLabelMarkerTextStyle:{
-      ...Fonts.sz10,
+    graphLabelMarkerTextStyle: {
+      ...Fonts.sz9,
       ...Fonts.font500Italic,
-      color:Colors.white,
-      zIndex:10001,
+      color: Colors.white,
+      zIndex: 10001,
     },
-    graphLabelContainerWithoutValue:{
+    graphLabelContainerWithoutValue: {
       marginBottom: verticalScale(16),
       marginLeft: moderateScale(-22),
       // position:"absolute"

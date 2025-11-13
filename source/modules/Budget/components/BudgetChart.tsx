@@ -10,8 +10,10 @@ import {Chart, Dropdown, DropdownSkeleton} from '../../../components/common';
 import {useBudgetSummaryTable} from '../hooks';
 import {useTheme} from '../../../hooks';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
+import {fontScale, scale, verticalScale} from '../../../theme/scale';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
+import BudgetCategoriesChart from './BudgetCategoriesChart';
 import {IBudgetChartDataRes} from '../types';
 
 interface BudgetChartProps {
@@ -39,6 +41,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
 }) => {
   const [currentChartData, setCurrentChartData] =
     React.useState<string>('6months');
+  const [graphType, setGraphType] = React.useState<string>('budgetVsExpenses');
 
   const [chartDatasets, setChartDatasets] = React.useState<LineDataset[]>([]);
   const {getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted} =
@@ -51,6 +54,11 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     {label: 'Last 6 months', value: '6months'},
     {label: 'Last 1 year', value: '1year'},
     {label: 'Custom Date', value: 'custom'},
+  ];
+
+  const graphTypeOptions = [
+    {label: 'Budget vs Expenses', value: 'budgetVsExpenses'},
+    {label: 'Categories', value: 'categories'},
   ];
 
   const petrel = 'rgb(59, 145, 153)';
@@ -167,6 +175,20 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
     }, [currentChartData]),
   );
 
+  // If categories view is selected, show the new component
+  if (graphType === 'categories') {
+    return (
+      <BudgetCategoriesChart
+        filterDates={filterDates}
+        setfilterDates={setfilterDates}
+        currentChartData={currentChartData}
+        handleCustomFilter={handleCustomFilter}
+        onGraphTypeChange={setGraphType}
+      />
+    );
+  }
+
+  // Default: Budget vs Expenses view (existing implementation)
   return (
     <Fragment>
       {summaryTableDataFormatted.length > 0 ? (
@@ -175,35 +197,73 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
             Expenses against the projected budget
           </Text>
 
+          {/* Dropdowns in row format */}
           <View style={styles.dropdown}>
+            {/* Graph type dropdown */}
             {getChartDataLoading ? (
               <DropdownSkeleton />
             ) : (
-              <View>
+              <View style={{alignItems: 'flex-end'}}>
+                <Dropdown
+                  testID="graph-type-dropdown"
+                  data={graphTypeOptions}
+                  dropdownPosition="top"
+                  value={graphType}
+                  placeholder="Select Graph Type"
+                  onChange={item => setGraphType(item.value)}
+                  containerStyle={{width: Layout.screenWidth.width / 3}}
+                  dropDownStyle={{width: Layout.screenWidth.width / 3}}
+                  style={{
+                    paddingVertical: verticalScale(3),
+                    paddingHorizontal: scale(10),
+                  }}
+                  selectedTextStyle={{fontSize: fontScale(10)}}
+                />
+              </View>
+            )}
+
+            {/* Time period dropdown */}
+            {getChartDataLoading ? (
+              <DropdownSkeleton />
+            ) : (
+              <View style={{alignItems: 'flex-end', marginLeft: scale(8)}}>
                 <Dropdown
                   testID="chart-dropdown"
                   data={activeCategories}
                   dropdownPosition="top"
                   value={currentChartData}
-                  placeholder="Select Category"
+                  placeholder="Select Period"
                   onChange={item => setCurrentChartData(item.value)}
-                  containerStyle={{width: Layout.screenWidth.width / 2}}
-                  dropDownStyle={{width: Layout.screenWidth.width / 3}}
-                  style={{paddingVertical: 5}}
+                  containerStyle={{
+                    width: Layout.screenWidth.width / 3.2,
+                    paddingVertical: 10,
+                  }}
+                  dropDownStyle={{
+                    width: Layout.screenWidth.width / 3.2,
+                  }}
+                  style={{
+                    paddingVertical: verticalScale(3),
+                    paddingHorizontal: scale(10),
+                  }}
+                  selectedTextStyle={{fontSize: fontScale(10)}}
                 />
-                {currentChartData === 'custom' ? (
-                  <View style={[{marginTop: 10}]}>
-                    <Text testID="start-date" style={styles.subHeading}>
-                      Start Date: {filterDates.startDate}
-                    </Text>
-                    <Text testID="end-date" style={styles.subHeading}>
-                      End Date: {filterDates.endDate}
-                    </Text>
-                  </View>
-                ) : null}
               </View>
             )}
+          </View>
 
+          {currentChartData === 'custom' ? (
+            <View style={[{marginTop: 10}]}>
+              <Text testID="start-date" style={styles.subHeading}>
+                Start Date: {filterDates.startDate}
+              </Text>
+              <Text testID="end-date" style={styles.subHeading}>
+                End Date: {filterDates.endDate}
+              </Text>
+            </View>
+          ) : null}
+
+          {/* Legend */}
+          <View style={styles.dropdown}>
             <View>
               <View style={styles.legend}>
                 <View
