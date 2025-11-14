@@ -16,6 +16,7 @@ import BudgetChartSkeleton from './BudgetChartSkeleton';
 import BudgetCategoriesChart from './BudgetCategoriesChart';
 import BudgetChartFilters from './BudgetChartFilters';
 import {IBudgetChartDataRes} from '../types';
+import {CategoryTransactionsDetails} from './CategoryTransactionsSheet';
 
 interface BudgetChartProps {
   chartData?: IBudgetChartDataRes;
@@ -31,6 +32,7 @@ interface BudgetChartProps {
     }>
   >;
   handleCustomFilter: () => void;
+  onCategoryDrillDown?: (details: CategoryTransactionsDetails) => void;
 }
 
 const BudgetChart: React.FC<BudgetChartProps> = ({
@@ -39,6 +41,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
   setfilterDates,
   handleCustomFilter,
   getChartDataLoading,
+  onCategoryDrillDown,
 }) => {
   const [currentChartData, setCurrentChartData] =
     React.useState<string>('6months');
@@ -174,6 +177,7 @@ const BudgetChart: React.FC<BudgetChartProps> = ({
         setfilterDates={setfilterDates}
         currentChartData={currentChartData}
         handleCustomFilter={handleCustomFilter}
+        onCategoryPress={onCategoryDrillDown}
       />
     );
   }

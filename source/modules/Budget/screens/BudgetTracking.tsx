@@ -18,6 +18,9 @@ import {
   DeleteBudget,
   useBudgetStyles,
 } from '../components';
+import CategoryTransactionsSheet, {
+  CategoryTransactionsDetails,
+} from '../components/CategoryTransactionsSheet';
 import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../types';
 import {getMonthIndex, getMonthName} from '../../../utils/datetime';
@@ -37,7 +40,12 @@ interface IDeleteBudget {
   text: string;
 }
 
-export type BottomSheetType = 'addEdit' | 'delete' | 'calendar' | '';
+export type BottomSheetType =
+  | 'addEdit'
+  | 'delete'
+  | 'calendar'
+  | 'categoryTransactions'
+  | '';
 
 const BudgetTrackingScreen = () => {
   const [currentBudget, setCurrentBudget] = React.useState<
@@ -74,6 +82,8 @@ const BudgetTrackingScreen = () => {
     categoryId: '',
     text: '',
   });
+  const [selectedCategoryTransactions, setSelectedCategoryTransactions] =
+    React.useState<CategoryTransactionsDetails | null>(null);
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -409,6 +419,24 @@ const BudgetTrackingScreen = () => {
         returnValue.contentHeight = scale(210);
         break;
 
+      case 'categoryTransactions':
+        returnValue.text = '  ';
+        // returnValue.text = 'Budget Wise Categories';
+        returnValue.handleClose = () => {
+          setCurrentBottomSheet('');
+          setSelectedCategoryTransactions(null);
+        };
+        returnValue.contentHeight = verticalScale(650);
+        returnValue.content = (
+          <CategoryTransactionsSheet
+            categoryName={selectedCategoryTransactions?.category}
+            budgeted={selectedCategoryTransactions?.budgeted}
+            totalSpent={selectedCategoryTransactions?.totalSpent}
+            transactions={selectedCategoryTransactions?.transactions || []}
+          />
+        );
+        break;
+
       default:
         returnValue.text = '';
         break;
@@ -524,6 +552,10 @@ const BudgetTrackingScreen = () => {
           handleCustomFilter={() => {
             setCurrentBottomSheet('calendar');
             CrashReporter.logEvent('BottomSheet Opened', {type: 'calendar'});
+          }}
+          onCategoryDrillDown={details => {
+            setSelectedCategoryTransactions(details);
+            setCurrentBottomSheet('categoryTransactions');
           }}
         />
 
