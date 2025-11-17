@@ -1,14 +1,14 @@
 import React, {useCallback, useMemo} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import {useBudgetStyles} from './index';
-import {useTheme} from '../../../hooks';
-import {fontScale, scale, verticalScale} from '../../../theme/scale';
-import {SCREEN_WIDTH} from '../../../theme/layout';
-import {CategoryExpenditure} from '../../Dashboard/types';
+import {useBudgetStyles} from '../index';
+import {useTheme} from '../../../../hooks';
+import {fontScale, scale, verticalScale} from '../../../../theme/scale';
+import {SCREEN_WIDTH} from '../../../../theme/layout';
+import {CategoryExpenditure} from '../../../Dashboard/types';
 import {
   CategoryTransaction,
   CategoryTransactionsDetails,
-} from './CategoryTransactionsSheet';
+} from '../CategoryTransactionsSheet';
 import {
   VictoryBar,
   VictoryChart,
@@ -145,6 +145,29 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
   }, [victoryData]);
 
+  // Create event handler for bar press
+  const createBarPressHandler = useCallback(
+    () => ({
+      target: 'data' as const,
+      eventHandlers: {
+        onPress: () => {
+          return [
+            {
+              target: 'data' as const,
+              mutation: (props: any) => {
+                const item = props.datum.originalItem;
+                if (item) {
+                  handleCategoryPress(item);
+                }
+              },
+            },
+          ];
+        },
+      },
+    }),
+    [handleCategoryPress],
+  );
+
   return (
     <View>
       {/* Bar Chart */}
@@ -210,6 +233,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
                     }}
                   />
                 }
+                events={[createBarPressHandler()]}
                 animate={{
                   duration: 400,
                   onLoad: {duration: 400},

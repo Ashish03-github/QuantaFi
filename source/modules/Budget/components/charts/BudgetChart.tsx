@@ -245,19 +245,19 @@
 
 import {View, Text, processColor} from 'react-native';
 import React, {Fragment, useCallback} from 'react';
-import useBudgetStyles from './useBudgetStyles';
+import useBudgetStyles from '../useBudgetStyles';
 import {
   LineDataset,
   LineDatasetConfig,
   LineValue,
 } from 'react-native-charts-wrapper';
-import {Chart, Dropdown, DropdownSkeleton} from '../../../components/common';
-import {useBudgetSummaryTable} from '../hooks';
-import {useTheme} from '../../../hooks';
-import {SCREEN_HEIGHT} from '../../../theme/layout';
+import {Chart, Dropdown, DropdownSkeleton} from '../../../../components/common';
+import {useBudgetSummaryTable} from '../../hooks';
+import {useTheme} from '../../../../hooks';
+import {SCREEN_HEIGHT} from '../../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import BudgetChartSkeleton from './BudgetChartSkeleton';
-import {IBudgetChartDataRes} from '../types';
+import {IBudgetChartDataRes} from '../../types';
 
 interface BudgetChartProps {
   chartData?: IBudgetChartDataRes;

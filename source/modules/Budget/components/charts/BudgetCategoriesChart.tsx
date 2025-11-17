@@ -1,20 +1,20 @@
 import React, {Fragment, useCallback, useMemo} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import SwitchToggle from 'react-native-switch-toggle';
-import {BudgetChartSkeleton, useBudgetStyles} from './index';
+import {BudgetChartSkeleton, useBudgetStyles} from '../index';
 import BudgetChartFilters from './BudgetChartFilters';
-import {useTheme} from '../../../hooks';
-import {scale, verticalScale, fontScale} from '../../../theme/scale';
-import useGetCategoryWiseBudget from '../hooks/useGetCategoryWiseBudget';
-import {CategoryExpenditure} from '../../Dashboard/types';
+import {useTheme} from '../../../../hooks';
+import {scale, verticalScale, fontScale} from '../../../../theme/scale';
+import useGetCategoryWiseBudget from '../../hooks/useGetCategoryWiseBudget';
+import {CategoryExpenditure} from '../../../Dashboard/types';
 import {
   CategoryTransaction,
   CategoryTransactionsDetails,
-} from './CategoryTransactionsSheet';
+} from '../CategoryTransactionsSheet';
 import CategoryBudgetChart from './CategoryBudgetChart';
 import CategoryComparisonChart from './CategoryComparisonChart';
 
-interface CategoryGraphViewProps {
+interface BudgetCategoriesChartProps {
   filterDates: {
     startDate: string;
     endDate: string;
@@ -25,7 +25,9 @@ interface CategoryGraphViewProps {
       endDate: string;
     }>
   >;
+  currentChartData: string;
   handleCustomFilter: () => void;
+  onGraphTypeChange: (type: string) => void;
   onCategoryPress?: (details: CategoryTransactionsDetails) => void;
 }
 
@@ -33,17 +35,27 @@ interface CategoryWithTransactions extends CategoryExpenditure {
   transactions?: CategoryTransaction[];
 }
 
-const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
+const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
   filterDates,
   setfilterDates,
+  currentChartData: initialChartData,
   handleCustomFilter,
+  onGraphTypeChange,
   onCategoryPress,
 }) => {
   const [showLastMonth, setShowLastMonth] = React.useState(false);
-  const [currentChartData, setCurrentChartData] =
-    React.useState<string>('6months');
-  const {Colors, Layout, Fonts} = useTheme();
+  const [currentChartData, setCurrentChartData] = React.useState(
+    initialChartData || '6months',
+  );
+  const {Colors, Layout} = useTheme();
   const {styles} = useBudgetStyles();
+
+  // Sync with prop changes
+  React.useEffect(() => {
+    if (initialChartData) {
+      setCurrentChartData(initialChartData);
+    }
+  }, [initialChartData]);
 
   // Calculate previous month dates for comparison
   const previousMonthDates = useMemo(() => {
@@ -83,13 +95,17 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
 
   // Fetch previous month data only when toggle is enabled and dates are valid
   const shouldFetchPreviousMonth =
-    showLastMonth && previousMonthDates.startDate && previousMonthDates.endDate;
+    showLastMonth &&
+    previousMonthDates.startDate &&
+    previousMonthDates.endDate;
 
   const {
     categoryData: previousMonthData,
     getCategoryDataLoading: getPreviousMonthLoading,
   } = useGetCategoryWiseBudget({
-    startDate: shouldFetchPreviousMonth ? previousMonthDates.startDate : '',
+    startDate: shouldFetchPreviousMonth
+      ? previousMonthDates.startDate
+      : '',
     endDate: shouldFetchPreviousMonth ? previousMonthDates.endDate : '',
     currentChartData,
   });
@@ -178,24 +194,25 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     [setfilterDates, handleCustomFilter],
   );
 
+
   return (
     <Fragment>
       <View style={styles.chartContainer}>
         <Text style={styles.heading}>Your Monthly Budget</Text>
 
         {/* Dropdowns in row format */}
-        {/* <BudgetChartFilters
+        <BudgetChartFilters
           isLoading={getCategoryDataLoading}
           graphType="categories"
           currentChartData={currentChartData}
-          onGraphTypeChange={() => {}}
+          onGraphTypeChange={onGraphTypeChange}
           onTimePeriodChange={handleTimePeriodChange}
           graphTypeTestID="graph-type-dropdown-categories"
           timePeriodTestID="categories-chart-dropdown"
           useCategoryStyles={true}
-        /> */}
+        />
 
-        {/* {currentChartData === 'custom' ? (
+        {currentChartData === 'custom' ? (
           <View style={[{marginTop: 10}]}>
             <Text testID="start-date" style={styles.subHeading}>
               Start Date: {filterDates.startDate}
@@ -204,17 +221,11 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
               End Date: {filterDates.endDate}
             </Text>
           </View>
-        ) : null} */}
+        ) : null}
 
         {/* Toggle Button for Show Last Month */}
         <View style={categoryStyles.toggleContainer}>
-          <Text
-            style={[
-              categoryStyles.toggleLabel,
-              {...Fonts.font500, ...Fonts.sz12},
-            ]}>
-            Show last month
-          </Text>
+          <Text style={categoryStyles.toggleLabel}>Show last month</Text>
           <SwitchToggle
             testID="show-last-month-toggle"
             switchOn={showLastMonth}
@@ -224,8 +235,8 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
             backgroundColorOn={Colors.primaryColor || '#88E1FA'}
             backgroundColorOff={Colors.grey || '#6C6C6C'}
             containerStyle={{
-              width: scale(40),
-              height: verticalScale(20),
+              width: scale(50),
+              height: verticalScale(28),
               borderRadius: 25,
               padding: showLastMonth ? scale(5) : 0,
             }}
@@ -234,8 +245,7 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
         </View>
 
         {/* Show Chart Based on Toggle */}
-        {getCategoryDataLoading ||
-        (showLastMonth && getPreviousMonthLoading) ? (
+        {getCategoryDataLoading || (showLastMonth && getPreviousMonthLoading) ? (
           <BudgetChartSkeleton />
         ) : showLastMonth ? (
           <CategoryComparisonChart
@@ -250,6 +260,16 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
           />
         )}
       </View>
+
+      {/* <CategoryTransactionsSheet
+        visible={showTransactionsSheet}
+        categoryName={selectedCategoryDetails?.category}
+        budgeted={selectedCategoryDetails?.budgeted}
+        totalSpent={selectedCategoryDetails?.totalSpent}
+        transactions={selectedCategoryDetails?.transactions || []}
+        onClose={closeTransactionsSheet}
+        onEditTransaction={handleEditTransaction}
+      /> */}
     </Fragment>
   );
 };
@@ -264,14 +284,23 @@ const categoryStyles = StyleSheet.create({
   },
   toggleLabel: {
     color: '#FFFFFF',
-    // fontSize: fontScale(14),
-    // fontWeight: '500',
+    fontSize: fontScale(14),
+    fontWeight: '500',
   },
   toggleButtonCircle: {
-    width: scale(16),
-    height: scale(16),
+    width: scale(20),
+    height: scale(20),
     borderRadius: scale(10),
+  },
+  dropdownRow: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginVertical: scale(10),
+  },
+  dropdownContainer: {
+    flex: 1,
   },
 });
 
-export default CategoryGraphView;
+export default BudgetCategoriesChart;

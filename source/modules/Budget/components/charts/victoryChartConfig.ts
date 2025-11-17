@@ -1,5 +1,5 @@
-import { scale, verticalScale } from '../../../theme/scale';
-import { ThemeColors, ThemeFonts } from '../../../theme/theme.type';
+import { scale, verticalScale } from '../../../../theme/scale';
+import { ThemeColors, ThemeFonts } from '../../../../theme/theme.type';
 
 export interface VictoryChartConfig {
   domainPadding: { x: number; y: number };

@@ -1,9 +1,9 @@
 import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
-import {useTheme} from '../../../hooks';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
-import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../theme/layout';
+import {useTheme} from '../../../../hooks';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../../../theme/layout';
 
 interface BudgetChartSkeletonProps {
   testID?:string

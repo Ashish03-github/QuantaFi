@@ -7,15 +7,15 @@ import {
   VictoryLabel,
   VictoryAxis,
 } from 'victory-native';
-import {useBudgetStyles} from './index';
-import {useTheme} from '../../../hooks';
-import {fontScale, scale, verticalScale} from '../../../theme/scale';
-import {SCREEN_WIDTH} from '../../../theme/layout';
-import {CategoryExpenditure} from '../../Dashboard/types';
+import {useBudgetStyles} from '../index';
+import {useTheme} from '../../../../hooks';
+import {fontScale, scale, verticalScale} from '../../../../theme/scale';
+import {SCREEN_WIDTH} from '../../../../theme/layout';
+import {CategoryExpenditure} from '../../../Dashboard/types';
 import {
   CategoryTransaction,
   CategoryTransactionsDetails,
-} from './CategoryTransactionsSheet';
+} from '../CategoryTransactionsSheet';
 import {getComparisonChartConfig} from './victoryChartConfig';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
@@ -310,28 +310,8 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     return calculatedWidth;
   }, [currentMonthVictoryData.length, chartConfig]);
 
-  // Create event handler for bar press
-  const createBarPressHandler = useCallback(
-    () => ({
-      target: 'data' as const,
-      eventHandlers: {
-        onPress: () => {
-          return [
-            {
-              target: 'data' as const,
-              mutation: (props: any) => {
-                const item = props.datum.originalItem;
-                if (item) {
-                  handleCategoryPress(item);
-                }
-              },
-            },
-          ];
-        },
-      },
-    }),
-    [handleCategoryPress],
-  );
+  // Event handler removed - CategoryComparisonChart bars should not open transactions sheet
+  // Only CategoryBudgetChart should open the sheet when bars are clicked
 
   return (
     <View>
@@ -388,7 +368,6 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       }}
                     />
                   }
-                  events={[createBarPressHandler()]}
                   animate={chartConfig.animation}
                 />
 
@@ -414,7 +393,6 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       }}
                     />
                   }
-                  events={[createBarPressHandler()]}
                   animate={chartConfig.animation}
                 />
               </VictoryGroup>

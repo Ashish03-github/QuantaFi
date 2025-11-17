@@ -1,9 +1,9 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
-import {Dropdown, DropdownSkeleton} from '../../../components/common';
-import {useTheme} from '../../../hooks';
-import {fontScale, scale, verticalScale} from '../../../theme/scale';
-import useBudgetStyles from './useBudgetStyles';
+import {Dropdown, DropdownSkeleton} from '../../../../components/common';
+import {useTheme} from '../../../../hooks';
+import {fontScale, scale, verticalScale} from '../../../../theme/scale';
+import useBudgetStyles from '../useBudgetStyles';
 
 export const TIME_PERIOD_OPTIONS = [
   {label: 'Last 30 days', value: '30days'},
