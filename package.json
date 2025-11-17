@@ -69,6 +69,7 @@
     "react-redux": "^9.2.0",
     "redux-mock-store": "^1.5.5",
     "redux-thunk": "^3.1.0",
+    "victory-native": "^37.3.6",
     "zustand": "^5.0.3"
   },
   "devDependencies": {

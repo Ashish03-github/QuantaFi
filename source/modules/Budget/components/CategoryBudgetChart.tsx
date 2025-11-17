@@ -1,0 +1,287 @@
+import React, {useCallback, useMemo} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import {useBudgetStyles} from './index';
+import {useTheme} from '../../../hooks';
+import {fontScale, scale, verticalScale} from '../../../theme/scale';
+import {SCREEN_WIDTH} from '../../../theme/layout';
+import {CategoryExpenditure} from '../../Dashboard/types';
+import {
+  CategoryTransaction,
+  CategoryTransactionsDetails,
+} from './CategoryTransactionsSheet';
+import {
+  VictoryBar,
+  VictoryChart,
+  VictoryGroup,
+  VictoryTheme,
+  VictoryAxis,
+  VictoryLabel,
+} from 'victory-native';
+
+interface CategoryWithTransactions extends CategoryExpenditure {
+  transactions?: CategoryTransaction[];
+}
+
+interface CategoryBudgetChartProps {
+  displayData: CategoryWithTransactions[];
+  onCategoryPress?: (details: CategoryTransactionsDetails) => void;
+}
+
+const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
+  displayData,
+  onCategoryPress,
+}) => {
+  const {Colors, Fonts} = useTheme();
+  const {styles} = useBudgetStyles();
+
+  // Calculate color based on spending percentage
+  const getBarColor = React.useCallback(
+    (actualSpent: number, budgeted: number): string => {
+      if (!budgeted || budgeted === 0) return Colors.grey || '#6C6C6C';
+
+      const percentage = (actualSpent / budgeted) * 100;
+
+      // Green for < 80%
+      if (percentage < 80) {
+        return Colors.green || '#4ED28B';
+      }
+      // Yellow for 80-100%
+      if (percentage >= 80 && percentage <= 100) {
+        return '#FFD700'; // Yellow/Gold
+      }
+      // Orange/Red for > 100%
+      return Colors.orange || '#FF7B01'; // Orange to match the image
+    },
+    [Colors],
+  );
+
+  // Prepare single bar chart data with color coding
+  const handleCategoryPress = useCallback(
+    (item: CategoryWithTransactions) => {
+      onCategoryPress?.({
+        category: item.category,
+        budgeted: item.budgeted || 0,
+        totalSpent: item.totalSpent || 0,
+        transactions: item.transactions || [],
+      });
+    },
+    [onCategoryPress],
+  );
+
+  // Transform data to Victory format with dummy data if empty
+  const victoryData = useMemo(() => {
+    // Use dummy data if displayData is empty
+    const dataToUse =
+      !displayData || displayData.length === 0
+        ? [
+            {
+              category: 'Groceries',
+              totalSpent: 750,
+              budgeted: 1000,
+            },
+            {
+              category: 'Utilities',
+              totalSpent: 425,
+              budgeted: 500,
+            },
+            {
+              category: 'Shopping',
+              totalSpent: 405,
+              budgeted: 450,
+            },
+            {
+              category: 'Entertainment',
+              totalSpent: 180,
+              budgeted: 150,
+            },
+          ]
+        : displayData;
+
+    return dataToUse.map((item: CategoryWithTransactions | any) => {
+      const actualSpent = item.totalSpent || 0;
+      const budgeted = item.budgeted || 0;
+
+      // Get color based on percentage
+      const color = getBarColor(actualSpent, budgeted);
+
+      // Handle long category names - split into two lines if needed (like "Entertai-ment")
+      let label = item.category;
+      if (label.length > 10) {
+        // Split long labels into two lines
+        const midPoint = Math.ceil(label.length / 2);
+        const spaceIndex = label.lastIndexOf(' ', midPoint);
+        if (spaceIndex > 0) {
+          label =
+            label.substring(0, spaceIndex) +
+            '\n' +
+            label.substring(spaceIndex + 1);
+        } else {
+          // Split at midpoint if no space found
+          label =
+            label.substring(0, midPoint) + '-\n' + label.substring(midPoint);
+        }
+      }
+
+      return {
+        x: label || item.category, // Category label for x-axis
+        y: actualSpent || 0, // Bar height shows actual spent amount
+        color: color || Colors.grey || '#6C6C6C', // Color based on percentage
+        actualSpent,
+        budgeted,
+        originalItem: item, // Keep reference for onPress
+      };
+    });
+  }, [displayData, Colors, getBarColor]);
+
+  const maxValue = useMemo(() => {
+    if (!victoryData || !Array.isArray(victoryData) || victoryData.length === 0)
+      return 1000;
+    const values = victoryData
+      .map((item: any) => (item && item.y) || 0)
+      .filter((v: number) => !isNaN(v) && isFinite(v));
+    if (values.length === 0) return 1000;
+    const maxVal = Math.max(...values);
+    // Add 20% padding to max value for better visualization
+    return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
+  }, [victoryData]);
+
+  return (
+    <View>
+      {/* Bar Chart */}
+      {victoryData && victoryData.length > 0 ? (
+        <View style={categoryStyles.chartWrapper}>
+          <VictoryChart
+            domainPadding={{x: scale(50), y: verticalScale(40)}}
+            domain={{y: [0, maxValue]}}
+            padding={{
+              left: scale(40),
+              right: scale(40),
+              top: scale(20),
+              bottom: scale(30),
+            }}>
+            <VictoryAxis
+              dependentAxis
+              tickFormat={t => `$${t}`}
+              style={{
+                axis: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
+                ticks: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
+                tickLabels: {
+                  fill: Colors.lightGrey,
+                  ...Fonts.font500,
+                  ...Fonts.sz10,
+                },
+              }}
+            />
+
+            <VictoryAxis
+              tickFormat={t => t}
+              style={{
+                axis: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
+                // grid: {stroke: 'transparent'},
+                ticks: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
+                tickLabels: {
+                  fill: Colors.lightGrey,
+                  ...Fonts.font500,
+                  ...Fonts.sz10,
+                },
+              }}
+            />
+            <VictoryGroup offset={scale(20)}>
+              <VictoryBar
+                data={victoryData}
+                barWidth={scale(45)}
+                cornerRadius={scale(3)}
+                style={{
+                  data: {
+                    fill: ({datum}: any) => datum.color,
+                    // borderRadius: 30,
+                  },
+                }}
+                labels={({datum}: any) =>
+                  `$${datum.actualSpent?.toFixed(0) || 0}`
+                }
+                labelComponent={
+                  <VictoryLabel
+                    dy={-5}
+                    style={{
+                      fill: Colors.lightGrey,
+                      ...Fonts.font400,
+                      ...Fonts.sz10,
+                    }}
+                  />
+                }
+                animate={{
+                  duration: 400,
+                  onLoad: {duration: 400},
+                }}
+              />
+            </VictoryGroup>
+          </VictoryChart>
+        </View>
+      ) : (
+        <View style={categoryStyles.noDataContainer}>
+          <Text style={styles.nodata}>No category data available</Text>
+        </View>
+      )}
+
+      <Text
+        style={[categoryStyles.statusLabel, {...Fonts.font500, ...Fonts.sz12}]}>
+        Status
+      </Text>
+      <View style={categoryStyles.statusLegendRow}>
+        <View style={styles.legend}>
+          <View
+            style={[
+              styles.legendBox,
+              {backgroundColor: Colors.green || '#4ED28B'},
+            ]}
+          />
+          <Text style={styles.legendText}>&lt; 80%</Text>
+        </View>
+        <View style={styles.legend}>
+          <View style={[styles.legendBox, {backgroundColor: '#FFD700'}]} />
+          <Text style={styles.legendText}>80 - 100%</Text>
+        </View>
+        <View style={styles.legend}>
+          <View
+            style={[
+              styles.legendBox,
+              {backgroundColor: Colors.orange || '#FF7B01'},
+            ]}
+          />
+          <Text style={styles.legendText}>&gt; 100%</Text>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+const categoryStyles = StyleSheet.create({
+  chartWrapper: {
+    // marginTop: verticalScale(20),
+  },
+  categoryLabelText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '500',
+  },
+  noDataContainer: {
+    height: verticalScale(150),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  statusLegendRow: {
+    marginTop: scale(5),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-evenly',
+    flexWrap: 'wrap',
+  },
+  statusLabel: {
+    color: '#FFFFFF',
+    fontSize: fontScale(14),
+    fontWeight: '500',
+  },
+});
+
+export default CategoryBudgetChart;
