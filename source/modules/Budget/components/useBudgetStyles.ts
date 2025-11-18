@@ -300,6 +300,40 @@ const stylesFn = (
       marginLeft: moderateScale(-22),
       // position:"absolute"
     },
+    historyItem: {
+      width: "100%",
+      marginBottom: 0,
+      flexDirection: "row",
+      borderBottomWidth: 1,
+      // backgroundColor: 'red',
+      paddingVertical: verticalScale(16),
+    },
+    historyCategory: {
+      ...Fonts.font500,
+      ...Fonts.defaultFontSize,
+      color: Colors.white,
+    },
+    historyNetChange: {
+      ...Fonts.font600,
+      ...Fonts.defaultFontSize,
+    },
+    historyBudgetChange: {
+      ...Fonts.font500,
+      ...Fonts.sz12,
+      color: Colors.white,
+    },
+    historyReason: {
+      ...Fonts.font400,
+      ...Fonts.sz12,
+      color: Colors.lightGrey,
+      // marginTop: verticalScale(4),
+      // marginBottom: verticalScale(4),
+    },
+    historyDate: {
+      ...Fonts.font400,
+      ...Fonts.sz11,
+      color: Colors.lightGrey,
+    },
   });
 
 export default useBudgetStyles;

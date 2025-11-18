@@ -11,3 +11,4 @@ export { default as DeleteBudget } from './DeleteBudget';
 export { default as Loader } from './Loader';
 export { default as BudgetChartSkeleton } from './charts/BudgetChartSkeleton';
 export { default as useBudgetStyles } from './useBudgetStyles';
+export { HistoryItem, HistoryItemList } from './history';

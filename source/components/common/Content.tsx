@@ -173,7 +173,11 @@ const Content: FC<ContentProps> = props => {
           label={props.bottomButtonLabel ? props.bottomButtonLabel : ''}
           onPress={props.bottomButtonOnPress}
           withGradient={false}
-          style={{borderRadius: 100}}
+          style={{
+            borderRadius: 100,
+            marginHorizontal: scale(16),
+            marginBottom: verticalScale(16),
+          }}
           textStyle={Fonts.mediumFontSize}
         />
       ) : null}

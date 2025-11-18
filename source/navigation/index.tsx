@@ -63,7 +63,7 @@ import {ReportingScreen} from '../modules/Reporting';
 import {ExpensesScreen} from '../modules/Expenses';
 import Savings from '../modules/Savings/screens/Savings';
 import {DebtManagementScreen, AddDebtScreen} from '../modules/Debt';
-import {BudgetTrackingScreen} from '../modules/Budget';
+import {BudgetTrackingScreen, BudgetHistoryScreen} from '../modules/Budget';
 import {
   SetupBudgetScreen,
   StartScreen,
@@ -97,6 +97,7 @@ export type RootDrawerParamList = {
   SetupBudget?: undefined;
   Home: undefined;
   Budget: undefined;
+  BudgetHistory: undefined;
   Expenses: undefined;
   Debt?: undefined;
   AddDebt: {id?: string};
@@ -189,6 +190,7 @@ function Root() {
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
+      <Drawer.Screen name="BudgetHistory" component={BudgetHistoryScreen} />
       <Drawer.Screen name="Notifications" component={NotificationScreen} />
 
       {/* Banking Screen */}
