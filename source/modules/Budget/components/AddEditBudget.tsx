@@ -1,6 +1,11 @@
 import {View, Text, StyleSheet, GestureResponderEvent} from 'react-native';
 import React from 'react';
-import {Button, Dropdown, IncDecInputBox, InputBox} from '../../../components/common';
+import {
+  Button,
+  Dropdown,
+  IncDecInputBox,
+  InputBox,
+} from '../../../components/common';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
@@ -110,17 +115,30 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
       </View>
 
       {currentBudgetItem.category === 'addNew' && (
-        <InputBox
-          testID="new-category-input"
-          label="New Category Name"
-          placeholder="Category Name"
-          value={customCategoryName.value}
-          error={customCategoryName.error}
-          onChangeText={value => setCustomCategoryName({value, error: ''})}
-          containerStyle={{alignSelf: 'center', marginBottom: 20}}
-          maxLength={20}
-        />
+        <>
+          <InputBox
+            testID="new-category-input"
+            label="New Category Name"
+            placeholder="Category Name"
+            value={customCategoryName.value}
+            error={customCategoryName.error}
+            onChangeText={value => setCustomCategoryName({value, error: ''})}
+            containerStyle={{alignSelf: 'center', marginBottom: 20}}
+            maxLength={20}
+          />
+        </>
       )}
+
+      <InputBox
+        testID="new-category-input"
+        label="Marchant Name"
+        placeholder="Enter marchant name (optional)"
+        value={customCategoryName.value}
+        error={customCategoryName.error}
+        onChangeText={value => setCustomCategoryName({value, error: ''})}
+        containerStyle={{alignSelf: 'center', marginBottom: 20}}
+        maxLength={20}
+      />
 
       <Button
         testID="save-button"

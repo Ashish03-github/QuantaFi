@@ -366,7 +366,7 @@ const BudgetTrackingScreen = () => {
             ? customCategoryName.error
               ? verticalScale(550)
               : verticalScale(480)
-            : verticalScale(320);
+            : verticalScale(360);
         returnValue.content = (
           <AddEditBudget
             customCategoryName={customCategoryName}
