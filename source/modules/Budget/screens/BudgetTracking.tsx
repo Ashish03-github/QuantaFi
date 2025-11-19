@@ -21,7 +21,9 @@ import {
 } from '../components';
 import CategoryTransactionsSheet, {
   CategoryTransactionsDetails,
+  CategoryTransaction,
 } from '../components/CategoryTransactionsSheet';
+import EditTransactionSheet from '../components/EditTransactionSheet';
 import {useFocusEffect} from '@react-navigation/native';
 import {ISaveBudgetReq, ISaveBudgetRes} from '../types';
 import {getMonthIndex, getMonthName} from '../../../utils/datetime';
@@ -46,6 +48,7 @@ export type BottomSheetType =
   | 'delete'
   | 'calendar'
   | 'categoryTransactions'
+  | 'editTransaction'
   | '';
 
 const BudgetTrackingScreen = () => {
@@ -85,6 +88,14 @@ const BudgetTrackingScreen = () => {
   });
   const [selectedCategoryTransactions, setSelectedCategoryTransactions] =
     React.useState<CategoryTransactionsDetails | null>(null);
+  const [originalBudgetAmount, setOriginalBudgetAmount] =
+    React.useState<number>(0);
+  const [editingTransaction, setEditingTransaction] =
+    React.useState<CategoryTransaction | null>(null);
+  const [editingTransactionAmount, setEditingTransactionAmount] =
+    React.useState<string>('0');
+  const [categoryTransactionsSheetHeight, setCategoryTransactionsSheetHeight] =
+    React.useState<number>(verticalScale(650));
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -190,6 +201,11 @@ const BudgetTrackingScreen = () => {
     setCurrentBottomSheet('');
     setCurrentBudgetItem({category: '', budget: ''});
     setCustomCategoryName({value: '', error: ''});
+    setOriginalBudgetAmount(0);
+    // If we were editing from transactions sheet, return to it
+    if (selectedCategoryTransactions) {
+      setCurrentBottomSheet('categoryTransactions');
+    }
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
@@ -257,7 +273,29 @@ const BudgetTrackingScreen = () => {
           });
           await getChartData();
           await getSummaryTable();
-          handleCloseAddEditBottomSheet();
+
+          // If editing from transactions sheet, update the selected category data
+          if (selectedCategoryTransactions) {
+            // Update budget data from the refreshed budget
+            const budgetItem = budgetData?.budget.categories.find(
+              cat => cat.name === selectedCategoryTransactions?.category,
+            );
+            if (budgetItem) {
+              setSelectedCategoryTransactions({
+                category: budgetItem.name,
+                budgeted: budgetItem.budgetedAmount,
+                totalSpent: budgetItem.actualSpent || 0,
+                transactions: selectedCategoryTransactions.transactions || [],
+              });
+            }
+            // Return to transactions sheet after saving
+            setCurrentBottomSheet('categoryTransactions');
+            setCurrentBudgetItem({category: '', budget: ''});
+            setOriginalBudgetAmount(0);
+          } else {
+            handleCloseAddEditBottomSheet();
+          }
+
           if (currentBudgetItem.category === 'addNew') {
             await getCategories();
           }
@@ -358,7 +396,7 @@ const BudgetTrackingScreen = () => {
     switch (currentButtomSheet) {
       case 'addEdit':
         returnValue.text = currentBudgetItem._id
-          ? `Update budget for ${currentBudgetItem.category}`
+          ? 'Edit Budget'
           : 'Set a budget';
         returnValue.handleClose = handleCloseAddEditBottomSheet;
         returnValue.contentHeight =
@@ -375,6 +413,7 @@ const BudgetTrackingScreen = () => {
             currentBudgetItem={currentBudgetItem}
             setCurrentBudgetItem={setCurrentBudgetItem}
             handleSaveBudget={handleSaveBudget}
+            originalBudgetAmount={originalBudgetAmount}
             disabled={
               !(currentBudgetItem.budget && currentBudgetItem.category) ||
               currentBudgetItem.budget === '0' ||
@@ -421,22 +460,177 @@ const BudgetTrackingScreen = () => {
         break;
 
       case 'categoryTransactions':
-        returnValue.text = '  ';
-        // returnValue.text = 'Budget Wise Categories';
+        // returnValue.text = '  ';
+        returnValue.text = 'Budget Wise Categories';
         returnValue.handleClose = () => {
           setCurrentBottomSheet('');
           setSelectedCategoryTransactions(null);
+          setCategoryTransactionsSheetHeight(verticalScale(650));
         };
-        returnValue.contentHeight = verticalScale(650);
+        returnValue.contentHeight = categoryTransactionsSheetHeight;
         returnValue.content = (
           <CategoryTransactionsSheet
             categoryName={selectedCategoryTransactions?.category}
             budgeted={selectedCategoryTransactions?.budgeted}
             totalSpent={selectedCategoryTransactions?.totalSpent}
             transactions={selectedCategoryTransactions?.transactions || []}
+            onHeightChange={height => {
+              setCategoryTransactionsSheetHeight(height);
+            }}
+            onEditBudget={() => {
+              const budgetItem = budgetData?.budget.categories.find(
+                cat => cat.name === selectedCategoryTransactions?.category,
+              );
+              if (budgetItem) {
+                setOriginalBudgetAmount(budgetItem.budgetedAmount);
+                setCurrentBudgetItem({
+                  _id: budgetItem._id,
+                  category: budgetItem.name,
+                  budget: budgetItem.budgetedAmount.toString(),
+                });
+                setOldBudgetDetailsForAnalytics({
+                  category: budgetItem.name,
+                  amount: budgetItem.budgetedAmount,
+                  period: currentBudget,
+                });
+                setCurrentBottomSheet('addEdit');
+                CrashReporter.logEvent('EditBudget Opened from Transactions', {
+                  category: budgetItem.name,
+                });
+              }
+            }}
+            onRefresh={async () => {
+              await getOrSaveBudget({
+                period: currentBudget,
+                month: currentMonth,
+                year: currentYear,
+              });
+              await getChartData();
+              if (selectedCategoryTransactions?.category) {
+                const budgetItem = budgetData?.budget.categories.find(
+                  cat => cat.name === selectedCategoryTransactions?.category,
+                );
+                if (budgetItem) {
+                  setSelectedCategoryTransactions(prev => ({
+                    ...prev!,
+                    budgeted: budgetItem.budgetedAmount,
+                    totalSpent: budgetItem.actualSpent || 0,
+                    // Keep existing transactions as they require a separate API call
+                  }));
+                }
+              }
+            }}
+            onEditTransaction={transaction => {
+              // This is now handled internally by CategoryTransactionsSheet
+              // Keep for backward compatibility if needed
+              CrashReporter.logEvent('EditTransaction Opened', {
+                transactionId: transaction.id,
+                merchant: transaction.merchant,
+              });
+            }}
+            onSaveTransaction={async (transaction, newAmount) => {
+              try {
+                // Update the transaction in the list
+                if (selectedCategoryTransactions) {
+                  const updatedTransactions =
+                    selectedCategoryTransactions.transactions.map(t =>
+                      t.id === transaction.id ? {...t, amount: newAmount} : t,
+                    );
+
+                  // Recalculate total spent
+                  const newTotalSpent = updatedTransactions.reduce(
+                    (sum, t) => sum + t.amount,
+                    0,
+                  );
+
+                  setSelectedCategoryTransactions({
+                    ...selectedCategoryTransactions,
+                    transactions: updatedTransactions,
+                    totalSpent: newTotalSpent,
+                  });
+
+                  CrashReporter.logEvent('Transaction Updated', {
+                    transactionId: transaction.id,
+                    oldAmount: transaction.amount,
+                    newAmount: newAmount,
+                  });
+                }
+              } catch (error) {
+                console.error('Error saving transaction:', error);
+              }
+            }}
           />
         );
         break;
+
+      // case 'editTransaction':
+      //   returnValue.text = 'Edit Transaction';
+      //   returnValue.handleClose = () => {
+      //     setCurrentBottomSheet('');
+      //     setEditingTransaction(null);
+      //     setEditingTransactionAmount('0');
+      //   };
+      //   returnValue.contentHeight = verticalScale(600);
+      //   returnValue.content = editingTransaction ? (
+      //     <EditTransactionSheet
+      //       transaction={editingTransaction}
+      //       categoryName={selectedCategoryTransactions?.category}
+      //       currentAmount={editingTransactionAmount}
+      //       setCurrentAmount={setEditingTransactionAmount}
+      //       onSave={async () => {
+      //         try {
+      //           const newAmount = Number(editingTransactionAmount);
+      //           if (newAmount >= 0 && editingTransaction) {
+      //             // Update the transaction in the list
+      //             if (selectedCategoryTransactions) {
+      //               const updatedTransactions =
+      //                 selectedCategoryTransactions.transactions.map(t =>
+      //                   t.id === editingTransaction.id
+      //                     ? {...t, amount: newAmount}
+      //                     : t,
+      //                 );
+
+      //               // Recalculate total spent
+      //               const newTotalSpent = updatedTransactions.reduce(
+      //                 (sum, t) => sum + t.amount,
+      //                 0,
+      //               );
+
+      //               setSelectedCategoryTransactions({
+      //                 ...selectedCategoryTransactions,
+      //                 transactions: updatedTransactions,
+      //                 totalSpent: newTotalSpent,
+      //               });
+
+      //               CrashReporter.logEvent('Transaction Updated', {
+      //                 transactionId: editingTransaction.id,
+      //                 oldAmount: editingTransaction.amount,
+      //                 newAmount: newAmount,
+      //               });
+
+      //               // Close edit sheet and return to transactions list
+      //               setCurrentBottomSheet('categoryTransactions');
+      //               setEditingTransaction(null);
+      //               setEditingTransactionAmount('0');
+      //             }
+      //           }
+      //         } catch (error) {
+      //           CrashReporter.logEvent('Transaction Update Failed', {
+      //             error: String(error),
+      //           });
+      //         }
+      //       }}
+      //       onCancel={() => {
+      //         setCurrentBottomSheet('categoryTransactions');
+      //         setEditingTransaction(null);
+      //         setEditingTransactionAmount('0');
+      //       }}
+      //       disabled={
+      //         !editingTransactionAmount || Number(editingTransactionAmount) < 0
+      //       }
+      //     />
+      //   ) : null;
+      //   break;
 
       default:
         returnValue.text = '';

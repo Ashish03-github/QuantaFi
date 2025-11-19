@@ -1,11 +1,14 @@
-import React from 'react';
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {useState, useEffect} from 'react';
+import {FlatList, Text, TouchableOpacity, View} from 'react-native';
 import {useTheme} from '../../../hooks';
-import {ThemeColors, ThemeFonts} from '../../../theme/theme.type';
 import {scale, verticalScale} from '../../../theme/scale';
 import {formatCurrency} from '../../../utils/formattedText';
 import EditIcon from '../../../../assets/icons/Edit';
 import {format} from 'date-fns';
+import {Button} from '../../../components/common';
+import {returnOnlyNumber} from '../../../utils/validations';
+import BudgetAmountField from './micro/BudgetAmountField';
+import useCategoryTransactionsSheetStyles from './useCategoryTransactionsSheetStyles';
 
 export interface CategoryTransaction {
   id: string;
@@ -28,6 +31,11 @@ interface CategoryTransactionsSheetProps {
   totalSpent?: number;
   transactions: CategoryTransaction[];
   onEditTransaction?: (transaction: CategoryTransaction) => void;
+  onHeightChange?: (height: number) => void;
+  onSaveTransaction?: (
+    transaction: CategoryTransaction,
+    newAmount: number,
+  ) => void;
 }
 
 const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
@@ -36,12 +44,64 @@ const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
   totalSpent = 0,
   transactions,
   onEditTransaction,
+  onHeightChange,
+  onSaveTransaction,
 }) => {
   const {Colors, Fonts} = useTheme();
-  const styles = React.useMemo(() => stylesFn(Colors, Fonts), [Colors, Fonts]);
+  const {styles} = useCategoryTransactionsSheetStyles();
+
+  const [editingTransaction, setEditingTransaction] =
+    useState<CategoryTransaction | null>(null);
+  const [editingAmount, setEditingAmount] = useState<string>('0');
+  const [isEditMode, setIsEditMode] = useState(false);
+
+  // Default heights
+  const DEFAULT_HEIGHT = verticalScale(650);
+  const EDIT_MODE_HEIGHT = verticalScale(300);
+
+  // Update height when edit mode changes
+  useEffect(() => {
+    if (isEditMode) {
+      onHeightChange?.(EDIT_MODE_HEIGHT);
+    } else {
+      onHeightChange?.(DEFAULT_HEIGHT);
+    }
+  }, [isEditMode, onHeightChange]);
+
+  // Reset edit mode when transactions change (e.g., category switch or data refresh)
+  useEffect(() => {
+    if (isEditMode) {
+      setIsEditMode(false);
+      setEditingTransaction(null);
+      setEditingAmount('0');
+    }
+  }, [transactions]);
 
   const remaining = Math.max(budgeted - totalSpent, 0);
   const title = categoryName || 'Transactions';
+
+  const handleEditClick = (transaction: CategoryTransaction) => {
+    setEditingTransaction(transaction);
+    setEditingAmount(transaction.amount.toString());
+    setIsEditMode(true);
+    onEditTransaction?.(transaction);
+  };
+
+  const handleCancel = () => {
+    setEditingTransaction(null);
+    setEditingAmount('0');
+    setIsEditMode(false);
+  };
+
+  const handleSave = () => {
+    if (editingTransaction) {
+      const newAmount = Number(editingAmount) || 0;
+      onSaveTransaction?.(editingTransaction, newAmount);
+      setEditingTransaction(null);
+      setEditingAmount('0');
+      setIsEditMode(false);
+    }
+  };
 
   const renderTransaction = ({item}: {item: CategoryTransaction}) => {
     const formattedDate = format(new Date(item.date), 'MMM dd, yyyy');
@@ -60,7 +120,7 @@ const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
           <TouchableOpacity
             style={styles.editButton}
             activeOpacity={0.7}
-            onPress={() => onEditTransaction?.(item)}>
+            onPress={() => handleEditClick(item)}>
             <EditIcon width={14} height={14} color={Colors.primaryColor} />
           </TouchableOpacity>
         </View>
@@ -68,6 +128,89 @@ const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
     );
   };
 
+  // Edit Mode View
+  // isEditMode && editingTransaction
+  if (isEditMode && editingTransaction) {
+    const currentAmountNum = Number(editingAmount) || 0;
+    const originalAmount = editingTransaction?.amount || 0;
+    const difference = currentAmountNum - originalAmount;
+    const isIncrease = difference > 0;
+    const isDecrease = difference < 0;
+
+    const getDifferenceText = () => {
+      if (difference === 0) return null;
+      const absDifference = Math.abs(difference);
+      if (isIncrease) {
+        return `Increase of ${formatCurrency(absDifference)}`;
+      } else {
+        return `Decrease of ${formatCurrency(absDifference)}`;
+      }
+    };
+
+    const differenceText = getDifferenceText();
+    const displayCategoryName =
+      categoryName || editingTransaction?.tag || 'Transaction';
+
+    return (
+      <View style={styles.editModeContainer}>
+        <Text style={styles.editModeCategoryName}>{displayCategoryName}</Text>
+
+        {/* <InputBox
+          testID="new-category-input"
+          // label="Marchant Name"
+          placeholder="Enter marchant name (optional)"
+          // value={customCategoryName.value}
+          // error={customCategoryName.error}
+          // onChangeText={value => setCustomCategoryName({value, error: ''})}
+          containerStyle={{alignSelf: 'center', marginBottom: 20}}
+          subContainerStyle={{backgroundColor: 'black', borderWidth:1,borderColor:Colors.p}}
+          maxLength={20}
+        /> */}
+
+        <View style={{height: verticalScale(110)}}>
+          <BudgetAmountField
+            value={editingAmount}
+            onChangeText={text =>
+              setEditingAmount(returnOnlyNumber((Number(text) * 1).toString()))
+            }
+            placeholder="0"
+          />
+
+          {differenceText && (
+            <Text
+              style={[
+                styles.differenceText,
+                isIncrease ? styles.increaseText : styles.decreaseText,
+              ]}>
+              {differenceText}
+            </Text>
+          )}
+        </View>
+
+        <View style={styles.buttonRow}>
+          <Button
+            label="Cancel"
+            withGradient={false}
+            testID="cancel-button"
+            onPress={handleCancel}
+            style={styles.cancelButton}
+            textStyle={styles.cancelButtonText}
+          />
+          <Button
+            label="Save"
+            testID="save-button"
+            onPress={handleSave}
+            withGradient={false}
+            style={styles.saveButton}
+            textStyle={styles.saveButtonText}
+            disabled={!editingAmount || Number(editingAmount) <= 0}
+          />
+        </View>
+      </View>
+    );
+  }
+
+  // List View (Default)
   return (
     <View style={styles.sheetContent}>
       <Text style={styles.categoryTitle}>{title}</Text>
@@ -100,115 +243,6 @@ const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
     </View>
   );
 };
-
-const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
-  StyleSheet.create({
-    sheetContent: {
-      flex: 1,
-      paddingBottom: verticalScale(20),
-    },
-    categoryTitle: {
-      ...Fonts.font600,
-      ...Fonts.sz20,
-      color: Colors.white,
-      // marginBottom: verticalScale(8),
-    },
-    summaryContainer: {
-      flexDirection: 'column',
-      alignItems: 'flex-start',
-      marginBottom: verticalScale(20),
-      paddingHorizontal: scale(4),
-    },
-    summaryHeadingRow: {
-      flexDirection: 'row',
-      alignItems: 'baseline',
-    },
-    selectedCategory: {
-      ...Fonts.font500,
-      color: Colors.white,
-      ...Fonts.sz20,
-      marginRight: scale(8),
-    },
-    summaryHeadingLabel: {
-      ...Fonts.font500,
-      color: Colors.white,
-      ...Fonts.sz30,
-      marginRight: scale(8),
-    },
-    summaryHeadingValue: {
-      ...Fonts.font500,
-      ...Fonts.sz36,
-      color: Colors.white,
-    },
-    summaryMetaText: {
-      ...Fonts.font500,
-      color: Colors.lightGrey,
-      ...Fonts.sz16,
-      // marginTop: verticalScale(6),
-    },
-    transactionRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      paddingVertical: verticalScale(12),
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: Colors.backgroundColor2,
-    },
-    transactionMeta: {
-      flex: 1,
-      paddingRight: scale(12),
-    },
-    merchantText: {
-      ...Fonts.font500,
-      color: Colors.white,
-      fontSize: scale(13),
-    },
-    dateText: {
-      ...Fonts.sz10,
-      ...Fonts.font400,
-      color: Colors.lightGrey,
-      marginTop: verticalScale(2),
-    },
-    tagChip: {
-      marginTop: verticalScale(6),
-      alignSelf: 'flex-start',
-      backgroundColor: Colors.backgroundColor2,
-      borderRadius: scale(20),
-      paddingHorizontal: scale(20),
-      paddingVertical: verticalScale(4),
-    },
-    tagText: {
-      ...Fonts.font500,
-      color: Colors.white,
-      ...Fonts.sz10,
-      letterSpacing: 0.2,
-    },
-    transactionRight: {
-      alignItems: 'flex-end',
-    },
-    amountText: {
-      ...Fonts.font600,
-      color: Colors.white,
-      fontSize: scale(13),
-      marginBottom: verticalScale(4),
-    },
-    editButton: {
-      paddingHorizontal: scale(10),
-      paddingVertical: verticalScale(4),
-      backgroundColor: Colors.backgroundColor,
-      borderRadius: scale(20),
-    },
-    emptyContainer: {
-      flexGrow: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    emptyText: {
-      ...Fonts.font500,
-      color: Colors.lightGrey,
-      textAlign: 'center',
-    },
-  });
 
 export default CategoryTransactionsSheet;
 // import React, {useMemo, useCallback} from 'react';

@@ -132,7 +132,7 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
       <InputBox
         testID="new-category-input"
         label="Marchant Name"
-        placeholder="Enter marchant name (optional)"
+        placeholder="Enter merchant name (optional)"
         value={customCategoryName.value}
         error={customCategoryName.error}
         onChangeText={value => setCustomCategoryName({value, error: ''})}
