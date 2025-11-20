@@ -1,12 +1,13 @@
 import {View, Text, StyleSheet} from 'react-native';
 import React from 'react';
-import {Button, IncDecInputBox} from '../../../components/common';
+import {Button} from '../../../components/common';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts} from '../../../theme/theme.type';
 import {formatCurrency} from '../../../utils/formattedText';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {scale, verticalScale} from '../../../theme/scale';
 import {CategoryTransaction} from './CategoryTransactionsSheet';
+import BudgetAmountField from './micro/BudgetAmountField';
 
 interface EditTransactionSheetProps {
   transaction: CategoryTransaction;
@@ -54,55 +55,41 @@ const EditTransactionSheet: React.FC<EditTransactionSheetProps> = ({
     <View style={styles.container}>
       <Text style={styles.categoryNameText}>{displayCategoryName}</Text>
       
-      <IncDecInputBox
-        testID="transaction-amount-input"
-        placeholder="0"
-        value={currentAmount}
-        keyboardType="number-pad"
-        onChangeText={data =>
-          setCurrentAmount(returnOnlyNumber((Number(data) * 1).toString()))
-        }
-        onIncrement={() =>
-          setCurrentAmount(
-            currentAmount
-              ? (Number(currentAmount) + 100).toString()
-              : '100',
-          )
-        }
-        onDecrement={() =>
-          setCurrentAmount(
-            Number(currentAmount) >= 100
-              ? (Number(currentAmount) - 100).toString()
-              : currentAmount,
-          )
-        }
-      />
+      <View style={{height: verticalScale(110)}}>
+        <BudgetAmountField
+          value={currentAmount}
+          onChangeText={text =>
+            setCurrentAmount(returnOnlyNumber((Number(text) * 1).toString()))
+          }
+          placeholder="0"
+        />
 
-      {differenceText && (
-        <Text
-          style={[
-            styles.differenceText,
-            isIncrease ? styles.increaseText : styles.decreaseText,
-          ]}>
-          {differenceText}
-        </Text>
-      )}
+        {differenceText && (
+          <Text
+            style={[
+              styles.differenceText,
+              isIncrease ? styles.increaseText : styles.decreaseText,
+            ]}>
+            {differenceText}
+          </Text>
+        )}
+      </View>
 
       <View style={styles.buttonRow}>
         <Button
           testID="cancel-button"
           label="Cancel"
           withGradient={false}
-          style={[styles.cancelButton, {borderRadius: 100}]}
-          textStyle={Fonts.mediumFontSize}
+          style={styles.cancelButton}
+          textStyle={styles.cancelButtonText}
           onPress={onCancel}
         />
         <Button
           testID="save-button"
           label="Save"
           withGradient={false}
-          style={[styles.saveButton, {borderRadius: 100}]}
-          textStyle={Fonts.mediumFontSize}
+          style={styles.saveButton}
+          textStyle={styles.saveButtonText}
           disabled={disabled}
           onPress={onSave}
         />
@@ -119,38 +106,55 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
     },
     categoryNameText: {
       ...Fonts.font600,
-      ...Fonts.sz20,
+      ...Fonts.sz18,
       color: Colors.white,
-      marginBottom: verticalScale(20),
-      textAlign: 'center',
+      marginBottom: verticalScale(10),
+      textAlign: 'left',
     },
     differenceText: {
       ...Fonts.font500,
       ...Fonts.sz14,
-      marginTop: verticalScale(12),
-      marginBottom: verticalScale(20),
-      textAlign: 'center',
+      marginTop: verticalScale(10),
+      marginBottom: verticalScale(10),
+      textAlign: 'left',
     },
     increaseText: {
-      color: Colors.green || '#4ED28B',
+      color: Colors.primaryColor,
     },
     decreaseText: {
-      color: Colors.orange || '#FF7B01',
+      color: Colors.lightRed,
     },
     buttonRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
       width: '100%',
-      marginTop: verticalScale(20),
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      height: verticalScale(60),
+      paddingVertical: scale(10),
     },
     cancelButton: {
-      flex: 1,
-      marginRight: scale(10),
-      backgroundColor: Colors.backgroundColor2 || '#1A2A2F',
+      width: scale(120),
+      borderRadius: scale(100),
+      paddingVertical: scale(10),
+      paddingHorizontal: scale(10),
+      backgroundColor: Colors.backgroundColor2,
+    },
+    cancelButtonText: {
+      ...Fonts.sz14,
+      ...Fonts.font600,
+      color: Colors.white,
     },
     saveButton: {
-      flex: 1,
-      marginLeft: scale(10),
+      width: scale(120),
+      borderRadius: scale(100),
+      paddingVertical: scale(10),
+      paddingHorizontal: scale(10),
+      backgroundColor: Colors.primaryColor,
+    },
+    saveButtonText: {
+      ...Fonts.sz14,
+      ...Fonts.font600,
+      color: Colors.backgroundColor2,
     },
   });
 

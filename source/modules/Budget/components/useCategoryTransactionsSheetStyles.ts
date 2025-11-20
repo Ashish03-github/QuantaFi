@@ -154,7 +154,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     },
     cancelButton: {
       width: scale(120),
-      borderRadius: scale(10),
+      borderRadius: scale(100),
       paddingVertical: scale(10),
       paddingHorizontal: scale(10),
       backgroundColor: Colors.backgroundColor2,
@@ -166,7 +166,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     },
     saveButton: {
       width: scale(120),
-      borderRadius: scale(10),
+      borderRadius: scale(100),
       paddingVertical: scale(10),
       paddingHorizontal: scale(10),
       backgroundColor: Colors.primaryColor,

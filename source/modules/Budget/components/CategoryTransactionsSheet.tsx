@@ -1,13 +1,9 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import {FlatList, Text, TouchableOpacity, View} from 'react-native';
 import {useTheme} from '../../../hooks';
-import {scale, verticalScale} from '../../../theme/scale';
 import {formatCurrency} from '../../../utils/formattedText';
 import EditIcon from '../../../../assets/icons/Edit';
 import {format} from 'date-fns';
-import {Button} from '../../../components/common';
-import {returnOnlyNumber} from '../../../utils/validations';
-import BudgetAmountField from './micro/BudgetAmountField';
 import useCategoryTransactionsSheetStyles from './useCategoryTransactionsSheetStyles';
 
 export interface CategoryTransaction {
@@ -31,11 +27,12 @@ interface CategoryTransactionsSheetProps {
   totalSpent?: number;
   transactions: CategoryTransaction[];
   onEditTransaction?: (transaction: CategoryTransaction) => void;
-  onHeightChange?: (height: number) => void;
   onSaveTransaction?: (
     transaction: CategoryTransaction,
     newAmount: number,
   ) => void;
+  onEditBudget?: () => void;
+  onRefresh?: () => void;
 }
 
 const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
@@ -44,63 +41,18 @@ const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
   totalSpent = 0,
   transactions,
   onEditTransaction,
-  onHeightChange,
   onSaveTransaction,
+  onEditBudget,
+  onRefresh,
 }) => {
-  const {Colors, Fonts} = useTheme();
+  const {Colors} = useTheme();
   const {styles} = useCategoryTransactionsSheetStyles();
-
-  const [editingTransaction, setEditingTransaction] =
-    useState<CategoryTransaction | null>(null);
-  const [editingAmount, setEditingAmount] = useState<string>('0');
-  const [isEditMode, setIsEditMode] = useState(false);
-
-  // Default heights
-  const DEFAULT_HEIGHT = verticalScale(650);
-  const EDIT_MODE_HEIGHT = verticalScale(300);
-
-  // Update height when edit mode changes
-  useEffect(() => {
-    if (isEditMode) {
-      onHeightChange?.(EDIT_MODE_HEIGHT);
-    } else {
-      onHeightChange?.(DEFAULT_HEIGHT);
-    }
-  }, [isEditMode, onHeightChange]);
-
-  // Reset edit mode when transactions change (e.g., category switch or data refresh)
-  useEffect(() => {
-    if (isEditMode) {
-      setIsEditMode(false);
-      setEditingTransaction(null);
-      setEditingAmount('0');
-    }
-  }, [transactions]);
 
   const remaining = Math.max(budgeted - totalSpent, 0);
   const title = categoryName || 'Transactions';
 
   const handleEditClick = (transaction: CategoryTransaction) => {
-    setEditingTransaction(transaction);
-    setEditingAmount(transaction.amount.toString());
-    setIsEditMode(true);
     onEditTransaction?.(transaction);
-  };
-
-  const handleCancel = () => {
-    setEditingTransaction(null);
-    setEditingAmount('0');
-    setIsEditMode(false);
-  };
-
-  const handleSave = () => {
-    if (editingTransaction) {
-      const newAmount = Number(editingAmount) || 0;
-      onSaveTransaction?.(editingTransaction, newAmount);
-      setEditingTransaction(null);
-      setEditingAmount('0');
-      setIsEditMode(false);
-    }
   };
 
   const renderTransaction = ({item}: {item: CategoryTransaction}) => {
@@ -128,89 +80,6 @@ const CategoryTransactionsSheet: React.FC<CategoryTransactionsSheetProps> = ({
     );
   };
 
-  // Edit Mode View
-  // isEditMode && editingTransaction
-  if (isEditMode && editingTransaction) {
-    const currentAmountNum = Number(editingAmount) || 0;
-    const originalAmount = editingTransaction?.amount || 0;
-    const difference = currentAmountNum - originalAmount;
-    const isIncrease = difference > 0;
-    const isDecrease = difference < 0;
-
-    const getDifferenceText = () => {
-      if (difference === 0) return null;
-      const absDifference = Math.abs(difference);
-      if (isIncrease) {
-        return `Increase of ${formatCurrency(absDifference)}`;
-      } else {
-        return `Decrease of ${formatCurrency(absDifference)}`;
-      }
-    };
-
-    const differenceText = getDifferenceText();
-    const displayCategoryName =
-      categoryName || editingTransaction?.tag || 'Transaction';
-
-    return (
-      <View style={styles.editModeContainer}>
-        <Text style={styles.editModeCategoryName}>{displayCategoryName}</Text>
-
-        {/* <InputBox
-          testID="new-category-input"
-          // label="Marchant Name"
-          placeholder="Enter marchant name (optional)"
-          // value={customCategoryName.value}
-          // error={customCategoryName.error}
-          // onChangeText={value => setCustomCategoryName({value, error: ''})}
-          containerStyle={{alignSelf: 'center', marginBottom: 20}}
-          subContainerStyle={{backgroundColor: 'black', borderWidth:1,borderColor:Colors.p}}
-          maxLength={20}
-        /> */}
-
-        <View style={{height: verticalScale(110)}}>
-          <BudgetAmountField
-            value={editingAmount}
-            onChangeText={text =>
-              setEditingAmount(returnOnlyNumber((Number(text) * 1).toString()))
-            }
-            placeholder="0"
-          />
-
-          {differenceText && (
-            <Text
-              style={[
-                styles.differenceText,
-                isIncrease ? styles.increaseText : styles.decreaseText,
-              ]}>
-              {differenceText}
-            </Text>
-          )}
-        </View>
-
-        <View style={styles.buttonRow}>
-          <Button
-            label="Cancel"
-            withGradient={false}
-            testID="cancel-button"
-            onPress={handleCancel}
-            style={styles.cancelButton}
-            textStyle={styles.cancelButtonText}
-          />
-          <Button
-            label="Save"
-            testID="save-button"
-            onPress={handleSave}
-            withGradient={false}
-            style={styles.saveButton}
-            textStyle={styles.saveButtonText}
-            disabled={!editingAmount || Number(editingAmount) <= 0}
-          />
-        </View>
-      </View>
-    );
-  }
-
-  // List View (Default)
   return (
     <View style={styles.sheetContent}>
       <Text style={styles.categoryTitle}>{title}</Text>

@@ -94,8 +94,6 @@ const BudgetTrackingScreen = () => {
     React.useState<CategoryTransaction | null>(null);
   const [editingTransactionAmount, setEditingTransactionAmount] =
     React.useState<string>('0');
-  const [categoryTransactionsSheetHeight, setCategoryTransactionsSheetHeight] =
-    React.useState<number>(verticalScale(650));
 
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -465,18 +463,14 @@ const BudgetTrackingScreen = () => {
         returnValue.handleClose = () => {
           setCurrentBottomSheet('');
           setSelectedCategoryTransactions(null);
-          setCategoryTransactionsSheetHeight(verticalScale(650));
         };
-        returnValue.contentHeight = categoryTransactionsSheetHeight;
+        returnValue.contentHeight = verticalScale(650);
         returnValue.content = (
           <CategoryTransactionsSheet
             categoryName={selectedCategoryTransactions?.category}
             budgeted={selectedCategoryTransactions?.budgeted}
             totalSpent={selectedCategoryTransactions?.totalSpent}
             transactions={selectedCategoryTransactions?.transactions || []}
-            onHeightChange={height => {
-              setCategoryTransactionsSheetHeight(height);
-            }}
             onEditBudget={() => {
               const budgetItem = budgetData?.budget.categories.find(
                 cat => cat.name === selectedCategoryTransactions?.category,
@@ -515,14 +509,14 @@ const BudgetTrackingScreen = () => {
                     ...prev!,
                     budgeted: budgetItem.budgetedAmount,
                     totalSpent: budgetItem.actualSpent || 0,
-                    // Keep existing transactions as they require a separate API call
                   }));
                 }
               }
             }}
             onEditTransaction={transaction => {
-              // This is now handled internally by CategoryTransactionsSheet
-              // Keep for backward compatibility if needed
+              setEditingTransaction(transaction);
+              setEditingTransactionAmount(transaction.amount.toString());
+              setCurrentBottomSheet('editTransaction');
               CrashReporter.logEvent('EditTransaction Opened', {
                 transactionId: transaction.id,
                 merchant: transaction.merchant,
@@ -563,74 +557,74 @@ const BudgetTrackingScreen = () => {
         );
         break;
 
-      // case 'editTransaction':
-      //   returnValue.text = 'Edit Transaction';
-      //   returnValue.handleClose = () => {
-      //     setCurrentBottomSheet('');
-      //     setEditingTransaction(null);
-      //     setEditingTransactionAmount('0');
-      //   };
-      //   returnValue.contentHeight = verticalScale(600);
-      //   returnValue.content = editingTransaction ? (
-      //     <EditTransactionSheet
-      //       transaction={editingTransaction}
-      //       categoryName={selectedCategoryTransactions?.category}
-      //       currentAmount={editingTransactionAmount}
-      //       setCurrentAmount={setEditingTransactionAmount}
-      //       onSave={async () => {
-      //         try {
-      //           const newAmount = Number(editingTransactionAmount);
-      //           if (newAmount >= 0 && editingTransaction) {
-      //             // Update the transaction in the list
-      //             if (selectedCategoryTransactions) {
-      //               const updatedTransactions =
-      //                 selectedCategoryTransactions.transactions.map(t =>
-      //                   t.id === editingTransaction.id
-      //                     ? {...t, amount: newAmount}
-      //                     : t,
-      //                 );
+      case 'editTransaction':
+        returnValue.text = 'Edit Budget';
+        returnValue.handleClose = () => {
+          setCurrentBottomSheet('categoryTransactions');
+          setEditingTransaction(null);
+          setEditingTransactionAmount('0');
+        };
+        returnValue.contentHeight = verticalScale(300);
+        returnValue.content = editingTransaction ? (
+          <EditTransactionSheet
+            transaction={editingTransaction}
+            categoryName={selectedCategoryTransactions?.category}
+            currentAmount={editingTransactionAmount}
+            setCurrentAmount={setEditingTransactionAmount}
+            onSave={async () => {
+              try {
+                const newAmount = Number(editingTransactionAmount);
+                if (newAmount > 0 && editingTransaction) {
+                  // Update the transaction in the list
+                  if (selectedCategoryTransactions) {
+                    const updatedTransactions =
+                      selectedCategoryTransactions.transactions.map(t =>
+                        t.id === editingTransaction.id
+                          ? {...t, amount: newAmount}
+                          : t,
+                      );
 
-      //               // Recalculate total spent
-      //               const newTotalSpent = updatedTransactions.reduce(
-      //                 (sum, t) => sum + t.amount,
-      //                 0,
-      //               );
+                    // Recalculate total spent
+                    const newTotalSpent = updatedTransactions.reduce(
+                      (sum, t) => sum + t.amount,
+                      0,
+                    );
 
-      //               setSelectedCategoryTransactions({
-      //                 ...selectedCategoryTransactions,
-      //                 transactions: updatedTransactions,
-      //                 totalSpent: newTotalSpent,
-      //               });
+                    setSelectedCategoryTransactions({
+                      ...selectedCategoryTransactions,
+                      transactions: updatedTransactions,
+                      totalSpent: newTotalSpent,
+                    });
 
-      //               CrashReporter.logEvent('Transaction Updated', {
-      //                 transactionId: editingTransaction.id,
-      //                 oldAmount: editingTransaction.amount,
-      //                 newAmount: newAmount,
-      //               });
+                    CrashReporter.logEvent('Transaction Updated', {
+                      transactionId: editingTransaction.id,
+                      oldAmount: editingTransaction.amount,
+                      newAmount: newAmount,
+                    });
+                  }
 
-      //               // Close edit sheet and return to transactions list
-      //               setCurrentBottomSheet('categoryTransactions');
-      //               setEditingTransaction(null);
-      //               setEditingTransactionAmount('0');
-      //             }
-      //           }
-      //         } catch (error) {
-      //           CrashReporter.logEvent('Transaction Update Failed', {
-      //             error: String(error),
-      //           });
-      //         }
-      //       }}
-      //       onCancel={() => {
-      //         setCurrentBottomSheet('categoryTransactions');
-      //         setEditingTransaction(null);
-      //         setEditingTransactionAmount('0');
-      //       }}
-      //       disabled={
-      //         !editingTransactionAmount || Number(editingTransactionAmount) < 0
-      //       }
-      //     />
-      //   ) : null;
-      //   break;
+                  // Close edit sheet and return to transactions list
+                  setCurrentBottomSheet('categoryTransactions');
+                  setEditingTransaction(null);
+                  setEditingTransactionAmount('0');
+                }
+              } catch (error) {
+                CrashReporter.logEvent('Transaction Update Failed', {
+                  error: String(error),
+                });
+              }
+            }}
+            onCancel={() => {
+              setCurrentBottomSheet('categoryTransactions');
+              setEditingTransaction(null);
+              setEditingTransactionAmount('0');
+            }}
+            disabled={
+              !editingTransactionAmount || Number(editingTransactionAmount) <= 0
+            }
+          />
+        ) : null;
+        break;
 
       default:
         returnValue.text = '';
