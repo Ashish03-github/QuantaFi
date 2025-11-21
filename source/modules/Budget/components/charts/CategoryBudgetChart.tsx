@@ -166,11 +166,13 @@ interface CategoryWithTransactions extends CategoryExpenditure {
 }
 
 interface CategoryBudgetChartProps {
+  budgetId?: string;
   displayData: CategoryWithTransactions[];
   onCategoryPress?: (details: CategoryTransactionsDetails) => void;
 }
 
 const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
+  budgetId,
   displayData,
   onCategoryPress,
 }) => {
@@ -198,10 +200,10 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     [Colors],
   );
 
-  // Prepare single bar chart data with color coding
+  // Handle category press - use actual transactions if available, otherwise generate dummy
   const handleCategoryPress = useCallback(
     (item: CategoryWithTransactions) => {
-      // Use dummy transactions if real transactions are not available
+      // Use actual transactions if available, otherwise generate dummy transactions
       const transactions =
         item.transactions && item.transactions.length > 0
           ? item.transactions
@@ -217,42 +219,26 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     [onCategoryPress],
   );
 
-  // Transform data to Victory format with dummy data if empty
   const victoryData = useMemo(() => {
-    const dataToUse =
-      !displayData || displayData.length === 0
-        ? [
-            {
-              category: 'Groceries',
-              totalSpent: 750,
-              budgeted: 1000,
-            },
-            {
-              category: 'Utilities',
-              totalSpent: 425,
-              budgeted: 500,
-            },
-            {
-              category: 'Shopping',
-              totalSpent: 405,
-              budgeted: 450,
-            },
-            {
-              category: 'Entertainment',
-              totalSpent: 180,
-              budgeted: 150,
-            },
-          ]
-        : displayData;
+    // Use API data only, no dummy data fallback
+    const dataToUse = displayData && displayData.length > 0 ? displayData : [];
+    
+    // Log the raw display data for debugging
+    if (dataToUse.length > 0) {
+      console.log('CategoryBudgetChart - Display Data:', dataToUse);
+      console.log('CategoryBudgetChart - BudgetId:', budgetId);
+    }
 
     return dataToUse.map((item: CategoryWithTransactions | any) => {
+      // Map from CategoryExpenditure format (budgeted, totalSpent)
+      // to the format expected by the chart (budgeted, actualSpent)
       const actualSpent = item.totalSpent || 0;
       const budgeted = item.budgeted || 0;
-
-      // Get color based on percentage
       const color = getBarColor(actualSpent, budgeted);
       let label = item.category;
-      if (label.length > 10) {
+      
+      // Format label for better display (split long labels)
+      if (label && label.length > 10) {
         const midPoint = Math.ceil(label.length / 2);
         const spaceIndex = label.lastIndexOf(' ', midPoint);
         if (spaceIndex > 0) {
@@ -265,6 +251,8 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
             label.substring(0, midPoint) + '-\n' + label.substring(midPoint);
         }
       }
+      
+      // Ensure yValue is at least 0.01 for visibility (Victory charts don't display 0 well)
       const yValue = actualSpent === 0 ? 0.01 : actualSpent;
 
       return {
@@ -276,7 +264,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         originalItem: item,
       };
     });
-  }, [displayData, Colors, getBarColor]);
+  }, [displayData, Colors, getBarColor, budgetId]);
 
   const maxValue = useMemo(() => {
     if (!victoryData || !Array.isArray(victoryData) || victoryData.length === 0)
@@ -286,7 +274,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       .filter((v: number) => !isNaN(v) && isFinite(v));
     if (values.length === 0) return 1000;
     const maxVal = Math.max(...values);
-    // Add 20% padding to max value for better visualization
     return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
   }, [victoryData]);
 
@@ -312,14 +299,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     }),
     [handleCategoryPress],
   );
-  const mockedData = [
-    {
-      label: '',
-      x: 10,
-      y: 30,
-      y0: 30,
-    },
-  ];
   return (
     <View>
       {/* Bar Chart */}
@@ -391,27 +370,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
                   easing: 'bounceOut',
                 }}
               />
-
-              {/* <VictoryBar
-                //other props...
-                data={victoryData}
-                labelComponent={<VictoryTooltip renderInPortal={false} />}
-                cornerRadius={5}
-                style={{
-                  data: {
-                    fill: Colors.primaryColor,
-                  },
-                  labels: {
-                    fontSize: 12,
-                    fill: '#c43a31',
-                  },
-                }}
-                events={[createBarPressHandler()]}
-                animate={{
-                  easing: 'backOut',
-                  duration: 400,
-                }}
-              /> */}
             </VictoryGroup>
           </VictoryChart>
         </View>

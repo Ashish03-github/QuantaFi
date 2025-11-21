@@ -5,7 +5,7 @@ import {BudgetChartSkeleton, useBudgetStyles} from '../index';
 import BudgetChartFilters from './BudgetChartFilters';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale, fontScale} from '../../../../theme/scale';
-import useGetCategoryWiseBudget from '../../hooks/useGetCategoryWiseBudget';
+import useGetBudgetChartData from '../../hooks/useGetBudgetChartData';
 import {CategoryExpenditure} from '../../../Dashboard/types';
 import {
   CategoryTransaction,
@@ -15,6 +15,7 @@ import CategoryBudgetChart from './CategoryBudgetChart';
 import CategoryComparisonChart from './CategoryComparisonChart';
 
 interface CategoryGraphViewProps {
+  budgetId?: string;
   filterDates: {
     startDate: string;
     endDate: string;
@@ -34,149 +35,49 @@ interface CategoryWithTransactions extends CategoryExpenditure {
 }
 
 const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
+  budgetId,
   filterDates,
   setfilterDates,
   handleCustomFilter,
   onCategoryPress,
 }) => {
   const [showLastMonth, setShowLastMonth] = React.useState(false);
-  const [currentChartData, setCurrentChartData] =
-    React.useState<string>('6months');
   const {Colors, Layout, Fonts} = useTheme();
   const {styles} = useBudgetStyles();
 
-  // Calculate previous month dates for comparison
-  const previousMonthDates = useMemo(() => {
-    if (!filterDates.startDate || !filterDates.endDate) {
-      return {startDate: '', endDate: ''};
-    }
-
-    const start = new Date(filterDates.startDate);
-    const end = new Date(filterDates.endDate);
-
-    // Calculate previous month
-    const prevStart = new Date(start);
-    prevStart.setMonth(prevStart.getMonth() - 1);
-
-    const prevEnd = new Date(end);
-    prevEnd.setMonth(prevEnd.getMonth() - 1);
-
-    // Ensure we stay within valid dates
-    const daysInPrevMonth = new Date(
-      prevStart.getFullYear(),
-      prevStart.getMonth() + 1,
-      0,
-    ).getDate();
-    prevEnd.setDate(Math.min(prevEnd.getDate(), daysInPrevMonth));
-
-    return {
-      startDate: prevStart.toISOString().split('T')[0],
-      endDate: prevEnd.toISOString().split('T')[0],
-    };
-  }, [filterDates.startDate, filterDates.endDate]);
-
-  const {categoryData, getCategoryDataLoading} = useGetCategoryWiseBudget({
-    startDate: filterDates.startDate,
-    endDate: filterDates.endDate,
-    currentChartData,
-  });
-
-  // Fetch previous month data only when toggle is enabled and dates are valid
-  const shouldFetchPreviousMonth =
-    showLastMonth && previousMonthDates.startDate && previousMonthDates.endDate;
-
+  // Use the new budget chart data hook when budgetId is available
+  // This provides real API data for CategoryBudgetChart
   const {
-    categoryData: previousMonthData,
-    getCategoryDataLoading: getPreviousMonthLoading,
-  } = useGetCategoryWiseBudget({
-    startDate: shouldFetchPreviousMonth ? previousMonthDates.startDate : '',
-    endDate: shouldFetchPreviousMonth ? previousMonthDates.endDate : '',
-    currentChartData,
-  });
+    categoryData: budgetChartData,
+    getChartDataLoading: getBudgetChartDataLoading,
+  } = useGetBudgetChartData({budgetId});
 
-  // Get data based on current period
-  // Use API data when available, otherwise use empty array
+  // Note: CategoryComparisonChart uses dummy data internally, so we don't need to fetch any data for it
+
+  // Display data for CategoryBudgetChart - uses real API data
   const displayData: CategoryWithTransactions[] = useMemo(() => {
-    if (categoryData && categoryData.length > 0) {
-      return categoryData as CategoryWithTransactions[];
+    if (budgetId && budgetChartData && budgetChartData.length > 0) {
+      return budgetChartData as CategoryWithTransactions[];
     }
     return [];
-  }, [categoryData]);
+  }, [budgetId, budgetChartData]);
+
+  // Display data for CategoryComparisonChart - uses dummy data (empty array triggers dummy fallback)
+  // This chart will use its internal dummy data implementation
+  const comparisonDisplayData: CategoryWithTransactions[] = useMemo(() => {
+    // Return empty array to trigger dummy data fallback in CategoryComparisonChart
+    return [];
+  }, []);
 
   const previousDisplayData: CategoryWithTransactions[] = useMemo(() => {
-    if (previousMonthData && previousMonthData.length > 0) {
-      return previousMonthData as CategoryWithTransactions[];
-    }
+    // Return empty array to trigger dummy data fallback in CategoryComparisonChart
     return [];
-  }, [previousMonthData]);
+  }, []);
 
-  // Handle time period change
-  const handleTimePeriodChange = useCallback(
-    (value: string) => {
-      setCurrentChartData(value);
-      const today = new Date(Date.now());
-      let fromDate = new Date();
-      let toDate = new Date();
-
-      switch (value) {
-        case '6months':
-          let targetMonth = today.getMonth() - 5;
-          let targetYear = today.getFullYear();
-
-          if (targetMonth < 0) {
-            targetMonth += 12;
-            targetYear -= 1;
-          }
-
-          fromDate.setFullYear(targetYear);
-          fromDate.setMonth(targetMonth);
-          fromDate.setDate(1);
-          fromDate.setHours(0, 0, 0, 0);
-
-          toDate.setFullYear(today.getFullYear());
-          toDate.setMonth(today.getMonth() + 1);
-          toDate.setDate(0);
-          toDate.setHours(23, 59, 59, 999);
-
-          setfilterDates({
-            startDate: fromDate.toISOString().split('T')[0],
-            endDate: toDate.toISOString().split('T')[0],
-          });
-          break;
-        case '1year':
-          fromDate.setFullYear(today.getFullYear() - 1);
-          fromDate.setMonth(today.getMonth());
-          fromDate.setDate(1);
-          fromDate.setHours(0, 0, 0, 0);
-
-          toDate.setFullYear(today.getFullYear());
-          toDate.setMonth(today.getMonth() + 1);
-          toDate.setDate(0);
-          toDate.setHours(23, 59, 59, 999);
-
-          setfilterDates({
-            startDate: fromDate.toISOString().split('T')[0],
-            endDate: toDate.toISOString().split('T')[0],
-          });
-          break;
-        case '30days':
-          fromDate.setTime(today.getTime() - 30 * 24 * 60 * 60 * 1000);
-          fromDate.setHours(0, 0, 0, 0);
-          toDate.setDate(today.getDate());
-          toDate.setHours(23, 59, 59, 999);
-
-          setfilterDates({
-            startDate: fromDate.toISOString().split('T')[0],
-            endDate: toDate.toISOString().split('T')[0],
-          });
-          break;
-        case 'custom':
-          handleCustomFilter();
-          break;
-      }
-    },
-    [setfilterDates, handleCustomFilter],
-  );
+  // Only render if budgetId exists
+  if (!budgetId) {
+    return null;
+  }
 
   return (
     <Fragment>
@@ -185,7 +86,7 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
 
         {/* Dropdowns in row format */}
         {/* <BudgetChartFilters
-          isLoading={getCategoryDataLoading}
+          isLoading={getBudgetChartDataLoading}
           graphType="categories"
           currentChartData={currentChartData}
           onGraphTypeChange={() => {}}
@@ -234,17 +135,17 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
         </View>
 
         {/* Show Chart Based on Toggle */}
-        {getCategoryDataLoading ||
-        (showLastMonth && getPreviousMonthLoading) ? (
+        {getBudgetChartDataLoading ? (
           <BudgetChartSkeleton />
         ) : showLastMonth ? (
           <CategoryComparisonChart
-            currentMonthData={displayData}
+            currentMonthData={comparisonDisplayData}
             previousMonthData={previousDisplayData}
             onCategoryPress={onCategoryPress}
           />
         ) : (
           <CategoryBudgetChart
+            budgetId={budgetId}
             displayData={displayData}
             onCategoryPress={onCategoryPress}
           />

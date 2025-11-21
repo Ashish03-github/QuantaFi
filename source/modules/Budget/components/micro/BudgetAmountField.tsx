@@ -56,7 +56,7 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       width: '100%',
-      marginBottom: verticalScale(16),
+      marginBottom: verticalScale(10),
       borderWidth: 1,
       // minHeight: verticalScale(45),
       // borderColor: Colors.primaryColor,

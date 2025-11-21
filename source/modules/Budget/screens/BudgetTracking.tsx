@@ -100,6 +100,7 @@ const BudgetTrackingScreen = () => {
   const {getCategoriesLoading, getCategories, categories} = useGetCategory();
   const {getOrSaveBudgetLoading, getOrSaveBudget, budgetData} =
     useGetOrSaveBudget({noToast: true});
+
   const {updateBudgetLoading, updateBudget, setOldBudgetDetailsForAnalytics} =
     useUpdateBudget({
       budgetId: budgetData?.budget._id,
@@ -752,6 +753,7 @@ const BudgetTrackingScreen = () => {
         {/* New Category Graph View with Toggle */}
         <CategoryGraphView
           filterDates={filterDates}
+          budgetId={budgetData?.budget._id}
           setfilterDates={setfilterDates}
           handleCustomFilter={() => {
             setCurrentBottomSheet('calendar');

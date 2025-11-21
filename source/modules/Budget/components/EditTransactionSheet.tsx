@@ -113,9 +113,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
     },
     differenceText: {
       ...Fonts.font500,
-      ...Fonts.sz14,
-      marginTop: verticalScale(10),
-      marginBottom: verticalScale(10),
+      ...Fonts.sz12,
+      // marginBottom: verticalScale(10),
       textAlign: 'left',
     },
     increaseText: {
@@ -129,32 +128,31 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      height: verticalScale(60),
-      paddingVertical: scale(10),
+      height: verticalScale(70),
     },
     cancelButton: {
-      width: scale(120),
+      width: scale(140),
       borderRadius: scale(100),
       paddingVertical: scale(10),
       paddingHorizontal: scale(10),
       backgroundColor: Colors.backgroundColor2,
     },
     cancelButtonText: {
-      ...Fonts.sz14,
-      ...Fonts.font600,
+      ...Fonts.sz12,
+      ...Fonts.font500,
       color: Colors.white,
     },
     saveButton: {
-      width: scale(120),
+      width: scale(140),
       borderRadius: scale(100),
       paddingVertical: scale(10),
       paddingHorizontal: scale(10),
       backgroundColor: Colors.primaryColor,
     },
     saveButtonText: {
-      ...Fonts.sz14,
-      ...Fonts.font600,
-      color: Colors.backgroundColor2,
+      ...Fonts.sz12,
+      ...Fonts.font500,
+      color: Colors.black,
     },
   });
 
