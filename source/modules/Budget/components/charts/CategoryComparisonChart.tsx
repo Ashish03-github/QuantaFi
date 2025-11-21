@@ -6,6 +6,7 @@ import {
   VictoryGroup,
   VictoryLabel,
   VictoryAxis,
+  VictoryTooltip,
 } from 'victory-native';
 import {useBudgetStyles} from '../index';
 import {useTheme} from '../../../../hooks';
@@ -62,27 +63,28 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
   // Create a map for easy lookup
   const previousMonthMap = useMemo(() => {
     const map = new Map<string, CategoryWithTransactions>();
-
-    // Use dummy data if previousMonthData is empty
-    // Previous month values - different from current to show visual differences
-    // Showing 3 categories by default, others will be scrollable
     const dataToUse =
       !previousMonthData || previousMonthData.length === 0
         ? [
             {
               category: 'Groceries',
-              totalSpent: 350, // Previous month: 350, Budget: 500 → -30% (under budget)
+              totalSpent: 350,
               budgeted: 500,
             },
             {
               category: 'Housing',
-              totalSpent: 550, // Previous month: 550, Budget: 450 → +22% (over budget)
+              totalSpent: 550,
               budgeted: 450,
             },
             {
               category: 'Transportation',
-              totalSpent: 420, // Previous month: 420, Budget: 500 → -16% (under budget)
+              totalSpent: 420,
               budgeted: 500,
+            },
+            {
+              category: 'Rent',
+              totalSpent: 680,
+              budgeted: 600,
             },
           ]
         : previousMonthData;
@@ -95,25 +97,22 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   // Prepare Victory chart data for current month
   const currentMonthVictoryData = useMemo(() => {
-    // Use dummy data if currentMonthData is empty
-    // Current month values - different from previous month to show visual differences
-    // Showing 3 categories by default, others will be scrollable
     const dataToUse =
       !currentMonthData || currentMonthData.length === 0
         ? [
             {
               category: 'Groceries',
-              totalSpent: 500, // Current: 500, Previous: 350 → +43% increase
-              budgeted: 500,
+              totalSpent: 500,
+              budgeted: 400,
             },
             {
               category: 'Housing',
-              totalSpent: 450, // Current: 450, Previous: 550 → -18% decrease
-              budgeted: 450,
+              totalSpent: 450,
+              budgeted: 460,
             },
             {
               category: 'Transportation',
-              totalSpent: 480, // Current: 480, Previous: 420 → +14% increase
+              totalSpent: 480,
               budgeted: 500,
             },
             {
@@ -152,7 +151,6 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         }
       }
 
-      // Determine change text and color
       let changeText: string;
       let changeColor: string;
       if (percentageChange > 0) {
@@ -166,9 +164,12 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         changeColor = Colors.orange || '#FF7B01';
       }
 
+      // Fix for VictoryBar NaN issue: ensure y is always > y0
+      const yValue = currentSpent === 0 ? 0.01 : currentSpent;
+
       return {
         x: label || item.category,
-        y: currentSpent || 0,
+        y: yValue,
         percentageChange,
         changeText,
         changeColor,
@@ -177,8 +178,6 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     });
   }, [currentMonthData, previousMonthMap, Colors]);
 
-  // Prepare Victory chart data for previous month
-  // Note: This must use the same categories as currentMonthVictoryData for proper alignment
   const previousMonthVictoryData = useMemo(() => {
     // Get current month categories for alignment
     const currentCategories =
@@ -254,9 +253,14 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         changeColor = Colors.orange || '#FF7B01';
       }
 
+      // Fix for VictoryBar NaN issue: ensure y is always > y0
+      // When y === y0 (both 0), VictoryBar causes NaN errors in release mode
+      const yValue = previousSpent === 0 ? 0.01 : previousSpent;
+
       return {
         x: label || previousItem?.category || item.category,
-        y: previousSpent || 0,
+        y: yValue,
+        y0: 0, // Explicitly set y0 to avoid NaN when y === y0
         percentageChange,
         changeText,
         changeColor,
@@ -285,33 +289,27 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
   );
 
   // Calculate chart width based on number of categories
-  // Default: 3 categories should be visible on screen, others are scrollable
   const chartWidth = useMemo(() => {
     const categoryCount = currentMonthVictoryData.length;
     if (categoryCount === 0) return SCREEN_WIDTH;
-
-    // Calculate total padding
     const totalPadding = chartConfig.padding.left + chartConfig.padding.right;
-
-    // Calculate width per category so that 3 categories fit on screen
     const availableWidth = SCREEN_WIDTH - totalPadding;
-    const widthPerCategory = availableWidth / 3; // 3 categories visible by default
-
-    // Calculate total chart width based on actual number of categories
+    const widthPerCategory = availableWidth / 3;
     const calculatedWidth = categoryCount * widthPerCategory + totalPadding;
-
-    // For 3 or fewer categories, use screen width (no scrolling needed)
-    // For more than 3 categories, use calculated width (enables scrolling)
     if (categoryCount <= 3) {
       return SCREEN_WIDTH;
     }
-
-    // Return calculated width which will be larger than screen width for >3 categories
     return calculatedWidth;
   }, [currentMonthVictoryData.length, chartConfig]);
 
-  // Event handler removed - CategoryComparisonChart bars should not open transactions sheet
-  // Only CategoryBudgetChart should open the sheet when bars are clicked
+  const mockedData = [
+    {
+      label: '',
+      x: 10,
+      y: 30,
+      y0: 30,
+    },
+  ];
 
   return (
     <View>
@@ -344,13 +342,12 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                 style={chartConfig.xAxis.style}
               />
 
-              {/* Grouped Bars */}
               <VictoryGroup offset={chartConfig.bar.offset}>
                 {/* Current Month Bar (Teal) */}
                 <VictoryBar
                   data={currentMonthVictoryData}
                   barWidth={chartConfig.bar.width}
-                  cornerRadius={chartConfig.bar.cornerRadius}
+                  cornerRadius={4}
                   style={{
                     data: {
                       fill: Colors.primaryColor,
@@ -363,8 +360,8 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       style={{
                         fill: ({datum}: any) =>
                           datum.changeColor || Colors.primaryColor,
-                        ...Fonts.font500,
-                        ...Fonts.sz10,
+                        ...Fonts.font400,
+                        ...Fonts.sz8,
                       }}
                     />
                   }
@@ -375,7 +372,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                 <VictoryBar
                   data={previousMonthVictoryData}
                   barWidth={chartConfig.bar.width}
-                  cornerRadius={chartConfig.bar.cornerRadius}
+                  cornerRadius={4}
                   style={{
                     data: {
                       fill: Colors.backgroundColor2,
@@ -388,8 +385,8 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       style={{
                         fill: ({datum}: any) =>
                           datum.changeColor || Colors.backgroundColor2,
-                        ...Fonts.font500,
-                        ...Fonts.sz10,
+                        ...Fonts.font400,
+                        ...Fonts.sz8,
                       }}
                     />
                   }

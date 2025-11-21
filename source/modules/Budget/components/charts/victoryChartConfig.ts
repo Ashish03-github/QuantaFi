@@ -71,8 +71,9 @@ export const getVictoryChartConfig = (
   },
 ): VictoryChartConfig => {
   const defaultPadding = {
-    left: scale(36),
+    left: scale(40),
     right: scale(40),
+    // top: scale(20),
     bottom: scale(30),
   };
 
@@ -94,7 +95,7 @@ export const getVictoryChartConfig = (
       tickFormat: (t: number) => `$${t}`,
       style: {
         axis: {
-          stroke: Colors.lightGrey || '#6C6C6C',
+          stroke: Colors.grey || '#6C6C6C',
           strokeWidth: 1,
         },
         ticks: {
@@ -103,8 +104,8 @@ export const getVictoryChartConfig = (
         },
         tickLabels: {
           fill: Colors.lightGrey || '#6C6C6C',
-          ...Fonts.font500,
-          ...Fonts.sz10,
+          ...Fonts.font400,
+          ...Fonts.sz8,
         },
         grid: options?.showGrid
           ? { stroke: Colors.lightGrey || '#6C6C6C' }
@@ -115,7 +116,7 @@ export const getVictoryChartConfig = (
       tickFormat: (t: string) => t,
       style: {
         axis: {
-          stroke: Colors.lightGrey || '#6C6C6C',
+          stroke: Colors.grey || '#6C6C6C',
           strokeWidth: 1,
         },
         ticks: {
@@ -124,10 +125,9 @@ export const getVictoryChartConfig = (
         },
         tickLabels: {
           fill: Colors.lightGrey || '#6C6C6C',
-          ...Fonts.font500,
-          ...Fonts.sz10,
+          ...Fonts.font400,
+          ...Fonts.sz8,
         },
-        grid: { stroke: 'transparent' },
       },
     },
     bar: {

@@ -16,6 +16,7 @@ import {
   VictoryTheme,
   VictoryAxis,
   VictoryLabel,
+  VictoryTooltip,
 } from 'victory-native';
 
 // Generate dummy transactions for a category
@@ -25,13 +26,48 @@ const generateDummyTransactions = (
 ): CategoryTransaction[] => {
   const merchantsByCategory: Record<string, string[]> = {
     Groceries: ['Whole Foods', 'Walmart', 'Target', 'Kroger', 'Safeway'],
-    Utilities: ['Electric Company', 'Water Department', 'Gas Company', 'Internet Provider'],
-    Shopping: ['Amazon', 'Best Buy', 'Nike', 'Zara', 'Macy\'s'],
-    Entertainment: ['Netflix', 'Spotify', 'Movie Theater', 'Concert Hall', 'Theme Park'],
-    Transportation: ['Uber', 'Lyft', 'Gas Station', 'Parking', 'Public Transit'],
-    Dining: ['McDonald\'s', 'Starbucks', 'Olive Garden', 'Local Restaurant', 'Food Delivery'],
-    Healthcare: ['Pharmacy', 'Doctor\'s Office', 'Hospital', 'Dental Clinic', 'Lab'],
-    Education: ['Bookstore', 'Online Course', 'University', 'Tutoring', 'Supplies'],
+    Utilities: [
+      'Electric Company',
+      'Water Department',
+      'Gas Company',
+      'Internet Provider',
+    ],
+    Shopping: ['Amazon', 'Best Buy', 'Nike', 'Zara', "Macy's"],
+    Entertainment: [
+      'Netflix',
+      'Spotify',
+      'Movie Theater',
+      'Concert Hall',
+      'Theme Park',
+    ],
+    Transportation: [
+      'Uber',
+      'Lyft',
+      'Gas Station',
+      'Parking',
+      'Public Transit',
+    ],
+    Dining: [
+      "McDonald's",
+      'Starbucks',
+      'Olive Garden',
+      'Local Restaurant',
+      'Food Delivery',
+    ],
+    Healthcare: [
+      'Pharmacy',
+      "Doctor's Office",
+      'Hospital',
+      'Dental Clinic',
+      'Lab',
+    ],
+    Education: [
+      'Bookstore',
+      'Online Course',
+      'University',
+      'Tutoring',
+      'Supplies',
+    ],
   };
 
   const tagsByCategory: Record<string, string[]> = {
@@ -45,7 +81,11 @@ const generateDummyTransactions = (
     Education: ['Course', 'Books', 'Supplies'],
   };
 
-  const merchants = merchantsByCategory[category] || ['Merchant 1', 'Merchant 2', 'Merchant 3'];
+  const merchants = merchantsByCategory[category] || [
+    'Merchant 1',
+    'Merchant 2',
+    'Merchant 3',
+  ];
   const tags = tagsByCategory[category] || ['General', 'Other', 'Misc'];
 
   // If totalSpent is 0 or very small, create a single small transaction
@@ -112,9 +152,10 @@ const generateDummyTransactions = (
 
   // Ensure the last transaction accounts for any rounding differences
   if (transactions.length > 0 && Math.abs(remainingAmount) > 0.01) {
-    transactions[transactions.length - 1].amount = Math.round(
-      (transactions[transactions.length - 1].amount + remainingAmount) * 100,
-    ) / 100;
+    transactions[transactions.length - 1].amount =
+      Math.round(
+        (transactions[transactions.length - 1].amount + remainingAmount) * 100,
+      ) / 100;
   }
 
   return transactions;
@@ -164,10 +205,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       const transactions =
         item.transactions && item.transactions.length > 0
           ? item.transactions
-          : generateDummyTransactions(
-              item.category,
-              item.totalSpent || 0,
-            );
+          : generateDummyTransactions(item.category, item.totalSpent || 0);
 
       onCategoryPress?.({
         category: item.category,
@@ -181,7 +219,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
   // Transform data to Victory format with dummy data if empty
   const victoryData = useMemo(() => {
-    // Use dummy data if displayData is empty
     const dataToUse =
       !displayData || displayData.length === 0
         ? [
@@ -214,11 +251,8 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
       // Get color based on percentage
       const color = getBarColor(actualSpent, budgeted);
-
-      // Handle long category names - split into two lines if needed (like "Entertai-ment")
       let label = item.category;
       if (label.length > 10) {
-        // Split long labels into two lines
         const midPoint = Math.ceil(label.length / 2);
         const spaceIndex = label.lastIndexOf(' ', midPoint);
         if (spaceIndex > 0) {
@@ -227,19 +261,19 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
             '\n' +
             label.substring(spaceIndex + 1);
         } else {
-          // Split at midpoint if no space found
           label =
             label.substring(0, midPoint) + '-\n' + label.substring(midPoint);
         }
       }
+      const yValue = actualSpent === 0 ? 0.01 : actualSpent;
 
       return {
-        x: label || item.category, // Category label for x-axis
-        y: actualSpent || 0, // Bar height shows actual spent amount
-        color: color || Colors.grey || '#6C6C6C', // Color based on percentage
+        x: label || item.category,
+        y: yValue,
+        color: color || Colors.grey || '#6C6C6C',
         actualSpent,
         budgeted,
-        originalItem: item, // Keep reference for onPress
+        originalItem: item,
       };
     });
   }, [displayData, Colors, getBarColor]);
@@ -278,7 +312,14 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     }),
     [handleCategoryPress],
   );
-
+  const mockedData = [
+    {
+      label: '',
+      x: 10,
+      y: 30,
+      y0: 30,
+    },
+  ];
   return (
     <View>
       {/* Bar Chart */}
@@ -286,7 +327,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         <View style={categoryStyles.chartWrapper}>
           <VictoryChart
             domainPadding={{x: scale(50), y: verticalScale(40)}}
-            domain={{y: [0, maxValue]}}
+            domain={{y: [1, maxValue]}}
             padding={{
               left: scale(40),
               right: scale(40),
@@ -297,12 +338,12 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
               dependentAxis
               tickFormat={t => `$${t}`}
               style={{
-                axis: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
+                axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
                 ticks: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
                 tickLabels: {
                   fill: Colors.lightGrey,
-                  ...Fonts.font500,
-                  ...Fonts.sz10,
+                  ...Fonts.font400,
+                  ...Fonts.sz8,
                 },
               }}
             />
@@ -310,25 +351,24 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
             <VictoryAxis
               tickFormat={t => t}
               style={{
-                axis: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
-                // grid: {stroke: 'transparent'},
+                axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
                 ticks: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
                 tickLabels: {
                   fill: Colors.lightGrey,
-                  ...Fonts.font500,
-                  ...Fonts.sz10,
+                  ...Fonts.font400,
+                  ...Fonts.sz8,
                 },
               }}
             />
+
             <VictoryGroup offset={scale(20)}>
               <VictoryBar
                 data={victoryData}
-                barWidth={scale(45)}
-                cornerRadius={scale(3)}
+                barWidth={50}
+                cornerRadius={5}
                 style={{
                   data: {
                     fill: ({datum}: any) => datum.color,
-                    // borderRadius: 30,
                   },
                 }}
                 labels={({datum}: any) =>
@@ -340,7 +380,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
                     style={{
                       fill: Colors.lightGrey,
                       ...Fonts.font400,
-                      ...Fonts.sz10,
+                      ...Fonts.sz8,
                     }}
                   />
                 }
@@ -348,8 +388,30 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
                 animate={{
                   duration: 400,
                   onLoad: {duration: 400},
+                  easing: 'bounceOut',
                 }}
               />
+
+              {/* <VictoryBar
+                //other props...
+                data={victoryData}
+                labelComponent={<VictoryTooltip renderInPortal={false} />}
+                cornerRadius={5}
+                style={{
+                  data: {
+                    fill: Colors.primaryColor,
+                  },
+                  labels: {
+                    fontSize: 12,
+                    fill: '#c43a31',
+                  },
+                }}
+                events={[createBarPressHandler()]}
+                animate={{
+                  easing: 'backOut',
+                  duration: 400,
+                }}
+              /> */}
             </VictoryGroup>
           </VictoryChart>
         </View>

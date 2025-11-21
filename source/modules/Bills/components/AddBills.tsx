@@ -272,6 +272,8 @@ const AddBills = () => {
   return (
     <Content
       headerText={EditBillData?._id ? 'Edit Bill' : 'Add Bill'}
+      bottomButtonLabel="Save"
+      bottomButtonOnPress={submitBill}
       bottomSheetTitle={getBottomSheetDetails().text}
       bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
@@ -415,13 +417,13 @@ const AddBills = () => {
           generateTimeSlots={generateTimeSlots}
         />
 
-        <Button
+        {/* <Button
           label="Save"
           withGradient={false}
           onPress={submitBill}
           textStyle={styles.saveButtonTextStyle}
           style={styles.saveButtonStyle}
-        />
+        /> */}
       </View>
     </Content>
   );

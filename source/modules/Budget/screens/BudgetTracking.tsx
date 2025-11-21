@@ -400,9 +400,9 @@ const BudgetTrackingScreen = () => {
         returnValue.contentHeight =
           currentBudgetItem.category === 'addNew'
             ? customCategoryName.error
-              ? verticalScale(550)
-              : verticalScale(480)
-            : verticalScale(360);
+              ? verticalScale(580)
+              : verticalScale(520)
+            : verticalScale(460);
         returnValue.content = (
           <AddEditBudget
             customCategoryName={customCategoryName}
@@ -564,7 +564,7 @@ const BudgetTrackingScreen = () => {
           setEditingTransaction(null);
           setEditingTransactionAmount('0');
         };
-        returnValue.contentHeight = verticalScale(300);
+        returnValue.contentHeight = verticalScale(320);
         returnValue.content = editingTransaction ? (
           <EditTransactionSheet
             transaction={editingTransaction}

@@ -290,9 +290,9 @@ const stylesFn = (
       // position:"absolute"
     },
     graphLabelMarkerTextStyle: {
-      ...Fonts.sz10,
-      ...Fonts.font500Italic,
-      color: Colors.white,
+      ...Fonts.sz8,
+      ...Fonts.font400Italic,
+      color: Colors.lighterGrey,
       zIndex: 10001,
     },
     graphLabelContainerWithoutValue: {

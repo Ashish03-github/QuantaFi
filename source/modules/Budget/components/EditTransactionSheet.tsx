@@ -54,7 +54,7 @@ const EditTransactionSheet: React.FC<EditTransactionSheetProps> = ({
   return (
     <View style={styles.container}>
       <Text style={styles.categoryNameText}>{displayCategoryName}</Text>
-      
+
       <View style={{height: verticalScale(110)}}>
         <BudgetAmountField
           value={currentAmount}
@@ -105,8 +105,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
       paddingBottom: verticalScale(20),
     },
     categoryNameText: {
-      ...Fonts.font600,
-      ...Fonts.sz18,
+      ...Fonts.font500,
+      ...Fonts.sz14,
       color: Colors.white,
       marginBottom: verticalScale(10),
       textAlign: 'left',
@@ -159,4 +159,3 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
   });
 
 export default EditTransactionSheet;
-

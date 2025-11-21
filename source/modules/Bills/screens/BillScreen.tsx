@@ -291,7 +291,7 @@ const BillScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{flex: 1}}>
+      <View style={{flex: 1, paddingBottom: scale(20)}}>
         {/* Add Button */}
         <Button
           label={'Add Bill +'}
