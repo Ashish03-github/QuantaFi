@@ -63,33 +63,11 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
   // Create a map for easy lookup
   const previousMonthMap = useMemo(() => {
     const map = new Map<string, CategoryWithTransactions>();
-    const dataToUse =
-      !previousMonthData || previousMonthData.length === 0
-        ? [
-            {
-              category: 'Groceries',
-              totalSpent: 350,
-              budgeted: 500,
-            },
-            {
-              category: 'Housing',
-              totalSpent: 550,
-              budgeted: 450,
-            },
-            {
-              category: 'Transportation',
-              totalSpent: 420,
-              budgeted: 500,
-            },
-            {
-              category: 'Rent',
-              totalSpent: 680,
-              budgeted: 600,
-            },
-          ]
-        : previousMonthData;
+    if (!previousMonthData || previousMonthData.length === 0) {
+      return map;
+    }
 
-    dataToUse.forEach((item: CategoryWithTransactions | any) => {
+    previousMonthData.forEach((item: CategoryWithTransactions) => {
       map.set(item.categoryId || item.category, item);
     });
     return map;
@@ -97,43 +75,30 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   // Prepare Victory chart data for current month
   const currentMonthVictoryData = useMemo(() => {
-    const dataToUse =
-      !currentMonthData || currentMonthData.length === 0
-        ? [
-            {
-              category: 'Groceries',
-              totalSpent: 500,
-              budgeted: 400,
-            },
-            {
-              category: 'Housing',
-              totalSpent: 450,
-              budgeted: 460,
-            },
-            {
-              category: 'Transportation',
-              totalSpent: 480,
-              budgeted: 500,
-            },
-            {
-              category: 'Rent',
-              totalSpent: 680,
-              budgeted: 600,
-            },
-          ]
-        : currentMonthData;
+    if (!currentMonthData || currentMonthData.length === 0) {
+      return [];
+    }
 
-    return dataToUse.map((item: CategoryWithTransactions | any) => {
+    return currentMonthData.map((item: CategoryWithTransactions) => {
       const currentSpent = item.totalSpent || 0;
+      const currentBudget = item.budgeted || 0;
       const previousItem = previousMonthMap.get(
         item.categoryId || item.category,
       );
-      const previousSpent = previousItem?.totalSpent || 0;
+      const previousBudget = previousItem?.budgeted || 0;
 
-      const percentageChange = calculatePercentageChange(
-        currentSpent,
-        previousSpent,
-      );
+      // Calculate percentage change: Current month budget compared to previous month budget
+      // Formula: ((currentBudget - previousBudget) / previousBudget) * 100
+      // If budgets are the same (including both 0), show 0% with stable indicator
+      let percentageChange: number;
+      if (currentBudget === previousBudget) {
+        percentageChange = 0;
+      } else {
+        percentageChange = calculatePercentageChange(
+          currentBudget,
+          previousBudget,
+        );
+      }
 
       // Handle long category names
       let label = item.category;
@@ -141,13 +106,9 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         const midPoint = Math.ceil(label.length / 2);
         const spaceIndex = label.lastIndexOf(' ', midPoint);
         if (spaceIndex > 0) {
-          label =
-            label.substring(0, spaceIndex) +
-            '\n' +
-            label.substring(spaceIndex + 1);
+          label = label.substring(0, spaceIndex) + '...';
         } else {
-          label =
-            label.substring(0, midPoint) + '-\n' + label.substring(midPoint);
+          label = label.substring(0, midPoint) + '...';
         }
       }
 
@@ -180,66 +141,48 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   const previousMonthVictoryData = useMemo(() => {
     // Get current month categories for alignment
-    const currentCategories =
-      !currentMonthData || currentMonthData.length === 0
-        ? [
-            {
-              category: 'Groceries',
-              totalSpent: 500,
-              budgeted: 500,
-            },
-            {
-              category: 'Housing',
-              totalSpent: 450,
-              budgeted: 450,
-            },
-            {
-              category: 'Transportation',
-              totalSpent: 480,
-              budgeted: 500,
-            },
-            {
-              category: 'Rent',
-              totalSpent: 680,
-              budgeted: 600,
-            },
-          ]
-        : currentMonthData;
+    if (!currentMonthData || currentMonthData.length === 0) {
+      return [];
+    }
 
-    return currentCategories.map((item: CategoryWithTransactions | any) => {
+    return currentMonthData.map((item: CategoryWithTransactions) => {
       // Look up the previous month value for this category
       const previousItem = previousMonthMap.get(
         item.categoryId || item.category,
       );
 
-      // Use previous month data if available, otherwise use fallback
+      // Use previous month data if available
       const previousSpent = previousItem?.totalSpent || 0;
-      const previousBudgeted = previousItem?.budgeted || 0;
+      const previousBudget = previousItem?.budgeted || 0;
+      const currentBudget = item.budgeted || 0;
 
-      // Calculate percentage change: (actual spending - budgeted) / budgeted * 100
-      // For previous month, compare actual spending vs budgeted amount
-      const percentageChange = calculatePercentageChange(
-        previousSpent,
-        previousBudgeted,
-      );
+      // Calculate percentage change: Previous month budget compared to current month budget
+      // Formula: ((previousBudget - currentBudget) / currentBudget) * 100
+      // This shows how much the previous month budget changed relative to current month
+      // If budgets are the same (including both 0), show 0% with stable indicator
+      let percentageChange: number;
+      if (previousBudget === currentBudget) {
+        percentageChange = 0;
+      } else {
+        percentageChange = calculatePercentageChange(
+          previousBudget,
+          currentBudget,
+        );
+      }
 
       // Handle long category names (same as current month)
-      let label = previousItem?.category || item.category;
+      let label = item.category;
       if (label.length > 10) {
         const midPoint = Math.ceil(label.length / 2);
         const spaceIndex = label.lastIndexOf(' ', midPoint);
         if (spaceIndex > 0) {
-          label =
-            label.substring(0, spaceIndex) +
-            '\n' +
-            label.substring(spaceIndex + 1);
+          label = label.substring(0, spaceIndex) + '...';
         } else {
-          label =
-            label.substring(0, midPoint) + '-\n' + label.substring(midPoint);
+          label = label.substring(0, midPoint) + '...';
         }
       }
 
-      // Determine change text and color
+      // Determine change text and color (same as current month)
       let changeText: string;
       let changeColor: string;
       if (percentageChange > 0) {
@@ -258,7 +201,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
       const yValue = previousSpent === 0 ? 0.01 : previousSpent;
 
       return {
-        x: label || previousItem?.category || item.category,
+        x: label || item.category,
         y: yValue,
         y0: 0, // Explicitly set y0 to avoid NaN when y === y0
         percentageChange,
@@ -302,14 +245,12 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     return calculatedWidth;
   }, [currentMonthVictoryData.length, chartConfig]);
 
-  const mockedData = [
-    {
-      label: '',
-      x: 10,
-      y: 30,
-      y0: 30,
-    },
-  ];
+  // console.log(
+  //   'Current Month =>',
+  //   currentMonthVictoryData,
+  //   'Previous Month =>',
+  //   previousMonthVictoryData,
+  // );
 
   return (
     <View>
@@ -318,16 +259,16 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         <View style={comparisonStyles.chartWrapper}>
           <ScrollView
             horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={comparisonStyles.scrollContent}
-            style={comparisonStyles.scrollView}
-            nestedScrollEnabled={true}
             bounces={false}
-            alwaysBounceHorizontal={false}>
+            nestedScrollEnabled={true}
+            alwaysBounceHorizontal={false}
+            style={comparisonStyles.scrollView}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={comparisonStyles.scrollContent}>
             <VictoryChart
               width={chartWidth}
               domainPadding={chartConfig.domainPadding}
-              domain={{y: [0, maxValue]}}
+              domain={{y: [1, maxValue]}}
               padding={chartConfig.padding}>
               {/* Y-Axis */}
               <VictoryAxis
@@ -345,7 +286,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
               <VictoryGroup offset={chartConfig.bar.offset}>
                 {/* Current Month Bar (Teal) */}
                 <VictoryBar
-                  data={currentMonthVictoryData}
+                  data={previousMonthVictoryData}
                   barWidth={chartConfig.bar.width}
                   cornerRadius={4}
                   style={{
@@ -370,7 +311,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
                 {/* Previous Month Bar */}
                 <VictoryBar
-                  data={previousMonthVictoryData}
+                  data={currentMonthVictoryData}
                   barWidth={chartConfig.bar.width}
                   cornerRadius={4}
                   style={{
@@ -438,7 +379,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
 const comparisonStyles = StyleSheet.create({
   chartWrapper: {
-    marginTop: verticalScale(10),
+    // marginTop: verticalScale(10),
     width: '100%',
   },
   scrollView: {

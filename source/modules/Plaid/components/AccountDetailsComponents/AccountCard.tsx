@@ -51,10 +51,19 @@ const AccountCard: React.FC<AccountCardProps> = ({
               />
             </View>
             <View style={styles.accountCardDetails}>
-              <Text style={styles.accountCardName}>{account.name}</Text>
-              <Text style={styles.accountCardType}>
-                {account.subtype} ••••{account.mask}
-              </Text>
+              <View style={styles.accountDetails}>
+                <Text style={styles.accountCardName}>{account.name}</Text>
+                <Text style={styles.accountCardType}>
+                  {account.subtype} •••• {account.mask}
+                </Text>
+              </View>
+              <View style={styles.pinIconContainer}>
+                <MaterialCommunityIcons
+                  size={scale(14)}
+                  name="pin-outline"
+                  color={Colors.primaryColor}
+                />
+              </View>
             </View>
           </View>
         </View>
@@ -94,7 +103,7 @@ const stylesFn = (
       marginBottom: verticalScale(12),
     },
     accountCardMain: {
-      backgroundColor: Colors.backgroundColor,
+      backgroundColor: Colors.backgroundColorLight,
       borderRadius: scale(16),
       overflow: 'hidden',
       borderWidth: scale(1.5),
@@ -116,21 +125,33 @@ const stylesFn = (
     accountIconCircle: {
       width: scale(40),
       height: scale(40),
-      borderRadius: scale(24),
-      backgroundColor: 'rgba(136, 225, 250, 0.15)',
-      ...Layout.justifyContentCenter,
-      ...Layout.alignItemsCenter,
-      marginRight: scale(14),
       borderWidth: scale(2),
+      marginRight: scale(14),
+      borderRadius: scale(24),
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
       borderColor: Colors.primaryColor,
+      backgroundColor: 'rgba(136, 225, 250, 0.15)',
     },
     accountCardDetails: {
       flex: 1,
+      ...Layout.row,
+      // ...Layout.justifyContentBetween,
+      // backgroundColor: 'pink',
     },
     accountCardName: {
       ...Fonts.sz14,
       ...Fonts.font600,
       color: Colors.white,
+    },
+    accountDetails: {
+      flex: 0.8,
+      ...Layout.justifyContentCenter,
+    },
+    pinIconContainer: {
+      flex: 0.2,
+      ...Layout.justifyContentCenter,
+      ...Layout.alignItemsEnd,
     },
     accountCardType: {
       ...Fonts.sz11,
@@ -170,5 +191,3 @@ const stylesFn = (
   });
 
 export default AccountCard;
-
-

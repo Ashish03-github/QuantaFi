@@ -26,3 +26,4 @@ export { default as UpcomingBillCard } from './UpcomingBillCard';
 export { default as UpcomingBillSkeleton } from './UpcomingBillSkeleton';
 export { default as WelcomeHeader } from './WelcomeHeader';
 export { default as WelcomeTrendButton } from './WelcomeTrendButton';
+export { default as ConnectedBanksSection } from './ConnectedBanksSection';

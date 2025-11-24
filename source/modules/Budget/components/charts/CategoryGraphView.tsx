@@ -6,6 +6,7 @@ import BudgetChartFilters from './BudgetChartFilters';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale, fontScale} from '../../../../theme/scale';
 import useGetBudgetChartData from '../../hooks/useGetBudgetChartData';
+import useGetBudgetComparisonData from '../../hooks/useGetBudgetComparisonData';
 import {CategoryExpenditure} from '../../../Dashboard/types';
 import {
   CategoryTransaction,
@@ -52,7 +53,12 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     getChartDataLoading: getBudgetChartDataLoading,
   } = useGetBudgetChartData({budgetId});
 
-  // Note: CategoryComparisonChart uses dummy data internally, so we don't need to fetch any data for it
+  // Use the comparison data hook for CategoryComparisonChart
+  const {
+    currentMonthData: comparisonCurrentMonthData,
+    previousMonthData: comparisonPreviousMonthData,
+    getComparisonDataLoading: getComparisonDataLoading,
+  } = useGetBudgetComparisonData({budgetId});
 
   // Display data for CategoryBudgetChart - uses real API data
   const displayData: CategoryWithTransactions[] = useMemo(() => {
@@ -62,17 +68,20 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     return [];
   }, [budgetId, budgetChartData]);
 
-  // Display data for CategoryComparisonChart - uses dummy data (empty array triggers dummy fallback)
-  // This chart will use its internal dummy data implementation
+  // Display data for CategoryComparisonChart - uses real API data
   const comparisonDisplayData: CategoryWithTransactions[] = useMemo(() => {
-    // Return empty array to trigger dummy data fallback in CategoryComparisonChart
+    if (comparisonCurrentMonthData && comparisonCurrentMonthData.length > 0) {
+      return comparisonCurrentMonthData as CategoryWithTransactions[];
+    }
     return [];
-  }, []);
+  }, [comparisonCurrentMonthData]);
 
   const previousDisplayData: CategoryWithTransactions[] = useMemo(() => {
-    // Return empty array to trigger dummy data fallback in CategoryComparisonChart
+    if (comparisonPreviousMonthData && comparisonPreviousMonthData.length > 0) {
+      return comparisonPreviousMonthData as CategoryWithTransactions[];
+    }
     return [];
-  }, []);
+  }, [comparisonPreviousMonthData]);
 
   // Only render if budgetId exists
   if (!budgetId) {
@@ -135,18 +144,34 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
         </View>
 
         {/* Show Chart Based on Toggle */}
-        {getBudgetChartDataLoading ? (
-          <BudgetChartSkeleton />
-        ) : showLastMonth ? (
-          <CategoryComparisonChart
-            currentMonthData={comparisonDisplayData}
-            previousMonthData={previousDisplayData}
-            onCategoryPress={onCategoryPress}
-          />
-        ) : (
+        {showLastMonth ? (
+          comparisonDisplayData.length > 0 ? (
+            <CategoryComparisonChart
+              currentMonthData={comparisonDisplayData}
+              previousMonthData={previousDisplayData}
+              onCategoryPress={onCategoryPress}
+            />
+          ) : getComparisonDataLoading ? (
+            <BudgetChartSkeleton />
+          ) : (
+            <CategoryComparisonChart
+              currentMonthData={[]}
+              previousMonthData={[]}
+              onCategoryPress={onCategoryPress}
+            />
+          )
+        ) : displayData.length > 0 ? (
           <CategoryBudgetChart
             budgetId={budgetId}
             displayData={displayData}
+            onCategoryPress={onCategoryPress}
+          />
+        ) : getBudgetChartDataLoading ? (
+          <BudgetChartSkeleton />
+        ) : (
+          <CategoryBudgetChart
+            budgetId={budgetId}
+            displayData={[]}
             onCategoryPress={onCategoryPress}
           />
         )}

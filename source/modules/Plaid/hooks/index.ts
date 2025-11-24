@@ -25,3 +25,4 @@ export { default as useGetStatus } from './useGetStatus';
 export { default as useDisconnectBankAccount } from './useDisconnectBankAccount';
 export { default as useGetDuplicateTransactions } from './useGetDuplicateTransactions';
 export { default as useConfirmDuplicateTransaction } from './useConfirmDuplicateTransaction';
+export { default as useGetAllAccounts } from './useGetAllAccounts';

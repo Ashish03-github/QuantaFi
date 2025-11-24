@@ -1,5 +1,5 @@
 import React, {useCallback, useMemo} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useBudgetStyles} from '../index';
 import {useTheme} from '../../../../hooks';
 import {fontScale, scale, verticalScale} from '../../../../theme/scale';
@@ -200,10 +200,8 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     [Colors],
   );
 
-  // Handle category press - use actual transactions if available, otherwise generate dummy
   const handleCategoryPress = useCallback(
     (item: CategoryWithTransactions) => {
-      // Use actual transactions if available, otherwise generate dummy transactions
       const transactions =
         item.transactions && item.transactions.length > 0
           ? item.transactions
@@ -220,39 +218,23 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
   );
 
   const victoryData = useMemo(() => {
-    // Use API data only, no dummy data fallback
     const dataToUse = displayData && displayData.length > 0 ? displayData : [];
-    
-    // Log the raw display data for debugging
-    if (dataToUse.length > 0) {
-      console.log('CategoryBudgetChart - Display Data:', dataToUse);
-      console.log('CategoryBudgetChart - BudgetId:', budgetId);
-    }
-
     return dataToUse.map((item: CategoryWithTransactions | any) => {
-      // Map from CategoryExpenditure format (budgeted, totalSpent)
-      // to the format expected by the chart (budgeted, actualSpent)
       const actualSpent = item.totalSpent || 0;
       const budgeted = item.budgeted || 0;
       const color = getBarColor(actualSpent, budgeted);
       let label = item.category;
-      
-      // Format label for better display (split long labels)
+
       if (label && label.length > 10) {
         const midPoint = Math.ceil(label.length / 2);
         const spaceIndex = label.lastIndexOf(' ', midPoint);
         if (spaceIndex > 0) {
-          label =
-            label.substring(0, spaceIndex) +
-            '\n' +
-            label.substring(spaceIndex + 1);
+          label = label.substring(0, spaceIndex) + '...';
         } else {
-          label =
-            label.substring(0, midPoint) + '-\n' + label.substring(midPoint);
+          label = label.substring(0, midPoint) + '...';
         }
       }
-      
-      // Ensure yValue is at least 0.01 for visibility (Victory charts don't display 0 well)
+
       const yValue = actualSpent === 0 ? 0.01 : actualSpent;
 
       return {
@@ -277,6 +259,32 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
   }, [victoryData]);
 
+  const BAR_WIDTH = scale(45);
+  const BAR_SPACING = scale(25);
+  const CHART_PADDING_LEFT = scale(30);
+  const CHART_PADDING_RIGHT = scale(16);
+  const BARS_TO_SHOW = 5; // Number of bars visible on screen
+  const MIN_CHART_WIDTH = SCREEN_WIDTH - scale(20); // Minimum width to show at least something
+
+  const visibleWidth = useMemo(() => {
+    return (
+      CHART_PADDING_LEFT +
+      BARS_TO_SHOW * BAR_WIDTH +
+      (BARS_TO_SHOW - 1) * BAR_SPACING +
+      CHART_PADDING_RIGHT
+    );
+  }, []);
+
+  const chartWidth = useMemo(() => {
+    if (!victoryData || victoryData.length === 0) return visibleWidth;
+    const calculatedWidth =
+      CHART_PADDING_LEFT +
+      victoryData.length * BAR_WIDTH +
+      (victoryData.length - 1) * BAR_SPACING + // Spacing between bars
+      CHART_PADDING_RIGHT;
+    return Math.max(calculatedWidth, visibleWidth);
+  }, [victoryData, visibleWidth]);
+
   // Create event handler for bar press
   const createBarPressHandler = useCallback(
     () => ({
@@ -299,80 +307,97 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     }),
     [handleCategoryPress],
   );
+
   return (
     <View>
       {/* Bar Chart */}
       {victoryData && victoryData.length > 0 ? (
-        <View style={categoryStyles.chartWrapper}>
-          <VictoryChart
-            domainPadding={{x: scale(50), y: verticalScale(40)}}
-            domain={{y: [1, maxValue]}}
-            padding={{
-              left: scale(40),
-              right: scale(40),
-              top: scale(20),
-              bottom: scale(30),
-            }}>
-            <VictoryAxis
-              dependentAxis
-              tickFormat={t => `$${t}`}
-              style={{
-                axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
-                ticks: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
-                tickLabels: {
-                  fill: Colors.lightGrey,
-                  ...Fonts.font400,
-                  ...Fonts.sz8,
-                },
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={categoryStyles.scrollContent}
+          style={[categoryStyles.scrollView]}>
+          <View style={[categoryStyles.chartWrapper, {width: chartWidth}]}>
+            <VictoryChart
+              width={chartWidth}
+              domainPadding={{
+                x: [scale(50), BAR_SPACING],
+                y: verticalScale(40),
               }}
-            />
-
-            <VictoryAxis
-              tickFormat={t => t}
-              style={{
-                axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
-                ticks: {stroke: Colors.lightGrey || '#6C6C6C', strokeWidth: 1},
-                tickLabels: {
-                  fill: Colors.lightGrey,
-                  ...Fonts.font400,
-                  ...Fonts.sz8,
-                },
-              }}
-            />
-
-            <VictoryGroup offset={scale(20)}>
-              <VictoryBar
-                data={victoryData}
-                barWidth={50}
-                cornerRadius={5}
+              domain={{y: [1, maxValue]}}
+              padding={{
+                left: CHART_PADDING_LEFT,
+                right: CHART_PADDING_RIGHT,
+                top: scale(20),
+                bottom: scale(30),
+              }}>
+              <VictoryAxis
+                dependentAxis
+                tickFormat={t => `$${t}`}
                 style={{
-                  data: {
-                    fill: ({datum}: any) => datum.color,
+                  axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
+                  ticks: {
+                    stroke: Colors.lightGrey || '#6C6C6C',
+                    strokeWidth: 1,
+                  },
+                  tickLabels: {
+                    fill: Colors.lightGrey,
+                    ...Fonts.font400,
+                    ...Fonts.sz8,
                   },
                 }}
-                labels={({datum}: any) =>
-                  `$${datum.actualSpent?.toFixed(0) || 0}`
-                }
-                labelComponent={
-                  <VictoryLabel
-                    dy={-5}
-                    style={{
-                      fill: Colors.lightGrey,
-                      ...Fonts.font400,
-                      ...Fonts.sz8,
-                    }}
-                  />
-                }
-                events={[createBarPressHandler()]}
-                animate={{
-                  duration: 400,
-                  onLoad: {duration: 400},
-                  easing: 'bounceOut',
+              />
+
+              <VictoryAxis
+                tickFormat={t => t}
+                style={{
+                  axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
+                  ticks: {
+                    stroke: Colors.lightGrey || '#6C6C6C',
+                    strokeWidth: 1,
+                  },
+                  tickLabels: {
+                    fill: Colors.lightGrey,
+                    ...Fonts.font400,
+                    ...Fonts.sz8,
+                  },
                 }}
               />
-            </VictoryGroup>
-          </VictoryChart>
-        </View>
+
+              <VictoryGroup offset={0}>
+                <VictoryBar
+                  data={victoryData}
+                  barWidth={BAR_WIDTH}
+                  cornerRadius={5}
+                  style={{
+                    data: {
+                      fill: ({datum}: any) => datum.color,
+                    },
+                  }}
+                  labels={({datum}: any) =>
+                    `$${datum.actualSpent?.toFixed(0) || 0}`
+                  }
+                  labelComponent={
+                    <VictoryLabel
+                      dy={-5}
+                      style={{
+                        fill: Colors.lightGrey,
+                        ...Fonts.font400,
+                        ...Fonts.sz8,
+                      }}
+                    />
+                  }
+                  events={[createBarPressHandler()]}
+                  animate={{
+                    duration: 400,
+                    onLoad: {duration: 400},
+                    easing: 'bounceOut',
+                  }}
+                />
+              </VictoryGroup>
+            </VictoryChart>
+          </View>
+        </ScrollView>
       ) : (
         <View style={categoryStyles.noDataContainer}>
           <Text style={styles.nodata}>No category data available</Text>
@@ -412,6 +437,12 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 };
 
 const categoryStyles = StyleSheet.create({
+  scrollView: {
+    flexGrow: 0,
+  },
+  scrollContent: {
+    // paddingVertical: verticalScale(10),
+  },
   chartWrapper: {
     // marginTop: verticalScale(20),
   },

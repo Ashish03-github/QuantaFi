@@ -71,14 +71,14 @@ export const getVictoryChartConfig = (
   },
 ): VictoryChartConfig => {
   const defaultPadding = {
-    left: scale(40),
+    left: scale(30),
     right: scale(40),
     // top: scale(20),
     bottom: scale(30),
   };
 
   const defaultDomainPadding = {
-    x: scale(50),
+    x: scale(30),
     y: verticalScale(40),
   };
 
@@ -157,12 +157,13 @@ export const getComparisonChartConfig = (
 ): VictoryChartConfig => {
   return getVictoryChartConfig(Colors, Fonts, maxValue, {
     padding: {
-      left: scale(36), // Normal gap for first category from left edge
+      left: scale(30), // Normal gap for first category from left edge
       right: scale(40),
+      top: scale(20),
       bottom: scale(30),
     },
     domainPadding: {
-      x: scale(45), // No gap between categories (bars will be very close together)
+      x: scale(50), // No gap between categories (bars will be very close together)
       y: verticalScale(40),
     },
     barWidth: scale(25),
