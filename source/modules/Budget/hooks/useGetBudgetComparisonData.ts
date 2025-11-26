@@ -1,8 +1,8 @@
-import React, {useCallback, useEffect} from 'react';
+import React, { useCallback, useEffect } from 'react';
 import useApi from '../../../hooks/useApi';
-import {CategoryExpenditure} from '../../Dashboard/types';
+import { CategoryExpenditure } from '../../Dashboard/types';
 import useToast from '../../../hooks/useToast';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 interface ComparisonCategory {
   categoryId: string;
@@ -80,16 +80,16 @@ const useGetBudgetComparisonData = ({
   const [monthLabels, setMonthLabels] = React.useState<{
     current: string;
     previous: string;
-  }>({current: '', previous: ''});
+  }>({ current: '', previous: '' });
   const [isLoading, setIsLoading] = React.useState(false);
   const isLoadingRef = React.useRef(false);
   const hasFetchedRef = React.useRef(false);
 
-  const {loading: getComparisonDataLoading, makeApiCall} = useApi({
+  const { loading: getComparisonDataLoading, makeApiCall } = useApi({
     url: '/auth/budget/compare-categories',
     method: 'GET',
   });
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
   // Transform API response to CategoryExpenditure format
   const transformData = useCallback(
@@ -98,7 +98,7 @@ const useGetBudgetComparisonData = ({
         return {
           currentMonth: [],
           previousMonth: [],
-          monthLabels: {current: '', previous: ''},
+          monthLabels: { current: '', previous: '' },
         };
       }
 
@@ -140,7 +140,7 @@ const useGetBudgetComparisonData = ({
       if (!budgetId) {
         setCurrentMonthData([]);
         setPreviousMonthData([]);
-        setMonthLabels({current: '', previous: ''});
+        setMonthLabels({ current: '', previous: '' });
         setIsLoading(false);
         isLoadingRef.current = false;
         return;
@@ -152,7 +152,7 @@ const useGetBudgetComparisonData = ({
       setIsLoading(true);
       isLoadingRef.current = true;
       try {
-        const {response, error} = await makeApiCall<
+        const { response, error } = await makeApiCall<
           undefined,
           BudgetComparisonResponse
         >(undefined, `/auth/budget/compare-categories?budgetId=${budgetId}`);
@@ -172,11 +172,11 @@ const useGetBudgetComparisonData = ({
           }
           setCurrentMonthData([]);
           setPreviousMonthData([]);
-          setMonthLabels({current: '', previous: ''});
+          setMonthLabels({ current: '', previous: '' });
         } else {
           setCurrentMonthData([]);
           setPreviousMonthData([]);
-          setMonthLabels({current: '', previous: ''});
+          setMonthLabels({ current: '', previous: '' });
         }
       } catch (error: any) {
         if (showErrorToast) {
@@ -184,7 +184,7 @@ const useGetBudgetComparisonData = ({
         }
         setCurrentMonthData([]);
         setPreviousMonthData([]);
-        setMonthLabels({current: '', previous: ''});
+        setMonthLabels({ current: '', previous: '' });
       } finally {
         setIsLoading(false);
         isLoadingRef.current = false;
@@ -195,15 +195,16 @@ const useGetBudgetComparisonData = ({
 
   // Reset state and fetch data when budgetId changes
   useEffect(() => {
+    setCurrentMonthData([]);
+    setPreviousMonthData([]);
+    setMonthLabels({ current: '', previous: '' });
+
     // Reset refs when budgetId changes
     hasFetchedRef.current = false;
     isLoadingRef.current = false;
     setIsLoading(false);
 
     if (!budgetId) {
-      setCurrentMonthData([]);
-      setPreviousMonthData([]);
-      setMonthLabels({current: '', previous: ''});
       return;
     }
 

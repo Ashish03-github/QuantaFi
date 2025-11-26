@@ -152,6 +152,14 @@ const BudgetTrackingScreen = () => {
     }, [currentBudget, currentMonth, currentYear]),
   );
 
+  // Refresh summary table when budgetId changes
+  React.useEffect(() => {
+    if (budgetData?.budget._id) {
+      getSummaryTable();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [budgetData?.budget._id]);
+
   const buttons: ButtonProps[] = [
     {
       label: 'Monthly',
@@ -766,6 +774,7 @@ const BudgetTrackingScreen = () => {
         />
 
         <BudgetTable
+          budgetId={budgetData?.budget._id}
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />

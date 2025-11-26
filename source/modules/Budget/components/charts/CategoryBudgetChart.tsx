@@ -18,6 +18,7 @@ import {
   VictoryLabel,
   VictoryTooltip,
 } from 'victory-native';
+import useGetCategoryTransactions from '../../hooks/useGetCategoryTransactions';
 
 // Generate dummy transactions for a category
 const generateDummyTransactions = (
@@ -178,6 +179,8 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 }) => {
   const {Colors, Fonts} = useTheme();
   const {styles} = useBudgetStyles();
+  const {getCategoryTransactions, loading: transactionsLoading} =
+    useGetCategoryTransactions();
 
   // Calculate color based on spending percentage
   const getBarColor = React.useCallback(
@@ -201,20 +204,49 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
   );
 
   const handleCategoryPress = useCallback(
-    (item: CategoryWithTransactions) => {
-      const transactions =
-        item.transactions && item.transactions.length > 0
-          ? item.transactions
-          : generateDummyTransactions(item.category, item.totalSpent || 0);
+    async (item: CategoryWithTransactions) => {
+      if (!budgetId || !item.categoryId) {
+        // Fallback to dummy data if budgetId or categoryId is missing
+        const transactions =
+          item.transactions && item.transactions.length > 0
+            ? item.transactions
+            : generateDummyTransactions(item.category, item.totalSpent || 0);
 
-      onCategoryPress?.({
-        category: item.category,
-        budgeted: item.budgeted || 0,
-        totalSpent: item.totalSpent || 0,
-        transactions,
-      });
+        onCategoryPress?.({
+          category: item.category,
+          budgeted: item.budgeted || 0,
+          totalSpent: item.totalSpent || 0,
+          transactions,
+        });
+        return;
+      }
+
+      // Fetch real transactions from API
+      const result = await getCategoryTransactions(budgetId, item.categoryId);
+
+      if (result && result.transactions.length > 0) {
+        onCategoryPress?.({
+          category: result.categoryName || item.category,
+          budgeted: result.budgetedAmount || item.budgeted || 0,
+          totalSpent: result.actualSpent || item.totalSpent || 0,
+          transactions: result.transactions,
+        });
+      } else {
+        // Fallback to dummy data if API call fails or returns no transactions
+        const transactions =
+          item.transactions && item.transactions.length > 0
+            ? item.transactions
+            : generateDummyTransactions(item.category, item.totalSpent || 0);
+
+        onCategoryPress?.({
+          category: item.category,
+          budgeted: item.budgeted || 0,
+          totalSpent: item.totalSpent || 0,
+          transactions,
+        });
+      }
     },
-    [onCategoryPress],
+    [budgetId, onCategoryPress, getCategoryTransactions],
   );
 
   const victoryData = useMemo(() => {

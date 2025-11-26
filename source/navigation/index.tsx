@@ -97,7 +97,7 @@ export type RootDrawerParamList = {
   SetupBudget?: undefined;
   Home: undefined;
   Budget: undefined;
-  BudgetHistory: undefined;
+  BudgetHistory: {budgetId?: string};
   Expenses: undefined;
   Debt?: undefined;
   AddDebt: {id?: string};

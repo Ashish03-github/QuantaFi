@@ -8,11 +8,13 @@ import {DrawerNavigation} from '../../../navigation';
 import {fontScale} from '../../../theme/scale';
 
 interface BudgetTableProps {
+  budgetId?: string;
   getSummaryTableLoading?: boolean;
   summaryTableDataFormatted: (string | number)[][];
 }
 
 const BudgetTable: React.FC<BudgetTableProps> = ({
+  budgetId,
   getSummaryTableLoading,
   summaryTableDataFormatted,
 }) => {
@@ -21,7 +23,7 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
   const navigation = useNavigation<DrawerNavigation>();
 
   const handleNavigateToHistory = () => {
-    navigation.navigate('BudgetHistory');
+    navigation.navigate('BudgetHistory', {budgetId});
   };
 
   return (

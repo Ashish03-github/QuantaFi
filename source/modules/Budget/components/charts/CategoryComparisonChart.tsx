@@ -19,24 +19,28 @@ import {
 } from '../CategoryTransactionsSheet';
 import {getComparisonChartConfig} from './victoryChartConfig';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import useGetCategoryTransactions from '../../hooks/useGetCategoryTransactions';
 
 interface CategoryWithTransactions extends CategoryExpenditure {
   transactions?: CategoryTransaction[];
 }
 
 interface CategoryComparisonChartProps {
+  budgetId?: string;
   currentMonthData: CategoryWithTransactions[];
   previousMonthData: CategoryWithTransactions[];
   onCategoryPress?: (details: CategoryTransactionsDetails) => void;
 }
 
 const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
+  budgetId,
   currentMonthData,
   previousMonthData,
   onCategoryPress,
 }) => {
   const {Colors, Fonts} = useTheme();
   const {styles} = useBudgetStyles();
+  const {getCategoryTransactions} = useGetCategoryTransactions();
 
   // Calculate percentage change
   const calculatePercentageChange = (
@@ -49,15 +53,39 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   // Prepare comparison bar chart data
   const handleCategoryPress = useCallback(
-    (item: CategoryWithTransactions) => {
-      onCategoryPress?.({
-        category: item.category,
-        budgeted: item.budgeted || 0,
-        totalSpent: item.totalSpent || 0,
-        transactions: item.transactions || [],
-      });
+    async (item: CategoryWithTransactions) => {
+      if (!budgetId || !item.categoryId) {
+        // Fallback to empty transactions if budgetId or categoryId is missing
+        onCategoryPress?.({
+          category: item.category,
+          budgeted: item.budgeted || 0,
+          totalSpent: item.totalSpent || 0,
+          transactions: item.transactions || [],
+        });
+        return;
+      }
+
+      // Fetch real transactions from API
+      const result = await getCategoryTransactions(budgetId, item.categoryId);
+
+      if (result && result.transactions.length > 0) {
+        onCategoryPress?.({
+          category: result.categoryName || item.category,
+          budgeted: result.budgetedAmount || item.budgeted || 0,
+          totalSpent: result.actualSpent || item.totalSpent || 0,
+          transactions: result.transactions,
+        });
+      } else {
+        // Fallback to empty transactions if API call fails
+        onCategoryPress?.({
+          category: item.category,
+          budgeted: item.budgeted || 0,
+          totalSpent: item.totalSpent || 0,
+          transactions: item.transactions || [],
+        });
+      }
     },
-    [onCategoryPress],
+    [budgetId, onCategoryPress, getCategoryTransactions],
   );
 
   // Create a map for easy lookup
@@ -245,6 +273,29 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     return calculatedWidth;
   }, [currentMonthVictoryData.length, chartConfig]);
 
+  // Create event handler for bar press
+  const createBarPressHandler = useCallback(
+    () => ({
+      target: 'data' as const,
+      eventHandlers: {
+        onPress: () => {
+          return [
+            {
+              target: 'data' as const,
+              mutation: (props: any) => {
+                const item = props.datum.originalItem;
+                if (item) {
+                  handleCategoryPress(item);
+                }
+              },
+            },
+          ];
+        },
+      },
+    }),
+    [handleCategoryPress],
+  );
+
   // console.log(
   //   'Current Month =>',
   //   currentMonthVictoryData,
@@ -306,6 +357,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       }}
                     />
                   }
+                  events={[createBarPressHandler()]}
                   animate={chartConfig.animation}
                 />
 
@@ -331,6 +383,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       }}
                     />
                   }
+                  events={[createBarPressHandler()]}
                   animate={chartConfig.animation}
                 />
               </VictoryGroup>

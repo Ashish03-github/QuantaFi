@@ -49,8 +49,8 @@ const useGetBudgetChartData = ({ budgetId }: UseGetBudgetChartDataProps) => {
 
   // Fetch data when budgetId changes
   useEffect(() => {
+    setCategoryData([]);
     if (!budgetId) {
-      setCategoryData([]);
       return;
     }
 
@@ -83,9 +83,10 @@ const useGetBudgetChartData = ({ budgetId }: UseGetBudgetChartDataProps) => {
     };
 
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetId]);
 
-  // Also refetch on screen focus
+  // Also refetch on screen focus (only if we already have a budgetId)
   useFocusEffect(
     useCallback(() => {
       if (!budgetId) {
@@ -93,38 +94,43 @@ const useGetBudgetChartData = ({ budgetId }: UseGetBudgetChartDataProps) => {
         return;
       }
 
-      const fetchData = async () => {
-        try {
-          const { response, error } = await makeApiCall<
-            undefined,
-            BudgetChartDataResponse
-          >(undefined, `/auth/budget/chart-data?budgetId=${budgetId}`);
+      // Only refetch if we have data already (prevents duplicate call on initial mount)
+      // The useEffect above will handle the initial fetch when budgetId changes
+      if (categoryData.length > 0) {
+        const fetchData = async () => {
+          try {
+            const { response, error } = await makeApiCall<
+              undefined,
+              BudgetChartDataResponse
+            >(undefined, `/auth/budget/chart-data?budgetId=${budgetId}`);
 
-          if (response?.success && response.data) {
-            // Map the API response to CategoryExpenditure format
-            const mappedData: CategoryExpenditure[] = response.data.categories.map(
-              cat => ({
-                category: cat.name,
-                categoryId: cat.categoryId,
-                budgeted: cat.budgetedAmount,
-                totalSpent: cat.actualSpent,
-                ids: [],
-              }),
-            );
-            setCategoryData(mappedData);
-          } else if (error) {
+            if (response?.success && response.data) {
+              // Map the API response to CategoryExpenditure format
+              const mappedData: CategoryExpenditure[] = response.data.categories.map(
+                cat => ({
+                  category: cat.name,
+                  categoryId: cat.categoryId,
+                  budgeted: cat.budgetedAmount,
+                  totalSpent: cat.actualSpent,
+                  ids: [],
+                }),
+              );
+              setCategoryData(mappedData);
+            } else if (error) {
+              showToast('error', error.message || 'Failed to fetch chart data');
+              setCategoryData([]);
+            } else {
+              setCategoryData([]);
+            }
+          } catch (error: any) {
             showToast('error', error.message || 'Failed to fetch chart data');
             setCategoryData([]);
-          } else {
-            setCategoryData([]);
           }
-        } catch (error: any) {
-          showToast('error', error.message || 'Failed to fetch chart data');
-          setCategoryData([]);
-        }
-      };
+        };
 
-      fetchData();
+        fetchData();
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [budgetId]),
   );
 

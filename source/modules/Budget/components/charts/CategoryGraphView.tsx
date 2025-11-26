@@ -43,45 +43,83 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
   onCategoryPress,
 }) => {
   const [showLastMonth, setShowLastMonth] = React.useState(false);
+  const [isTransitioning, setIsTransitioning] = React.useState(false);
+  const prevBudgetIdRef = React.useRef<string | undefined>(budgetId);
   const {Colors, Layout, Fonts} = useTheme();
   const {styles} = useBudgetStyles();
 
-  // Use the new budget chart data hook when budgetId is available
-  // This provides real API data for CategoryBudgetChart
+  React.useEffect(() => {
+    if (
+      prevBudgetIdRef.current !== undefined &&
+      prevBudgetIdRef.current !== budgetId
+    ) {
+      setIsTransitioning(true);
+    }
+    prevBudgetIdRef.current = budgetId;
+  }, [budgetId]);
+
+  // Reset toggle when budgetId changes
+  React.useEffect(() => {
+    setShowLastMonth(false);
+  }, [budgetId]);
+
   const {
     categoryData: budgetChartData,
     getChartDataLoading: getBudgetChartDataLoading,
   } = useGetBudgetChartData({budgetId});
 
-  // Use the comparison data hook for CategoryComparisonChart
   const {
     currentMonthData: comparisonCurrentMonthData,
     previousMonthData: comparisonPreviousMonthData,
     getComparisonDataLoading: getComparisonDataLoading,
   } = useGetBudgetComparisonData({budgetId});
 
+  // Clear transition state when data has finished loading
+  React.useEffect(() => {
+    if (
+      isTransitioning &&
+      !getBudgetChartDataLoading &&
+      !getComparisonDataLoading
+    ) {
+      // Small delay to ensure data is fully set
+      const timer = setTimeout(() => {
+        setIsTransitioning(false);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [isTransitioning, getBudgetChartDataLoading, getComparisonDataLoading]);
+
   // Display data for CategoryBudgetChart - uses real API data
+  // Clear data immediately during transitions
   const displayData: CategoryWithTransactions[] = useMemo(() => {
+    if (isTransitioning) {
+      return [];
+    }
     if (budgetId && budgetChartData && budgetChartData.length > 0) {
       return budgetChartData as CategoryWithTransactions[];
     }
     return [];
-  }, [budgetId, budgetChartData]);
+  }, [budgetId, budgetChartData, isTransitioning]);
 
-  // Display data for CategoryComparisonChart - uses real API data
   const comparisonDisplayData: CategoryWithTransactions[] = useMemo(() => {
+    if (isTransitioning) {
+      return [];
+    }
     if (comparisonCurrentMonthData && comparisonCurrentMonthData.length > 0) {
       return comparisonCurrentMonthData as CategoryWithTransactions[];
     }
     return [];
-  }, [comparisonCurrentMonthData]);
+  }, [comparisonCurrentMonthData, isTransitioning]);
 
   const previousDisplayData: CategoryWithTransactions[] = useMemo(() => {
+    if (isTransitioning) {
+      return [];
+    }
     if (comparisonPreviousMonthData && comparisonPreviousMonthData.length > 0) {
       return comparisonPreviousMonthData as CategoryWithTransactions[];
     }
     return [];
-  }, [comparisonPreviousMonthData]);
+  }, [comparisonPreviousMonthData, isTransitioning]);
 
   // Only render if budgetId exists
   if (!budgetId) {
@@ -144,17 +182,22 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
         </View>
 
         {/* Show Chart Based on Toggle */}
-        {showLastMonth ? (
+        {isTransitioning ||
+        (showLastMonth
+          ? getComparisonDataLoading
+          : getBudgetChartDataLoading) ? (
+          <BudgetChartSkeleton />
+        ) : showLastMonth ? (
           comparisonDisplayData.length > 0 ? (
             <CategoryComparisonChart
+              budgetId={budgetId}
               currentMonthData={comparisonDisplayData}
               previousMonthData={previousDisplayData}
               onCategoryPress={onCategoryPress}
             />
-          ) : getComparisonDataLoading ? (
-            <BudgetChartSkeleton />
           ) : (
             <CategoryComparisonChart
+              budgetId={budgetId}
               currentMonthData={[]}
               previousMonthData={[]}
               onCategoryPress={onCategoryPress}
@@ -166,8 +209,6 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
             displayData={displayData}
             onCategoryPress={onCategoryPress}
           />
-        ) : getBudgetChartDataLoading ? (
-          <BudgetChartSkeleton />
         ) : (
           <CategoryBudgetChart
             budgetId={budgetId}
