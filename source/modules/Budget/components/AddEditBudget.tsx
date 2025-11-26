@@ -95,7 +95,6 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
             <Dropdown
               testID="category-dropdown"
               data={activeCategories}
-              // dropdownPosition="auto"
               dropdownPosition="top"
               containerStyle={{width: Layout.screenWidth.width / 2}}
               dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
@@ -107,8 +106,6 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
                   category: item.value,
                 }))
               }
-              // style={styles.textBox}
-              // textStyle={{marginRight: 10, width: 80}}
             />
           </>
         )}
@@ -129,24 +126,26 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
         </>
       )}
 
-      <InputBox
-        testID="new-category-input"
-        label="Marchant Name"
-        placeholder="Enter merchant name (optional)"
-        value={customCategoryName.value}
-        error={customCategoryName.error}
-        onChangeText={value => setCustomCategoryName({value, error: ''})}
-        containerStyle={{alignSelf: 'center', marginBottom: 20}}
-        maxLength={20}
-      />
+      {currentBudgetItem._id && (
+        <InputBox
+          testID="update-reason-input"
+          label="Reason (optional)"
+          placeholder="Enter reason for update here ... "
+          value={customCategoryName.value}
+          error={customCategoryName.error}
+          onChangeText={value => setCustomCategoryName({value, error: ''})}
+          containerStyle={{alignSelf: 'center', marginBottom: 20}}
+          maxLength={20}
+        />
+      )}
 
       <Button
-        testID="save-button"
         label="Save"
+        testID="save-button"
         withGradient={false}
+        disabled={disabled}
         style={{borderRadius: 100}}
         textStyle={Fonts.mediumFontSize}
-        disabled={disabled}
         onPress={handleSaveBudget}
       />
     </View>

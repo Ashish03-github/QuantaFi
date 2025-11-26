@@ -95,6 +95,8 @@ const useGetCategoryTransactions = () => {
               amount: transaction.amount,
               date: transaction.date,
               tag: transaction.category || transaction.subcategory || 'General',
+              category: transaction.category,
+              subcategory: transaction.subcategory,
             }));
 
           setTransactions(mappedTransactions);

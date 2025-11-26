@@ -25,6 +25,7 @@ const BudgetTrackingScreen = () => {
     currentButtomSheet,
     setCurrentBottomSheet,
     activeCategories,
+    allCategories,
     customCategoryName,
     setCustomCategoryName,
     currentBudgetItem,
@@ -37,6 +38,10 @@ const BudgetTrackingScreen = () => {
     editingTransaction,
     editingTransactionAmount,
     setEditingTransactionAmount,
+    editingTransactionCategory,
+    setEditingTransactionCategory,
+    editingTransactionCustomCategory,
+    setEditingTransactionCustomCategory,
     shouldShowAddBtn,
 
     // Data
@@ -64,7 +69,6 @@ const BudgetTrackingScreen = () => {
     handleRefreshCategoryTransactions,
     handleEditTransaction,
     handleSaveTransaction,
-    handleSaveEditingTransaction,
     handleCancelEditTransaction,
     handleBudgetTypeChange,
     handleOpenAddBudget,
@@ -117,6 +121,7 @@ const BudgetTrackingScreen = () => {
     customCategoryName,
     setCustomCategoryName,
     activeCategories,
+    allCategories,
     setCurrentBudgetItem,
     originalBudgetAmount,
     deletableBudget,
@@ -124,6 +129,10 @@ const BudgetTrackingScreen = () => {
     editingTransaction: editingTransaction as any,
     editingTransactionAmount,
     setEditingTransactionAmount,
+    editingTransactionCategory,
+    setEditingTransactionCategory,
+    editingTransactionCustomCategory,
+    setEditingTransactionCustomCategory,
     setCurrentBottomSheet,
     handleCloseAddEditBottomSheet,
     handleSaveBudget,
@@ -134,8 +143,8 @@ const BudgetTrackingScreen = () => {
     handleRefreshCategoryTransactions,
     handleEditTransaction: handleEditTransaction as any,
     handleSaveTransaction: handleSaveTransaction as any,
-    handleSaveEditingTransaction,
     handleCancelEditTransaction,
+    budgetId: budgetData?.budget._id,
   });
 
   return (

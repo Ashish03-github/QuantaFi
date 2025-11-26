@@ -6,6 +6,7 @@ import {
   useGetCategory,
   useGetOrSaveBudget,
   useUpdateBudget,
+  useCategorizeTransaction,
 } from '../hooks';
 import { useGetExpensesAgainstBudget } from '../../Expenses/hooks';
 import {
@@ -54,6 +55,7 @@ export const useBudgetController = () => {
   );
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('');
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>([]);
+  const [allCategories, setAllCategories] = React.useState<ICategory[]>([]);
   const [customCategoryName, setCustomCategoryName] = React.useState<ICustomCategoryName>({
     value: '',
     error: '',
@@ -79,6 +81,13 @@ export const useBudgetController = () => {
     React.useState<CategoryTransaction | null>(null);
   const [editingTransactionAmount, setEditingTransactionAmount] =
     React.useState<string>('0');
+  const [editingTransactionCategory, setEditingTransactionCategory] =
+    React.useState<string>('');
+  const [editingTransactionCustomCategory, setEditingTransactionCustomCategory] =
+    React.useState<ICustomCategoryName>({
+      value: '',
+      error: '',
+    });
 
   // Hooks
   const { getCategoriesLoading, getCategories, categories } = useGetCategory();
@@ -109,11 +118,14 @@ export const useBudgetController = () => {
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
+    let allCat: ICategory[] = [];
     if (categories?.categories.length) {
-      categories.categories.forEach(cat =>
-        tempCat.push({ label: cat, value: cat }),
-      );
+      categories.categories.forEach(cat => {
+        tempCat.push({ label: cat, value: cat });
+        allCat.push({ label: cat, value: cat });
+      });
       tempCat.push({ label: 'Add New +', value: 'addNew' });
+      allCat.push({ label: 'Add New +', value: 'addNew' });
 
       if (budgetData?.budget.categories.length) {
         budgetData?.budget.categories.forEach(category => {
@@ -121,6 +133,7 @@ export const useBudgetController = () => {
         });
       }
       setActiveCategories(tempCat);
+      setAllCategories(allCat);
     }
   }, [categories, budgetData]);
 
@@ -398,26 +411,26 @@ export const useBudgetController = () => {
   };
 
   const handleEditBudgetFromTransactions = () => {
-    const budgetItem = budgetData?.budget.categories.find(
-      cat => cat.name === selectedCategoryTransactions?.category,
-    );
-    if (budgetItem) {
-      setOriginalBudgetAmount(budgetItem.budgetedAmount);
-      setCurrentBudgetItem({
-        _id: budgetItem._id,
-        category: budgetItem.name,
-        budget: budgetItem.budgetedAmount.toString(),
-      });
-      setOldBudgetDetailsForAnalytics({
-        category: budgetItem.name,
-        amount: budgetItem.budgetedAmount,
-        period: currentBudget,
-      });
-      setCurrentBottomSheet('addEdit');
-      CrashReporter.logEvent('EditBudget Opened from Transactions', {
-        category: budgetItem.name,
-      });
-    }
+    // const budgetItem = budgetData?.budget.categories.find(
+    //   cat => cat.name === selectedCategoryTransactions?.category,
+    // );
+    // if (budgetItem) {
+    //   setOriginalBudgetAmount(budgetItem.budgetedAmount);
+    //   setCurrentBudgetItem({
+    //     _id: budgetItem._id,
+    //     category: budgetItem.name,
+    //     budget: budgetItem.budgetedAmount.toString(),
+    //   });
+    //   setOldBudgetDetailsForAnalytics({
+    //     category: budgetItem.name,
+    //     amount: budgetItem.budgetedAmount,
+    //     period: currentBudget,
+    //   });
+    //   setCurrentBottomSheet('addEdit');
+    //   CrashReporter.logEvent('EditBudget Opened from Transactions', {
+    //     category: budgetItem.name,
+    //   });
+    // }
   };
 
   const handleRefreshCategoryTransactions = async () => {
@@ -443,7 +456,11 @@ export const useBudgetController = () => {
 
   const handleEditTransaction = (transaction: CategoryTransaction) => {
     setEditingTransaction(transaction);
-    setEditingTransactionAmount(transaction.amount.toString());
+    // Round to whole number to avoid floating-point precision issues
+    const roundedAmount = Math.round(transaction.amount || 0);
+    setEditingTransactionAmount(roundedAmount.toString());
+    setEditingTransactionCategory(transaction.category || transaction.tag || '');
+    setEditingTransactionCustomCategory({value: '', error: ''});
     setCurrentBottomSheet('editTransaction');
     CrashReporter.logEvent('EditTransaction Opened', {
       transactionId: transaction.id,
@@ -455,83 +472,43 @@ export const useBudgetController = () => {
     transaction: CategoryTransaction,
     newAmount: number,
   ) => {
-    try {
-      // Update the transaction in the list
-      if (selectedCategoryTransactions) {
-        const updatedTransactions =
-          selectedCategoryTransactions.transactions.map(t =>
-            t.id === transaction.id ? { ...t, amount: newAmount } : t,
-          );
+    // try {
+    //   // Update the transaction in the list
+    //   if (selectedCategoryTransactions) {
+    //     const updatedTransactions =
+    //       selectedCategoryTransactions.transactions.map(t =>
+    //         t.id === transaction.id ? { ...t, amount: newAmount } : t,
+    //       );
 
-        // Recalculate total spent
-        const newTotalSpent = updatedTransactions.reduce(
-          (sum, t) => sum + t.amount,
-          0,
-        );
+    //     // Recalculate total spent
+    //     const newTotalSpent = updatedTransactions.reduce(
+    //       (sum, t) => sum + t.amount,
+    //       0,
+    //     );
 
-        setSelectedCategoryTransactions({
-          ...selectedCategoryTransactions,
-          transactions: updatedTransactions,
-          totalSpent: newTotalSpent,
-        });
+    //     setSelectedCategoryTransactions({
+    //       ...selectedCategoryTransactions,
+    //       transactions: updatedTransactions,
+    //       totalSpent: newTotalSpent,
+    //     });
 
-        CrashReporter.logEvent('Transaction Updated', {
-          transactionId: transaction.id,
-          oldAmount: transaction.amount,
-          newAmount: newAmount,
-        });
-      }
-    } catch (error) {
-      console.error('Error saving transaction:', error);
-    }
-  };
-
-  const handleSaveEditingTransaction = async () => {
-    try {
-      const newAmount = Number(editingTransactionAmount);
-      if (newAmount > 0 && editingTransaction) {
-        // Update the transaction in the list
-        if (selectedCategoryTransactions) {
-          const updatedTransactions =
-            selectedCategoryTransactions.transactions.map(t =>
-              t.id === editingTransaction.id ? { ...t, amount: newAmount } : t,
-            );
-
-          // Recalculate total spent
-          const newTotalSpent = updatedTransactions.reduce(
-            (sum, t) => sum + t.amount,
-            0,
-          );
-
-          setSelectedCategoryTransactions({
-            ...selectedCategoryTransactions,
-            transactions: updatedTransactions,
-            totalSpent: newTotalSpent,
-          });
-
-          CrashReporter.logEvent('Transaction Updated', {
-            transactionId: editingTransaction.id,
-            oldAmount: editingTransaction.amount,
-            newAmount: newAmount,
-          });
-        }
-
-        // Close edit sheet and return to transactions list
-        setCurrentBottomSheet('categoryTransactions');
-        setEditingTransaction(null);
-        setEditingTransactionAmount('0');
-      }
-    } catch (error) {
-      CrashReporter.logEvent('Transaction Update Failed', {
-        error: String(error),
-      });
-    }
+    //     CrashReporter.logEvent('Transaction Updated', {
+    //       transactionId: transaction.id,
+    //       oldAmount: transaction.amount,
+    //       newAmount: newAmount,
+    //     });
+    //   }
+    // } catch (error) {
+    //   console.error('Error saving transaction:', error);
+    // }
   };
 
   const handleCancelEditTransaction = () => {
     setCurrentBottomSheet('categoryTransactions');
     setEditingTransaction(null);
     setEditingTransactionAmount('0');
+    setEditingTransactionCategory('');
+    setEditingTransactionCustomCategory({ value: '', error: '' });
   };
 
   const handleBudgetTypeChange = (type: 'Monthly' | 'Yearly') => {
@@ -587,6 +564,7 @@ export const useBudgetController = () => {
     currentButtomSheet,
     setCurrentBottomSheet,
     activeCategories,
+    allCategories,
     customCategoryName,
     setCustomCategoryName,
     currentBudgetItem,
@@ -602,6 +580,10 @@ export const useBudgetController = () => {
     setEditingTransaction,
     editingTransactionAmount,
     setEditingTransactionAmount,
+    editingTransactionCategory,
+    setEditingTransactionCategory,
+    editingTransactionCustomCategory,
+    setEditingTransactionCustomCategory,
     shouldShowAddBtn,
 
     // Data
@@ -632,7 +614,6 @@ export const useBudgetController = () => {
     handleRefreshCategoryTransactions,
     handleEditTransaction,
     handleSaveTransaction,
-    handleSaveEditingTransaction,
     handleCancelEditTransaction,
     handleBudgetTypeChange,
     handleOpenAddBudget,

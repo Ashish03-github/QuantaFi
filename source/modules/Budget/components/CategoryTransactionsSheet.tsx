@@ -12,6 +12,8 @@ export interface CategoryTransaction {
   amount: number;
   date: string;
   tag: string;
+  category?: string;
+  subcategory?: string | null;
 }
 
 export interface CategoryTransactionsDetails {

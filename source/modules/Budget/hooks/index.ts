@@ -9,3 +9,4 @@ export { default as useBudgetHistory } from './useBudgetHistory';
 export { default as useGetBudgetChartData } from './useGetBudgetChartData';
 export { default as useGetBudgetComparisonData } from './useGetBudgetComparisonData';
 export { default as useGetCategoryTransactions } from './useGetCategoryTransactions';
+export { default as useCategorizeTransaction } from './useCategorizeTransaction';

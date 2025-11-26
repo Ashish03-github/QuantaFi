@@ -1,9 +1,6 @@
 import React from 'react';
 import {CustomDateRange} from '../../../components/common';
-import {
-  AddEditBudget,
-  DeleteBudget,
-} from '../components';
+import {AddEditBudget, DeleteBudget} from '../components';
 import CategoryTransactionsSheet, {
   CategoryTransaction,
   CategoryTransactionsDetails,
@@ -29,8 +26,11 @@ interface BottomSheetHelperParams {
   currentButtomSheet: BottomSheetType;
   currentBudgetItem: IBudgetItem;
   customCategoryName: ICustomCategoryName;
-  setCustomCategoryName: React.Dispatch<React.SetStateAction<ICustomCategoryName>>;
+  setCustomCategoryName: React.Dispatch<
+    React.SetStateAction<ICustomCategoryName>
+  >;
   activeCategories: ICategoryDropdown[];
+  allCategories: ICategoryDropdown[];
   setCurrentBudgetItem: React.Dispatch<React.SetStateAction<IBudgetItem>>;
   originalBudgetAmount: number;
   deletableBudget: IDeleteBudget;
@@ -38,18 +38,30 @@ interface BottomSheetHelperParams {
   editingTransaction: CategoryTransaction | null;
   editingTransactionAmount: string;
   setEditingTransactionAmount: React.Dispatch<React.SetStateAction<string>>;
+  editingTransactionCategory: string;
+  setEditingTransactionCategory: React.Dispatch<React.SetStateAction<string>>;
+  editingTransactionCustomCategory: ICustomCategoryName;
+  setEditingTransactionCustomCategory: React.Dispatch<
+    React.SetStateAction<ICustomCategoryName>
+  >;
   setCurrentBottomSheet: React.Dispatch<React.SetStateAction<BottomSheetType>>;
   handleCloseAddEditBottomSheet: () => void;
   handleSaveBudget: () => void;
   handleCloseCategoryTransactions: () => void;
-  handleCustomDateRangeSubmit: (dates: {startDate: string; endDate: string}) => void;
+  handleCustomDateRangeSubmit: (dates: {
+    startDate: string;
+    endDate: string;
+  }) => void;
   deleteSelectedBudget: () => void;
   handleEditBudgetFromTransactions: () => void;
   handleRefreshCategoryTransactions: () => void;
   handleEditTransaction: (transaction: CategoryTransaction) => void;
-  handleSaveTransaction: (transaction: CategoryTransaction, newAmount: number) => void;
-  handleSaveEditingTransaction: () => void;
+  handleSaveTransaction: (
+    transaction: CategoryTransaction,
+    newAmount: number,
+  ) => void;
   handleCancelEditTransaction: () => void;
+  budgetId?: string;
 }
 
 export const getBottomSheetDetails = (
@@ -61,6 +73,7 @@ export const getBottomSheetDetails = (
     customCategoryName,
     setCustomCategoryName,
     activeCategories,
+    allCategories,
     setCurrentBudgetItem,
     originalBudgetAmount,
     deletableBudget,
@@ -68,6 +81,10 @@ export const getBottomSheetDetails = (
     editingTransaction,
     editingTransactionAmount,
     setEditingTransactionAmount,
+    editingTransactionCategory,
+    setEditingTransactionCategory,
+    editingTransactionCustomCategory,
+    setEditingTransactionCustomCategory,
     setCurrentBottomSheet,
     handleCloseAddEditBottomSheet,
     handleSaveBudget,
@@ -78,8 +95,8 @@ export const getBottomSheetDetails = (
     handleRefreshCategoryTransactions,
     handleEditTransaction,
     handleSaveTransaction,
-    handleSaveEditingTransaction,
     handleCancelEditTransaction,
+    budgetId,
   } = params;
 
   const returnValue: BottomSheetConfig = {
@@ -96,15 +113,15 @@ export const getBottomSheetDetails = (
       returnValue.contentHeight =
         currentBudgetItem.category === 'addNew'
           ? customCategoryName.error
-            ? verticalScale(580)
-            : verticalScale(520)
-          : verticalScale(460);
+            ? verticalScale(420)
+            : verticalScale(360)
+          : verticalScale(320);
       returnValue.content = (
         <AddEditBudget
-          customCategoryName={customCategoryName}
-          setCustomCategoryName={setCustomCategoryName}
           activeCategories={activeCategories}
           currentBudgetItem={currentBudgetItem}
+          customCategoryName={customCategoryName}
+          setCustomCategoryName={setCustomCategoryName}
           setCurrentBudgetItem={setCurrentBudgetItem}
           handleSaveBudget={handleSaveBudget}
           disabled={
@@ -147,37 +164,47 @@ export const getBottomSheetDetails = (
 
     case 'categoryTransactions':
       returnValue.text = 'Budget Wise Categories';
-      returnValue.handleClose = handleCloseCategoryTransactions;
       returnValue.contentHeight = verticalScale(650);
+      returnValue.handleClose = handleCloseCategoryTransactions;
       returnValue.content = (
         <CategoryTransactionsSheet
-          categoryName={selectedCategoryTransactions?.category}
-          budgeted={selectedCategoryTransactions?.budgeted}
-          totalSpent={selectedCategoryTransactions?.totalSpent}
-          transactions={selectedCategoryTransactions?.transactions || []}
-          onEditBudget={handleEditBudgetFromTransactions}
-          onRefresh={handleRefreshCategoryTransactions}
           onEditTransaction={handleEditTransaction}
           onSaveTransaction={handleSaveTransaction}
+          onRefresh={handleRefreshCategoryTransactions}
+          onEditBudget={handleEditBudgetFromTransactions}
+          budgeted={selectedCategoryTransactions?.budgeted}
+          categoryName={selectedCategoryTransactions?.category}
+          totalSpent={selectedCategoryTransactions?.totalSpent}
+          transactions={selectedCategoryTransactions?.transactions || []}
         />
       );
       break;
 
     case 'editTransaction':
-      returnValue.text = 'Edit Budget';
+      returnValue.text = 'Edit Transaction';
       returnValue.handleClose = handleCancelEditTransaction;
-      returnValue.contentHeight = verticalScale(320);
+      returnValue.contentHeight =
+        editingTransactionCategory === 'addNew'
+          ? editingTransactionCustomCategory.error
+            ? verticalScale(420)
+            : verticalScale(380)
+          : verticalScale(320);
       returnValue.content = editingTransaction ? (
         <EditTransactionSheet
           transaction={editingTransaction}
-          categoryName={selectedCategoryTransactions?.category}
+          budgetId={budgetId || ''}
           currentAmount={editingTransactionAmount}
+          currentCategory={editingTransactionCategory}
           setCurrentAmount={setEditingTransactionAmount}
-          onSave={handleSaveEditingTransaction}
+          setCurrentCategory={setEditingTransactionCategory}
+          customCategoryName={editingTransactionCustomCategory}
+          setCustomCategoryName={setEditingTransactionCustomCategory}
+          activeCategories={allCategories}
           onCancel={handleCancelEditTransaction}
-          disabled={
-            !editingTransactionAmount || Number(editingTransactionAmount) <= 0
-          }
+          onSuccess={async () => {
+            await handleRefreshCategoryTransactions();
+            handleCancelEditTransaction();
+          }}
         />
       ) : (
         <></>
@@ -191,4 +218,3 @@ export const getBottomSheetDetails = (
 
   return returnValue;
 };
-
