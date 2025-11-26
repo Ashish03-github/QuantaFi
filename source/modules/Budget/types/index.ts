@@ -87,10 +87,31 @@ export interface IFilterDates {
   endDate: string;
 }
 
-export type BottomSheetType = 'addEdit' | 'delete' | 'calendar' | '';
+export type BottomSheetType =
+  | 'addEdit'
+  | 'delete'
+  | 'calendar'
+  | 'categoryTransactions'
+  | 'editTransaction'
+  | '';
 
 export interface IBudgetDetailsForAnalytics {
   category: string;
   amount: number;
   period: string;
+}
+
+export interface CategoryTransaction {
+  id: string;
+  merchant: string;
+  amount: number;
+  date: string;
+  category?: string;
+}
+
+export interface CategoryTransactionsDetails {
+  category: string;
+  budgeted: number;
+  totalSpent: number;
+  transactions: CategoryTransaction[];
 }

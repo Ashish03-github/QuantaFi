@@ -95,17 +95,13 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
 
   // Fetch previous month data only when toggle is enabled and dates are valid
   const shouldFetchPreviousMonth =
-    showLastMonth &&
-    previousMonthDates.startDate &&
-    previousMonthDates.endDate;
+    showLastMonth && previousMonthDates.startDate && previousMonthDates.endDate;
 
   const {
     categoryData: previousMonthData,
     getCategoryDataLoading: getPreviousMonthLoading,
   } = useGetCategoryWiseBudget({
-    startDate: shouldFetchPreviousMonth
-      ? previousMonthDates.startDate
-      : '',
+    startDate: shouldFetchPreviousMonth ? previousMonthDates.startDate : '',
     endDate: shouldFetchPreviousMonth ? previousMonthDates.endDate : '',
     currentChartData,
   });
@@ -194,7 +190,6 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
     [setfilterDates, handleCustomFilter],
   );
 
-
   return (
     <Fragment>
       <View style={styles.chartContainer}>
@@ -245,7 +240,8 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
         </View>
 
         {/* Show Chart Based on Toggle */}
-        {getCategoryDataLoading || (showLastMonth && getPreviousMonthLoading) ? (
+        {getCategoryDataLoading ||
+        (showLastMonth && getPreviousMonthLoading) ? (
           <BudgetChartSkeleton />
         ) : showLastMonth ? (
           <CategoryComparisonChart

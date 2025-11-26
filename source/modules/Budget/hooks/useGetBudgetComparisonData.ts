@@ -145,8 +145,6 @@ const useGetBudgetComparisonData = ({
         isLoadingRef.current = false;
         return;
       }
-
-      // Prevent duplicate calls if already loading
       if (isLoadingRef.current) return;
 
       setIsLoading(true);
@@ -164,12 +162,12 @@ const useGetBudgetComparisonData = ({
           setMonthLabels(transformed.monthLabels);
           hasFetchedRef.current = true;
         } else if (error) {
-          if (showErrorToast) {
-            showToast(
-              'error',
-              error.message || 'Failed to fetch comparison data',
-            );
-          }
+          // if (showErrorToast) {
+          //   showToast(
+          //     'error',
+          //     error.message || 'Failed to fetch comparison data',
+          //   );
+          // }
           setCurrentMonthData([]);
           setPreviousMonthData([]);
           setMonthLabels({ current: '', previous: '' });
@@ -179,9 +177,9 @@ const useGetBudgetComparisonData = ({
           setMonthLabels({ current: '', previous: '' });
         }
       } catch (error: any) {
-        if (showErrorToast) {
-          showToast('error', error.message || 'Failed to fetch comparison data');
-        }
+        // if (showErrorToast) {
+        //   showToast('error', error.message || 'Failed to fetch comparison data');
+        // }
         setCurrentMonthData([]);
         setPreviousMonthData([]);
         setMonthLabels({ current: '', previous: '' });
@@ -193,13 +191,10 @@ const useGetBudgetComparisonData = ({
     [budgetId, makeApiCall, transformData, showToast],
   );
 
-  // Reset state and fetch data when budgetId changes
   useEffect(() => {
     setCurrentMonthData([]);
     setPreviousMonthData([]);
     setMonthLabels({ current: '', previous: '' });
-
-    // Reset refs when budgetId changes
     hasFetchedRef.current = false;
     isLoadingRef.current = false;
     setIsLoading(false);
@@ -208,19 +203,14 @@ const useGetBudgetComparisonData = ({
       return;
     }
 
-    // Fetch data for the new budgetId
     fetchComparisonData(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetId]);
 
-  // Also refetch on screen focus (only if we already have fetched data once)
   useFocusEffect(
     useCallback(() => {
       if (budgetId && !isLoadingRef.current && hasFetchedRef.current) {
-        // Only refetch if we've already fetched once (prevents duplicate call on initial mount)
         fetchComparisonData(false);
       }
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [budgetId]),
   );
 
