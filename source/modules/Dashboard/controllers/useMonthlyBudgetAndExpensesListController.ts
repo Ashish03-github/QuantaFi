@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { MonthlyBudgetData } from '../types';
 import { useGetBudgetVsExpenses } from '../hooks';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface CardData extends MonthlyBudgetData {
     color: string;

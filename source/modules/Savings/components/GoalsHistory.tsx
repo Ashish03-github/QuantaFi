@@ -3,7 +3,7 @@ import {View, Text} from 'react-native';
 import useSavingStyle from '../styles/useSavingStyle';
 import {filterHistoryDropdown} from './constants';
 import {useGetGoalsHistory} from '../hooks';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import {formatCurrency} from '../../../utils/formattedText';
 import GoalsHistorySkeleton from './GoalsHistorySkeleton';
 import {scale} from '../../../theme/scale';

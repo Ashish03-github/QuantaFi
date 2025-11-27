@@ -3,7 +3,7 @@ import {IActiveGoals, GoalBottomSheetManagerProps} from '../types';
 import {BillCategories} from '../../Bills/types';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import {useFocusEffect} from '@react-navigation/native';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import {scale} from '../../../theme/scale';
 import GoalBottomSheet from './GoalBottomSheet';
 

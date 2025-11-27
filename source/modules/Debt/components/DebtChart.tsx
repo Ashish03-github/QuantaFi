@@ -10,7 +10,7 @@ import {SCREEN_HEIGHT} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 import {BudgetChartSkeleton} from '../../Budget/components';
 import {scale} from '../../../theme/scale';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface BudgetChartProps {
   loading: boolean;

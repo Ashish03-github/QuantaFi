@@ -8,9 +8,9 @@ import {DropdownIcon} from '../../../../assets/icons';
 import useReportingStyle from '../styles/useReportingStyle';
 import ActualVsProjectedExpensesChart from './ActualVsProjectedExpensesChart';
 import ActualVsProjectedExpensesChartSkeleton from './ActualVsProjectedExpensesChartSkeleton';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import {IDropdownData} from '../types';
-import { useGetExpensesCategories } from '../../Expenses/hooks';
+import {useGetExpensesCategories} from '../../Expenses/hooks';
 
 const ActualVsProjectedExpenses = () => {
   const [categories, setCategories] = React.useState<IDropdownData[]>([]);

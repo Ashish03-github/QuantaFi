@@ -15,7 +15,7 @@ import {useTheme} from '../../../hooks';
 import {useGetReportingSumaryTableData} from '../hooks';
 import SummaryReportSkeleton from './SummaryReportSkeleton';
 import {MonthlySummary, SummaryTableItem} from '../types';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 const SummaryReport = () => {
   const {Colors, Fonts} = useTheme();

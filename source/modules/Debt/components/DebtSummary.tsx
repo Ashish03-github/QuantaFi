@@ -5,7 +5,7 @@ import {useGetDebtComparision} from '../hooks';
 import {CustomizableSkeleton} from '../../../components/common';
 import {DebtMethodInfo, Debt} from '../types';
 import {formatCurrency} from '../../../utils/formattedText';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface LoaderProps {
   loading: boolean;
@@ -44,9 +44,10 @@ const DebtSummary = ({activeTab, loading, activeDebt}: IDebtSummary) => {
   useEffect(() => {
     try {
       if (comparisonData && activeDebt && activeDebt.length > 0) {
-        const methodData = activeTab === 'snowballMethod' 
-          ? comparisonData.snowballMethod 
-          : comparisonData.avalancheMethod;
+        const methodData =
+          activeTab === 'snowballMethod'
+            ? comparisonData.snowballMethod
+            : comparisonData.avalancheMethod;
         setData(methodData);
         CrashReporter.logEvent('Comparison data updated', {
           activeTab,
@@ -68,13 +69,12 @@ const DebtSummary = ({activeTab, loading, activeDebt}: IDebtSummary) => {
     );
 
   const shouldRenderSummary = React.useMemo(() => {
-    const shouldRender = (
+    const shouldRender =
       activeDebt &&
       activeDebt.length > 0 &&
       !!data?.estimatedTimeToDebtFree &&
       !!data?.totalInterestPaid &&
-      !!data?.totalInterestSaved
-    );    
+      !!data?.totalInterestSaved;
     return shouldRender;
   }, [activeDebt, data]);
 

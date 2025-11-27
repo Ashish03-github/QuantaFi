@@ -6,7 +6,7 @@ import DebtCard from './DebtCard';
 import {CustomizableSkeleton} from '../../../components/common';
 import useDebtStyle from './useDebtStyle';
 import {Debt} from '../types';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 interface IActiveDebts {
   loading: boolean;

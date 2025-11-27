@@ -4,7 +4,7 @@ import {scale} from '../../../theme/scale';
 import {BannerAdComponent, Content} from '../../../components/common';
 import {SkeletonList, NotificationCard, useNotificationStyle} from '../index';
 import {NotificationGroup} from '../types';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import adUnits from '../../../utils/bannerAdsId';
 import {useNotificationController} from '../controllers';
 

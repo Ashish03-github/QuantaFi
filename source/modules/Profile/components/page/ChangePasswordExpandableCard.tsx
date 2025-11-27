@@ -7,7 +7,7 @@ import {useTheme} from '../../../../hooks';
 import useProfileStyle from './useProfileStyle';
 import {scale} from '../../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../../theme/layout';
-import CrashReporter from '../../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../../utils/crashlytics/CrashReporter';
 import {IChangePasswordExpandableCard} from '../../types';
 
 const ChangePasswordExpandableCard = ({

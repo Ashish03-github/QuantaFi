@@ -26,7 +26,7 @@ import {
   DebtChart,
 } from '../components';
 import {isPlatformIos} from '../../../utils/helper';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import adUnits from '../../../utils/bannerAdsId';
 import {useTheme} from '../../../hooks';
 import {Debt} from '../types';
@@ -217,7 +217,11 @@ const DebtManagement = () => {
           </View>
         </LoadingOrContent>
 
-        <DebtSummary loading={isLoading} activeTab={selectedTab} activeDebt={activeDebt} />
+        <DebtSummary
+          loading={isLoading}
+          activeTab={selectedTab}
+          activeDebt={activeDebt}
+        />
 
         <ActiveDebts
           loading={isLoading}

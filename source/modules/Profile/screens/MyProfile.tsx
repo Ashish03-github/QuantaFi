@@ -30,7 +30,7 @@ import {resetLoggedInData} from '../../../redux/reducers/user';
 import {RootState} from '../../../redux/store';
 import {getLoggedinUserDetails} from '../../../redux/reducers/user/index.actions';
 import {signOut} from '../../../utils/helper';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import {getCrashlytics} from '@react-native-firebase/crashlytics';
 import adUnits from '../../../utils/bannerAdsId';
 import {BottomSheetType, IProfileState} from '../types';

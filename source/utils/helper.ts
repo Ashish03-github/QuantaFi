@@ -4,7 +4,7 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import appleAuth from '@invertase/react-native-apple-authentication';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RNRestart from 'react-native-restart';
-import CrashReporter from './Crashlytics/CrashReporter';
+import CrashReporter from './crashlytics/CrashReporter';
 import { NavigationState } from '@react-navigation/native';
 
 
@@ -26,7 +26,7 @@ export const getPastYearMonthRange = () => {
     startDate.getFullYear() < currentDate.getFullYear() ||
     (startDate.getFullYear() === currentDate.getFullYear() && startDate.getMonth() <= currentDate.getMonth())
   ) {
-    if (index > 2) {index = 0;}
+    if (index > 2) { index = 0; }
     result.push({
       totalBudget: 0,
       totalExpenses: 0,
@@ -45,7 +45,7 @@ export const isPlatformIos = () => {
 };
 
 export const getActiveRoute = (state: NavigationState | undefined): any => {
-  if (!state) {return null;}
+  if (!state) { return null; }
   const route = state.routes[state.index || 0];
 
   if (route.state) {
@@ -72,7 +72,7 @@ export const trackUserForCrash = (user?: { id?: string; email?: string }) => {
 };
 
 export const getFirstAndLastName = (fullName: string): { firstName: string; lastName: string } => {
-  if (!fullName) {return { firstName: 'Guest', lastName: '' };}
+  if (!fullName) { return { firstName: 'Guest', lastName: '' }; }
   const nameParts = fullName.trim().split(/\s+/);
 
   if (nameParts.length === 1) {

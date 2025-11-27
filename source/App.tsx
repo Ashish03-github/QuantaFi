@@ -4,8 +4,8 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
-import {configureGoogleSignIn} from './utils/SignInServices/googleSignInServices';
-import CrashReporter from './utils/Crashlytics/CrashReporter';
+import {configureGoogleSignIn} from './utils/signInServices/googleSignInServices';
+import CrashReporter from './utils/crashlytics/CrashReporter';
 
 const App = () => {
   // google sign in

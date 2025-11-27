@@ -26,7 +26,7 @@ import {
 import {useTheme} from '../../../hooks';
 import {ISaveExpensesReq} from '../../../hooks/index.type';
 import {scale, verticalScale} from '../../../theme/scale';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import adUnits from '../../../utils/bannerAdsId';
 
 interface ICategory {

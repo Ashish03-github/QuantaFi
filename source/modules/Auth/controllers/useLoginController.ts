@@ -20,7 +20,7 @@ import {
   handleLoginError,
 } from '../services/loginHelper';
 import { LoginState } from '../types';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
 import analyticsService from '../../../utils/analytics/AnalyticsService';
 import { EVENT_NAMES } from '../../../utils/analytics';

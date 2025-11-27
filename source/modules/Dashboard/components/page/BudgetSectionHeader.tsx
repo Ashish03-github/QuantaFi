@@ -4,7 +4,7 @@ import {Dropdown} from '../../../../components/common';
 import {scale} from '../../../../theme/scale';
 import {DropdownIcon} from '../../../../../assets/icons';
 import useDashboardStyle from '../../styles/useDashboardStyle';
-import CrashReporter from '../../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../../utils/crashlytics/CrashReporter';
 
 interface IBudgetSectionHeader {
   months: Array<{label: string; value: string}>;

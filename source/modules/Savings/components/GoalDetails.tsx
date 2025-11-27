@@ -8,7 +8,7 @@ import {RouteProp, useRoute} from '@react-navigation/native';
 import {useGetGoalById, useGoalProgress} from '../hooks';
 import {IActiveGoals} from '../types';
 import {BillCategories} from '../../Bills/types';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import {scale, verticalScale} from '../../../theme/scale';
 import GoalBottomSheet from './GoalBottomSheet';
 import {

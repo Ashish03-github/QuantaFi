@@ -4,7 +4,7 @@ import useSavingStyle from '../styles/useSavingStyle';
 import {IActiveGoals} from '../types';
 import {useGetActiveGoals} from '../hooks';
 import useGoalsStore from '../../../zustang/store/goalStore';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import {CustomizableSkeleton} from '../../../components/common';
 import {scale} from '../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../theme/layout';
