@@ -14,6 +14,7 @@ import {
   ISaveBudgetRes,
   IDeleteBudget,
   BottomSheetType,
+  IReasonForUpdate,
 } from '../types';
 import {
   CategoryTransaction,
@@ -26,12 +27,14 @@ import analyticsService from '../../../utils/analytics';
 interface ICategory {
   label: string;
   value: string;
+  reason?: string;
 }
 
 interface IBudgetItem {
   _id?: string;
   category: string;
   budget: string;
+  reason?: string | null;
 }
 
 interface ICustomCategoryName {
@@ -57,6 +60,10 @@ export const useBudgetController = () => {
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>([]);
   const [allCategories, setAllCategories] = React.useState<ICategory[]>([]);
   const [customCategoryName, setCustomCategoryName] = React.useState<ICustomCategoryName>({
+    value: '',
+    error: '',
+  });
+  const [reasonForUpdate, setReasonForUpdate] = React.useState<IReasonForUpdate>({
     value: '',
     error: '',
   });
@@ -185,18 +192,20 @@ export const useBudgetController = () => {
           ? budgetData.budget.categories
           : [];
         let budgetCategories: ISaveBudgetRes['budget']['categories'] = [];
-
         if (currentBudgetItem._id) {
+          console.log('Updated budget categories:', currentBudgetItem);
+
           budCat.forEach(cat => {
             if (cat._id === currentBudgetItem._id) {
               cat.name =
                 currentBudgetItem.category === 'addNew'
                   ? customCategoryName.value
                   : currentBudgetItem.category;
+              // currentBudgetItem.reason ? (cat.reason = currentBudgetItem.reason) : null;
               cat.budgetedAmount = Number(currentBudgetItem.budget);
             }
           });
-          budgetCategories = budCat;
+          budgetCategories = budCat.filter(item => item._id === currentBudgetItem._id);
           budCat.forEach(item => (totalBudget += Number(item.budgetedAmount)));
         } else {
           budgetCategories = [
@@ -216,11 +225,12 @@ export const useBudgetController = () => {
         }
 
         const formData = {
-          period: currentBudget,
-          month: currentMonth,
-          year: currentYear,
           totalBudget,
+          year: currentYear,
+          month: currentMonth,
+          period: currentBudget,
           categories: budgetCategories,
+          ...(currentBudgetItem._id && { reason: currentBudgetItem.reason || '' }),
         };
         const data = await updateBudget(formData);
 
@@ -233,9 +243,7 @@ export const useBudgetController = () => {
           await getChartData();
           await getSummaryTable();
 
-          // If editing from transactions sheet, update the selected category data
           if (selectedCategoryTransactions) {
-            // Update budget data from the refreshed budget
             const budgetItem = budgetData?.budget.categories.find(
               cat => cat.name === selectedCategoryTransactions?.category,
             );
@@ -247,7 +255,6 @@ export const useBudgetController = () => {
                 transactions: selectedCategoryTransactions.transactions || [],
               });
             }
-            // Return to transactions sheet after saving
             setCurrentBottomSheet('categoryTransactions');
             setCurrentBudgetItem({ category: '', budget: '' });
             setOriginalBudgetAmount(0);
@@ -259,23 +266,18 @@ export const useBudgetController = () => {
             await getCategories();
           }
 
-          // Log analytics for budget creation/update
           if (currentBudgetItem._id) {
-            // This was an edit - analytics will be handled by the useUpdateBudget hook
-            // which will log budget_edited with old vs new data
             CrashReporter.logEvent('SaveBudget Success', {
               category: currentBudgetItem.category,
               budget: currentBudgetItem.budget,
               type: 'edit',
             });
           } else {
-            // This was a new budget category
             const categoryName =
               currentBudgetItem.category === 'addNew'
                 ? customCategoryName.value
                 : currentBudgetItem.category;
 
-            // Log budget creation analytics only for truly new categories
             if (budgetData?.budget._id) {
               analyticsService.logBudgetCreated(
                 budgetData.budget._id,
@@ -381,10 +383,12 @@ export const useBudgetController = () => {
   };
 
   const handleEdit = (item: any) => {
+    console.log('Editing item: ', item);
     setCurrentBottomSheet('addEdit');
     setCurrentBudgetItem({
       _id: item._id,
       category: item.name,
+      reason: item.reason || null,
       budget: item.budgetedAmount.toString(),
     });
 
@@ -456,11 +460,10 @@ export const useBudgetController = () => {
 
   const handleEditTransaction = (transaction: CategoryTransaction) => {
     setEditingTransaction(transaction);
-    // Round to whole number to avoid floating-point precision issues
     const roundedAmount = Math.round(transaction.amount || 0);
     setEditingTransactionAmount(roundedAmount.toString());
     setEditingTransactionCategory(transaction.category || transaction.tag || '');
-    setEditingTransactionCustomCategory({value: '', error: ''});
+    setEditingTransactionCustomCategory({ value: '', error: '' });
     setCurrentBottomSheet('editTransaction');
     CrashReporter.logEvent('EditTransaction Opened', {
       transactionId: transaction.id,
@@ -567,6 +570,8 @@ export const useBudgetController = () => {
     allCategories,
     customCategoryName,
     setCustomCategoryName,
+    reasonForUpdate,
+    setReasonForUpdate,
     currentBudgetItem,
     setCurrentBudgetItem,
     filterDates,

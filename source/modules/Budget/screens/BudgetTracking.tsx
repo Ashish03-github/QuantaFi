@@ -16,7 +16,6 @@ const BudgetTrackingScreen = () => {
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
 
-  // Use controller for all logic
   const {
     // State
     currentBudget,
@@ -28,6 +27,8 @@ const BudgetTrackingScreen = () => {
     allCategories,
     customCategoryName,
     setCustomCategoryName,
+    reasonForUpdate,
+    setReasonForUpdate,
     currentBudgetItem,
     setCurrentBudgetItem,
     filterDates,
@@ -64,9 +65,6 @@ const BudgetTrackingScreen = () => {
     handlePrevious,
     handleEdit,
     handleCategoryPress,
-    handleCloseCategoryTransactions,
-    handleEditBudgetFromTransactions,
-    handleRefreshCategoryTransactions,
     handleEditTransaction,
     handleSaveTransaction,
     handleCancelEditTransaction,
@@ -74,6 +72,9 @@ const BudgetTrackingScreen = () => {
     handleOpenAddBudget,
     handleOpenCustomFilter,
     handleCustomDateRangeSubmit,
+    handleCloseCategoryTransactions,
+    handleEditBudgetFromTransactions,
+    handleRefreshCategoryTransactions,
   } = useBudgetController();
 
   const buttons: ButtonProps[] = [
@@ -120,6 +121,8 @@ const BudgetTrackingScreen = () => {
     currentBudgetItem,
     customCategoryName,
     setCustomCategoryName,
+    reasonForUpdate,
+    setReasonForUpdate,
     activeCategories,
     allCategories,
     setCurrentBudgetItem,

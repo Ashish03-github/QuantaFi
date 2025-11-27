@@ -14,7 +14,6 @@ const BudgetHistoryScreen = () => {
   const {getBudgetHistoryLoading, budgetHistory} = useBudgetHistory({
     budgetId,
   });
-
   return (
     <Content
       headerText="Budget Edit History"

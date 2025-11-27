@@ -26,6 +26,7 @@ interface AddEditBudgetProps {
     _id?: string;
     category: string;
     budget: string;
+    reason?: string;
   };
   setCurrentBudgetItem: React.Dispatch<
     React.SetStateAction<{
@@ -131,9 +132,14 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
           testID="update-reason-input"
           label="Reason (optional)"
           placeholder="Enter reason for update here ... "
-          value={customCategoryName.value}
-          error={customCategoryName.error}
-          onChangeText={value => setCustomCategoryName({value, error: ''})}
+          value={currentBudgetItem.reason}
+          // error={reasonForUpdate.error}
+          onChangeText={value =>
+            setCurrentBudgetItem(prevVal => ({
+              ...prevVal,
+              reason: value || '',
+            }))
+          }
           containerStyle={{alignSelf: 'center', marginBottom: 20}}
           maxLength={20}
         />

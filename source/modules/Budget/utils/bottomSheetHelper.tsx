@@ -13,6 +13,7 @@ import {
   IBudgetItem,
   ICustomCategoryName,
   ICategoryDropdown,
+  IReasonForUpdate,
 } from '../types';
 
 interface BottomSheetConfig {
@@ -29,6 +30,8 @@ interface BottomSheetHelperParams {
   setCustomCategoryName: React.Dispatch<
     React.SetStateAction<ICustomCategoryName>
   >;
+  reasonForUpdate: IReasonForUpdate;
+  setReasonForUpdate: React.Dispatch<React.SetStateAction<IReasonForUpdate>>;
   activeCategories: ICategoryDropdown[];
   allCategories: ICategoryDropdown[];
   setCurrentBudgetItem: React.Dispatch<React.SetStateAction<IBudgetItem>>;
@@ -72,6 +75,8 @@ export const getBottomSheetDetails = (
     currentBudgetItem,
     customCategoryName,
     setCustomCategoryName,
+    reasonForUpdate,
+    setReasonForUpdate,
     activeCategories,
     allCategories,
     setCurrentBudgetItem,

@@ -1,5 +1,6 @@
 // Budget Module Types
 export interface ICategory {
+  reason?: string;
   _id?: string;
   name: string;
   actualSpent: number;
@@ -32,7 +33,7 @@ export interface ISaveBudgetRes {
 }
 
 export interface IBudgetSummartTableRes {
-  data: {budget: 0; month: 'Mar 2024'; savings: 0; spent: 0}[];
+  data: { budget: 0; month: 'Mar 2024'; savings: 0; spent: 0 }[];
   success: boolean;
   message: string;
 }
@@ -42,7 +43,7 @@ export interface IBudgetChartDataRes {
   message: string;
   xAxisData: string[];
   datasets: {
-    config: {circleColor: string; color: string};
+    config: { circleColor: string; color: string };
     label: string;
     values?: Array<number>;
   }[];
@@ -78,6 +79,10 @@ export interface IBudgetItem {
 }
 
 export interface ICustomCategoryName {
+  value: string;
+  error: string;
+}
+export interface IReasonForUpdate {
   value: string;
   error: string;
 }

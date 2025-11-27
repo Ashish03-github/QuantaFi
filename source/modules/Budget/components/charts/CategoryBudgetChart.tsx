@@ -1,4 +1,4 @@
-import React, {useCallback, useMemo} from 'react';
+import React, {useCallback, useMemo, useRef, useEffect} from 'react';
 import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useBudgetStyles} from '../index';
 import {useTheme} from '../../../../hooks';
@@ -170,17 +170,24 @@ interface CategoryBudgetChartProps {
   budgetId?: string;
   displayData: CategoryWithTransactions[];
   onCategoryPress?: (details: CategoryTransactionsDetails) => void;
+  onCategoryLongPress?: (details: CategoryTransactionsDetails) => void;
 }
 
 const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
   budgetId,
   displayData,
   onCategoryPress,
+  onCategoryLongPress,
 }) => {
   const {Colors, Fonts} = useTheme();
   const {styles} = useBudgetStyles();
   const {getCategoryTransactions, loading: transactionsLoading} =
     useGetCategoryTransactions();
+
+  // Track the currently pressed item for gesture handling
+  const pressedItemRef = useRef<CategoryWithTransactions | null>(null);
+  const pressStartTimeRef = useRef<number>(0);
+  const longPressTriggeredRef = useRef<boolean>(false);
 
   // Calculate color based on spending percentage
   const getBarColor = React.useCallback(
@@ -205,6 +212,12 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
   const handleCategoryPress = useCallback(
     async (item: CategoryWithTransactions) => {
+      // Don't trigger normal press if long press was already triggered
+      if (longPressTriggeredRef.current) {
+        longPressTriggeredRef.current = false;
+        return;
+      }
+
       if (!budgetId || !item.categoryId) {
         // Fallback to dummy data if budgetId or categoryId is missing
         const transactions =
@@ -249,6 +262,24 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     [budgetId, onCategoryPress, getCategoryTransactions],
   );
 
+  const handleCategoryLongPress = useCallback(
+    async (item: CategoryWithTransactions) => {
+      if (!onCategoryLongPress) {
+        return;
+      }
+
+      longPressTriggeredRef.current = true;
+
+      onCategoryLongPress({
+        category: item.category || 'Unknown',
+        budgeted: item.budgeted || 0,
+        totalSpent: item.totalSpent || 0,
+        transactions: item.transactions || [],
+      });
+    },
+    [onCategoryLongPress],
+  );
+
   const victoryData = useMemo(() => {
     const dataToUse = displayData && displayData.length > 0 ? displayData : [];
     return dataToUse.map((item: CategoryWithTransactions | any) => {
@@ -291,12 +322,12 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
   }, [victoryData]);
 
+  const BARS_TO_SHOW = 5;
   const BAR_WIDTH = scale(45);
   const BAR_SPACING = scale(25);
   const CHART_PADDING_LEFT = scale(30);
   const CHART_PADDING_RIGHT = scale(16);
-  const BARS_TO_SHOW = 5; // Number of bars visible on screen
-  const MIN_CHART_WIDTH = SCREEN_WIDTH - scale(20); // Minimum width to show at least something
+  const MIN_CHART_WIDTH = SCREEN_WIDTH - scale(20);
 
   const visibleWidth = useMemo(() => {
     return (
@@ -317,28 +348,90 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     return Math.max(calculatedWidth, visibleWidth);
   }, [victoryData, visibleWidth]);
 
-  // Create event handler for bar press
+  // Timer ref for long press detection
+  const longPressTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   const createBarPressHandler = useCallback(
     () => ({
       target: 'data' as const,
       eventHandlers: {
-        onPress: () => {
+        onPressIn: () => {
           return [
             {
               target: 'data' as const,
               mutation: (props: any) => {
-                const item = props.datum.originalItem;
+                const item = props.datum?.originalItem;
                 if (item) {
-                  handleCategoryPress(item);
+                  pressedItemRef.current = item;
+                  pressStartTimeRef.current = Date.now();
+                  longPressTriggeredRef.current = false;
+
+                  if (onCategoryLongPress) {
+                    longPressTimerRef.current = setTimeout(() => {
+                      if (
+                        pressedItemRef.current &&
+                        !longPressTriggeredRef.current
+                      ) {
+                        longPressTriggeredRef.current = true;
+                        handleCategoryLongPress(pressedItemRef.current);
+                      }
+                    }, 500);
+                  }
                 }
+              },
+            },
+          ];
+        },
+        onPressOut: () => {
+          return [
+            {
+              target: 'data' as const,
+              mutation: () => {
+                // Clear long press timer
+                if (longPressTimerRef.current) {
+                  clearTimeout(longPressTimerRef.current);
+                  longPressTimerRef.current = null;
+                }
+              },
+            },
+          ];
+        },
+        onPress: () => {
+          return [
+            {
+              target: 'data' as const,
+              mutation: () => {
+                // Clear long press timer
+                if (longPressTimerRef.current) {
+                  clearTimeout(longPressTimerRef.current);
+                  longPressTimerRef.current = null;
+                }
+
+                // Only trigger normal press if long press wasn't triggered
+                if (!longPressTriggeredRef.current && pressedItemRef.current) {
+                  handleCategoryPress(pressedItemRef.current);
+                }
+
+                // Reset refs
+                longPressTriggeredRef.current = false;
+                pressedItemRef.current = null;
               },
             },
           ];
         },
       },
     }),
-    [handleCategoryPress],
+    [handleCategoryPress, handleCategoryLongPress, onCategoryLongPress],
   );
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => {
+      if (longPressTimerRef.current) {
+        clearTimeout(longPressTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <View>
