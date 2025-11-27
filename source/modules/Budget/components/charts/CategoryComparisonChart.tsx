@@ -54,9 +54,14 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
   // Prepare comparison bar chart data
   const handleCategoryPress = useCallback(
     async (item: CategoryWithTransactions) => {
+      // Don't do anything if onCategoryPress is not provided
+      if (!onCategoryPress) {
+        return;
+      }
+
       if (!budgetId || !item.categoryId) {
         // Fallback to empty transactions if budgetId or categoryId is missing
-        onCategoryPress?.({
+        onCategoryPress({
           category: item.category,
           budgeted: item.budgeted || 0,
           totalSpent: item.totalSpent || 0,
@@ -69,7 +74,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
       const result = await getCategoryTransactions(budgetId, item.categoryId);
 
       if (result && result.transactions.length > 0) {
-        onCategoryPress?.({
+        onCategoryPress({
           category: result.categoryName || item.category,
           budgeted: result.budgetedAmount || item.budgeted || 0,
           totalSpent: result.actualSpent || item.totalSpent || 0,
@@ -77,7 +82,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         });
       } else {
         // Fallback to empty transactions if API call fails
-        onCategoryPress?.({
+        onCategoryPress({
           category: item.category,
           budgeted: item.budgeted || 0,
           totalSpent: item.totalSpent || 0,
@@ -273,7 +278,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     return calculatedWidth;
   }, [currentMonthVictoryData.length, chartConfig]);
 
-  // Create event handler for bar press
+  // Create event handler for bar press - only if onCategoryPress is provided
   const createBarPressHandler = useCallback(
     () => ({
       target: 'data' as const,
@@ -283,8 +288,8 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
             {
               target: 'data' as const,
               mutation: (props: any) => {
-                const item = props.datum.originalItem;
-                if (item) {
+                const item = props.datum?.originalItem;
+                if (item && onCategoryPress) {
                   handleCategoryPress(item);
                 }
               },
@@ -293,7 +298,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         },
       },
     }),
-    [handleCategoryPress],
+    [handleCategoryPress, onCategoryPress],
   );
 
   // console.log(
@@ -357,7 +362,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       }}
                     />
                   }
-                  events={[createBarPressHandler()]}
+                  // {...(onCategoryPress && {events: [createBarPressHandler()]})}
                   animate={chartConfig.animation}
                 />
 
@@ -383,7 +388,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                       }}
                     />
                   }
-                  events={[createBarPressHandler()]}
+                  // {...(onCategoryPress && {events: [createBarPressHandler()]})}
                   animate={chartConfig.animation}
                 />
               </VictoryGroup>

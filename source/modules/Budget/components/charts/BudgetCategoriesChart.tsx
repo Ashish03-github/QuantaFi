@@ -247,7 +247,7 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
           <CategoryComparisonChart
             currentMonthData={displayData}
             previousMonthData={previousDisplayData}
-            onCategoryPress={onCategoryPress}
+            // onCategoryPress is not passed - bottom sheet should only work for CategoryBudgetChart
           />
         ) : (
           <CategoryBudgetChart
