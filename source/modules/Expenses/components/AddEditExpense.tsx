@@ -15,12 +15,14 @@ export interface AddEditExpenseProps {
     _id?: string;
     category: string;
     expense: string;
+    merchant?: string;
   };
   setCurrentExpenseItem: React.Dispatch<
     React.SetStateAction<{
       _id?: string;
       category: string;
       expense: string;
+      merchant?: string;
     }>
   >;
   activeCategories: {label: string; value: string}[];
@@ -100,6 +102,21 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
           </>
         )}
       </View>
+
+      <InputBox
+        testID="merchant-input"
+        label="Merchant Name (optional)"
+        placeholder="Enter merchant name"
+        value={currentExpenseItem.merchant || ''}
+        onChangeText={value =>
+          setCurrentExpenseItem(prevVal => ({
+            ...prevVal,
+            merchant: value || '',
+          }))
+        }
+        containerStyle={{alignSelf: 'center', marginBottom: 20}}
+        maxLength={50}
+      />
 
       <Button
         label="Save"

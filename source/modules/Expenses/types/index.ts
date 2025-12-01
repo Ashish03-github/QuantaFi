@@ -1,4 +1,6 @@
 // Expenses Module Types
+import {GestureResponderEvent} from 'react-native';
+import {ButtonProps} from '../../components/common/Button';
 
 export interface IExpense {
   amount: number;
@@ -24,6 +26,7 @@ export interface ISaveExpensesReq {
   category: string;
   amount: string;
   date: string;
+  merchant?: string;
 }
 
 export interface HExpense {
@@ -91,6 +94,7 @@ export interface ExpenseFormData {
   _id?: string;
   category: string;
   expense: string;
+  merchant?: string;
 }
 
 export interface ExpenseFilterData {
@@ -129,11 +133,11 @@ export interface ExpensesDataProps {
   showAddBtn?: boolean;
   headingText: string;
   expensesData?: IGetExpensesRes;
-  buttons: any[];
+  buttons: ButtonProps[];
   handleEdit: (item: IExpense) => void;
-  onAddMore?: (event: any) => void;
-  handlePrevious?: (event: any) => void;
-  handleNext?: (event: any) => void;
+  onAddMore?: (event: GestureResponderEvent) => void;
+  handlePrevious?: (event: GestureResponderEvent) => void;
+  handleNext?: (event: GestureResponderEvent) => void;
   handleDelete: (expenseId: string, text: string) => void;
 }
 

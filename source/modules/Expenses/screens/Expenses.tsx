@@ -50,7 +50,8 @@ const ExpensesScreen = () => {
     _id?: string;
     category: string;
     expense: string;
-  }>({category: '', expense: ''});
+    merchant?: string;
+  }>({category: '', expense: '', merchant: ''});
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
@@ -156,6 +157,7 @@ const ExpensesScreen = () => {
         category: currentExpenseItem.category,
         amount: currentExpenseItem.expense,
         date: `${currentYear}-${currentMonth}-1`,
+        merchant: currentExpenseItem.merchant || undefined,
       };
 
       CrashReporter.logEvent('AddExpenseAttempt', formData);
@@ -265,7 +267,7 @@ const ExpensesScreen = () => {
 
   const handleCloseBottomSheet = () => {
     setCurrentBottomSheet('');
-    setCurrentExpenseItem({category: '', expense: ''});
+    setCurrentExpenseItem({category: '', expense: '', merchant: ''});
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
@@ -326,7 +328,7 @@ const ExpensesScreen = () => {
       case 'Add':
         return {
           text: 'Add Expense',
-          contentHeight: verticalScale(320),
+          contentHeight: verticalScale(400),
           handleClose: handleCloseBottomSheet,
           content: (
             <AddEditExpense
@@ -344,6 +346,7 @@ const ExpensesScreen = () => {
       case 'Edit':
         return {
           text: `Update expenses for ${currentExpenseItem.category}`,
+          contentHeight: verticalScale(400),
           handleClose: handleCloseBottomSheet,
           content: (
             <AddEditExpense
@@ -415,6 +418,7 @@ const ExpensesScreen = () => {
               _id: item._id,
               category: item.category,
               expense: item.amount.toString(),
+              merchant: (item as any).merchant || '',
             });
 
             // Set old expense details for analytics
