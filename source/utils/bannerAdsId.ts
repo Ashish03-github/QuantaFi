@@ -14,9 +14,7 @@ const getProductionAdUnitId = (androidId: string, iosId: string): string => {
         return '';
     }
 
-    // STRICT PRODUCTION VALIDATION: Never allow test IDs in production
     if (!isDev) {
-        // Check for test IDs and reject them
         if (adUnitId === TestIds.ADAPTIVE_BANNER ||
             adUnitId === TestIds.BANNER ||
             adUnitId.startsWith('test-') ||
@@ -26,11 +24,9 @@ const getProductionAdUnitId = (androidId: string, iosId: string): string => {
                 adUnitId,
                 platform: Platform.OS,
             });
-            // Return empty string to prevent test ads in production
             return '';
         }
 
-        // Validate production ad unit ID format (must start with ca-app-pub-)
         if (!adUnitId.startsWith('ca-app-pub-')) {
             console.error('ERROR: Invalid ad unit ID format in production!', {
                 adUnitId,
@@ -48,9 +44,7 @@ const getAdUnitId = (androidId: string, iosId: string): string => {
     if (isDev) {
         return TestIds.ADAPTIVE_BANNER;
     }
-    // In production, always use production IDs
     const productionId = getProductionAdUnitId(androidId, iosId);
-    // Double-check: if somehow we got a test ID, return empty string
     if (productionId && (
         productionId === TestIds.ADAPTIVE_BANNER ||
         productionId === TestIds.BANNER ||
