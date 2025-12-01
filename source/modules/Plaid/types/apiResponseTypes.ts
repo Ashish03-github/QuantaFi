@@ -38,8 +38,9 @@ export interface InstitutionAccountWithBalance {
   accountId: string;
   name: string;
   type: string;
-  subtype: string;
   mask: string;
+  subtype: string;
+  pinAccount: boolean;
   balances: {
     available: number | null;
     current: number;

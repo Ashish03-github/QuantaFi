@@ -89,8 +89,6 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     }
   }, [isTransitioning, getBudgetChartDataLoading, getComparisonDataLoading]);
 
-  // Display data for CategoryBudgetChart - uses real API data
-  // Clear data immediately during transitions
   const displayData: CategoryWithTransactions[] = useMemo(() => {
     if (isTransitioning) {
       return [];
@@ -121,7 +119,6 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     return [];
   }, [comparisonPreviousMonthData, isTransitioning]);
 
-  // Only render if budgetId exists
   if (!budgetId) {
     return null;
   }
@@ -211,8 +208,8 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
           />
         ) : (
           <CategoryBudgetChart
-            budgetId={budgetId}
             displayData={[]}
+            budgetId={budgetId}
             onCategoryPress={onCategoryPress}
           />
         )}

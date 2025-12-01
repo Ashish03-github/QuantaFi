@@ -132,3 +132,42 @@ export interface UserProfile {
     password: string;
     notificationMethods: string[];
 }
+
+export interface PinnedAccount {
+    accountId: string;
+    name: string;
+    type: string;
+    subtype: string;
+    mask: string;
+    isActive: boolean;
+    pinAccount: boolean;
+    institutionId: string;
+    institutionName: string;
+    itemId: string;
+    status: string;
+    lastSyncAt: string;
+}
+
+export interface PinnedAccountByInstitution {
+    institutionId: string;
+    institutionName: string;
+    itemId: string;
+    status: string;
+    pinnedCount: number;
+    accounts: Array<{
+        accountId: string;
+        name: string;
+        type: string;
+        subtype: string;
+        mask: string;
+        isActive: boolean;
+        pinAccount: boolean;
+    }>;
+}
+
+export interface PinnedAccountsResponse {
+    success: boolean;
+    pinnedAccounts: PinnedAccount[];
+    totalPinnedAccounts: number;
+    byInstitution: PinnedAccountByInstitution[];
+}

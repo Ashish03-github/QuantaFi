@@ -184,42 +184,33 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
   const {getCategoryTransactions, loading: transactionsLoading} =
     useGetCategoryTransactions();
 
-  // Track the currently pressed item for gesture handling
   const pressedItemRef = useRef<CategoryWithTransactions | null>(null);
   const pressStartTimeRef = useRef<number>(0);
   const longPressTriggeredRef = useRef<boolean>(false);
 
-  // Calculate color based on spending percentage
   const getBarColor = React.useCallback(
     (actualSpent: number, budgeted: number): string => {
       if (!budgeted || budgeted === 0) return Colors.grey || '#6C6C6C';
-
       const percentage = (actualSpent / budgeted) * 100;
-
-      // Green for < 80%
       if (percentage < 80) {
         return Colors.green || '#4ED28B';
       }
-      // Yellow for 80-100%
       if (percentage >= 80 && percentage <= 100) {
-        return '#FFD700'; // Yellow/Gold
+        return '#FFD700';
       }
-      // Orange/Red for > 100%
-      return Colors.orange || '#FF7B01'; // Orange to match the image
+      return Colors.orange || '#FF7B01';
     },
     [Colors],
   );
 
   const handleCategoryPress = useCallback(
     async (item: CategoryWithTransactions) => {
-      // Don't trigger normal press if long press was already triggered
       if (longPressTriggeredRef.current) {
         longPressTriggeredRef.current = false;
         return;
       }
 
       if (!budgetId || !item.categoryId) {
-        // Fallback to dummy data if budgetId or categoryId is missing
         const transactions =
           item.transactions && item.transactions.length > 0
             ? item.transactions
@@ -234,7 +225,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         return;
       }
 
-      // Fetch real transactions from API
       const result = await getCategoryTransactions(budgetId, item.categoryId);
 
       if (result && result.transactions.length > 0) {
@@ -245,7 +235,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
           transactions: result.transactions,
         });
       } else {
-        // Fallback to dummy data if API call fails or returns no transactions
         const transactions =
           item.transactions && item.transactions.length > 0
             ? item.transactions
@@ -267,9 +256,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       if (!onCategoryLongPress) {
         return;
       }
-
       longPressTriggeredRef.current = true;
-
       onCategoryLongPress({
         category: item.category || 'Unknown',
         budgeted: item.budgeted || 0,
@@ -577,7 +564,7 @@ const categoryStyles = StyleSheet.create({
     fontWeight: '500',
   },
   noDataContainer: {
-    height: verticalScale(150),
+    height: verticalScale(280),
     justifyContent: 'center',
     alignItems: 'center',
   },

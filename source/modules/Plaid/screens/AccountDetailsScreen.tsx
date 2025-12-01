@@ -315,6 +315,7 @@ const AccountDetailsScreen: React.FC = () => {
       setTimeout(() => setShowSyncIndicator(false), 2000);
     }
   };
+
   const getSyncDuration = (): number | undefined => {
     if (
       syncStartTime &&
@@ -412,8 +413,8 @@ const AccountDetailsScreen: React.FC = () => {
         ) : (
           <AccountsList
             accounts={BankAccountsWithBalence}
-            // getBalanceForAccount={getBalanceForAccount}
             balancesLoading={isFetchingAccounts}
+            itemId={institutionData?.itemId}
           />
         )}
 

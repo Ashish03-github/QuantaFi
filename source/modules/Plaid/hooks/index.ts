@@ -26,3 +26,4 @@ export { default as useDisconnectBankAccount } from './useDisconnectBankAccount'
 export { default as useGetDuplicateTransactions } from './useGetDuplicateTransactions';
 export { default as useConfirmDuplicateTransaction } from './useConfirmDuplicateTransaction';
 export { default as useGetAllAccounts } from './useGetAllAccounts';
+export { default as usePinAccount } from './usePinAccount';
