@@ -28,17 +28,16 @@ const AccountsList: React.FC<AccountsListProps> = ({
   itemId,
   showPinIcon = true,
 }) => {
-  // Manage accounts state locally for instant updates
-  const [localAccounts, setLocalAccounts] = useState<InstitutionAccountWithBalance[] | undefined>(accounts);
+  const [localAccounts, setLocalAccounts] = useState<
+    InstitutionAccountWithBalance[] | undefined
+  >(accounts);
 
-  // Update local accounts when prop changes
   useEffect(() => {
     if (accounts) {
       setLocalAccounts(accounts);
     }
   }, [accounts]);
 
-  // Handle pin status change
   const handlePinStatusChange = (accountId: string, pinAccount: boolean) => {
     setLocalAccounts(prevAccounts =>
       prevAccounts?.map(acc =>
@@ -84,11 +83,11 @@ const AccountsList: React.FC<AccountsListProps> = ({
       {displayAccounts.map((account, index) => (
         <AccountCard
           account={account}
-          isLoading={balancesLoading}
           itemId={itemId}
           showPinIcon={showPinIcon}
-          onPinStatusChange={handlePinStatusChange}
+          isLoading={balancesLoading}
           key={account.accountId || index}
+          onPinStatusChange={handlePinStatusChange}
         />
       ))}
     </View>

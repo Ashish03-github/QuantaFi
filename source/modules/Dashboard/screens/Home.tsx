@@ -26,7 +26,7 @@ const HomeScreen = () => {
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />
 
-        <ConnectedBanksSection />
+        <ConnectedBanksSection loading={isLoading} />
 
         <BudgetSection loading={isLoading} />
 

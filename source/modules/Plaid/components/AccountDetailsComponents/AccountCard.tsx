@@ -41,10 +41,8 @@ const AccountCard: React.FC<AccountCardProps> = ({
   // Pin account hook
   const {pinAccount, isPinning, pinnedAccounts} = usePinAccount();
   const isPinned = pinnedAccounts.has(account.accountId);
-  
-  // Use account.pinAccount as source of truth (true = pinned, false = unpinned)
-  // Fallback to hook state if prop is not set
-  const isCurrentlyPinned = account.pinAccount !== undefined ? account.pinAccount : isPinned;
+  const isCurrentlyPinned =
+    account.pinAccount !== undefined ? account.pinAccount : isPinned;
 
   const getAccountIcon = (type: string, subtype: string) => {
     if (type === 'credit') return 'credit-card';
@@ -55,10 +53,11 @@ const AccountCard: React.FC<AccountCardProps> = ({
 
   const handlePinAccount = async () => {
     if (itemId && account.accountId) {
-      // Pass the current pin state from account.pinAccount to ensure correct toggle
-      const result = await pinAccount(itemId, account.accountId, isCurrentlyPinned);
-      
-      // Update the account's pin status immediately if successful
+      const result = await pinAccount(
+        itemId,
+        account.accountId,
+        isCurrentlyPinned,
+      );
       if (result.success) {
         const newPinStatus = !isCurrentlyPinned;
         onPinStatusChange?.(account.accountId, newPinStatus);

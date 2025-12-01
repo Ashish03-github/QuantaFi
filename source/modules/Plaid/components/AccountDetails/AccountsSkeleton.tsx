@@ -4,12 +4,16 @@ import {CustomizableSkeleton} from '../../../../components/common';
 import {scale, verticalScale} from '../../../../theme/scale';
 import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 
-const AccountsSkeleton: React.FC = () => {
+interface AccountsSkeletonProps {
+  count?: number;
+}
+
+const AccountsSkeleton: React.FC<AccountsSkeletonProps> = ({ count = 3 }) => {
   const {styles: bankAccountStyles} = useBankAccountsStyles();
 
   return (
     <>
-      {[...Array(3)].map((_, index) => (
+      {[...Array(count)].map((_, index) => (
         <View key={index} style={bankAccountStyles.accountCardWrapper}>
           <View style={bankAccountStyles.accountCardMain}>
             <View style={bankAccountStyles.accountCardTop}>
