@@ -1,12 +1,10 @@
-import React, {Fragment, useCallback, useMemo} from 'react';
+import React, {Fragment, useMemo} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import SwitchToggle from 'react-native-switch-toggle';
 import {BudgetChartSkeleton, useBudgetStyles} from '../index';
 import BudgetChartFilters from './BudgetChartFilters';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale, fontScale} from '../../../../theme/scale';
-import useGetBudgetChartData from '../../hooks/useGetBudgetChartData';
-import useGetBudgetComparisonData from '../../hooks/useGetBudgetComparisonData';
 import {CategoryExpenditure} from '../../../Dashboard/types';
 import {
   CategoryTransaction,
@@ -29,6 +27,12 @@ interface CategoryGraphViewProps {
   >;
   handleCustomFilter: () => void;
   onCategoryPress?: (details: CategoryTransactionsDetails) => void;
+  onCategoryLongPress?: (details: CategoryTransactionsDetails) => void;
+  budgetChartData?: CategoryExpenditure[];
+  comparisonCurrentMonthData?: CategoryExpenditure[];
+  comparisonPreviousMonthData?: CategoryExpenditure[];
+  getBudgetChartDataLoading?: boolean;
+  getComparisonDataLoading?: boolean;
 }
 
 interface CategoryWithTransactions extends CategoryExpenditure {
@@ -41,6 +45,12 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
   setfilterDates,
   handleCustomFilter,
   onCategoryPress,
+  onCategoryLongPress,
+  budgetChartData = [],
+  comparisonCurrentMonthData = [],
+  comparisonPreviousMonthData = [],
+  getBudgetChartDataLoading = false,
+  getComparisonDataLoading = false,
 }) => {
   const [showLastMonth, setShowLastMonth] = React.useState(false);
   const [isTransitioning, setIsTransitioning] = React.useState(false);
@@ -63,18 +73,6 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     setShowLastMonth(false);
   }, [budgetId]);
 
-  const {
-    categoryData: budgetChartData,
-    getChartDataLoading: getBudgetChartDataLoading,
-  } = useGetBudgetChartData({budgetId});
-
-  const {
-    currentMonthData: comparisonCurrentMonthData,
-    previousMonthData: comparisonPreviousMonthData,
-    getComparisonDataLoading: getComparisonDataLoading,
-  } = useGetBudgetComparisonData({budgetId});
-
-  // Clear transition state when data has finished loading
   React.useEffect(() => {
     if (
       isTransitioning &&
@@ -205,12 +203,14 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
             budgetId={budgetId}
             displayData={displayData}
             onCategoryPress={onCategoryPress}
+            onCategoryLongPress={onCategoryLongPress}
           />
         ) : (
           <CategoryBudgetChart
             displayData={[]}
             budgetId={budgetId}
             onCategoryPress={onCategoryPress}
+            onCategoryLongPress={onCategoryLongPress}
           />
         )}
       </View>

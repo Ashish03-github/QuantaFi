@@ -1,5 +1,6 @@
-import React from 'react';
+import React, {useCallback} from 'react';
 import {View} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 import {Content} from '../../../components/common';
 import {ButtonProps} from '../../../components/common/Button';
 import {useTheme} from '../../../hooks';
@@ -47,12 +48,17 @@ const BudgetTrackingScreen = () => {
 
     // Data
     budgetData,
+    budgetChartData,
+    comparisonCurrentMonthData,
+    comparisonPreviousMonthData,
     summaryTableDataFormatted,
 
     // Loading states
     getCategoriesLoading,
     getOrSaveBudgetLoading,
     updateBudgetLoading,
+    getBudgetChartDataLoading,
+    getComparisonDataLoading,
     getSummaryTableLoading,
     isDeletingInProgress,
 
@@ -65,6 +71,7 @@ const BudgetTrackingScreen = () => {
     handlePrevious,
     handleEdit,
     handleCategoryPress,
+    handleCategoryLongPress,
     handleEditTransaction,
     handleSaveTransaction,
     handleCancelEditTransaction,
@@ -75,6 +82,10 @@ const BudgetTrackingScreen = () => {
     handleCloseCategoryTransactions,
     handleEditBudgetFromTransactions,
     handleRefreshCategoryTransactions,
+
+    // Functions
+    getChartData,
+    getComparisonData,
   } = useBudgetController();
 
   const buttons: ButtonProps[] = [
@@ -114,6 +125,9 @@ const BudgetTrackingScreen = () => {
       onPress: () => handleBudgetTypeChange('Yearly'),
     },
   ];
+
+  // Note: Chart data is automatically fetched when budgetId changes via hooks' useEffect
+  // Manual refetch is handled in controller after budget operations
 
   // Get bottom sheet configuration
   const bottomSheetConfig = getBottomSheetDetails({
@@ -188,6 +202,12 @@ const BudgetTrackingScreen = () => {
           setfilterDates={setfilterDates}
           handleCustomFilter={handleOpenCustomFilter}
           onCategoryPress={handleCategoryPress}
+          onCategoryLongPress={handleCategoryLongPress}
+          budgetChartData={budgetChartData}
+          comparisonCurrentMonthData={comparisonCurrentMonthData}
+          comparisonPreviousMonthData={comparisonPreviousMonthData}
+          getBudgetChartDataLoading={getBudgetChartDataLoading}
+          getComparisonDataLoading={getComparisonDataLoading}
         />
 
         <BudgetTable

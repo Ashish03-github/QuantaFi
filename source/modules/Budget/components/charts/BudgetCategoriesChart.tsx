@@ -106,8 +106,6 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
     currentChartData,
   });
 
-  // Get data based on current period
-  // Use API data when available, otherwise use empty array
   const displayData: CategoryWithTransactions[] = useMemo(() => {
     if (categoryData && categoryData.length > 0) {
       return categoryData as CategoryWithTransactions[];
@@ -247,7 +245,6 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
           <CategoryComparisonChart
             currentMonthData={displayData}
             previousMonthData={previousDisplayData}
-            // onCategoryPress is not passed - bottom sheet should only work for CategoryBudgetChart
           />
         ) : (
           <CategoryBudgetChart
@@ -256,16 +253,6 @@ const BudgetCategoriesChart: React.FC<BudgetCategoriesChartProps> = ({
           />
         )}
       </View>
-
-      {/* <CategoryTransactionsSheet
-        visible={showTransactionsSheet}
-        categoryName={selectedCategoryDetails?.category}
-        budgeted={selectedCategoryDetails?.budgeted}
-        totalSpent={selectedCategoryDetails?.totalSpent}
-        transactions={selectedCategoryDetails?.transactions || []}
-        onClose={closeTransactionsSheet}
-        onEditTransaction={handleEditTransaction}
-      /> */}
     </Fragment>
   );
 };

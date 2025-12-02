@@ -2,7 +2,6 @@ import React, { useCallback, useEffect } from 'react';
 import useApi from '../../../hooks/useApi';
 import { CategoryExpenditure } from '../../Dashboard/types';
 import useToast from '../../../hooks/useToast';
-import { useFocusEffect } from '@react-navigation/native';
 
 interface ComparisonCategory {
   categoryId: string;
@@ -204,17 +203,14 @@ const useGetBudgetComparisonData = ({
     }
 
     fetchComparisonData(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetId]);
 
-  useFocusEffect(
-    useCallback(() => {
-      if (budgetId && !isLoadingRef.current && hasFetchedRef.current) {
-        fetchComparisonData(false);
-      }
-    }, [budgetId]),
-  );
-
   const getComparisonData = useCallback(async () => {
+    // Clear data before refetching to ensure loader shows
+    setCurrentMonthData([]);
+    setPreviousMonthData([]);
+    setMonthLabels({ current: '', previous: '' });
     await fetchComparisonData(true);
   }, [fetchComparisonData]);
 

@@ -7,6 +7,8 @@ import {
   useGetOrSaveBudget,
   useUpdateBudget,
   useCategorizeTransaction,
+  useGetBudgetChartData,
+  useGetBudgetComparisonData,
 } from '../hooks';
 import { useGetExpensesAgainstBudget } from '../../Expenses/hooks';
 import {
@@ -104,8 +106,8 @@ export const useBudgetController = () => {
     useUpdateBudget({
       budgetId: budgetData?.budget._id,
     });
-  const { getChartDataLoading, getChartData, chartData } =
-    useGetExpensesAgainstBudget(filterDates);
+  // const { getChartDataLoading, getChartData, chartData } =
+  //   useGetExpensesAgainstBudget(filterDates);
   const { getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted } =
     useBudgetSummaryTable();
   const { isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics } =
@@ -113,6 +115,17 @@ export const useBudgetController = () => {
       budgetId: deletableBudget.budgetId,
       categoryId: deletableBudget.categoryId,
     });
+  const {
+    categoryData: budgetChartData,
+    getChartData,
+    getChartDataLoading: getBudgetChartDataLoading,
+  } = useGetBudgetChartData({budgetId: budgetData?.budget._id});
+  const {
+    currentMonthData: comparisonCurrentMonthData,
+    previousMonthData: comparisonPreviousMonthData,
+    getComparisonData,
+    getComparisonDataLoading: getComparisonDataLoading,
+  } = useGetBudgetComparisonData({budgetId: budgetData?.budget._id});
 
   // Effects
   React.useEffect(() => {
@@ -144,6 +157,9 @@ export const useBudgetController = () => {
     }
   }, [categories, budgetData]);
 
+  // Track last focus time to prevent rapid duplicate refetches
+  const lastFocusTimeRef = React.useRef<number>(0);
+
   useFocusEffect(
     useCallback(() => {
       const formData: ISaveBudgetReq = {
@@ -151,7 +167,27 @@ export const useBudgetController = () => {
         month: currentMonth,
         year: currentYear,
       };
-      getOrSaveBudget(formData);
+      
+      // Always refetch budget data on focus
+      getOrSaveBudget(formData).then((response) => {
+        // Refetch chart data on focus to show loader and get fresh data
+        // Use a time-based guard to prevent rapid duplicate calls (within 500ms)
+        const now = Date.now();
+        const timeSinceLastFocus = now - lastFocusTimeRef.current;
+        
+        if (timeSinceLastFocus > 500) {
+          lastFocusTimeRef.current = now;
+          // Use budgetId from response or current state
+          const currentBudgetId = response?.budget?._id || budgetData?.budget._id;
+          if (currentBudgetId) {
+            // Always refetch to show loader and get fresh data
+            // The hooks will handle the loading state automatically
+            getChartData();
+            getComparisonData();
+          }
+        }
+      });
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentBudget, currentMonth, currentYear]),
   );
 
@@ -159,6 +195,7 @@ export const useBudgetController = () => {
   React.useEffect(() => {
     if (budgetData?.budget._id) {
       getSummaryTable();
+      // Chart data hooks will automatically fetch when budgetId changes via their useEffect
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetData?.budget._id]);
@@ -240,7 +277,14 @@ export const useBudgetController = () => {
             month: currentMonth,
             year: currentYear,
           });
-          await getChartData();
+          
+          // Manually refetch chart data after budget operations
+          // Only refetch if not already loading to prevent duplicate calls
+          if (!getBudgetChartDataLoading && !getComparisonDataLoading) {
+            getChartData();
+            getComparisonData();
+          }
+          
           await getSummaryTable();
 
           if (selectedCategoryTransactions) {
@@ -333,7 +377,14 @@ export const useBudgetController = () => {
           month: currentMonth,
           year: currentYear,
         });
-        await getChartData();
+        
+        // Manually refetch chart data after budget deletion
+        // Only refetch if not already loading to prevent duplicate calls
+        if (!getBudgetChartDataLoading && !getComparisonDataLoading) {
+          getChartData();
+          getComparisonData();
+        }
+        
         await getSummaryTable();
         setDeletableBudget({ budgetId: '', categoryId: '', text: '' });
         setCurrentBottomSheet('');
@@ -409,6 +460,34 @@ export const useBudgetController = () => {
     setCurrentBottomSheet('categoryTransactions');
   };
 
+  const handleCategoryLongPress = (details: CategoryTransactionsDetails) => {
+    // Find the budget item by category name or categoryId
+    const budgetItem = budgetData?.budget.categories.find(
+      cat => cat.name === details.category || cat._id === details.category,
+    );
+    
+    if (budgetItem) {
+      setOriginalBudgetAmount(budgetItem.budgetedAmount);
+      setCurrentBudgetItem({
+        _id: budgetItem._id,
+        category: budgetItem.name,
+        reason: budgetItem.reason || undefined,
+        budget: budgetItem.budgetedAmount.toString(),
+      });
+      
+      setOldBudgetDetailsForAnalytics({
+        category: budgetItem.name,
+        amount: budgetItem.budgetedAmount,
+        period: currentBudget,
+      });
+      
+      setCurrentBottomSheet('addEdit');
+      CrashReporter.logEvent('EditBudget Opened from LongPress', {
+        category: budgetItem.name,
+      });
+    }
+  };
+
   const handleCloseCategoryTransactions = () => {
     setCurrentBottomSheet('');
     setSelectedCategoryTransactions(null);
@@ -444,6 +523,7 @@ export const useBudgetController = () => {
       year: currentYear,
     });
     await getChartData();
+    await getComparisonData();
     if (selectedCategoryTransactions?.category) {
       const budgetItem = budgetData?.budget.categories.find(
         cat => cat.name === selectedCategoryTransactions?.category,
@@ -593,7 +673,9 @@ export const useBudgetController = () => {
 
     // Data
     budgetData,
-    chartData,
+    budgetChartData,
+    comparisonCurrentMonthData,
+    comparisonPreviousMonthData,
     summaryTableDataFormatted,
     categories,
 
@@ -601,7 +683,8 @@ export const useBudgetController = () => {
     getCategoriesLoading,
     getOrSaveBudgetLoading,
     updateBudgetLoading,
-    getChartDataLoading,
+    getBudgetChartDataLoading,
+    getComparisonDataLoading,
     getSummaryTableLoading,
     isDeletingInProgress,
 
@@ -614,6 +697,7 @@ export const useBudgetController = () => {
     handlePrevious,
     handleEdit,
     handleCategoryPress,
+    handleCategoryLongPress,
     handleCloseCategoryTransactions,
     handleEditBudgetFromTransactions,
     handleRefreshCategoryTransactions,
@@ -628,6 +712,7 @@ export const useBudgetController = () => {
     // Functions
     getOrSaveBudget,
     getChartData,
+    getComparisonData,
     getSummaryTable,
     getCategories,
     setOldBudgetDetailsForAnalytics,
