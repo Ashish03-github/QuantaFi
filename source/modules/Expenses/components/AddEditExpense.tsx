@@ -27,6 +27,7 @@ export interface AddEditExpenseProps {
   >;
   activeCategories: {label: string; value: string}[];
   handleSaveExpense?: (event: GestureResponderEvent) => void;
+  merchantError?: string;
   //setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
@@ -36,6 +37,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
   setCurrentExpenseItem,
   activeCategories,
   handleSaveExpense,
+  merchantError,
   //setIsSheetInputInFocus
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -105,7 +107,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
 
       <InputBox
         testID="merchant-input"
-        label="Merchant Name (optional)"
+        label="Merchant Name"
         placeholder="Enter merchant name"
         value={currentExpenseItem.merchant || ''}
         onChangeText={value =>
@@ -116,6 +118,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
         }
         containerStyle={{alignSelf: 'center', marginBottom: 20}}
         maxLength={50}
+        error={merchantError}
       />
 
       <Button

@@ -1,4 +1,3 @@
-import { View, Text } from 'react-native';
 import React from 'react';
 import useApi from '../../../hooks/useApi';
 import { ISaveExpensesReq } from '../types';
@@ -13,7 +12,6 @@ const useSaveExpense = ({ id }: { id?: string }) => {
   });
   const { showToast } = useToast();
 
-  // Store old expense details for analytics when editing
   const [oldExpenseDetails, setOldExpenseDetails] = React.useState<{
     category: string;
     amount: number;
@@ -21,10 +19,20 @@ const useSaveExpense = ({ id }: { id?: string }) => {
   } | null>(null);
 
   const saveExpense = async (formData: ISaveExpensesReq) => {
+    // console.log('Saving expense with form data:', formData);
+    const requestData: ISaveExpensesReq = {
+      category: formData.category,
+      amount: formData.amount,
+      date: formData.date,
+      merchantName: formData.merchantName || '',
+    };
+
     const { response, error } = await makeApiCall<
       ISaveExpensesReq,
       ISaveBudgetRes
-    >(formData);
+    >(requestData);
+
+    // console.log('Save Expense Response:', response, 'Error:', error);
 
     if (response?.success) {
       showToast('success', response.message);
@@ -47,16 +55,19 @@ const useSaveExpense = ({ id }: { id?: string }) => {
         );
       }
 
-      return response;
+      return { response };
     }
 
     if (!response?.success && response?.message) {
       showToast('error', response.message);
-      return response;
+      return { response };
     }
     if (error) {
       showToast('error', error.message);
+      return { response: undefined };
     }
+
+    return { response };
   };
 
   // Method to set old expense details for analytics when editing

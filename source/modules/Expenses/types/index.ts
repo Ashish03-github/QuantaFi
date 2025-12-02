@@ -1,6 +1,6 @@
 // Expenses Module Types
-import {GestureResponderEvent} from 'react-native';
-import {ButtonProps} from '../../components/common/Button';
+import { GestureResponderEvent } from 'react-native';
+import { ButtonProps } from '../../components/common/Button';
 
 export interface IExpense {
   amount: number;
@@ -11,10 +11,12 @@ export interface IExpense {
   userId: string;
   __v: number;
   _id: string;
+  merchant?: string;
+  merchantName?: string;
 }
 
 export interface IGetExpensesRes {
-  categories: {amount: number; category: string}[];
+  categories: { amount: number; category: string }[];
   expenses: IExpense[];
   period: string;
   message: string;
@@ -26,7 +28,7 @@ export interface ISaveExpensesReq {
   category: string;
   amount: string;
   date: string;
-  merchant?: string;
+  merchantName?: string;
 }
 
 export interface HExpense {
@@ -124,7 +126,7 @@ export interface AddEditExpenseProps {
   disabled?: boolean;
   currentExpenseItem: ExpenseFormData;
   setCurrentExpenseItem: React.Dispatch<React.SetStateAction<ExpenseFormData>>;
-  activeCategories: {label: string; value: string}[];
+  activeCategories: { label: string; value: string }[];
   handleSaveExpense?: (event: any) => void;
 }
 
@@ -144,8 +146,8 @@ export interface ExpensesDataProps {
 export interface DeleteExpensesProps {
   currentBottomSheet: 'Add' | 'Edit' | 'Delete' | '';
   setCurrentBottomSheet: React.Dispatch<React.SetStateAction<'Add' | 'Edit' | 'Delete' | ''>>;
-  deletableExpense: {id: string; text: string};
-  setDeletableExpense: React.Dispatch<React.SetStateAction<{id: string; text: string}>>;
+  deletableExpense: { id: string; text: string };
+  setDeletableExpense: React.Dispatch<React.SetStateAction<{ id: string; text: string }>>;
   handleDeleteExpense: () => void;
   deleteExpenseLoading?: boolean;
 }
