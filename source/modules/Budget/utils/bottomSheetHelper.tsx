@@ -118,9 +118,9 @@ export const getBottomSheetDetails = (
       returnValue.contentHeight =
         currentBudgetItem.category === 'addNew'
           ? customCategoryName.error
-            ? verticalScale(420)
-            : verticalScale(360)
-          : verticalScale(320);
+            ? verticalScale(480)
+            : verticalScale(420)
+          : verticalScale(380);
       returnValue.content = (
         <AddEditBudget
           activeCategories={activeCategories}

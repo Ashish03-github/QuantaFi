@@ -126,9 +126,6 @@ const BudgetTrackingScreen = () => {
     },
   ];
 
-  // Note: Chart data is automatically fetched when budgetId changes via hooks' useEffect
-  // Manual refetch is handled in controller after budget operations
-
   // Get bottom sheet configuration
   const bottomSheetConfig = getBottomSheetDetails({
     currentButtomSheet,

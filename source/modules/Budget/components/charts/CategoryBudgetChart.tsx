@@ -145,13 +145,12 @@ const generateDummyTransactions = (
     transactions.push({
       id: `dummy-${category.toLowerCase()}-${i + 1}`,
       merchant,
-      amount: Math.round(amount * 100) / 100, // Round to 2 decimals
+      amount: Math.round(amount * 100) / 100,
       date: dates[i].toISOString(),
       tag,
     });
   }
 
-  // Ensure the last transaction accounts for any rounding differences
   if (transactions.length > 0 && Math.abs(remainingAmount) > 0.01) {
     transactions[transactions.length - 1].amount =
       Math.round(

@@ -25,6 +25,7 @@ import {
 import { getMonthIndex, getMonthName } from '../../../utils/datetime';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
+import { Vibration } from 'react-native';
 
 interface ICategory {
   label: string;
@@ -119,13 +120,13 @@ export const useBudgetController = () => {
     categoryData: budgetChartData,
     getChartData,
     getChartDataLoading: getBudgetChartDataLoading,
-  } = useGetBudgetChartData({budgetId: budgetData?.budget._id});
+  } = useGetBudgetChartData({ budgetId: budgetData?.budget._id });
   const {
     currentMonthData: comparisonCurrentMonthData,
     previousMonthData: comparisonPreviousMonthData,
     getComparisonData,
     getComparisonDataLoading: getComparisonDataLoading,
-  } = useGetBudgetComparisonData({budgetId: budgetData?.budget._id});
+  } = useGetBudgetComparisonData({ budgetId: budgetData?.budget._id });
 
   // Effects
   React.useEffect(() => {
@@ -157,47 +158,84 @@ export const useBudgetController = () => {
     }
   }, [categories, budgetData]);
 
-  // Track last focus time to prevent rapid duplicate refetches
+  const isRefreshingRef = React.useRef<boolean>(false);
   const lastFocusTimeRef = React.useRef<number>(0);
+  const lastBudgetIdRef = React.useRef<string | undefined>(budgetData?.budget._id);
+  const lastRefreshParamsRef = React.useRef<string>('');
+  const refreshAllBudgetDataRef = React.useRef<(() => Promise<void>) | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
+  const refreshAllBudgetData = React.useCallback(async (forceRefresh: boolean = false) => {
+    if (!forceRefresh && (isRefreshingRef.current || getOrSaveBudgetLoading || getSummaryTableLoading)) {
+      return;
+    }
+    const refreshKey = `${currentBudget}-${currentMonth}-${currentYear}`;
+    if (!forceRefresh && lastRefreshParamsRef.current === refreshKey && lastRefreshParamsRef.current !== '') {
+      return;
+    }
+
+    try {
+      isRefreshingRef.current = true;
+      if (!forceRefresh) {
+        lastRefreshParamsRef.current = refreshKey;
+      }
+
       const formData: ISaveBudgetReq = {
         period: currentBudget,
         month: currentMonth,
         year: currentYear,
       };
-      
-      // Always refetch budget data on focus
-      getOrSaveBudget(formData).then((response) => {
-        // Refetch chart data on focus to show loader and get fresh data
-        // Use a time-based guard to prevent rapid duplicate calls (within 500ms)
-        const now = Date.now();
-        const timeSinceLastFocus = now - lastFocusTimeRef.current;
-        
-        if (timeSinceLastFocus > 500) {
-          lastFocusTimeRef.current = now;
-          // Use budgetId from response or current state
-          const currentBudgetId = response?.budget?._id || budgetData?.budget._id;
-          if (currentBudgetId) {
-            // Always refetch to show loader and get fresh data
-            // The hooks will handle the loading state automatically
-            getChartData();
-            getComparisonData();
-          }
-        }
-      });
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      const response = await getOrSaveBudget(formData);
+      const currentBudgetId = response?.budget?._id || budgetData?.budget._id;
+
+      if (currentBudgetId) {
+        await new Promise(resolve => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+          });
+        });
+        await Promise.all([
+          getChartData(),
+          getComparisonData(),
+          getSummaryTable(),
+        ]);
+      } else {
+        await getSummaryTable();
+      }
+    } catch (error) {
+      console.error('Error refreshing budget data:', error);
+    } finally {
+      isRefreshingRef.current = false;
+    }
+  }, [
+    currentBudget,
+    currentMonth,
+    currentYear,
+    budgetData?.budget._id,
+    getOrSaveBudget,
+    getChartData,
+    getComparisonData,
+    getSummaryTable,
+    // Note: We check loading states in the function but don't include them in deps
+    // to avoid recreating the callback on every loading state change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  ]);
+
+  refreshAllBudgetDataRef.current = refreshAllBudgetData;
+
+  useFocusEffect(
+    useCallback(() => {
+      const now = Date.now();
+      const timeSinceLastFocus = now - lastFocusTimeRef.current;
+      if (timeSinceLastFocus > 1000 && refreshAllBudgetDataRef.current) {
+        lastFocusTimeRef.current = now;
+        refreshAllBudgetDataRef.current();
+      }
     }, [currentBudget, currentMonth, currentYear]),
   );
 
-  // Refresh summary table when budgetId changes
   React.useEffect(() => {
-    if (budgetData?.budget._id) {
-      getSummaryTable();
-      // Chart data hooks will automatically fetch when budgetId changes via their useEffect
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const currentBudgetId = budgetData?.budget._id;
+    lastBudgetIdRef.current = currentBudgetId;
   }, [budgetData?.budget._id]);
 
   // Handlers
@@ -272,20 +310,10 @@ export const useBudgetController = () => {
         const data = await updateBudget(formData);
 
         if (data?.success) {
-          await getOrSaveBudget({
-            period: currentBudget,
-            month: currentMonth,
-            year: currentYear,
-          });
-          
-          // Manually refetch chart data after budget operations
-          // Only refetch if not already loading to prevent duplicate calls
-          if (!getBudgetChartDataLoading && !getComparisonDataLoading) {
-            getChartData();
-            getComparisonData();
-          }
-          
-          await getSummaryTable();
+          // Reset refresh params to force refresh after update
+          lastRefreshParamsRef.current = '';
+          // Refresh all budget-related data after successful update (force refresh)
+          await refreshAllBudgetData(true);
 
           if (selectedCategoryTransactions) {
             const budgetItem = budgetData?.budget.categories.find(
@@ -372,20 +400,10 @@ export const useBudgetController = () => {
       });
       const { response } = await deleteBudget();
       if (response?.success) {
-        await getOrSaveBudget({
-          period: currentBudget,
-          month: currentMonth,
-          year: currentYear,
-        });
-        
-        // Manually refetch chart data after budget deletion
-        // Only refetch if not already loading to prevent duplicate calls
-        if (!getBudgetChartDataLoading && !getComparisonDataLoading) {
-          getChartData();
-          getComparisonData();
-        }
-        
-        await getSummaryTable();
+        // Reset refresh params to force refresh after deletion
+        lastRefreshParamsRef.current = '';
+        // Refresh all budget-related data after successful deletion (force refresh)
+        await refreshAllBudgetData(true);
         setDeletableBudget({ budgetId: '', categoryId: '', text: '' });
         setCurrentBottomSheet('');
         CrashReporter.logEvent('DeleteBudget Success');
@@ -461,11 +479,12 @@ export const useBudgetController = () => {
   };
 
   const handleCategoryLongPress = (details: CategoryTransactionsDetails) => {
-    // Find the budget item by category name or categoryId
+    Vibration.vibrate(200)
+
     const budgetItem = budgetData?.budget.categories.find(
       cat => cat.name === details.category || cat._id === details.category,
     );
-    
+
     if (budgetItem) {
       setOriginalBudgetAmount(budgetItem.budgetedAmount);
       setCurrentBudgetItem({
@@ -474,13 +493,13 @@ export const useBudgetController = () => {
         reason: budgetItem.reason || undefined,
         budget: budgetItem.budgetedAmount.toString(),
       });
-      
+
       setOldBudgetDetailsForAnalytics({
         category: budgetItem.name,
         amount: budgetItem.budgetedAmount,
         period: currentBudget,
       });
-      
+
       setCurrentBottomSheet('addEdit');
       CrashReporter.logEvent('EditBudget Opened from LongPress', {
         category: budgetItem.name,
@@ -517,13 +536,8 @@ export const useBudgetController = () => {
   };
 
   const handleRefreshCategoryTransactions = async () => {
-    await getOrSaveBudget({
-      period: currentBudget,
-      month: currentMonth,
-      year: currentYear,
-    });
-    await getChartData();
-    await getComparisonData();
+    // Refresh all budget data when refreshing category transactions (force refresh)
+    await refreshAllBudgetData(true);
     if (selectedCategoryTransactions?.category) {
       const budgetItem = budgetData?.budget.categories.find(
         cat => cat.name === selectedCategoryTransactions?.category,
@@ -716,5 +730,6 @@ export const useBudgetController = () => {
     getSummaryTable,
     getCategories,
     setOldBudgetDetailsForAnalytics,
+    refreshAllBudgetData,
   };
 };
