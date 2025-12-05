@@ -8,7 +8,6 @@ import useGetSavingGoalsCategories from '../hooks/useGetSavingGoalsCategories';
 import {useGoalHandlerFunctions, GoalBottomSheetManager} from '../components';
 import useGoalsStore from '../../../zustang/store/goalStore';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
-
 import {SavingsCategories} from '../types';
 
 const Savings = () => {

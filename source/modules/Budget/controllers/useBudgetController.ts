@@ -215,9 +215,6 @@ export const useBudgetController = () => {
     getChartData,
     getComparisonData,
     getSummaryTable,
-    // Note: We check loading states in the function but don't include them in deps
-    // to avoid recreating the callback on every loading state change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   ]);
 
   refreshAllBudgetDataRef.current = refreshAllBudgetData;
@@ -479,7 +476,7 @@ export const useBudgetController = () => {
   };
 
   const handleCategoryLongPress = (details: CategoryTransactionsDetails) => {
-    Vibration.vibrate(200)
+    Vibration.vibrate(50)
 
     const budgetItem = budgetData?.budget.categories.find(
       cat => cat.name === details.category || cat._id === details.category,

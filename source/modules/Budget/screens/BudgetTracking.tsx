@@ -13,6 +13,8 @@ import {
 import {useBudgetController} from '../controllers';
 import {getBottomSheetDetails} from '../utils';
 
+export type BottomSheetType = 'addEdit' | 'delete' | 'calendar' | '';
+
 const BudgetTrackingScreen = () => {
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();

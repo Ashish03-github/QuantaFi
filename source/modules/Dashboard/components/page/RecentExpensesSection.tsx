@@ -6,6 +6,8 @@ import {useRecentExpensesSectionController} from '../../controllers';
 import RecentExpensesHeader from './RecentExpensesHeader';
 import RecentExpensesList from './RecentExpensesList';
 import RecentExpensesSkeleton from './RecentExpensesSkeleton';
+import BannerAdComponent from '../../../../components/common/BannerAdComponent';
+import adUnits from '../../../../utils/bannerAdsId';
 
 interface IRecentExpensesSection {
   loading: boolean;

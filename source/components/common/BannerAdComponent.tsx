@@ -79,7 +79,7 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
   autoReloadOnForeground = true,
   debug = __DEV__,
 }) => {
-  const bannerRef = useRef<any>(null);
+  const bannerRef = useRef<BannerAd>(null);
   const retryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const retryCountRef = useRef<number>(0);
   const maxRetries = 3;
@@ -98,14 +98,26 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Helper function to check if error is NO_FILL (not a real error, just no ads available)
+  // Note: Status code 3 = NO_FILL, Status code 1 = INTERNAL_ERROR
   const isNoFillError = (error: any): boolean => {
     const errorCode = error?.code || '';
     const errorMessage = (error?.message || '').toLowerCase();
 
+    // Check for numeric error codes
+    // Code 3 = ERROR_CODE_NO_FILL (this is the actual no-fill error)
+    // Code 1 = ERROR_CODE_INTERNAL_ERROR (this is NOT a no-fill error)
+    const numericCode =
+      typeof errorCode === 'number' ? errorCode : parseInt(errorCode, 10);
+    if (!isNaN(numericCode)) {
+      // Only code 3 is NO_FILL, code 1 is INTERNAL_ERROR
+      return numericCode === 3;
+    }
+
+    // Check for string error codes
     return (
       errorCode === 'ERROR_CODE_NO_FILL' ||
       errorCode === 'googleMobileAds/error-code-no-fill' ||
-      errorCode.includes('no-fill') ||
+      (typeof errorCode === 'string' && errorCode.includes('no-fill')) ||
       errorMessage.includes('no fill') ||
       errorMessage.includes('no ad was returned') ||
       errorMessage.includes('lack of ad inventory')
@@ -117,7 +129,35 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
     const errorCode = error?.code;
     const errorMessage = error?.message || '';
 
-    // Common AdMob error codes and their meanings
+    // Check for numeric error codes first
+    const numericCode =
+      typeof errorCode === 'number' ? errorCode : parseInt(errorCode, 10);
+    if (!isNaN(numericCode)) {
+      // Google Mobile Ads numeric error codes:
+      // 0 = ERROR_CODE_INTERNAL_ERROR
+      // 1 = ERROR_CODE_INTERNAL_ERROR (alternative)
+      // 2 = ERROR_CODE_INVALID_REQUEST
+      // 3 = ERROR_CODE_NO_FILL
+      // 4 = ERROR_CODE_NETWORK_ERROR
+      // 5 = ERROR_CODE_INVALID_AD_SIZE
+      if (numericCode === 3) {
+        return 'No ads available at the moment. This is normal and ads will appear when available.';
+      }
+      if (numericCode === 1 || numericCode === 0) {
+        return 'Internal error occurred while loading the ad. Please try again later.';
+      }
+      if (numericCode === 2) {
+        return 'Invalid ad request. The ad unit ID may be incorrect or not properly configured.';
+      }
+      if (numericCode === 4) {
+        return 'Network connection error. Please check your internet connection and try again.';
+      }
+      if (numericCode === 5) {
+        return 'Invalid ad size configuration. The ad format is not supported.';
+      }
+    }
+
+    // Common AdMob error codes and their meanings (string codes)
     if (
       errorCode === 'ERROR_CODE_NETWORK_ERROR' ||
       errorMessage.includes('network')
@@ -212,27 +252,27 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
       // Always log errors in release builds for debugging
       const errorMessage =
         error?.message || error?.code || JSON.stringify(error);
+      const errorCode = error?.code;
+      const numericCode =
+        typeof errorCode === 'number' ? errorCode : parseInt(errorCode, 10);
+
       console.error('BannerAd: Failed to load:', {
         error: errorMessage,
         adUnitId,
-        code: error?.code,
+        code: errorCode,
+        numericCode: !isNaN(numericCode) ? numericCode : 'N/A',
+        statusCode: !isNaN(numericCode) ? numericCode : 'N/A',
+        isNoFill: isNoFillError(error),
         domain: error?.domain,
         retryCount: retryCountRef.current,
       });
 
-      // Retry logic: only retry if we haven't exceeded max retries
       if (retryCountRef.current < maxRetries && adUnitId) {
         retryCountRef.current += 1;
-        console.log(
-          `BannerAd: Retrying ad load (attempt ${retryCountRef.current}/${maxRetries})...`,
-        );
-
-        // Clear any existing timeout
         if (retryTimeoutRef.current) {
           clearTimeout(retryTimeoutRef.current);
         }
 
-        // Retry after delay
         retryTimeoutRef.current = setTimeout(() => {
           setIsLoading(true);
           setHasError(false);
@@ -241,53 +281,60 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
           }
         }, retryDelay);
       } else {
-        // Max retries reached - show error alert with detailed message
         const isNoFill = isNoFillError(error);
         setHasError(true);
-        retryCountRef.current = 0; // Reset for next time
+        retryCountRef.current = 0;
 
-        // Show detailed error alert for all errors (including NO_FILL for testing purposes)
         if (!alertShownRef.current.loadError && adUnitId) {
           alertShownRef.current.loadError = true;
           const userFriendlyMessage = getErrorMessage(error);
-
-          // Customize message for NO_FILL to be more informative
           let detailedMessage;
+          // Get status code for better debugging
+          const statusCode =
+            typeof error?.code === 'number'
+              ? error?.code
+              : parseInt(error?.code, 10) || error?.code || 'Unknown';
+
           if (isNoFill) {
             detailedMessage = `The advertisement will not be visible on screen right now.\n\nReason: ${userFriendlyMessage}\n\n⚠️ This is NORMAL - Your configuration is correct!\n\n• AdMob doesn't have ads available at this moment\n• Ads will appear automatically when inventory becomes available\n• Try again in 1-2 hours - ads may show up then\n• This is common for new ad units (can take 24-48 hours)\n\nAttempted ${maxRetries} times.\nAd Unit ID: ${adUnitId?.substring(
               0,
               30,
-            )}...\nError Code: ${error?.code || 'Unknown'}`;
+            )}...\nStatus Code: ${statusCode} (NO_FILL)`;
           } else {
             detailedMessage = `The advertisement will not be visible on screen.\n\nReason: ${userFriendlyMessage}\n\nAttempted ${maxRetries} times but failed to load.\n\nAd Unit ID: ${adUnitId?.substring(
               0,
               30,
-            )}...\nError Code: ${error?.code || 'Unknown'}`;
+            )}...\nStatus Code: ${statusCode}${
+              statusCode === 1
+                ? ' (INTERNAL_ERROR)'
+                : statusCode === 3
+                ? ' (NO_FILL)'
+                : ''
+            }`;
           }
 
-          // Alert.alert(
-          //   isNoFill ? 'No Ads Available (Normal)' : 'Ad Failed to Load',
-          //   detailedMessage,
-          //   [
-          //     {
-          //       text: 'Retry',
-          //       onPress: () => {
-          //         // Reset and retry
-          //         alertShownRef.current.loadError = false;
-          //         retryCountRef.current = 0;
-          //         setIsLoading(true);
-          //         setHasError(false);
-          //         if (bannerRef.current) {
-          //           bannerRef.current.load();
-          //         }
-          //       },
-          //     },
-          //     {
-          //       text: 'OK',
-          //       style: 'cancel',
-          //     },
-          //   ]
-          // );
+          Alert.alert(
+            isNoFill ? 'No Ads Available (Normal)' : 'Ad Failed to Load',
+            detailedMessage,
+            [
+              {
+                text: 'Retry',
+                onPress: () => {
+                  alertShownRef.current.loadError = false;
+                  retryCountRef.current = 0;
+                  setIsLoading(true);
+                  setHasError(false);
+                  if (bannerRef.current) {
+                    bannerRef.current.load();
+                  }
+                },
+              },
+              {
+                text: 'OK',
+                style: 'cancel',
+              },
+            ],
+          );
         }
       }
 
@@ -319,7 +366,6 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
     [onPaid],
   );
 
-  // Map string size to BannerAdSize enum
   const getBannerAdSize = (sizeType: BannerAdSizeType): BannerAdSize => {
     switch (sizeType) {
       case 'BANNER':
@@ -340,20 +386,15 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
         return BannerAdSize.ADAPTIVE_BANNER;
     }
   };
-
   const bannerSize = getBannerAdSize(size);
 
-  // Validate ad unit ID
   React.useEffect(() => {
-    // Check for missing or empty ad unit ID
     const isAdUnitIdMissing =
       !adUnitId || (typeof adUnitId === 'string' && adUnitId.trim() === '');
     if (isAdUnitIdMissing) {
       console.error('BannerAd: adUnitId is required but not provided');
       setHasError(true);
       setIsLoading(false);
-
-      // Show alert for missing ad unit ID
       if (!alertShownRef.current.missingId) {
         alertShownRef.current.missingId = true;
         Alert.alert(
@@ -365,13 +406,11 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
       return;
     }
 
-    // Reset alert flags if adUnitId becomes available
     alertShownRef.current.missingId = false;
     alertShownRef.current.success = false;
     alertShownRef.current.loadError = false;
-    retryCountRef.current = 0; // Reset retry count when ad unit ID changes
+    retryCountRef.current = 0;
 
-    // STRICT: Check for test IDs in production
     if (!__DEV__) {
       if (
         adUnitId === TestIds.ADAPTIVE_BANNER ||
@@ -400,7 +439,6 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
         return;
       }
 
-      // Validate production ad unit ID format
       if (!adUnitId.startsWith('ca-app-pub-')) {
         console.error('BannerAd: Invalid ad unit ID format in production!', {
           adUnitId,
@@ -422,7 +460,6 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
       }
     }
 
-    // Reset error state and start loading
     setHasError(false);
     setIsLoading(true);
 
@@ -431,14 +468,12 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
     }
   }, [adUnitId, debug]);
 
-  // Reset success alert flag when error occurs
   React.useEffect(() => {
     if (hasError) {
       alertShownRef.current.success = false;
     }
   }, [hasError]);
 
-  // Cleanup timeout on unmount
   React.useEffect(() => {
     return () => {
       if (retryTimeoutRef.current) {
@@ -457,7 +492,6 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
   const isAdUnitIdMissing =
     !adUnitId || (typeof adUnitId === 'string' && adUnitId.trim() === '');
 
-  // Don't render if ad unit ID is missing
   if (isAdUnitIdMissing) {
     return null;
   }
@@ -478,19 +512,18 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
         style={[
           styles.adContainer,
           {opacity: isLoaded ? 1 : 0},
-          // Keep container in layout flow but hidden until loaded
           !isLoaded && styles.hiddenContainer,
         ]}>
         <BannerAd
           ref={bannerRef}
           unitId={adUnitId}
           size={bannerSize}
-          requestOptions={requestOptions}
           onPaid={handlePaid}
           onAdLoaded={handleAdLoaded}
           onAdOpened={handleAdOpened}
           onAdClosed={handleAdClosed}
           onAdClicked={handleAdClicked}
+          requestOptions={requestOptions}
           onAdImpression={handleAdImpression}
           onAdFailedToLoad={handleAdFailedToLoad}
         />

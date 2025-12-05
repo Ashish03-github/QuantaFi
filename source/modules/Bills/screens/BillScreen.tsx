@@ -16,6 +16,7 @@ import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
 
 export interface IfilterState {
   startDate: Date | string;

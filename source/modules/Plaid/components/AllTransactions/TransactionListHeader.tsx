@@ -93,7 +93,7 @@ const stylesFn = (
       color: Colors.white,
     },
     duplicateLinkText: {
-      ...Fonts.sz13,
+      ...Fonts.sz10,
       ...Fonts.font400,
       color: Colors.primaryColor,
       textDecorationLine: 'underline',

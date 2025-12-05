@@ -124,12 +124,12 @@ const stylesFn = (
       borderRadius: scale(6),
     },
     placeholderText: {
-      ...Fonts.sz12,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.lightGrey,
     },
     selectedText: {
-      ...Fonts.sz12,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
     },

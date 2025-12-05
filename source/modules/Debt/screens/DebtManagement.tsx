@@ -26,7 +26,6 @@ import {
 } from '../components';
 import {isPlatformIos} from '../../../utils/helper';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
-
 import {useTheme} from '../../../hooks';
 import {Debt} from '../types';
 
