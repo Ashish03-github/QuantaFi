@@ -9,6 +9,7 @@
 import {Transaction} from '../types';
 
 export interface DuplicateMatch {
+  confirmationId?: string;
   transaction1: Transaction;
   transaction2: Transaction;
   similarityScore: number; // 0-100

@@ -6,22 +6,38 @@ import {
   useGetCategory,
   useGetOrSaveBudget,
   useUpdateBudget,
+  useCategorizeTransaction,
+  useGetBudgetChartData,
+  useGetBudgetComparisonData,
 } from '../hooks';
 import { useGetExpensesAgainstBudget } from '../../Expenses/hooks';
-import { ISaveBudgetReq, ISaveBudgetRes, IDeleteBudget, BottomSheetType } from '../types';
+import {
+  ISaveBudgetReq,
+  ISaveBudgetRes,
+  IDeleteBudget,
+  BottomSheetType,
+  IReasonForUpdate,
+} from '../types';
+import {
+  CategoryTransaction,
+  CategoryTransactionsDetails,
+} from '../components/CategoryTransactionsSheet';
 import { getMonthIndex, getMonthName } from '../../../utils/datetime';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
+import { Vibration } from 'react-native';
 
 interface ICategory {
   label: string;
   value: string;
+  reason?: string;
 }
 
 interface IBudgetItem {
   _id?: string;
   category: string;
   budget: string;
+  reason?: string | null;
 }
 
 interface ICustomCategoryName {
@@ -45,7 +61,12 @@ export const useBudgetController = () => {
   );
   const [currentButtomSheet, setCurrentBottomSheet] = React.useState<BottomSheetType>('');
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>([]);
+  const [allCategories, setAllCategories] = React.useState<ICategory[]>([]);
   const [customCategoryName, setCustomCategoryName] = React.useState<ICustomCategoryName>({
+    value: '',
+    error: '',
+  });
+  const [reasonForUpdate, setReasonForUpdate] = React.useState<IReasonForUpdate>({
     value: '',
     error: '',
   });
@@ -62,6 +83,21 @@ export const useBudgetController = () => {
     categoryId: '',
     text: '',
   });
+  const [selectedCategoryTransactions, setSelectedCategoryTransactions] =
+    React.useState<CategoryTransactionsDetails | null>(null);
+  const [originalBudgetAmount, setOriginalBudgetAmount] =
+    React.useState<number>(0);
+  const [editingTransaction, setEditingTransaction] =
+    React.useState<CategoryTransaction | null>(null);
+  const [editingTransactionAmount, setEditingTransactionAmount] =
+    React.useState<string>('0');
+  const [editingTransactionCategory, setEditingTransactionCategory] =
+    React.useState<string>('');
+  const [editingTransactionCustomCategory, setEditingTransactionCustomCategory] =
+    React.useState<ICustomCategoryName>({
+      value: '',
+      error: '',
+    });
 
   // Hooks
   const { getCategoriesLoading, getCategories, categories } = useGetCategory();
@@ -71,8 +107,8 @@ export const useBudgetController = () => {
     useUpdateBudget({
       budgetId: budgetData?.budget._id,
     });
-  const { getChartDataLoading, getChartData, chartData } =
-    useGetExpensesAgainstBudget(filterDates);
+  // const { getChartDataLoading, getChartData, chartData } =
+  //   useGetExpensesAgainstBudget(filterDates);
   const { getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted } =
     useBudgetSummaryTable();
   const { isDeletingInProgress, deleteBudget, setBudgetDetailsForAnalytics } =
@@ -80,6 +116,17 @@ export const useBudgetController = () => {
       budgetId: deletableBudget.budgetId,
       categoryId: deletableBudget.categoryId,
     });
+  const {
+    categoryData: budgetChartData,
+    getChartData,
+    getChartDataLoading: getBudgetChartDataLoading,
+  } = useGetBudgetChartData({ budgetId: budgetData?.budget._id });
+  const {
+    currentMonthData: comparisonCurrentMonthData,
+    previousMonthData: comparisonPreviousMonthData,
+    getComparisonData,
+    getComparisonDataLoading: getComparisonDataLoading,
+  } = useGetBudgetComparisonData({ budgetId: budgetData?.budget._id });
 
   // Effects
   React.useEffect(() => {
@@ -92,11 +139,14 @@ export const useBudgetController = () => {
 
   React.useEffect(() => {
     let tempCat: ICategory[] = [];
+    let allCat: ICategory[] = [];
     if (categories?.categories.length) {
-      categories.categories.forEach(cat =>
-        tempCat.push({ label: cat, value: cat }),
-      );
+      categories.categories.forEach(cat => {
+        tempCat.push({ label: cat, value: cat });
+        allCat.push({ label: cat, value: cat });
+      });
       tempCat.push({ label: 'Add New +', value: 'addNew' });
+      allCat.push({ label: 'Add New +', value: 'addNew' });
 
       if (budgetData?.budget.categories.length) {
         budgetData?.budget.categories.forEach(category => {
@@ -104,25 +154,96 @@ export const useBudgetController = () => {
         });
       }
       setActiveCategories(tempCat);
+      setAllCategories(allCat);
     }
   }, [categories, budgetData]);
 
-  useFocusEffect(
-    useCallback(() => {
+  const isRefreshingRef = React.useRef<boolean>(false);
+  const lastFocusTimeRef = React.useRef<number>(0);
+  const lastBudgetIdRef = React.useRef<string | undefined>(budgetData?.budget._id);
+  const lastRefreshParamsRef = React.useRef<string>('');
+  const refreshAllBudgetDataRef = React.useRef<(() => Promise<void>) | null>(null);
+
+  const refreshAllBudgetData = React.useCallback(async (forceRefresh: boolean = false) => {
+    if (!forceRefresh && (isRefreshingRef.current || getOrSaveBudgetLoading || getSummaryTableLoading)) {
+      return;
+    }
+    const refreshKey = `${currentBudget}-${currentMonth}-${currentYear}`;
+    if (!forceRefresh && lastRefreshParamsRef.current === refreshKey && lastRefreshParamsRef.current !== '') {
+      return;
+    }
+
+    try {
+      isRefreshingRef.current = true;
+      if (!forceRefresh) {
+        lastRefreshParamsRef.current = refreshKey;
+      }
+
       const formData: ISaveBudgetReq = {
         period: currentBudget,
         month: currentMonth,
         year: currentYear,
       };
-      getOrSaveBudget(formData);
+      const response = await getOrSaveBudget(formData);
+      const currentBudgetId = response?.budget?._id || budgetData?.budget._id;
+
+      if (currentBudgetId) {
+        await new Promise(resolve => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+          });
+        });
+        await Promise.all([
+          getChartData(),
+          getComparisonData(),
+          getSummaryTable(),
+        ]);
+      } else {
+        await getSummaryTable();
+      }
+    } catch (error) {
+      console.error('Error refreshing budget data:', error);
+    } finally {
+      isRefreshingRef.current = false;
+    }
+  }, [
+    currentBudget,
+    currentMonth,
+    currentYear,
+    budgetData?.budget._id,
+    getOrSaveBudget,
+    getChartData,
+    getComparisonData,
+    getSummaryTable,
+  ]);
+
+  refreshAllBudgetDataRef.current = refreshAllBudgetData;
+
+  useFocusEffect(
+    useCallback(() => {
+      const now = Date.now();
+      const timeSinceLastFocus = now - lastFocusTimeRef.current;
+      if (timeSinceLastFocus > 1000 && refreshAllBudgetDataRef.current) {
+        lastFocusTimeRef.current = now;
+        refreshAllBudgetDataRef.current();
+      }
     }, [currentBudget, currentMonth, currentYear]),
   );
+
+  React.useEffect(() => {
+    const currentBudgetId = budgetData?.budget._id;
+    lastBudgetIdRef.current = currentBudgetId;
+  }, [budgetData?.budget._id]);
 
   // Handlers
   const handleCloseAddEditBottomSheet = () => {
     setCurrentBottomSheet('');
     setCurrentBudgetItem({ category: '', budget: '' });
     setCustomCategoryName({ value: '', error: '' });
+    setOriginalBudgetAmount(0);
+    if (selectedCategoryTransactions) {
+      setCurrentBottomSheet('categoryTransactions');
+    }
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
@@ -143,18 +264,20 @@ export const useBudgetController = () => {
           ? budgetData.budget.categories
           : [];
         let budgetCategories: ISaveBudgetRes['budget']['categories'] = [];
-
         if (currentBudgetItem._id) {
+          console.log('Updated budget categories:', currentBudgetItem);
+
           budCat.forEach(cat => {
             if (cat._id === currentBudgetItem._id) {
               cat.name =
                 currentBudgetItem.category === 'addNew'
                   ? customCategoryName.value
                   : currentBudgetItem.category;
+              // currentBudgetItem.reason ? (cat.reason = currentBudgetItem.reason) : null;
               cat.budgetedAmount = Number(currentBudgetItem.budget);
             }
           });
-          budgetCategories = budCat;
+          budgetCategories = budCat.filter(item => item._id === currentBudgetItem._id);
           budCat.forEach(item => (totalBudget += Number(item.budgetedAmount)));
         } else {
           budgetCategories = [
@@ -174,28 +297,44 @@ export const useBudgetController = () => {
         }
 
         const formData = {
-          period: currentBudget,
-          month: currentMonth,
-          year: currentYear,
           totalBudget,
+          year: currentYear,
+          month: currentMonth,
+          period: currentBudget,
           categories: budgetCategories,
+          ...(currentBudgetItem._id && { reason: currentBudgetItem.reason || '' }),
         };
         const data = await updateBudget(formData);
 
         if (data?.success) {
-          await getOrSaveBudget({
-            period: currentBudget,
-            month: currentMonth,
-            year: currentYear,
-          });
-          await getChartData();
-          await getSummaryTable();
-          handleCloseAddEditBottomSheet();
+          // Reset refresh params to force refresh after update
+          lastRefreshParamsRef.current = '';
+          // Refresh all budget-related data after successful update (force refresh)
+          await refreshAllBudgetData(true);
+
+          if (selectedCategoryTransactions) {
+            const budgetItem = budgetData?.budget.categories.find(
+              cat => cat.name === selectedCategoryTransactions?.category,
+            );
+            if (budgetItem) {
+              setSelectedCategoryTransactions({
+                category: budgetItem.name,
+                budgeted: budgetItem.budgetedAmount,
+                totalSpent: budgetItem.actualSpent || 0,
+                transactions: selectedCategoryTransactions.transactions || [],
+              });
+            }
+            setCurrentBottomSheet('categoryTransactions');
+            setCurrentBudgetItem({ category: '', budget: '' });
+            setOriginalBudgetAmount(0);
+          } else {
+            handleCloseAddEditBottomSheet();
+          }
+
           if (currentBudgetItem.category === 'addNew') {
             await getCategories();
           }
 
-          // Log analytics for budget creation/update
           if (currentBudgetItem._id) {
             CrashReporter.logEvent('SaveBudget Success', {
               category: currentBudgetItem.category,
@@ -258,13 +397,10 @@ export const useBudgetController = () => {
       });
       const { response } = await deleteBudget();
       if (response?.success) {
-        await getOrSaveBudget({
-          period: currentBudget,
-          month: currentMonth,
-          year: currentYear,
-        });
-        await getChartData();
-        await getSummaryTable();
+        // Reset refresh params to force refresh after deletion
+        lastRefreshParamsRef.current = '';
+        // Refresh all budget-related data after successful deletion (force refresh)
+        await refreshAllBudgetData(true);
         setDeletableBudget({ budgetId: '', categoryId: '', text: '' });
         setCurrentBottomSheet('');
         CrashReporter.logEvent('DeleteBudget Success');
@@ -313,10 +449,12 @@ export const useBudgetController = () => {
   };
 
   const handleEdit = (item: any) => {
+    console.log('Editing item: ', item);
     setCurrentBottomSheet('addEdit');
     setCurrentBudgetItem({
       _id: item._id,
       category: item.name,
+      reason: item.reason || null,
       budget: item.budgetedAmount.toString(),
     });
 
@@ -330,6 +468,168 @@ export const useBudgetController = () => {
       type: 'edit',
       category: item.name,
     });
+  };
+
+  const handleCategoryPress = (details: CategoryTransactionsDetails) => {
+    setSelectedCategoryTransactions(details);
+    setCurrentBottomSheet('categoryTransactions');
+  };
+
+  const handleCategoryLongPress = (details: CategoryTransactionsDetails) => {
+    Vibration.vibrate(50)
+
+    const budgetItem = budgetData?.budget.categories.find(
+      cat => cat.name === details.category || cat._id === details.category,
+    );
+
+    if (budgetItem) {
+      setOriginalBudgetAmount(budgetItem.budgetedAmount);
+      setCurrentBudgetItem({
+        _id: budgetItem._id,
+        category: budgetItem.name,
+        reason: budgetItem.reason || undefined,
+        budget: budgetItem.budgetedAmount.toString(),
+      });
+
+      setOldBudgetDetailsForAnalytics({
+        category: budgetItem.name,
+        amount: budgetItem.budgetedAmount,
+        period: currentBudget,
+      });
+
+      setCurrentBottomSheet('addEdit');
+      CrashReporter.logEvent('EditBudget Opened from LongPress', {
+        category: budgetItem.name,
+      });
+    }
+  };
+
+  const handleCloseCategoryTransactions = () => {
+    setCurrentBottomSheet('');
+    setSelectedCategoryTransactions(null);
+  };
+
+  const handleEditBudgetFromTransactions = () => {
+    // const budgetItem = budgetData?.budget.categories.find(
+    //   cat => cat.name === selectedCategoryTransactions?.category,
+    // );
+    // if (budgetItem) {
+    //   setOriginalBudgetAmount(budgetItem.budgetedAmount);
+    //   setCurrentBudgetItem({
+    //     _id: budgetItem._id,
+    //     category: budgetItem.name,
+    //     budget: budgetItem.budgetedAmount.toString(),
+    //   });
+    //   setOldBudgetDetailsForAnalytics({
+    //     category: budgetItem.name,
+    //     amount: budgetItem.budgetedAmount,
+    //     period: currentBudget,
+    //   });
+    //   setCurrentBottomSheet('addEdit');
+    //   CrashReporter.logEvent('EditBudget Opened from Transactions', {
+    //     category: budgetItem.name,
+    //   });
+    // }
+  };
+
+  const handleRefreshCategoryTransactions = async () => {
+    // Refresh all budget data when refreshing category transactions (force refresh)
+    await refreshAllBudgetData(true);
+    if (selectedCategoryTransactions?.category) {
+      const budgetItem = budgetData?.budget.categories.find(
+        cat => cat.name === selectedCategoryTransactions?.category,
+      );
+      if (budgetItem) {
+        setSelectedCategoryTransactions(prev => ({
+          ...prev!,
+          budgeted: budgetItem.budgetedAmount,
+          totalSpent: budgetItem.actualSpent || 0,
+        }));
+      }
+    }
+  };
+
+  const handleEditTransaction = (transaction: CategoryTransaction) => {
+    setEditingTransaction(transaction);
+    const roundedAmount = Math.round(transaction.amount || 0);
+    setEditingTransactionAmount(roundedAmount.toString());
+    setEditingTransactionCategory(transaction.category || transaction.tag || '');
+    setEditingTransactionCustomCategory({ value: '', error: '' });
+    setCurrentBottomSheet('editTransaction');
+    CrashReporter.logEvent('EditTransaction Opened', {
+      transactionId: transaction.id,
+      merchant: transaction.merchant,
+    });
+  };
+
+  const handleSaveTransaction = async (
+    transaction: CategoryTransaction,
+    newAmount: number,
+  ) => {
+    // try {
+    //   // Update the transaction in the list
+    //   if (selectedCategoryTransactions) {
+    //     const updatedTransactions =
+    //       selectedCategoryTransactions.transactions.map(t =>
+    //         t.id === transaction.id ? { ...t, amount: newAmount } : t,
+    //       );
+
+    //     // Recalculate total spent
+    //     const newTotalSpent = updatedTransactions.reduce(
+    //       (sum, t) => sum + t.amount,
+    //       0,
+    //     );
+
+    //     setSelectedCategoryTransactions({
+    //       ...selectedCategoryTransactions,
+    //       transactions: updatedTransactions,
+    //       totalSpent: newTotalSpent,
+    //     });
+
+    //     CrashReporter.logEvent('Transaction Updated', {
+    //       transactionId: transaction.id,
+    //       oldAmount: transaction.amount,
+    //       newAmount: newAmount,
+    //     });
+    //   }
+    // } catch (error) {
+    //   console.error('Error saving transaction:', error);
+    // }
+  };
+
+  const handleCancelEditTransaction = () => {
+    setCurrentBottomSheet('categoryTransactions');
+    setEditingTransaction(null);
+    setEditingTransactionAmount('0');
+    setEditingTransactionCategory('');
+    setEditingTransactionCustomCategory({ value: '', error: '' });
+  };
+
+  const handleBudgetTypeChange = (type: 'Monthly' | 'Yearly') => {
+    setCurrentBudget(type);
+    CrashReporter.logEvent('BudgetType Changed', { newType: type });
+  };
+
+  const handleOpenAddBudget = () => {
+    setCurrentBottomSheet('addEdit');
+    CrashReporter.logEvent('BottomSheet Opened', { type: 'addEdit' });
+  };
+
+  const handleOpenCustomFilter = () => {
+    setCurrentBottomSheet('calendar');
+    CrashReporter.logEvent('BottomSheet Opened', { type: 'calendar' });
+  };
+
+  const handleCustomDateRangeSubmit = (dates: {
+    startDate: string;
+    endDate: string;
+  }) => {
+    setfilterDates({
+      startDate: dates.startDate,
+      endDate: dates.endDate,
+    });
+    setCurrentBottomSheet('');
+    CrashReporter.logEvent('CustomDateRange Applied', dates);
   };
 
   const shouldShowAddBtn = React.useMemo(() => {
@@ -358,18 +658,35 @@ export const useBudgetController = () => {
     currentButtomSheet,
     setCurrentBottomSheet,
     activeCategories,
+    allCategories,
     customCategoryName,
     setCustomCategoryName,
+    reasonForUpdate,
+    setReasonForUpdate,
     currentBudgetItem,
     setCurrentBudgetItem,
     filterDates,
     setfilterDates,
     deletableBudget,
+    selectedCategoryTransactions,
+    setSelectedCategoryTransactions,
+    originalBudgetAmount,
+    setOriginalBudgetAmount,
+    editingTransaction,
+    setEditingTransaction,
+    editingTransactionAmount,
+    setEditingTransactionAmount,
+    editingTransactionCategory,
+    setEditingTransactionCategory,
+    editingTransactionCustomCategory,
+    setEditingTransactionCustomCategory,
     shouldShowAddBtn,
 
     // Data
     budgetData,
-    chartData,
+    budgetChartData,
+    comparisonCurrentMonthData,
+    comparisonPreviousMonthData,
     summaryTableDataFormatted,
     categories,
 
@@ -377,7 +694,8 @@ export const useBudgetController = () => {
     getCategoriesLoading,
     getOrSaveBudgetLoading,
     updateBudgetLoading,
-    getChartDataLoading,
+    getBudgetChartDataLoading,
+    getComparisonDataLoading,
     getSummaryTableLoading,
     isDeletingInProgress,
 
@@ -389,11 +707,26 @@ export const useBudgetController = () => {
     handleNext,
     handlePrevious,
     handleEdit,
+    handleCategoryPress,
+    handleCategoryLongPress,
+    handleCloseCategoryTransactions,
+    handleEditBudgetFromTransactions,
+    handleRefreshCategoryTransactions,
+    handleEditTransaction,
+    handleSaveTransaction,
+    handleCancelEditTransaction,
+    handleBudgetTypeChange,
+    handleOpenAddBudget,
+    handleOpenCustomFilter,
+    handleCustomDateRangeSubmit,
 
     // Functions
     getOrSaveBudget,
     getChartData,
+    getComparisonData,
     getSummaryTable,
     getCategories,
+    setOldBudgetDetailsForAnalytics,
+    refreshAllBudgetData,
   };
 };

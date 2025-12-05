@@ -109,18 +109,11 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
         });
 
         if (error.response?.status === 401 && !isTokenExpired) {
-          // Set flag to prevent multiple toasts
           isTokenExpired = true;
-
-          // Show toast only once
           showToast('error', 'Your session has expired. Please log in again.');
-
-          // Perform logout operations
           await signOut();
           dispatch(logoutUser());
           dispatch(resetLoggedInData());
-
-          // Reset flag after a delay to allow for future login attempts
           setTimeout(() => {
             isTokenExpired = false;
           }, 5000);

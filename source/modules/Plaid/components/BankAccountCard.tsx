@@ -82,18 +82,6 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
         label: 'Account',
       };
 
-  // Requirement 1.3: Show current balance for each account
-  // Calculate total balance for this institution
-  const totalBalance = accounts.reduce((sum, account) => {
-    const balance = getBalanceForAccount(account.accountId);
-    return sum + (balance?.current || 0);
-  }, 0);
-
-  // Get primary account type label for display
-  const accountTypeLabel = primaryAccount
-    ? getAccountTypeLabel(primaryAccount.type, primaryAccount.subtype)
-    : 'Account';
-
   const data = {
     itemId,
     institutionId,

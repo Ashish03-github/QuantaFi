@@ -13,6 +13,7 @@ import TransactionTimeRangeFilter, {
 import TransactionDuplicateAlert from './TransactionDuplicateAlert';
 import TransactionAccountFilter from './TransactionAccountFilter';
 import {InstitutionAccountWithBalance} from '../../types';
+import {TouchableOpacity} from 'react-native';
 
 interface TransactionListHeaderProps {
   selectedRange: TimeRange;
@@ -47,12 +48,14 @@ const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
   return (
     <View style={styles.headerContainer}>
       <View style={styles.topRow}>
-        {/* Time Range Filter */}
-        {/* <TransactionTimeRangeFilter
-          selectedRange={selectedRange}
-          onRangeChange={onRangeChange}
-        /> */}
+        {/* Permanent link to view duplicates */}
+        <TouchableOpacity onPress={onReviewDuplicates} activeOpacity={0.7}>
+          <Text style={styles.duplicateLinkText}>
+            View Duplicate Transactions
+          </Text>
+        </TouchableOpacity>
 
+        {/* Account Filter */}
         {itemId && accounts && onAccountChange && (
           <TransactionAccountFilter
             itemId={itemId}
@@ -63,14 +66,6 @@ const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
           />
         )}
       </View>
-
-      {/* Duplicate Alert */}
-      {/* {duplicateCount > 0 && (
-        <TransactionDuplicateAlert
-          duplicateCount={duplicateCount}
-          onReview={onReviewDuplicates}
-        />
-      )} */}
     </View>
   );
 };
@@ -88,14 +83,20 @@ const stylesFn = (
     },
     topRow: {
       ...Layout.row,
-      ...Layout.justifyContentEnd,
-      ...Layout.alignItemsEnd,
+      ...Layout.justifyContentBetween,
+      ...Layout.alignItemsCenter,
       marginBottom: verticalScale(12),
     },
     headerTitle: {
       ...Fonts.sz18,
       ...Fonts.font600,
       color: Colors.white,
+    },
+    duplicateLinkText: {
+      ...Fonts.sz10,
+      ...Fonts.font400,
+      color: Colors.primaryColor,
+      textDecorationLine: 'underline',
     },
   });
 

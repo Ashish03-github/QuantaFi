@@ -6,10 +6,24 @@ import {Button} from '../../../components/common';
 import usePlaidLinkController from '../controllers/usePlaidLinkController';
 import {useTheme} from '../../../hooks';
 
-const ConnectBank = () => {
+interface ConnectBankProps {
+  onLinkAccount?: () => void | Promise<void>;
+  isLoading?: boolean;
+}
+
+const ConnectBank: React.FC<ConnectBankProps> = ({
+  onLinkAccount,
+  isLoading: isLoadingProp,
+}) => {
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
-  const {linkBankAccount, isLoading} = usePlaidLinkController();
+  // Always call hook (React rules), but use parent's props if provided
+  const plaidLinkController = usePlaidLinkController();
+  const linkBankAccount = onLinkAccount || plaidLinkController.linkBankAccount;
+  const isLoading =
+    isLoadingProp !== undefined
+      ? isLoadingProp
+      : plaidLinkController.isLoading;
 
   return (
     <View style={{flex: 1}}>

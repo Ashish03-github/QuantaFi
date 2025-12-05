@@ -5,7 +5,6 @@ import {Content} from '../../../components/common';
 import {SkeletonList, NotificationCard, useNotificationStyle} from '../index';
 import {NotificationGroup} from '../types';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
-
 import {useNotificationController} from '../controllers';
 
 const NotificationScreen = () => {

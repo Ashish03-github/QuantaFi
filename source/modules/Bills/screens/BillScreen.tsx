@@ -16,6 +16,7 @@ import useGetPastBills from '../hooks/useGetPastBills';
 import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
+import adUnits from '../../../utils/bannerAdsId';
 
 export interface IfilterState {
   startDate: Date | string;
@@ -291,7 +292,7 @@ const BillScreen = () => {
       bottomSheetContent={getBottomSheetDetails().content}
       showBottomSheet={currentButtomSheet !== ''}
       onCloseBottomSheet={getBottomSheetDetails().handleClose}>
-      <View style={{flex: 1}}>
+      <View style={{flex: 1, paddingBottom: scale(20)}}>
         {/* Add Button */}
         <Button
           label={'Add Bill +'}

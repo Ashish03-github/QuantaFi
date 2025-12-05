@@ -33,19 +33,19 @@ const useGetExpensesAgainstBudget = ({
     }
 
     if (!response?.success && response?.message) {
-      showToast('error', response.message);
+      // showToast('error', response.message);
 
       setChartData(undefined);
     }
     if (error) {
-      showToast('error', error.message);
+      // showToast('error', error.message);
       setChartData(undefined);
     }
   };
 
   useFocusEffect(
     useCallback(() => {
-      if (startDate && endDate) {getChartData();}
+      if (startDate && endDate) { getChartData(); }
     }, [startDate, endDate]),
   );
 

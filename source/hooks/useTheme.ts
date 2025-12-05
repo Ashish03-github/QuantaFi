@@ -8,6 +8,7 @@ import {
   Gutters as gutters,
 } from '../theme';
 import {RootState} from '../redux/store';
+import {ThemeColors} from '../theme/theme.type';
 
 export default function () {
   // Get the scheme device
@@ -18,7 +19,7 @@ export default function () {
   const currentTheme = useSelector(
     (state: RootState) => state.theme.theme || autoScheme || 'default',
   );
-  const Colors = colors[currentTheme] || {};
+  const Colors = (colors[currentTheme] || colors.default) as ThemeColors;
   const Layout = layout(Colors);
   const Fonts = fonts(Colors);
   const Gutters = gutters();

@@ -1,9 +1,9 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
+import { View, Text } from 'react-native';
+import React, { useCallback } from 'react';
 import useApi from '../../../hooks/useApi';
-import {IBudgetSummartTableRes, ITableData} from '../types';
+import { IBudgetSummartTableRes, ITableData } from '../types';
 import useToast from '../../../hooks/useToast';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 const useBudgetSummaryTable = () => {
   const [summaryTableData, setSummaryTableData] =
@@ -11,14 +11,14 @@ const useBudgetSummaryTable = () => {
   const [summaryTableDataFormatted, setSummaryTableDataFormatted] =
     React.useState<ITableData['tableData']>([]);
 
-  const {loading: getSummaryTableLoading, makeApiCall} = useApi({
+  const { loading: getSummaryTableLoading, makeApiCall } = useApi({
     url: '/auth/budget/getSavingsLast12Months',
     method: 'GET',
   });
-  const {showToast} = useToast();
+  const { showToast } = useToast();
 
   const getSummaryTable = async () => {
-    const {response, error} = await makeApiCall<
+    const { response, error } = await makeApiCall<
       undefined,
       IBudgetSummartTableRes
     >();
@@ -35,13 +35,13 @@ const useBudgetSummaryTable = () => {
     }
 
     if (!response?.success && response?.message) {
-      showToast('error', response.message);
+      // showToast('error', response.message);
 
       setSummaryTableData(undefined);
       setSummaryTableDataFormatted([]);
     }
     if (error) {
-      showToast('error', error.message);
+      // showToast('error', error.message);
       setSummaryTableData(undefined);
       setSummaryTableDataFormatted([]);
     }

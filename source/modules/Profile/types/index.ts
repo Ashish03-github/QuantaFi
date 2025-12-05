@@ -23,7 +23,6 @@ export interface IUpdatePasswordPayload {
   currentPassword: string;
   newPassword: string;
 }
-
 export interface IDeleteResponse {
   message: string;
   success: boolean;

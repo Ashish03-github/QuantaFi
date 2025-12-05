@@ -1,10 +1,10 @@
-import React, {Fragment, useCallback, useEffect, useState} from 'react';
+import React, {Fragment, useCallback, useMemo, useState} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import {Dropdown, DropdownSkeleton} from '../../../components/common';
 import {BudgetChartSkeleton, useBudgetStyles} from '../../Budget/components';
 import {useTheme} from '../../../hooks';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import {SCREEN_WIDTH} from '../../../theme/layout';
 import {useFocusEffect} from '@react-navigation/native';
 
@@ -62,6 +62,26 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
   };
 
   const {bar: barData, line: lineData} = getGiftedChartData();
+  const maxChartValue = React.useMemo(() => {
+    if (!chartData || !chartData.data) {
+      return 0;
+    }
+
+    const barValues =
+      chartData.data.barData?.dataSets?.[0]?.values?.map(
+        item => item?.y || 0,
+      ) || [];
+    const lineValues =
+      chartData.data.lineData?.dataSets?.[0]?.values?.map(
+        item => item?.y || 0,
+      ) || [];
+
+    const maxBar = barValues.length ? Math.max(...barValues) : 0;
+    const maxLine = lineValues.length ? Math.max(...lineValues) : 0;
+
+    return Math.max(maxBar, maxLine);
+  }, [chartData]);
+  const paddedMaxValue = maxChartValue ? maxChartValue * 1.1 : undefined;
 
   useFocusEffect(
     useCallback(() => {
@@ -90,7 +110,8 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
 
   const lineConfig = {
     thickness: 2,
-    curved: true,
+    // curved: true,
+    // curvature: 0.06,
     dataPointsRadius: 4,
     color: Colors.primaryColor,
     dataPointsColor: Colors.primaryColor,
@@ -104,7 +125,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
             Expenses
           </Text>
 
-          <View style={styles.dropdown}>
+          <View style={localStyles.dropdown}>
             {getChartDataLoading ? (
               <DropdownSkeleton testID="dropdown-skeleton" />
             ) : (
@@ -119,9 +140,12 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
                 dropdownPosition="top"
                 value={currentChartData}
                 onChange={item => setCurrentChartData(item.value)}
-                containerStyle={{width: Layout.screenWidth.width / 2}}
+                containerStyle={{width: Layout.screenWidth.width / 2.5}}
                 dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
-                style={{paddingVertical: 5}}
+                style={{
+                  paddingVertical: scale(3),
+                  paddingHorizontal: scale(12),
+                }}
               />
             )}
             <View>
@@ -162,12 +186,14 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
               yAxisThickness={1}
               xAxisThickness={1}
               initialSpacing={30}
-              xAxisColor={Colors.white}
-              yAxisColor={Colors.white}
+              xAxisColor={Colors.grey}
+              yAxisColor={Colors.grey}
               yAxisTextStyle={styles.graphLabelMarkerTextStyle}
               spacing={(SCREEN_WIDTH - scale(40)) / 5 - scale(35)}
               xAxisLabelTextStyle={styles.graphLabelMarkerTextStyle}
               lineConfig={lineConfig}
+              minValue={0}
+              maxValue={paddedMaxValue}
               renderTooltip={(
                 item: {value: number; marker: string},
                 index: number,
@@ -190,7 +216,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const localStyles = StyleSheet.create({
   graphLabelContainerStyle: {
     padding: 4,
     backgroundColor: '#ffffffaa',
@@ -208,6 +234,13 @@ const styles = StyleSheet.create({
   },
   legendText: {
     color: '#fff',
+  },
+  dropdown: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    // alignContent: 'center',
+    marginVertical: verticalScale(10),
+    // backgroundColor: 'red'
   },
 });
 

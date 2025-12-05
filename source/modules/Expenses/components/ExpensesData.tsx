@@ -3,32 +3,17 @@ import {
   Text,
   TouchableOpacity,
   GestureResponderEvent,
-  ActivityIndicator,
 } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
 import {useBudgetStyles} from '../../Budget/components';
 import {Button, SimpleButton} from '../../../components/common';
-import {ButtonProps} from '../../../components/common/Button';
-import {IExpense, IGetExpensesRes} from '../../../hooks/index.type';
 import Animated, {SlideInRight, SlideOutLeft} from 'react-native-reanimated';
 import {Loader} from '../../Budget/components';
 import {btnOpacity} from '../../../theme/variables';
 import {formatCurrency} from '../../../utils/formattedText';
-
-interface ExpensesDataProps {
-  loading?: boolean;
-  showAddBtn?: boolean;
-  headingText: string;
-  expensesData?: IGetExpensesRes;
-  buttons: ButtonProps[];
-  handleEdit: (item: IExpense) => void;
-  onAddMore?: (event: GestureResponderEvent) => void;
-  handlePrevious?: (event: GestureResponderEvent) => void;
-  handleNext?: (event: GestureResponderEvent) => void;
-  handleDelete: (expenseId: string, text: string) => void;
-}
+import {ExpensesDataProps} from '../types';
 
 const ExpensesData: React.FC<ExpensesDataProps> = ({
   loading,
@@ -81,7 +66,7 @@ const ExpensesData: React.FC<ExpensesDataProps> = ({
               entering={SlideInRight.duration(500)}
               exiting={SlideOutLeft.duration(500)}>
               {expensesData?.expenses.length ? (
-                expensesData?.expenses.map((item, ind) => (
+                expensesData?.expenses.map(item => (
                   <View
                     testID={`expense-item-${item._id}`}
                     key={item._id}

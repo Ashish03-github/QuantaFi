@@ -50,7 +50,8 @@ const ExpensesScreen = () => {
     _id?: string;
     category: string;
     expense: string;
-  }>({category: '', expense: ''});
+    merchant?: string;
+  }>({category: '', expense: '', merchant: ''});
   const [activeCategories, setActiveCategories] = React.useState<ICategory[]>(
     [],
   );
@@ -66,13 +67,14 @@ const ExpensesScreen = () => {
   }>({id: '', text: ''});
   const [currentButtomSheet, setCurrentBottomSheet] =
     React.useState<BottomSheetType>('');
+  const [merchantError, setMerchantError] = React.useState<string>('');
 
   // hooks
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
   const {getChartDataLoading, getChartData, chartData} =
     useGetExpensesChart(filterDates);
-  const {getExpenseCategoriesLoading, expenseCategories} =
+  const {getExpenseCategoriesLoading, expenseCategories, getExpneseCategories} =
     useGetExpensesCategories({
       month: monthToIndex[currentMonth],
       year: currentYear,
@@ -121,102 +123,6 @@ const ExpensesScreen = () => {
   const {deleteExpense, isDeletingInProgress, setExpenseDetailsForAnalytics} =
     useDeleteExpenses(deletableExpense.id);
 
-  React.useEffect(() => {
-    CrashReporter.logEvent('ScreenLoaded', {
-      screen: 'ExpensesScreen',
-      expenseType: currentExpenseType,
-    });
-  }, []);
-
-  React.useEffect(() => {
-    try {
-      let tempCat: ICategory[] = [];
-      if (expenseCategories.length) {
-        expenseCategories.map(cat => {
-          tempCat.push({label: cat, value: cat});
-        });
-
-        if (expenses?.expenses.length) {
-          expenses?.expenses.forEach(category => {
-            tempCat = tempCat.filter(item => item.value !== category.category);
-          });
-        }
-        setActiveCategories(tempCat);
-      }
-    } catch (error) {
-      CrashReporter.reportScreenError('ExpensesScreen', error, {
-        reason: 'Failed to prepare categories',
-      });
-    }
-  }, [expenseCategories, expenses]);
-
-  const handleAddExpense = async () => {
-    try {
-      const formData: ISaveExpensesReq = {
-        category: currentExpenseItem.category,
-        amount: currentExpenseItem.expense,
-        date: `${currentYear}-${currentMonth}-1`,
-      };
-
-      CrashReporter.logEvent('AddExpenseAttempt', formData);
-
-      const data = await saveExpense(formData);
-
-      if (data?.success) {
-        CrashReporter.logEvent('AddExpenseSuccess', {
-          category: formData.category,
-          amount: formData.amount,
-        });
-        await getExpenses();
-        await getChartData();
-        await getExpensesHistory();
-        handleCloseBottomSheet();
-      } else {
-        CrashReporter.reportApiFailure('saveExpense', data, {
-          screen: 'ExpensesScreen',
-          reason: 'Add expense failed',
-          data: formData,
-        });
-      }
-    } catch (error) {
-      CrashReporter.reportApiFailure('saveExpense', error, {
-        screen: 'ExpensesScreen',
-        reason: 'Exception in handleAddExpense',
-        data: currentExpenseItem,
-      });
-    }
-  };
-
-  const deleteSelectedExpense = async () => {
-    try {
-      CrashReporter.logEvent('DeleteExpenseAttempt', {id: deletableExpense.id});
-
-      let {response} = await deleteExpense();
-      if (response?.success) {
-        CrashReporter.logEvent('DeleteExpenseSuccess', {
-          id: deletableExpense.id,
-        });
-        getExpenses();
-        getChartData();
-        getExpensesHistory();
-        setDeletableExpense({id: '', text: ''});
-        setCurrentBottomSheet('');
-      } else {
-        CrashReporter.reportApiFailure('deleteExpense', response, {
-          screen: 'ExpensesScreen',
-          reason: 'Delete expense failed',
-          data: deletableExpense,
-        });
-      }
-    } catch (error) {
-      CrashReporter.reportApiFailure('deleteExpense', error, {
-        screen: 'ExpensesScreen',
-        reason: 'Exception in deleteSelectedExpense',
-        data: deletableExpense,
-      });
-    }
-  };
-
   const buttons: ButtonProps[] = [
     {
       label: 'Monthly',
@@ -263,9 +169,142 @@ const ExpensesScreen = () => {
     },
   ];
 
+  React.useEffect(() => {
+    CrashReporter.logEvent('ScreenLoaded', {
+      screen: 'ExpensesScreen',
+      expenseType: currentExpenseType,
+    });
+  }, []);
+
+  React.useEffect(() => {
+    try {
+      let tempCat: ICategory[] = [];
+      if (expenseCategories.length) {
+        expenseCategories.map(cat => {
+          tempCat.push({label: cat, value: cat});
+        });
+
+        if (expenses?.expenses.length) {
+          expenses?.expenses.forEach(category => {
+            tempCat = tempCat.filter(item => item.value !== category.category);
+          });
+        }
+        setActiveCategories(tempCat);
+      }
+    } catch (error) {
+      CrashReporter.reportScreenError('ExpensesScreen', error, {
+        reason: 'Failed to prepare categories',
+      });
+    }
+  }, [expenseCategories, expenses]);
+
+  React.useEffect(() => {
+    if (
+      merchantError &&
+      currentExpenseItem.merchant &&
+      currentExpenseItem.merchant.trim() !== ''
+    ) {
+      setMerchantError('');
+    }
+  }, [currentExpenseItem.merchant]);
+
+  const handleAddExpense = async () => {
+    try {
+      if (
+        !currentExpenseItem.merchant ||
+        currentExpenseItem.merchant.trim() === ''
+      ) {
+        setMerchantError('Merchant name is required');
+        return;
+      }
+      setMerchantError('');
+
+      const formData: ISaveExpensesReq = {
+        category: currentExpenseItem.category,
+        amount: currentExpenseItem.expense,
+        date: `${currentYear}-${currentMonth}-1`,
+        merchantName: currentExpenseItem.merchant || undefined,
+      };
+
+      CrashReporter.logEvent('AddExpenseAttempt', formData);
+
+      handleCloseBottomSheet();
+      setTimeout(async () => {
+        await Promise.all([
+          getExpenses(),
+          getChartData(),
+          getExpensesHistory(),
+          getExpneseCategories(),
+        ]);
+      }, 100);
+
+      const result = await saveExpense(formData);
+      const {response} = result || {};
+
+      if (response?.success) {
+        CrashReporter.logEvent('AddExpenseSuccess', {
+          category: formData.category,
+          amount: formData.amount,
+        });
+      } else {
+        CrashReporter.reportApiFailure('saveExpense', response, {
+          screen: 'ExpensesScreen',
+          reason: 'Add expense failed',
+          data: formData,
+        });
+      }
+    } catch (error) {
+      CrashReporter.reportApiFailure('saveExpense', error, {
+        screen: 'ExpensesScreen',
+        reason: 'Exception in handleAddExpense',
+        data: currentExpenseItem,
+      });
+    }
+  };
+
+  const deleteSelectedExpense = async () => {
+    try {
+      CrashReporter.logEvent('DeleteExpenseAttempt', {id: deletableExpense.id});
+
+      let {response} = await deleteExpense();
+      if (response?.success) {
+        CrashReporter.logEvent('DeleteExpenseSuccess', {
+          id: deletableExpense.id,
+        });
+
+        // Close the sheet and reset state first
+        setDeletableExpense({id: '', text: ''});
+        setCurrentBottomSheet('');
+
+        // Then refresh all data after a brief delay to ensure sheet closes smoothly
+        setTimeout(async () => {
+          await Promise.all([
+            getExpenses(),
+            getChartData(),
+            getExpensesHistory(),
+            getExpneseCategories(),
+          ]);
+        }, 100);
+      } else {
+        CrashReporter.reportApiFailure('deleteExpense', response, {
+          screen: 'ExpensesScreen',
+          reason: 'Delete expense failed',
+          data: deletableExpense,
+        });
+      }
+    } catch (error) {
+      CrashReporter.reportApiFailure('deleteExpense', error, {
+        screen: 'ExpensesScreen',
+        reason: 'Exception in deleteSelectedExpense',
+        data: deletableExpense,
+      });
+    }
+  };
+
   const handleCloseBottomSheet = () => {
     setCurrentBottomSheet('');
-    setCurrentExpenseItem({category: '', expense: ''});
+    setCurrentExpenseItem({category: '', expense: '', merchant: ''});
+    setMerchantError('');
     CrashReporter.logEvent('BottomSheet Closed');
   };
 
@@ -304,11 +343,11 @@ const ExpensesScreen = () => {
       currentYear,
     });
   };
+
   const handleDelete = (expenseId: string, text: string) => {
     setCurrentBottomSheet('Delete');
     setDeletableExpense({id: expenseId, text});
 
-    // Find the expense item to get its details for analytics
     const expenseItem = expenses?.expenses.find(exp => exp._id === expenseId);
     if (expenseItem) {
       setExpenseDetailsForAnalytics({
@@ -326,7 +365,7 @@ const ExpensesScreen = () => {
       case 'Add':
         return {
           text: 'Add Expense',
-          contentHeight: verticalScale(320),
+          contentHeight: verticalScale(400),
           handleClose: handleCloseBottomSheet,
           content: (
             <AddEditExpense
@@ -334,6 +373,7 @@ const ExpensesScreen = () => {
               currentExpenseItem={currentExpenseItem}
               setCurrentExpenseItem={setCurrentExpenseItem}
               handleSaveExpense={handleAddExpense}
+              merchantError={merchantError}
               disabled={
                 !(currentExpenseItem.expense && currentExpenseItem.category) ||
                 currentExpenseItem.expense === '0'
@@ -344,6 +384,7 @@ const ExpensesScreen = () => {
       case 'Edit':
         return {
           text: `Update expenses for ${currentExpenseItem.category}`,
+          contentHeight: verticalScale(400),
           handleClose: handleCloseBottomSheet,
           content: (
             <AddEditExpense
@@ -351,6 +392,7 @@ const ExpensesScreen = () => {
               currentExpenseItem={currentExpenseItem}
               setCurrentExpenseItem={setCurrentExpenseItem}
               handleSaveExpense={handleAddExpense}
+              merchantError={merchantError}
               disabled={
                 !(currentExpenseItem.expense && currentExpenseItem.category) ||
                 currentExpenseItem.expense === '0'
@@ -400,6 +442,7 @@ const ExpensesScreen = () => {
           buttons={buttons}
           onAddMore={() => {
             setCurrentBottomSheet('Add');
+            setMerchantError('');
             CrashReporter.logEvent('OpenAddExpenseSheet');
           }}
           expensesData={expenses}
@@ -411,10 +454,12 @@ const ExpensesScreen = () => {
           }
           handleEdit={item => {
             setCurrentBottomSheet('Edit');
+            setMerchantError('');
             setCurrentExpenseItem({
               _id: item._id,
               category: item.category,
               expense: item.amount.toString(),
+              merchant: (item as any).merchantName || item.merchant || '',
             });
 
             // Set old expense details for analytics

@@ -3,7 +3,6 @@ import {
   Text,
   FlatList,
   TouchableOpacity,
-  ActivityIndicator,
   RefreshControl,
 } from 'react-native';
 import React, {useState, useEffect, useMemo} from 'react';
@@ -20,6 +19,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {format, parseISO, isSameDay, isToday, isYesterday} from 'date-fns';
 import {mockTransactions} from '../../utils/mockTransactions';
 import {scale} from '../../../../theme/scale';
+import TransactionsSkeleton from './TransactionsSkeleton';
 
 interface TransactionsListProps {
   accountId?: string;
@@ -198,14 +198,12 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
   );
 
   const renderErrorState = () => {
-    // Determine which error to display based on the active data source
     const errorMessage = itemId
       ? recentTransactionsError
       : transactionsError?.errorMessage;
 
     return (
       <View style={styles.emptyTransactionsState}>
-        {/* <Icon name="alert-circle-outline" size={40} color={Colors.lightRed} /> */}
         <Text style={styles.emptyTransactionsTitle}>Failed to Load</Text>
         <Text style={styles.emptyTransactionsMessage}>
           {errorMessage || 'Unable to fetch transactions'}
@@ -219,16 +217,24 @@ const TransactionsList: React.FC<TransactionsListProps> = ({
     : isFetchingTransactions;
   const hasError = itemId ? recentTransactionsError : transactionsError;
 
+  // isLoading && filteredTransactions.length === 0
   if (isLoading && filteredTransactions.length === 0) {
     return (
       <>
         <View style={styles.recentTransactionHeaderContainer}>
           <Text style={styles.simpleHeaderTitle}>Recent Transactions</Text>
+
+          <TouchableOpacity
+            style={styles.viewAllTransactionsButton}
+            onPress={onViewAllPress}
+            activeOpacity={0.7}>
+            <Text style={styles.viewAllTransactionsText}>
+              View Transactions
+            </Text>
+          </TouchableOpacity>
         </View>
-        <View style={styles.transactionsLoadingContainer}>
-          <ActivityIndicator size="large" color={Colors.primaryColor} />
-          <Text style={styles.loadingText}>Loading transactions...</Text>
-        </View>
+
+        <TransactionsSkeleton />
       </>
     );
   }

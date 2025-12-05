@@ -10,7 +10,11 @@ import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import Bank from '../../assets/Bank';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {getAccountColor, getAccountIcon, formatAccountBalance} from '../../utils/accountColorCoding';
+import {
+  getAccountColor,
+  getAccountIcon,
+  formatAccountBalance,
+} from '../../utils/accountColorCoding';
 import useAccountBalances from '../../hooks/useAccountBalances';
 import useAccountPreferences from '../../hooks/useAccountPreferences';
 
@@ -151,7 +155,11 @@ const AccountItem: React.FC<AccountItemProps> = ({
                 numberOfLines={1}
                 style={[
                   styles.amountText,
-                  {color: isNegative ? Colors.lightRed : accountColor.iconColor},
+                  {
+                    color: isNegative
+                      ? Colors.lightRed
+                      : accountColor.iconColor,
+                  },
                 ]}>
                 {formattedBalance}
               </Text>
@@ -180,4 +188,3 @@ const AccountItem: React.FC<AccountItemProps> = ({
 };
 
 export default AccountItem;
-

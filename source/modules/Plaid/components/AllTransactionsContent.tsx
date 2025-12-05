@@ -32,9 +32,9 @@ import {
   TransactionListHeader,
   TransactionEmptyState,
   TransactionErrorState,
-  TransactionLoadingState,
   TimeRange,
 } from './AllTransactions';
+import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';
 
 interface AllTransactionsContentProps {
   itemId?: string;
@@ -46,6 +46,7 @@ interface AllTransactionsContentProps {
     current: number;
     total: number;
   };
+  onReviewDuplicates?: () => void;
 }
 
 interface GroupedTransaction {
@@ -61,10 +62,6 @@ interface ImportProgressProps {
   Fonts: ThemeFonts;
 }
 
-/**
- * Simple Import Progress Indicator
- * Clean progress bar with minimal design
- */
 const ImportProgressIndicator: React.FC<ImportProgressProps> = ({
   current,
   total,
@@ -188,6 +185,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   useMockData = false,
   isImporting = false,
   importProgress,
+  onReviewDuplicates,
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
@@ -208,11 +206,9 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     if (importProgress?.total) {
       return importProgress.total;
     }
-    // Fallback estimation based on time range
     return timeRange === '3months' ? 3000 : 6000;
   }, [timeRange, importProgress]);
 
-  // Fetch transactions (or use mock data)
   const {
     fetchTransactions,
     isFetchingTransactions,
@@ -220,30 +216,22 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     transactions: apiTransactions,
   } = useGetBankTransactions();
 
-  // console.log('API TRANSACTIONS =>', apiTransactions);
-
   const transactions = useMockData ? mockTransactions : apiTransactions;
   const {detectedDuplicates} = useDuplicateDetection();
 
   const filteredTransactions = useMemo(() => {
     let filtered = transactions;
-
-    // Step 1: Filter by institution accounts (if itemId is provided)
     if (itemId && accounts.length > 0) {
       const institutionAccountIds = accounts.map(acc => acc.accountId);
       filtered = filtered.filter(t =>
         institutionAccountIds.includes(t.accountId),
       );
     }
-
-    // Step 2: Filter by specific account (if selected)
     if (accountId) {
       filtered = filtered.filter(t => t.accountId === accountId);
     } else if (selectedAccountId) {
       filtered = filtered.filter(t => t.accountId === selectedAccountId);
     }
-
-    // Step 3: Filter by time range
     const now = new Date();
     const monthsToSubtract = timeRange === '3months' ? 3 : 6;
     const cutoffDate = subMonths(now, monthsToSubtract);
@@ -326,7 +314,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   };
 
   const handleReviewDuplicates = () => {
-    console.log('Review duplicates pressed');
+    onReviewDuplicates?.();
   };
 
   const renderTransaction = (transaction: Transaction, isLast: boolean) => {
@@ -347,8 +335,26 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   };
 
   // Loading state
+  // isFetchingTransactions && filteredTransactions.length === 0
   if (isFetchingTransactions && filteredTransactions.length === 0) {
-    return <TransactionLoadingState />;
+    return (
+      <>
+        <TransactionListHeader
+          itemId={itemId}
+          accounts={accounts}
+          selectedRange={timeRange}
+          onRangeChange={setTimeRange}
+          onAccountChange={handleAccountChange}
+          isLoadingAccounts={
+            isFetchingTransactions && filteredTransactions.length === 0
+          }
+          duplicateCount={detectedDuplicates.length}
+          onReviewDuplicates={handleReviewDuplicates}
+          selectedAccountId={accountId || selectedAccountId}
+        />
+        <TransactionsSkeleton count={10} />
+      </>
+    );
   }
 
   // console.log('DATA =>', );
@@ -478,12 +484,13 @@ const stylesFn = (
     },
     transactionDateBadge: {
       backgroundColor: 'rgba(136, 225, 250, 0.15)',
-      paddingHorizontal: scale(8),
-      paddingVertical: verticalScale(3),
-      borderRadius: scale(10),
+      width: scale(20),
+      height: scale(20),
+      borderRadius: scale(20),
+      ...Layout.center,
     },
     transactionDateBadgeText: {
-      ...Fonts.sz11,
+      ...Fonts.sz10,
       ...Fonts.font600,
       color: Colors.primaryColor,
     },

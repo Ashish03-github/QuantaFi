@@ -7,10 +7,13 @@ import {RouteProp, useRoute} from '@react-navigation/native';
 import {InstitutionConnection} from '../../types';
 
 interface Account {
+  accountId: string;
   name: string;
   subtype: string;
   mask: string;
   isActive?: boolean;
+  type?: string;
+  _id?: string;
 }
 
 interface AccountsListProps {

@@ -35,15 +35,11 @@ import {usePlaidReconnectController} from '../controllers';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
 import {scale} from '../../../theme/scale';
-import {
-  ReconnectionBanner,
-  AccountsList,
-  AccountsLoadingState,
-  MonthSelectionSheet,
-} from './AccountDetailsComponents';
+import {AccountsList} from '../components/AccountDetailsComponents';
 import {BankOff} from '../assets';
 import DisconnectConfirmationSheet from '../components/DisconnectConfirmationSheet';
 import BottomSheet from '../../../components/common/BottomSheet';
+import AccountsSkeleton from '../components/AccountDetails/AccountsSkeleton';
 
 const AccountDetailsScreen: React.FC = () => {
   const route: RouteProp<{params: {data?: InstitutionConnection}}, 'params'> =
@@ -123,17 +119,10 @@ const AccountDetailsScreen: React.FC = () => {
         institutionName,
       );
       if (result) {
-        // The usePlaidReconnectController will automatically:
-        // 1. Mark reconnection as complete
-        // 2. Sync data for the reconnected institution
-        // 3. Refresh accounts list via fetchAccounts()
         await fetchInstitutionAccounts();
       } else {
-        // console.log(`❌ [${institutionName}] Reconnection failed to initiate`);
       }
-    } catch (error: any) {
-      // console.error(`❌ [${institutionName}] Reconnection error:`, error);
-    }
+    } catch (error: any) {}
   };
 
   // Entrance animations
@@ -177,14 +166,11 @@ const AccountDetailsScreen: React.FC = () => {
         };
       });
 
-      // Track the actual sync completion time for cooldown logic
       const syncTime = new Date(lastSyncAt).getTime();
       setLastSyncTime(syncTime);
 
-      // Force a re-render to ensure UI updates immediately
       forceUpdate({});
 
-      // Also refresh the accounts to get updated data
       fetchInstitutionAccounts();
     },
     [fetchInstitutionAccounts],
@@ -316,7 +302,6 @@ const AccountDetailsScreen: React.FC = () => {
     if (result.success) {
       startPolling();
     } else {
-      // Revert the optimistic update if sync failed
       setInstitutionData(prevData => {
         if (!prevData) return prevData;
         return {
@@ -331,7 +316,6 @@ const AccountDetailsScreen: React.FC = () => {
     }
   };
 
-  // Calculate sync duration when completed
   const getSyncDuration = (): number | undefined => {
     if (
       syncStartTime &&
@@ -365,11 +349,11 @@ const AccountDetailsScreen: React.FC = () => {
       const timeSinceLastSync = now - lastSyncTime;
 
       if (timeSinceLastSync < tenMinutes) {
-        return 'success'; // Still in cooldown, show "Synced" status
+        return 'success';
       }
     }
 
-    return 'idle'; // Cooldown expired, show sync button
+    return 'idle';
   };
 
   const handleDisconnect = () => {
@@ -380,10 +364,6 @@ const AccountDetailsScreen: React.FC = () => {
     const result = await disconnectBankAccount(data?.itemId);
     if (result?.success) {
       setShowDisconnectSheet(false);
-      // Navigate back to bank accounts list after successful disconnect
-      // setTimeout(() => {
-      //   navigation.goBack();
-      // }, 1000);
     }
   };
 
@@ -424,12 +404,17 @@ const AccountDetailsScreen: React.FC = () => {
 
         {isFetchingAccounts &&
         (!BankAccountsWithBalence || BankAccountsWithBalence.length === 0) ? (
-          <AccountsLoadingState />
+          <View style={styles.accountsListSection}>
+            <View style={styles.simpleHeader}>
+              <Text style={styles.simpleHeaderTitle}>Connected Accounts</Text>
+            </View>
+            <AccountsSkeleton />
+          </View>
         ) : (
           <AccountsList
             accounts={BankAccountsWithBalence}
-            // getBalanceForAccount={getBalanceForAccount}
             balancesLoading={isFetchingAccounts}
+            itemId={institutionData?.itemId}
           />
         )}
 
@@ -471,10 +456,10 @@ const AccountDetailsScreen: React.FC = () => {
         title="Remove Bank"
         height={240}>
         <DisconnectConfirmationSheet
+          onCancel={handleCancelDisconnect}
+          onConfirm={handleConfirmDisconnect}
           institutionName={data?.institutionName}
           isDisconnectionInProgress={isDisconnectionInProgress}
-          onConfirm={handleConfirmDisconnect}
-          onCancel={handleCancelDisconnect}
         />
       </BottomSheet>
     </Content>

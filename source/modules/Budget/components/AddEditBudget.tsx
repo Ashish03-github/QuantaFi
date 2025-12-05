@@ -1,6 +1,11 @@
 import {View, Text, StyleSheet, GestureResponderEvent} from 'react-native';
 import React from 'react';
-import {Button, Dropdown, IncDecInputBox, InputBox} from '../../../components/common';
+import {
+  Button,
+  Dropdown,
+  IncDecInputBox,
+  InputBox,
+} from '../../../components/common';
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
@@ -21,6 +26,7 @@ interface AddEditBudgetProps {
     _id?: string;
     category: string;
     budget: string;
+    reason?: string;
   };
   setCurrentBudgetItem: React.Dispatch<
     React.SetStateAction<{
@@ -90,7 +96,6 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
             <Dropdown
               testID="category-dropdown"
               data={activeCategories}
-              // dropdownPosition="auto"
               dropdownPosition="top"
               containerStyle={{width: Layout.screenWidth.width / 2}}
               dropDownStyle={{width: Layout.screenWidth.width / 2.5}}
@@ -102,33 +107,51 @@ const AddEditBudget: React.FC<AddEditBudgetProps> = ({
                   category: item.value,
                 }))
               }
-              // style={styles.textBox}
-              // textStyle={{marginRight: 10, width: 80}}
             />
           </>
         )}
       </View>
 
       {currentBudgetItem.category === 'addNew' && (
+        <>
+          <InputBox
+            testID="new-category-input"
+            label="New Category Name"
+            placeholder="Category Name"
+            value={customCategoryName.value}
+            error={customCategoryName.error}
+            onChangeText={value => setCustomCategoryName({value, error: ''})}
+            containerStyle={{alignSelf: 'center', marginBottom: 20}}
+            maxLength={20}
+          />
+        </>
+      )}
+
+      {currentBudgetItem._id && (
         <InputBox
-          testID="new-category-input"
-          label="New Category Name"
-          placeholder="Category Name"
-          value={customCategoryName.value}
-          error={customCategoryName.error}
-          onChangeText={value => setCustomCategoryName({value, error: ''})}
+          testID="update-reason-input"
+          label="Reason (optional)"
+          placeholder="Enter reason for update here ... "
+          value={currentBudgetItem.reason}
+          // error={reasonForUpdate.error}
+          onChangeText={value =>
+            setCurrentBudgetItem(prevVal => ({
+              ...prevVal,
+              reason: value || '',
+            }))
+          }
           containerStyle={{alignSelf: 'center', marginBottom: 20}}
           maxLength={20}
         />
       )}
 
       <Button
-        testID="save-button"
         label="Save"
+        testID="save-button"
         withGradient={false}
+        disabled={disabled}
         style={{borderRadius: 100}}
         textStyle={Fonts.mediumFontSize}
-        disabled={disabled}
         onPress={handleSaveBudget}
       />
     </View>

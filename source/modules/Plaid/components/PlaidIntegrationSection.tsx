@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   StyleSheet,
@@ -16,21 +16,16 @@ import {useGetBankAccounts, useHistoricalImport} from '../hooks';
 import BankAccountCard from './BankAccountCard';
 import ConnectBank from './ConnectBank';
 import {
-  PlaidLoadingState,
+  PlaidAccountsSkeleton,
   PlaidAccountsHeader,
 } from './PlaidIntegrationComponents';
 import {PlaidErrorScreen, PlaidSuccessScreen} from '../screens';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-// usePlaidReconnectController moved to AccountDetailsScreen
+import {FetchErrorState} from './ErrorScreenComponents';
 
 interface PlaidIntegrationSectionProps {
-  /** Compact mode for dashboard/home screen */
   compact?: boolean;
-  /** Maximum accounts to show in compact mode */
   maxAccountsInCompact?: number;
-  /** Show header text */
   showHeader?: boolean;
-  /** Custom header text */
   headerText?: string;
 }
 
@@ -50,6 +45,8 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   // Local state
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [previousAccountCount, setPreviousAccountCount] = useState(0);
+  const [isRefreshingAfterAdd, setIsRefreshingAfterAdd] = useState(false);
+  const hadNoAccountsRef = useRef(false);
 
   // Hooks
   const {
@@ -71,14 +68,44 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   } = useGetBankAccounts();
 
   useEffect(() => {
+    if (isPlaidConnected && accounts.length === 0) {
+      hadNoAccountsRef.current = true;
+    }
+  }, [isPlaidConnected, accounts.length]);
+
+  useEffect(() => {
     if (accounts.length > previousAccountCount && previousAccountCount > 0) {
       setShowSuccessMessage(true);
       setTimeout(() => setShowSuccessMessage(false), 5000);
     }
+
+    if (
+      accounts.length > 0 &&
+      hadNoAccountsRef.current &&
+      isRefreshingAfterAdd
+    ) {
+      setIsRefreshingAfterAdd(false);
+      hadNoAccountsRef.current = false;
+    }
+
     setPreviousAccountCount(accounts.length);
-  }, [accounts.length, previousAccountCount]);
+  }, [accounts.length, previousAccountCount, isRefreshingAfterAdd]);
 
   const hasAccounts = accounts && accounts.length > 0;
+
+  useEffect(() => {
+    if (isRefreshingAfterAdd && !isFetchingAccounts) {
+      const timeout = setTimeout(() => {
+        if (!hasAccounts) {
+          setIsRefreshingAfterAdd(false);
+          hadNoAccountsRef.current = false;
+        }
+      }, 500);
+
+      return () => clearTimeout(timeout);
+    }
+  }, [isFetchingAccounts, isRefreshingAfterAdd, hasAccounts]);
+
   const displayAccounts = compact
     ? accounts.slice(0, maxAccountsInCompact)
     : accounts;
@@ -86,27 +113,24 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   const handleLinkAccount = async () => {
     try {
       await linkBankAccount();
-      await fetchAccounts();
     } catch (error) {
       console.error('Error linking account:', error);
     }
   };
 
-  // Reconnect functionality moved to AccountDetailsScreen
-
-  // Handle go back from success screen
   const handleSuccessGoBack = async () => {
     setIsplaidConnected(false);
+    if (hadNoAccountsRef.current) {
+      setIsRefreshingAfterAdd(true);
+    }
     await fetchAccounts();
   };
 
-  // Handle go back from error screen
   const handleErrorGoBack = async () => {
     setIsPlaidConnectionFailed(false);
     await fetchAccounts();
   };
 
-  // Connection Success - Check this FIRST before checking hasAccounts
   if (isPlaidConnected && plaidData) {
     return (
       <PlaidSuccessScreen data={plaidData} onGoBack={handleSuccessGoBack} />
@@ -117,12 +141,43 @@ const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
     return <PlaidErrorScreen onGoBack={handleErrorGoBack} />;
   }
 
-  if (isFetchingAccounts && !hasAccounts) {
-    return <PlaidLoadingState />;
+  if ((isFetchingAccounts || isRefreshingAfterAdd) && !hasAccounts) {
+    return (
+      <>
+        <PlaidAccountsHeader
+          compact={compact}
+          isLinking={isLinking}
+          headerText={headerText}
+          onAddBank={handleLinkAccount}
+          accountCount={accounts.length}
+        />
+
+        <View style={styles.simpleHeader}>
+          <Text style={styles.simpleHeaderTitle}>Connected Banks</Text>
+          <View style={styles.simpleCountBadge}>
+            <Text style={styles.simpleCountText}>{accounts.length}</Text>
+          </View>
+        </View>
+        <PlaidAccountsSkeleton count={7} />
+      </>
+    );
   }
 
-  if (!hasAccounts) {
-    return <ConnectBank />;
+  if (fetchError && !hasAccounts && !isFetchingAccounts) {
+    return (
+      <FetchErrorState
+        error={fetchError}
+        onRetry={() => {
+          fetchAccounts();
+        }}
+      />
+    );
+  }
+
+  if (!hasAccounts && !fetchError) {
+    return (
+      <ConnectBank onLinkAccount={handleLinkAccount} isLoading={isLinking} />
+    );
   }
 
   return (

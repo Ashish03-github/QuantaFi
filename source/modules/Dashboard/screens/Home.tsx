@@ -7,6 +7,7 @@ import {
   RecentExpensesSection,
   UpcomingBillSection,
   Welcome,
+  ConnectedBanksSection,
 } from '../components/page';
 import useDashboardStyle from '../styles/useDashboardStyle';
 import BudgetSection from '../components/page/BudgetSection';
@@ -24,6 +25,8 @@ const HomeScreen = () => {
         <Welcome />
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />
+
+        <ConnectedBanksSection loading={isLoading} />
 
         <BudgetSection loading={isLoading} />
 

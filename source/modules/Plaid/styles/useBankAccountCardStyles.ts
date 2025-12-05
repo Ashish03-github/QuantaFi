@@ -15,7 +15,7 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =
     bankContainer: {
         width: '100%',
         ...Layout.row,
-        height: scale(70),
+        height: scale(75),
         borderRadius: scale(20),
         borderWidth: 1,
         borderColor: Colors.backgroundColor2,

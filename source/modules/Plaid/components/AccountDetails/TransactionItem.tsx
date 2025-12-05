@@ -15,14 +15,17 @@ interface TransactionItemProps {
   isLast?: boolean;
 }
 
-// Helper function to get category icon
-// Enhanced with comprehensive category-to-icon mapping
-const getCategoryIcon = (category: string | null): string => {
-  if (!category) return 'cash';
+const getCategoryIcon = (category: string | string[] | null): string => {
+  let categoryStr = 'other';
 
-  const categoryLower = category.toLowerCase();
+  if (Array.isArray(category)) {
+    categoryStr = category[0] || 'other';
+  } else if (typeof category === 'string') {
+    categoryStr = category;
+  }
 
-  // Income - Money related icons
+  const categoryLower = categoryStr.toLowerCase();
+
   if (
     categoryLower.includes('income') ||
     categoryLower.includes('payroll') ||
@@ -145,7 +148,6 @@ const getCategoryIcon = (category: string | null): string => {
   return 'cash';
 };
 
-// Helper function to get payment channel icon
 const getPaymentChannelIcon = (channel: string): string => {
   switch (channel.toLowerCase()) {
     case 'online':
@@ -157,7 +159,6 @@ const getPaymentChannelIcon = (channel: string): string => {
   }
 };
 
-// Helper function to format date
 const formatTransactionDate = (dateString: string): string => {
   try {
     const date = parseISO(dateString);
@@ -167,7 +168,6 @@ const formatTransactionDate = (dateString: string): string => {
   }
 };
 
-// Helper function to format amount
 const formatAmount = (amount: number, isExpense: boolean): string => {
   const formatted = Math.abs(amount).toFixed(2);
   return isExpense ? `-$${formatted}` : `+$${formatted}`;
@@ -186,8 +186,9 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
   const categoryIcon = getCategoryIcon(item.category);
   const paymentIcon = getPaymentChannelIcon(item.paymentChannel);
   const merchantName = item.merchantName || item.name;
-  const displayCategory =
-    item.personalFinanceCategory?.detailed || item.category || 'Other';
+  const displayCategory = String(
+    item.personalFinanceCategory?.detailed || item.category || 'Other',
+  );
 
   return (
     <TouchableOpacity

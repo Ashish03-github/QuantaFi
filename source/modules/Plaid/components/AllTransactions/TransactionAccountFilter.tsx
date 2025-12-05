@@ -39,10 +39,9 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
     };
 
     const accountsList = accounts.map(account => {
-      // Truncate long account names to prevent overflow
       const truncatedName =
         account.name.length > 20
-          ? `${account.name.substring(0, 14)}`
+          ? `${account.name.substring(0, 14)}...`
           : account.name;
       return {
         label: `${truncatedName}`,
@@ -62,9 +61,7 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
     }
   };
 
-  // Get current value for dropdown
   const currentValue = selectedAccountId || 'all';
-
   if (isLoadingAccounts) {
     return (
       <View style={[styles.dropdown, {flexDirection: 'row', gap: scale(8)}]}>
@@ -127,12 +124,12 @@ const stylesFn = (
       borderRadius: scale(6),
     },
     placeholderText: {
-      ...Fonts.sz12,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.lightGrey,
     },
     selectedText: {
-      ...Fonts.sz12,
+      ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
     },

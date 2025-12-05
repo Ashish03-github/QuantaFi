@@ -14,7 +14,6 @@ const useUpdateBudget = ({ budgetId }: { budgetId?: string }) => {
   });
   const { showToast } = useToast();
 
-  // Store old budget details for analytics when editing
   const [oldBudgetDetails, setOldBudgetDetails] = React.useState<{
     category: string;
     amount: number;
@@ -22,17 +21,18 @@ const useUpdateBudget = ({ budgetId }: { budgetId?: string }) => {
   } | null>(null);
 
   const updateBudget = async (formData: ISaveBudgetReq) => {
+    console.log('Updating budget with data api:', formData);
     const { response, error } = await makeApiCall<
       ISaveBudgetReq,
       IRegisterAccountRes
     >(formData);
 
+    console.log('Update Budget API response:', response, 'error:', error);
+
     if (response?.success) {
       showToast('success', response.message);
-
       // Log analytics for budget update
       if (oldBudgetDetails) {
-        // Find the updated category in the form data
         const updatedCategory = formData.categories?.find(cat =>
           cat.name === oldBudgetDetails.category
         );
@@ -48,10 +48,8 @@ const useUpdateBudget = ({ budgetId }: { budgetId?: string }) => {
           );
         }
       }
-
       return response;
     }
-
     if (!response?.success && response?.message) {
       showToast('error', response.message);
       return response;

@@ -1,21 +1,10 @@
-/**
- * Transaction Data Transformer
- * Normalizes API transaction data to match UI requirements
- * Adds missing fields with fallback/dummy data until backend provides them
- */
+
 
 import { Transaction } from '../types';
 
-/**
- * Normalize transaction name to proper format
- * - Capitalizes first letter of each word
- * - Removes special characters (keeps letters, numbers, spaces, and apostrophes)
- * - Cleans up extra spaces
- * - Expands common abbreviations
- */
 const normalizeTransactionName = (name: string): string => {
   if (!name) return 'Unknown Transaction';
-  
+
   // First, expand common abbreviations to full words
   let expanded = name
     .replace(/\bPymnt\b/gi, 'Payment')
@@ -53,17 +42,17 @@ const normalizeTransactionName = (name: string): string => {
     .replace(/\bNum\b/gi, 'Number')
     .replace(/\bQty\b/gi, 'Quantity')
     .replace(/\bAmt\b/gi, 'Amount');
-  
+
   // Remove special characters - keep only letters, numbers, spaces, and apostrophes
   // Apostrophes are preserved for words like "McDonald's", "Joe's", etc.
   let cleaned = expanded.replace(/[^a-zA-Z0-9\s']/g, ' ');
-  
+
   // Clean up any apostrophes that are not between letters (e.g., "'test" or "test'")
   cleaned = cleaned.replace(/\s'/g, ' ').replace(/'\s/g, ' ');
-  
+
   // Remove extra spaces
   cleaned = cleaned.replace(/\s+/g, ' ').trim();
-  
+
   // Convert to title case (first letter of each word capitalized)
   const titleCase = cleaned
     .toLowerCase()
@@ -85,47 +74,47 @@ const normalizeTransactionName = (name: string): string => {
       return word.charAt(0).toUpperCase() + word.slice(1);
     })
     .join(' ');
-  
+
   return titleCase || 'Unknown Transaction';
 };
 
-/**
- * Transform API transaction to include all required UI fields
- * Missing fields are filled with dummy/fallback data
- */
+//Transform API transaction to include all required UI fields
+//Missing fields are filled with dummy/fallback data
 export const transformTransaction = (apiTransaction: Partial<Transaction>): Transaction => {
-  // Ensure required fields exist
   const transactionId = apiTransaction.transactionId || `txn_${Date.now()}_${Math.random()}`;
   const accountId = apiTransaction.accountId || '';
   const amount = apiTransaction.amount || 0;
   const date = apiTransaction.date || new Date().toISOString();
   const rawName = apiTransaction.name || 'Unknown Transaction';
-  
+
   // Normalize the transaction name
   const name = normalizeTransactionName(rawName);
-  
+
   // Calculate derived fields
   const isExpense = amount < 0;
   const isIncome = amount > 0;
   const formattedAmount = Math.abs(amount).toFixed(2);
-  
+
   // Fallback for missing merchantName - also normalize it
   const rawMerchantName = apiTransaction.merchantName || rawName || 'Unknown Merchant';
   const merchantName = normalizeTransactionName(rawMerchantName);
-  
+
   // Fallback for missing category
   const category = apiTransaction.category || inferCategoryFromName(name);
-  const categoryString = apiTransaction.categoryString || formatCategoryString(category);
-  
+  // const categoryString = apiTransaction.categoryString || formatCategoryString(category);
+  const categoryString = "Other";
+
   // Fallback for missing subcategory
   const subcategory = apiTransaction.subcategory || [categoryString];
-  
+
   // Fallback for missing personal finance category
+  // Ensure category is a valid string before using it
+  const safeCategory = category && typeof category === 'string' ? category : 'OTHER';
   const personalFinanceCategory = apiTransaction.personalFinanceCategory || {
-    primary: category || 'OTHER',
-    detailed: `${category}_GENERAL` || 'OTHER_GENERAL',
+    primary: safeCategory,
+    detailed: `${safeCategory}_GENERAL`,
   };
-  
+
   // Fallback for missing location
   const location = apiTransaction.location || {
     address: null,
@@ -136,13 +125,13 @@ export const transformTransaction = (apiTransaction: Partial<Transaction>): Tran
     lat: null,
     lon: null,
   };
-  
+
   // Fallback for payment channel
   const paymentChannel = apiTransaction.paymentChannel || 'other';
-  
+
   // Fallback for pending status
   const pending = apiTransaction.pending ?? false;
-  
+
   return {
     transactionId,
     accountId,
@@ -163,23 +152,12 @@ export const transformTransaction = (apiTransaction: Partial<Transaction>): Tran
   };
 };
 
-/**
- * Transform an array of transactions
- */
 export const transformTransactions = (apiTransactions: Partial<Transaction>[]): Transaction[] => {
   return apiTransactions.map(transformTransaction);
 };
 
-/**
- * Infer category from transaction name
- * This is a temporary fallback until the API provides categories
- * Enhanced with comprehensive keyword matching
- * Categories are checked in order of specificity (most specific first)
- */
 const inferCategoryFromName = (name: string): string => {
   const nameLower = name.toLowerCase();
-  
-  // Food & Dining - Comprehensive list (checked first for highest priority)
   if (
     nameLower.includes('food') ||
     nameLower.includes('restaurant') ||
@@ -265,7 +243,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'FOOD_AND_DRINK';
   }
-  
+
   // Transportation
   if (
     nameLower.includes('uber') ||
@@ -289,7 +267,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'TRANSPORTATION';
   }
-  
+
   // Shopping / General Merchandise
   if (
     nameLower.includes('amazon') ||
@@ -306,7 +284,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'GENERAL_MERCHANDISE';
   }
-  
+
   // Entertainment
   if (
     nameLower.includes('netflix') ||
@@ -327,7 +305,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'ENTERTAINMENT';
   }
-  
+
   // Bills & Utilities
   if (
     nameLower.includes('electric') ||
@@ -347,7 +325,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'UTILITIES';
   }
-  
+
   // Transfer
   if (
     nameLower.includes('transfer') ||
@@ -360,7 +338,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'TRANSFER';
   }
-  
+
   // Travel
   if (
     nameLower.includes('travel') ||
@@ -375,7 +353,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'TRAVEL';
   }
-  
+
   // Healthcare
   if (
     nameLower.includes('health') ||
@@ -391,7 +369,7 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'HEALTHCARE';
   }
-  
+
   // Income - Checked last among major categories to avoid false positives
   // Only matches very specific income-related keywords
   if (
@@ -406,18 +384,16 @@ const inferCategoryFromName = (name: string): string => {
   ) {
     return 'INCOME';
   }
-  
+
   return 'OTHER';
 };
 
-/**
- * Format category string for display
- */
+//Format category string for display
 const formatCategoryString = (category: string | null): string => {
   if (!category) return 'Other';
-  
+
   return category
-    .split('_')
+    ?.split('_')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(' ');
 };
@@ -428,13 +404,13 @@ const formatCategoryString = (category: string | null): string => {
  */
 export const validateTransaction = (transaction: Transaction): string[] => {
   const errors: string[] = [];
-  
+
   if (!transaction.transactionId) errors.push('Missing transactionId');
   if (!transaction.accountId) errors.push('Missing accountId');
   if (transaction.amount === undefined || transaction.amount === null) errors.push('Missing amount');
   if (!transaction.date) errors.push('Missing date');
   if (!transaction.name) errors.push('Missing name');
-  
+
   return errors;
 };
 
@@ -444,7 +420,7 @@ export const validateTransaction = (transaction: Transaction): string[] => {
  */
 export const getMissingFieldsReport = (apiTransaction: Partial<Transaction>): string[] => {
   const missingFields: string[] = [];
-  
+
   if (!apiTransaction.merchantName) missingFields.push('merchantName');
   if (!apiTransaction.category) missingFields.push('category');
   if (!apiTransaction.subcategory) missingFields.push('subcategory');
@@ -456,7 +432,7 @@ export const getMissingFieldsReport = (apiTransaction: Partial<Transaction>): st
   if (!apiTransaction.formattedAmount) missingFields.push('formattedAmount');
   if (apiTransaction.isExpense === undefined) missingFields.push('isExpense');
   if (apiTransaction.isIncome === undefined) missingFields.push('isIncome');
-  
+
   return missingFields;
 };
 
