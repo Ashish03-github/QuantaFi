@@ -6,11 +6,11 @@ import {
   useGetCategory,
   useGetOrSaveBudget,
   useUpdateBudget,
-  useCategorizeTransaction,
   useGetBudgetChartData,
   useGetBudgetComparisonData,
 } from '../hooks';
-import { useGetExpensesAgainstBudget } from '../../Expenses/hooks';
+import { useGetExpensesAgainstBudget, useSaveExpense } from '../../Expenses/hooks';
+import { ISaveExpensesReq } from '../../Expenses/types';
 import {
   ISaveBudgetReq,
   ISaveBudgetRes,
@@ -22,7 +22,7 @@ import {
   CategoryTransaction,
   CategoryTransactionsDetails,
 } from '../components/CategoryTransactionsSheet';
-import { getMonthIndex, getMonthName } from '../../../utils/datetime';
+import { getMonthIndex, getMonthName, monthToIndex } from '../../../utils/datetime';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import analyticsService from '../../../utils/analytics';
 import { Vibration } from 'react-native';
@@ -87,17 +87,14 @@ export const useBudgetController = () => {
     React.useState<CategoryTransactionsDetails | null>(null);
   const [originalBudgetAmount, setOriginalBudgetAmount] =
     React.useState<number>(0);
-  const [editingTransaction, setEditingTransaction] =
-    React.useState<CategoryTransaction | null>(null);
-  const [editingTransactionAmount, setEditingTransactionAmount] =
-    React.useState<string>('0');
-  const [editingTransactionCategory, setEditingTransactionCategory] =
-    React.useState<string>('');
-  const [editingTransactionCustomCategory, setEditingTransactionCustomCategory] =
-    React.useState<ICustomCategoryName>({
-      value: '',
-      error: '',
-    });
+  const [currentExpenseItem, setCurrentExpenseItem] = React.useState<{
+    _id?: string;
+    category: string;
+    expense: string;
+    merchant?: string;
+  }>({category: '', expense: '', merchant: ''});
+  const [merchantError, setMerchantError] = React.useState<string>('');
+  const [originalExpenseAmount, setOriginalExpenseAmount] = React.useState<number>(0);
 
   // Hooks
   const { getCategoriesLoading, getCategories, categories } = useGetCategory();
@@ -128,6 +125,13 @@ export const useBudgetController = () => {
     getComparisonData,
     getComparisonDataLoading: getComparisonDataLoading,
   } = useGetBudgetComparisonData({ budgetId: budgetData?.budget._id });
+  const {
+    getOrSaveExpenseLoading,
+    saveExpense,
+    setOldExpenseDetailsForAnalytics,
+  } = useSaveExpense({
+    id: currentExpenseItem._id,
+  });
 
   // Effects
   React.useEffect(() => {
@@ -551,59 +555,96 @@ export const useBudgetController = () => {
   };
 
   const handleEditTransaction = (transaction: CategoryTransaction) => {
-    setEditingTransaction(transaction);
     const roundedAmount = Math.round(transaction.amount || 0);
-    setEditingTransactionAmount(roundedAmount.toString());
-    setEditingTransactionCategory(transaction.category || transaction.tag || '');
-    setEditingTransactionCustomCategory({ value: '', error: '' });
+    setCurrentExpenseItem({
+      _id: transaction.id,
+      category: transaction.category || transaction.tag || '',
+      expense: roundedAmount.toString(),
+      merchant: transaction.merchant || '',
+    });
+    setOriginalExpenseAmount(roundedAmount);
+    setMerchantError('');
     setCurrentBottomSheet('editTransaction');
+    
+    // Set old expense details for analytics
+    setOldExpenseDetailsForAnalytics({
+      category: transaction.category || transaction.tag || '',
+      amount: roundedAmount,
+      date: transaction.date,
+    });
+    
     CrashReporter.logEvent('EditTransaction Opened', {
       transactionId: transaction.id,
       merchant: transaction.merchant,
     });
   };
 
-  const handleSaveTransaction = async (
-    transaction: CategoryTransaction,
-    newAmount: number,
-  ) => {
-    // try {
-    //   // Update the transaction in the list
-    //   if (selectedCategoryTransactions) {
-    //     const updatedTransactions =
-    //       selectedCategoryTransactions.transactions.map(t =>
-    //         t.id === transaction.id ? { ...t, amount: newAmount } : t,
-    //       );
+  const handleSaveTransaction = async () => {
+    try {
+      if (
+        !currentExpenseItem.merchant ||
+        currentExpenseItem.merchant.trim() === ''
+      ) {
+        setMerchantError('Merchant name is required');
+        return;
+      }
+      setMerchantError('');
 
-    //     // Recalculate total spent
-    //     const newTotalSpent = updatedTransactions.reduce(
-    //       (sum, t) => sum + t.amount,
-    //       0,
-    //     );
+      // Format date similar to Expenses screen: YYYY-MM-1
+      const monthIndex = monthToIndex[currentMonth];
+      const formattedDate = `${currentYear}-${String(monthIndex + 1).padStart(2, '0')}-01`;
+      
+      const formData: ISaveExpensesReq = {
+        category: currentExpenseItem.category,
+        amount: currentExpenseItem.expense,
+        date: formattedDate,
+        merchantName: currentExpenseItem.merchant || undefined,
+      };
 
-    //     setSelectedCategoryTransactions({
-    //       ...selectedCategoryTransactions,
-    //       transactions: updatedTransactions,
-    //       totalSpent: newTotalSpent,
-    //     });
+      CrashReporter.logEvent('SaveTransaction Attempt', formData);
 
-    //     CrashReporter.logEvent('Transaction Updated', {
-    //       transactionId: transaction.id,
-    //       oldAmount: transaction.amount,
-    //       newAmount: newAmount,
-    //     });
-    //   }
-    // } catch (error) {
-    //   console.error('Error saving transaction:', error);
-    // }
+      // Close both editTransaction and categoryTransactions sheets
+      setCurrentBottomSheet('');
+      setSelectedCategoryTransactions(null);
+      setCurrentExpenseItem({category: '', expense: '', merchant: ''});
+      setOriginalExpenseAmount(0);
+      setMerchantError('');
+      
+      setTimeout(async () => {
+        await refreshAllBudgetData(true);
+      }, 100);
+
+      const result = await saveExpense(formData);
+      const {response} = result || {};
+
+      if (response?.success) {
+        CrashReporter.logEvent('SaveTransaction Success', {
+          category: formData.category,
+          amount: formData.amount,
+        });
+      } else {
+        CrashReporter.reportApiFailure('saveExpense', response, {
+          screen: 'BudgetTrackingScreen',
+          reason: 'Save transaction failed',
+          data: formData,
+        });
+      }
+    } catch (error) {
+      CrashReporter.reportApiFailure('saveExpense', error, {
+        screen: 'BudgetTrackingScreen',
+        reason: 'Exception in handleSaveTransaction',
+        data: currentExpenseItem,
+      });
+    }
   };
 
   const handleCancelEditTransaction = () => {
-    setCurrentBottomSheet('categoryTransactions');
-    setEditingTransaction(null);
-    setEditingTransactionAmount('0');
-    setEditingTransactionCategory('');
-    setEditingTransactionCustomCategory({ value: '', error: '' });
+    // Close both editTransaction and categoryTransactions sheets
+    setCurrentBottomSheet('');
+    setSelectedCategoryTransactions(null);
+    setCurrentExpenseItem({category: '', expense: '', merchant: ''});
+    setOriginalExpenseAmount(0);
+    setMerchantError('');
   };
 
   const handleBudgetTypeChange = (type: 'Monthly' | 'Yearly') => {
@@ -673,14 +714,11 @@ export const useBudgetController = () => {
     setSelectedCategoryTransactions,
     originalBudgetAmount,
     setOriginalBudgetAmount,
-    editingTransaction,
-    setEditingTransaction,
-    editingTransactionAmount,
-    setEditingTransactionAmount,
-    editingTransactionCategory,
-    setEditingTransactionCategory,
-    editingTransactionCustomCategory,
-    setEditingTransactionCustomCategory,
+    currentExpenseItem,
+    setCurrentExpenseItem,
+    merchantError,
+    setMerchantError,
+    originalExpenseAmount,
     shouldShowAddBtn,
 
     // Data
@@ -699,6 +737,7 @@ export const useBudgetController = () => {
     getComparisonDataLoading,
     getSummaryTableLoading,
     isDeletingInProgress,
+    getOrSaveExpenseLoading,
 
     // Handlers
     handleCloseAddEditBottomSheet,

@@ -109,9 +109,24 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
   // Generate dummy data when no data is available
   const dummyComparisonData = useMemo(() => {
     return [
-      {category: 'Groceries', totalSpent: 0, budgeted: 0, categoryId: 'dummy-1'},
-      {category: 'Utilities', totalSpent: 0, budgeted: 0, categoryId: 'dummy-2'},
-      {category: 'Transportation', totalSpent: 0, budgeted: 0, categoryId: 'dummy-3'},
+      {
+        category: 'Groceries',
+        totalSpent: 0,
+        budgeted: 0,
+        categoryId: 'dummy-1',
+      },
+      {
+        category: 'Utilities',
+        totalSpent: 0,
+        budgeted: 0,
+        categoryId: 'dummy-2',
+      },
+      {
+        category: 'Transportation',
+        totalSpent: 0,
+        budgeted: 0,
+        categoryId: 'dummy-3',
+      },
       {category: 'Dining', totalSpent: 0, budgeted: 0, categoryId: 'dummy-4'},
       {category: 'Shopping', totalSpent: 0, budgeted: 0, categoryId: 'dummy-5'},
     ];
@@ -119,9 +134,10 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   // Prepare Victory chart data for current month
   const currentMonthVictoryData = useMemo(() => {
-    const dataToUse = currentMonthData && currentMonthData.length > 0 
-      ? currentMonthData 
-      : dummyComparisonData;
+    const dataToUse =
+      currentMonthData && currentMonthData.length > 0
+        ? currentMonthData
+        : dummyComparisonData;
 
     return dataToUse.map((item: CategoryWithTransactions) => {
       const currentSpent = item.totalSpent || 0;
@@ -172,7 +188,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
       // For empty state (dummy data), set y to 0 to ensure clean empty graph
       // For real data with 0 spent, use 0.01 to avoid VictoryBar NaN issues
       const isDummyData = !currentMonthData || currentMonthData.length === 0;
-      const yValue = isDummyData ? 0 : (currentSpent === 0 ? 0.01 : currentSpent);
+      const yValue = isDummyData ? 0 : currentSpent === 0 ? 0.01 : currentSpent;
 
       return {
         x: label || item.category,
@@ -187,9 +203,10 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   const previousMonthVictoryData = useMemo(() => {
     // Get current month categories for alignment
-    const dataToUse = currentMonthData && currentMonthData.length > 0 
-      ? currentMonthData 
-      : dummyComparisonData;
+    const dataToUse =
+      currentMonthData && currentMonthData.length > 0
+        ? currentMonthData
+        : dummyComparisonData;
 
     return dataToUse.map((item: CategoryWithTransactions) => {
       // Look up the previous month value for this category
@@ -245,7 +262,11 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
       // For empty state (dummy data), set y to 0 to ensure clean empty graph
       // For real data with 0 spent, use 0.01 to avoid VictoryBar NaN issues
       const isDummyData = !currentMonthData || currentMonthData.length === 0;
-      const yValue = isDummyData ? 0 : (previousSpent === 0 ? 0.01 : previousSpent);
+      const yValue = isDummyData
+        ? 0
+        : previousSpent === 0
+        ? 0.01
+        : previousSpent;
 
       return {
         x: label || item.category,
@@ -264,7 +285,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     if (!currentMonthData || currentMonthData.length === 0) {
       return 1000;
     }
-    
+
     const allValues: number[] = [];
     currentMonthVictoryData.forEach((item: any) => {
       if (item.y && item.y > 0) allValues.push(item.y);
@@ -276,7 +297,7 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     const maxVal = Math.max(...allValues);
     // Round up to nearest 100 for clean y-axis increments
     if (maxVal > 0) {
-      const rounded = Math.ceil(maxVal * 1.2 / 100) * 100;
+      const rounded = Math.ceil((maxVal * 1.2) / 100) * 100;
       return rounded > 0 ? rounded : 1000;
     }
     return 1000;
@@ -291,11 +312,6 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
   // Dynamic padding based on number of items
   const domainPaddingX = useMemo((): [number, number] => {
     const itemCount = currentMonthVictoryData?.length || 0;
-    // if (itemCount <= 5) {
-    //   // For 1-3 items, more left padding for better spacing, more right padding to keep bars on the left
-    //   return [scale(50), scale(180)];
-    // }
-    // For more items, use balanced padding
     return [scale(50), scale(25)];
   }, [currentMonthVictoryData]);
 
@@ -339,16 +355,8 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     [handleCategoryPress, onCategoryPress],
   );
 
-  // console.log(
-  //   'Current Month =>',
-  //   currentMonthVictoryData,
-  //   'Previous Month =>',
-  //   previousMonthVictoryData,
-  // );
-
   return (
     <View>
-      {/* Comparison Bar Chart - Always show chart with axes */}
       <View style={comparisonStyles.chartWrapper}>
         <ScrollView
           horizontal
@@ -392,7 +400,9 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                     opacity: hasRealData ? 1 : 0, // Hide bars when showing dummy data
                   },
                 }}
-                labels={({datum}: any) => (hasRealData ? datum.changeText : '') || ''}
+                labels={({datum}: any) =>
+                  (hasRealData ? datum.changeText : '') || ''
+                }
                 labelComponent={
                   <VictoryLabel
                     dy={chartConfig.label.dy}
@@ -418,7 +428,9 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
                     opacity: hasRealData ? 1 : 0, // Hide bars when showing dummy data
                   },
                 }}
-                labels={({datum}: any) => (hasRealData ? datum.changeText : '') || ''}
+                labels={({datum}: any) =>
+                  (hasRealData ? datum.changeText : '') || ''
+                }
                 labelComponent={
                   <VictoryLabel
                     dy={chartConfig.label.dy}

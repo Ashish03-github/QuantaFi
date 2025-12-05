@@ -2,9 +2,10 @@ import React from 'react';
 import {FlatList, Text, TouchableOpacity, View} from 'react-native';
 import {useTheme} from '../../../hooks';
 import {formatCurrency} from '../../../utils/formattedText';
-import EditIcon from '../../../../assets/icons/Edit';
+import ExpensesIcon from '../../../../assets/icons/Expenses';
 import {format} from 'date-fns';
 import useCategoryTransactionsSheetStyles from './useCategoryTransactionsSheetStyles';
+import {EditIcon} from '../../../../assets/icons';
 
 export interface CategoryTransaction {
   id: string;

@@ -310,8 +310,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     });
   }, [displayData, Colors, getBarColor]);
 
-  console.log('Victory Data:', victoryData);
-
   const maxValue = useMemo(() => {
     if (!victoryData || !Array.isArray(victoryData) || victoryData.length === 0)
       return 1000;
@@ -429,12 +427,10 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
                   longPressTimerRef.current = null;
                 }
 
-                // Only trigger normal press if long press wasn't triggered
                 if (!longPressTriggeredRef.current && pressedItemRef.current) {
                   handleCategoryPress(pressedItemRef.current);
                 }
 
-                // Reset refs
                 longPressTriggeredRef.current = false;
                 pressedItemRef.current = null;
               },
@@ -589,6 +585,8 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 const categoryStyles = StyleSheet.create({
   scrollView: {
     flexGrow: 0,
+    marginRight: scale(-16),
+    // marginLeft: scale(-16),
   },
   scrollContent: {
     // paddingVertical: verticalScale(10),

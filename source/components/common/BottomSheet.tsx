@@ -119,6 +119,7 @@ const stylesFn = (
       ...StyleSheet.absoluteFillObject,
       backgroundColor: Colors.backgroundColorLight,
       zIndex: 200,
+      elevation: 200, // Android: ensure backdrop stays above banner
     },
     sheet: {
       backgroundColor: Colors.black,
@@ -131,6 +132,7 @@ const stylesFn = (
       borderTopRightRadius: 20,
       borderTopLeftRadius: 20,
       zIndex: 1001,
+      elevation: 1001, // Android: ensure sheet stays above banner and backdrop
     },
     headerContainer: {
       width: '100%',

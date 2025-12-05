@@ -9,6 +9,8 @@ import {
 import {returnOnlyNumber} from '../../../utils/validations';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
+import {formatCurrency} from '../../../utils/formattedText';
+import {verticalScale} from '../../../theme/scale';
 export interface AddEditExpenseProps {
   disabled?: boolean;
   currentExpenseItem: {
@@ -28,6 +30,7 @@ export interface AddEditExpenseProps {
   activeCategories: {label: string; value: string}[];
   handleSaveExpense?: (event: GestureResponderEvent) => void;
   merchantError?: string;
+  originalAmount?: number; // Original amount for showing difference when editing
   //setIsSheetInputInFocus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
@@ -38,6 +41,7 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
   activeCategories,
   handleSaveExpense,
   merchantError,
+  originalAmount,
   //setIsSheetInputInFocus
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -45,6 +49,33 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
+
+  // Helper function to round and format amount to whole number
+  const roundToWholeNumber = (value: string | number): string => {
+    const num = typeof value === 'string' ? Number(value) : value;
+    if (isNaN(num)) return '0';
+    return Math.round(num).toString();
+  };
+
+  // Calculate difference from original amount (only when editing)
+  const currentAmountNum = Math.round(Number(currentExpenseItem.expense) || 0);
+  const originalAmountNum = originalAmount ? Math.round(originalAmount) : 0;
+  const difference = originalAmount ? currentAmountNum - originalAmountNum : 0;
+  const isIncrease = difference > 0;
+  const isDecrease = difference < 0;
+
+  // Calculate difference text
+  const getDifferenceText = () => {
+    if (!originalAmount || difference === 0) return null;
+    const absDifference = Math.abs(difference);
+    if (isIncrease) {
+      return `Increase of ${formatCurrency(absDifference)}`;
+    } else {
+      return `Decrease of ${formatCurrency(absDifference)}`;
+    }
+  };
+
+  const differenceText = getDifferenceText();
 
   return (
     <View testID="add-edit-expense" style={{width: '100%'}}>
@@ -79,6 +110,16 @@ const AddEditExpense: React.FC<AddEditExpenseProps> = ({
           }))
         }
       />
+
+      {differenceText && (
+        <Text
+          style={[
+            styles.differenceText,
+            isIncrease ? styles.increaseText : styles.decreaseText,
+          ]}>
+          {differenceText}
+        </Text>
+      )}
       <View style={styles.dropdown}>
         {currentExpenseItem._id ? null : (
           <>
@@ -151,6 +192,18 @@ const stylesFn = (
       ...Fonts.defaultFontSize,
       color: Colors.white,
       marginRight: 10,
+    },
+    differenceText: {
+      ...Fonts.sz12,
+      ...Fonts.font500,
+      marginBottom: verticalScale(10),
+      ...Fonts.textCenter,
+    },
+    increaseText: {
+      color: Colors.primaryColor,
+    },
+    decreaseText: {
+      color: Colors.lightRed,
     },
   });
 

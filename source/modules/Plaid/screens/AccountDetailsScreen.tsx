@@ -1,7 +1,13 @@
+/**
+ * AccountDetailsScreen (Refactored)
+ * Displays detailed information about a connected bank institution
+ * Includes accounts list, transactions, sync status, and import functionality
+ */
+
 import {View, ScrollView, Animated, TouchableOpacity, Text} from 'react-native';
-import React, {useState, useRef, useEffect, useCallback} from 'react';
+import React, {useState, useRef, useEffect, useCallback, useMemo} from 'react';
 import {Content} from '../../../components/common';
-import {InstitutionConnection} from '../types';
+import {InstitutionConnection, HistoricalImportRequest} from '../types';
 import {
   RouteProp,
   useRoute,
@@ -32,7 +38,6 @@ import {scale} from '../../../theme/scale';
 import {AccountsList} from '../components/AccountDetailsComponents';
 import {BankOff} from '../assets';
 import DisconnectConfirmationSheet from '../components/DisconnectConfirmationSheet';
-import BottomSheet from '../../../components/common/BottomSheet';
 import AccountsSkeleton from '../components/AccountDetails/AccountsSkeleton';
 
 const AccountDetailsScreen: React.FC = () => {
@@ -357,6 +362,7 @@ const AccountDetailsScreen: React.FC = () => {
   const handleConfirmDisconnect = async () => {
     const result = await disconnectBankAccount(data?.itemId);
     if (result?.success) {
+      navigation.goBack();
       setShowDisconnectSheet(false);
     }
   };
@@ -365,8 +371,47 @@ const AccountDetailsScreen: React.FC = () => {
     setShowDisconnectSheet(false);
   };
 
+  // Bottom sheet configuration
+  const bottomSheetConfig = useMemo(() => {
+    if (!showDisconnectSheet) {
+      return {
+        text: '',
+        content: <></>,
+        contentHeight: 240,
+        handleClose: handleCancelDisconnect,
+      };
+    }
+
+    return {
+      text: 'Remove Bank',
+      content: (
+        <DisconnectConfirmationSheet
+          onCancel={handleCancelDisconnect}
+          onConfirm={handleConfirmDisconnect}
+          institutionName={data?.institutionName}
+          isDisconnectionInProgress={isDisconnectionInProgress}
+        />
+      ),
+      contentHeight: 240,
+      handleClose: handleCancelDisconnect,
+    };
+  }, [
+    showDisconnectSheet,
+    data?.institutionName,
+    isDisconnectionInProgress,
+    handleCancelDisconnect,
+    handleConfirmDisconnect,
+  ]);
+
   return (
-    <Content containerPadding={1} headerText="Account Details">
+    <Content
+      containerPadding={1}
+      headerText="Account Details"
+      bottomSheetTitle={bottomSheetConfig.text}
+      bottomSheetHeight={bottomSheetConfig.contentHeight}
+      bottomSheetContent={bottomSheetConfig.content}
+      showBottomSheet={showDisconnectSheet}
+      onCloseBottomSheet={bottomSheetConfig.handleClose}>
       <Animated.ScrollView
         style={[
           styles.accountDetailsContainer,
@@ -442,20 +487,6 @@ const AccountDetailsScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
       </Animated.ScrollView>
-
-      {/* Disconnect Confirmation Bottom Sheet */}
-      <BottomSheet
-        open={showDisconnectSheet}
-        onClose={handleCancelDisconnect}
-        title="Remove Bank"
-        height={240}>
-        <DisconnectConfirmationSheet
-          onCancel={handleCancelDisconnect}
-          onConfirm={handleConfirmDisconnect}
-          institutionName={data?.institutionName}
-          isDisconnectionInProgress={isDisconnectionInProgress}
-        />
-      </BottomSheet>
     </Content>
   );
 };

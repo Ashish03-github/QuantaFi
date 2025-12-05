@@ -5,7 +5,7 @@ import CategoryTransactionsSheet, {
   CategoryTransaction,
   CategoryTransactionsDetails,
 } from '../components/CategoryTransactionsSheet';
-import EditTransactionSheet from '../components/EditTransactionSheet';
+import {AddEditExpense} from '../../Expenses/components';
 import {scale, verticalScale} from '../../../theme/scale';
 import {
   BottomSheetType,
@@ -38,15 +38,21 @@ interface BottomSheetHelperParams {
   originalBudgetAmount: number;
   deletableBudget: IDeleteBudget;
   selectedCategoryTransactions: CategoryTransactionsDetails | null;
-  editingTransaction: CategoryTransaction | null;
-  editingTransactionAmount: string;
-  setEditingTransactionAmount: React.Dispatch<React.SetStateAction<string>>;
-  editingTransactionCategory: string;
-  setEditingTransactionCategory: React.Dispatch<React.SetStateAction<string>>;
-  editingTransactionCustomCategory: ICustomCategoryName;
-  setEditingTransactionCustomCategory: React.Dispatch<
-    React.SetStateAction<ICustomCategoryName>
-  >;
+  currentExpenseItem: {
+    _id?: string;
+    category: string;
+    expense: string;
+    merchant?: string;
+  };
+  setCurrentExpenseItem: React.Dispatch<React.SetStateAction<{
+    _id?: string;
+    category: string;
+    expense: string;
+    merchant?: string;
+  }>>;
+  merchantError: string;
+  setMerchantError: React.Dispatch<React.SetStateAction<string>>;
+  originalExpenseAmount: number;
   setCurrentBottomSheet: React.Dispatch<React.SetStateAction<BottomSheetType>>;
   handleCloseAddEditBottomSheet: () => void;
   handleSaveBudget: () => void;
@@ -59,10 +65,7 @@ interface BottomSheetHelperParams {
   handleEditBudgetFromTransactions: () => void;
   handleRefreshCategoryTransactions: () => void;
   handleEditTransaction: (transaction: CategoryTransaction) => void;
-  handleSaveTransaction: (
-    transaction: CategoryTransaction,
-    newAmount: number,
-  ) => void;
+  handleSaveTransaction: () => void;
   handleCancelEditTransaction: () => void;
   budgetId?: string;
 }
@@ -83,13 +86,11 @@ export const getBottomSheetDetails = (
     originalBudgetAmount,
     deletableBudget,
     selectedCategoryTransactions,
-    editingTransaction,
-    editingTransactionAmount,
-    setEditingTransactionAmount,
-    editingTransactionCategory,
-    setEditingTransactionCategory,
-    editingTransactionCustomCategory,
-    setEditingTransactionCustomCategory,
+    currentExpenseItem,
+    setCurrentExpenseItem,
+    merchantError,
+    setMerchantError,
+    originalExpenseAmount,
     setCurrentBottomSheet,
     handleCloseAddEditBottomSheet,
     handleSaveBudget,
@@ -119,8 +120,8 @@ export const getBottomSheetDetails = (
         currentBudgetItem.category === 'addNew'
           ? customCategoryName.error
             ? verticalScale(480)
-            : verticalScale(420)
-          : verticalScale(380);
+            : verticalScale(450)
+          : verticalScale(400);
       returnValue.content = (
         <AddEditBudget
           activeCategories={activeCategories}
@@ -186,33 +187,22 @@ export const getBottomSheetDetails = (
       break;
 
     case 'editTransaction':
-      returnValue.text = 'Edit Transaction';
+      returnValue.text = `Update expenses for ${currentExpenseItem.category}`;
       returnValue.handleClose = handleCancelEditTransaction;
-      returnValue.contentHeight =
-        editingTransactionCategory === 'addNew'
-          ? editingTransactionCustomCategory.error
-            ? verticalScale(420)
-            : verticalScale(380)
-          : verticalScale(320);
-      returnValue.content = editingTransaction ? (
-        <EditTransactionSheet
-          transaction={editingTransaction}
-          budgetId={budgetId || ''}
-          currentAmount={editingTransactionAmount}
-          currentCategory={editingTransactionCategory}
-          setCurrentAmount={setEditingTransactionAmount}
-          setCurrentCategory={setEditingTransactionCategory}
-          customCategoryName={editingTransactionCustomCategory}
-          setCustomCategoryName={setEditingTransactionCustomCategory}
+      returnValue.contentHeight = verticalScale(400);
+      returnValue.content = (
+        <AddEditExpense
           activeCategories={allCategories}
-          onCancel={handleCancelEditTransaction}
-          onSuccess={async () => {
-            await handleRefreshCategoryTransactions();
-            handleCancelEditTransaction();
-          }}
+          currentExpenseItem={currentExpenseItem}
+          setCurrentExpenseItem={setCurrentExpenseItem}
+          handleSaveExpense={handleSaveTransaction}
+          merchantError={merchantError}
+          originalAmount={originalExpenseAmount}
+          disabled={
+            !(currentExpenseItem.expense && currentExpenseItem.category) ||
+            currentExpenseItem.expense === '0'
+          }
         />
-      ) : (
-        <></>
       );
       break;
 

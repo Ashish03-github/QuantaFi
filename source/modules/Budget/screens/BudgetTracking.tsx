@@ -13,8 +13,6 @@ import {
 import {useBudgetController} from '../controllers';
 import {getBottomSheetDetails} from '../utils';
 
-export type BottomSheetType = 'addEdit' | 'delete' | 'calendar' | '';
-
 const BudgetTrackingScreen = () => {
   const {Colors} = useTheme();
   const {styles} = useBudgetStyles();
@@ -39,13 +37,11 @@ const BudgetTrackingScreen = () => {
     deletableBudget,
     selectedCategoryTransactions,
     originalBudgetAmount,
-    editingTransaction,
-    editingTransactionAmount,
-    setEditingTransactionAmount,
-    editingTransactionCategory,
-    setEditingTransactionCategory,
-    editingTransactionCustomCategory,
-    setEditingTransactionCustomCategory,
+    currentExpenseItem,
+    setCurrentExpenseItem,
+    merchantError,
+    setMerchantError,
+    originalExpenseAmount,
     shouldShowAddBtn,
 
     // Data
@@ -75,7 +71,7 @@ const BudgetTrackingScreen = () => {
     handleCategoryPress,
     handleCategoryLongPress,
     handleEditTransaction,
-    handleSaveTransaction,
+    handleSaveTransaction: handleSaveTransaction,
     handleCancelEditTransaction,
     handleBudgetTypeChange,
     handleOpenAddBudget,
@@ -142,13 +138,11 @@ const BudgetTrackingScreen = () => {
     originalBudgetAmount,
     deletableBudget,
     selectedCategoryTransactions: selectedCategoryTransactions as any,
-    editingTransaction: editingTransaction as any,
-    editingTransactionAmount,
-    setEditingTransactionAmount,
-    editingTransactionCategory,
-    setEditingTransactionCategory,
-    editingTransactionCustomCategory,
-    setEditingTransactionCustomCategory,
+    currentExpenseItem,
+    setCurrentExpenseItem,
+    merchantError,
+    setMerchantError,
+    originalExpenseAmount,
     setCurrentBottomSheet,
     handleCloseAddEditBottomSheet,
     handleSaveBudget,
@@ -158,18 +152,19 @@ const BudgetTrackingScreen = () => {
     handleEditBudgetFromTransactions,
     handleRefreshCategoryTransactions,
     handleEditTransaction: handleEditTransaction as any,
-    handleSaveTransaction: handleSaveTransaction as any,
+    handleSaveTransaction,
     handleCancelEditTransaction,
     budgetId: budgetData?.budget._id,
   });
 
   return (
     <Content
+      containerPadding={0}
       headerText="Budget Tracking"
       bottomSheetTitle={bottomSheetConfig.text}
-      bottomSheetHeight={bottomSheetConfig.contentHeight}
-      bottomSheetContent={bottomSheetConfig.content}
       showBottomSheet={currentButtomSheet !== ''}
+      bottomSheetContent={bottomSheetConfig.content}
+      bottomSheetHeight={bottomSheetConfig.contentHeight}
       onCloseBottomSheet={bottomSheetConfig.handleClose}>
       <View style={{flex: 1}}>
         <BudgetData

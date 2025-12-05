@@ -1,5 +1,3 @@
-import { View, Text } from 'react-native'
-import React from 'react'
 import useApi from '../../../hooks/useApi'
 import { useToast } from '../../../hooks'
 

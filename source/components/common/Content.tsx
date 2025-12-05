@@ -91,6 +91,12 @@ const Content: FC<ContentProps> = props => {
   const firstNameMissing = userProfile && !userProfile.firstName;
   const phoneMissing = userProfile && !userProfile.phoneNumber;
 
+  // Check if any bottom sheet is open
+  const isBottomSheetOpen =
+    !loginReducer.userDetails?.emailVerified ||
+    showSaveInfoSheet ||
+    (props.showBottomSheet && props.bottomSheetTitle);
+
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
       dispatch(getLoggedinUserDetails());
@@ -150,8 +156,8 @@ const Content: FC<ContentProps> = props => {
             : bottomTabs.includes(route.name) && !props.bottomButtonLabel
             ? 100
             : props.bottomButtonLabel
-            ? 130
-            : 50,
+            ? 150
+            : 80,
         }}
         enableOnAndroid={true}
         extraScrollHeight={100}
@@ -169,7 +175,7 @@ const Content: FC<ContentProps> = props => {
       </KeyboardAwareScrollView>
 
       {/* Banner Ad - Fixed at bottom */}
-      {!keyboardOpen && (
+      {!keyboardOpen && !isBottomSheetOpen && (
         <View
           pointerEvents="box-none"
           style={[
@@ -185,8 +191,11 @@ const Content: FC<ContentProps> = props => {
               ? styles.bannerAdWithBottomButton
               : styles.bannerAdDefault,
           ]}>
-          <View pointerEvents="auto">
-            <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
+          <View pointerEvents="auto" style={styles.bannerAdWrapper}>
+            <BannerAdComponent
+              adUnitId={adUnits.dashboardBanner}
+              containerStyle={styles.bannerAdComponentStyle}
+            />
           </View>
         </View>
       )}
@@ -265,7 +274,16 @@ const stylesFn = (
       left: 0,
       right: 0,
       backgroundColor: 'transparent',
-      zIndex: 1,
+      zIndex: 0, // Lower than bottom sheet (zIndex: 200/1001)
+      elevation: 0, // Android: ensure banner stays below bottom sheet (elevation: 200/1001)
+    },
+    bannerAdWrapper: {
+      zIndex: 0,
+      elevation: 0, // Android: ensure wrapper stays below bottom sheet
+    },
+    bannerAdComponentStyle: {
+      zIndex: 0,
+      elevation: 0, // Android: ensure banner component stays below bottom sheet
     },
     bannerAdWithBottomTab: {
       bottom: verticalScale(80),
