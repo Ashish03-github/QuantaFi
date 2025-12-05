@@ -266,8 +266,19 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     [onCategoryLongPress],
   );
 
+  // Generate dummy data when no data is available
+  const dummyData = useMemo(() => {
+    return [
+      {category: 'Groceries', totalSpent: 0, budgeted: 0},
+      {category: 'Utilities', totalSpent: 0, budgeted: 0},
+      {category: 'Transportation', totalSpent: 0, budgeted: 0},
+      {category: 'Dining', totalSpent: 0, budgeted: 0},
+      {category: 'Shopping', totalSpent: 0, budgeted: 0},
+    ];
+  }, []);
+
   const victoryData = useMemo(() => {
-    const dataToUse = displayData && displayData.length > 0 ? displayData : [];
+    const dataToUse = displayData && displayData.length > 0 ? displayData : dummyData;
     return dataToUse.map((item: CategoryWithTransactions | any) => {
       const actualSpent = item.totalSpent || 0;
       const budgeted = item.budgeted || 0;
@@ -295,7 +306,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         originalItem: item,
       };
     });
-  }, [displayData, Colors, getBarColor, budgetId]);
+  }, [displayData, Colors, getBarColor, budgetId, dummyData]);
 
   const maxValue = useMemo(() => {
     if (!victoryData || !Array.isArray(victoryData) || victoryData.length === 0)
@@ -305,7 +316,12 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       .filter((v: number) => !isNaN(v) && isFinite(v));
     if (values.length === 0) return 1000;
     const maxVal = Math.max(...values);
-    return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
+    // Round up to nearest 100 for clean y-axis increments
+    if (maxVal > 0) {
+      const rounded = Math.ceil(maxVal * 1.2 / 100) * 100;
+      return rounded > 0 ? rounded : 1000;
+    }
+    return 1000;
   }, [victoryData]);
 
   const BARS_TO_SHOW = 5;
@@ -419,101 +435,100 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     };
   }, []);
 
+  const hasRealData = displayData && displayData.length > 0;
+  const CHART_HEIGHT = verticalScale(280);
+
   return (
     <View>
-      {/* Bar Chart */}
-      {victoryData && victoryData.length > 0 ? (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={categoryStyles.scrollContent}
-          style={[categoryStyles.scrollView]}>
-          <View style={[categoryStyles.chartWrapper, {width: chartWidth}]}>
-            <VictoryChart
-              width={chartWidth}
-              domainPadding={{
-                x: [scale(50), BAR_SPACING],
-                y: verticalScale(40),
+      {/* Bar Chart - Always show chart with axes */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={categoryStyles.scrollContent}
+        style={[categoryStyles.scrollView]}>
+        <View style={[categoryStyles.chartWrapper, {width: chartWidth}]}>
+          <VictoryChart
+            width={chartWidth}
+            height={CHART_HEIGHT}
+            domainPadding={{
+              x: [scale(50), BAR_SPACING],
+              y: verticalScale(40),
+            }}
+            domain={{y: [0, maxValue]}}
+            padding={{
+              left: CHART_PADDING_LEFT,
+              right: CHART_PADDING_RIGHT,
+              top: scale(20),
+              bottom: scale(30),
+            }}>
+            <VictoryAxis
+              dependentAxis
+              tickFormat={t => `$${t}`}
+              style={{
+                axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
+                ticks: {
+                  stroke: Colors.lightGrey || '#6C6C6C',
+                  strokeWidth: 1,
+                },
+                tickLabels: {
+                  fill: Colors.lightGrey,
+                  ...Fonts.font400,
+                  ...Fonts.sz8,
+                },
               }}
-              domain={{y: [1, maxValue]}}
-              padding={{
-                left: CHART_PADDING_LEFT,
-                right: CHART_PADDING_RIGHT,
-                top: scale(20),
-                bottom: scale(30),
-              }}>
-              <VictoryAxis
-                dependentAxis
-                tickFormat={t => `$${t}`}
+            />
+
+            <VictoryAxis
+              tickFormat={t => t}
+              style={{
+                axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
+                ticks: {
+                  stroke: Colors.lightGrey || '#6C6C6C',
+                  strokeWidth: 1,
+                },
+                tickLabels: {
+                  fill: Colors.lightGrey,
+                  ...Fonts.font400,
+                  ...Fonts.sz8,
+                },
+              }}
+            />
+
+            <VictoryGroup offset={0}>
+              <VictoryBar
+                data={victoryData}
+                barWidth={BAR_WIDTH}
+                cornerRadius={5}
                 style={{
-                  axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
-                  ticks: {
-                    stroke: Colors.lightGrey || '#6C6C6C',
-                    strokeWidth: 1,
-                  },
-                  tickLabels: {
-                    fill: Colors.lightGrey,
-                    ...Fonts.font400,
-                    ...Fonts.sz8,
+                  data: {
+                    fill: ({datum}: any) => datum.color,
+                    opacity: hasRealData ? 1 : 0, // Hide bars when showing dummy data
                   },
                 }}
-              />
-
-              <VictoryAxis
-                tickFormat={t => t}
-                style={{
-                  axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
-                  ticks: {
-                    stroke: Colors.lightGrey || '#6C6C6C',
-                    strokeWidth: 1,
-                  },
-                  tickLabels: {
-                    fill: Colors.lightGrey,
-                    ...Fonts.font400,
-                    ...Fonts.sz8,
-                  },
+                labels={({datum}: any) =>
+                  hasRealData ? `$${datum.actualSpent?.toFixed(0) || 0}` : ''
+                }
+                labelComponent={
+                  <VictoryLabel
+                    dy={-5}
+                    style={{
+                      fill: Colors.lightGrey,
+                      ...Fonts.font400,
+                      ...Fonts.sz8,
+                    }}
+                  />
+                }
+                events={hasRealData ? [createBarPressHandler()] : undefined}
+                animate={{
+                  duration: 400,
+                  onLoad: {duration: 400},
+                  easing: 'bounceOut',
                 }}
               />
-
-              <VictoryGroup offset={0}>
-                <VictoryBar
-                  data={victoryData}
-                  barWidth={BAR_WIDTH}
-                  cornerRadius={5}
-                  style={{
-                    data: {
-                      fill: ({datum}: any) => datum.color,
-                    },
-                  }}
-                  labels={({datum}: any) =>
-                    `$${datum.actualSpent?.toFixed(0) || 0}`
-                  }
-                  labelComponent={
-                    <VictoryLabel
-                      dy={-5}
-                      style={{
-                        fill: Colors.lightGrey,
-                        ...Fonts.font400,
-                        ...Fonts.sz8,
-                      }}
-                    />
-                  }
-                  events={[createBarPressHandler()]}
-                  animate={{
-                    duration: 400,
-                    onLoad: {duration: 400},
-                    easing: 'bounceOut',
-                  }}
-                />
-              </VictoryGroup>
-            </VictoryChart>
-          </View>
-        </ScrollView>
-      ) : (
-        <View style={categoryStyles.noDataContainer}>
-          <Text style={styles.nodata}>No category data available</Text>
+            </VictoryGroup>
+          </VictoryChart>
         </View>
-      )}
+      </ScrollView>
 
       <Text
         style={[categoryStyles.statusLabel, {...Fonts.font500, ...Fonts.sz12}]}>
@@ -561,11 +576,6 @@ const categoryStyles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 10,
     fontWeight: '500',
-  },
-  noDataContainer: {
-    height: verticalScale(280),
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   statusLegendRow: {
     marginTop: scale(5),

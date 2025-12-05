@@ -106,13 +106,24 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     return map;
   }, [previousMonthData]);
 
+  // Generate dummy data when no data is available
+  const dummyComparisonData = useMemo(() => {
+    return [
+      {category: 'Groceries', totalSpent: 0, budgeted: 0, categoryId: 'dummy-1'},
+      {category: 'Utilities', totalSpent: 0, budgeted: 0, categoryId: 'dummy-2'},
+      {category: 'Transportation', totalSpent: 0, budgeted: 0, categoryId: 'dummy-3'},
+      {category: 'Dining', totalSpent: 0, budgeted: 0, categoryId: 'dummy-4'},
+      {category: 'Shopping', totalSpent: 0, budgeted: 0, categoryId: 'dummy-5'},
+    ];
+  }, []);
+
   // Prepare Victory chart data for current month
   const currentMonthVictoryData = useMemo(() => {
-    if (!currentMonthData || currentMonthData.length === 0) {
-      return [];
-    }
+    const dataToUse = currentMonthData && currentMonthData.length > 0 
+      ? currentMonthData 
+      : dummyComparisonData;
 
-    return currentMonthData.map((item: CategoryWithTransactions) => {
+    return dataToUse.map((item: CategoryWithTransactions) => {
       const currentSpent = item.totalSpent || 0;
       const currentBudget = item.budgeted || 0;
       const previousItem = previousMonthMap.get(
@@ -158,8 +169,10 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         changeColor = Colors.orange || '#FF7B01';
       }
 
-      // Fix for VictoryBar NaN issue: ensure y is always > y0
-      const yValue = currentSpent === 0 ? 0.01 : currentSpent;
+      // For empty state (dummy data), set y to 0 to ensure clean empty graph
+      // For real data with 0 spent, use 0.01 to avoid VictoryBar NaN issues
+      const isDummyData = !currentMonthData || currentMonthData.length === 0;
+      const yValue = isDummyData ? 0 : (currentSpent === 0 ? 0.01 : currentSpent);
 
       return {
         x: label || item.category,
@@ -170,15 +183,15 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         originalItem: item,
       };
     });
-  }, [currentMonthData, previousMonthMap, Colors]);
+  }, [currentMonthData, previousMonthMap, Colors, dummyComparisonData]);
 
   const previousMonthVictoryData = useMemo(() => {
     // Get current month categories for alignment
-    if (!currentMonthData || currentMonthData.length === 0) {
-      return [];
-    }
+    const dataToUse = currentMonthData && currentMonthData.length > 0 
+      ? currentMonthData 
+      : dummyComparisonData;
 
-    return currentMonthData.map((item: CategoryWithTransactions) => {
+    return dataToUse.map((item: CategoryWithTransactions) => {
       // Look up the previous month value for this category
       const previousItem = previousMonthMap.get(
         item.categoryId || item.category,
@@ -229,9 +242,10 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         changeColor = Colors.orange || '#FF7B01';
       }
 
-      // Fix for VictoryBar NaN issue: ensure y is always > y0
-      // When y === y0 (both 0), VictoryBar causes NaN errors in release mode
-      const yValue = previousSpent === 0 ? 0.01 : previousSpent;
+      // For empty state (dummy data), set y to 0 to ensure clean empty graph
+      // For real data with 0 spent, use 0.01 to avoid VictoryBar NaN issues
+      const isDummyData = !currentMonthData || currentMonthData.length === 0;
+      const yValue = isDummyData ? 0 : (previousSpent === 0 ? 0.01 : previousSpent);
 
       return {
         x: label || item.category,
@@ -243,20 +257,30 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
         originalItem: previousItem || item, // Use previous item if available
       };
     });
-  }, [currentMonthData, previousMonthMap, Colors]);
+  }, [currentMonthData, previousMonthMap, Colors, dummyComparisonData]);
 
   const maxValue = useMemo(() => {
+    // If no real data, use default max value for empty state
+    if (!currentMonthData || currentMonthData.length === 0) {
+      return 1000;
+    }
+    
     const allValues: number[] = [];
     currentMonthVictoryData.forEach((item: any) => {
-      if (item.y) allValues.push(item.y);
+      if (item.y && item.y > 0) allValues.push(item.y);
     });
     previousMonthVictoryData.forEach((item: any) => {
-      if (item.y) allValues.push(item.y);
+      if (item.y && item.y > 0) allValues.push(item.y);
     });
     if (allValues.length === 0) return 1000;
     const maxVal = Math.max(...allValues);
-    return maxVal > 0 ? Math.ceil(maxVal * 1.2) : 1000;
-  }, [currentMonthVictoryData, previousMonthVictoryData]);
+    // Round up to nearest 100 for clean y-axis increments
+    if (maxVal > 0) {
+      const rounded = Math.ceil(maxVal * 1.2 / 100) * 100;
+      return rounded > 0 ? rounded : 1000;
+    }
+    return 1000;
+  }, [currentMonthVictoryData, previousMonthVictoryData, currentMonthData]);
 
   // Get chart configuration from shared config
   const chartConfig = useMemo(
@@ -277,6 +301,9 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     }
     return calculatedWidth;
   }, [currentMonthVictoryData.length, chartConfig]);
+
+  const hasRealData = currentMonthData && currentMonthData.length > 0;
+  const CHART_HEIGHT = verticalScale(280);
 
   // Create event handler for bar press - only if onCategoryPress is provided
   const createBarPressHandler = useCallback(
@@ -310,96 +337,91 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
 
   return (
     <View>
-      {/* Comparison Bar Chart */}
-      {currentMonthVictoryData && currentMonthVictoryData.length > 0 ? (
-        <View style={comparisonStyles.chartWrapper}>
-          <ScrollView
-            horizontal
-            bounces={false}
-            nestedScrollEnabled={true}
-            alwaysBounceHorizontal={false}
-            style={comparisonStyles.scrollView}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={comparisonStyles.scrollContent}>
-            <VictoryChart
-              width={chartWidth}
-              domainPadding={chartConfig.domainPadding}
-              domain={{y: [1, maxValue]}}
-              padding={chartConfig.padding}>
-              {/* Y-Axis */}
-              <VictoryAxis
-                dependentAxis
-                tickFormat={chartConfig.yAxis.tickFormat}
-                style={chartConfig.yAxis.style}
+      {/* Comparison Bar Chart - Always show chart with axes */}
+      <View style={comparisonStyles.chartWrapper}>
+        <ScrollView
+          horizontal
+          bounces={false}
+          nestedScrollEnabled={true}
+          alwaysBounceHorizontal={false}
+          style={comparisonStyles.scrollView}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={comparisonStyles.scrollContent}>
+          <VictoryChart
+            width={chartWidth}
+            height={CHART_HEIGHT}
+            domainPadding={chartConfig.domainPadding}
+            domain={{y: [0, maxValue]}}
+            padding={chartConfig.padding}>
+            {/* Y-Axis */}
+            <VictoryAxis
+              dependentAxis
+              tickFormat={chartConfig.yAxis.tickFormat}
+              style={chartConfig.yAxis.style}
+            />
+
+            {/* X-Axis */}
+            <VictoryAxis
+              tickFormat={chartConfig.xAxis.tickFormat}
+              style={chartConfig.xAxis.style}
+            />
+
+            <VictoryGroup offset={chartConfig.bar.offset}>
+              {/* Previous Month Bar (Teal) */}
+              <VictoryBar
+                data={previousMonthVictoryData}
+                barWidth={chartConfig.bar.width}
+                cornerRadius={4}
+                style={{
+                  data: {
+                    fill: Colors.primaryColor,
+                    opacity: hasRealData ? 1 : 0, // Hide bars when showing dummy data
+                  },
+                }}
+                labels={({datum}: any) => (hasRealData ? datum.changeText : '') || ''}
+                labelComponent={
+                  <VictoryLabel
+                    dy={chartConfig.label.dy}
+                    style={{
+                      fill: ({datum}: any) =>
+                        datum.changeColor || Colors.primaryColor,
+                      ...Fonts.font400,
+                      ...Fonts.sz8,
+                    }}
+                  />
+                }
+                animate={chartConfig.animation}
               />
 
-              {/* X-Axis */}
-              <VictoryAxis
-                tickFormat={chartConfig.xAxis.tickFormat}
-                style={chartConfig.xAxis.style}
+              {/* Current Month Bar */}
+              <VictoryBar
+                data={currentMonthVictoryData}
+                barWidth={chartConfig.bar.width}
+                cornerRadius={4}
+                style={{
+                  data: {
+                    fill: Colors.backgroundColor2,
+                    opacity: hasRealData ? 1 : 0, // Hide bars when showing dummy data
+                  },
+                }}
+                labels={({datum}: any) => (hasRealData ? datum.changeText : '') || ''}
+                labelComponent={
+                  <VictoryLabel
+                    dy={chartConfig.label.dy}
+                    style={{
+                      fill: ({datum}: any) =>
+                        datum.changeColor || Colors.backgroundColor2,
+                      ...Fonts.font400,
+                      ...Fonts.sz8,
+                    }}
+                  />
+                }
+                animate={chartConfig.animation}
               />
-
-              <VictoryGroup offset={chartConfig.bar.offset}>
-                {/* Current Month Bar (Teal) */}
-                <VictoryBar
-                  data={previousMonthVictoryData}
-                  barWidth={chartConfig.bar.width}
-                  cornerRadius={4}
-                  style={{
-                    data: {
-                      fill: Colors.primaryColor,
-                    },
-                  }}
-                  labels={({datum}: any) => datum.changeText || ''}
-                  labelComponent={
-                    <VictoryLabel
-                      dy={chartConfig.label.dy}
-                      style={{
-                        fill: ({datum}: any) =>
-                          datum.changeColor || Colors.primaryColor,
-                        ...Fonts.font400,
-                        ...Fonts.sz8,
-                      }}
-                    />
-                  }
-                  // {...(onCategoryPress && {events: [createBarPressHandler()]})}
-                  animate={chartConfig.animation}
-                />
-
-                {/* Previous Month Bar */}
-                <VictoryBar
-                  data={currentMonthVictoryData}
-                  barWidth={chartConfig.bar.width}
-                  cornerRadius={4}
-                  style={{
-                    data: {
-                      fill: Colors.backgroundColor2,
-                    },
-                  }}
-                  labels={({datum}: any) => datum.changeText || ''}
-                  labelComponent={
-                    <VictoryLabel
-                      dy={chartConfig.label.dy}
-                      style={{
-                        fill: ({datum}: any) =>
-                          datum.changeColor || Colors.backgroundColor2,
-                        ...Fonts.font400,
-                        ...Fonts.sz8,
-                      }}
-                    />
-                  }
-                  // {...(onCategoryPress && {events: [createBarPressHandler()]})}
-                  animate={chartConfig.animation}
-                />
-              </VictoryGroup>
-            </VictoryChart>
-          </ScrollView>
-        </View>
-      ) : (
-        <View style={comparisonStyles.noDataContainer}>
-          <Text style={styles.nodata}>No comparison data available</Text>
-        </View>
-      )}
+            </VictoryGroup>
+          </VictoryChart>
+        </ScrollView>
+      </View>
 
       {/* Legend */}
       <Text style={comparisonStyles.statusLabel}>status</Text>
@@ -451,11 +473,6 @@ const comparisonStyles = StyleSheet.create({
   changeLabelText: {
     fontSize: 10,
     fontWeight: '500',
-  },
-  noDataContainer: {
-    height: verticalScale(150),
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   legendRow: {
     marginTop: scale(5),
