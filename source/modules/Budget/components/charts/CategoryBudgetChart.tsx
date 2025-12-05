@@ -20,145 +20,6 @@ import {
 } from 'victory-native';
 import useGetCategoryTransactions from '../../hooks/useGetCategoryTransactions';
 
-// Generate dummy transactions for a category
-const generateDummyTransactions = (
-  category: string,
-  totalSpent: number,
-): CategoryTransaction[] => {
-  const merchantsByCategory: Record<string, string[]> = {
-    Groceries: ['Whole Foods', 'Walmart', 'Target', 'Kroger', 'Safeway'],
-    Utilities: [
-      'Electric Company',
-      'Water Department',
-      'Gas Company',
-      'Internet Provider',
-    ],
-    Shopping: ['Amazon', 'Best Buy', 'Nike', 'Zara', "Macy's"],
-    Entertainment: [
-      'Netflix',
-      'Spotify',
-      'Movie Theater',
-      'Concert Hall',
-      'Theme Park',
-    ],
-    Transportation: [
-      'Uber',
-      'Lyft',
-      'Gas Station',
-      'Parking',
-      'Public Transit',
-    ],
-    Dining: [
-      "McDonald's",
-      'Starbucks',
-      'Olive Garden',
-      'Local Restaurant',
-      'Food Delivery',
-    ],
-    Healthcare: [
-      'Pharmacy',
-      "Doctor's Office",
-      'Hospital',
-      'Dental Clinic',
-      'Lab',
-    ],
-    Education: [
-      'Bookstore',
-      'Online Course',
-      'University',
-      'Tutoring',
-      'Supplies',
-    ],
-  };
-
-  const tagsByCategory: Record<string, string[]> = {
-    Groceries: ['Food', 'Household', 'Essentials'],
-    Utilities: ['Bill', 'Service', 'Monthly'],
-    Shopping: ['Retail', 'Online', 'Clothing'],
-    Entertainment: ['Subscription', 'Event', 'Leisure'],
-    Transportation: ['Ride', 'Fuel', 'Parking'],
-    Dining: ['Restaurant', 'Fast Food', 'Coffee'],
-    Healthcare: ['Medical', 'Prescription', 'Appointment'],
-    Education: ['Course', 'Books', 'Supplies'],
-  };
-
-  const merchants = merchantsByCategory[category] || [
-    'Merchant 1',
-    'Merchant 2',
-    'Merchant 3',
-  ];
-  const tags = tagsByCategory[category] || ['General', 'Other', 'Misc'];
-
-  // If totalSpent is 0 or very small, create a single small transaction
-  if (totalSpent <= 0) {
-    return [
-      {
-        id: `dummy-${category.toLowerCase()}-1`,
-        merchant: merchants[0],
-        amount: 0,
-        date: new Date().toISOString(),
-        tag: tags[0],
-      },
-    ];
-  }
-
-  // Generate 5-8 transactions
-  const numTransactions = Math.floor(Math.random() * 4) + 5;
-  const transactions: CategoryTransaction[] = [];
-  let remainingAmount = totalSpent;
-
-  // Generate dates for the last 30 days
-  const today = new Date();
-  const dates: Date[] = [];
-  for (let i = 0; i < numTransactions; i++) {
-    const daysAgo = Math.floor(Math.random() * 30);
-    const date = new Date(today);
-    date.setDate(date.getDate() - daysAgo);
-    dates.push(date);
-  }
-  dates.sort((a, b) => b.getTime() - a.getTime()); // Sort descending (newest first)
-
-  for (let i = 0; i < numTransactions; i++) {
-    // Calculate amount (distribute remaining amount, last transaction gets the rest)
-    let amount: number;
-    if (i === numTransactions - 1) {
-      // Last transaction gets all remaining amount
-      amount = Math.max(remainingAmount, 10); // Ensure minimum $10
-    } else {
-      const minForOthers = (numTransactions - i - 1) * 20;
-      const available = Math.max(remainingAmount - minForOthers, 0);
-      if (available <= 0) {
-        amount = 20; // Minimum amount
-      } else {
-        const maxPercent = Math.min(0.3, available / remainingAmount);
-        const percent = 0.1 + Math.random() * (maxPercent - 0.1);
-        amount = Math.max(Math.floor(remainingAmount * percent), 20);
-      }
-    }
-    remainingAmount -= amount;
-
-    const merchant = merchants[Math.floor(Math.random() * merchants.length)];
-    const tag = tags[Math.floor(Math.random() * tags.length)];
-
-    transactions.push({
-      id: `dummy-${category.toLowerCase()}-${i + 1}`,
-      merchant,
-      amount: Math.round(amount * 100) / 100,
-      date: dates[i].toISOString(),
-      tag,
-    });
-  }
-
-  if (transactions.length > 0 && Math.abs(remainingAmount) > 0.01) {
-    transactions[transactions.length - 1].amount =
-      Math.round(
-        (transactions[transactions.length - 1].amount + remainingAmount) * 100,
-      ) / 100;
-  }
-
-  return transactions;
-};
-
 interface CategoryWithTransactions extends CategoryExpenditure {
   transactions?: CategoryTransaction[];
 }
@@ -208,10 +69,9 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       }
 
       if (!budgetId || !item.categoryId) {
-        const transactions =
-          item.transactions && item.transactions.length > 0
-            ? item.transactions
-            : generateDummyTransactions(item.category, item.totalSpent || 0);
+        const transactions = item.transactions && item.transactions.length > 0
+          ? item.transactions
+          : [];
 
         onCategoryPress?.({
           category: item.category,
@@ -232,10 +92,9 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
           transactions: result.transactions,
         });
       } else {
-        const transactions =
-          item.transactions && item.transactions.length > 0
-            ? item.transactions
-            : generateDummyTransactions(item.category, item.totalSpent || 0);
+        const transactions = item.transactions && item.transactions.length > 0
+          ? item.transactions
+          : [];
 
         onCategoryPress?.({
           category: item.category,

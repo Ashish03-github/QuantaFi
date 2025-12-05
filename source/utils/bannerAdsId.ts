@@ -92,7 +92,8 @@ const getProductionAdUnitId = (androidId: string, iosId: string): string => {
 
 // Helper function to ensure production IDs are always used in production
 const getAdUnitId = (androidId: string, iosId: string): string => {
-    if (isDev) {
+    // isDev
+    if (true) {
         return TestIds.ADAPTIVE_BANNER;
     }
     const productionId = getProductionAdUnitId(androidId, iosId);

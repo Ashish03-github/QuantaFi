@@ -397,11 +397,11 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
       setIsLoading(false);
       if (!alertShownRef.current.missingId) {
         alertShownRef.current.missingId = true;
-        Alert.alert(
-          'Ad Configuration Error',
-          `The advertisement will not be visible on screen.\n\nReason: Ad unit ID is missing or empty.\n\nThe ad component requires a valid ad unit ID to display advertisements.\n\nPlease check your ad configuration and ensure the ad unit ID is properly set.`,
-          [{text: 'OK'}],
-        );
+        // Alert.alert(
+        //   'Ad Configuration Error',
+        //   `The advertisement will not be visible on screen.\n\nReason: Ad unit ID is missing or empty.\n\nThe ad component requires a valid ad unit ID to display advertisements.\n\nPlease check your ad configuration and ensure the ad unit ID is properly set.`,
+        //   [{text: 'OK'}],
+        // );
       }
       return;
     }
@@ -430,11 +430,11 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
         // Show alert for test ID in production
         if (!alertShownRef.current.missingId) {
           alertShownRef.current.missingId = true;
-          Alert.alert(
-            'Ad Configuration Error',
-            `The advertisement will not be visible on screen.\n\nReason: Test ad unit ID detected in production build. Test IDs are not allowed in production releases.\n\nPlease use production ad unit IDs that start with "ca-app-pub-".\n\nCurrent ID: ${adUnitId}`,
-            [{text: 'OK'}],
-          );
+          // Alert.alert(
+          //   'Ad Configuration Error',
+          //   `The advertisement will not be visible on screen.\n\nReason: Test ad unit ID detected in production build. Test IDs are not allowed in production releases.\n\nPlease use production ad unit IDs that start with "ca-app-pub-".\n\nCurrent ID: ${adUnitId}`,
+          //   [{text: 'OK'}],
+          // );
         }
         return;
       }
@@ -450,11 +450,11 @@ const BannerAdComponent: React.FC<BannerAdComponentProps> = ({
         // Show alert for invalid format
         if (!alertShownRef.current.missingId) {
           alertShownRef.current.missingId = true;
-          Alert.alert(
-            'Ad Configuration Error',
-            `The advertisement will not be visible on screen.\n\nReason: Invalid ad unit ID format. Production ad IDs must start with "ca-app-pub-".\n\nCurrent ID: ${adUnitId}\n\nPlease verify your ad unit ID configuration.`,
-            [{text: 'OK'}],
-          );
+          // Alert.alert(
+          //   'Ad Configuration Error',
+          //   `The advertisement will not be visible on screen.\n\nReason: Invalid ad unit ID format. Production ad IDs must start with "ca-app-pub-".\n\nCurrent ID: ${adUnitId}\n\nPlease verify your ad unit ID configuration.`,
+          //   [{text: 'OK'}],
+          // );
         }
         return;
       }
