@@ -1,13 +1,7 @@
-/**
- * AccountDetailsScreen (Refactored)
- * Displays detailed information about a connected bank institution
- * Includes accounts list, transactions, sync status, and import functionality
- */
-
 import {View, ScrollView, Animated, TouchableOpacity, Text} from 'react-native';
 import React, {useState, useRef, useEffect, useCallback} from 'react';
 import {Content} from '../../../components/common';
-import {InstitutionConnection, HistoricalImportRequest} from '../types';
+import {InstitutionConnection} from '../types';
 import {
   RouteProp,
   useRoute,

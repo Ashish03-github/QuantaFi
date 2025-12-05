@@ -125,8 +125,6 @@ const generateDummyTransactions = (
       // Last transaction gets all remaining amount
       amount = Math.max(remainingAmount, 10); // Ensure minimum $10
     } else {
-      // Random amount between 10% and 30% of remaining, minimum $20
-      // Ensure we leave enough for remaining transactions
       const minForOthers = (numTransactions - i - 1) * 20;
       const available = Math.max(remainingAmount - minForOthers, 0);
       if (available <= 0) {
@@ -266,20 +264,24 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     [onCategoryLongPress],
   );
 
-  // Generate dummy data when no data is available
-  const dummyData = useMemo(() => {
-    return [
-      {category: 'Groceries', totalSpent: 0, budgeted: 0},
-      {category: 'Utilities', totalSpent: 0, budgeted: 0},
-      {category: 'Transportation', totalSpent: 0, budgeted: 0},
-      {category: 'Dining', totalSpent: 0, budgeted: 0},
-      {category: 'Shopping', totalSpent: 0, budgeted: 0},
-    ];
-  }, []);
+  // Dummy categories for x-axis when no data
+  const dummyCategories = useMemo(
+    () => [
+      'Groceries',
+      'Entertainment',
+      'Transportation',
+      'Dining',
+      'Shopping',
+    ],
+    [],
+  );
 
   const victoryData = useMemo(() => {
-    const dataToUse = displayData && displayData.length > 0 ? displayData : dummyData;
-    return dataToUse.map((item: CategoryWithTransactions | any) => {
+    if (!displayData || displayData.length === 0) {
+      // Return empty array when no data - this will show only axes without labels
+      return [];
+    }
+    return displayData.map((item: CategoryWithTransactions | any) => {
       const actualSpent = item.totalSpent || 0;
       const budgeted = item.budgeted || 0;
       const color = getBarColor(actualSpent, budgeted);
@@ -295,7 +297,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         }
       }
 
-      const yValue = actualSpent === 0 ? 0.01 : actualSpent;
+      const yValue = budgeted === 0 ? 0.01 : budgeted;
 
       return {
         x: label || item.category,
@@ -306,7 +308,9 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         originalItem: item,
       };
     });
-  }, [displayData, Colors, getBarColor, budgetId, dummyData]);
+  }, [displayData, Colors, getBarColor]);
+
+  console.log('Victory Data:', victoryData);
 
   const maxValue = useMemo(() => {
     if (!victoryData || !Array.isArray(victoryData) || victoryData.length === 0)
@@ -318,7 +322,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
     const maxVal = Math.max(...values);
     // Round up to nearest 100 for clean y-axis increments
     if (maxVal > 0) {
-      const rounded = Math.ceil(maxVal * 1.2 / 100) * 100;
+      const rounded = Math.ceil((maxVal * 1.2) / 100) * 100;
       return rounded > 0 ? rounded : 1000;
     }
     return 1000;
@@ -331,6 +335,12 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
   const CHART_PADDING_RIGHT = scale(16);
   const MIN_CHART_WIDTH = SCREEN_WIDTH - scale(20);
 
+  // Dynamic padding based on number of items
+  const domainPaddingX = useMemo((): [number, number] => {
+    const itemCount = victoryData?.length || 0;
+    return [scale(50), BAR_SPACING];
+  }, [victoryData]);
+
   const visibleWidth = useMemo(() => {
     return (
       CHART_PADDING_LEFT +
@@ -342,10 +352,20 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
   const chartWidth = useMemo(() => {
     if (!victoryData || victoryData.length === 0) return visibleWidth;
+    const itemCount = victoryData.length;
+    if (itemCount <= 3) {
+      const calculatedWidth =
+        CHART_PADDING_LEFT +
+        itemCount * BAR_WIDTH +
+        (itemCount - 1) * BAR_SPACING +
+        CHART_PADDING_RIGHT;
+      return Math.max(calculatedWidth, visibleWidth);
+    }
+    // For more items, use original calculation
     const calculatedWidth =
       CHART_PADDING_LEFT +
-      victoryData.length * BAR_WIDTH +
-      (victoryData.length - 1) * BAR_SPACING + // Spacing between bars
+      itemCount * BAR_WIDTH +
+      (itemCount - 1) * BAR_SPACING +
       CHART_PADDING_RIGHT;
     return Math.max(calculatedWidth, visibleWidth);
   }, [victoryData, visibleWidth]);
@@ -437,6 +457,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
   const hasRealData = displayData && displayData.length > 0;
   const CHART_HEIGHT = verticalScale(280);
+  // console.log('Rendering CategoryBudgetChart with data:', displayData);
 
   return (
     <View>
@@ -446,18 +467,18 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={categoryStyles.scrollContent}
         style={[categoryStyles.scrollView]}>
-        <View style={[categoryStyles.chartWrapper, {width: chartWidth}]}>
+        <View style={[categoryStyles.chartWrapper]}>
           <VictoryChart
             width={chartWidth}
             height={CHART_HEIGHT}
             domainPadding={{
-              x: [scale(50), BAR_SPACING],
+              x: domainPaddingX,
               y: verticalScale(40),
             }}
             domain={{y: [0, maxValue]}}
             padding={{
               left: CHART_PADDING_LEFT,
-              right: CHART_PADDING_RIGHT,
+              // right: CHART_PADDING_RIGHT,
               top: scale(20),
               bottom: scale(30),
             }}>
@@ -480,6 +501,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
             <VictoryAxis
               tickFormat={t => t}
+              tickValues={hasRealData ? undefined : dummyCategories}
               style={{
                 axis: {stroke: Colors.grey || '#6C6C6C', strokeWidth: 1},
                 ticks: {
@@ -494,38 +516,40 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
               }}
             />
 
-            <VictoryGroup offset={0}>
-              <VictoryBar
-                data={victoryData}
-                barWidth={BAR_WIDTH}
-                cornerRadius={5}
-                style={{
-                  data: {
-                    fill: ({datum}: any) => datum.color,
-                    opacity: hasRealData ? 1 : 0, // Hide bars when showing dummy data
-                  },
-                }}
-                labels={({datum}: any) =>
-                  hasRealData ? `$${datum.actualSpent?.toFixed(0) || 0}` : ''
-                }
-                labelComponent={
-                  <VictoryLabel
-                    dy={-5}
-                    style={{
-                      fill: Colors.lightGrey,
-                      ...Fonts.font400,
-                      ...Fonts.sz8,
-                    }}
-                  />
-                }
-                events={hasRealData ? [createBarPressHandler()] : undefined}
-                animate={{
-                  duration: 400,
-                  onLoad: {duration: 400},
-                  easing: 'bounceOut',
-                }}
-              />
-            </VictoryGroup>
+            {hasRealData && (
+              <VictoryGroup offset={0}>
+                <VictoryBar
+                  data={victoryData}
+                  barWidth={BAR_WIDTH}
+                  cornerRadius={5}
+                  style={{
+                    data: {
+                      fill: ({datum}: any) => datum.color,
+                      opacity: 1,
+                    },
+                  }}
+                  labels={({datum}: any) =>
+                    `$${datum.budgeted?.toFixed(0) || 0}`
+                  }
+                  labelComponent={
+                    <VictoryLabel
+                      dy={-5}
+                      style={{
+                        fill: Colors.lightGrey,
+                        ...Fonts.font400,
+                        ...Fonts.sz8,
+                      }}
+                    />
+                  }
+                  events={[createBarPressHandler()]}
+                  animate={{
+                    duration: 400,
+                    onLoad: {duration: 400},
+                    easing: 'bounceOut',
+                  }}
+                />
+              </VictoryGroup>
+            )}
           </VictoryChart>
         </View>
       </ScrollView>

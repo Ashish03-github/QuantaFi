@@ -107,6 +107,7 @@ export const useBudgetController = () => {
     useUpdateBudget({
       budgetId: budgetData?.budget._id,
     });
+  // console.log('BudgetTrackingScreen rendered', budgetData);
   // const { getChartDataLoading, getChartData, chartData } =
   //   useGetExpensesAgainstBudget(filterDates);
   const { getSummaryTableLoading, getSummaryTable, summaryTableDataFormatted } =
@@ -194,8 +195,8 @@ export const useBudgetController = () => {
           });
         });
         await Promise.all([
-          getChartData(),
-          getComparisonData(),
+          getChartData(currentBudgetId),
+          getComparisonData(currentBudgetId),
           getSummaryTable(),
         ]);
       } else {

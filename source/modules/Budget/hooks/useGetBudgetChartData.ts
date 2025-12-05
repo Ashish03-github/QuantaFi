@@ -85,8 +85,9 @@ const useGetBudgetChartData = ({ budgetId }: UseGetBudgetChartDataProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetId]);
 
-  const getChartData = useCallback(async () => {
-    if (!budgetId) {
+  const getChartData = useCallback(async (budgetIdParam?: string) => {
+    const idToUse = budgetIdParam || budgetId;
+    if (!idToUse) {
       setCategoryData([]);
       return;
     }
@@ -98,7 +99,7 @@ const useGetBudgetChartData = ({ budgetId }: UseGetBudgetChartDataProps) => {
       const { response, error } = await makeApiCall<
         undefined,
         BudgetChartDataResponse
-      >(undefined, `/auth/budget/chart-data?budgetId=${budgetId}`);
+      >(undefined, `/auth/budget/chart-data?budgetId=${idToUse}`);
 
       if (response?.success && response.data) {
         const mappedData: CategoryExpenditure[] = response.data.categories.map(

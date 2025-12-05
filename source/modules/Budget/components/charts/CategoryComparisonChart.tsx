@@ -288,6 +288,17 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
     [Colors, Fonts, maxValue],
   );
 
+  // Dynamic padding based on number of items
+  const domainPaddingX = useMemo((): [number, number] => {
+    const itemCount = currentMonthVictoryData?.length || 0;
+    // if (itemCount <= 5) {
+    //   // For 1-3 items, more left padding for better spacing, more right padding to keep bars on the left
+    //   return [scale(50), scale(180)];
+    // }
+    // For more items, use balanced padding
+    return [scale(50), scale(25)];
+  }, [currentMonthVictoryData]);
+
   // Calculate chart width based on number of categories
   const chartWidth = useMemo(() => {
     const categoryCount = currentMonthVictoryData.length;
@@ -350,7 +361,10 @@ const CategoryComparisonChart: React.FC<CategoryComparisonChartProps> = ({
           <VictoryChart
             width={chartWidth}
             height={CHART_HEIGHT}
-            domainPadding={chartConfig.domainPadding}
+            domainPadding={{
+              x: domainPaddingX,
+              y: chartConfig.domainPadding.y,
+            }}
             domain={{y: [0, maxValue]}}
             padding={chartConfig.padding}>
             {/* Y-Axis */}

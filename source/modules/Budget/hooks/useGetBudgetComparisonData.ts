@@ -135,8 +135,9 @@ const useGetBudgetComparisonData = ({
 
   // Fetch data when budgetId changes or on screen focus
   const fetchComparisonData = useCallback(
-    async (showErrorToast = false) => {
-      if (!budgetId) {
+    async (showErrorToast = false, budgetIdParam?: string) => {
+      const idToUse = budgetIdParam || budgetId;
+      if (!idToUse) {
         setCurrentMonthData([]);
         setPreviousMonthData([]);
         setMonthLabels({ current: '', previous: '' });
@@ -152,7 +153,7 @@ const useGetBudgetComparisonData = ({
         const { response, error } = await makeApiCall<
           undefined,
           BudgetComparisonResponse
-        >(undefined, `/auth/budget/compare-categories?budgetId=${budgetId}`);
+        >(undefined, `/auth/budget/compare-categories?budgetId=${idToUse}`);
 
         if (response?.success && response.data) {
           const transformed = transformData(response);
@@ -206,12 +207,12 @@ const useGetBudgetComparisonData = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetId]);
 
-  const getComparisonData = useCallback(async () => {
+  const getComparisonData = useCallback(async (budgetIdParam?: string) => {
     // Clear data before refetching to ensure loader shows
     setCurrentMonthData([]);
     setPreviousMonthData([]);
     setMonthLabels({ current: '', previous: '' });
-    await fetchComparisonData(true);
+    await fetchComparisonData(true, budgetIdParam);
   }, [fetchComparisonData]);
 
   return {
