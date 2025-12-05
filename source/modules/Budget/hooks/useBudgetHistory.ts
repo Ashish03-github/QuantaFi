@@ -44,7 +44,7 @@ const useBudgetHistory = ({ budgetId }: UseBudgetHistoryProps) => {
       `/auth/budget-history/budget/${budgetId}?page=1&limit=20`,
       // `/auth/budget-history/budget/${budgetId}?page=1&limit=20`,
     );
-    console.log('Budget History API response:', response, 'error:', error);
+    // console.log('Budget History API response:', response, 'error:', error);
 
     if (response?.success) {
       setBudgetHistory(response.history || []);
