@@ -71,8 +71,10 @@ export const billStyles = (
       ...Fonts.sz10,
     },
     noItemFountContainer: {
-      ...Layout.fullWidth,
-      ...Layout.fullHeight,
+      flex: 1,
+      // backgroundColor: 'red',
+      // ...Layout.fullWidth,
+      // ...Layout.fullHeight,
       ...Layout.colCenter,
     },
     messageText: {

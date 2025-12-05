@@ -143,7 +143,16 @@ const Content: FC<ContentProps> = props => {
 
       <KeyboardAwareScrollView
         testID="render-content"
-        contentContainerStyle={{flexGrow: 1}}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingBottom: keyboardOpen
+            ? 30
+            : bottomTabs.includes(route.name) && !props.bottomButtonLabel
+            ? 100
+            : props.bottomButtonLabel
+            ? 130
+            : 50,
+        }}
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
@@ -151,20 +160,36 @@ const Content: FC<ContentProps> = props => {
         showsVerticalScrollIndicator={false}
         style={{
           flex: 1,
+          // backgroundColor: 'yellow',
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
             : 20,
-          paddingBottom: keyboardOpen
-            ? 30
-            : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-            ? 190
-            : props.bottomButtonLabel
-            ? 250
-            : 20,
         }}>
         {props.children}
-        <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
       </KeyboardAwareScrollView>
+
+      {/* Banner Ad - Fixed at bottom */}
+      {!keyboardOpen && (
+        <View
+          pointerEvents="box-none"
+          style={[
+            styles.bannerAdContainer,
+            {
+              paddingHorizontal: props.containerPadding
+                ? props.containerPadding
+                : 20,
+            },
+            bottomTabs.includes(route.name) && !props.bottomButtonLabel
+              ? styles.bannerAdWithBottomTab
+              : props.bottomButtonLabel
+              ? styles.bannerAdWithBottomButton
+              : styles.bannerAdDefault,
+          ]}>
+          <View pointerEvents="auto">
+            <BannerAdComponent adUnitId={adUnits.dashboardBanner} />
+          </View>
+        </View>
+      )}
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
           route.name,
@@ -233,6 +258,23 @@ const stylesFn = (
       borderRadius: 100,
       marginHorizontal: scale(16),
       marginBottom: verticalScale(16),
+    },
+    bannerAdContainer: {
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: 'transparent',
+      zIndex: 1,
+    },
+    bannerAdWithBottomTab: {
+      bottom: verticalScale(80),
+    },
+    bannerAdWithBottomButton: {
+      bottom: verticalScale(70),
+    },
+    bannerAdDefault: {
+      bottom: verticalScale(5),
     },
   });
 
