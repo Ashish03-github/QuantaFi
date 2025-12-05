@@ -223,6 +223,8 @@ const AddDebt = () => {
 
   return (
     <Content
+      bottomButtonLabel="save"
+      bottomButtonOnPress={submitDebtForm}
       showBottomSheet={currentButtomSheet !== ''}
       headerText={id ? 'Edit debt' : 'Add a debt'}
       bottomSheetTitle={getBottomSheetDetails().text}
@@ -357,14 +359,14 @@ const AddDebt = () => {
           generateTimeSlots={generateTimeSlots}
         />
       </View>
-      <Button
+      {/* <Button
         testID="submit-debt-button"
         label="Save"
         withGradient={false}
         onPress={submitDebtForm}
         style={styles.saveButtonStyle}
         textStyle={styles.saveButtonTextStyle}
-      />
+      /> */}
     </Content>
   );
 };

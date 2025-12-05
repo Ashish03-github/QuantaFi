@@ -31,8 +31,8 @@ interface PlaidIntegrationSectionProps {
 
 const PlaidIntegrationSection: React.FC<PlaidIntegrationSectionProps> = ({
   compact = false,
-  maxAccountsInCompact = 2,
   showHeader = true,
+  maxAccountsInCompact = 2,
   headerText = 'Bank Accounts',
 }) => {
   const {Colors, Fonts, Layout} = useTheme();
