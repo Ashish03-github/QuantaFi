@@ -53,7 +53,7 @@
     "react-native-modal": "^14.0.0-rc.1",
     "react-native-pager-view": "^6.7.0",
     "react-native-plaid-link-sdk": "^12.5.2",
-    "react-native-reanimated": "^3.16.7",
+    "react-native-reanimated": "3.16.7",
     "react-native-reanimated-carousel": "^3.5.1",
     "react-native-reanimated-table": "^0.0.2",
     "react-native-redash": "^18.1.3",

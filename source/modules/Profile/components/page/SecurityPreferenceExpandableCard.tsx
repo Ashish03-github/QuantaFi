@@ -60,15 +60,12 @@ const SecurityPreferenceExpandableCard: React.FC<
 
   const handleFingerprintToggle = async () => {
     if (isLoading) return;
-    // Don't allow enabling if fingerprint is not available on device
     if (!isFingerprintEnabled && !isFingerprintAvailable) {
       return;
     }
 
     const newState = !isFingerprintEnabled;
     if (newState) {
-      // Enable fingerprint authentication - this will verify enrollment
-      // On iOS, both can be enabled (no mutual exclusivity)
       const success = await enableBiometric('fingerprint');
       if (success) {
         await checkBiometricStatus();
@@ -88,8 +85,6 @@ const SecurityPreferenceExpandableCard: React.FC<
 
     const newState = !isFaceEnabled;
     if (newState) {
-      // Enable face authentication - this will verify enrollment
-      // On iOS, both can be enabled (no mutual exclusivity)
       const success = await enableBiometric('face');
       if (success) {
         await checkBiometricStatus();
