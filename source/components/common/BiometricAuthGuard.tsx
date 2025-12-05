@@ -344,14 +344,15 @@ const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
                 ? 'Please authenticate to access QuantaFI'
                 : enabledBiometricType === 'both'
                 ? Platform.OS === 'ios'
-                  ? 'Please authenticate using Touch ID or Face ID to access QuantaFI'
-                  : 'Please authenticate using fingerprint or face to access QuantaFI'
+                  ? 'Please use Touch ID to access QuantaFI' // Face ID commented out: 'Please authenticate using Touch ID or Face ID to access QuantaFI'
+                  : 'Please touch the fingerprint sensor to access QuantaFI' // Face ID commented out: 'Please authenticate using fingerprint or face to access QuantaFI'
                 : enabledBiometricType === 'fingerprint'
                 ? Platform.OS === 'ios'
                   ? 'Please use Touch ID to access QuantaFI'
                   : 'Please touch the fingerprint sensor to access QuantaFI'
-                : enabledBiometricType === 'face'
-                ? 'Please use Face ID to access QuantaFI'
+                // Face ID message commented out
+                // : enabledBiometricType === 'face'
+                // ? 'Please use Face ID to access QuantaFI'
                 : 'Please authenticate to access QuantaFI'}
             </Text>
             {isChecking || isAuthenticating ? (

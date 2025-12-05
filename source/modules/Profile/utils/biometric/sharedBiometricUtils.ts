@@ -208,6 +208,7 @@ export const authenticateWithBiometricPrompt = async (
 
 /**
  * Check if method is compatible with device biometry type (iOS specific check)
+ * Face ID compatibility check commented out - using fingerprint only
  */
 export const verifyIOSMethodCompatibility = (
   methodType: 'fingerprint' | 'face',
@@ -217,9 +218,10 @@ export const verifyIOSMethodCompatibility = (
     return true; // Not iOS or type unknown, let other checks handle it
   }
 
-  if (methodType === 'face' && availableBiometryType !== 'FaceID') {
-    return false;
-  }
+  // Face ID compatibility check commented out
+  // if (methodType === 'face' && availableBiometryType !== 'FaceID') {
+  //   return false;
+  // }
 
   if (methodType === 'fingerprint' && availableBiometryType !== 'TouchID') {
     return false;

@@ -14,13 +14,15 @@ export const BIOMETRIC_STORAGE_KEYS = {
 export const BIOMETRIC_PROMPT_MESSAGES = {
   // Messages for enabling biometric authentication
   ENABLE_FINGERPRINT: 'Enable Fingerprint Authentication',
-  ENABLE_FACE: 'Enable Face Authentication',
-  ENABLE_FACE_ANDROID: 'Enable Face Authentication',
+  // Face ID messages commented out
+  // ENABLE_FACE: 'Enable Face Authentication',
+  // ENABLE_FACE_ANDROID: 'Enable Face Authentication',
   // Messages for authenticating (after app is reopened)
   AUTHENTICATE_GENERIC: 'Unlock to use QuantaFI',
   AUTHENTICATE_FINGERPRINT: 'Unlock to use QuantaFI',
-  AUTHENTICATE_FACE: 'Unlock to use QuantaFI',
-  AUTHENTICATE_FACE_ANDROID: 'Unlock to use QuantaFI',
+  // Face ID messages commented out
+  // AUTHENTICATE_FACE: 'Unlock to use QuantaFI',
+  // AUTHENTICATE_FACE_ANDROID: 'Unlock to use QuantaFI',
   FALLBACK: 'Use passcode',
 } as const;
 

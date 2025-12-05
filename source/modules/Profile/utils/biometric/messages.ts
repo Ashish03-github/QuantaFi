@@ -14,7 +14,9 @@ export const getNotEnabledErrorMessage = (
   if (methodType === 'fingerprint') {
     return 'Fingerprint authentication is not enabled on your device. Please enable fingerprint authentication from device settings';
   }
-  return 'Face authentication is not enabled on your device. Please enable face authentication (Face ID) from device settings';
+  // Face ID message commented out
+  // return 'Face authentication is not enabled on your device. Please enable face authentication (Face ID) from device settings';
+  return 'Biometric authentication is not enabled on your device.';
 };
 
 /**
@@ -68,14 +70,18 @@ export const getAuthenticationPromptMessage = (
   fingerprintEnabled: boolean,
   faceEnabled: boolean,
 ): string => {
-  if (fingerprintEnabled && faceEnabled) {
-    // Both enabled - show message that allows either method
-    // The system will show the appropriate biometric prompt based on what's available
-    return 'Use fingerprint or Face ID to access QuantaFI';
-  } else if (fingerprintEnabled) {
+  // Face ID logic commented out - using fingerprint only
+  // if (fingerprintEnabled && faceEnabled) {
+  //   // Both enabled - show message that allows either method
+  //   // The system will show the appropriate biometric prompt based on what's available
+  //   return 'Use fingerprint or Face ID to access QuantaFI';
+  // } else 
+  if (fingerprintEnabled) {
     return 'Touch fingerprint sensor to access QuantaFI';
-  } else if (faceEnabled) {
-    return 'Use Face ID to access QuantaFI';
   }
+  // Face ID message commented out
+  // else if (faceEnabled) {
+  //   return 'Use Face ID to access QuantaFI';
+  // }
   return 'Authenticate to access QuantaFI';
 };

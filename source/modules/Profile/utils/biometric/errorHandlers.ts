@@ -19,8 +19,9 @@ export const isNotEnrolledError = (error: BiometricError): boolean => {
     errorMessage.includes('not enrolled') ||
     errorMessage.includes('no biometrics enrolled') ||
     errorMessage.includes('no fingerprints') ||
-    errorMessage.includes('no face id') ||
-    errorMessage.includes('no faceid') ||
+    // Face ID error checks commented out
+    // errorMessage.includes('no face id') ||
+    // errorMessage.includes('no faceid') ||
     errorMessage.includes('no biometric') ||
     errorCode === 'NOT_ENROLLED' ||
     errorCode === 'BIOMETRICS_NOT_ENROLLED'

@@ -32,28 +32,31 @@ const SecurityPreferenceExpandableCard: React.FC<
   const handleBiometricToggle = async () => {
     if (isLoading) return;
 
-    // Check if any biometric is enabled
-    const isAnyEnabled = isFingerprintEnabled || isFaceEnabled;
+    // Check if fingerprint is enabled (face ID is commented out)
+    const isAnyEnabled = isFingerprintEnabled; // || isFaceEnabled; // Face ID commented out
 
     if (!isAnyEnabled) {
-      // Enable biometrics - use whichever is available (Android will use default)
+      // Enable biometrics - use fingerprint only
       if (isFingerprintAvailable) {
         await enableBiometric('fingerprint');
-      } else if (isFaceAvailable) {
-        await enableBiometric('face');
       } else if (isAvailable) {
         // If biometric is available but we can't determine which type, try fingerprint first
         await enableBiometric('fingerprint');
       }
+      // Face ID code commented out
+      // } else if (isFaceAvailable) {
+      //   await enableBiometric('face');
+      // }
       await checkBiometricStatus();
     } else {
-      // Disable all biometrics
+      // Disable fingerprint
       if (isFingerprintEnabled) {
         await disableBiometric('fingerprint');
       }
-      if (isFaceEnabled) {
-        await disableBiometric('face');
-      }
+      // Face ID code commented out
+      // if (isFaceEnabled) {
+      //   await disableBiometric('face');
+      // }
       await checkBiometricStatus();
     }
   };
@@ -76,28 +79,29 @@ const SecurityPreferenceExpandableCard: React.FC<
     }
   };
 
-  const handleFaceToggle = async () => {
-    if (isLoading) return;
+  // Face ID toggle handler - commented out
+  // const handleFaceToggle = async () => {
+  //   if (isLoading) return;
 
-    if (!isFaceEnabled && !isFaceAvailable) {
-      return;
-    }
+  //   if (!isFaceEnabled && !isFaceAvailable) {
+  //     return;
+  //   }
 
-    const newState = !isFaceEnabled;
-    if (newState) {
-      const success = await enableBiometric('face');
-      if (success) {
-        await checkBiometricStatus();
-      }
-    } else {
-      await disableBiometric('face');
-      await checkBiometricStatus();
-    }
-  };
+  //   const newState = !isFaceEnabled;
+  //   if (newState) {
+  //     const success = await enableBiometric('face');
+  //     if (success) {
+  //       await checkBiometricStatus();
+  //     }
+  //   } else {
+  //     await disableBiometric('face');
+  //     await checkBiometricStatus();
+  //   }
+  // };
 
-  // Android: Show single toggle for biometrics
+  // Android: Show single toggle for fingerprint (face ID commented out)
   if (Platform.OS === 'android') {
-    const isAnyBiometricEnabled = isFingerprintEnabled || isFaceEnabled;
+    const isAnyBiometricEnabled = isFingerprintEnabled; // || isFaceEnabled; // Face ID commented out
     return (
       <ExpandableCard
         isExpandable={true}
@@ -109,8 +113,8 @@ const SecurityPreferenceExpandableCard: React.FC<
               Enable Biometrics
             </Text>
             <Text style={styles.notificationPreferenceBodyText}>
-              Use your device's default biometric authentication (fingerprint or
-              face) to unlock the app.
+              Use your device's fingerprint authentication to unlock the app.
+              {/* Face ID text commented out: (fingerprint or face) */}
             </Text>
           </View>
           <View style={styles.toogleButtonContainer}>
@@ -141,7 +145,7 @@ const SecurityPreferenceExpandableCard: React.FC<
     );
   }
 
-  // iOS: Show both toggles, allow both to be enabled
+  // iOS: Show fingerprint toggle only (face ID commented out)
   return (
     <ExpandableCard
       isExpandable={true}
@@ -181,7 +185,8 @@ const SecurityPreferenceExpandableCard: React.FC<
         </View>
       </View>
 
-      <View style={[styles.notificationContainer, {marginTop: scale(10)}]}>
+      {/* Face ID UI commented out - keeping code for future use */}
+      {/* <View style={[styles.notificationContainer, {marginTop: scale(10)}]}>
         <View style={styles.notificationItemContainer}>
           <Text style={styles.notificationPreferenceHeadingText}>
             Face Authentication
@@ -213,7 +218,7 @@ const SecurityPreferenceExpandableCard: React.FC<
             />
           )}
         </View>
-      </View>
+      </View> */}
     </ExpandableCard>
   );
 };
