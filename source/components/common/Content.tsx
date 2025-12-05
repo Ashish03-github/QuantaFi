@@ -176,11 +176,7 @@ const Content: FC<ContentProps> = props => {
           label={props.bottomButtonLabel ? props.bottomButtonLabel : ''}
           onPress={props.bottomButtonOnPress}
           withGradient={false}
-          style={{
-            borderRadius: 100,
-            marginHorizontal: scale(16),
-            marginBottom: verticalScale(16),
-          }}
+          style={styles.bottomButton}
           textStyle={Fonts.mediumFontSize}
         />
       ) : null}
@@ -232,6 +228,11 @@ const stylesFn = (
     image: {
       ...Layout.screenWidth,
       height: Layout.screenHeight.height / 2,
+    },
+    bottomButton: {
+      borderRadius: 100,
+      marginHorizontal: scale(16),
+      marginBottom: verticalScale(16),
     },
   });
 
