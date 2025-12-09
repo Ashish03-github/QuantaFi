@@ -252,4 +252,31 @@ export interface MilestonesResponse {
   message: string;
   milestones: Milestone[];
 }
+export interface PayoffSimulatorResult {
+  payoffDate: string;
+  totalInterest: number;
+  monthsToPayoff: number;
+  totalPaid: number;
+}
+
+export interface PayoffComparison {
+  current: PayoffSimulatorResult;
+  optimized: PayoffSimulatorResult;
+  interestSaved: number;
+}
+
+export interface PaymentMonth {
+  month: number;
+  balance: number;
+  interest: number;
+  principal: number;
+  payment: number;
+}
+
+export interface PayoffCalculatorParams {
+  principal: number;
+  interestRate: number;
+  monthlyPayment: number;
+  startDate: Date;
+}
 

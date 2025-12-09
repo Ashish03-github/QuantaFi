@@ -15,6 +15,7 @@ import Material from 'react-native-vector-icons/MaterialCommunityIcons';
 import {
   getDummyMilestones,
   getDummyMilestonesFromStore,
+  initializeDummyMilestones,
 } from '../utils/dummyMilestoneData';
 
 type DebtMilestoneRouteParams = {
@@ -46,7 +47,45 @@ const DebtMilestone = () => {
   const [recentlyCompleted, setRecentlyCompleted] = useState<Milestone | null>(
     null,
   );
-  const milestonesWithProgress = getDummyMilestones();
+
+  // const milestonesWithProgress = getDummyMilestones();
+  const [milestonesWithProgress, setMilestonesWithProgress] = useState<
+    Milestone[]
+  >([]);
+  const [previousMilestones, setPreviousMilestones] = useState<Milestone[]>([]);
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  useEffect(() => {
+    if (debtId) {
+      initializeDummyMilestones(debtId);
+      const milestones = getDummyMilestonesFromStore(debtId);
+      setMilestonesWithProgress(milestones);
+      setPreviousMilestones(milestones);
+      setIsInitialized(true);
+    } else {
+      setMilestonesWithProgress([]);
+      setPreviousMilestones([]);
+      setIsInitialized(false);
+    }
+  }, [debtId]);
+
+  useEffect(() => {
+    if (!isInitialized || milestonesWithProgress.length === 0) return;
+    const newlyCompleted = milestonesWithProgress.find(
+      milestone =>
+        milestone.isCompleted &&
+        !previousMilestones.find(
+          prev => prev._id === milestone._id && prev.isCompleted,
+        ),
+    );
+
+    if (newlyCompleted) {
+      setRecentlyCompleted(newlyCompleted);
+      setCelebrationMilestone(newlyCompleted);
+    }
+
+    setPreviousMilestones(milestonesWithProgress);
+  }, [milestonesWithProgress, isInitialized]);
 
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
@@ -77,6 +116,9 @@ const DebtMilestone = () => {
 
   const handleCloseCelebration = () => {
     setCelebrationMilestone(null);
+    setTimeout(() => {
+      setRecentlyCompleted(null);
+    }, 500);
   };
 
   const getBottomSheetDetails = () => {
@@ -149,12 +191,12 @@ const DebtMilestone = () => {
       onBackPress={() => navigation.goBack()}
       headerText="Debt Milestones"
       bottomButtonLabel="Add Milestone"
+      showBottomSheet={!!currentBottomSheet}
       bottomButtonOnPress={handleAddMilestone}
       bottomSheetTitle={getBottomSheetDetails().text}
-      bottomSheetHeight={getBottomSheetDetails().contentHeight}
       bottomSheetContent={getBottomSheetDetails().content}
-      showBottomSheet={!!currentBottomSheet}
-      onCloseBottomSheet={getBottomSheetDetails().handleClose}>
+      onCloseBottomSheet={getBottomSheetDetails().handleClose}
+      bottomSheetHeight={getBottomSheetDetails().contentHeight}>
       <View style={styles.container}>
         {milestonesWithProgress.length === 0 ? (
           renderEmptyState()
@@ -165,10 +207,9 @@ const DebtMilestone = () => {
             renderItem={({item}) => <MilestoneCard milestone={item} />}
             contentContainerStyle={styles.listContainer}
             showsVerticalScrollIndicator={false}
+            ListHeaderComponent={renderCelebrationCard()}
           />
         )}
-
-        {renderCelebrationCard()}
       </View>
 
       <CelebrationModal

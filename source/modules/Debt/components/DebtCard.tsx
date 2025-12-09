@@ -24,13 +24,21 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
     navigation.navigate('AddDebt', {id: debt._id});
   };
 
+  const handleSimulatePayoff = (debt: Debt) => {
+    navigation.navigate('PayoffSimulator', {debt});
+  };
+
   let paymentStatus = item.status === 'pending' ? 'Mark as Paid' : item.status;
   const showAlert = () => {
     showToast('error', `${item.name} bill is already paid.`);
   };
 
   return (
-    <View testID="debt-card" style={styles.debtItemContainer}>
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => handleSimulatePayoff(item)}
+      testID="debt-card"
+      style={styles.debtItemContainer}>
       <View style={styles.billHeadingContainer}>
         <Text testID="debt-name" style={styles.billHeadingText}>
           {item.name}
@@ -85,7 +93,7 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
           </TouchableOpacity>
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

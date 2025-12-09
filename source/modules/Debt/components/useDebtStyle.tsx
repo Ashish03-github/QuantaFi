@@ -215,9 +215,7 @@ const stylesFn = (
     categoryContainer: {
       flex: 0.47,
       height: 40,
-      // backgroundColor:"pink",
       flexDirection: 'row-reverse',
-      // justifyContent:"center",
     },
     debtItemContainer: {
       width: '100%',
@@ -283,7 +281,6 @@ const stylesFn = (
       paddingHorizontal: scale(12),
       justifyContent: 'center',
       paddingVertical: scale(3),
-      // height:scale(16),
       borderRadius: scale(20),
       marginHorizontal: scale(3),
     },
@@ -458,6 +455,72 @@ const stylesFn = (
       color: Colors.textGrey,
       marginTop: verticalScale(8),
       textAlign: 'center',
+    },
+
+    payoffSimulatorContainer: {
+      flex: 1,
+    },
+    instructionText: {
+      color: Colors.white,
+      ...Fonts.sz14,
+      ...Fonts.font400,
+      textAlign: 'center',
+      marginTop: scale(10),
+      marginBottom: scale(16),
+    },
+    paymentAmountDisplay: {
+      ...Fonts.font500,
+      fontSize: scale(32),
+      textAlign: 'center',
+      color: Colors.white,
+      marginVertical: scale(20),
+    },
+    sliderContainer: {
+      width: '100%',
+      paddingHorizontal: scale(10),
+      marginVertical: scale(20),
+    },
+    sliderStyle: {
+      width: '100%',
+      height: scale(50),
+    },
+    planCardContainer: {
+      flexDirection: 'row',
+      width: '100%',
+      marginTop: scale(20),
+      gap: scale(16),
+    },
+    planCard: {
+      flex: 1,
+      padding: scale(16),
+      minHeight: scale(100),
+      borderRadius: scale(20),
+      backgroundColor: Colors.backgroundColor2,
+    },
+    planCardLabel: {
+      ...Fonts.sz16,
+      ...Fonts.font500,
+      ...Fonts.textCenter,
+      marginBottom: scale(8),
+      color: Colors.primaryColor,
+    },
+    planCardMonth: {
+      color: Colors.white,
+      fontSize: scale(22),
+      ...Fonts.font600,
+      ...Fonts.textCenter,
+      marginBottom: scale(-4),
+    },
+    planCardYear: {
+      ...Fonts.font600,
+      ...Fonts.textCenter,
+      fontSize: scale(16),
+      color: Colors.white,
+    },
+    planCardInterest: {
+      color: Colors.primaryColor,
+      ...Fonts.sz12,
+      ...Fonts.font400,
     },
   });
 

@@ -8,6 +8,8 @@ export const getDummyMilestones = (debtId = '1234'): Milestone[] => {
   const now = new Date();
   const futureDate = new Date(now);
   futureDate.setMonth(futureDate.getMonth() + 6);
+  const completedDate = new Date(now);
+  completedDate.setDate(completedDate.getDate() - 1);
 
   return [
     {
@@ -16,9 +18,10 @@ export const getDummyMilestones = (debtId = '1234'): Milestone[] => {
       name: 'First Payment Made',
       type: 'payment_count' as MilestoneType,
       targetValue: 1,
-      currentValue: 0,
-      progress: 0,
-      isCompleted: false,
+      currentValue: 1,
+      progress: 100,
+      isCompleted: true,
+      completedAt: completedDate.toISOString(),
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),
     },
@@ -40,9 +43,10 @@ export const getDummyMilestones = (debtId = '1234'): Milestone[] => {
       name: 'Pay Off 50% of Debt',
       type: 'custom_amount' as MilestoneType,
       targetValue: 10000,
-      currentValue: 7500,
-      progress: 75,
-      isCompleted: false,
+      currentValue: 10000,
+      progress: 100,
+      isCompleted: true,
+      completedAt: completedDate.toISOString(),
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),
     },
@@ -100,6 +104,35 @@ export const initializeDummyMilestones = (debtId?: string) => {
 export const getDummyMilestonesFromStore = (debtId?: string): Milestone[] => {
   if (!debtId) return [];
   return dummyMilestonesStore.filter(m => m.debtId === debtId);
+};
+
+export const updateDummyMilestoneProgress = (
+  milestoneId: string,
+  progress: number,
+  currentValue?: number,
+): Milestone | null => {
+  const milestone = dummyMilestonesStore.find(m => m._id === milestoneId);
+  if (!milestone) return null;
+
+  const updatedProgress = Math.max(0, Math.min(100, progress));
+  const wasCompleted = milestone.isCompleted;
+  const isNowCompleted = updatedProgress >= 100;
+
+  milestone.progress = updatedProgress;
+  if (currentValue !== undefined) {
+    milestone.currentValue = currentValue;
+  }
+  milestone.updatedAt = new Date().toISOString();
+
+  if (isNowCompleted && !wasCompleted) {
+    milestone.isCompleted = true;
+    milestone.completedAt = new Date().toISOString();
+  } else if (!isNowCompleted && wasCompleted) {
+    milestone.isCompleted = false;
+    milestone.completedAt = undefined;
+  }
+
+  return milestone;
 };
 
 
