@@ -3,8 +3,8 @@
  * Used when API is not implemented or returns an error
  */
 
-import {DuplicateMatch} from './duplicateDetection';
-import {Transaction} from '../types';
+import { DuplicateMatch } from './duplicateDetection';
+import { Transaction } from '../types';
 
 // Create mock duplicate transaction pairs
 const createMockDuplicatePair = (
@@ -21,7 +21,6 @@ const createMockDuplicatePair = (
   matchReasons,
 });
 
-// Mock transactions that will be duplicates
 const mockTxn1: Transaction = {
   transactionId: 'dup_txn_001',
   accountId: 'Vx938dR36XHLvLk7qyxosLpGeAGgPkc9ye8z8',
@@ -61,7 +60,7 @@ const mockTxn2: Transaction = {
   merchantName: 'Starbucks',
   category: 'FOOD_AND_DRINK',
   subcategory: ['Restaurants', 'Coffee Shop'],
-  pending: true, // One is pending
+  pending: true,
   paymentChannel: 'in store',
   location: {
     address: '123 Main St',
@@ -262,10 +261,6 @@ const mockTxn8: Transaction = {
   categoryString: 'Groceries',
 };
 
-/**
- * Mock duplicate transactions
- * These are used when the API is not implemented or returns an error
- */
 export const mockDuplicateTransactions: DuplicateMatch[] = [
   createMockDuplicatePair(
     mockTxn1,

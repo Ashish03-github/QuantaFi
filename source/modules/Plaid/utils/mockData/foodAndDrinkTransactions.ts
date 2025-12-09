@@ -1,7 +1,3 @@
-/**
- * Mock Food & Drink Transactions
- */
-
 import { Transaction } from '../../types';
 
 export const foodAndDrinkTransactions: Transaction[] = [

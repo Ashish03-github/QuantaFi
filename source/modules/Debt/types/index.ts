@@ -210,3 +210,46 @@ export interface Dataset {
   values: DatasetValue[];
 }
 
+// Milestone Types
+export type MilestoneType =
+  | 'payment_count'
+  | 'balance_threshold'
+  | 'date_based'
+  | 'custom_amount';
+
+export interface Milestone {
+  _id: string;
+  debtId: string;
+  name: string;
+  type: MilestoneType;
+  targetValue: number;
+  currentValue: number;
+  progress: number;
+  isCompleted: boolean;
+  completedAt?: string;
+  targetDate?: string;
+  createdAt: string;
+  updatedAt?: string;
+  __v?: number;
+}
+
+export interface MilestonePayload {
+  debtId: string;
+  name: string;
+  type: MilestoneType;
+  targetValue: number;
+  targetDate?: string;
+}
+
+export interface MilestoneResponse {
+  success: boolean;
+  message: string;
+  milestone: Milestone;
+}
+
+export interface MilestonesResponse {
+  success: boolean;
+  message: string;
+  milestones: Milestone[];
+}
+

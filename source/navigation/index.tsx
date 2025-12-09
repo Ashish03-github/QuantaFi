@@ -62,17 +62,21 @@ import {analyticsService} from '../utils/analytics';
 import {ReportingScreen} from '../modules/Reporting';
 import {ExpensesScreen} from '../modules/Expenses';
 import Savings from '../modules/Savings/screens/Savings';
-import {DebtManagementScreen, AddDebtScreen} from '../modules/Debt';
+import {
+  AddDebtScreen,
+  DebtMilestoneScreen,
+  DebtManagementScreen,
+} from '../modules/Debt';
 import {BudgetTrackingScreen, BudgetHistoryScreen} from '../modules/Budget';
 import {
-  SetupBudgetScreen,
   StartScreen,
   WelcomeScreen,
+  SetupBudgetScreen,
 } from '../modules/PreAuth';
 import {
-  ForgotPasswordScreen,
   LoginScreen,
   RegisterScreen,
+  ForgotPasswordScreen,
 } from '../modules/Auth/Index';
 import BankAccountsScreen from '../modules/Plaid/screens/BankAccountsScreen';
 import AccountDetailsScreen from '../modules/Plaid/screens/AccountDetailsScreen';
@@ -94,8 +98,11 @@ export type RootDrawerParamList = {
   Budget: undefined;
   BudgetHistory: {budgetId?: string};
   Expenses: undefined;
+
   Debt?: undefined;
   AddDebt: {id?: string};
+  DebtMilestone: {debtId: string | undefined};
+
   Notifications?: {fromNotification?: boolean};
   MyProfile?: undefined;
   Bills?: undefined;
@@ -154,8 +161,11 @@ function Root({initialRouteName}: {initialRouteName?: string}) {
       <Drawer.Screen name="AddBill" component={AddBillsScreen} />
       <Drawer.Screen name="Reporting" component={ReportingScreen} />
       <Drawer.Screen name="MyProfile" component={MyProfile} />
+
       <Drawer.Screen name="Debt" component={DebtManagementScreen} />
       <Drawer.Screen name="AddDebt" component={AddDebtScreen} />
+      <Drawer.Screen name="DebtMilestone" component={DebtMilestoneScreen} />
+
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
@@ -507,7 +517,7 @@ export default function App() {
 
   // Check if user is logged in
   const isUserLoggedIn = !!loginReducer.userDetails?.success;
-  
+
   // Determine initial route based on login state
   // Only calculate after data loading is complete to ensure correct initial route
   const getInitialRoute = () => {
@@ -517,7 +527,10 @@ export default function App() {
     }
     if (isUserLoggedIn) {
       // Check if user needs to setup budget
-      if (loginReducer.userDetails?.newUser || !loginReducer.userDetails?.emailVerified) {
+      if (
+        loginReducer.userDetails?.newUser ||
+        !loginReducer.userDetails?.emailVerified
+      ) {
         return 'SetupBudget';
       }
       return 'Home';
@@ -532,14 +545,18 @@ export default function App() {
   React.useEffect(() => {
     if (!dataLoading && navigationRef.current?.isReady()) {
       const targetRoute = getInitialRoute();
-      
+
       // Get the current navigation state
       const state = navigationRef.current?.getState();
       const drawerState = state?.routes?.[0]?.state;
-      const currentDrawerRoute = drawerState?.routes?.[drawerState?.index || 0]?.name;
-      
+      const currentDrawerRoute =
+        drawerState?.routes?.[drawerState?.index || 0]?.name;
+
       // Reset navigation if we're on the wrong screen or if initial route wasn't set (was loading)
-      if (!initialRouteName || (currentDrawerRoute !== targetRoute && targetRoute)) {
+      if (
+        !initialRouteName ||
+        (currentDrawerRoute !== targetRoute && targetRoute)
+      ) {
         // Use reset to properly set the initial route when app restarts
         setTimeout(() => {
           if (navigationRef.current?.isReady() && targetRoute) {
@@ -578,11 +595,19 @@ export default function App() {
       }}>
       {dataLoading ? (
         // Show loading state while determining initial route
-        <View style={{flex: 1, backgroundColor: '#002C38', justifyContent: 'center', alignItems: 'center'}}>
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: '#002C38',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
           <ActivityIndicator size="large" color="#88E1FA" />
         </View>
       ) : (
-        <BiometricAuthGuard isUserLoggedIn={isUserLoggedIn} dataLoading={dataLoading}>
+        <BiometricAuthGuard
+          isUserLoggedIn={isUserLoggedIn}
+          dataLoading={dataLoading}>
           <RootStack initialRouteName={initialRouteName || 'Start'} />
         </BiometricAuthGuard>
       )}

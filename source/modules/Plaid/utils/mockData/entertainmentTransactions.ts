@@ -1,7 +1,3 @@
-/**
- * Mock Entertainment Transactions
- */
-
 import { Transaction } from '../../types';
 
 export const entertainmentTransactions: Transaction[] = [

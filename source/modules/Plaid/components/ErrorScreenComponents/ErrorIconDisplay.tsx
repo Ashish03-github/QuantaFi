@@ -22,7 +22,7 @@ const ErrorIconDisplay: React.FC<ErrorIconDisplayProps> = ({
   return (
     <View style={styles.statusIconContainer}>
       <View style={[styles.statusIconBackground, {backgroundColor}]}>
-        <MaterialCommunityIcons name={iconName} size={80} color={iconColor} />
+        <MaterialCommunityIcons name={iconName} size={36} color={iconColor} />
       </View>
     </View>
   );
@@ -46,5 +46,3 @@ const stylesFn = (Layout: ThemeLayout) =>
   });
 
 export default ErrorIconDisplay;
-
-

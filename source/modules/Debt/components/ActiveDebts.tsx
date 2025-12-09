@@ -50,9 +50,9 @@ const ActiveDebts = ({loading, activeDebt, onMarkPaid}: IActiveDebts) => {
         <>
           {activeDebt.map((item, index) => (
             <DebtCard
-              onMarkPaidPress={() => onMarkPaid(item)}
               key={index}
               item={item}
+              onMarkPaidPress={() => onMarkPaid(item)}
             />
           ))}
         </>

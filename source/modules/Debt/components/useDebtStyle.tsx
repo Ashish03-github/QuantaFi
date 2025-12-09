@@ -2,9 +2,9 @@ import React from 'react';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {StyleSheet} from 'react-native';
-import {scale} from '../../../theme/scale';
+import {scale, verticalScale} from '../../../theme/scale';
 import {SCREEN_HEIGHT} from '../../../theme/layout';
-import { isPlatformIos } from '../../../utils/helper';
+import {isPlatformIos} from '../../../utils/helper';
 
 const useDebtStyle = () => {
   const {Colors, Fonts, Layout} = useTheme();
@@ -288,14 +288,6 @@ const stylesFn = (
       marginHorizontal: scale(3),
     },
     billTypeText: {
-      // color: Colors.white,
-      // fontSize: scale(8),
-      // ...Fonts.font500,
-      // backgroundColor: Colors.black50,
-      // paddingHorizontal: scale(12),
-      // paddingVertical: scale(2),
-      // borderRadius: scale(20),
-      // marginHorizontal: scale(3),
       ...Fonts.sz10,
       ...Fonts.font500,
       color: Colors.white,
@@ -340,16 +332,9 @@ const stylesFn = (
       ...Layout.justifyContentEvenly,
     },
     editIconButton: {
-      // height: scale(20),
-      // paddingHorizontal: scale(12),
-      // ...Layout.center,
-      // borderRadius: scale(20),
-      // backgroundColor: Colors.primaryColor,
-
       ...Layout.center,
       paddingVertical: scale(4),
       borderRadius: scale(20),
-      // marginHorizontal: scale(5),
       paddingHorizontal: scale(12),
       backgroundColor: Colors.primaryColor,
     },
@@ -382,6 +367,97 @@ const stylesFn = (
       ...Fonts.sz12,
       ...Fonts.font500,
       color: Colors.white,
+    },
+    // Milestone styles
+    milestoneCard: {
+      width: '100%',
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(20),
+      paddingHorizontal: scale(16),
+      paddingVertical: scale(16),
+      marginBottom: scale(12),
+    },
+    milestoneHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: scale(8),
+    },
+    milestoneTitle: {
+      ...Fonts.defaultFontSize,
+      ...Fonts.font500,
+      color: Colors.white,
+      flex: 1,
+    },
+    milestoneProgressText: {
+      ...Fonts.defaultFontSize,
+      ...Fonts.font600,
+      color: Colors.white,
+      marginLeft: scale(8),
+    },
+    milestoneTargetText: {
+      ...Fonts.sz12,
+      ...Fonts.font400,
+      color: Colors.white,
+      marginTop: scale(8),
+    },
+    celebrationCard: {
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(20),
+      padding: scale(16),
+      marginTop: verticalScale(16),
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    celebrationIconContainer: {
+      position: 'relative',
+      marginRight: scale(16),
+    },
+    confettiContainer: {
+      position: 'absolute',
+      top: -scale(5),
+      left: -scale(5),
+      flexDirection: 'row',
+      gap: scale(4),
+    },
+    confettiDot: {
+      width: scale(6),
+      height: scale(6),
+      borderRadius: scale(3),
+    },
+    celebrationTextContainer: {
+      flex: 1,
+    },
+    celebrationTitle: {
+      ...Fonts.defaultFontSize,
+      ...Fonts.font700,
+      color: Colors.white,
+      marginBottom: scale(4),
+    },
+    celebrationMessage: {
+      ...Fonts.smallFontSize,
+      ...Fonts.font400,
+      color: Colors.white,
+    },
+    emptyMilestoneContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: scale(40),
+    },
+    emptyMilestoneText: {
+      ...Fonts.defaultFontSize,
+      ...Fonts.font600,
+      color: Colors.white,
+      marginTop: verticalScale(20),
+      textAlign: 'center',
+    },
+    emptyMilestoneSubtext: {
+      ...Fonts.smallFontSize,
+      ...Fonts.font400,
+      color: Colors.textGrey,
+      marginTop: verticalScale(8),
+      textAlign: 'center',
     },
   });
 

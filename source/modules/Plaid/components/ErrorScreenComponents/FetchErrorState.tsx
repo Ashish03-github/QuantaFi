@@ -1,8 +1,18 @@
 import React from 'react';
-import {View, Text, ScrollView, StyleSheet, TouchableOpacity} from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
-import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../../theme/theme.type';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
 import {
   ErrorIconDisplay,
   ErrorSuggestions,
@@ -44,8 +54,8 @@ const FetchErrorState: React.FC<FetchErrorStateProps> = ({error, onRetry}) => {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.contentContainer}
-      showsVerticalScrollIndicator={false}>
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.contentContainer}>
       <ErrorIconDisplay
         iconName={errorDetails.icon}
         iconColor={errorDetails.color}
@@ -63,7 +73,7 @@ const FetchErrorState: React.FC<FetchErrorStateProps> = ({error, onRetry}) => {
             style={styles.retryButton}
             onPress={onRetry}
             activeOpacity={0.7}>
-            <Refresh size={20} color={Colors.white} />
+            <Refresh size={16} color={Colors.white} />
             <Text style={styles.retryButtonText}>Try Again</Text>
           </TouchableOpacity>
         )}
@@ -83,11 +93,9 @@ const stylesFn = (
     },
     contentContainer: {
       paddingVertical: verticalScale(20),
-      paddingHorizontal: scale(20),
     },
     content: {
       marginTop: verticalScale(20),
-      paddingHorizontal: scale(10),
     },
     title: {
       ...Fonts.sz22,
@@ -107,7 +115,7 @@ const stylesFn = (
       ...Layout.row,
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
-      backgroundColor: Colors.primaryColor,
+      backgroundColor: Colors.backgroundColor2,
       paddingHorizontal: scale(24),
       paddingVertical: verticalScale(12),
       borderRadius: scale(100),
@@ -115,11 +123,10 @@ const stylesFn = (
       gap: scale(8),
     },
     retryButtonText: {
-      ...Fonts.sz16,
+      // ...Fonts.sz16,
       ...Fonts.font600,
       color: Colors.white,
     },
   });
 
 export default FetchErrorState;
-

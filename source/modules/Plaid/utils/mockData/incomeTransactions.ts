@@ -1,7 +1,3 @@
-/**
- * Mock Income Transactions
- */
-
 import { Transaction } from '../../types';
 
 export const incomeTransactions: Transaction[] = [

@@ -22,26 +22,7 @@ const App = () => {
       try {
         const initializationStatus: AdapterStatus[] =
           await mobileAds().initialize();
-
-        // Log initialization status (useful for debugging release builds)
-        console.log('Google Mobile Ads initialized successfully', {
-          isDev: __DEV__,
-          platform: Platform.OS,
-          adapterStatuses: initializationStatus[0].state,
-        });
-
-        // Request configuration for better ad serving
-        // await mobileAds().setRequestConfiguration({
-        //   testDeviceIds: __DEV__ ? ['EMULATOR'] : [],
-        // });
-      } catch (error) {
-        // Always log errors, even in production, for debugging
-        console.error('Failed to initialize Google Mobile Ads:', {
-          error: error instanceof Error ? error.message : String(error),
-          platform: Platform.OS,
-          isDev: __DEV__,
-        });
-      }
+      } catch (error) {}
     };
     initializeAds();
   }, []);

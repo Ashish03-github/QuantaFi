@@ -1,9 +1,3 @@
-/**
- * ReconnectBanner Component
- * Alert banner for expired bank connections
- * Shows prominently at top of screen with reconnection action
- */
-
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -62,10 +56,15 @@ const ReconnectBanner: React.FC<ReconnectBannerProps> = ({
       </View>
 
       <View style={styles.contentContainer}>
-        <Text style={styles.titleText}>{institutionName} Needs Reconnection</Text>
+        <Text style={styles.titleText}>
+          {institutionName} Needs Reconnection
+        </Text>
         <Text style={styles.reasonText}>{getReasonText()}</Text>
 
-        <TouchableOpacity style={styles.reconnectButton} onPress={onReconnect} activeOpacity={0.7}>
+        <TouchableOpacity
+          style={styles.reconnectButton}
+          onPress={onReconnect}
+          activeOpacity={0.7}>
           <Icon name="refresh" size={18} color={Colors.white} />
           <Text style={styles.reconnectButtonText}>Reconnect Now</Text>
         </TouchableOpacity>
@@ -152,4 +151,3 @@ const stylesFn = (
   });
 
 export default ReconnectBanner;
-

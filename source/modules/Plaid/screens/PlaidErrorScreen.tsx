@@ -75,14 +75,6 @@ const PlaidErrorScreen: React.FC<PlaidErrorScreenProps> = ({
     },
   });
 
-  const handleTryAgain = () => {
-    if (onRetry) {
-      onRetry();
-    } else {
-      navigation.navigate('BankAccounts');
-    }
-  };
-
   // const handleReconnect = async () => {
   //   if (itemId && institutionId) {
   //     await initiateReconnection(itemId, institutionId);

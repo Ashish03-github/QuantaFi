@@ -1,7 +1,3 @@
-/**
- * Mock Bills & Utilities Transactions
- */
-
 import { Transaction } from '../../types';
 
 export const billsAndUtilitiesTransactions: Transaction[] = [

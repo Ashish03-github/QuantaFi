@@ -1,7 +1,3 @@
-/**
- * Mock Transportation Transactions
- */
-
 import { Transaction } from '../../types';
 
 export const transportationTransactions: Transaction[] = [

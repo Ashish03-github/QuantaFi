@@ -1,3 +1,3 @@
-// Debt Module Screens
 export { default as DebtManagementScreen } from './DebtManagement';
+export { default as DebtMilestoneScreen } from './DebtMilestone';
 

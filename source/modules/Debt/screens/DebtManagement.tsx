@@ -225,8 +225,8 @@ const DebtManagement = () => {
           loading={isLoading}
           activeDebt={activeDebt}
           onMarkPaid={debt => {
-            setSelectedBill(debt);
             getActiveDebts();
+            setSelectedBill(debt);
             CrashReporter.logEvent('Triggered mark as paid', {
               debtId: debt._id,
               name: debt.name,
@@ -243,6 +243,17 @@ const DebtManagement = () => {
           handleCustomFilter={() => {
             setCurrentBottomSheet('calendar');
             CrashReporter.logEvent('Opened custom filter calendar');
+          }}
+        />
+
+        <Button
+          label="Debt Milestone"
+          onPress={() => {
+            const firstDebtId =
+              activeDebt && activeDebt.length > 0
+                ? activeDebt[0]._id
+                : undefined;
+            navigation.navigate('DebtMilestone', {debtId: firstDebtId});
           }}
         />
       </View>

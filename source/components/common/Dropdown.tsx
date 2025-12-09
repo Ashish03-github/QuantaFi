@@ -55,10 +55,9 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
   }, [props.value]);
 
   const handleFocus = () => {
-    setTempValue(null); // Prevent jump to selected value
+    setTempValue(null);
 
     setTimeout(() => {
-      // Scroll to top
       if (dropdownRef.current && dropdownRef.current?.flatListRef) {
         dropdownRef.current.flatListRef.scrollToOffset({
           offset: 0,
@@ -66,7 +65,6 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
         });
       }
 
-      // Restore value
       setTempValue(props.value);
     }, 500);
 

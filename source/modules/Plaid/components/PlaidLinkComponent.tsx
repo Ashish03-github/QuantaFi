@@ -87,14 +87,12 @@ export const PlaidLinkComponent: React.FC<PlaidLinkComponentProps> = ({
 
   const handlePress = async () => {
     try {
-      // Create Plaid Link configuration
       const tokenConfiguration = {
         token: linkToken,
         logLevel: LinkLogLevel.ERROR,
         noLoadingState: false,
       };
 
-      // Create Plaid Link open props
       const openProps = {
         onSuccess: handleSuccess,
         onExit: handleExit,
@@ -102,7 +100,6 @@ export const PlaidLinkComponent: React.FC<PlaidLinkComponentProps> = ({
         logLevel: LinkLogLevel.ERROR,
       };
 
-      // Initialize and open Plaid Link using the modern pattern
       create(tokenConfiguration);
       open(openProps);
     } catch (error) {

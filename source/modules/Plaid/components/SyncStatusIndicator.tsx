@@ -1,9 +1,3 @@
-/**
- * SyncStatusIndicator Component
- * Visual indicator for sync status with green/yellow/red states
- * Shows spinner during sync, checkmark on success, error icon on failure
- */
-
 import React from 'react';
 import {
   View,
@@ -94,8 +88,8 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
           icon: (
             <Icon
               name="alert-circle"
-              size={size === 'small' ? 16 : size === 'medium' ? 20 : 24}
               color={Colors.lightRed}
+              size={size === 'small' ? 16 : size === 'medium' ? 20 : 24}
             />
           ),
           color: Colors.lightRed,
@@ -109,8 +103,8 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
           icon: (
             <Icon
               name="clock-outline"
-              size={size === 'small' ? 16 : size === 'medium' ? 20 : 24}
               color={Colors.orange}
+              size={size === 'small' ? 16 : size === 'medium' ? 20 : 24}
             />
           ),
           color: Colors.orange,
@@ -119,13 +113,13 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
           showTime: false,
         };
 
-      default: // idle
+      default:
         return {
           icon: (
             <Icon
               name="sync"
-              size={size === 'small' ? 16 : size === 'medium' ? 20 : 24}
               color={Colors.textGrey}
+              size={size === 'small' ? 16 : size === 'medium' ? 20 : 24}
             />
           ),
           color: Colors.textGrey,
