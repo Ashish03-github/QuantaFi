@@ -12,7 +12,10 @@ import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {scale, verticalScale} from '../../../theme/scale';
 import Material from 'react-native-vector-icons/MaterialCommunityIcons';
-import {getDummyMilestonesFromStore} from '../utils/dummyMilestoneData';
+import {
+  getDummyMilestones,
+  getDummyMilestonesFromStore,
+} from '../utils/dummyMilestoneData';
 
 type DebtMilestoneRouteParams = {
   debtId?: string;
@@ -43,7 +46,7 @@ const DebtMilestone = () => {
   const [recentlyCompleted, setRecentlyCompleted] = useState<Milestone | null>(
     null,
   );
-  const milestonesWithProgress = getDummyMilestonesFromStore();
+  const milestonesWithProgress = getDummyMilestones();
 
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
@@ -125,7 +128,6 @@ const DebtMilestone = () => {
       <View style={styles.celebrationCard}>
         <View style={styles.celebrationIconContainer}>
           <Material name="trophy" size={scale(40)} color="#FFD700" />
-          {/* Confetti dots */}
           <View style={styles.confettiContainer}>
             <View style={[styles.confettiDot, {backgroundColor: '#88E1FA'}]} />
             <View style={[styles.confettiDot, {backgroundColor: '#FF6B9D'}]} />

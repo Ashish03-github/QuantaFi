@@ -2,7 +2,7 @@ import { Milestone, MilestoneType } from '../types';
 let dummyIdCounter = 1;
 const generateDummyId = () => `dummy_milestone_${dummyIdCounter++}`;
 
-export const getDummyMilestones = (debtId?: string): Milestone[] => {
+export const getDummyMilestones = (debtId = '1234'): Milestone[] => {
   if (!debtId) return [];
 
   const now = new Date();
