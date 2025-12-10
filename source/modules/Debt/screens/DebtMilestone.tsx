@@ -207,7 +207,7 @@ const DebtMilestone = () => {
             renderItem={({item}) => <MilestoneCard milestone={item} />}
             contentContainerStyle={styles.listContainer}
             showsVerticalScrollIndicator={false}
-            ListHeaderComponent={renderCelebrationCard()}
+            ListFooterComponent={renderCelebrationCard()}
           />
         )}
       </View>

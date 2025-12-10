@@ -365,6 +365,7 @@ const stylesFn = (
       ...Fonts.font500,
       color: Colors.white,
     },
+
     // Milestone styles
     milestoneCard: {
       width: '100%',

@@ -81,6 +81,16 @@ const DebtCard = ({item, onMarkPaidPress}: DebtCardProps) => {
             <EditIcon width={16} height={16} />
           </TouchableOpacity>
 
+          {/* <TouchableOpacity
+            testID="simulate-payoff-button"
+            activeOpacity={btnOpacity}
+            onPress={() => handleSimulatePayoff(item)}
+            style={[styles.editIconButton, {backgroundColor: Colors.primaryColor}]}>
+            <Text testID="simulate-payoff-text" style={styles.markAsPaidText}>
+              Simulate
+            </Text>
+          </TouchableOpacity> */}
+
           <TouchableOpacity
             testID="mark-as-paid-button"
             activeOpacity={btnOpacity}

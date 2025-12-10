@@ -164,16 +164,13 @@ export interface LoaderProps {
   card?: number;
 }
 
-// Hook return types
 export interface UseDebtControllerReturn {
-  // Data
   activeDebt: Debt[];
   debtChartData?: DebtProgressResponse;
   debtComparison?: DebtComparisonResponse;
   paymentSchedule?: PaymentScheduleResponse;
   debtStatus?: DebtStatusResponse;
 
-  // Loading states
   isActiveDebtLoading: boolean;
   isDebtChartDataLoading: boolean;
   isDebtComparisonLoading: boolean;
@@ -182,7 +179,6 @@ export interface UseDebtControllerReturn {
   updatePaymentStatusLoading: boolean;
   isSavingDebt: boolean;
 
-  // Actions
   getActiveDebts: () => void;
   getDebtChartData: () => void;
   getDebtComparison: () => void;
@@ -192,8 +188,6 @@ export interface UseDebtControllerReturn {
   saveDebt: (debtData: DebtPayload) => void;
   refreshAllDebtData: () => void;
 }
-
-// Dataset types for charts
 export interface DatasetConfig {
   color: string;
   circleColor: string;
