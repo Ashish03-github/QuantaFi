@@ -69,9 +69,10 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       }
 
       if (!budgetId || !item.categoryId) {
-        const transactions = item.transactions && item.transactions.length > 0
-          ? item.transactions
-          : [];
+        const transactions =
+          item.transactions && item.transactions.length > 0
+            ? item.transactions
+            : [];
 
         onCategoryPress?.({
           category: item.category,
@@ -92,9 +93,10 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
           transactions: result.transactions,
         });
       } else {
-        const transactions = item.transactions && item.transactions.length > 0
-          ? item.transactions
-          : [];
+        const transactions =
+          item.transactions && item.transactions.length > 0
+            ? item.transactions
+            : [];
 
         onCategoryPress?.({
           category: item.category,
@@ -177,7 +179,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
       .filter((v: number) => !isNaN(v) && isFinite(v));
     if (values.length === 0) return 1000;
     const maxVal = Math.max(...values);
-    // Round up to nearest 100 for clean y-axis increments
     if (maxVal > 0) {
       const rounded = Math.ceil((maxVal * 1.2) / 100) * 100;
       return rounded > 0 ? rounded : 1000;
@@ -187,12 +188,11 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
   const BARS_TO_SHOW = 5;
   const BAR_WIDTH = scale(45);
-  const BAR_SPACING = scale(25);
+  const BAR_SPACING = scale(15);
   const CHART_PADDING_LEFT = scale(30);
   const CHART_PADDING_RIGHT = scale(16);
   const MIN_CHART_WIDTH = SCREEN_WIDTH - scale(20);
 
-  // Dynamic padding based on number of items
   const domainPaddingX = useMemo((): [number, number] => {
     const itemCount = victoryData?.length || 0;
     return [scale(50), BAR_SPACING];
@@ -312,7 +312,6 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 
   const hasRealData = displayData && displayData.length > 0;
   const CHART_HEIGHT = verticalScale(280);
-  // console.log('Rendering CategoryBudgetChart with data:', displayData);
 
   return (
     <View>
@@ -333,7 +332,7 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
             domain={{y: [0, maxValue]}}
             padding={{
               left: CHART_PADDING_LEFT,
-              // right: CHART_PADDING_RIGHT,
+              right: CHART_PADDING_RIGHT,
               top: scale(20),
               bottom: scale(30),
             }}>
@@ -444,7 +443,8 @@ const CategoryBudgetChart: React.FC<CategoryBudgetChartProps> = ({
 const categoryStyles = StyleSheet.create({
   scrollView: {
     flexGrow: 0,
-    marginRight: scale(-16),
+    // marginRight: scale(-16),
+    // backgroundColor: 'red',
     // marginLeft: scale(-16),
   },
   scrollContent: {

@@ -33,6 +33,7 @@ interface CategoryGraphViewProps {
   comparisonPreviousMonthData?: CategoryExpenditure[];
   getBudgetChartDataLoading?: boolean;
   getComparisonDataLoading?: boolean;
+  getComparisonData?: (budgetIdParam?: string) => Promise<void>;
 }
 
 interface CategoryWithTransactions extends CategoryExpenditure {
@@ -51,10 +52,12 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
   comparisonPreviousMonthData = [],
   getBudgetChartDataLoading = false,
   getComparisonDataLoading = false,
+  getComparisonData,
 }) => {
   const [showLastMonth, setShowLastMonth] = React.useState(false);
   const [isTransitioning, setIsTransitioning] = React.useState(false);
   const prevBudgetIdRef = React.useRef<string | undefined>(budgetId);
+  const hasAttemptedComparisonFetchRef = React.useRef<boolean>(false);
   const {Colors, Layout, Fonts} = useTheme();
   const {styles} = useBudgetStyles();
 
@@ -68,10 +71,42 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     prevBudgetIdRef.current = budgetId;
   }, [budgetId]);
 
-  // Reset toggle when budgetId changes
   React.useEffect(() => {
     setShowLastMonth(false);
+    hasAttemptedComparisonFetchRef.current = false;
   }, [budgetId]);
+
+  React.useEffect(() => {
+    if (showLastMonth && budgetId && getComparisonData) {
+      const hasData =
+        comparisonCurrentMonthData &&
+        comparisonCurrentMonthData.length > 0 &&
+        comparisonPreviousMonthData &&
+        comparisonPreviousMonthData.length > 0;
+
+      if (
+        !hasData &&
+        !getComparisonDataLoading &&
+        !hasAttemptedComparisonFetchRef.current
+      ) {
+        hasAttemptedComparisonFetchRef.current = true;
+        getComparisonData(budgetId);
+      }
+
+      if (hasData) {
+        hasAttemptedComparisonFetchRef.current = false;
+      }
+    } else if (!showLastMonth) {
+      hasAttemptedComparisonFetchRef.current = false;
+    }
+  }, [
+    showLastMonth,
+    budgetId,
+    getComparisonData,
+    comparisonCurrentMonthData,
+    comparisonPreviousMonthData,
+    getComparisonDataLoading,
+  ]);
 
   React.useEffect(() => {
     if (
@@ -79,7 +114,6 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
       !getBudgetChartDataLoading &&
       !getComparisonDataLoading
     ) {
-      // Small delay to ensure data is fully set
       const timer = setTimeout(() => {
         setIsTransitioning(false);
       }, 100);
@@ -121,6 +155,31 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
     return null;
   }
 
+  // Determine if we have data to show
+  const hasCurrentMonthData = displayData.length > 0;
+  const hasComparisonData =
+    comparisonDisplayData.length > 0 && previousDisplayData.length > 0;
+
+  const isLoading =
+    isTransitioning ||
+    (showLastMonth ? getComparisonDataLoading : getBudgetChartDataLoading);
+
+  // Only show graph if we have data (not just when loading)
+  // Hide completely when there's no data and not loading
+  if (!isLoading) {
+    if (showLastMonth) {
+      // For comparison view, need both datasets
+      if (!hasComparisonData) {
+        return null;
+      }
+    } else {
+      // For current month view, need current month data
+      if (!hasCurrentMonthData) {
+        return null;
+      }
+    }
+  }
+
   return (
     <Fragment>
       <View style={styles.chartContainer}>
@@ -149,7 +208,6 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
           </View>
         ) : null} */}
 
-        {/* Toggle Button for Show Last Month */}
         <View style={categoryStyles.toggleContainer}>
           <Text
             style={[
@@ -176,43 +234,25 @@ const CategoryGraphView: React.FC<CategoryGraphViewProps> = ({
           />
         </View>
 
-        {/* Show Chart Based on Toggle */}
-        {isTransitioning ||
-        (showLastMonth
-          ? getComparisonDataLoading
-          : getBudgetChartDataLoading) ? (
+        {isLoading ? (
           <BudgetChartSkeleton />
         ) : showLastMonth ? (
-          comparisonDisplayData.length > 0 ? (
+          hasComparisonData ? (
             <CategoryComparisonChart
               budgetId={budgetId}
               currentMonthData={comparisonDisplayData}
               previousMonthData={previousDisplayData}
               onCategoryPress={onCategoryPress}
             />
-          ) : (
-            <CategoryComparisonChart
-              budgetId={budgetId}
-              currentMonthData={[]}
-              previousMonthData={[]}
-              onCategoryPress={onCategoryPress}
-            />
-          )
-        ) : displayData.length > 0 ? (
+          ) : null
+        ) : hasCurrentMonthData ? (
           <CategoryBudgetChart
             budgetId={budgetId}
             displayData={displayData}
             onCategoryPress={onCategoryPress}
             onCategoryLongPress={onCategoryLongPress}
           />
-        ) : (
-          <CategoryBudgetChart
-            displayData={[]}
-            budgetId={budgetId}
-            onCategoryPress={onCategoryPress}
-            onCategoryLongPress={onCategoryLongPress}
-          />
-        )}
+        ) : null}
       </View>
     </Fragment>
   );

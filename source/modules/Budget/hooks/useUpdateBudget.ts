@@ -27,7 +27,6 @@ const useUpdateBudget = ({ budgetId }: { budgetId?: string }) => {
       IRegisterAccountRes
     >(formData);
 
-    console.log('Update Budget API response:', response, 'error:', error);
 
     if (response?.success) {
       showToast('success', response.message);
