@@ -26,18 +26,13 @@ const ConnectedBanksSection: React.FC<ConnectedBanksSectionProps> = ({
     [Colors, Fonts, Layout],
   );
 
-  // Show skeleton only when loading AND we have at least one pinned account (or haven't loaded yet)
-  // Don't show skeleton if we've already loaded and confirmed there are no pinned accounts
   const isLoading = loading || isPinnedAccountsLoading || !hasLoadedOnce;
   const hasAccounts = pinnedAccounts.length > 0;
-  
-  // Show skeleton when loading and we have accounts OR when we're still loading for the first time
-  const shouldShowSkeleton = isLoading && (hasAccounts || !hasLoadedOnce);
 
+  const shouldShowSkeleton = isLoading && (hasAccounts || !hasLoadedOnce);
   if (shouldShowSkeleton) {
-    // Show skeleton count matching the number of pinned accounts, or 3 if we haven't loaded yet
-    const skeletonCount = hasAccounts ? pinnedAccounts.length : 3;
-    
+    const skeletonCount = hasAccounts ? pinnedAccounts.length : 2;
+
     return (
       <View style={styles.accountsListSection}>
         <View style={styles.simpleHeader}>
@@ -48,12 +43,10 @@ const ConnectedBanksSection: React.FC<ConnectedBanksSectionProps> = ({
     );
   }
 
-  // If we've loaded and there are no pinned accounts, don't show anything
   if (hasLoadedOnce && !hasAccounts) {
     return null;
   }
 
-  // Show accounts when we have them and not loading
   if (hasAccounts) {
     return (
       <AccountsList

@@ -6,15 +6,16 @@ import useBudgetStyles from './useBudgetStyles';
 import {SimpleButton, Table} from '../../../components/common';
 import {DrawerNavigation} from '../../../navigation';
 import {fontScale} from '../../../theme/scale';
+import {ISaveBudgetRes} from '../types';
 
 interface BudgetTableProps {
-  budgetId?: string;
+  budgetData?: ISaveBudgetRes;
   getSummaryTableLoading?: boolean;
   summaryTableDataFormatted: (string | number)[][];
 }
 
 const BudgetTable: React.FC<BudgetTableProps> = ({
-  budgetId,
+  budgetData,
   getSummaryTableLoading,
   summaryTableDataFormatted,
 }) => {
@@ -23,34 +24,39 @@ const BudgetTable: React.FC<BudgetTableProps> = ({
   const navigation = useNavigation<DrawerNavigation>();
 
   const handleNavigateToHistory = () => {
-    navigation.navigate('BudgetHistory', {budgetId});
+    navigation.navigate('BudgetHistory', {budgetId: budgetData?.budget._id});
   };
+
+  console.log(budgetData?.budget?.categories.length);
+
+  // Hide table completely when there's no data
+  if (!budgetData || budgetData?.budget?.categories.length === 0) {
+    return null;
+  }
 
   return (
     <Fragment>
-      {summaryTableDataFormatted.length > 0 ? (
-        <View>
-          <View style={[Layout.row, Layout.scrollSpaceBetween]}>
-            <Text testID="section-heading" style={styles.heading}>
-              Summary Table
-            </Text>
-            <SimpleButton
-              label="Budget Edit History"
-              labelStyle={{color: Colors.primaryColor, fontSize: fontScale(10)}}
-              onPress={handleNavigateToHistory}
-            />
-          </View>
-
-          <Table
-            testID="budget-table"
-            noDataText="We couldn't find a budget for that period"
-            loading={getSummaryTableLoading}
-            tableHead={['Month', 'Savings']}
-            tableBody={summaryTableDataFormatted}
-            containerStyle={styles.tavleContainer}
+      <View>
+        <View style={[Layout.row, Layout.scrollSpaceBetween]}>
+          <Text testID="section-heading" style={styles.heading}>
+            Summary Table
+          </Text>
+          <SimpleButton
+            label="Budget Edit History"
+            labelStyle={{color: Colors.primaryColor, fontSize: fontScale(10)}}
+            onPress={handleNavigateToHistory}
           />
         </View>
-      ) : null}
+
+        <Table
+          testID="budget-table"
+          noDataText="We couldn't find a budget for that period"
+          loading={getSummaryTableLoading}
+          tableHead={['Month', 'Savings']}
+          tableBody={summaryTableDataFormatted}
+          containerStyle={styles.tavleContainer}
+        />
+      </View>
     </Fragment>
   );
 };

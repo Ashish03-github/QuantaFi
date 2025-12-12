@@ -124,7 +124,6 @@ const BudgetTrackingScreen = () => {
     },
   ];
 
-  // Get bottom sheet configuration
   const bottomSheetConfig = getBottomSheetDetails({
     currentButtomSheet,
     currentBudgetItem,
@@ -202,10 +201,11 @@ const BudgetTrackingScreen = () => {
           comparisonPreviousMonthData={comparisonPreviousMonthData}
           getBudgetChartDataLoading={getBudgetChartDataLoading}
           getComparisonDataLoading={getComparisonDataLoading}
+          getComparisonData={getComparisonData}
         />
 
         <BudgetTable
-          budgetId={budgetData?.budget._id}
+          budgetData={budgetData}
           getSummaryTableLoading={getSummaryTableLoading}
           summaryTableDataFormatted={summaryTableDataFormatted}
         />
