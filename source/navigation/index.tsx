@@ -84,7 +84,10 @@ import AccountDetailsScreen from '../modules/Plaid/screens/AccountDetailsScreen'
 import AllTransactionsScreen from '../modules/Plaid/screens/AllTransactionsScreen';
 import {InstitutionConnection} from '../modules/Plaid/types';
 import BiometricAuthGuard from '../components/common/BiometricAuthGuard';
-import {PayoffSimulatorScreen} from '../modules/Debt/screens';
+import {
+  PayoffSimulatorScreen,
+  StrategyRecommendationsScreen,
+} from '../modules/Debt/screens';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -106,6 +109,8 @@ export type RootDrawerParamList = {
   DebtMilestone: {debtId: string | undefined};
   PayoffSimulator?: {debt?: any};
   PaymentHistory?: undefined;
+  StrategyRecommendations?: undefined;
+
   Notifications?: {fromNotification?: boolean};
   MyProfile?: undefined;
   Bills?: undefined;
@@ -170,6 +175,11 @@ function Root({initialRouteName}: {initialRouteName?: string}) {
       <Drawer.Screen name="DebtMilestone" component={DebtMilestoneScreen} />
       <Drawer.Screen name="PayoffSimulator" component={PayoffSimulatorScreen} />
       <Drawer.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
+      <Drawer.Screen
+        name="StrategyRecommendations"
+        component={StrategyRecommendationsScreen}
+      />
+
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />

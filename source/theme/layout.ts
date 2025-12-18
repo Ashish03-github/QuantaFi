@@ -1,9 +1,9 @@
-import {Dimensions, StyleSheet} from 'react-native';
-import {ThemeColors} from './theme.type';
+import { Dimensions, StyleSheet } from 'react-native';
+import { ThemeColors } from './theme.type';
 
-const {width: WINDOW_WIDTH, height: WINDOW_HEIGHT} = Dimensions.get('window');
-const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('screen');
-export {SCREEN_HEIGHT, SCREEN_WIDTH, WINDOW_HEIGHT, WINDOW_WIDTH};
+const { width: WINDOW_WIDTH, height: WINDOW_HEIGHT } = Dimensions.get('window');
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('screen');
+export { SCREEN_HEIGHT, SCREEN_WIDTH, WINDOW_HEIGHT, WINDOW_WIDTH };
 export const RPW = (percentage: number) => {
   return (percentage / 100) * SCREEN_WIDTH;
 };
@@ -65,8 +65,14 @@ export default function (Colors: ThemeColors) {
     alignItemsStart: {
       alignItems: 'flex-start',
     },
+    aignSelfStart: {
+      alignSelf: "flex-start"
+    },
     alignItemSelfCenter: {
       alignSelf: 'center',
+    },
+    alignSelfEnd: {
+      alignSelf: 'flex-end',
     },
     alignItemsEnd: {
       alignItems: 'flex-end',
@@ -83,8 +89,8 @@ export default function (Colors: ThemeColors) {
     justifyContentCenter: {
       justifyContent: 'center',
     },
-    justifyContentEvenly:{
-      justifyContent:'space-evenly',
+    justifyContentEvenly: {
+      justifyContent: 'space-evenly',
     },
     justifyContentAround: {
       justifyContent: 'space-around',
@@ -147,8 +153,8 @@ export default function (Colors: ThemeColors) {
     fullHeight: {
       height: '100%',
     },
-    halfHeight:{
-      height:'50%',
+    halfHeight: {
+      height: '50%',
     },
     minFullHeight: {
       minHeight: '100%',

@@ -265,6 +265,15 @@ const DebtManagement = () => {
           }}
           style={{marginTop: verticalScale(12)}}
         />
+
+        <Button
+          label="Strategy Recommendations"
+          onPress={() => {
+            navigation.navigate('StrategyRecommendations');
+            CrashReporter.logEvent('Navigated to PaymentHistory');
+          }}
+          style={{marginTop: verticalScale(12)}}
+        />
       </View>
     </Content>
   );
