@@ -66,6 +66,7 @@ import {
   AddDebtScreen,
   DebtManagementScreen,
   DebtMilestoneScreen,
+  PaymentHistoryScreen,
 } from '../modules/Debt';
 import {BudgetTrackingScreen, BudgetHistoryScreen} from '../modules/Budget';
 import {
@@ -104,6 +105,7 @@ export type RootDrawerParamList = {
   AddDebt: {id?: string};
   DebtMilestone: {debtId: string | undefined};
   PayoffSimulator?: {debt?: any};
+  PaymentHistory?: undefined;
   Notifications?: {fromNotification?: boolean};
   MyProfile?: undefined;
   Bills?: undefined;
@@ -167,6 +169,7 @@ function Root({initialRouteName}: {initialRouteName?: string}) {
       <Drawer.Screen name="AddDebt" component={AddDebtScreen} />
       <Drawer.Screen name="DebtMilestone" component={DebtMilestoneScreen} />
       <Drawer.Screen name="PayoffSimulator" component={PayoffSimulatorScreen} />
+      <Drawer.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
@@ -319,7 +322,7 @@ export default function App() {
     }
 
     let tokenData = await registerFCMToken();
-    console.log('FCM TOKEN =>', tokenData);
+    // console.log('FCM TOKEN =>', tokenData);
 
     const deviceId = await getUniqueId();
     const formData = {
@@ -457,7 +460,6 @@ export default function App() {
           break;
 
         case EventType.PRESS:
-          // Track notification clicked event
           try {
             const notificationId = String(
               notification?.data?.reminderId ||
@@ -515,19 +517,12 @@ export default function App() {
     await notifee.cancelNotification(notification?.id || reminderId);
     notifee.decrementBadgeCount(1);
   }
-
-  // Check if user is logged in
   const isUserLoggedIn = !!loginReducer.userDetails?.success;
-
-  // Determine initial route based on login state
-  // Only calculate after data loading is complete to ensure correct initial route
   const getInitialRoute = () => {
-    // Wait for data to load before determining route
     if (dataLoading) {
-      return undefined; // Don't set initial route while loading
+      return undefined;
     }
     if (isUserLoggedIn) {
-      // Check if user needs to setup budget
       if (
         loginReducer.userDetails?.newUser ||
         !loginReducer.userDetails?.emailVerified
@@ -538,33 +533,21 @@ export default function App() {
     }
     return 'Start';
   };
-
   const initialRouteName = getInitialRoute();
-
-  // Reset navigation to correct screen after data loads and navigation is ready
-  // This handles the case when app is killed and reopened
   React.useEffect(() => {
     if (!dataLoading && navigationRef.current?.isReady()) {
       const targetRoute = getInitialRoute();
-
-      // Get the current navigation state
       const state = navigationRef.current?.getState();
       const drawerState = state?.routes?.[0]?.state;
       const currentDrawerRoute =
         drawerState?.routes?.[drawerState?.index || 0]?.name;
 
-      // Reset navigation if we're on the wrong screen or if initial route wasn't set (was loading)
       if (
         !initialRouteName ||
         (currentDrawerRoute !== targetRoute && targetRoute)
       ) {
-        // Use reset to properly set the initial route when app restarts
         setTimeout(() => {
           if (navigationRef.current?.isReady() && targetRoute) {
-            // For logged-in users, reset to Home/SetupBudget
-            // For logged-out users, reset to Start
-            // Reset to the correct drawer route
-            // Structure: Root (Stack) -> Root (Drawer) -> targetRoute (Drawer screen)
             navigationRef.current?.reset({
               index: 0,
               routes: [
@@ -595,7 +578,6 @@ export default function App() {
         trackScreenView(navigationRef.current?.getRootState());
       }}>
       {dataLoading ? (
-        // Show loading state while determining initial route
         <View
           style={{
             flex: 1,
@@ -650,7 +632,6 @@ export default function App() {
               setNotifyData(null);
             }}
             onCancel={() => {
-              // Track cancel action
               try {
                 const notificationId = `notif_${Date.now()}`;
                 (analyticsService as any).logEvent('notification_dismissed', {
@@ -665,7 +646,6 @@ export default function App() {
               setNotifyData(null);
             }}
             onPress={() => {
-              // Track notification sheet press
               try {
                 const notificationId = `notif_${Date.now()}`;
                 (analyticsService as any).logEvent(

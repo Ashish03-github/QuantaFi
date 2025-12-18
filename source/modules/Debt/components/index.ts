@@ -6,6 +6,7 @@ export { default as DebtChart } from './DebtChart';
 export { default as DebtSummary } from './DebtSummary';
 export { default as DebtSummarySkeleton } from './DebtSummarySkeleton';
 export { default as PaymentSchedule } from './PaymentSchedule';
+export { default as PaymentHistoryChart } from './PaymentHistoryChart';
 export { default as PaymentScheduleItem } from './PaymentScheduleItem';
 export { default as MilestoneCard } from './MilestoneCard';
 export { default as MilestoneProgressBar } from './MilestoneProgressBar';

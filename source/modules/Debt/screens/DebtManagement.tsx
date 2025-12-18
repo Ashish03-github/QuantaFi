@@ -256,6 +256,15 @@ const DebtManagement = () => {
             navigation.navigate('DebtMilestone', {debtId: firstDebtId});
           }}
         />
+
+        <Button
+          label="Payment History"
+          onPress={() => {
+            navigation.navigate('PaymentHistory');
+            CrashReporter.logEvent('Navigated to PaymentHistory');
+          }}
+          style={{marginTop: verticalScale(12)}}
+        />
       </View>
     </Content>
   );
