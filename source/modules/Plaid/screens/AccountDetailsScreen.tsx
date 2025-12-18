@@ -16,25 +16,15 @@ import {
 } from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
-import {
-  InstitutionHeader,
-  TransactionsList,
-  ImportProgressBottomSheet,
-} from '../components';
-import {
-  useManualSync,
-  useReconnectBank,
-  useHistoricalImport,
-  useAccountBalances,
-  useGetInstitutionAccounts,
-  useDisconnectBankAccount,
-  useSyncData,
-  useGetStatus,
-} from '../hooks';
+import {InstitutionHeader, TransactionsList} from '../components';
+import useSyncData from '../hooks/useSyncData';
+import useGetStatus from '../hooks/useGetStatus';
+import useManualSync from '../hooks/useManualSync';
+import useGetInstitutionAccounts from '../hooks/useGetInstitutionAccounts';
+import useDisconnectBankAccount from '../hooks/useDisconnectBankAccount';
 import {usePlaidReconnectController} from '../controllers';
 import LinearGradient from 'react-native-linear-gradient';
 import {useTheme} from '../../../hooks';
-import {scale} from '../../../theme/scale';
 import {AccountsList} from '../components/AccountDetailsComponents';
 import {BankOff} from '../assets';
 import DisconnectConfirmationSheet from '../components/DisconnectConfirmationSheet';

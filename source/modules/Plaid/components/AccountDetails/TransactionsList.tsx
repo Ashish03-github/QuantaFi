@@ -10,16 +10,11 @@ import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import {useTheme} from '../../../../hooks';
 import TransactionItem from './TransactionItem';
 import {Transaction} from '../../types';
-import {
-  useGetBankTransactions,
-  useDuplicateDetection,
-  useGetRecentTransactions,
-} from '../../hooks';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {format, parseISO, isSameDay, isToday, isYesterday} from 'date-fns';
-import {mockTransactions} from '../../utils/mockTransactions';
-import {scale} from '../../../../theme/scale';
+import useDuplicateDetection from '../../hooks/useDuplicateDetection';
+import useGetBankTransactions from '../../hooks/useGetBankTransactions';
+import useGetRecentTransactions from '../../hooks/useGetRecentTransactions';
 import TransactionsSkeleton from './TransactionsSkeleton';
+import {format, parseISO, isToday, isYesterday} from 'date-fns';
 
 interface TransactionsListProps {
   accountId?: string;

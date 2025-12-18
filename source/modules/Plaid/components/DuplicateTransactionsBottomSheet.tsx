@@ -5,7 +5,6 @@ import {
   StyleSheet,
   FlatList,
   ActivityIndicator,
-  TouchableOpacity,
 } from 'react-native';
 import BottomSheet from '../../../components/common/BottomSheet';
 import {useTheme} from '../../../hooks';
@@ -13,14 +12,11 @@ import {scale, verticalScale} from '../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {DuplicateMatch} from '../utils/duplicateDetection';
 import TransactionItem from './AccountDetails/TransactionItem';
-import {
-  useGetDuplicateTransactions,
-  useConfirmDuplicateTransaction,
-  useGetBankTransactions,
-} from '../hooks';
+import useGetDuplicateTransactions from '../hooks/useGetDuplicateTransactions';
+import useConfirmDuplicateTransaction from '../hooks/useConfirmDuplicateTransaction';
+import useGetBankTransactions from '../hooks/useGetBankTransactions';
 import {format, parseISO, isToday, isYesterday} from 'date-fns';
 import useBankAccountsStyles from '../styles/useBankAccountsStyles';
-import DuplicateTransactionsSkeleton from './DuplicateTransactionsSkeleton';
 import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';
 import useToast from '../../../hooks/useToast';
 
@@ -85,11 +81,8 @@ const DuplicateTransactionsBottomSheet: React.FC<
       });
 
       if (result.success) {
-        // Refresh duplicate transactions list
         await fetchDuplicateTransactions();
-        // Refresh all transactions
         await fetchTransactions();
-        // Call parent refresh if provided
         onRefresh?.();
       }
     } finally {
@@ -113,7 +106,6 @@ const DuplicateTransactionsBottomSheet: React.FC<
       : false;
   };
 
-  // Group duplicates by date (using the first transaction's date)
   const groupedDuplicates = useMemo(() => {
     const dateMap = new Map<string, DuplicateMatch[]>();
 
@@ -162,7 +154,6 @@ const DuplicateTransactionsBottomSheet: React.FC<
 
     return (
       <View style={styles.duplicatePairContainer}>
-        {/* Transaction 1 - Using TransactionItem exactly as it is */}
         <TransactionItem
           item={duplicate.transaction1}
           showDuplicateWarning={true}
@@ -170,7 +161,6 @@ const DuplicateTransactionsBottomSheet: React.FC<
           isLast={false}
         />
 
-        {/* Transaction 2 - Using TransactionItem exactly as it is */}
         <TransactionItem
           item={duplicate.transaction2}
           showDuplicateWarning={true}
@@ -178,7 +168,6 @@ const DuplicateTransactionsBottomSheet: React.FC<
           isLast={isLast}
         />
 
-        {/* Action Options - Simple pressable text */}
         <View style={styles.actionOptionsContainer}>
           <Text
             onPress={() => {
@@ -233,7 +222,6 @@ const DuplicateTransactionsBottomSheet: React.FC<
   }) => {
     return (
       <View style={bankStyles.transactionGroup}>
-        {/* Date Header */}
         <View style={bankStyles.transactionDateHeader}>
           <Text style={bankStyles.transactionDateText}>{group.title}</Text>
           <View style={bankStyles.transactionDateBadge}>
@@ -243,7 +231,6 @@ const DuplicateTransactionsBottomSheet: React.FC<
           </View>
         </View>
 
-        {/* Duplicate Pairs */}
         {group.data.map((duplicate, index) =>
           renderDuplicatePair(duplicate, index === group.data.length - 1),
         )}
@@ -343,18 +330,17 @@ const stylesFn = (
       marginTop: verticalScale(8),
     },
     emptyState: {
+      flex: 0.8,
       ...Layout.center,
-      paddingVertical: verticalScale(40),
-      paddingHorizontal: scale(20),
     },
     emptyStateTitle: {
-      ...Fonts.sz18,
-      ...Fonts.font700,
+      ...Fonts.sz14,
+      ...Fonts.font600,
       color: Colors.white,
       marginBottom: verticalScale(8),
     },
     emptyStateMessage: {
-      ...Fonts.sz14,
+      ...Fonts.sz10,
       ...Fonts.font400,
       color: Colors.textGrey,
       textAlign: 'center',
