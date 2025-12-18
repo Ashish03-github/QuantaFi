@@ -85,6 +85,7 @@ import AllTransactionsScreen from '../modules/Plaid/screens/AllTransactionsScree
 import {InstitutionConnection} from '../modules/Plaid/types';
 import BiometricAuthGuard from '../components/common/BiometricAuthGuard';
 import {
+  DebtProgressScreen,
   PayoffSimulatorScreen,
   StrategyRecommendationsScreen,
 } from '../modules/Debt/screens';
@@ -110,6 +111,7 @@ export type RootDrawerParamList = {
   PayoffSimulator?: {debt?: any};
   PaymentHistory?: undefined;
   StrategyRecommendations?: undefined;
+  DebtProgress?: undefined;
 
   Notifications?: {fromNotification?: boolean};
   MyProfile?: undefined;
@@ -179,6 +181,7 @@ function Root({initialRouteName}: {initialRouteName?: string}) {
         name="StrategyRecommendations"
         component={StrategyRecommendationsScreen}
       />
+      <Drawer.Screen name="DebtProgress" component={DebtProgressScreen} />
 
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
