@@ -1,15 +1,9 @@
-/**
- * Enhanced AccountItem Component
- * Features: Visibility toggle, balance display, color coding by account type
- */
-
 import {View, Text, TouchableOpacity} from 'react-native';
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
-import Bank from '../../assets/Bank';
 import {useTheme} from '../../../../hooks';
-import {scale, verticalScale} from '../../../../theme/scale';
+import {scale} from '../../../../theme/scale';
 import {
   getAccountColor,
   getAccountIcon,
@@ -42,20 +36,16 @@ const AccountItem: React.FC<AccountItemProps> = ({
   const {styles} = useBankAccountsStyles();
   const {Colors} = useTheme();
 
-  // Hooks
   const {getBalanceForAccount} = useAccountBalances();
   const {isAccountVisible, toggleAccountVisibility} = useAccountPreferences();
 
-  // Get account color based on type
   const accountColor = getAccountColor(item.type, item.subtype);
   const accountIconName = getAccountIcon(item.type, item.subtype);
 
-  // Get balance
   const balance = getBalanceForAccount(item.accountId);
   const currentBalance = balance?.current || 0;
   const availableBalance = balance?.available;
 
-  // Format balance based on account type
   const {formattedBalance, isNegative} = formatAccountBalance(
     currentBalance,
     item.type,
@@ -83,7 +73,6 @@ const AccountItem: React.FC<AccountItemProps> = ({
             opacity: visible ? 1 : 0.6,
           },
         ]}>
-        {/* Icon Container with Color Coding */}
         <View style={styles.bankIconContainer}>
           <View
             style={[
@@ -98,7 +87,6 @@ const AccountItem: React.FC<AccountItemProps> = ({
           </View>
         </View>
 
-        {/* Account Details */}
         <View
           style={[
             styles.bankDetailsContainer,
@@ -123,13 +111,11 @@ const AccountItem: React.FC<AccountItemProps> = ({
           </View>
         </View>
 
-        {/* Balance & Actions */}
         <View
           style={[
             styles.AccountAndAmountContainer,
             styles.accountDetailsAccountAmountFlex,
           ]}>
-          {/* Visibility Toggle */}
           {showVisibilityToggle && (
             <TouchableOpacity
               style={styles.visibilityToggleButton}
@@ -144,12 +130,10 @@ const AccountItem: React.FC<AccountItemProps> = ({
           )}
 
           <View style={{flex: 1, alignItems: 'flex-end'}}>
-            {/* Account Number */}
             <View style={styles.accountNumberContainer}>
               <Text style={styles.accountNumberText}>xxxx {item.mask}</Text>
             </View>
 
-            {/* Current Balance */}
             <View style={styles.amountContainer}>
               <Text
                 numberOfLines={1}
@@ -165,7 +149,6 @@ const AccountItem: React.FC<AccountItemProps> = ({
               </Text>
             </View>
 
-            {/* Available Balance (if different from current) */}
             {availableBalance !== undefined &&
               availableBalance !== currentBalance && (
                 <Text

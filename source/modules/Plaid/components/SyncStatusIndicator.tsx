@@ -11,7 +11,7 @@ import {useTheme} from '../../../hooks';
 import {scale, verticalScale} from '../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {SyncStatusIndicatorProps} from '../types';
-import {Refresh, RefreshCw} from '../assets';
+import {RefreshCw} from '../assets';
 
 const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
   status,

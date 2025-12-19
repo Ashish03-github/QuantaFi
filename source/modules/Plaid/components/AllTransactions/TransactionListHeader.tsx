@@ -7,10 +7,7 @@ import {
   ThemeFonts,
   ThemeLayout,
 } from '../../../../theme/theme.type';
-import TransactionTimeRangeFilter, {
-  TimeRange,
-} from './TransactionTimeRangeFilter';
-import TransactionDuplicateAlert from './TransactionDuplicateAlert';
+import {TimeRange} from './TransactionTimeRangeFilter';
 import TransactionAccountFilter from './TransactionAccountFilter';
 import {InstitutionAccountWithBalance} from '../../types';
 import {TouchableOpacity} from 'react-native';
@@ -20,7 +17,6 @@ interface TransactionListHeaderProps {
   onRangeChange: (range: TimeRange) => void;
   duplicateCount: number;
   onReviewDuplicates: () => void;
-  // Account filter props
   itemId?: string;
   accounts?: InstitutionAccountWithBalance[];
   selectedAccountId?: string;
@@ -29,9 +25,6 @@ interface TransactionListHeaderProps {
 }
 
 const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
-  selectedRange,
-  onRangeChange,
-  duplicateCount,
   onReviewDuplicates,
   itemId,
   accounts,
@@ -48,14 +41,12 @@ const TransactionListHeader: React.FC<TransactionListHeaderProps> = ({
   return (
     <View style={styles.headerContainer}>
       <View style={styles.topRow}>
-        {/* Permanent link to view duplicates */}
         <TouchableOpacity onPress={onReviewDuplicates} activeOpacity={0.7}>
           <Text style={styles.duplicateLinkText}>
             View Duplicate Transactions
           </Text>
         </TouchableOpacity>
 
-        {/* Account Filter */}
         {itemId && accounts && onAccountChange && (
           <TransactionAccountFilter
             itemId={itemId}
@@ -76,11 +67,7 @@ const stylesFn = (
   Layout: ThemeLayout,
 ) =>
   StyleSheet.create({
-    headerContainer: {
-      // backgroundColor: Colors.backgroundColor,
-      // paddingHorizontal: scale(16),
-      // paddingVertical: verticalScale(16),
-    },
+    headerContainer: {},
     topRow: {
       ...Layout.row,
       ...Layout.justifyContentBetween,

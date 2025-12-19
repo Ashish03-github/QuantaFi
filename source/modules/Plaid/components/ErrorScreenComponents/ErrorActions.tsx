@@ -14,8 +14,11 @@ interface ErrorActionsProps {
 }
 
 const ErrorActions: React.FC<ErrorActionsProps> = ({onGoBack}) => {
-  const {Colors, Fonts} = useTheme();
-  const styles = React.useMemo(() => stylesFn(Colors, Fonts), [Colors, Fonts]);
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
 
   return (
     <View style={styles.statusButtonsContainer}>
@@ -29,7 +32,11 @@ const ErrorActions: React.FC<ErrorActionsProps> = ({onGoBack}) => {
   );
 };
 
-const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
   StyleSheet.create({
     statusButtonsContainer: {
       flex: 1,
@@ -53,8 +60,8 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
       color: Colors.white,
     },
     errorSecondaryButtonsRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
+      ...Layout.row,
+      ...Layout.justifyContentBetween,
       gap: scale(10),
     },
     errorHalfButton: {
@@ -63,5 +70,3 @@ const stylesFn = (Colors: ThemeColors, Fonts: ThemeFonts) =>
   });
 
 export default ErrorActions;
-
-

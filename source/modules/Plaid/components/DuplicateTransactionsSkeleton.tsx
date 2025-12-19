@@ -1,8 +1,6 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
-import {CustomizableSkeleton} from '../../../components/common';
 import {scale, verticalScale} from '../../../theme/scale';
-import {useBankAccountsStyles} from '../styles';
 import TransactionsSkeleton from './AccountDetails/TransactionsSkeleton';
 
 type DuplicateTransactionsSkeletonProps = {

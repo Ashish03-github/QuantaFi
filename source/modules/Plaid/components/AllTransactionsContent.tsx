@@ -1,11 +1,3 @@
-/**
- * AllTransactionsContent Component (Refactored)
- * Content for the All Transactions bottom sheet
- * Displays all transactions with import options for historical data
- *
- * Requirements: 1.2, 1.6 - Historical Transaction Import & Duplicate Detection
- */
-
 import React, {useState, useMemo, useEffect} from 'react';
 import {
   View,
@@ -13,7 +5,6 @@ import {
   StyleSheet,
   FlatList,
   RefreshControl,
-  ScrollView,
   Animated,
 } from 'react-native';
 import {useTheme} from '../../../hooks';
@@ -343,8 +334,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
       </>
     );
   }
-
-  // console.log('DATA =>', );
 
   // Render header with optional progress indicator
   const renderHeader = () => (

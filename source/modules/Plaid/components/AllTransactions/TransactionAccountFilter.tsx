@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo} from 'react';
+import React, {useMemo} from 'react';
 import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
@@ -31,7 +31,6 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
     [Colors, Fonts, Layout],
   );
 
-  // Transform accounts into dropdown options
   const accountOptions = useMemo(() => {
     const allOption = {
       label: 'All Accounts',
@@ -52,7 +51,6 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
     return [allOption, ...accountsList];
   }, [accounts]);
 
-  // Handle dropdown change
   const handleDropdownChange = (item: {label: string; value: string}) => {
     if (item.value === 'all') {
       onAccountChange('');
@@ -77,7 +75,6 @@ const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* <Text style={styles.label}>Filter by Account</Text> */}
       <DropdownComponent
         value={currentValue}
         data={accountOptions}

@@ -1,6 +1,5 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import {ReceiptTextOutline, Download} from '../../assets';
 import {useTheme} from '../../../../hooks';
 import {scale, verticalScale} from '../../../../theme/scale';
 import {
@@ -24,7 +23,6 @@ const TransactionEmptyState: React.FC<TransactionEmptyStateProps> = ({
 
   return (
     <View style={styles.emptyTransactionsState}>
-      {/* <ReceiptTextOutline size={64} color={Colors.textGrey} /> */}
       <Text style={styles.emptyTransactionsTitle}>No Transactions Yet</Text>
       <Text style={styles.emptyTransactionsMessage}>
         Transactions will appear here once your account syncs
@@ -44,14 +42,11 @@ const stylesFn = (
       ...Layout.alignItemsCenter,
       ...Layout.justifyContentCenter,
       borderRadius: scale(20),
-      // marginVertical: verticalScale(10),
     },
     emptyTransactionsTitle: {
       ...Fonts.sz12,
       ...Fonts.font700,
       color: Colors.white,
-      // marginTop: verticalScale(20),
-      // marginBottom: verticalScale(10),
       letterSpacing: 0.5,
     },
     emptyTransactionsMessage: {
@@ -60,7 +55,6 @@ const stylesFn = (
       color: Colors.textGrey,
       textAlign: 'center',
       paddingHorizontal: scale(50),
-      // lineHeight: scale(22),
       letterSpacing: 0.2,
     },
     importSuggestButton: {
