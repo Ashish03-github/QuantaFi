@@ -102,6 +102,9 @@ export default function (Colors: ThemeColors) {
     textRight: {
       textAlign: 'right',
     },
+    textAlignVertical: {
+      textAlignVertical: 'center',
+    },
     extraSmallFontSize: { fontSize: fontScale(8) },
     smallFontSize: { fontSize: fontScale(10) },
     defaultFontSize: { fontSize: fontScale(12) },

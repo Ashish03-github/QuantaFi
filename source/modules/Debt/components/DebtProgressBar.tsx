@@ -6,7 +6,7 @@ import {ThemeColors} from '../../../theme/theme.type';
 import {scale} from '../../../theme/scale';
 
 interface DebtProgressBarProps {
-  percentage: number; // 0-100
+  percentage: number;
   height?: number;
   trackColor?: string;
   fillColor?: string;
@@ -22,9 +22,10 @@ const DebtProgressBar: React.FC<DebtProgressBarProps> = ({
   const progressAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    progressAnim.setValue(0);
     Animated.timing(progressAnim, {
       toValue: Math.min(Math.max(percentage, 0), 100),
-      duration: 500,
+      duration: 1000,
       useNativeDriver: false,
     }).start();
   }, [percentage, progressAnim]);
@@ -80,4 +81,3 @@ const stylesFn = (
   });
 
 export default DebtProgressBar;
-

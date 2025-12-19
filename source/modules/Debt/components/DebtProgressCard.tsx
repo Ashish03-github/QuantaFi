@@ -1,11 +1,13 @@
-import React from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {scale, verticalScale} from '../../../theme/scale';
 import {formatCurrency} from '../../../utils/formattedText';
 import DebtProgressBar from './DebtProgressBar';
+import MilestoneBadge from './MilestoneBadge';
 
 export type DebtProgressItem = {
   id: string;
@@ -23,13 +25,54 @@ interface DebtProgressCardProps {
 
 const DebtProgressCard: React.FC<DebtProgressCardProps> = ({item}) => {
   const {Colors, Fonts, Layout} = useTheme();
+  const {name, paidAmount, totalAmount, percentage, color} = item;
+
+  const [showHalfwayBadge, setShowHalfwayBadge] = useState(
+    percentage >= 50 && percentage < 100,
+  );
+  const [showCompletedBadge, setShowCompletedBadge] = useState(
+    percentage >= 100,
+  );
+  const [shouldAnimate, setShouldAnimate] = useState(false);
 
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
 
-  const {name, paidAmount, totalAmount, percentage, color} = item;
+  const showBadges = useCallback(() => {
+    if (percentage >= 50 && percentage < 100) {
+      setShowHalfwayBadge(true);
+    } else {
+      setShowHalfwayBadge(false);
+    }
+
+    if (percentage >= 100) {
+      setShowCompletedBadge(true);
+    } else {
+      setShowCompletedBadge(false);
+    }
+  }, [percentage]);
+
+  useEffect(() => {
+    showBadges();
+  }, [showBadges]);
+
+  useFocusEffect(
+    useCallback(() => {
+      setShouldAnimate(false);
+      const timer = setTimeout(() => {
+        setShouldAnimate(true);
+      }, 50);
+
+      showBadges();
+
+      return () => {
+        clearTimeout(timer);
+        setShouldAnimate(false);
+      };
+    }, [showBadges]),
+  );
 
   return (
     <View style={styles.card}>
@@ -46,6 +89,26 @@ const DebtProgressCard: React.FC<DebtProgressCardProps> = ({item}) => {
           fillColor={color}
           height={scale(8)}
         />
+        {showHalfwayBadge && (
+          <MilestoneBadge
+            type="halfway"
+            position={50}
+            percentage={percentage}
+            visible={showHalfwayBadge}
+            onHide={() => setShowHalfwayBadge(false)}
+            shouldAnimate={shouldAnimate}
+          />
+        )}
+        {showCompletedBadge && (
+          <MilestoneBadge
+            type="completed"
+            position={100}
+            percentage={percentage}
+            visible={showCompletedBadge}
+            onHide={() => setShowCompletedBadge(false)}
+            shouldAnimate={shouldAnimate}
+          />
+        )}
       </View>
 
       <View style={styles.footerRow}>
@@ -64,10 +127,8 @@ const stylesFn = (
     card: {
       width: '100%',
       borderRadius: scale(20),
-      // paddingHorizontal: scale(16),
       paddingVertical: verticalScale(14),
-      // marginBottom: verticalScale(16),
-      // backgroundColor: Colors.backgroundColor2,
+      overflow: 'visible',
     },
     headerRow: {
       ...Layout.row,
@@ -89,6 +150,8 @@ const stylesFn = (
     },
     progressContainer: {
       marginTop: verticalScale(4),
+      position: 'relative',
+      overflow: 'visible',
     },
     footerRow: {
       marginTop: verticalScale(8),

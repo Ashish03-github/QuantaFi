@@ -1,10 +1,11 @@
 import React, {useMemo} from 'react';
-import {View, Text, StyleSheet, ScrollView} from 'react-native';
+import {View, StyleSheet, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 
-import {Content, Button} from '../../../components/common';
+import {Content} from '../../../components/common';
 import {useTheme} from '../../../hooks';
 import {DrawerNavigation} from '../../../navigation';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {scale, verticalScale} from '../../../theme/scale';
 import DebtProgressCard, {
   DebtProgressItem,
@@ -68,7 +69,11 @@ const DebtProgress = () => {
   );
 };
 
-const stylesFn = (Colors: any, Fonts: any, Layout: any) =>
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
   StyleSheet.create({
     scrollContainer: {
       paddingTop: verticalScale(12),
@@ -87,17 +92,17 @@ const stylesFn = (Colors: any, Fonts: any, Layout: any) =>
       marginBottom: verticalScale(16),
     },
     listContainer: {
-      width: '100%',
+      ...Layout.fullWidth,
     },
     milestoneContainer: {
       marginTop: verticalScale(24),
-      alignItems: 'center',
+      ...Layout.alignItemsCenter,
     },
     milestoneBadge: {
       position: 'absolute',
       left: scale(0),
       top: verticalScale(-10),
-      backgroundColor: '#FACC15',
+      backgroundColor: Colors.primaryColor,
       borderRadius: scale(40),
       paddingHorizontal: scale(16),
       paddingVertical: verticalScale(6),
@@ -110,7 +115,7 @@ const stylesFn = (Colors: any, Fonts: any, Layout: any) =>
     },
     milestoneButton: {
       marginTop: verticalScale(24),
-      width: '100%',
+      ...Layout.fullWidth,
       borderRadius: scale(999),
       backgroundColor: Colors.primaryColor,
     },
