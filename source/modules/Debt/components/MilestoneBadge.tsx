@@ -152,10 +152,10 @@ const MilestoneBadge: React.FC<MilestoneBadgeProps> = ({
           />
         </Svg>
         <View style={styles.badgeTextContainer}>
+          <View style={styles.badgeTextBackground} />
           <Text style={styles.badgeText}>{percentage}%</Text>
         </View>
       </View>
-      <View style={[styles.pointer, {borderTopColor: badgeColor}]} />
     </Animated.View>
   );
 };
@@ -193,6 +193,14 @@ const stylesFn = (
       width: scale(70),
       height: scale(70),
     },
+    badgeTextBackground: {
+      position: 'absolute',
+      width: scale(40),
+      height: scale(40),
+      borderRadius: scale(20),
+      backgroundColor: 'rgba(0, 0, 0, 0.2)',
+      ...Layout.center,
+    },
     badgeText: {
       ...Fonts.sz14,
       ...Fonts.font700,
@@ -200,6 +208,9 @@ const stylesFn = (
       ...Fonts.textCenter,
       includeFontPadding: false,
       ...Fonts.textAlignVertical,
+      textShadowColor: 'rgba(0, 0, 0, 0.5)',
+      textShadowOffset: {width: 0, height: 1},
+      textShadowRadius: 2,
     },
     pointer: {
       width: 0,
