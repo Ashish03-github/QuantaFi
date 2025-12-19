@@ -1,12 +1,3 @@
-/**
- * Merchant Name Normalization Utility
- * Standardizes merchant names for consistent display and duplicate detection
- * Examples:
- * - "STARBUCKS #1234" → "Starbucks"
- * - "AMAZON.COM*123456" → "Amazon"
- * - "WAL-MART SUPER CENTER" → "Walmart"
- */
-
 export interface MerchantNormalizationResult {
   originalName: string;
   normalizedName: string;
@@ -14,11 +5,7 @@ export interface MerchantNormalizationResult {
   category?: string;
 }
 
-/**
- * Common merchant name mappings
- */
 const MERCHANT_MAPPINGS: Record<string, string> = {
-  // Retail
   'WAL-MART': 'Walmart',
   'WAL MART': 'Walmart',
   WALMART: 'Walmart',
@@ -237,13 +224,13 @@ export const normalizeMerchantNames = (
 /**
  * Group transactions by normalized merchant name
  */
-export const groupByMerchant = <T extends {name: string}>(
+export const groupByMerchant = <T extends { name: string }>(
   items: T[],
 ): Map<string, T[]> => {
   const grouped = new Map<string, T[]>();
 
   items.forEach(item => {
-    const {normalizedName} = normalizeMerchantName(item.name);
+    const { normalizedName } = normalizeMerchantName(item.name);
 
     if (!grouped.has(normalizedName)) {
       grouped.set(normalizedName, []);
@@ -299,7 +286,7 @@ export const addMerchantMapping = (original: string, normalized: string): void =
  * Get all merchant mappings (for debugging/display)
  */
 export const getAllMappings = (): Record<string, string> => {
-  return {...MERCHANT_MAPPINGS};
+  return { ...MERCHANT_MAPPINGS };
 };
 
 export default {

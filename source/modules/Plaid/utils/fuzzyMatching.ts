@@ -1,23 +1,11 @@
-/**
- * Fuzzy Matching Utility
- * Implements Levenshtein distance algorithm for string similarity matching
- * Used for merchant name variations and duplicate detection
- */
-
-/**
- * Calculate Levenshtein distance between two strings
- * Returns the minimum number of single-character edits required to change one string into the other
- */
 export const levenshteinDistance = (str1: string, str2: string): number => {
   const len1 = str1.length;
   const len2 = str2.length;
 
-  // Create a 2D array for dynamic programming
   const dp: number[][] = Array(len1 + 1)
     .fill(null)
     .map(() => Array(len2 + 1).fill(0));
 
-  // Initialize first row and column
   for (let i = 0; i <= len1; i++) {
     dp[i][0] = i;
   }
@@ -25,16 +13,15 @@ export const levenshteinDistance = (str1: string, str2: string): number => {
     dp[0][j] = j;
   }
 
-  // Fill the dp table
   for (let i = 1; i <= len1; i++) {
     for (let j = 1; j <= len2; j++) {
       if (str1[i - 1] === str2[j - 1]) {
         dp[i][j] = dp[i - 1][j - 1];
       } else {
         dp[i][j] = Math.min(
-          dp[i - 1][j] + 1, // deletion
-          dp[i][j - 1] + 1, // insertion
-          dp[i - 1][j - 1] + 1, // substitution
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + 1,
         );
       }
     }
@@ -43,10 +30,6 @@ export const levenshteinDistance = (str1: string, str2: string): number => {
   return dp[len1][len2];
 };
 
-/**
- * Calculate similarity percentage between two strings (0-100)
- * Based on Levenshtein distance
- */
 export const calculateSimilarity = (str1: string, str2: string): number => {
   if (str1 === str2) return 100;
   if (str1.length === 0 || str2.length === 0) return 0;
@@ -59,9 +42,7 @@ export const calculateSimilarity = (str1: string, str2: string): number => {
   return Math.max(0, Math.min(100, similarity));
 };
 
-/**
- * Check if two strings are similar based on threshold
- */
+
 export const isSimilar = (
   str1: string,
   str2: string,
@@ -70,14 +51,11 @@ export const isSimilar = (
   return calculateSimilarity(str1, str2) >= threshold;
 };
 
-/**
- * Find best match from a list of strings
- */
 export const findBestMatch = (
   target: string,
   candidates: string[],
   minSimilarity: number = 70,
-): {match: string; similarity: number} | null => {
+): { match: string; similarity: number } | null => {
   let bestMatch: string | null = null;
   let bestSimilarity = 0;
 
@@ -100,15 +78,12 @@ export const findBestMatch = (
   };
 };
 
-/**
- * Find all matches above threshold
- */
 export const findAllMatches = (
   target: string,
   candidates: string[],
   minSimilarity: number = 70,
-): Array<{match: string; similarity: number}> => {
-  const matches: Array<{match: string; similarity: number}> = [];
+): Array<{ match: string; similarity: number }> => {
+  const matches: Array<{ match: string; similarity: number }> = [];
 
   for (const candidate of candidates) {
     const similarity = calculateSimilarity(target, candidate);
@@ -121,14 +96,9 @@ export const findAllMatches = (
     }
   }
 
-  // Sort by similarity (highest first)
   return matches.sort((a, b) => b.similarity - a.similarity);
 };
 
-/**
- * Calculate Jaro-Winkler similarity (alternative to Levenshtein)
- * Better for short strings and typos at the beginning
- */
 export const jaroWinklerSimilarity = (str1: string, str2: string): number => {
   const s1 = str1.toLowerCase();
   const s2 = str2.toLowerCase();
@@ -143,7 +113,6 @@ export const jaroWinklerSimilarity = (str1: string, str2: string): number => {
   let matches = 0;
   let transpositions = 0;
 
-  // Find matches
   for (let i = 0; i < s1.length; i++) {
     const start = Math.max(0, i - matchWindow);
     const end = Math.min(i + matchWindow + 1, s2.length);
@@ -159,7 +128,6 @@ export const jaroWinklerSimilarity = (str1: string, str2: string): number => {
 
   if (matches === 0) return 0;
 
-  // Find transpositions
   let k = 0;
   for (let i = 0; i < s1.length; i++) {
     if (!s1Matches[i]) continue;
@@ -174,7 +142,6 @@ export const jaroWinklerSimilarity = (str1: string, str2: string): number => {
       (matches - transpositions / 2) / matches) /
     3;
 
-  // Jaro-Winkler adds bonus for common prefix
   let prefix = 0;
   for (let i = 0; i < Math.min(4, Math.min(s1.length, s2.length)); i++) {
     if (s1[i] === s2[i]) prefix++;
@@ -184,13 +151,11 @@ export const jaroWinklerSimilarity = (str1: string, str2: string): number => {
   return (jaro + prefix * 0.1 * (1 - jaro)) * 100;
 };
 
-/**
- * Combine multiple similarity metrics for more robust matching
- */
+
 export const calculateCombinedSimilarity = (
   str1: string,
   str2: string,
-  weights: {levenshtein?: number; jaroWinkler?: number} = {},
+  weights: { levenshtein?: number; jaroWinkler?: number } = {},
 ): number => {
   const defaultWeights = {
     levenshtein: weights.levenshtein ?? 0.6,
@@ -207,10 +172,6 @@ export const calculateCombinedSimilarity = (
   return Math.min(100, Math.max(0, combined));
 };
 
-/**
- * Tokenize string and calculate token-based similarity
- * Useful for multi-word strings where order might vary
- */
 export const tokenSimilarity = (str1: string, str2: string): number => {
   const tokens1 = new Set(
     str1
@@ -233,17 +194,13 @@ export const tokenSimilarity = (str1: string, str2: string): number => {
   return (intersection.size / union.size) * 100;
 };
 
-/**
- * Check if strings are phonetically similar (basic implementation)
- * Removes common silent letters and sounds similar
- */
 export const phoneticSimilarity = (str1: string, str2: string): number => {
   const phonetic = (str: string): string => {
     return str
       .toLowerCase()
-      .replace(/[aeiou]/g, '') // Remove vowels
-      .replace(/[^a-z]/g, '') // Remove non-letters
-      .replace(/(.)\1+/g, '$1'); // Remove duplicate consonants
+      .replace(/[aeiou]/g, '')
+      .replace(/[^a-z]/g, '')
+      .replace(/(.)\1+/g, '$1');
   };
 
   const p1 = phonetic(str1);
@@ -252,14 +209,10 @@ export const phoneticSimilarity = (str1: string, str2: string): number => {
   return calculateSimilarity(p1, p2);
 };
 
-/**
- * Smart fuzzy match using multiple algorithms
- * Returns the highest similarity score from multiple methods
- */
 export const smartFuzzyMatch = (
   str1: string,
   str2: string,
-): {similarity: number; method: string} => {
+): { similarity: number; method: string } => {
   const methods = {
     levenshtein: calculateSimilarity(str1, str2),
     jaroWinkler: jaroWinklerSimilarity(str1, str2),
