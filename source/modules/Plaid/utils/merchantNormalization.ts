@@ -16,7 +16,6 @@ const MERCHANT_MAPPINGS: Record<string, string> = {
   'SAM\'S CLUB': 'Sam\'s Club',
   SAMS: 'Sam\'s Club',
 
-  // Restaurants/Coffee
   STARBUCKS: 'Starbucks',
   'DUNKIN DONUTS': 'Dunkin\'',
   DUNKIN: 'Dunkin\'',
@@ -27,7 +26,6 @@ const MERCHANT_MAPPINGS: Record<string, string> = {
   SUBWAY: 'Subway',
   'PANERA BREAD': 'Panera Bread',
 
-  // Online Services
   AMAZON: 'Amazon',
   AMZN: 'Amazon',
   NETFLIX: 'Netflix',
@@ -38,7 +36,6 @@ const MERCHANT_MAPPINGS: Record<string, string> = {
   MICROSOFT: 'Microsoft',
   'DROPBOX': 'Dropbox',
 
-  // Gas Stations
   SHELL: 'Shell',
   CHEVRON: 'Chevron',
   EXXON: 'Exxon',
@@ -47,7 +44,6 @@ const MERCHANT_MAPPINGS: Record<string, string> = {
   ARCO: 'ARCO',
   '76': '76 Gas',
 
-  // Utilities
   'ATT': 'AT&T',
   VERIZON: 'Verizon',
   'T-MOBILE': 'T-Mobile',
@@ -55,7 +51,6 @@ const MERCHANT_MAPPINGS: Record<string, string> = {
   COMCAST: 'Comcast',
   XFINITY: 'Xfinity',
 
-  // Banking
   'BANK OF AMERICA': 'Bank of America',
   'BOA': 'Bank of America',
   'CHASE': 'Chase',
@@ -64,19 +59,15 @@ const MERCHANT_MAPPINGS: Record<string, string> = {
   'US BANK': 'U.S. Bank',
 };
 
-/**
- * Remove common prefixes and suffixes from merchant names
- */
 const cleanMerchantName = (name: string): string => {
   let cleaned = name;
 
-  // Remove common patterns
   const patternsToRemove = [
-    /\s*#\d+/g, // Store numbers: #1234
-    /\s*\*\d+/g, // Reference numbers: *123456
-    /\s*-\s*\d+/g, // Dash numbers: - 1234
-    /\s*\d{3,}$/g, // Trailing numbers (3+ digits)
-    /\s+INC\.?$/i, // INC or INC.
+    /\s*#\d+/g,
+    /\s*\*\d+/g,
+    /\s*-\s*\d+/g,
+    /\s*\d{3,}$/g,
+    /\s+INC\.?$/i,
     /\s+LLC\.?$/i, // LLC or LLC.
     /\s+CO\.?$/i, // CO or CO.
     /\s+CORP\.?$/i, // CORP or CORP.
@@ -96,17 +87,12 @@ const cleanMerchantName = (name: string): string => {
     cleaned = cleaned.replace(pattern, '');
   });
 
-  // Remove extra whitespace and trim
   cleaned = cleaned.replace(/\s+/g, ' ').trim();
 
   return cleaned;
 };
 
-/**
- * Capitalize words properly
- */
 const capitalizeWords = (text: string): string => {
-  // Words that should stay lowercase (articles, conjunctions, prepositions)
   const lowercaseWords = new Set([
     'a',
     'an',
@@ -128,34 +114,26 @@ const capitalizeWords = (text: string): string => {
     .toLowerCase()
     .split(' ')
     .map((word, index) => {
-      // Always capitalize first word
       if (index === 0) {
         return word.charAt(0).toUpperCase() + word.slice(1);
       }
 
-      // Keep lowercase for articles/prepositions
       if (lowercaseWords.has(word)) {
         return word;
       }
 
-      // Capitalize other words
       return word.charAt(0).toUpperCase() + word.slice(1);
     })
     .join(' ');
 };
 
-/**
- * Find best matching merchant from known mappings
- */
 const findMerchantMapping = (name: string): string | null => {
   const upperName = name.toUpperCase();
 
-  // Check for exact match first
   if (MERCHANT_MAPPINGS[upperName]) {
     return MERCHANT_MAPPINGS[upperName];
   }
 
-  // Check for partial matches
   for (const [key, value] of Object.entries(MERCHANT_MAPPINGS)) {
     if (upperName.includes(key) || key.includes(upperName)) {
       return value;
@@ -165,9 +143,7 @@ const findMerchantMapping = (name: string): string | null => {
   return null;
 };
 
-/**
- * Normalize merchant name
- */
+
 export const normalizeMerchantName = (
   merchantName: string,
 ): MerchantNormalizationResult => {
@@ -181,10 +157,8 @@ export const normalizeMerchantName = (
     };
   }
 
-  // Step 1: Clean the name (remove numbers, suffixes, etc.)
   let normalized = cleanMerchantName(merchantName);
 
-  // Step 2: Check for known merchant mappings
   const mapping = findMerchantMapping(normalized);
   if (mapping) {
     return {
@@ -194,13 +168,10 @@ export const normalizeMerchantName = (
     };
   }
 
-  // Step 3: Capitalize properly
   normalized = capitalizeWords(normalized);
 
-  // Step 4: Final cleanup
   normalized = normalized.trim();
 
-  // If we ended up with empty string, use original
   if (normalized === '') {
     normalized = capitalizeWords(merchantName);
   }
@@ -212,18 +183,12 @@ export const normalizeMerchantName = (
   };
 };
 
-/**
- * Normalize multiple merchant names
- */
 export const normalizeMerchantNames = (
   names: string[],
 ): MerchantNormalizationResult[] => {
   return names.map(name => normalizeMerchantName(name));
 };
 
-/**
- * Group transactions by normalized merchant name
- */
 export const groupByMerchant = <T extends { name: string }>(
   items: T[],
 ): Map<string, T[]> => {
@@ -242,9 +207,6 @@ export const groupByMerchant = <T extends { name: string }>(
   return grouped;
 };
 
-/**
- * Check if two merchant names are likely the same
- */
 export const areMerchantsSimilar = (
   name1: string,
   name2: string,
@@ -253,17 +215,14 @@ export const areMerchantsSimilar = (
   const normalized1 = normalizeMerchantName(name1).normalizedName.toLowerCase();
   const normalized2 = normalizeMerchantName(name2).normalizedName.toLowerCase();
 
-  // Exact match
   if (normalized1 === normalized2) {
     return true;
   }
 
-  // One contains the other
   if (normalized1.includes(normalized2) || normalized2.includes(normalized1)) {
     return true;
   }
 
-  // Calculate simple similarity (words in common)
   const words1 = new Set(normalized1.split(' '));
   const words2 = new Set(normalized2.split(' '));
 
@@ -275,16 +234,10 @@ export const areMerchantsSimilar = (
   return similarity >= threshold;
 };
 
-/**
- * Add custom merchant mapping (can be extended by user preferences)
- */
 export const addMerchantMapping = (original: string, normalized: string): void => {
   MERCHANT_MAPPINGS[original.toUpperCase()] = normalized;
 };
 
-/**
- * Get all merchant mappings (for debugging/display)
- */
 export const getAllMappings = (): Record<string, string> => {
   return { ...MERCHANT_MAPPINGS };
 };

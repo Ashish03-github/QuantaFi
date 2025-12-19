@@ -262,7 +262,6 @@ const AccountDetailsScreen: React.FC = () => {
     navigation.navigate('AllTransactions', {
       itemId: data?.itemId,
       institutionName: data?.institutionName,
-      useMockData: false,
     });
   };
 

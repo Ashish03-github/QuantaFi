@@ -25,7 +25,6 @@ import {format, parseISO, isToday, isYesterday, subMonths} from 'date-fns';
 import useDuplicateDetection from '../hooks/useDuplicateDetection';
 import useGetBankTransactions from '../hooks/useGetBankTransactions';
 import useGetInstitutionAccounts from '../hooks/useGetInstitutionAccounts';
-import {mockTransactions} from '../utils/mockTransactions';
 import {
   TransactionListHeader,
   TransactionEmptyState,
@@ -38,7 +37,6 @@ interface AllTransactionsContentProps {
   itemId?: string;
   accountId?: string;
   onImport?: (months: number) => void;
-  useMockData?: boolean;
   isImporting?: boolean;
   importProgress?: {
     current: number;
@@ -176,7 +174,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   itemId,
   accountId,
   onImport,
-  useMockData = false,
   isImporting = false,
   importProgress,
   onReviewDuplicates,
@@ -209,7 +206,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     transactions: apiTransactions,
   } = useGetBankTransactions();
 
-  const transactions = useMockData ? mockTransactions : apiTransactions;
+  const transactions = apiTransactions;
   const {detectedDuplicates} = useDuplicateDetection();
 
   const filteredTransactions = useMemo(() => {

@@ -8,7 +8,6 @@ import {
   getMatchReasons,
   getMatchType,
 } from '../utils/duplicateDetection';
-import {mockDuplicateTransactions} from '../utils/mockDuplicateTransactions';
 
 interface PendingConfirmationTransaction {
   transactionId: string;
@@ -98,28 +97,20 @@ const useGetDuplicateTransactions = () => {
       }
 
       if (apiError) {
-        // If API fails, use mock data as fallback
-        console.log('API not available, using mock duplicate transactions');
-        setDuplicateTransactions(mockDuplicateTransactions);
         setError({
           errorType: 'API_ERROR',
           errorCode: 'FETCH_DUPLICATES_ERROR',
           errorMessage: apiError.message,
         });
-        // Don't show error toast when using mock data
-        // showToast('error', apiError.message);
+        showToast('error', apiError.message);
       }
     } catch (err: any) {
-      // If API fails, use mock data as fallback
-      console.log('API not available, using mock duplicate transactions');
-      setDuplicateTransactions(mockDuplicateTransactions);
       setError({
         errorType: 'API_ERROR',
         errorCode: 'FETCH_DUPLICATES_ERROR',
         errorMessage: err.message,
       });
-      // Don't show error toast when using mock data
-      // showToast('error', err.message);
+      showToast('error', err.message);
     }
   }, [makeApiCall, showToast]);
 

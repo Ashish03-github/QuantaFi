@@ -1,1 +1,0 @@
-export { mockTransactions } from './mockData';
