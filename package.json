@@ -90,7 +90,7 @@
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "^13.2.0",
     "@types/jest": "^29.5.14",
-    "@types/react": "^18.2.6",
+    "@types/react": "18.3.27",
     "@types/react-native-calendar-picker": "^8.0.0",
     "@types/react-native-charts-wrapper": "^0.5.11",
     "@types/react-native-vector-icons": "^6.4.18",
@@ -107,5 +107,9 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "overrides": {
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.27"
   }
 }
