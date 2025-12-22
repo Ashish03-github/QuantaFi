@@ -23,6 +23,16 @@ const useForgetController = () => {
     const { verifyCodeLoading, verifyCode } = useVerifyCode();
     const { changePasswordLoading, changePassword } = useChangeForgotPassword();
 
+    const resetForgotPasswordFlow = React.useCallback(() => {
+        setCurrentStep(1);
+        setState({
+            email: { value: '', error: '' },
+            code: { value: '', error: '' },
+            password: { value: '', error: '' },
+        });
+        CrashReporter.logEvent('Forgot password flow reset');
+    }, []);
+
     const handleVerifyEmail = async () => {
         CrashReporter.logEvent('Forgot password - email verification started');
 
@@ -189,6 +199,7 @@ const useForgetController = () => {
         handleResendEmail,
         handleVerifyCode,
         handleChangePassword,
+        resetForgotPasswordFlow,
         forgotPasswordLoading,
         resendCodeLoading,
         verifyCodeLoading,
