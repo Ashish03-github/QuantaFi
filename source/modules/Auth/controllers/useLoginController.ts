@@ -19,6 +19,7 @@ import {
   initializeLoginState,
   handleLoginError,
 } from '../services/loginHelper';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { LoginState } from '../types';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
@@ -74,6 +75,14 @@ export const useLoginController = () => {
       !loginReducer.error.success &&
       loginReducer.error.message
     ) {
+      const clearGoogleSignInSession = async () => {
+        const hasPreviousSignIn = await GoogleSignin.hasPreviousSignIn();
+        if (hasPreviousSignIn) {
+          await GoogleSignin.signOut();
+        }
+      };
+      clearGoogleSignInSession();
+
       try {
         CrashReporter.logEvent('Login reducer error', { message: loginReducer.error.message });
         setState(prevVal =>
