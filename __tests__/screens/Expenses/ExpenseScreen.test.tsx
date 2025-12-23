@@ -104,7 +104,7 @@ const wrapper = (children: React.ReactNode) => {
 describe('ExpensesScreen', () => {
   it('renders screen properly', () => {
     const { getByTestId } = wrapper(<ExpensesScreen />);
-    expect(getByTestId('expense-screen')).toBeTruthy();    
+    expect(getByTestId('expense-screen')).toBeTruthy();
   });
 
   it('Expense Data Section rendered properly', () => {

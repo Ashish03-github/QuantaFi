@@ -20,10 +20,10 @@ jest.mock('../../../../source/hooks', () => ({
     },
     Layout:{
         screenWidth:{
-            width: 370
-        }
+            width: 370,
+        },
     },
-    Fonts:{}
+    Fonts:{},
   }),
 }));
 

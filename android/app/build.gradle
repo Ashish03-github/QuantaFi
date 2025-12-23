@@ -124,10 +124,18 @@ android {
     }
 }
 
+repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://maven.google.com' }
+    maven { url 'https://repo1.maven.org/maven2' }
+}
+
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation('com.google.android.gms:play-services-auth:20.7.0')
+    implementation ('com.google.android.gms:play-services-ads:23.2.0')
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

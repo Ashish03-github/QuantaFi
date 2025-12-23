@@ -1,0 +1,444 @@
+import React, {useEffect, useState, useRef, useMemo} from 'react';
+import {
+  View,
+  Text,
+  Modal,
+  AppState,
+  AppStateStatus,
+  StyleSheet,
+  ActivityIndicator,
+  TouchableOpacity,
+  Platform,
+} from 'react-native';
+import {useBiometricAuthentication} from '../../modules/Profile/hooks';
+import {useTheme} from '../../hooks';
+import {LockIcon} from '../../../assets/icons';
+import {scale} from '../../theme/scale';
+import CrashReporter from '../../utils/crashlytics/CrashReporter';
+import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
+
+interface BiometricAuthGuardProps {
+  children: React.ReactNode;
+  isUserLoggedIn: boolean;
+  dataLoading?: boolean;
+}
+
+const BiometricAuthGuard: React.FC<BiometricAuthGuardProps> = ({
+  children,
+  isUserLoggedIn,
+  dataLoading = false,
+}) => {
+  const {Colors, Fonts, Layout} = useTheme();
+  const {
+    isFingerprintEnabled,
+    isFaceEnabled,
+    isAvailable,
+    biometricType,
+    authenticateWithBiometrics,
+    isLoading: hookLoading,
+    isAnyBiometricEnabled,
+    getEnabledBiometricType,
+  } = useBiometricAuthentication();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isChecking, setIsChecking] = useState(true);
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
+  const [enabledBiometricType, setEnabledBiometricType] = useState<
+    'fingerprint' | 'face' | 'both' | null
+  >(null);
+  const [appState, setAppState] = useState<AppStateStatus>(
+    AppState.currentState,
+  );
+  const appStateRef = useRef<AppStateStatus>(AppState.currentState);
+  const hasAuthenticatedOnMount = useRef(false);
+  const isAuthenticatingRef = useRef(false); // Prevent multiple simultaneous authentication attempts
+  const isAppStartRef = useRef(true); // Track if this is the first mount (app start)
+  const hasCheckedOnMountRef = useRef(false); // Track if we've attempted authentication on mount
+  const styles = useMemo(
+    () => styleFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+  // Reset authentication state when user logs out or app restarts
+  useEffect(() => {
+    if (!isUserLoggedIn) {
+      hasAuthenticatedOnMount.current = false;
+      isAuthenticatingRef.current = false;
+      hasCheckedOnMountRef.current = false;
+      setIsAuthenticated(false);
+      setIsChecking(false);
+      setEnabledBiometricType(null);
+    }
+  }, [isUserLoggedIn]);
+
+  // Reset authentication state on component mount (fresh app start)
+  useEffect(() => {
+    // On fresh mount, reset authentication state
+    setIsAuthenticated(false);
+    setIsChecking(true);
+    hasAuthenticatedOnMount.current = false;
+    hasCheckedOnMountRef.current = false;
+    isAppStartRef.current = true;
+
+    return () => {
+      // On unmount, reset refs to ensure fresh state on next mount
+      hasCheckedOnMountRef.current = false;
+    };
+  }, []); // Empty dependency array - only runs on mount/unmount
+
+  // Check authentication status on mount and when user logs in
+  useEffect(() => {
+    let timer: NodeJS.Timeout | null = null;
+    let isMounted = true;
+
+    const checkAndAuthenticate = async () => {
+      // Wait for data loading to complete
+      if (dataLoading) {
+        setIsChecking(true);
+        return;
+      }
+
+      // If user is not logged in, no need for biometric auth
+      if (!isUserLoggedIn) {
+        setIsAuthenticated(true);
+        setIsChecking(false);
+        setEnabledBiometricType(null);
+        hasAuthenticatedOnMount.current = false;
+        isAuthenticatingRef.current = false;
+        hasCheckedOnMountRef.current = false;
+        isAppStartRef.current = false;
+        return;
+      }
+
+      // Only check biometric for logged-in users
+      // On fresh app start, ensure we always check authentication
+      if (
+        isUserLoggedIn &&
+        !hasCheckedOnMountRef.current &&
+        !isAuthenticatingRef.current &&
+        !dataLoading
+      ) {
+        hasCheckedOnMountRef.current = true;
+        hasAuthenticatedOnMount.current = false; // Reset to ensure we authenticate
+
+        // Check which biometric is enabled in storage
+        const enabledType = await getEnabledBiometricType();
+
+        if (!isMounted) return;
+
+        setEnabledBiometricType(enabledType);
+
+        // If no biometric is enabled, allow access
+        if (!enabledType) {
+          setIsAuthenticated(true);
+          setIsChecking(false);
+          hasAuthenticatedOnMount.current = true;
+          return;
+        }
+
+        // Reset authenticated state to ensure lock screen shows BEFORE authentication
+        setIsAuthenticated(false);
+        setIsChecking(false); // Set to false so lock screen shows immediately (not loading spinner)
+        setIsAuthenticating(false);
+
+        // Wait longer to ensure the lock screen modal is fully rendered and visible
+        // This ensures the user sees the lock screen before the biometric prompt appears
+        // Increased delay to 800ms to ensure modal is fully visible
+        timer = setTimeout(() => {
+          if (isMounted && !isAuthenticatingRef.current) {
+            checkAuthentication();
+          }
+        }, 800);
+      }
+    };
+
+    checkAndAuthenticate();
+
+    return () => {
+      isMounted = false;
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [isUserLoggedIn, dataLoading]);
+
+  // Handle app state changes (foreground/background)
+  useEffect(() => {
+    // Only set up listener if user is logged in
+    if (!isUserLoggedIn || dataLoading) {
+      return;
+    }
+
+    const subscription = AppState.addEventListener('change', nextAppState => {
+      // App came to foreground and biometric is enabled
+      // Only re-authenticate if user is logged in
+      if (
+        appStateRef.current.match(/inactive|background/) &&
+        nextAppState === 'active' &&
+        isUserLoggedIn &&
+        !dataLoading &&
+        enabledBiometricType &&
+        isAuthenticated &&
+        !isAuthenticatingRef.current
+      ) {
+        // Re-authenticate when app comes to foreground
+        setIsAuthenticated(false);
+        // Small delay before re-authenticating to ensure app state is stable
+        setTimeout(() => {
+          if (!isAuthenticatingRef.current) {
+            checkAuthentication();
+          }
+        }, 200);
+      }
+      appStateRef.current = nextAppState;
+      setAppState(nextAppState);
+    });
+
+    return () => {
+      subscription.remove();
+    };
+  }, [isUserLoggedIn, isAuthenticated, enabledBiometricType, dataLoading]);
+
+  const checkAuthentication = async () => {
+    // Prevent multiple simultaneous authentication attempts
+    if (isAuthenticatingRef.current) {
+      return;
+    }
+
+    try {
+      isAuthenticatingRef.current = true;
+      setIsChecking(true);
+      setIsAuthenticating(true);
+
+      // Check which biometric is enabled from storage
+      const enabledType = await getEnabledBiometricType();
+      setEnabledBiometricType(enabledType);
+
+      CrashReporter.logEvent('Checking biometric authentication', {
+        fingerprintEnabled: isFingerprintEnabled,
+        faceEnabled: isFaceEnabled,
+        enabledTypeFromStorage: enabledType,
+        isAvailable,
+      });
+
+      // If no biometric is enabled in storage, allow access
+      // Note: We let authenticateWithBiometrics() check availability, not the hook
+      if (!enabledType) {
+        setIsAuthenticated(true);
+        setIsChecking(false);
+        setIsAuthenticating(false);
+        isAuthenticatingRef.current = false;
+        hasAuthenticatedOnMount.current = true;
+        return;
+      }
+
+      // Ensure lock screen is visible with longer delay
+      // This gives React Native time to render the modal fully
+      // Wait for modal to be fully visible before showing biometric prompt
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // Authenticate with biometrics - this will show the system biometric prompt
+      // authenticateWithBiometrics() will check availability internally
+      console.log('[BiometricAuthGuard] Starting authentication...');
+      const authenticated = await authenticateWithBiometrics();
+      console.log('[BiometricAuthGuard] Authentication result:', authenticated);
+      
+      setIsAuthenticated(authenticated);
+      isAuthenticatingRef.current = false;
+
+      // If authentication failed, user can retry (don't allow access yet)
+      if (!authenticated) {
+        setIsAuthenticating(false);
+        setIsChecking(false);
+        // Keep isAuthenticated as false so lock screen stays visible
+      } else {
+        // Authentication succeeded - mark as authenticated on mount
+        hasAuthenticatedOnMount.current = true;
+        setIsAuthenticating(false);
+        setIsChecking(false);
+        // isAuthenticated is already set to true above
+      }
+    } catch (error: any) {
+      console.error('Error checking authentication:', error);
+      isAuthenticatingRef.current = false;
+      CrashReporter.reportScreenError(error, {
+        screen: 'BiometricAuthGuard',
+        reason: 'Failed to check authentication',
+      });
+      // On error, don't allow access immediately - let user retry
+      setIsAuthenticating(false);
+      setIsChecking(false);
+    }
+  };
+
+  const handleRetry = () => {
+    // Reset state and retry authentication
+    if (isAuthenticatingRef.current) {
+      return; // Already authenticating
+    }
+    setIsAuthenticated(false);
+    setIsChecking(true);
+    isAuthenticatingRef.current = false; // Reset flag before retry
+    checkAuthentication();
+  };
+
+  // Don't show lock screen if:
+  // - User is not logged in
+  // - Data is still loading (show loading spinner)
+  // - No biometric is enabled (null after checking) and we've checked
+  // - Already authenticated
+  if (!isUserLoggedIn) {
+    // If user is not logged in, allow access immediately
+    return <>{children}</>;
+  }
+
+  // Show loading state only while data is loading (initial app start)
+  // Once data is loaded, we proceed to check biometrics
+  if (dataLoading) {
+    return (
+      <Modal visible={true} transparent={false} animationType="fade">
+        <View
+          style={[
+            styles.modalContainer,
+            {justifyContent: 'center', alignItems: 'center'},
+          ]}>
+          <ActivityIndicator
+            size="large"
+            color={Colors.primaryColor || '#88E1FA'}
+          />
+        </View>
+      </Modal>
+    );
+  }
+
+  // Don't show lock screen if:
+  // - User is not logged in
+  // - Data is still loading (show loading spinner)
+  // - No biometric is enabled (null after checking) and we've checked
+  // - Already authenticated
+  if (
+    (hasCheckedOnMountRef.current && enabledBiometricType === null) ||
+    isAuthenticated
+  ) {
+    return <>{children}</>;
+  }
+
+  return (
+    <>
+      <Modal
+        visible={!isAuthenticated}
+        transparent={false}
+        animationType="fade"
+        onRequestClose={() => {}} // Prevent closing on Android back button
+      >
+        <View style={styles.modalContainer}>
+          <View style={styles.contentContainer}>
+            <View style={styles.iconContainer}>
+              <LockIcon
+                color={Colors.primaryColor || '#88E1FA'}
+                width={50}
+                height={50}
+              />
+            </View>
+            <Text style={styles.title}>Authentication Required</Text>
+            <Text style={styles.message}>
+              {isChecking || isAuthenticating
+                ? 'Please authenticate to access QuantaFI'
+                : enabledBiometricType === 'both'
+                ? Platform.OS === 'ios'
+                  ? 'Please use Touch ID to access QuantaFI' // Face ID commented out: 'Please authenticate using Touch ID or Face ID to access QuantaFI'
+                  : 'Please touch the fingerprint sensor to access QuantaFI' // Face ID commented out: 'Please authenticate using fingerprint or face to access QuantaFI'
+                : enabledBiometricType === 'fingerprint'
+                ? Platform.OS === 'ios'
+                  ? 'Please use Touch ID to access QuantaFI'
+                  : 'Please touch the fingerprint sensor to access QuantaFI'
+                // Face ID message commented out
+                // : enabledBiometricType === 'face'
+                // ? 'Please use Face ID to access QuantaFI'
+                : 'Please authenticate to access QuantaFI'}
+            </Text>
+            {isChecking || isAuthenticating ? (
+              <>
+                <ActivityIndicator
+                  size="large"
+                  color={Colors.primaryColor || '#88E1FA'}
+                />
+                <Text style={styles.loadingText}>
+                  Waiting for authentication...
+                </Text>
+              </>
+            ) : (
+              <Text onPress={handleRetry} style={styles.retryButtonText}>
+                Authenticate
+              </Text>
+            )}
+          </View>
+        </View>
+      </Modal>
+      {isAuthenticated && children}
+    </>
+  );
+};
+
+// Define styles before conditional returns
+const styleFn = (Colors: ThemeColors, Fonts: ThemeFonts, Layout: ThemeLayout) =>
+  StyleSheet.create({
+    modalContainer: {
+      flex: 1,
+      backgroundColor: Colors.backgroundColor || '#002C38',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: scale(20),
+    },
+    contentContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+    },
+    iconContainer: {
+      marginBottom: scale(20),
+      backgroundColor: Colors.backgroundColor2 || 'rgba(136, 225, 250, 0.1)',
+      borderRadius: scale(50),
+      width: scale(100),
+      height: scale(100),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    title: {
+      ...Fonts.font600,
+      ...Fonts.sz22,
+      color: Colors.white,
+      // marginBottom: scale(10),
+      textAlign: 'center',
+    },
+    message: {
+      ...Fonts.font500,
+      ...Fonts.sz12,
+      color: Colors.lightGrey || '#88E1FA',
+      textAlign: 'center',
+      marginBottom: scale(30),
+      paddingHorizontal: scale(20),
+      // lineHeight: scale(20),
+    },
+    retryButton: {
+      backgroundColor: Colors.primaryColor || '#88E1FA',
+      paddingVertical: scale(14),
+      paddingHorizontal: scale(40),
+      borderRadius: scale(25),
+      marginTop: scale(20),
+      minWidth: scale(150),
+      alignItems: 'center',
+    },
+    retryButtonText: {
+      ...Fonts.sz12,
+      ...Fonts.font600,
+      color: Colors.primaryColor,
+      textDecorationLine: 'underline',
+    },
+    loadingText: {
+      ...Fonts.font500,
+      ...Fonts.sz10,
+      color: Colors.lightGrey || '#88E1FA',
+      marginTop: scale(15),
+    },
+  });
+
+export default BiometricAuthGuard;

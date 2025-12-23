@@ -50,7 +50,7 @@ const Table: React.FC<TableProps> = ({
       </View>
 
       {loading ? (
-        <TableSkeleton testID='table-skeleton' items={5} rows={tableHead.length} />
+        <TableSkeleton testID="table-skeleton" items={5} rows={tableHead.length} />
       ) : tableBody.length ? (
         tableBody.map((body, index) => (
           <View key={index} testID={`table-row-${index}`} style={styles.tableBody}>
@@ -109,7 +109,7 @@ const stylesFn = (
     tableCell: {
       ...Layout.fill,
       ...Layout.justifyContentCenter,
-      ...Layout.alignItemsStart
+      ...Layout.alignItemsStart,
     },
     lastCell: {
       ...Layout.alignItemsEnd,
@@ -118,13 +118,13 @@ const stylesFn = (
       ...Fonts.font600,
       ...Fonts.mediumFontSize,
       color: Colors.lightGrey,
-      ...Fonts.textCenter
+      ...Fonts.textCenter,
     },
     tableBodyText: {
       ...Fonts.sz13,
       ...Fonts.font400,
       color: Colors.white,
-      ...Fonts.textCenter
+      ...Fonts.textCenter,
     },
     lastText: {
       textAlign: 'right',

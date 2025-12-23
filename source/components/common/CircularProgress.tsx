@@ -27,11 +27,11 @@ const CircularProgress: React.FC<CircularProgressProps> = ({
   duration = 500,
 }) => {
 
-  let { Colors, Fonts, Layout } = useTheme()
+  let { Colors, Fonts, Layout } = useTheme();
   const styles = React.useMemo(
     () => styleFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout]
-  )
+  );
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
@@ -95,12 +95,12 @@ const styleFn = (
     bottom: 0,
     right: 0,
     ...Layout.justifyContentCenter,
-    ...Layout.alignItemsCenter
+    ...Layout.alignItemsCenter,
   },
   progressText: {
     ...Fonts.extraSmallFontSize,
     ...Fonts.font600,
-    color:Colors.white
+    color:Colors.white,
   },
 });
 

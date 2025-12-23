@@ -1,4 +1,4 @@
-import { LineValue } from "react-native-charts-wrapper";
+import { LineValue } from 'react-native-charts-wrapper';
 
 export interface IconProps {
     color?: string;
@@ -15,25 +15,11 @@ export interface MonthlyBudgetData {
 
 export interface MonthlyBudgetResponse {
     success: boolean;
+    message?: string;
     data: MonthlyBudgetData[];
 }
 
-export interface RecentExpense {
-    _id: string;
-    userId: string;
-    amount: number;
-    category: string;
-    date: string; // ISO string format
-    isCustomCategory: boolean;
-    source: string;
-    __v: number;
-}
-
-export interface RecentExpensesResponse {
-    success: boolean;
-    message: string;
-    expenses: RecentExpense[];
-}
+// RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
 interface DatasetConfig {
     color: string;
@@ -92,22 +78,7 @@ export interface DebtStatusResponse {
     summary: DebtStatus;
 }
 
-export interface RecentExpense {
-    _id: string;
-    userId: string;
-    amount: number;
-    category: string;
-    date: string; // ISO string format
-    isCustomCategory: boolean;
-    source: string;
-    __v: number;
-}
-
-export interface RecentExpensesResponse {
-    success: boolean;
-    message: string;
-    expenses: RecentExpense[];
-}
+// RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
 export interface CategoryExpenditure {
     category: string;
@@ -161,4 +132,43 @@ export interface UserProfile {
     phoneNumber: string;
     password: string;
     notificationMethods: string[];
+}
+
+export interface PinnedAccount {
+    accountId: string;
+    name: string;
+    type: string;
+    subtype: string;
+    mask: string;
+    isActive: boolean;
+    pinAccount: boolean;
+    institutionId: string;
+    institutionName: string;
+    itemId: string;
+    status: string;
+    lastSyncAt: string;
+}
+
+export interface PinnedAccountByInstitution {
+    institutionId: string;
+    institutionName: string;
+    itemId: string;
+    status: string;
+    pinnedCount: number;
+    accounts: Array<{
+        accountId: string;
+        name: string;
+        type: string;
+        subtype: string;
+        mask: string;
+        isActive: boolean;
+        pinAccount: boolean;
+    }>;
+}
+
+export interface PinnedAccountsResponse {
+    success: boolean;
+    pinnedAccounts: PinnedAccount[];
+    totalPinnedAccounts: number;
+    byInstitution: PinnedAccountByInstitution[];
 }

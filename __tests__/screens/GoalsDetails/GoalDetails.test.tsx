@@ -49,7 +49,7 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-jest.mock("react-native-gesture-handler", () => ({
+jest.mock('react-native-gesture-handler', () => ({
   GestureHandlerRootView: ({ children }: { children: React.ReactNode }) => children,
   GestureDetector: ({ children }: { children: React.ReactNode }) => children,
   Gesture: {

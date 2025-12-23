@@ -12,7 +12,7 @@ const useBudgetSummaryTable = () => {
     React.useState<ITableData['tableData']>([]);
 
   const { loading: getSummaryTableLoading, makeApiCall } = useApi({
-    url: `/auth/budget/getSavingsLast12Months`,
+    url: '/auth/budget/getSavingsLast12Months',
     method: 'GET',
   });
   const { showToast } = useToast();

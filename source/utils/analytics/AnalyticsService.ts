@@ -7,7 +7,7 @@ import {
   ConversionEvent,
   EVENT_NAMES,
   USER_PROPERTIES,
-  CONVERSION_EVENTS
+  CONVERSION_EVENTS,
 } from './types';
 
 class AnalyticsService {
@@ -100,7 +100,7 @@ class AnalyticsService {
 
   // User Properties
   async setUserProperty(name: UserPropertyName, value: string | number | boolean) {
-    if (!this.isEnabled || !analytics) return;
+    if (!this.isEnabled || !analytics) {return;}
 
     try {
       await analytics().setUserProperty(name, String(value));
@@ -111,7 +111,7 @@ class AnalyticsService {
   }
 
   async setUserId(userId: string) {
-    if (!this.isEnabled || !analytics) return;
+    if (!this.isEnabled || !analytics) {return;}
 
     try {
       await analytics().setUserId(userId);
@@ -124,7 +124,7 @@ class AnalyticsService {
   }
 
   async setUserType(userType: 'free' | 'premium') {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled) {return;}
 
     try {
       await this.setUserProperty(USER_PROPERTIES.USER_TYPE, userType);
@@ -136,7 +136,7 @@ class AnalyticsService {
   }
 
   async setCountry(country: string) {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled) {return;}
 
     try {
       await this.setUserProperty(USER_PROPERTIES.COUNTRY, country);
@@ -154,14 +154,14 @@ class AnalyticsService {
 
   // Event Tracking
   async logEvent(eventName: EventName, parameters?: Record<string, any>) {
-    if (!this.isEnabled || !analytics) return;
+    if (!this.isEnabled || !analytics) {return;}
 
     try {
       // Add common parameters
       const eventParams: Record<string, any> = {
         timestamp: new Date().toISOString(),
         platform: Platform.OS,
-        ...parameters
+        ...parameters,
       };
 
       // Try to get app version, but don't fail if it's not available
@@ -213,7 +213,7 @@ class AnalyticsService {
       new_goal_name: goalName,
       new_goal_amount: goalAmount,
       new_goal_category: category,
-      new_goal_category_target_date: targetDate
+      new_goal_category_target_date: targetDate,
     };
 
     // Log to Firebase Analytics
@@ -229,7 +229,7 @@ class AnalyticsService {
       edited_goal_name: goalName,
       edited_goal_amount: goalAmount,
       edited_goal_category: category,
-      edited_goal_target_date: targetDate
+      edited_goal_target_date: targetDate,
     };
 
     // Log to Firebase Analytics
@@ -252,7 +252,7 @@ class AnalyticsService {
   async logGoalProgress(goalId: string, amount: number) {
     const eventParams = {
       progress_goal_id: goalId,
-      progress_goal_amount: amount
+      progress_goal_amount: amount,
     };
 
     // Log to Firebase Analytics
@@ -305,7 +305,7 @@ class AnalyticsService {
       old_amount: oldAmount,
       old_due_date: oldDueDate,
       old_recurrence: oldRecurrence,
-      old_payment_method: oldPaymentMethod
+      old_payment_method: oldPaymentMethod,
     });
   }
 
@@ -314,7 +314,7 @@ class AnalyticsService {
       bill_id: billId,
       bill_name: billName,
       bill_amount: amount,
-      bill_payment_method: paymentMethod
+      bill_payment_method: paymentMethod,
     });
   }
 
@@ -324,7 +324,7 @@ class AnalyticsService {
       expense_id: expenseId,
       category,
       amount,
-      date
+      date,
     });
   }
 
@@ -333,7 +333,7 @@ class AnalyticsService {
       expense_id: expenseId,
       category,
       amount,
-      date
+      date,
     });
   }
 
@@ -353,7 +353,7 @@ class AnalyticsService {
       date,
       old_category: oldCategory,
       old_amount: oldAmount,
-      old_date: oldDate
+      old_date: oldDate,
     });
   }
 
@@ -362,7 +362,7 @@ class AnalyticsService {
       expense_id: expenseId,
       category,
       amount,
-      date
+      date,
     });
   }
 
@@ -372,7 +372,7 @@ class AnalyticsService {
       budget_id: budgetId,
       category,
       amount,
-      period
+      period,
     });
   }
 
@@ -390,7 +390,7 @@ class AnalyticsService {
       amount,
       period,
       old_category: oldCategory,
-      old_amount: oldAmount
+      old_amount: oldAmount,
     });
   }
 
@@ -399,7 +399,7 @@ class AnalyticsService {
       budget_id: budgetId,
       category,
       amount,
-      period
+      period,
     });
   }
 
@@ -407,7 +407,7 @@ class AnalyticsService {
     await this.logEvent(EVENT_NAMES.BUDGET_EXCEEDED, {
       budget_id: budgetId,
       amount_spent: amountSpent,
-      budget_limit: budgetLimit
+      budget_limit: budgetLimit,
     });
   }
 
@@ -416,7 +416,7 @@ class AnalyticsService {
     await this.logEvent(EVENT_NAMES.SAVINGS_DEPOSIT, {
       goal_id: goalId,
       amount,
-      date
+      date,
     });
   }
 
@@ -427,7 +427,7 @@ class AnalyticsService {
       debt_amount: amount,
       debt_category: type,
       debt_due_date: dueDate,
-      minimum_payment: minimumPayment
+      minimum_payment: minimumPayment,
     });
   }
 
@@ -453,7 +453,7 @@ class AnalyticsService {
       old_minimum_payment: oldMinimumPayment,
       old_debt_due_date: oldDueDate,
       old_interest_rate: oldInterestRate,
-      old_days_before: oldDaysBefore
+      old_days_before: oldDaysBefore,
     });
   }
 
@@ -461,7 +461,7 @@ class AnalyticsService {
     await this.logEvent(EVENT_NAMES.DEBT_PAID, {
       debt_id: debtId,
       debt_amount: amount,
-      payment_method: paymentMethod
+      payment_method: paymentMethod,
     });
   }
 
@@ -469,14 +469,14 @@ class AnalyticsService {
   async logNotificationReceived(notificationId: string, type: string) {
     await this.logEvent(EVENT_NAMES.NOTIFICATION_RECEIVED, {
       notification_id: notificationId,
-      type
+      type,
     });
   }
 
   async logNotificationClicked(notificationId: string, screenRedirect: string) {
     await this.logEvent(EVENT_NAMES.NOTIFICATION_CLICKED, {
       notification_id: notificationId,
-      screen_redirect: screenRedirect
+      screen_redirect: screenRedirect,
     });
   }
 
@@ -484,18 +484,18 @@ class AnalyticsService {
   async logApiFailure(endpoint: string, errorCode: string) {
     await this.logEvent(EVENT_NAMES.API_FAILURE, {
       endpoint,
-      error_code: errorCode
+      error_code: errorCode,
     });
   }
 
   // Screen Tracking
   async logScreenView(screenName: string, screenClass?: string) {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled) {return;}
 
     try {
       await analytics().logScreenView({
         screen_name: screenName,
-        screen_class: screenClass || screenName
+        screen_class: screenClass || screenName,
       });
       // console.log(`Analytics: Screen view ${screenName}`);
     } catch (error) {
@@ -505,7 +505,7 @@ class AnalyticsService {
 
   // Utility Methods
   async clearUserData() {
-    if (!this.isEnabled) return;
+    if (!this.isEnabled) {return;}
 
     try {
       await analytics().setUserId(null);

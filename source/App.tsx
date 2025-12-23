@@ -1,11 +1,12 @@
-import {StatusBar, StyleSheet} from 'react-native';
+import {StatusBar, StyleSheet, Platform} from 'react-native';
 import React, {useEffect} from 'react';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import FlashMessage from 'react-native-flash-message';
-import {configureGoogleSignIn} from './utils/SignInServices/googleSignInServices';
-import CrashReporter from './utils/Crashlytics/CrashReporter';
+import {configureGoogleSignIn} from './utils/signInServices/googleSignInServices';
+import CrashReporter from './utils/crashlytics/CrashReporter';
+import mobileAds, {AdapterStatus} from 'react-native-google-mobile-ads';
 
 const App = () => {
   // google sign in
@@ -13,6 +14,36 @@ const App = () => {
 
   React.useEffect(() => {
     CrashReporter.setupGlobalHandler();
+  }, []);
+
+  // Initialize Google Mobile Ads
+  React.useEffect(() => {
+    const initializeAds = async () => {
+      try {
+        const initializationStatus: AdapterStatus[] =
+          await mobileAds().initialize();
+
+        // Log initialization status (useful for debugging release builds)
+        console.log('Google Mobile Ads initialized successfully', {
+          isDev: __DEV__,
+          platform: Platform.OS,
+          adapterStatuses: initializationStatus[0].state,
+        });
+
+        // Request configuration for better ad serving
+        // await mobileAds().setRequestConfiguration({
+        //   testDeviceIds: __DEV__ ? ['EMULATOR'] : [],
+        // });
+      } catch (error) {
+        // Always log errors, even in production, for debugging
+        console.error('Failed to initialize Google Mobile Ads:', {
+          error: error instanceof Error ? error.message : String(error),
+          platform: Platform.OS,
+          isDev: __DEV__,
+        });
+      }
+    };
+    initializeAds();
   }, []);
 
   return (

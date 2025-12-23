@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import useApi from '../../../hooks/useApi';
-import { RecentExpense, RecentExpensesResponse } from '../types';
+import { RecentExpense, RecentExpensesResponse } from '../../Expenses/types';
 import { useFocusEffect } from '@react-navigation/native';
 
 const useGetRecentExpenses = () => {
@@ -9,7 +9,7 @@ const useGetRecentExpenses = () => {
   );
 
   const { loading: isRecentExpenseLoading, makeApiCall } = useApi({
-    url: `/auth/expense/recent`,
+    url: '/auth/expense/recent',
     method: 'GET',
   });
 

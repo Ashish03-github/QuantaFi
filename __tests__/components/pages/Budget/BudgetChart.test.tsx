@@ -18,8 +18,8 @@ jest.mock('../../../../source/hooks/useTheme', () => () => ({
     screenWidth: { width: 360 },
   },
   Fonts:{
-    fontSize:20
-  }
+    fontSize:20,
+  },
 }));
 
 jest.mock('../../../../source/components/common/Chart', () => {
@@ -28,7 +28,7 @@ jest.mock('../../../../source/components/common/Chart', () => {
 
 jest.mock('../../../../source/components/common/Dropdown', () => {
   const React = require('react');
-  const { Text } = require('react-native')
+  const { Text } = require('react-native');
   return ({ testID, onChange }: any) => (
     <Text testID={testID} onPress={() => onChange({ value: 'custom' })}>
       MockDropdown
@@ -38,19 +38,19 @@ jest.mock('../../../../source/components/common/Dropdown', () => {
 
 jest.mock('../../../../source/components/common/DropdownSkeleton', () => {
   const React = require('react');
-  const { Text } = require('react-native')
+  const { Text } = require('react-native');
   return () => <Text>Loading...</Text>;
 });
 
 jest.mock('../../../../source/components/common/DropdownSkeleton', () => {
   const React = require('react');
-  const { Text } = require('react-native')
+  const { Text } = require('react-native');
   return () => <Text testID="dropdown-skeleton">Loading dropdown</Text>;
 });
 
 jest.mock('../../../../source/components/pages/BudgetTracking/BudgetChartSkeleton', () => {
   const React = require('react');
-  const { Text } = require('react-native')
+  const { Text } = require('react-native');
   return () => <Text testID="chart-skeleton">Loading chart</Text>;
 });
 
@@ -75,7 +75,7 @@ describe('BudgetChart Component', () => {
     ],
     xAxisData: ['Jan', 'Feb', 'Mar'],
     success:true,
-    message:"Data Fetched"
+    message:'Data Fetched',
   };
 
   it('shows skeletons when getChartDataLoading is true', () => {

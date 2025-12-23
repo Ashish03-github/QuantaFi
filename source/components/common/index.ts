@@ -12,9 +12,9 @@ export { default as ImageCarousel } from './ImageCarousel';
 export { default as IncDecInputBox } from './IncDecInputBox';
 export { default as CustomDateRange } from './CustomDateRange';
 export { default as DropdownSkeleton } from './DropdownSkeleton';
-export { default as NotificationSheet } from './NotificationSheet'
-export { default as ModalBottomSheet } from './ModalBottomSheet'
+export { default as NotificationSheet } from './NotificationSheet';
+export { default as ModalBottomSheet } from './ModalBottomSheet';
 export { default as useBottomSheetStyles } from './useBottomSheetStyles';
 export { default as KayboardAvoidingWrapper } from './KayboardAvoidingWrapper';
-export { default as GoalBottomSheetSkeleton } from './GoalBottomSheetSkeleton'
-export { default as CustomizableSkeleton } from './CustomizableSkeleton'
+export { default as CustomizableSkeleton } from './CustomizableSkeleton';
+export { default as BiometricAuthGuard } from './BiometricAuthGuard';

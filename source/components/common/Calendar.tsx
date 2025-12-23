@@ -28,7 +28,7 @@ const Calendar: React.FC<CalendarProps> = ({
   const styles = React.useMemo(() => stylesFn(Colors, Fonts, Layout), [Colors, Fonts, Layout]);
 
 const parseDate = (date?: string | Date | null): Date | null => {
-  if (!date) return null;
+  if (!date) {return null;}
 
   if (Platform.OS === 'ios') {
     if (typeof date === 'string') {
@@ -54,8 +54,8 @@ const handleDateChange = (date: any, type?: 'START_DATE' | 'END_DATE') => {
   const disabledDates = (date: Date) => {
     const min = parseDate(minDate);
     const max = parseDate(maxDate);
-    if (min && date < min) return true;
-    if (max && date > max) return true;
+    if (min && date < min) {return true;}
+    if (max && date > max) {return true;}
     return false;
   };
 

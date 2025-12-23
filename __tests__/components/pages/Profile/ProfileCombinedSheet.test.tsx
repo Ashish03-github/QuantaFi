@@ -12,10 +12,10 @@ jest.mock('../../../../source/hooks',()=>({
         Fonts:{},
         Layout:{
             screenWidth:{
-                width:370
-            }
-        }
-    })
+                width:370,
+            },
+        },
+    }),
 }));
 
 const wrapper = (children:React.ReactNode) => {
@@ -24,8 +24,8 @@ const wrapper = (children:React.ReactNode) => {
         <Provider store={store}>
             { children }
         </Provider>
-    )
-}
+    );
+};
 
 describe('ProfileCombinedSheet', () => {
   const mockSetState = jest.fn();

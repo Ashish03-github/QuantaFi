@@ -34,6 +34,8 @@ import {isPlatformIos} from '../../utils/helper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {scale, verticalScale} from '../../theme/scale';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import BannerAdComponent from './BannerAdComponent';
+import adUnits from '../../utils/bannerAdsId';
 
 type ContentProps = PropsWithChildren<{
   testID?: string;
@@ -89,6 +91,12 @@ const Content: FC<ContentProps> = props => {
   const firstNameMissing = userProfile && !userProfile.firstName;
   const phoneMissing = userProfile && !userProfile.phoneNumber;
 
+  // Check if any bottom sheet is open
+  const isBottomSheetOpen =
+    !loginReducer.userDetails?.emailVerified ||
+    showSaveInfoSheet ||
+    (props.showBottomSheet && props.bottomSheetTitle);
+
   React.useEffect(() => {
     if (loginReducer.userDetails?.accessToken) {
       dispatch(getLoggedinUserDetails());
@@ -135,12 +143,22 @@ const Content: FC<ContentProps> = props => {
       />
       <LinearGradient
         colors={Colors.contentGradient}
-        style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
+        style={[styles.image, StyleSheet.absoluteFill]}
+      />
       <Header headerText={props.headerText} onBackPress={props.onBackPress} />
 
       <KeyboardAwareScrollView
         testID="render-content"
-        contentContainerStyle={{flexGrow: 1, paddingBottom: verticalScale(30)}}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingBottom: keyboardOpen
+            ? 30
+            : bottomTabs.includes(route.name) && !props.bottomButtonLabel
+            ? 100
+            : props.bottomButtonLabel
+            ? 150
+            : 80,
+        }}
         enableOnAndroid={true}
         extraScrollHeight={100}
         keyboardShouldPersistTaps="handled"
@@ -148,19 +166,39 @@ const Content: FC<ContentProps> = props => {
         showsVerticalScrollIndicator={false}
         style={{
           flex: 1,
+          // backgroundColor: 'yellow',
           paddingHorizontal: props.containerPadding
             ? props.containerPadding
-            : 20,
-          paddingBottom: keyboardOpen
-            ? 30
-            : bottomTabs.includes(route.name) && !props.bottomButtonLabel
-            ? 190
-            : props.bottomButtonLabel
-            ? 250
             : 20,
         }}>
         {props.children}
       </KeyboardAwareScrollView>
+
+      {/* Banner Ad - Fixed at bottom */}
+      {!keyboardOpen && !isBottomSheetOpen && (
+        <View
+          pointerEvents="box-none"
+          style={[
+            styles.bannerAdContainer,
+            {
+              paddingHorizontal: props.containerPadding
+                ? props.containerPadding
+                : 20,
+            },
+            bottomTabs.includes(route.name) && !props.bottomButtonLabel
+              ? styles.bannerAdWithBottomTab
+              : props.bottomButtonLabel
+              ? styles.bannerAdWithBottomButton
+              : styles.bannerAdDefault,
+          ]}>
+          <View pointerEvents="auto" style={styles.bannerAdWrapper}>
+            <BannerAdComponent
+              adUnitId={adUnits.dashboardBanner}
+              containerStyle={styles.bannerAdComponentStyle}
+            />
+          </View>
+        </View>
+      )}
 
       {keyboardOpen || props.noBottom ? null : bottomTabs.includes(
           route.name,
@@ -172,7 +210,7 @@ const Content: FC<ContentProps> = props => {
           label={props.bottomButtonLabel ? props.bottomButtonLabel : ''}
           onPress={props.bottomButtonOnPress}
           withGradient={false}
-          style={{borderRadius: 100}}
+          style={styles.bottomButton}
           textStyle={Fonts.mediumFontSize}
         />
       ) : null}
@@ -224,6 +262,37 @@ const stylesFn = (
     image: {
       ...Layout.screenWidth,
       height: Layout.screenHeight.height / 2,
+    },
+    bottomButton: {
+      borderRadius: 100,
+      marginHorizontal: scale(16),
+      marginBottom: verticalScale(16),
+    },
+    bannerAdContainer: {
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: 'transparent',
+      zIndex: 0, // Lower than bottom sheet (zIndex: 200/1001)
+      elevation: 0, // Android: ensure banner stays below bottom sheet (elevation: 200/1001)
+    },
+    bannerAdWrapper: {
+      zIndex: 0,
+      elevation: 0, // Android: ensure wrapper stays below bottom sheet
+    },
+    bannerAdComponentStyle: {
+      zIndex: 0,
+      elevation: 0, // Android: ensure banner component stays below bottom sheet
+    },
+    bannerAdWithBottomTab: {
+      bottom: verticalScale(80),
+    },
+    bannerAdWithBottomButton: {
+      bottom: verticalScale(70),
+    },
+    bannerAdDefault: {
+      bottom: verticalScale(5),
     },
   });
 

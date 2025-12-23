@@ -1,4 +1,3 @@
-
 import {
   Keyboard,
   Platform,
@@ -26,7 +25,7 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 // const OVERDRAG = 20;
 type BottomSheetProps = PropsWithChildren<{
-  testID?:string
+  testID?: string;
   open: boolean;
   title: string;
   height?: number;
@@ -81,22 +80,28 @@ const BottomSheet: React.FC<BottomSheetProps> = props => {
       {props.open && (
         <>
           <AnimatedPressable
-            testID='closable-backdrop'
+            testID="closable-backdrop"
             style={styles.backdrop}
             entering={FadeIn}
             exiting={FadeOut}
             onPress={toggleSheet}
           />
-          <GestureDetector gesture={pan}>
-            <Animated.View
-              style={[styles.sheet, translateY]}
-              entering={SlideInDown.springify().damping(15)}
-              exiting={SlideOutDown}>
-              <View style={styles.topBar}></View>
-              <Text testID='sheet-title' style={styles.title}>{props.title}</Text>
+          <Animated.View
+            style={[styles.sheet, translateY]}
+            entering={SlideInDown.springify().damping(15)}
+            exiting={SlideOutDown}>
+            <GestureDetector gesture={pan}>
+              <View style={styles.headerContainer}>
+                <View style={styles.topBar} />
+                <Text testID="sheet-title" style={styles.title}>
+                  {props.title}
+                </Text>
+              </View>
+            </GestureDetector>
+            <View style={styles.contentContainer}>
               {props.children}
-            </Animated.View>
-          </GestureDetector>
+            </View>
+          </Animated.View>
         </>
       )}
     </>
@@ -114,6 +119,7 @@ const stylesFn = (
       ...StyleSheet.absoluteFillObject,
       backgroundColor: Colors.backgroundColorLight,
       zIndex: 200,
+      elevation: 200, // Android: ensure backdrop stays above banner
     },
     sheet: {
       backgroundColor: Colors.black,
@@ -126,7 +132,15 @@ const stylesFn = (
       borderTopRightRadius: 20,
       borderTopLeftRadius: 20,
       zIndex: 1001,
+      elevation: 1001, // Android: ensure sheet stays above banner and backdrop
+    },
+    headerContainer: {
+      width: '100%',
       ...Layout.alignItemsCenter,
+    },
+    contentContainer: {
+      flex: 1,
+      width: '100%',
     },
     topBar: {
       backgroundColor: Colors.lightGrey,

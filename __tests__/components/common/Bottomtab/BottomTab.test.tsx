@@ -1,6 +1,6 @@
 import React from 'react';
 import {render, fireEvent} from '@testing-library/react-native';
-import BottomTab from '../../../../source/components/common/BottomTab'
+import BottomTab from '../../../../source/components/common/BottomTab';
 import {NavigationContainer} from '@react-navigation/native';
 import {useRoute} from '@react-navigation/native';
 import { Provider } from 'react-redux';

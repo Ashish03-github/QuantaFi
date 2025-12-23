@@ -6,7 +6,7 @@ import {CategoryExpenditure} from '../../../../hooks/index.type';
 import {useTheme} from '../../../../hooks';
 
 const calculateProgress = (spent: number, budgeted: number) => {
-  if (!budgeted || budgeted <= 0) return 0;
+  if (!budgeted || budgeted <= 0) {return 0;}
   const rawProgress = (spent / budgeted) * 100;
   return Math.min(Math.max(rawProgress, 0), 100);
 };

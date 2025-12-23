@@ -5,7 +5,7 @@ import { registerUser } from '../../../redux/reducers/login/index.action';
 import { useResendCode } from '../hooks';
 import { useRegisterAccount } from '../hooks';
 import { RootState } from '../../../redux/store';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 
 const useRegisterController = () => {
     const dispatch = useDispatch();
@@ -35,15 +35,15 @@ const useRegisterController = () => {
                 },
             }));
 
-            CrashReporter.reportScreenError("Register", new Error(loginReducer.error?.message), {
-                reason: "OTP verification failed",
-                screen: "Register",
+            CrashReporter.reportScreenError('Register', new Error(loginReducer.error?.message), {
+                reason: 'OTP verification failed',
+                screen: 'Register',
             });
         }
     }, [loginReducer]);
 
     const handleRegister = async () => {
-        CrashReporter.logEvent("Register process started");
+        CrashReporter.logEvent('Register process started');
 
         try {
             if (!validateEmail(state.email.value)) {
@@ -54,7 +54,7 @@ const useRegisterController = () => {
                         error: 'Please enter valid email address',
                     },
                 }));
-                CrashReporter.logEvent("Invalid email entered during registration");
+                CrashReporter.logEvent('Invalid email entered during registration');
                 return;
             }
             if (!validatePassword(state.password.value)) {
@@ -66,7 +66,7 @@ const useRegisterController = () => {
                             'Password must be at least 8 characters long and contain a number, special character, lowercase, and uppercase letter.',
                     },
                 }));
-                CrashReporter.logEvent("Invalid password entered during registration");
+                CrashReporter.logEvent('Invalid password entered during registration');
                 return;
             }
 
@@ -76,30 +76,30 @@ const useRegisterController = () => {
             });
 
             if (data?.success) {
-                CrashReporter.logEvent("Registration successful, moving to next step");
+                CrashReporter.logEvent('Registration successful, moving to next step');
                 setCurrentStep(prev => prev + 1);
                 setState(prev => ({
                     ...prev,
                     code: { value: '', error: '' },
                 }));
             } else {
-                CrashReporter.reportApiFailure("registerAccount", new Error("Registration failed"), {
-                    url: "/register",
-                    method: "POST",
-                    screen: "Register",
+                CrashReporter.reportApiFailure('registerAccount', new Error('Registration failed'), {
+                    url: '/register',
+                    method: 'POST',
+                    screen: 'Register',
                 });
             }
         } catch (err) {
-            CrashReporter.reportApiFailure("registerAccount", err, {
-                url: "/register",
-                method: "POST",
-                screen: "Register",
+            CrashReporter.reportApiFailure('registerAccount', err, {
+                url: '/register',
+                method: 'POST',
+                screen: 'Register',
             });
         }
     };
 
     const handleVerifyEmail = async () => {
-        CrashReporter.logEvent("Email verification attempt started");
+        CrashReporter.logEvent('Email verification attempt started');
 
         try {
             if (!validateEmail(state.email.value)) {
@@ -107,7 +107,7 @@ const useRegisterController = () => {
                     ...prev,
                     email: { value: prev.email.value, error: 'Please enter valid email address' },
                 }));
-                CrashReporter.logEvent("Invalid email entered during verification");
+                CrashReporter.logEvent('Invalid email entered during verification');
                 return;
             }
             if (state.code.value.length !== 6) {
@@ -115,7 +115,7 @@ const useRegisterController = () => {
                     ...prev,
                     code: { value: prev.code.value, error: 'Please enter valid secure code' },
                 }));
-                CrashReporter.logEvent("Invalid OTP code entered during verification");
+                CrashReporter.logEvent('Invalid OTP code entered during verification');
                 return;
             }
 
@@ -125,18 +125,18 @@ const useRegisterController = () => {
                     true,
                 ),
             );
-            CrashReporter.logEvent("Verification code submitted");
+            CrashReporter.logEvent('Verification code submitted');
         } catch (err) {
-            CrashReporter.reportApiFailure("verifyEmail", err, {
-                url: "/verify-email",
-                method: "POST",
-                screen: "Register",
+            CrashReporter.reportApiFailure('verifyEmail', err, {
+                url: '/verify-email',
+                method: 'POST',
+                screen: 'Register',
             });
         }
     };
 
     const handleResendCode = async () => {
-        CrashReporter.logEvent("Resend code attempt started");
+        CrashReporter.logEvent('Resend code attempt started');
 
         try {
             if (!validateEmail(state.email.value)) {
@@ -144,29 +144,29 @@ const useRegisterController = () => {
                     ...prev,
                     email: { value: prev.email.value, error: 'Please enter valid email address' },
                 }));
-                CrashReporter.logEvent("Invalid email entered for resend code");
+                CrashReporter.logEvent('Invalid email entered for resend code');
                 return;
             }
 
             const data = await resendCode({ email: state.email.value });
             if (data?.success) {
-                CrashReporter.logEvent("Resend code success");
+                CrashReporter.logEvent('Resend code success');
                 setState(prev => ({
                     ...prev,
                     code: { value: data.otp, error: '' },
                 }));
             } else {
-                CrashReporter.reportApiFailure("resendCode", new Error("Resend code failed"), {
-                    url: "/resend-otp",
-                    method: "POST",
-                    screen: "Register",
+                CrashReporter.reportApiFailure('resendCode', new Error('Resend code failed'), {
+                    url: '/resend-otp',
+                    method: 'POST',
+                    screen: 'Register',
                 });
             }
         } catch (err) {
-            CrashReporter.reportApiFailure("resendCode", err, {
-                url: "/resend-otp",
-                method: "POST",
-                screen: "Register",
+            CrashReporter.reportApiFailure('resendCode', err, {
+                url: '/resend-otp',
+                method: 'POST',
+                screen: 'Register',
             });
         }
     };
@@ -183,8 +183,8 @@ const useRegisterController = () => {
         handleRegister,
         handleVerifyEmail,
         handleResendCode,
-        loginReducer
-    }
-}
+        loginReducer,
+    };
+};
 
 export default useRegisterController;

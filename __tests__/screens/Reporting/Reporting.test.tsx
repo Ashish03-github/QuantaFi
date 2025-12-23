@@ -4,27 +4,27 @@ import Reporting from '../../../source/screens/Reporting';
 
 // Mock children components to isolate the Reporting screen test
 jest.mock('../../../source/components/common', () => {
-    const React = require('react')
-    const { Text } = require('react-native')
+    const React = require('react');
+    const { Text } = require('react-native');
     return {
         Content: ({ children, headerText }) => (
             <>
                 <Text>{headerText}</Text>
                 {children}
             </>
-        )
-    }
-  
+        ),
+    };
+
 });
 
 jest.mock('../../../source/components/pages/Reporting', () => {
-    const React = require('react')
-    const { Text } = require('react-native')
+    const React = require('react');
+    const { Text } = require('react-native');
     return {
         BudgetTrendChart: () => <Text>BudgetTrendChart</Text>,
         ActualVsProjectedExpenses: () => <Text>ActualVsProjectedExpenses</Text>,
-        SummaryReport: () => <Text>SummaryReport</Text>
-    }
+        SummaryReport: () => <Text>SummaryReport</Text>,
+    };
 });
 
 describe('Reporting Screen', () => {

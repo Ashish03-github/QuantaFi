@@ -5,20 +5,20 @@ import { Text } from 'react-native';
 import { createMockStore } from '../../../__mocks__/mockStore';
 import { Provider } from 'react-redux';
 
-let iconDir = require('../../../../assets/icons')
+let iconDir = require('../../../../assets/icons');
 jest.mock(iconDir, () => ({
   DropdownUp: () => <></>,
   DropdownDown: () => <></>,
 }));
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 describe('ExpandableCard', () => {
   const headerText = 'Test Header';

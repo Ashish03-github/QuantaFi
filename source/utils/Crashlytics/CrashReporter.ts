@@ -1,4 +1,4 @@
-import crashlytics from "@react-native-firebase/crashlytics";
+import crashlytics from '@react-native-firebase/crashlytics';
 
 interface CrashContext {
     screen?: string;
@@ -17,36 +17,36 @@ interface ApiDetails extends CrashContext {
 class CrashReporter {
     static setUser(userId: string, email: string) {
         crashlytics().setUserId(userId);
-        crashlytics().setAttribute("email", String(email));
+        crashlytics().setAttribute('email', String(email));
         crashlytics().log(`[USER] Logged in user set: ${userId}, ${email}`);
     }
 
     static clearUser() {
-        crashlytics().setUserId("");
+        crashlytics().setUserId('');
         const attributesToClear = [
-            "email",
-            "screen",
-            "reason",
-            "api_url",
-            "method",
-            "status",
+            'email',
+            'screen',
+            'reason',
+            'api_url',
+            'method',
+            'status',
         ];
         attributesToClear.forEach(attr => {
-            crashlytics().setAttribute(attr, "");
+            crashlytics().setAttribute(attr, '');
         });
-        crashlytics().log("[USER] Cleared user context (logged out)");
+        crashlytics().log('[USER] Cleared user context (logged out)');
     }
 
     static setScreen(screen: string) {
-        crashlytics().setAttribute("current_screen", screen);
+        crashlytics().setAttribute('current_screen', screen);
         crashlytics().log(`[SCREEN] Navigated to: ${screen}`);
     }
 
     private static setContextAttributes(context: CrashContext) {
-        if (context.userId) crashlytics().setAttribute("userId", String(context.userId));
-        if (context.email) crashlytics().setAttribute("email", String(context.email));
-        if (context.screen) crashlytics().setAttribute("screen", String(context.screen));
-        if (context.reason) crashlytics().setAttribute("reason", String(context.reason));
+        if (context.userId) {crashlytics().setAttribute('userId', String(context.userId));}
+        if (context.email) {crashlytics().setAttribute('email', String(context.email));}
+        if (context.screen) {crashlytics().setAttribute('screen', String(context.screen));}
+        if (context.reason) {crashlytics().setAttribute('reason', String(context.reason));}
     }
 
     private static setAttributes(attributes: Record<string, any>) {
@@ -66,21 +66,21 @@ class CrashReporter {
     static reportApiFailure(apiName: string, error: any, context?: ApiDetails) {
         try {
             const attributes: Record<string, any> = {
-                api: apiName || "",
-                method: context?.method || "",
-                url: context?.url || "",
-                status: context?.status ?? "",
-                screen: context?.screen || "",
+                api: apiName || '',
+                method: context?.method || '',
+                url: context?.url || '',
+                status: context?.status ?? '',
+                screen: context?.screen || '',
                 reason: context?.reason || `API Failure: ${apiName}`,
-                userId: context?.userId || "User not available",
-                email: context?.email || "Email not available",
+                userId: context?.userId || 'User not available',
+                email: context?.email || 'Email not available',
             };
 
             if (context?.data) {
                 try {
-                    attributes["data"] = JSON.stringify(context.data);
+                    attributes.data = JSON.stringify(context.data);
                 } catch {
-                    attributes["data"] = "unserializable";
+                    attributes.data = 'unserializable';
                 }
             }
 
@@ -101,7 +101,7 @@ class CrashReporter {
             this.recordCrash(finalError, context);
 
         } catch (err) {
-            console.error("CrashReporter.reportApiFailure failed:", err);
+            console.error('CrashReporter.reportApiFailure failed:', err);
         }
     }
     static reportScreenError(screen: string, error: any, context?: CrashContext) {
@@ -125,24 +125,23 @@ class CrashReporter {
 
             this.recordCrash(finalError, { ...context, screen });
         } catch (err) {
-            console.error("CrashReporter.reportScreenError failed:", err);
+            console.error('CrashReporter.reportScreenError failed:', err);
         }
     }
 
     static setupGlobalHandler() {
-        // crashlytics().setCrashlyticsCollectionEnabled(true);
+        crashlytics().setCrashlyticsCollectionEnabled(true);
         ErrorUtils.setGlobalHandler((error: any, isFatal?: boolean) => {
             this.recordCrash(
                 error instanceof Error ? error : new Error(String(error)),
-                { reason: isFatal ? "Fatal JS Error" : "Unhandled JS Error" }
+                { reason: isFatal ? 'Fatal JS Error' : 'Unhandled JS Error' }
             );
         });
 
-        // Handle unhandled promise rejections
-        process.on?.("unhandledRejection", (error: any) => {
+        process.on?.('unhandledRejection', (error: any) => {
             this.recordCrash(
                 error instanceof Error ? error : new Error(String(error)),
-                { reason: "Unhandled Promise Rejection" }
+                { reason: 'Unhandled Promise Rejection' }
             );
         });
     }
@@ -150,7 +149,7 @@ class CrashReporter {
     static logEvent(message: string, context: Record<string, any> = {}) {
         let formatted = `[EVENT] ${message}`;
         if (Object.keys(context).length > 0) {
-            formatted += " | " + JSON.stringify(context);
+            formatted += ' | ' + JSON.stringify(context);
         }
         crashlytics().log(formatted);
     }

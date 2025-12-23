@@ -3,20 +3,20 @@ import { render, fireEvent } from '@testing-library/react-native';
 import GoalBottomSheet from '../../../../source/components/common/GoalBottomSheet';
 import { Text } from 'react-native';
 
-require('../../../../source/components/pages/Savings/useSavingStyle')
+require('../../../../source/components/pages/Savings/useSavingStyle');
 jest.mock('../../../../assets/icons', () => {
-  const { React } = require('react')
-  const { Text } = require('react-native')
+  const { React } = require('react');
+  const { Text } = require('react-native');
   return {
     DropdownIcon: () => <Text>DropdownIcon</Text>,
-  }
+  };
 });
 
 jest.mock('../../../../source/hooks', () => ({
-  useTheme: () => ({ 
+  useTheme: () => ({
     Colors: { grey: '#ccc', primaryColor: '#000', backgroundColor: '#fff' },
     Layout:{},
-    Fonts:{}
+    Fonts:{},
   }),
 }));
 
@@ -166,7 +166,7 @@ describe('GoalBottomSheet Component', () => {
     );
 
     const decBtn = getByTestId('dec-btn');
-    const incBtn = getByTestId('inc-btn')
+    const incBtn = getByTestId('inc-btn');
     fireEvent.press(decBtn);
     fireEvent.press(incBtn);
 

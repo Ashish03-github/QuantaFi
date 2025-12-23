@@ -39,9 +39,9 @@ jest.mock('../../../../source/hooks', () => ({
     return {
         Colors: {},
         Fonts : {},
-        Layout: {}
-    }
-  }
+        Layout: {},
+    };
+  },
 }));
 
 // Correct mock for useGoalsStore (default export)
@@ -161,11 +161,11 @@ describe('ActiveGoalSection', () => {
         expect(getByTestId('active-goal-list-section')).toBeTruthy();
 
         expect(getByTestId('goal-card-0')).toBeTruthy();
-        expect(getByTestId('goal-progress-indicator-0')).toBeTruthy()
+        expect(getByTestId('goal-progress-indicator-0')).toBeTruthy();
         expect(getByTestId('goal-name-0').props.children).toEqual('Emergency Fund');
 
         expect(getByTestId('goal-card-1')).toBeTruthy();
-        expect(getByTestId('goal-progress-indicator-1')).toBeTruthy()
+        expect(getByTestId('goal-progress-indicator-1')).toBeTruthy();
         expect(getByTestId('goal-name-1').props.children).toEqual('Vacation Fund');
     });
 

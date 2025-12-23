@@ -1,20 +1,19 @@
-import { Platform } from "react-native";
+import { Platform } from 'react-native';
 import auth from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import appleAuth from "@invertase/react-native-apple-authentication";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import RNRestart from "react-native-restart"
-import CrashReporter from "./Crashlytics/CrashReporter";
-import { NavigationState } from "@react-navigation/native";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import RNRestart from 'react-native-restart';
+import CrashReporter from './crashlytics/CrashReporter';
+import { NavigationState } from '@react-navigation/native';
 
 
 export const getPastYearMonthRange = () => {
   const monthNames = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
   ];
 
-  const colors = ['#006D32', '#B84B38', '#002C38']
+  const colors = ['#006D32', '#B84B38', '#002C38'];
 
   const result = [];
   let index = 0;
@@ -26,26 +25,26 @@ export const getPastYearMonthRange = () => {
     startDate.getFullYear() < currentDate.getFullYear() ||
     (startDate.getFullYear() === currentDate.getFullYear() && startDate.getMonth() <= currentDate.getMonth())
   ) {
-    if (index > 2) index = 0
+    if (index > 2) { index = 0; }
     result.push({
       totalBudget: 0,
       totalExpenses: 0,
       month: ` ${monthNames[startDate.getMonth()]} ${startDate.getFullYear().toString()}`,
-      color: colors[index]
+      color: colors[index],
     });
     startDate.setMonth(startDate.getMonth() + 1);
-    index++
+    index++;
   }
 
-  return result
-}
+  return result;
+};
 
 export const isPlatformIos = () => {
-  return Platform.OS === "ios" ? true : false
-}
+  return Platform.OS === 'ios' ? true : false;
+};
 
 export const getActiveRoute = (state: NavigationState | undefined): any => {
-  if (!state) return null;
+  if (!state) { return null; }
   const route = state.routes[state.index || 0];
 
   if (route.state) {
@@ -64,7 +63,7 @@ export const trackUserForCrash = (user?: { id?: string; email?: string }) => {
   if (user?.id) {
     CrashReporter.setUser(
       user.id,
-      user.email ?? "No email provided"
+      user.email ?? 'No email provided'
     );
   } else {
     CrashReporter.clearUser();
@@ -72,7 +71,7 @@ export const trackUserForCrash = (user?: { id?: string; email?: string }) => {
 };
 
 export const getFirstAndLastName = (fullName: string): { firstName: string; lastName: string } => {
-  if (!fullName) return { firstName: 'Guest', lastName: '' };
+  if (!fullName) { return { firstName: 'Guest', lastName: '' }; }
   const nameParts = fullName.trim().split(/\s+/);
 
   if (nameParts.length === 1) {
@@ -81,7 +80,7 @@ export const getFirstAndLastName = (fullName: string): { firstName: string; last
 
   return {
     firstName: nameParts[0],
-    lastName: nameParts.slice(1).join(' ')
+    lastName: nameParts.slice(1).join(' '),
   };
 };
 export async function signOut() {

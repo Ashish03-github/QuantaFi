@@ -14,8 +14,8 @@ jest.mock('../../../../source/hooks', () => ({
         Fonts: {},
         Layout: {
             screenWidth:{
-                width:370
-            }
+                width:370,
+            },
         },
     }),
   useUpdateNotificationPreference: () => ({

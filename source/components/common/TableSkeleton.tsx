@@ -16,11 +16,11 @@ const TableSkeleton: React.FC<TableSkeletonProps> = ({items = 5, rows = 2, testI
 
   React.useEffect(() => {
     const itemsTemp: number[] = [];
-    for (let i = 0; i < items; i++) itemsTemp.push(i);
+    for (let i = 0; i < items; i++) {itemsTemp.push(i);}
     setTotalItems(itemsTemp);
 
     const rowsTemp: number[] = [];
-    for (let i = 0; i < rows; i++) rowsTemp.push(i);
+    for (let i = 0; i < rows; i++) {rowsTemp.push(i);}
     setTotalRows(rowsTemp);
   }, [items]);
 
@@ -31,7 +31,7 @@ const TableSkeleton: React.FC<TableSkeletonProps> = ({items = 5, rows = 2, testI
   );
 
   return (
-    <View testID='table-skeleton'>
+    <View testID="table-skeleton">
       {totalItems.map((item, ind) => (
         <View key={item.toString() + ind} style={styles.tableBody}>
           {totalRows.map((_, ind) => (
@@ -40,7 +40,7 @@ const TableSkeleton: React.FC<TableSkeletonProps> = ({items = 5, rows = 2, testI
                 speed={3000}
                 backgroundColor={Colors.skeletonBackground}
                 highlightColor={Colors.skeletonHighlight}>
-                <View style={styles.tableBodyText}></View>
+                <View style={styles.tableBodyText} />
               </SkeletonPlaceholder>
             </View>
           ))}

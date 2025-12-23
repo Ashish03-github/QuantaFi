@@ -20,11 +20,11 @@ import {
   handleLoginError,
 } from '../services/loginHelper';
 import { LoginState } from '../types';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
 import analyticsService from '../../../utils/analytics/AnalyticsService';
 import { EVENT_NAMES } from '../../../utils/analytics';
-const crashlytics = getCrashlytics()
+const crashlytics = getCrashlytics();
 
 interface LoginRouteParams {
   email: string;
@@ -56,7 +56,7 @@ export const useLoginController = () => {
   useEffect(() => {
     try {
       if (route?.params?.email) {
-        CrashReporter.logEvent("Email prefilled from route", { email: route.params.email });
+        CrashReporter.logEvent('Email prefilled from route', { email: route.params.email });
         setState(prevVal =>
           updateLoginState(prevVal, 'email', route.params.email),
         );
@@ -75,7 +75,7 @@ export const useLoginController = () => {
       loginReducer.error.message
     ) {
       try {
-        CrashReporter.logEvent("Login reducer error", { message: loginReducer.error.message });
+        CrashReporter.logEvent('Login reducer error', { message: loginReducer.error.message });
         setState(prevVal =>
           handleLoginError(
             prevVal,
@@ -100,7 +100,7 @@ export const useLoginController = () => {
   };
 
   const handleLogin = async () => {
-    CrashReporter.logEvent("Login attempt started", { email: state.email.value });
+    CrashReporter.logEvent('Login attempt started', { email: state.email.value });
 
     // Track login attempt
     analyticsService.logEvent(EVENT_NAMES.LOGIN, { method: 'email' });
@@ -109,7 +109,7 @@ export const useLoginController = () => {
       const validation = validateLoginForm(state);
 
       if (!validation.isValid) {
-        CrashReporter.logEvent("Login validation failed", { errors: validation.errors });
+        CrashReporter.logEvent('Login validation failed', { errors: validation.errors });
         let newState = state;
         if (validation.errors.email) {
           newState = setLoginError(newState, 'email', validation.errors.email);
@@ -128,7 +128,7 @@ export const useLoginController = () => {
         ),
       );
 
-      CrashReporter.logEvent("Login API dispatched", { email: state.email.value });
+      CrashReporter.logEvent('Login API dispatched', { email: state.email.value });
     } catch (error: any) {
       CrashReporter.reportScreenError('Login', error, {
         reason: 'Login process failed',
@@ -138,7 +138,7 @@ export const useLoginController = () => {
   };
 
   const signInWithGoogle = async () => {
-    CrashReporter.logEvent("Google sign-in started");
+    CrashReporter.logEvent('Google sign-in started');
     analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, { method: 'google' });
     try {
       const result = await handleGoogleSignIn();
@@ -148,12 +148,12 @@ export const useLoginController = () => {
         analyticsService.logLogin('google', true);
 
         dispatch(loginWithGoogle(result.data, false));
-        CrashReporter.logEvent("Google sign-in success");
+        CrashReporter.logEvent('Google sign-in success');
       } else {
         showToast('error', result.error || 'Google sign-in failed');
         analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
           method: 'google',
-          reason: result.error || 'Google sign-in failed'
+          reason: result.error || 'Google sign-in failed',
         });
         CrashReporter.reportApiFailure('GoogleSignIn', result.error, {
           screen: 'Login',
@@ -163,7 +163,7 @@ export const useLoginController = () => {
     } catch (error: any) {
       analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
         method: 'google',
-        reason: error.message || 'Google sign-in exception'
+        reason: error.message || 'Google sign-in exception',
       });
       CrashReporter.reportApiFailure('GoogleSignIn', error, {
         screen: 'Login',
@@ -173,7 +173,7 @@ export const useLoginController = () => {
   };
 
   const signInWithApple = async () => {
-    CrashReporter.logEvent("Apple sign-in started");
+    CrashReporter.logEvent('Apple sign-in started');
     analyticsService.logEvent(EVENT_NAMES.LOGIN, { method: 'apple' });
     try {
       const result = await handleAppleSignIn();
@@ -183,12 +183,12 @@ export const useLoginController = () => {
         analyticsService.logLogin('apple', true);
 
         dispatch(loginWithApple(result.data, false));
-        CrashReporter.logEvent("Apple sign-in success");
+        CrashReporter.logEvent('Apple sign-in success');
       } else {
         showToast('error', result.error || 'Apple sign-in failed');
         analyticsService.logEvent(EVENT_NAMES.LOGIN_FAILED, {
           method: 'apple',
-          reason: result.error || 'Apple sign-in failed'
+          reason: result.error || 'Apple sign-in failed',
         });
         CrashReporter.reportApiFailure('AppleSignIn', result.error, {
           screen: 'Login',
@@ -204,12 +204,12 @@ export const useLoginController = () => {
   };
 
   const navigateToForgotPassword = () => {
-    CrashReporter.logEvent("Navigating to ForgotPassword");
+    CrashReporter.logEvent('Navigating to ForgotPassword');
     navigation.navigate('ForgotPassword');
   };
 
   const navigateToRegister = () => {
-    CrashReporter.logEvent("Navigating to Register");
+    CrashReporter.logEvent('Navigating to Register');
     navigation.navigate('Register');
   };
 

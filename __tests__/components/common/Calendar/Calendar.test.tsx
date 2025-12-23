@@ -26,7 +26,7 @@ jest.mock('react-native-calendar-picker', () => {
 
 // Mock useTheme
 
-let hookDir = require('../../../../source/hooks')
+let hookDir = require('../../../../source/hooks');
 jest.mock( hookDir , () => ({
   useTheme: () => ({
     Colors: {
@@ -46,13 +46,13 @@ jest.mock( hookDir , () => ({
 
 
 const reduxWrapper = (comonent:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {comonent}
     </Provider>
-  )
-}
+  );
+};
 
 describe('Calendar Component', () => {
   const mockOnDateChange = jest.fn();
@@ -77,7 +77,7 @@ describe('Calendar Component', () => {
   });
 
   it('calls onDateChange with formatted date and type when date is selected (Android)', () => {
-    Platform.OS = 'android'; 
+    Platform.OS = 'android';
     const { getByTestId } = reduxWrapper(<Calendar {...defaultProps} />);
     fireEvent.press(getByTestId('select-date'));
 
@@ -88,7 +88,7 @@ describe('Calendar Component', () => {
   });
 
   it('calls onDateChange with formatted date and type when date is selected (iOS)', () => {
-    Platform.OS = 'ios'; 
+    Platform.OS = 'ios';
     const { getByTestId } = reduxWrapper(<Calendar {...defaultProps} />);
     fireEvent.press(getByTestId('select-date'));
 

@@ -75,7 +75,7 @@ const BottomTab = () => {
     <Animated.View
       // entering={FlipInXUp.delay(100)}
       // exiting={FlipOutXDown.delay(100)}
-      testID='bottom-tab'
+      testID="bottom-tab"
       style={[styles.container]}>
       <TouchableOpacity
         activeOpacity={btnOpacity}
@@ -109,7 +109,7 @@ const BottomTab = () => {
         <BudgetIcon color={budgetIconColor} />
         <Text numberOfLines={1} style={[budgetLinkTextStyle]}>Budget</Text>
       </TouchableOpacity>
-      
+
       <TouchableOpacity
         activeOpacity={btnOpacity}
         style={[billsContainerColor]}

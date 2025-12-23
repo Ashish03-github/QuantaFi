@@ -65,10 +65,10 @@ const ImageCarousel: React.FC<ImageCarouselProps> = props => {
     [Colors, Fonts, Layout],
   );
 
-  if (!props.headerImages.length) return null;
+  if (!props.headerImages.length) {return null;}
 
   return (
-    <View testID='image-caousel' style={[styles.container, props.containerStyle]}>
+    <View testID="image-caousel" style={[styles.container, props.containerStyle]}>
       <Carousel
         loop={props.loop}
         pagingEnabled={props.pagingEnabled ? props.pagingEnabled : true}
@@ -94,22 +94,22 @@ const ImageCarousel: React.FC<ImageCarouselProps> = props => {
             />
             <LinearGradient
               colors={Colors.postAuthGradient}
-              style={[styles.image, StyleSheet.absoluteFill]}></LinearGradient>
+              style={[styles.image, StyleSheet.absoluteFill]} />
             {props.headerTexts && (
               <View style={styles.texts}>
                 <Image source={Colors.logo} style={styles.logo} />
                 <Text testID={`heading-text-${index}`} style={styles.imageLabelHeading}>
                   {props.headerTexts[index].heading}
                 </Text>
-                <Text testID='subheading-text' style={styles.imageLabelSubHeading}>
+                <Text testID="subheading-text" style={styles.imageLabelSubHeading}>
                   {props.headerTexts[index].subHeading}
                 </Text>
-                <Text testID='description-text' style={[styles.imageLabelText, {marginBottom: 60}]}>
+                <Text testID="description-text" style={[styles.imageLabelText, {marginBottom: 60}]}>
                   {props.headerTexts[index].text}
                 </Text>
 
                 <Button
-                  testID='carousel-button'
+                  testID="carousel-button"
                   icon="arrowright"
                   onPress={props.headerTexts[index].onPress}
                   style={Layout.alignItemSelfCenter}

@@ -23,6 +23,7 @@ import {
 } from '../redux/reducers/user';
 import {signOut} from '../utils/helper';
 import {validateOnlyChacters} from '../utils/validations';
+import Bank from '../modules/Plaid/assets/Bank';
 
 const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
   const dispatch = useDispatch();
@@ -138,6 +139,34 @@ const DrawerNavigation: React.FC<DrawerContentComponentProps> = props => {
               </>
             )}
             onPress={() => props.navigation.navigate('MyProfile')}
+          />
+
+          <DrawerItem
+            icon={props => (
+              <Bank
+                iconName="bank-outline"
+                color={props.focused ? Colors.primaryColor : Colors.white}
+              />
+            )}
+            label={props => (
+              <>
+                <Text
+                  style={[
+                    styles.buttonText,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Bank Accounts
+                </Text>
+                <Text
+                  style={[
+                    styles.buttonTextSub,
+                    {color: props.focused ? Colors.primaryColor : Colors.white},
+                  ]}>
+                  Manage your bank accounts securely
+                </Text>
+              </>
+            )}
+            onPress={() => props.navigation.navigate('BankAccounts')}
           />
         </View>
       </View>

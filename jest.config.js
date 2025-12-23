@@ -12,7 +12,7 @@ module.exports = {
       pageTitle: 'Unit Test Report',
       outputPath: './test-report.html',
       includeFailureMsg: true,
-      includeConsoleLog: true
-    }]
-  ]
+      includeConsoleLog: true,
+    }],
+  ],
 };

@@ -5,7 +5,7 @@ const externalApi =
   ({dispatch}: any) =>
   (next: any) =>
   async (action: any) => {
-    if (action.type !== actions.externalApiCallBegan.type) return next(action);
+    if (action.type !== actions.externalApiCallBegan.type) {return next(action);}
 
     const {
       url,
@@ -21,13 +21,13 @@ const externalApi =
       onCancel,
     } = action.payload;
 
-    if (onStart) dispatch({type: onStart});
+    if (onStart) {dispatch({type: onStart});}
     next(action);
 
     try {
-      if (onUpdateToken) dispatch({type: onUpdateToken, payload: data});
+      if (onUpdateToken) {dispatch({type: onUpdateToken, payload: data});}
 
-      if (onReset) dispatch({type: onReset, payload: null});
+      if (onReset) {dispatch({type: onReset, payload: null});}
 
       const config = {
         url: baseUrl + url,
@@ -40,7 +40,7 @@ const externalApi =
 
       const response = await axios(config);
 
-      if (onSuccess) dispatch({type: onSuccess, payload: response.data});
+      if (onSuccess) {dispatch({type: onSuccess, payload: response.data});}
     } catch (error: any) {
       const newError =
         error.response && error.response.data ? error.response.data : error;
@@ -54,10 +54,10 @@ const externalApi =
 
       // For Specific
       if (onFailed)
-        dispatch({
+        {dispatch({
           type: onFailed,
           payload: newError,
-        });
+        });}
     }
   };
 

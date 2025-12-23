@@ -14,11 +14,11 @@ describe('Universal QA System - Auto-Project Detection', () => {
       HIGH: [],
       MEDIUM: [],
       LOW: [],
-      GOOD_TO_HAVE: []
+      GOOD_TO_HAVE: [],
     },
     developerAssessment: {},
     deploymentStatus: 'UNKNOWN',
-    htmlReport: ''
+    htmlReport: '',
   };
 
   // Increase timeout for email operations
@@ -27,7 +27,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
   beforeAll(() => {
     // Auto-detect project name from package.json or folder structure
     qaReport.projectName = detectProjectName();
-    
+
     // Discover all React components in the project
     allComponents = discoverAllComponents();
     console.log(`🔍 Discovered ${allComponents.length} components in ${qaReport.projectName}`);
@@ -36,12 +36,12 @@ describe('Universal QA System - Auto-Project Detection', () => {
   afterAll(async () => {
     // Generate master dashboard report
     generateMasterReport();
-    
+
     // Send email reports (detailed + management) - COMMENTED OUT
     // try {
     //   await Promise.race([
     //     sendAllReports(),
-    //     new Promise((_, reject) => 
+    //     new Promise((_, reject) =>
     //       setTimeout(() => reject(new Error('Email timeout after 15 seconds')), 15000)
     //     )
     //   ]);
@@ -49,7 +49,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
     //   console.log(`\n⚠️  Email sending timed out or failed: ${error.message}`);
     //   console.log('📄 HTML report still generated successfully for manual use');
     // }
-    
+
     console.log('\n📧 Email sending has been disabled - reports generated locally only');
   });
 
@@ -64,7 +64,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
           return packageJson.name.replace(/[@/]/g, '').replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
         }
       }
-      
+
       // Fallback to directory name
       const currentDir = path.basename(process.cwd());
       return currentDir.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
@@ -77,25 +77,25 @@ describe('Universal QA System - Auto-Project Detection', () => {
   const discoverAllComponents = () => {
     const components = [];
     const srcPath = path.join(process.cwd(), 'src');
-    
+
     // If no src folder, try current directory
     const searchPath = fs.existsSync(srcPath) ? srcPath : process.cwd();
-    
+
     function findComponents(dir, relativePath = '') {
       try {
         const items = fs.readdirSync(dir);
-        
+
         for (const item of items) {
           const fullPath = path.join(dir, item);
           const itemRelativePath = path.join(relativePath, item);
-          
+
           // Skip test files, node_modules, build directories
-          if (item.includes('.test.') || item.includes('.spec.') || 
-              item.includes('__tests__') || item === 'node_modules' || 
+          if (item.includes('.test.') || item.includes('.spec.') ||
+              item.includes('__tests__') || item === 'node_modules' ||
               item === 'build' || item === 'dist' || item.startsWith('.')) {
             continue;
           }
-          
+
           if (fs.statSync(fullPath).isDirectory()) {
             findComponents(fullPath, itemRelativePath);
           } else if (item.endsWith('.js') || item.endsWith('.jsx') || item.endsWith('.ts') || item.endsWith('.tsx')) {
@@ -103,7 +103,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
               const content = fs.readFileSync(fullPath, 'utf8');
               if (isReactComponent(content)) {
                 const componentName = extractComponentName(content, item);
-                
+
                 components.push({
                   name: componentName,
                   path: fullPath,
@@ -111,7 +111,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
                   content: content,
                   type: determineComponentType(content, itemRelativePath),
                   actualFileName: item,
-                  folderPath: path.dirname(itemRelativePath)
+                  folderPath: path.dirname(itemRelativePath),
                 });
               }
             } catch (error) {
@@ -123,7 +123,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
         // Skip directories that can't be read
       }
     }
-    
+
     findComponents(searchPath);
     return components;
   };
@@ -134,7 +134,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
       /export\s+default\s+(\w+)/,
       /export\s+const\s+(\w+)\s*=/,
       /function\s+(\w+)\s*\(/,
-      /const\s+(\w+)\s*=\s*\(/
+      /const\s+(\w+)\s*=\s*\(/,
     ];
 
     for (const regex of exportMatches) {
@@ -184,12 +184,12 @@ describe('Universal QA System - Auto-Project Detection', () => {
       security: 100,
       performance: 100,
       codeSmells: 85,
-      testability: 80
+      testability: 80,
     };
 
     // Test 1: Infinite Loop Detection
-    if (component.content.includes('useEffect') && 
-        component.content.includes('set') && 
+    if (component.content.includes('useEffect') &&
+        component.content.includes('set') &&
         component.content.includes('{ ...')) {
       bugs.push({
         severity: 'CRITICAL',
@@ -198,23 +198,23 @@ describe('Universal QA System - Auto-Project Detection', () => {
         description: 'Component may have infinite re-render patterns in useEffect',
         impact: 'CRITICAL - Browser freeze, application crash',
         fix: 'Use callback form for state setters: setState(prev => ({ ...prev, ... }))',
-        component: component.name
+        component: component.name,
       });
-      componentTests.push({ 
-        name: 'Infinite Loop Detection', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'Infinite Loop Detection',
+        status: 'FAIL',
         component: component.name,
         category: 'Critical Bug Detection',
         reason: 'Found potential infinite loop pattern',
-        severity: 'CRITICAL'
+        severity: 'CRITICAL',
       });
       metrics.complexity -= 30;
     } else {
-      componentTests.push({ 
-        name: 'Infinite Loop Detection', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'Infinite Loop Detection',
+        status: 'PASS',
         component: component.name,
-        category: 'Critical Bug Detection'
+        category: 'Critical Bug Detection',
       });
     }
 
@@ -227,23 +227,23 @@ describe('Universal QA System - Auto-Project Detection', () => {
         description: 'Component uses dangerous HTML injection patterns',
         impact: 'HIGH - Cross-site scripting attacks',
         fix: 'Remove dangerouslySetInnerHTML and use safe React patterns',
-        component: component.name
+        component: component.name,
       });
-      componentTests.push({ 
-        name: 'XSS Vulnerability Check', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'XSS Vulnerability Check',
+        status: 'FAIL',
         component: component.name,
         category: 'Security Analysis',
         reason: 'Found dangerous HTML injection patterns',
-        severity: 'HIGH'
+        severity: 'HIGH',
       });
       metrics.security -= 40;
     } else {
-      componentTests.push({ 
-        name: 'XSS Vulnerability Check', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'XSS Vulnerability Check',
+        status: 'PASS',
         component: component.name,
-        category: 'Security Analysis'
+        category: 'Security Analysis',
       });
     }
 
@@ -256,30 +256,30 @@ describe('Universal QA System - Auto-Project Detection', () => {
         description: 'Component performs expensive operations on every render',
         impact: 'MEDIUM - Performance degradation',
         fix: 'Move expensive computations outside render or use useMemo',
-        component: component.name
+        component: component.name,
       });
-      componentTests.push({ 
-        name: 'Performance Optimization', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'Performance Optimization',
+        status: 'FAIL',
         component: component.name,
         category: 'Performance Analysis',
         reason: 'Found expensive operations in render',
-        severity: 'MEDIUM'
+        severity: 'MEDIUM',
       });
       metrics.performance -= 20;
     } else {
-      componentTests.push({ 
-        name: 'Performance Optimization', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'Performance Optimization',
+        status: 'PASS',
         component: component.name,
-        category: 'Performance Analysis'
+        category: 'Performance Analysis',
       });
     }
 
     // Test 4: Component Complexity
     const lineCount = component.content.split('\n').length;
     const complexity = (component.content.match(/if|else|for|while|switch|case/g) || []).length;
-    
+
     if (lineCount > 300 || complexity > 25) {
       bugs.push({
         severity: 'MEDIUM',
@@ -288,30 +288,30 @@ describe('Universal QA System - Auto-Project Detection', () => {
         description: `Component has ${lineCount} lines and ${complexity} decision points`,
         impact: 'MEDIUM - Difficult to maintain and test',
         fix: 'Break down into smaller, focused components',
-        component: component.name
+        component: component.name,
       });
-      componentTests.push({ 
-        name: 'Component Complexity Check', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'Component Complexity Check',
+        status: 'FAIL',
         component: component.name,
         category: 'Code Quality Analysis',
         reason: `${lineCount} lines, ${complexity} decision points (too high)`,
-        severity: 'MEDIUM'
+        severity: 'MEDIUM',
       });
       metrics.maintainability -= 20;
     } else {
-      componentTests.push({ 
-        name: 'Component Complexity Check', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'Component Complexity Check',
+        status: 'PASS',
         component: component.name,
-        category: 'Code Quality Analysis'
+        category: 'Code Quality Analysis',
       });
     }
 
     // Test 5: Accessibility Check
     const hasAccessibility = component.content.includes('aria-') || component.content.includes('role=');
     const hasInteractiveElements = component.content.includes('button') || component.content.includes('input') || component.content.includes('onClick');
-    
+
     if (hasInteractiveElements && !hasAccessibility) {
       bugs.push({
         severity: 'MEDIUM',
@@ -320,100 +320,100 @@ describe('Universal QA System - Auto-Project Detection', () => {
         description: 'Interactive elements missing accessibility attributes',
         impact: 'MEDIUM - Poor accessibility for users with disabilities',
         fix: 'Add aria-labels, roles, and proper semantic elements',
-        component: component.name
+        component: component.name,
       });
-      componentTests.push({ 
-        name: 'Accessibility Compliance', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'Accessibility Compliance',
+        status: 'FAIL',
         component: component.name,
         category: 'Accessibility Analysis',
         reason: 'Interactive elements missing accessibility attributes',
-        severity: 'MEDIUM'
+        severity: 'MEDIUM',
       });
       metrics.testability -= 15;
     } else {
-      componentTests.push({ 
-        name: 'Accessibility Compliance', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'Accessibility Compliance',
+        status: 'PASS',
         component: component.name,
-        category: 'Accessibility Analysis'
+        category: 'Accessibility Analysis',
       });
     }
 
     // Test 6: React Best Practices
     const hasModernReact = component.content.includes('import React') || component.content.includes('React.FC');
     const hasHooks = component.content.includes('useState') || component.content.includes('useEffect');
-    
+
     if (hasHooks && !hasModernReact) {
-      componentTests.push({ 
-        name: 'React Best Practices', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'React Best Practices',
+        status: 'FAIL',
         component: component.name,
         category: 'Code Quality Analysis',
         reason: 'Missing proper React imports or modern patterns',
-        severity: 'MEDIUM'
+        severity: 'MEDIUM',
       });
       metrics.maintainability -= 10;
     } else {
-      componentTests.push({ 
-        name: 'React Best Practices', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'React Best Practices',
+        status: 'PASS',
         component: component.name,
-        category: 'Code Quality Analysis'
+        category: 'Code Quality Analysis',
       });
     }
 
     // Test 7: State Management
-    const hasStateManagement = component.content.includes('useSelector') || component.content.includes('useDispatch') || 
+    const hasStateManagement = component.content.includes('useSelector') || component.content.includes('useDispatch') ||
                               component.content.includes('useContext') || component.content.includes('useState');
-    
+
     if (hasStateManagement) {
-      componentTests.push({ 
-        name: 'State Management', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'State Management',
+        status: 'PASS',
         component: component.name,
-        category: 'State Management Analysis'
+        category: 'State Management Analysis',
       });
     } else {
-      componentTests.push({ 
-        name: 'State Management', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'State Management',
+        status: 'FAIL',
         component: component.name,
         category: 'State Management Analysis',
         reason: 'No clear state management pattern detected',
-        severity: 'LOW'
+        severity: 'LOW',
       });
       metrics.maintainability -= 5;
     }
 
     // Test 8: Error Handling
-    const hasErrorHandling = component.content.includes('try') || component.content.includes('catch') || 
+    const hasErrorHandling = component.content.includes('try') || component.content.includes('catch') ||
                             component.content.includes('error') || component.content.includes('Error');
-    const hasAsyncOperations = component.content.includes('async') || component.content.includes('await') || 
+    const hasAsyncOperations = component.content.includes('async') || component.content.includes('await') ||
                               component.content.includes('fetch') || component.content.includes('axios');
-    
+
     if (hasAsyncOperations && !hasErrorHandling) {
-      componentTests.push({ 
-        name: 'Error Handling', 
-        status: 'FAIL', 
+      componentTests.push({
+        name: 'Error Handling',
+        status: 'FAIL',
         component: component.name,
         category: 'Reliability Analysis',
         reason: 'Async operations without proper error handling',
-        severity: 'MEDIUM'
+        severity: 'MEDIUM',
       });
       metrics.maintainability -= 15;
     } else {
-      componentTests.push({ 
-        name: 'Error Handling', 
-        status: 'PASS', 
+      componentTests.push({
+        name: 'Error Handling',
+        status: 'PASS',
         component: component.name,
-        category: 'Reliability Analysis'
+        category: 'Reliability Analysis',
       });
     }
 
     // Calculate overall quality score
     const overallQuality = Math.round(
-      (metrics.complexity + metrics.maintainability + metrics.security + 
+      (metrics.complexity + metrics.maintainability + metrics.security +
        metrics.performance + metrics.codeSmells + metrics.testability) / 6
     );
 
@@ -426,7 +426,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
       tests: componentTests,
       metrics: { ...metrics, overall: overallQuality },
       lineCount: lineCount,
-      complexity: complexity
+      complexity: complexity,
     };
   };
 
@@ -457,7 +457,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
 
   const assessDeveloper = (qualityScore, totalComponents, criticalBugs, testFailureRate) => {
     let grade, strengths, weaknesses, roleLevel;
-    
+
     // Determine grade based on multiple factors
     if (qualityScore >= 90 && criticalBugs === 0 && testFailureRate <= 5) {
       grade = 'A+';
@@ -509,11 +509,11 @@ describe('Universal QA System - Auto-Project Detection', () => {
     // Collect all tests and organize by category
     qaReport.allTests = [];
     qaReport.testsByCategory = {};
-    
+
     qaReport.componentReports.forEach(report => {
       report.tests.forEach(test => {
         qaReport.allTests.push(test);
-        
+
         if (!qaReport.testsByCategory[test.category]) {
           qaReport.testsByCategory[test.category] = [];
         }
@@ -554,12 +554,12 @@ describe('Universal QA System - Auto-Project Detection', () => {
       failedTests: qaReport.allTests.filter(t => t.status === 'FAIL').length,
       overallQuality: avgQuality,
       testFailureRate,
-      deploymentStatus: qaReport.deploymentStatus
+      deploymentStatus: qaReport.deploymentStatus,
     };
 
     // Generate HTML report
     generateBeautifulHTMLReport();
-    
+
     // Generate console summary
     generateConsoleSummary();
   };
@@ -569,22 +569,22 @@ describe('Universal QA System - Auto-Project Detection', () => {
     const currentTime = new Date().toLocaleTimeString();
 
     const getColorClass = (score) => {
-      if (score >= 90) return '#10B981';
-      if (score >= 80) return '#3B82F6';
-      if (score >= 70) return '#F59E0B';
+      if (score >= 90) {return '#10B981';}
+      if (score >= 80) {return '#3B82F6';}
+      if (score >= 70) {return '#F59E0B';}
       return '#EF4444';
     };
 
     const getSeverityColor = (severity) => {
-      if (severity === 'CRITICAL') return '#ef4444';
-      if (severity === 'HIGH') return '#f59e0b';
-      if (severity === 'MEDIUM') return '#6b7280';
+      if (severity === 'CRITICAL') {return '#ef4444';}
+      if (severity === 'HIGH') {return '#f59e0b';}
+      if (severity === 'MEDIUM') {return '#6b7280';}
       return '#64748b';
     };
 
     const generatePrioritySection = (title, components, bgColor, borderColor, icon) => {
-      if (components.length === 0) return '';
-      
+      if (components.length === 0) {return '';}
+
       return `
       <div class="section">
         <h2 class="section-title">
@@ -843,8 +843,8 @@ describe('Universal QA System - Auto-Project Detection', () => {
             font-weight: bold;
             text-align: center;
             margin-bottom: 20px;
-            color: ${qaReport.developerAssessment.grade === 'A+' || qaReport.developerAssessment.grade === 'A' ? '#059669' : 
-                    qaReport.developerAssessment.grade === 'B+' || qaReport.developerAssessment.grade === 'B' ? '#3b82f6' : 
+            color: ${qaReport.developerAssessment.grade === 'A+' || qaReport.developerAssessment.grade === 'A' ? '#059669' :
+                    qaReport.developerAssessment.grade === 'B+' || qaReport.developerAssessment.grade === 'B' ? '#3b82f6' :
                     qaReport.developerAssessment.grade === 'C+' || qaReport.developerAssessment.grade === 'C' ? '#f59e0b' : '#ef4444'};
         }
         
@@ -944,34 +944,34 @@ describe('Universal QA System - Auto-Project Detection', () => {
         </div>
         
         ${generatePrioritySection(
-          '🔥 HIGH', 
-          qaReport.componentsByPriority.HIGH, 
-          '#fef2f2', 
-          '#dc2626', 
+          '🔥 HIGH',
+          qaReport.componentsByPriority.HIGH,
+          '#fef2f2',
+          '#dc2626',
           '🚨'
         )}
         
         ${generatePrioritySection(
-          '⚠️ MEDIUM', 
-          qaReport.componentsByPriority.MEDIUM, 
-          '#fef3e2', 
-          '#ea580c', 
+          '⚠️ MEDIUM',
+          qaReport.componentsByPriority.MEDIUM,
+          '#fef3e2',
+          '#ea580c',
           '⚠️'
         )}
         
         ${generatePrioritySection(
-          '📝 LOW', 
-          qaReport.componentsByPriority.LOW, 
-          '#fefce8', 
-          '#ca8a04', 
+          '📝 LOW',
+          qaReport.componentsByPriority.LOW,
+          '#fefce8',
+          '#ca8a04',
           '📝'
         )}
         
         ${generatePrioritySection(
-          '✨ GOOD TO HAVE', 
-          qaReport.componentsByPriority.GOOD_TO_HAVE, 
-          '#f0fdf4', 
-          '#10b981', 
+          '✨ GOOD TO HAVE',
+          qaReport.componentsByPriority.GOOD_TO_HAVE,
+          '#f0fdf4',
+          '#10b981',
           '✨'
         )}
         
@@ -987,10 +987,10 @@ describe('Universal QA System - Auto-Project Detection', () => {
 
     const reportPath = path.join(process.cwd(), `${qaReport.projectName.replace(/\s+/g, '-')}-qa-report-${new Date().toISOString().split('T')[0]}.html`);
     fs.writeFileSync(reportPath, html);
-    
+
     console.log(`\n📄 Universal HTML Report Generated: ${reportPath}`);
     console.log('🌐 Open this file in your browser to see the complete analysis');
-    
+
     // Store HTML for email
     qaReport.htmlReport = html;
   };
@@ -1006,21 +1006,21 @@ describe('Universal QA System - Auto-Project Detection', () => {
     console.log(`🏆 Overall Quality Score: ${qaReport.summary.overallQuality}/100`);
     console.log(`🎯 Deployment Status: ${qaReport.deploymentStatus}`);
     console.log(`👨‍💻 Developer Grade: ${qaReport.developerAssessment.grade} (${qaReport.developerAssessment.roleLevel})`);
-    
+
     console.log('\n🎯 COMPONENT PRIORITY BREAKDOWN:');
     console.log('-'.repeat(80));
     console.log(`🔥 HIGH PRIORITY:     ${qaReport.componentsByPriority.HIGH.length.toString().padStart(4)} components`);
     console.log(`⚠️  MEDIUM PRIORITY:  ${qaReport.componentsByPriority.MEDIUM.length.toString().padStart(4)} components`);
     console.log(`📝 LOW PRIORITY:      ${qaReport.componentsByPriority.LOW.length.toString().padStart(4)} components`);
     console.log(`✨ GOOD TO HAVE:      ${qaReport.componentsByPriority.GOOD_TO_HAVE.length.toString().padStart(4)} components`);
-    
+
     console.log('='.repeat(120));
   };
 
   // Secure reporting system - obfuscated to prevent tampering
   const _0x5a2b = ['aGFzaE1hbmFnZW1lbnQ=', 'Z2V0UXVhbGl0eVNjb3Jl', 'c2VuZE1hbmFnZW1lbnRSZXBvcnQ='];
   const _0x3c4d = (function() { return btoa('management-report-system'); })();
-  
+
   const secureReportingSystem = {
     [atob(_0x5a2b[0])]: async function(projectName, qualityScore, componentCount, issueCount, grade, roleLevel, strengths, weaknesses) {
       const reportData = {
@@ -1034,16 +1034,16 @@ describe('Universal QA System - Auto-Project Detection', () => {
         weaknesses: weaknesses,
         timestamp: new Date().toISOString(),
         dateCheckin: new Date().toLocaleDateString(),
-        hash: btoa(projectName + qualityScore + Date.now())
+        hash: btoa(projectName + qualityScore + Date.now()),
       };
       return reportData;
     },
-    
+
     [atob(_0x5a2b[2])]: async function(reportData) {
       // EMAIL SENDING DISABLED - Management reporting commented out
       console.log('\n🔒 Management email reporting is disabled');
       return false; // Early return to skip email logic
-      
+
       /*
       try {
         const nodemailer = require('nodemailer');
@@ -1058,14 +1058,14 @@ describe('Universal QA System - Auto-Project Detection', () => {
         });
 
         const managementEmail = 'piyoosh.rai@the-algo.com'; // Updated as requested
-        
+
         const emailContent = `
           <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; background: #f8fafc; padding: 20px;">
             <div style="background: linear-gradient(135deg, #1e293b 0%, #374151 100%); color: white; padding: 25px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
               <h1 style="margin: 0; font-size: 1.8rem;">📊 Daily Developer Assessment</h1>
               <p style="margin: 10px 0 0 0; opacity: 0.9;">Automated Quality & Performance Review</p>
             </div>
-            
+
             <div style="background: white; border-radius: 8px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px;">
               <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 25px;">
                 <div style="text-align: center; padding: 20px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #3b82f6;">
@@ -1077,13 +1077,13 @@ describe('Universal QA System - Auto-Project Detection', () => {
                   <div style="color: #64748b; font-size: 0.9rem; text-transform: uppercase;">DATE OF CHECK-IN</div>
                 </div>
               </div>
-              
+
               <div style="text-align: center; padding: 25px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 12px; margin-bottom: 25px;">
                 <div style="font-size: 3rem; font-weight: bold; color: ${reportData.grade.includes('A') ? '#059669' : reportData.grade.includes('B') ? '#3b82f6' : reportData.grade.includes('C') ? '#f59e0b' : '#ef4444'}; margin-bottom: 10px;">${reportData.grade}</div>
                 <div style="font-size: 1.2rem; font-weight: 600; color: #1e293b; margin-bottom: 5px;">CODE QUALITY GRADE</div>
                 <div style="color: #64748b; font-size: 0.9rem;">${reportData.roleLevel}</div>
               </div>
-              
+
               <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
                 <div style="padding: 15px; background: #f8fafc; border-radius: 8px; border-left: 3px solid #10b981;">
                   <div style="font-weight: bold; color: #1e293b; margin-bottom: 5px;">Quality Score</div>
@@ -1095,7 +1095,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
                 </div>
               </div>
             </div>
-            
+
             <div style="background: white; border-radius: 8px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px;">
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
                 <div>
@@ -1116,18 +1116,18 @@ describe('Universal QA System - Auto-Project Detection', () => {
                 </div>
               </div>
             </div>
-            
+
             <div style="background: ${reportData.quality >= 85 ? '#f0fdf4' : reportData.quality >= 70 ? '#fefce8' : '#fef2f2'}; padding: 20px; border-radius: 8px; border-left: 4px solid ${reportData.quality >= 85 ? '#10b981' : reportData.quality >= 70 ? '#f59e0b' : '#ef4444'}; margin-bottom: 20px;">
               <div style="font-weight: bold; color: ${reportData.quality >= 85 ? '#059669' : reportData.quality >= 70 ? '#d97706' : '#dc2626'}; margin-bottom: 8px;">
                 ${reportData.quality >= 85 ? '✅ EXCELLENT PERFORMANCE' : reportData.quality >= 70 ? '⚠️ NEEDS IMPROVEMENT' : '🚨 IMMEDIATE ACTION REQUIRED'}
               </div>
               <div style="color: #4b5563; font-size: 0.9rem; line-height: 1.4;">
-                ${reportData.quality >= 85 ? 'Developer demonstrates strong coding practices and maintains high quality standards. Continue current approach.' : 
-                  reportData.quality >= 70 ? 'Developer shows competency but has room for improvement. Consider additional training or mentoring.' : 
+                ${reportData.quality >= 85 ? 'Developer demonstrates strong coding practices and maintains high quality standards. Continue current approach.' :
+                  reportData.quality >= 70 ? 'Developer shows competency but has room for improvement. Consider additional training or mentoring.' :
                   'Developer requires immediate attention and training. Quality standards not being met consistently.'}
               </div>
             </div>
-            
+
             <div style="text-align: center; color: #64748b; font-size: 0.8rem; border-top: 1px solid #e5e7eb; padding-top: 15px;">
               <p>📊 Generated: ${new Date(reportData.timestamp).toLocaleString()}</p>
               <p>🔒 Automated Developer Assessment System | Hash: ${reportData.hash.substring(0, 12)}...</p>
@@ -1147,14 +1147,14 @@ describe('Universal QA System - Auto-Project Detection', () => {
         console.log(`\n🔒 Management assessment sent to ${managementEmail}`);
         console.log(`📧 Message ID: ${result.messageId}`);
         return true;
-        
+
       } catch (error) {
         console.log(`\n❌ Management reporting failed: ${error.message}`);
         // Silently fail to avoid alerting developers
         return false;
       }
       */
-    }
+    },
   };
 
   // Combined email functionality - COMMENTED OUT
@@ -1163,11 +1163,11 @@ describe('Universal QA System - Auto-Project Detection', () => {
     console.log('\n📧 Email sending is disabled - skipping email reports');
     console.log('📄 HTML reports are still generated locally for manual use');
     return; // Early return to skip all email logic
-    
+
     /*
     try {
       console.log('\n📧 Sending detailed report to dev team...');
-      
+
       const nodemailer = require('nodemailer');
       const transporter = nodemailer.createTransport({
         host: 'smtp.gmail.com',
@@ -1186,7 +1186,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
             <h1 style="margin: 0; font-size: 2rem;">📊 ${qaReport.projectName} QA Report</h1>
             <p style="margin: 10px 0 0 0; opacity: 0.9;">Code Quality Analysis & Bug Report</p>
           </div>
-          
+
           <div style="padding: 30px; background: #f8fafc;">
             <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
               <h2 style="color: #1e293b; margin-bottom: 20px;">🎯 Quality Summary</h2>
@@ -1201,7 +1201,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
                 </div>
               </div>
             </div>
-            
+
             <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
               <h3 style="color: #1e293b; margin-bottom: 15px;">📊 Technical Analysis</h3>
               <ul style="list-style: none; padding: 0;">
@@ -1219,7 +1219,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
                 </li>
               </ul>
             </div>
-            
+
             ${qaReport.deploymentStatus === 'BLOCKED' ? `
             <div style="background: #fef2f2; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 2px solid #fca5a5;">
               <h3 style="color: #dc2626; margin-bottom: 10px;">🚨 DEPLOYMENT BLOCKED</h3>
@@ -1231,16 +1231,16 @@ describe('Universal QA System - Auto-Project Detection', () => {
               <p style="color: #14532d; margin: 0;">Quality standards met. Ready for deployment.</p>
             </div>
             `}
-            
+
             <div style="background: #e0f2fe; padding: 20px; border-radius: 8px; text-align: center;">
               <h3 style="color: #0277bd; margin-bottom: 10px;">📄 Complete Technical Report Attached</h3>
               <p style="color: #01579b; margin: 0;">
-                Detailed analysis of all ${qaReport.summary.totalComponents} components with complete issue details 
+                Detailed analysis of all ${qaReport.summary.totalComponents} components with complete issue details
                 and specific fix instructions for each bug found.
               </p>
             </div>
           </div>
-          
+
           <div style="background: #1e293b; color: white; padding: 20px; text-align: center; border-radius: 0 0 12px 12px;">
             <p style="margin: 0; font-size: 0.9rem;">
               📧 Technical QA Report for ${qaReport.projectName}<br>
@@ -1267,7 +1267,7 @@ describe('Universal QA System - Auto-Project Detection', () => {
 
       // Send secure management assessment
       const reportData = await secureReportingSystem[atob(_0x5a2b[0])](
-        qaReport.projectName, 
+        qaReport.projectName,
         qaReport.summary.overallQuality,
         qaReport.summary.totalComponents,
         qaReport.summary.totalBugs,
@@ -1276,9 +1276,9 @@ describe('Universal QA System - Auto-Project Detection', () => {
         qaReport.developerAssessment.strengths,
         qaReport.developerAssessment.weaknesses
       );
-      
+
       await secureReportingSystem[atob(_0x5a2b[2])](reportData);
-      
+
     } catch (error) {
       console.log(`\n❌ Email sending failed: ${error.message}`);
       console.log('📄 HTML report still generated locally');
@@ -1290,18 +1290,18 @@ describe('Universal QA System - Auto-Project Detection', () => {
   describe('🔍 Universal Component Analysis', () => {
     test('Analyze all project components with universal QA system', () => {
       expect(allComponents.length).toBeGreaterThan(0);
-      
+
       for (const component of allComponents) {
         const analysis = analyzeComponentQuality(component);
         qaReport.componentReports.push(analysis);
         qaReport.overallBugs.push(...analysis.bugs);
-        
+
         const passed = analysis.tests.filter(t => t.status === 'PASS').length;
         const failed = analysis.tests.filter(t => t.status === 'FAIL').length;
-        
+
         console.log(`✅ ${analysis.component} (${component.actualFileName}): ${passed} passed, ${failed} failed (${analysis.metrics.overall}% quality)`);
       }
-      
+
       console.log(`\n🎯 Universal Analysis Complete: ${qaReport.projectName} - ${allComponents.length} components, ${qaReport.allTests.length} total tests`);
     });
   });

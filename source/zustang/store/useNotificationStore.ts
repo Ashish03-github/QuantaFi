@@ -1,4 +1,4 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
 interface NotificationData {
     id:string,
@@ -20,8 +20,8 @@ export const useNotificationStore = create<NotificationStore>((set, get)=>({
     clearUnreadIfMatched : (id) => {
         let current = get().unreadNotification;
         if(current?.id === id) {
-            set({unreadNotification:null})
+            set({unreadNotification:null});
         }
     },
     clearUnread: () => set({ unreadNotification: null }),
-}))
+}));

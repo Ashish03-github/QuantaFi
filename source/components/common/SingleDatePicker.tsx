@@ -50,7 +50,7 @@ const SingleDatePicker: React.FC<SingleDatePickerProps> = ({
   }, [selectedDate]);
 
   const parseDate = (d?: Date | string): Date | undefined => {
-    if (!d) return undefined;
+    if (!d) {return undefined;}
     const parsed = moment(d).startOf('day');
     return parsed.isValid() ? parsed.toDate() : undefined;
   };

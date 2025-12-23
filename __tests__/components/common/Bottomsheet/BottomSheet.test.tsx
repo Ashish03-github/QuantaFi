@@ -31,7 +31,7 @@ jest.mock('react-native-reanimated', () =>
   require('react-native-reanimated/mock'),
 );
 
-let hookDir = require('../../../../source/hooks')
+let hookDir = require('../../../../source/hooks');
 jest.mock(hookDir, () => ({
   useKeyboard: () => ({keyboardOpen: false, keyboardHeight: 0}),
   useTheme: () => ({
@@ -52,9 +52,9 @@ jest.mock(hookDir, () => ({
 }));
 
 describe('BottomSheet', () => {
-    
+
   it('should not render when open is false', () => {
-    const store = createMockStore()
+    const store = createMockStore();
     const {queryByText} = render(
         <Provider store={store}>
           <BottomSheet open={false} title="Test Title" />
@@ -64,7 +64,7 @@ describe('BottomSheet', () => {
   });
 
   it('should render title when open is true', () => {
-    const store = createMockStore()
+    const store = createMockStore();
     const { getByTestId } = render(
         <Provider store={store}>
           <BottomSheet open={true} title="Test Title" />
@@ -75,7 +75,7 @@ describe('BottomSheet', () => {
 
   it('should call onClose when backdrop is pressed and keyboard is not open', () => {
     const onCloseMock = jest.fn();
-    const store = createMockStore()
+    const store = createMockStore();
     const { getByTestId } = render(
         <Provider store={store}>
             <BottomSheet open={true} title="Test Title" onClose={onCloseMock} />
@@ -90,7 +90,7 @@ describe('BottomSheet', () => {
   });
 
   it('should render children inside bottom sheet', () => {
-    const store = createMockStore()
+    const store = createMockStore();
     const {getByText} = render(
         <Provider store={store}>
             <BottomSheet open={true} title="Test Title">

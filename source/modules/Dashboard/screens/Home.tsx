@@ -1,18 +1,19 @@
-import {ScrollView, View} from 'react-native';
-import React from 'react';
+import {ScrollView, View, Alert} from 'react-native';
+import React, {useState, useCallback} from 'react';
 import {Content} from '../../../components/common';
 import {
   DebtStatusSection,
   MonthlyBudgetAndExpensesList,
   RecentExpensesSection,
   UpcomingBillSection,
-  useDashboardStyle,
   Welcome,
+  ConnectedBanksSection,
 } from '../components/page';
-
+import useDashboardStyle from '../styles/useDashboardStyle';
 import BudgetSection from '../components/page/BudgetSection';
 
 import {useHomeScreenController} from '../controllers';
+import {PlaidIntegrationSection} from '../../Plaid/components';
 
 const HomeScreen = () => {
   const {styles} = useDashboardStyle();
@@ -24,6 +25,8 @@ const HomeScreen = () => {
         <Welcome />
 
         <MonthlyBudgetAndExpensesList loading={isLoading} />
+
+        <ConnectedBanksSection loading={isLoading} />
 
         <BudgetSection loading={isLoading} />
 

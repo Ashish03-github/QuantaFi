@@ -9,17 +9,17 @@ const useUpdateDeviceToken = () => {
 
   const updateDeviceToken = async (formData: IUpdateDeviceTokenReq) => {
     // console.log("Data =>",formData);
-    
+
     const {response, error} = await makeApiCall<
       IUpdateDeviceTokenReq,
       IUpdateDeviceTokenRes
     >(formData);
 
     // console.log("Token api response ==>",response);
-    
-    if (response) return response;
 
-    if (error) return error;
+    if (response) {return response;}
+
+    if (error) {return error;}
   };
 
   return {

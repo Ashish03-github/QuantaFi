@@ -17,7 +17,7 @@ interface NotificationSheetProps {
 
 const NotificationSheet: React.FC<NotificationSheetProps> = props => {
   const dispatch = useDispatch();
-  const { Layout } = useTheme()
+  const { Layout } = useTheme();
   const {styles} = useBottomSheetStyles();
 
   // console.log("Props =>",props)
@@ -42,7 +42,7 @@ const NotificationSheet: React.FC<NotificationSheetProps> = props => {
               style={styles.goToNotificationScreenButton}
               textStyle={styles.cancelNotificationText}
               onPress={props.onPress}
-            /> 
+            />
           )
         }
         {/* <Button

@@ -26,6 +26,7 @@ require Pod::Executable.execute_command('node', ['-p',
     # The following line uses react-native-restart, linking with
     # the library and setting the Header Search Paths for you
     pod 'react-native-restart', :path => '../node_modules/react-native-restart'
+    #pod 'RNFBAdMob', :path => '../node_modules/@react-native-firebase/admob'
     
     use_react_native!(
       :path => config[:reactNativePath],

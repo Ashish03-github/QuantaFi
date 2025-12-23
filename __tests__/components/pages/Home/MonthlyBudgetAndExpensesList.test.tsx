@@ -9,7 +9,7 @@ import { createMockStore } from '../../../__mocks__/mockStore';
 import { Provider } from 'react-redux';
 
 
-let hookDir = require('../../../../source/hooks')
+let hookDir = require('../../../../source/hooks');
 jest.mock( hookDir, () => ({
   useTheme: () => ({
     Colors: {
@@ -32,14 +32,14 @@ jest.mock('../../../../source/hooks/useGetBudgetVsExpenses', () => ({
   __esModule: true,
   default: jest.fn(),
 }));
-let monthCardDir = require('../../../../source/components/pages/Home/MonthlyCard')
+let monthCardDir = require('../../../../source/components/pages/Home/MonthlyCard');
 jest.mock( monthCardDir , () => {
   const React = require('react');
   const { Text } = require('react-native');
   return ({ cardData }: any) => <Text>{cardData?.month || 'MockCard'}</Text>;
 });
 
-let skeletonDir = require('../../../../source/components/common/CustomizableSkeleton')
+let skeletonDir = require('../../../../source/components/common/CustomizableSkeleton');
 jest.mock( skeletonDir , () => {
   const React = require('react');
   const { Text } = require('react-native');
@@ -69,13 +69,13 @@ const sampleData = [
 ];
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 describe('MonthlyBudgetAndExpensesList', () => {
   const mockGetBudgetVsExpenses = jest.fn();
