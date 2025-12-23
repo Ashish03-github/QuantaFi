@@ -133,28 +133,31 @@ const useCategoryComparisonChart = ({
     return map;
   }, [previousMonthData]);
 
-  const dummyComparisonData = useMemo(() => {
+  const dummyComparisonData: CategoryWithTransactions[] = useMemo(() => {
     return [
       {
         category: 'Groceries',
         totalSpent: 0,
         budgeted: 0,
         categoryId: 'dummy-1',
+        ids: [],
       },
       {
         category: 'Utilities',
         totalSpent: 0,
         budgeted: 0,
         categoryId: 'dummy-2',
+        ids: [],
       },
       {
         category: 'Transportation',
         totalSpent: 0,
         budgeted: 0,
         categoryId: 'dummy-3',
+        ids: [],
       },
-      { category: 'Dining', totalSpent: 0, budgeted: 0, categoryId: 'dummy-4' },
-      { category: 'Shopping', totalSpent: 0, budgeted: 0, categoryId: 'dummy-5' },
+      { category: 'Dining', totalSpent: 0, budgeted: 0, categoryId: 'dummy-4', ids: [] },
+      { category: 'Shopping', totalSpent: 0, budgeted: 0, categoryId: 'dummy-5', ids: [] },
     ];
   }, []);
 
@@ -251,6 +254,7 @@ const useCategoryComparisonChart = ({
         categoryId: item.categoryId,
         totalSpent: 0,
         budgeted: 0,
+        ids: [],
       };
 
       return {
