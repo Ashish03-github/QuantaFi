@@ -59,7 +59,7 @@ const BudgetTrendChart: React.FC = () => {
           color: processColor(dataset.config.borderColor),
           circleColor: processColor(dataset.config.backgroundColor),
         },
-      }));
+      })) as unknown as LineDataset[];
 
       setChartDatasets(datasets);
 

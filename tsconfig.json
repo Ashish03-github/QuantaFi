@@ -4,7 +4,10 @@
     "jsx": "react-native",
     "types": ["./declarations.d.ts", "jest"],
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "skipLibCheck": false
-  }
+    "allowSyntheticDefaultImports": true
+  },
+  "exclude": [
+    "node_modules",
+    "__tests__"
+  ]
 }

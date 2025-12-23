@@ -4,8 +4,7 @@
  */
 
 import { BiometryType } from 'react-native-biometrics';
-
-export type BiometricMethodType = 'fingerprint' | 'face';
+import { BiometricMethodType } from './storage';
 
 /**
  * Check if biometry type is fingerprint

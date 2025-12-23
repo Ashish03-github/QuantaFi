@@ -103,7 +103,7 @@ export interface IfilterState {
   status: string;
   category: string;
   recurrence: string;
-  sortOrder: string;
+  sortOrder: 'asc' | 'desc' | '' | string;
 }
 
 // Form types

@@ -1,10 +1,8 @@
-import {View, Text} from 'react-native';
 import React, {useCallback} from 'react';
 import useApi from '../../../hooks/useApi';
-import {IAllBillsRes, IBills, ICategoriesRes, UserProfile, UserProfileResponse} from '../../../hooks/index.type';
+import {UserProfile, UserProfileResponse} from '../../../hooks/index.type';
 import useToast from '../../../hooks/useToast';
 import {useFocusEffect} from '@react-navigation/native';
-import { IfilterState } from '../../../screens/BillScreen';
 
 
 const initialState = {

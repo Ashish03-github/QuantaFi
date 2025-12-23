@@ -4,21 +4,11 @@ import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import AccountItem from './AccountItem';
 import InstitutionHeader from './InstitutionHeader';
 import {RouteProp, useRoute} from '@react-navigation/native';
-import {InstitutionConnection} from '../../types';
-
-interface Account {
-  accountId: string;
-  name: string;
-  subtype: string;
-  mask: string;
-  isActive?: boolean;
-  type?: string;
-  _id?: string;
-}
+import {InstitutionConnection, InstitutionAccount} from '../../types';
 
 interface AccountsListProps {
-  accounts?: Account[];
-  onAccountPress?: (account: Account) => void;
+  accounts?: InstitutionAccount[];
+  onAccountPress?: (account: InstitutionAccount) => void;
 }
 
 const AccountsList: React.FC<AccountsListProps> = ({

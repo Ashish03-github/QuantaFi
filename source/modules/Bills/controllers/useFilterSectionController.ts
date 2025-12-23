@@ -68,7 +68,7 @@ export const useFilterSectionController = ({
   }, []);
 
   const handleSortOrderChange = useCallback((order: 'asc' | 'desc') => {
-    setFilterState(prev => ({
+    setFilterState((prev: IBillsControllerFilterState) => ({
       ...prev,
       sortOrder: prev.sortOrder === order ? '' : order,
     }));
@@ -80,14 +80,14 @@ export const useFilterSectionController = ({
   }, [initialFilterState]);
 
   const handleStatusChange = useCallback((item: {value: string}) => {
-    setFilterState(preVal => ({
+    setFilterState((preVal: IBillsControllerFilterState) => ({
       ...preVal,
       status: preVal.status === item.value ? '' : item.value,
     }));
   }, []);
 
   const handleCategoryChange = useCallback((item: {value: string}) => {
-    setFilterState(preVal => ({
+    setFilterState((preVal: IBillsControllerFilterState) => ({
       ...preVal,
       category: preVal.category === item.value ? '' : item.value,
     }));
@@ -111,13 +111,13 @@ export const useFilterSectionController = ({
         return;
       }
 
-      setFilterState(prev => {
+      setFilterState((prev: IBillsControllerFilterState) => {
         try {
           const currentEndDate = prev.endDate ? new Date(prev.endDate) : null;
-          
+
           // Reset endDate if it's before the new startDate or if endDate is invalid
           const shouldResetEndDate = currentEndDate && !isNaN(currentEndDate.getTime()) && newStartDate > currentEndDate;
-          
+
           return {
             ...prev,
             startDate: date,
@@ -150,7 +150,7 @@ export const useFilterSectionController = ({
         return;
       }
 
-      setFilterState(prev => ({
+      setFilterState((prev: IBillsControllerFilterState) => ({
         ...prev,
         endDate: date,
       }));

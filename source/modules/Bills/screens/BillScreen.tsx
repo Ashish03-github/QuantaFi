@@ -8,7 +8,7 @@ import {BillCategories} from '../components/AddBills';
 import SingleDatePicker from '../../../components/common/SingleDatePicker';
 import {BillCard, FilterSection, BillScreenSkeleton} from '../components';
 import {useBillStyles} from '../styles';
-import {IBills} from '../types';
+import {IBills, IfilterState} from '../types';
 import {useUpdatePaymentStatusNew} from '../hooks';
 import {useTheme} from '../../../hooks';
 import {useGetCategory} from '../../Budget/hooks';
@@ -17,15 +17,6 @@ import useGetUpcomingBills from '../hooks/useGetUpcomingBills';
 import {scale, verticalScale} from '../../../theme/scale';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import adUnits from '../../../utils/bannerAdsId';
-
-export interface IfilterState {
-  startDate: Date | string;
-  endDate: Date | string;
-  status: string;
-  category: string;
-  recurrence: string;
-  sortOrder: 'asc' | 'desc' | '';
-}
 
 type BottomSheetType =
   | ''

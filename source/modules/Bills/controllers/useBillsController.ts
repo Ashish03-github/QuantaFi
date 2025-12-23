@@ -8,6 +8,9 @@ import {
   useUpdatePaymentStatusNew,
 } from '../hooks';
 
+// Re-export IfilterState as IBillsControllerFilterState for backward compatibility
+export type IBillsControllerFilterState = IfilterState;
+
 interface UseBillsControllerProps {
   filterState: IfilterState;
   selectedTab: 'Upcoming Bills' | 'Past Bills';

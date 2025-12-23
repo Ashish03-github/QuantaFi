@@ -1,7 +1,6 @@
-import { View, Text } from 'react-native';
 import React from 'react';
-import { IconProps } from './Bills';
 import Svg, { Path } from 'react-native-svg';
+import { IconProps } from '../types';
 
 const Wrench = ({
     width = 20,

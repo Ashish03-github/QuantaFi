@@ -90,15 +90,15 @@ const ActualVsProjectedExpensesChart: React.FC<ChartProps> = ({
 
   const hasValidChartData =
     Array.isArray(actualVsProjectedExpenseChartData?.data) &&
-    actualVsProjectedExpenseChartData?.data.length > 0;
+    (actualVsProjectedExpenseChartData?.data?.length ?? 0) > 0;
 
   return (
     <View testID={testID} style={styles.barCharContainer}>
       <BarChart
         data={
-          hasValidChartData
+          (hasValidChartData
             ? actualVsProjectedExpenseChartData?.data
-            : dummyData
+            : dummyData) as any
         }
         barWidth={moderateScale(21)}
         width={SCREEN_WIDTH - scale(60)}

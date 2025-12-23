@@ -159,6 +159,9 @@ const stylesFn = (
       borderRadius: 4,
       marginRight: 8,
     },
+    statusTextContainer: {
+      marginLeft: 8,
+    },
     statusText: {
       ...Fonts.sz12,
       color: Colors.white,
@@ -167,6 +170,11 @@ const stylesFn = (
     syncText: {
       ...Fonts.sz12,
       color: Colors.grey,
+    },
+    durationText: {
+      ...Fonts.sz12,
+      color: Colors.textGrey,
+      marginTop: 2,
     },
     refreshButton: {
       paddingHorizontal: 12,

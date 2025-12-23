@@ -3,7 +3,7 @@
  * Functions to generate user-facing messages for biometric operations
  */
 
-export type BiometricMethodType = 'fingerprint' | 'face';
+import { BiometricMethodType } from './storage';
 
 /**
  * Get error message for biometric not enabled on device
