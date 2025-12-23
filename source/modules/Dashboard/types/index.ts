@@ -15,6 +15,7 @@ export interface MonthlyBudgetData {
 
 export interface MonthlyBudgetResponse {
     success: boolean;
+    message?: string;
     data: MonthlyBudgetData[];
 }
 

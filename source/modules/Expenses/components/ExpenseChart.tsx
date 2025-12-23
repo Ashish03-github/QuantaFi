@@ -69,11 +69,11 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
 
     const barValues =
       chartData.data.barData?.dataSets?.[0]?.values?.map(
-        item => item?.y || 0,
+        (item: {y?: number}) => item?.y || 0,
       ) || [];
     const lineValues =
       chartData.data.lineData?.dataSets?.[0]?.values?.map(
-        item => item?.y || 0,
+        (item: {y?: number}) => item?.y || 0,
       ) || [];
 
     const maxBar = barValues.length ? Math.max(...barValues) : 0;
@@ -173,42 +173,44 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({
           {getChartDataLoading ? (
             <BudgetChartSkeleton testID="budget-chart-skeleton" />
           ) : barData.length > 0 ? (
-            <BarChart
-              data={barData}
-              width={SCREEN_WIDTH - scale(40)}
-              lineData={lineData}
-              height={250}
-              barWidth={scale(28)}
-              barBorderRadius={scale(30)}
-              showLine
-              hideRules
-              noOfSections={6}
-              yAxisThickness={1}
-              xAxisThickness={1}
-              initialSpacing={30}
-              xAxisColor={Colors.grey}
-              yAxisColor={Colors.grey}
-              yAxisTextStyle={styles.graphLabelMarkerTextStyle}
-              spacing={(SCREEN_WIDTH - scale(40)) / 5 - scale(35)}
-              xAxisLabelTextStyle={styles.graphLabelMarkerTextStyle}
-              lineConfig={lineConfig}
-              minValue={0}
-              maxValue={paddedMaxValue}
-              renderTooltip={(
-                item: {value: number; marker: string},
-                index: number,
-              ) =>
-                item.value === 0 ? null : (
-                  <View
-                    key={index.toString()}
-                    style={styles.graphLabelContainerStyle}>
-                    <Text style={styles.graphLabelMarkerTextStyle}>
-                      {item.marker}
-                    </Text>
-                  </View>
-                )
-              }
-            />
+            (() => {
+              const chartProps = {
+                data: barData,
+                width: SCREEN_WIDTH - scale(40),
+                lineData: lineData,
+                height: 250,
+                barWidth: scale(28),
+                barBorderRadius: scale(30),
+                showLine: true,
+                hideRules: true,
+                noOfSections: 6,
+                yAxisThickness: 1,
+                xAxisThickness: 1,
+                initialSpacing: 30,
+                xAxisColor: Colors.grey,
+                yAxisColor: Colors.grey,
+                yAxisTextStyle: styles.graphLabelMarkerTextStyle,
+                spacing: (SCREEN_WIDTH - scale(40)) / 5 - scale(35),
+                xAxisLabelTextStyle: styles.graphLabelMarkerTextStyle,
+                lineConfig: lineConfig,
+                minValue: 0,
+                maxValue: paddedMaxValue,
+                renderTooltip: (
+                  item: {value: number; marker: string},
+                  index: number,
+                ) =>
+                  item.value === 0 ? null : (
+                    <View
+                      key={index.toString()}
+                      style={styles.graphLabelContainerStyle}>
+                      <Text style={styles.graphLabelMarkerTextStyle}>
+                        {item.marker}
+                      </Text>
+                    </View>
+                  ),
+              };
+              return <BarChart {...(chartProps as any)} />;
+            })()
           ) : null}
         </View>
       ) : null}

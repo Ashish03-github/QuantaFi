@@ -24,5 +24,5 @@ export * from './screens/index';
 export { default as PlaidWebhookHandler } from './services/webhookHandler';
 
 // Main Plaid integration hook
-export { usePlaidController as usePlaid } from './controllers';
+export { usePlaidLinkController as usePlaid } from './controllers';
 

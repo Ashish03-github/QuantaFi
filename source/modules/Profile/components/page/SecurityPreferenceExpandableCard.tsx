@@ -124,11 +124,10 @@ const SecurityPreferenceExpandableCard: React.FC<
               <SwitchToggle
                 testID="biometric-toggle"
                 switchOn={isAnyBiometricEnabled}
-                onPress={handleBiometricToggle}
-                disabled={!isAvailable}
+                onPress={isAvailable ? handleBiometricToggle : () => {}}
                 circleColorOff="#002C38"
                 circleColorOn="#002C38"
-                backgroundColorOn="#88E1FA"
+                backgroundColorOn={isAvailable ? "#88E1FA" : "#6C6C6C"}
                 backgroundColorOff="#6C6C6C"
                 containerStyle={{
                   width: 33,
@@ -167,11 +166,10 @@ const SecurityPreferenceExpandableCard: React.FC<
             <SwitchToggle
               testID="fingerprint-toggle"
               switchOn={isFingerprintEnabled}
-              onPress={handleFingerprintToggle}
-              disabled={!isAvailable || !isFingerprintAvailable}
+              onPress={(isAvailable && isFingerprintAvailable) ? handleFingerprintToggle : () => {}}
               circleColorOff="#002C38"
               circleColorOn="#002C38"
-              backgroundColorOn="#88E1FA"
+              backgroundColorOn={(isAvailable && isFingerprintAvailable) ? "#88E1FA" : "#6C6C6C"}
               backgroundColorOff="#6C6C6C"
               containerStyle={{
                 width: 33,

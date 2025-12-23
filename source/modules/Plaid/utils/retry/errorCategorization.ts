@@ -3,7 +3,7 @@
  * Categorizes errors for appropriate retry strategies
  */
 
-import { ErrorCategory } from './retryTypes';
+import { ErrorCategory, RetryConfig } from './retryTypes';
 
 /**
  * Categorize error for appropriate retry strategy

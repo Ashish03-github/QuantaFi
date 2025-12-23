@@ -153,6 +153,6 @@ export interface ImportStatistics {
   averageImportDuration: number;
 }
 
-export { PlaidError }
+export type { PlaidError }
 
 

@@ -19,8 +19,8 @@ type BottomSheetType =
 interface FilterSectionProps {
   dropDownCategories: BillCategories[];
   filterState: IBillsControllerFilterState;
-  setFilterState: (value: React.SetStateAction<IBillsControllerFilterState>) => void;
-  setCurrentBottomSheet: (value: React.SetStateAction<BottomSheetType>) => void;
+  setFilterState: React.Dispatch<React.SetStateAction<IBillsControllerFilterState>>;
+  setCurrentBottomSheet: React.Dispatch<React.SetStateAction<BottomSheetType>>;
   onSortPress: () => void;
   isSortingVisible: boolean;
   setIsSortingVisible: () => void;
@@ -71,7 +71,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
         <TouchableOpacity
           activeOpacity={0.4}
           onPress={() => {
-            setFilterState(prev => ({
+            setFilterState((prev: IBillsControllerFilterState) => ({
               ...prev,
               sortOrder: prev.sortOrder === 'asc' ? '' : 'asc',
             }));
@@ -108,7 +108,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
         <TouchableOpacity
           activeOpacity={0.4}
           onPress={() => {
-            setFilterState(prev => ({
+            setFilterState((prev: IBillsControllerFilterState) => ({
               ...prev,
               sortOrder: prev.sortOrder === 'desc' ? '' : 'desc',
             }));
@@ -212,7 +212,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
               placeholder="None"
               value={filterState.status}
               onChange={item =>
-                setFilterState(preVal => ({
+                setFilterState((preVal: IBillsControllerFilterState) => ({
                   ...preVal,
                   status: preVal.status === item.value ? '' : item.value,
                 }))
@@ -230,7 +230,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
               data={dropDownCategories}
               value={filterState.category}
               onChange={item =>
-                setFilterState(preVal => ({
+                setFilterState((preVal: IBillsControllerFilterState) => ({
                   ...preVal,
                   category: preVal.category === item.value ? '' : item.value,
                 }))

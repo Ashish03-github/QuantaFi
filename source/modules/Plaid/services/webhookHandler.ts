@@ -121,7 +121,7 @@ export class PlaidWebhookHandler {
     return {
       processed: true,
       action: 'notify',
-      message: error?.error_message || 'An error occurred',
+      message: error?.errorMessage || 'An error occurred',
       itemsAffected: [item_id],
     };
   }

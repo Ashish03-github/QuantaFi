@@ -52,6 +52,7 @@ export interface InstitutionAccountWithBalance {
 
 export interface InstitutionAccountsResponse {
   success: boolean;
+  message?: string;
   lastSyncAt: string;
   accounts: InstitutionAccountWithBalance[];
 }

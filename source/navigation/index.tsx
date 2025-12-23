@@ -129,7 +129,7 @@ export type DrawerNavigation = DrawerNavigationProp<RootDrawerParamList>;
 export type DrawerProps = DrawerScreenProps<RootDrawerParamList>;
 const Drawer = createDrawerNavigator<RootDrawerParamList>();
 
-function Root({initialRouteName}: {initialRouteName?: string}) {
+function Root({initialRouteName}: {initialRouteName?: keyof RootDrawerParamList}) {
   return (
     <Drawer.Navigator
       drawerContent={(props: DrawerContentComponentProps) => (
@@ -140,7 +140,7 @@ function Root({initialRouteName}: {initialRouteName?: string}) {
         ...TransitionPresets.SlideFromRightIOS,
         headerShown: false,
       }}
-      initialRouteName={initialRouteName || 'Start'}>
+      initialRouteName={initialRouteName ?? 'Start'}>
       <Drawer.Screen name="Start" component={StartScreen} />
       <Drawer.Screen name="Login" component={LoginScreen} />
       <Drawer.Screen name="Welcome" component={WelcomeScreen} />
@@ -172,7 +172,7 @@ function Root({initialRouteName}: {initialRouteName?: string}) {
   );
 }
 
-function RootStack({initialRouteName}: {initialRouteName?: string}) {
+function RootStack({initialRouteName}: {initialRouteName?: keyof RootDrawerParamList}) {
   return (
     <>
       <Stack.Navigator
@@ -360,7 +360,7 @@ export default function App() {
         };
 
         store.setUnreadNotification({
-          id: remoteMessage?.data?.reminderId,
+          id: String(remoteMessage?.data?.reminderId ?? ''),
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -404,7 +404,7 @@ export default function App() {
           },
         };
         store.setUnreadNotification({
-          id: remoteMessage?.data?.reminderId,
+          id: String(remoteMessage?.data?.reminderId ?? ''),
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,

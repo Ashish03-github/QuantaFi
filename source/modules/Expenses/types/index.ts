@@ -1,6 +1,6 @@
 // Expenses Module Types
 import { GestureResponderEvent } from 'react-native';
-import { ButtonProps } from '../../components/common/Button';
+import { ButtonProps } from '../../../components/common/Button';
 
 export interface IExpense {
   amount: number;

@@ -28,7 +28,10 @@ const countrySlice = createSlice({
       state.loading = false;
       recordError(action.payload, 'User.fail');
       // traceStoreReducer('User.fail', data);
-      state.error = action.payload;
+      state.error = {
+        status: 'fail',
+        msg: action.payload.message,
+      };
     },
   },
 });

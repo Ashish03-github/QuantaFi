@@ -89,7 +89,6 @@ const RecurrenceSection: React.FC<RecurrenceSectionProps> = ({
           ? setBillDuration('')
           : setBillDuration('Yearly'),
     },
-    ,
   ];
 
   return (

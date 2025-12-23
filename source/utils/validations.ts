@@ -1,6 +1,6 @@
 import moment from 'moment';
 import {IActiveGoals} from '../hooks/index.type';
-import {IState} from '../screens/MyProfile';
+import {IProfileState} from '../modules/Profile/types';
 
 export const validateOnlyChacters = (name: string = '') => {
   const safeInput = typeof name === 'string' ? name : '';
@@ -287,7 +287,7 @@ export const validateSaveGoalsDetails = (state: IActiveGoals) => {
   return {valid, newState};
 };
 
-export const validateEditProfileForm = (state: IState) => {
+export const validateEditProfileForm = (state: IProfileState) => {
   let isValid = true;
   const newState = {...state};
 

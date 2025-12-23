@@ -1,9 +1,8 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
 
 import { CustomizableSkeleton } from '../../../../components/common';
 import useProfileStyle from './useProfileStyle';
-import { UserIcon } from '../../../../assets/icons';
 import { scale } from '../../../../theme/scale';
 
 const UserDetailsCardSkeleton = () => {
