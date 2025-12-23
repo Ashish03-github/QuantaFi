@@ -1,4 +1,4 @@
-import {ImageBackground, StyleSheet, ScrollView, Platform} from 'react-native';
+import {ImageBackground, StyleSheet, Platform} from 'react-native';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import LinearGradient from 'react-native-linear-gradient';
@@ -8,7 +8,7 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/store';
 import {useTheme} from '../../hooks';
 import {ThemeLayout} from '../../theme/theme.type';
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 type ContentLoginProps = PropsWithChildren<{}>;
 
@@ -45,12 +45,19 @@ const ContentLogin: React.FC<ContentLoginProps> = props => {
         colors={Colors.preAuthGradient}
         style={[styles.loginContainer]}>
         <KeyboardAwareScrollView
-          //enableOnAndroid={true}
+          enableOnAndroid={true}
           enableAutomaticScroll={true}
-          extraScrollHeight={Platform.OS === 'ios' ? 80 : 50}
+          enableResetScrollToCoords={false}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          extraScrollHeight={Platform.OS === 'ios' ? 80 : 40}
+          extraHeight={0}
+          keyboardOpeningTime={Platform.OS === 'android' ? 100 : 0}
+          scrollEnabled={true}
+          viewIsInsideTabBar={false}
+          nestedScrollEnabled={false}
           contentContainerStyle={{
-            ...Layout.fill,
+            flexGrow: 1,
             ...Layout.alignItemsCenter,
             ...Layout.justifyContentEnd,
           }}>
@@ -69,8 +76,8 @@ const stylesFn = (Layout: ThemeLayout) =>
     },
     loginContainer: {
       ...Layout.fill,
-      paddingBottom: Platform.OS ==="ios"? 0 : 16,
-      paddingHorizontal: Platform.OS ==="ios"? 0 : 16,
+      paddingBottom: Platform.OS === 'ios' ? 0 : 16,
+      paddingHorizontal: Platform.OS === 'ios' ? 0 : 16,
     },
     loginContainerInside: {
       ...Layout.fill,
