@@ -102,7 +102,6 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                 {width: 100},
                 props.dropDownStyle,
               ]}
-              dropdownPosition={props.dropdownPosition}
               placeholderStyle={[
                 styles.placeholderStyle,
                 props.placeholderTextStyle,
@@ -115,24 +114,25 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                 styles.selectedTextStyle2,
                 {fontSize: fontScale(12)},
               ]}
-              activeColor={Colors.backgroundColor}
-              itemContainerStyle={[{}, props.itemContainerStyle]}
-              inputSearchStyle={styles.inputSearchStyle}
-              showsVerticalScrollIndicator={false}
-              iconStyle={styles.iconStyle}
-              data={props.data}
               search={false}
-              searchPlaceholder="Search..."
               maxHeight={400}
               labelField="label"
+              data={props.data}
               valueField="value"
-              placeholder={props.placeholder}
               value={tempValue}
               onFocus={handleFocus}
               onBlur={props.onBlur}
               onChange={props.onChange}
+              iconStyle={styles.iconStyle}
+              searchPlaceholder="Search..."
+              placeholder={props.placeholder}
+              showsVerticalScrollIndicator={false}
+              activeColor={Colors.backgroundColor}
               renderLeftIcon={props.renderLeftIcon}
               renderRightIcon={props.renderRightIcon}
+              dropdownPosition={props.dropdownPosition}
+              inputSearchStyle={styles.inputSearchStyle}
+              itemContainerStyle={[{}, props.itemContainerStyle]}
             />
           </View>
 

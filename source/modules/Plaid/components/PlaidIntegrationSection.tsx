@@ -12,7 +12,7 @@ import {DrawerNavigation} from '../../../navigation';
 import {scale, verticalScale} from '../../../theme/scale';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import usePlaidLinkController from '../controllers/usePlaidLinkController';
-import {useGetBankAccounts, useHistoricalImport} from '../hooks';
+import useGetBankAccounts from '../hooks/useGetBankAccounts';
 import BankAccountCard from './BankAccountCard';
 import ConnectBank from './ConnectBank';
 import {

@@ -10,7 +10,6 @@ type AllTransactionsScreenRouteParams = {
   itemId?: string;
   accountId?: string;
   institutionName?: string;
-  useMockData?: boolean;
   isImporting?: boolean;
   importProgress?: {
     current: number;
@@ -29,7 +28,6 @@ const AllTransactionsScreen: React.FC = () => {
     itemId,
     accountId,
     institutionName,
-    useMockData = false,
     isImporting = false,
     importProgress,
   } = route.params || {};
@@ -64,14 +62,8 @@ const AllTransactionsScreen: React.FC = () => {
           <AllTransactionsContent
             itemId={itemId}
             accountId={accountId}
-            useMockData={useMockData}
-            // isImporting={isImporting}
-            isImporting={true}
-            // importProgress={importProgress}
-            importProgress={{
-              current: 50,
-              total: 400,
-            }}
+            isImporting={isImporting}
+            importProgress={importProgress}
             onImport={handleImport}
             onReviewDuplicates={handleReviewDuplicates}
           />

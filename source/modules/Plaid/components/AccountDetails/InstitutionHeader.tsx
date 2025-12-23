@@ -1,5 +1,5 @@
 import {View, Text, TouchableOpacity, ActivityIndicator} from 'react-native';
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useState, useEffect} from 'react';
 import {InstitutionConnection} from '../../types';
 import useBankAccountsStyles from '../../styles/useBankAccountsStyles';
 import Bank from '../../assets/Bank';
@@ -8,7 +8,6 @@ import {useTheme} from '../../../../hooks';
 import {scale} from '../../../../theme/scale';
 import SyncStatusIndicator from '../SyncStatusIndicator';
 import {formatDate} from '../../../Bills/components';
-import Icon from 'react-native-vector-icons/Feather';
 
 interface InstitutionHeaderProps {
   data?: InstitutionConnection;
@@ -60,7 +59,7 @@ const getRelativeTime = (dateString: string): string => {
       return `${diffInMonths} ${diffInMonths === 1 ? 'month' : 'months'} ago`;
     }
 
-    return formatDate(dateString); // Fall back to formatted date for very old dates
+    return formatDate(dateString);
   } catch (error) {
     return 'Unknown';
   }
@@ -84,7 +83,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
   const isActive = data?.status === 'active' || data?.status === 'connected';
   const requiresReconnection =
     data?.status === 'expired' || data?.status === 'error';
-  // console.log('DATA STATUS =>', data);
   const [, forceUpdate] = useState({});
 
   const handleSync = (e: any) => {
@@ -92,7 +90,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
     onSync?.(e);
   };
 
-  // Get last sync time from data or import status
   const getLastSyncTime = (): string | undefined => {
     return data?.lastSyncAt || importStatus?.completedAt;
   };
@@ -120,7 +117,7 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
         );
       }
     } catch (error) {
-      console.error(`❌ [${data?.institutionName}] Reconnection error:`, error);
+      console.error(`[${data?.institutionName}] Reconnection error:`, error);
     }
   };
 
@@ -145,15 +142,12 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
               {data?.institutionName}
             </Text>
 
-            {/* Last Sync Time - Only show when connected */}
-
-              <Text style={styles.lastSyncText}>
-                Last Synced:{' '}
-                {getLastSyncTime()
-                  ? getRelativeTime(getLastSyncTime()!)
-                  : 'Never'}
-              </Text>
-            
+            <Text style={styles.lastSyncText}>
+              Last Synced:{' '}
+              {getLastSyncTime()
+                ? getRelativeTime(getLastSyncTime()!)
+                : 'Never'}
+            </Text>
           </View>
           <View
             style={{
@@ -211,7 +205,6 @@ const InstitutionHeader: React.FC<InstitutionHeaderProps> = ({
               )
             ) : null}
 
-            {/* Connection Status - Only show when connected */}
             {isActive && (
               <Text
                 style={[

@@ -4,7 +4,7 @@
  */
 
 import {View, Text, StyleSheet, TouchableOpacity, ActivityIndicator} from 'react-native';
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useTheme} from '../../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';

@@ -7,7 +7,10 @@ import { useToast } from "../../../hooks";
 
 import useCreatePlaidLinkToken from "../hooks/useCreatePlaidLinkToken";
 import useExchangePlaidLinkToken from "../hooks/useExchangePlaidLinkToken";
-import { useGetBankAccounts, useGetBankTransactions, useSyncTransactions } from "../hooks";
+// import { useGetBankAccounts, useGetBankTransactions, useSyncTransactions } from "../hooks";
+import useGetBankAccounts from "../hooks/useGetBankAccounts";
+import useGetBankTransactions from "../hooks/useGetBankTransactions";
+import useSyncTransactions from "../hooks/useSyncTransactions";
 // import useDisconnectBankAccount from "../hooks/useDisconnectBankAccount";
 
 const usePlaidLinkController = () => {

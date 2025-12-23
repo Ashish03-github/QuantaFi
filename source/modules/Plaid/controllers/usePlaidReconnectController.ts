@@ -1,14 +1,3 @@
-/**
- * Plaid Reconnect Controller
- * Handles the complete Plaid update/reconnect flow for disconnected bank accounts
- * 
- * RECONNECTION FLOW:
- * 1. Get reconnection link token from backend (update mode)
- * 2. Launch Plaid Link SDK with the token
- * 3. User re-authenticates with their bank
- * 4. Handle success/error callbacks
- * 5. Refresh account data after successful reconnection
- */
 
 import { useState, useCallback } from 'react';
 import {
@@ -19,10 +8,11 @@ import {
   LinkLogLevel,
   LinkSuccess,
 } from 'react-native-plaid-link-sdk';
-import { useToast } from '../../../hooks';
 import { PlaidError } from '../types';
+import { useToast } from '../../../hooks';
+import useSyncData from '../hooks/useSyncData';
+import useGetBankAccounts from '../hooks/useGetBankAccounts';
 import useReconnectBankAccount from '../hooks/useReconnectBankAccount';
-import { useGetBankAccounts, useSyncData } from '../hooks';
 import useMarkReconnectionComplete from '../hooks/useMarkReconnectionComplete';
 
 interface UsePlaidReconnectControllerReturn {

@@ -1,11 +1,3 @@
-/**
- * AllTransactionsContent Component (Refactored)
- * Content for the All Transactions bottom sheet
- * Displays all transactions with import options for historical data
- *
- * Requirements: 1.2, 1.6 - Historical Transaction Import & Duplicate Detection
- */
-
 import React, {useState, useMemo, useEffect} from 'react';
 import {
   View,
@@ -13,7 +5,6 @@ import {
   StyleSheet,
   FlatList,
   RefreshControl,
-  ScrollView,
   Animated,
 } from 'react-native';
 import {useTheme} from '../../../hooks';
@@ -22,12 +13,9 @@ import {ThemeColors, ThemeFonts, ThemeLayout} from '../../../theme/theme.type';
 import {Transaction} from '../types';
 import TransactionItem from './AccountDetails/TransactionItem';
 import {format, parseISO, isToday, isYesterday, subMonths} from 'date-fns';
-import {
-  useGetBankTransactions,
-  useDuplicateDetection,
-  useGetInstitutionAccounts,
-} from '../hooks';
-import {mockTransactions} from '../utils/mockTransactions';
+import useDuplicateDetection from '../hooks/useDuplicateDetection';
+import useGetBankTransactions from '../hooks/useGetBankTransactions';
+import useGetInstitutionAccounts from '../hooks/useGetInstitutionAccounts';
 import {
   TransactionListHeader,
   TransactionEmptyState,
@@ -40,8 +28,7 @@ interface AllTransactionsContentProps {
   itemId?: string;
   accountId?: string;
   onImport?: (months: number) => void;
-  useMockData?: boolean; // Keep for backward compatibility, default to false
-  isImporting?: boolean; // Flag to indicate import in progress
+  isImporting?: boolean;
   importProgress?: {
     current: number;
     total: number;
@@ -90,7 +77,6 @@ const ImportProgressIndicator: React.FC<ImportProgressProps> = ({
 
   return (
     <View style={progressStyles.container}>
-      {/* Header Info */}
       <View style={progressStyles.header}>
         <Text
           style={[
@@ -108,7 +94,6 @@ const ImportProgressIndicator: React.FC<ImportProgressProps> = ({
         </Text>
       </View>
 
-      {/* Progress Bar */}
       <View
         style={[
           progressStyles.progressTrack,
@@ -125,7 +110,6 @@ const ImportProgressIndicator: React.FC<ImportProgressProps> = ({
         />
       </View>
 
-      {/* Progress Info */}
       <View style={progressStyles.footer}>
         <Text
           style={[
@@ -148,7 +132,6 @@ const ImportProgressIndicator: React.FC<ImportProgressProps> = ({
 
 const progressStyles = StyleSheet.create({
   container: {
-    // paddingHorizontal: scale(16),
     paddingVertical: verticalScale(12),
   },
   header: {
@@ -182,7 +165,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   itemId,
   accountId,
   onImport,
-  useMockData = false,
   isImporting = false,
   importProgress,
   onReviewDuplicates,
@@ -198,7 +180,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
   const [timeRange, setTimeRange] = useState<TimeRange>('3months');
   const [selectedAccountId, setSelectedAccountId] = useState<string>('');
 
-  // Fetch institution accounts if itemId is provided
   const {accounts, isFetchingAccounts, fetchAccounts} =
     useGetInstitutionAccounts(itemId || '');
 
@@ -216,7 +197,7 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     transactions: apiTransactions,
   } = useGetBankTransactions();
 
-  const transactions = useMockData ? mockTransactions : apiTransactions;
+  const transactions = apiTransactions;
   const {detectedDuplicates} = useDuplicateDetection();
 
   const filteredTransactions = useMemo(() => {
@@ -244,13 +225,11 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     return filtered;
   }, [transactions, itemId, accountId, selectedAccountId, timeRange, accounts]);
 
-  // Handle account filter change
   const handleAccountChange = (newAccountId: string) => {
     if (accountId && newAccountId !== '') {
       return;
     }
 
-    // If "All Accounts" is selected (empty string), clear the selection
     if (newAccountId === '') {
       setSelectedAccountId('');
     } else {
@@ -258,7 +237,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
     }
   };
 
-  // Group transactions by date
   const groupedTransactions = useMemo(() => {
     const groups: {[key: string]: Transaction[]} = {};
 
@@ -356,8 +334,6 @@ const AllTransactionsContent: React.FC<AllTransactionsContentProps> = ({
       </>
     );
   }
-
-  // console.log('DATA =>', );
 
   // Render header with optional progress indicator
   const renderHeader = () => (

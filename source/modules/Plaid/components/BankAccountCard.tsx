@@ -39,18 +39,11 @@ import useBankAccountsStyles from '../styles/useBankAccountsStyles';
 import Bank from '../assets/Bank';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigation} from '../../../navigation';
-import {
-  getAccountColor,
-  getAccountTypeLabel,
-} from '../utils/accountColorCoding';
+import {getAccountColor} from '../utils/accountColorCoding';
 import useAccountBalances from '../hooks/useAccountBalances';
 import Icon from 'react-native-vector-icons/Feather';
 
-// getRelativeTime function removed - sync functionality moved to AccountDetailsScreen
-
-interface BankAccountCardProps extends InstitutionConnection {
-  // Removed reconnect props as they're now handled in AccountDetailsScreen
-}
+interface BankAccountCardProps extends InstitutionConnection {}
 
 const BankAccountCard: React.FC<BankAccountCardProps> = ({
   itemId,
@@ -67,11 +60,8 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
   // Hooks
   const {balances, getBalanceForAccount} = useAccountBalances();
 
-  // Status indicators - active, disconnected, error
   const isActive = status === 'active' || status === 'connected';
 
-  // Requirement 1.3: Account classification and color coding
-  // Color coding: Green (Checking), Blue (Savings), Red (Credit), Orange (Investment)
   const primaryAccount = accounts[0];
   const accountColor = primaryAccount
     ? getAccountColor(primaryAccount.type, primaryAccount.subtype)
@@ -114,7 +104,6 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
               },
             ]}>
             <Bank size={28} />
-            {/* Requirement 1.4: Status indicator overlays */}
             <View
               style={[
                 localStyles.statusBadge,
@@ -129,13 +118,11 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
           </View>
         </View>
 
-        {/* Bank Details */}
         <View style={styles.bankDetailsContainer}>
           <Text numberOfLines={1} style={styles.bankNameText}>
             {institutionName}
           </Text>
 
-          {/* Requirement 1.3: Account type labels and count */}
           <View
             style={{
               flexDirection: 'row',
@@ -153,12 +140,7 @@ const BankAccountCard: React.FC<BankAccountCardProps> = ({
           </View>
         </View>
 
-        {/* Account Balance Display */}
-        <View
-          style={[
-            styles.AccountAndAmountContainer,
-            // {justifyContent: 'center', alignItems: 'flex-end'},
-          ]}>
+        <View style={[styles.AccountAndAmountContainer]}>
           <View
             style={{
               flex: 1,
@@ -190,7 +172,6 @@ const localStyles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    // borderColor: '#1A1A1A', // Dark background color
   },
   dotSeparator: {
     width: scale(5),

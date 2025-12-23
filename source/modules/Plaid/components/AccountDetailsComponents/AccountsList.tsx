@@ -8,11 +8,7 @@ import {
   ThemeFonts,
   ThemeLayout,
 } from '../../../../theme/theme.type';
-import {
-  InstitutionAccount,
-  AccountBalance,
-  InstitutionAccountWithBalance,
-} from '../../types';
+import {InstitutionAccountWithBalance} from '../../types';
 import AccountCard from './AccountCard';
 
 interface AccountsListProps {
@@ -46,15 +42,12 @@ const AccountsList: React.FC<AccountsListProps> = ({
     );
   };
 
-  // Use local accounts for rendering (fallback to accounts prop if localAccounts is undefined)
   const displayAccounts = localAccounts ?? accounts;
   const {Colors, Fonts, Layout} = useTheme();
   const styles = React.useMemo(
     () => stylesFn(Colors, Fonts, Layout),
     [Colors, Fonts, Layout],
   );
-
-  // console.log('AccountsList accounts:', accounts);
 
   if (!displayAccounts || displayAccounts.length === 0) {
     return (

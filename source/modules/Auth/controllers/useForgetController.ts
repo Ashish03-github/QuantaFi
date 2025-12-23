@@ -23,6 +23,16 @@ const useForgetController = () => {
     const { verifyCodeLoading, verifyCode } = useVerifyCode();
     const { changePasswordLoading, changePassword } = useChangeForgotPassword();
 
+    const resetForgotPasswordFlow = React.useCallback(() => {
+        setCurrentStep(1);
+        setState({
+            email: { value: '', error: '' },
+            code: { value: '', error: '' },
+            password: { value: '', error: '' },
+        });
+        CrashReporter.logEvent('Forgot password flow reset');
+    }, []);
+
     const handleVerifyEmail = async () => {
         CrashReporter.logEvent('Forgot password - email verification started');
 
@@ -122,39 +132,27 @@ const useForgetController = () => {
 
         try {
             let hasError = false;
-
-            if (!validateEmail(state.email.value)) {
+            let newState = { ...state };
+            if (!state.email.value || !validateEmail(state.email.value)) {
                 hasError = true;
-                setState(prev => ({
-                    ...prev,
-                    email: { ...prev.email, error: 'Please enter valid email address' },
-                }));
+                newState.email = { ...newState.email, error: 'Please enter valid email address' };
+            } else {
+                newState.email = { ...newState.email, error: '' };
             }
+            newState.code = { ...newState.code, error: '' };
 
-            if (state.code.value.length !== 6) {
+            if (!state.password.value || !validatePassword(state.password.value)) {
                 hasError = true;
-                setState(prev => ({
-                    ...prev,
-                    code: { ...prev.code, error: 'Please enter valid secure code' },
-                }));
+                newState.password = {
+                    ...newState.password,
+                    error:
+                        'Password must be at least 8 characters long and contain a number, special char, lowercase, uppercase.',
+                };
+            } else {
+                newState.password = { ...newState.password, error: '' };
             }
 
-            if (!validatePassword(state.password.value)) {
-                hasError = true;
-                setState(prev => ({
-                    ...prev,
-                    password: {
-                        ...prev.password,
-                        error:
-                            'Password must be at least 8 characters long and contain a number, special char, lowercase, uppercase.',
-                    },
-                }));
-            }
-
-            if (hasError) {
-                CrashReporter.logEvent('Forgot password - validation failed before password reset');
-                return;
-            }
+            setState(newState);
 
             const data = await changePassword({
                 email: state.email.value,
@@ -164,14 +162,31 @@ const useForgetController = () => {
             if (data?.success) {
                 CrashReporter.logEvent('Forgot password - password reset success');
                 navigation.navigate('Login');
+            } else {
+                if (data?.message) {
+                    setState(prev => ({
+                        ...prev,
+                        password: {
+                            ...prev.password,
+                            error: data.message || 'Failed to reset password',
+                        },
+                    }));
+                }
             }
         } catch (err) {
             CrashReporter.reportApiFailure('changePassword', err, {
                 screen: 'ForgotPassword',
                 reason: 'Password reset failed',
-                method: 'POST',
+                method: 'PUT',
                 url: '/auth/reset-password',
             });
+            setState(prev => ({
+                ...prev,
+                password: {
+                    ...prev.password,
+                    error: 'An error occurred while resetting password. Please try again.',
+                },
+            }));
         }
     };
 
@@ -184,6 +199,7 @@ const useForgetController = () => {
         handleResendEmail,
         handleVerifyCode,
         handleChangePassword,
+        resetForgotPasswordFlow,
         forgotPasswordLoading,
         resendCodeLoading,
         verifyCodeLoading,

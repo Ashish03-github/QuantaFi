@@ -1,4 +1,5 @@
 import React from 'react';
+import {useFocusEffect} from '@react-navigation/native';
 import {ContentLogin} from '../../../components/common';
 import {
   ForgotPasswordStep1,
@@ -20,7 +21,14 @@ const ForgotPasswordScreen = () => {
     changePasswordLoading,
     forgotPasswordLoading,
     handleChangePassword,
+    resetForgotPasswordFlow,
   } = useForgetController();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      resetForgotPasswordFlow();
+    }, [resetForgotPasswordFlow]),
+  );
 
   return (
     <ContentLogin>

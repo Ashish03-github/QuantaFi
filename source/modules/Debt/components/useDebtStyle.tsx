@@ -523,6 +523,110 @@ const stylesFn = (
       ...Fonts.sz12,
       ...Fonts.font400,
     },
+
+    paymentHistoryContainer: {
+      flex: 1,
+      // marginHorizontal: scale(-10),
+    },
+    paymentHistoryHeader: {
+      ...Layout.row,
+      ...Layout.justifyContentBetween,
+      ...Layout.alignItemsCenter,
+      marginBottom: scale(16),
+    },
+    paymentHistoryDropdown: {
+      // backgroundColor: Colors.backgroundColor2,
+      // borderRadius: scale(20),
+      // paddingHorizontal: scale(12),
+      // paddingVertical: scale(6),
+    },
+    selectedTextStyle: {
+      ...Fonts.sz10,
+      ...Fonts.font500,
+      color: Colors.white,
+    },
+    placeholderTextStyle: {
+      ...Fonts.sz10,
+      ...Fonts.font500,
+      color: Colors.white,
+    },
+    paymentHistoryChartContainer: {
+      marginTop: scale(16),
+      marginBottom: scale(24),
+    },
+    paymentHistoryChartWrapper: {
+      height: SCREEN_HEIGHT / 3,
+      marginRight: scale(-16),
+    },
+    paymentHistoryChart: {
+      height: SCREEN_HEIGHT / 3,
+    },
+    paymentHistoryLegend: {
+      ...Layout.row,
+      ...Layout.alignItemsEnd,
+      ...Layout.justifyContentStart,
+      marginTop: scale(20),
+    },
+    paymentHistoryLegendItem: {
+      ...Layout.row,
+      marginLeft: scale(16),
+      ...Layout.alignItemsCenter,
+    },
+    paymentHistoryLegendDot: {
+      width: scale(10),
+      height: scale(10),
+      borderRadius: scale(5),
+    },
+    paymentHistoryLegendText: {
+      ...Fonts.sz12,
+      ...Fonts.font500,
+      color: Colors.white,
+      marginLeft: scale(10),
+    },
+    paymentHistoryEmptyText: {
+      ...Fonts.sz14,
+      ...Fonts.font500,
+      color: Colors.white,
+      textAlign: 'center',
+      marginTop: scale(40),
+    },
+    paymentDetailsContainer: {
+      borderWidth: 1,
+      padding: scale(16),
+      marginTop: scale(16),
+      marginBottom: scale(24),
+      borderRadius: scale(20),
+      paddingBottom: scale(10),
+      borderColor: Colors.backgroundColor2,
+      backgroundColor: Colors.backgroundColor2,
+    },
+    paymentDetailsTitle: {
+      ...Fonts.sz16,
+      ...Fonts.font600,
+      color: Colors.white,
+      marginBottom: scale(8),
+    },
+    paymentDetailsRow: {
+      ...Layout.row,
+      ...Layout.justifyContentBetween,
+      ...Layout.alignItemsCenter,
+      paddingVertical: scale(10),
+    },
+    paymentDetailsLabel: {
+      ...Fonts.sz14,
+      ...Fonts.font500,
+      color: Colors.white,
+    },
+    paymentDetailsValue: {
+      ...Fonts.sz14,
+      ...Fonts.font600,
+      color: Colors.white,
+    },
+    selectDropdownForMonth: {
+      height: scale(28),
+      paddingVertical: scale(5),
+      paddingHorizontal: scale(10),
+    },
   });
 
 export default useDebtStyle;

@@ -9,7 +9,6 @@ import {
   ThemeLayout,
 } from '../../../../theme/theme.type';
 import {
-  InstitutionAccount,
   AccountBalance,
   InstitutionAccountWithBalance,
 } from '../../types';

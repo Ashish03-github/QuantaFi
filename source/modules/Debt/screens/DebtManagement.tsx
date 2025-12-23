@@ -256,6 +256,33 @@ const DebtManagement = () => {
             navigation.navigate('DebtMilestone', {debtId: firstDebtId});
           }}
         />
+
+        <Button
+          label="Payment History"
+          onPress={() => {
+            navigation.navigate('PaymentHistory');
+            CrashReporter.logEvent('Navigated to PaymentHistory');
+          }}
+          style={{marginTop: verticalScale(12)}}
+        />
+
+        <Button
+          label="Strategy Recommendations"
+          onPress={() => {
+            navigation.navigate('StrategyRecommendations');
+            CrashReporter.logEvent('Navigated to Strategy Recommendations');
+          }}
+          style={{marginTop: verticalScale(12)}}
+        />
+
+        <Button
+          label="Debt Progress"
+          onPress={() => {
+            navigation.navigate('DebtProgress');
+            CrashReporter.logEvent('Navigated to Debt Progress');
+          }}
+          style={{marginTop: verticalScale(12)}}
+        />
       </View>
     </Content>
   );

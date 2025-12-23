@@ -4,7 +4,7 @@ import { appleAuth } from '@invertase/react-native-apple-authentication';
 import notifee from '@notifee/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { validateEmail, validatePassword } from '../../../utils/validations';
+import { validateEmail, validatePassword, validateOnlyChacters } from '../../../utils/validations';
 import { getFirstAndLastName, isPlatformIos } from '../../../utils/helper';
 import { registerFCMToken } from '../../../utils/fcmService/FCMToken';
 import CrashReporter from '../../../utils/crashlytics/CrashReporter';
@@ -65,8 +65,15 @@ export const setupNotifications = async (): Promise<void> => {
 
 export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
   crashlytics.log('[LOGIN] Starting Google Sign-In');
-
   try {
+    try {
+      const hasPreviousSignIn = await GoogleSignin.hasPreviousSignIn();
+      if (hasPreviousSignIn) {
+        await GoogleSignin.signOut();
+      }
+    } catch (signOutError: any) {
+    }
+
     await GoogleSignin.hasPlayServices();
     const response = await GoogleSignin.signIn();
 
@@ -78,27 +85,36 @@ export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
 
       if (userCredential?.user?.uid) {
         const { displayName, email, uid } = userCredential.user;
-        const { firstName, lastName } = getFirstAndLastName(displayName ?? 'Guest');
-
+        const { firstName: rawFirstName, lastName: rawLastName } = getFirstAndLastName(displayName ?? 'Guest');
+        const firstName = validateOnlyChacters(rawFirstName) || 'Guest';
+        const lastName = validateOnlyChacters(rawLastName) || '';
         CrashReporter.setUser(uid, email || 'Unknown');
         await AsyncStorage.setItem('loginProvider', 'google');
+        const idToken = await userCredential.user.getIdToken();
+
+        const resultData = {
+          idToken,
+          firstName,
+          lastName,
+        };
         crashlytics.log(`[LOGIN] Google user signed in: ${uid}`);
         return {
           success: true,
-          data: {
-            idToken: await userCredential.user.getIdToken(),
-            firstName,
-            lastName,
-          },
+          data: resultData,
+        };
+      } else {
+        return {
+          success: false,
+          error: 'Google sign-in was cancelled or failed - No user UID',
         };
       }
+    } else {
+      return {
+        success: false,
+        error: 'Google sign-in was cancelled or failed - Invalid response',
+      };
     }
-
-    return {
-      success: false,
-      error: 'Google sign-in was cancelled or failed',
-    };
-  } catch (error) {
+  } catch (error: any) {
     CrashReporter.reportScreenError('LoginScreen', error, {
       screen: 'LoginScreen',
       reason: 'Google Sign-In failed',
@@ -111,10 +127,10 @@ export const handleGoogleSignIn = async (): Promise<GoogleSignInResult> => {
         case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
           return { success: false, error: 'Play services not available or outdated' };
         default:
-          return { success: false, error: 'Google sign-in failed' };
+          return { success: false, error: `Google sign-in failed with code: ${error.code}` };
       }
     } else {
-      return { success: false, error: 'An unexpected error occurred during Google sign-in' };
+      return { success: false, error: `An unexpected error occurred: ${error?.message || 'Unknown error'}` };
     }
   }
 };
@@ -158,13 +174,16 @@ export const handleAppleSignIn = async (): Promise<AppleSignInResult> => {
     const firebaseUserCredential = await auth().signInWithCredential(appleCredential);
     const firebaseIdToken = await firebaseUserCredential.user.getIdToken();
 
+    const sanitizedFirstName = validateOnlyChacters(firstName) || 'Guest';
+    const sanitizedLastName = validateOnlyChacters(lastName) || '';
+
     CrashReporter.setUser(firebaseUserCredential.user.uid, firebaseUserCredential.user.email || 'Unknown');
     await AsyncStorage.setItem('loginProvider', 'apple');
     crashlytics.log(`[LOGIN] Apple user signed in: ${firebaseUserCredential.user.uid}`);
 
     return {
       success: true,
-      data: { idToken: firebaseIdToken, firstName, lastName },
+      data: { idToken: firebaseIdToken, firstName: sanitizedFirstName, lastName: sanitizedLastName },
     };
   } catch (error: any) {
     CrashReporter.reportScreenError('LoginScreen', error, {
