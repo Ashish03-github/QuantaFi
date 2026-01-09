@@ -5,21 +5,14 @@ import {
   useNavigation,
 } from '@react-navigation/native';
 // import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {
-  BudgetTrackingScreen,
-  DebtManagement,
-  ExpensesScreen,
-  ForgotPasswordScreen,
-  // HomeScreen,
-  LoginScreen,
-  MyProfile,
-  RegisterScreen,
-  Reporting,
-  SavingScreen,
-  SetupBudgetScreen,
-  StartScreen,
-  WelcomeScreen,
-} from '../screens';
+// import {
+//   ForgotPasswordScreen,
+//   LoginScreen,
+//   RegisterScreen,
+//   SetupBudgetScreen,
+//   StartScreen,
+//   WelcomeScreen,
+// } from '../screens';
 import {
   createStackNavigator,
   StackNavigationProp,
@@ -36,13 +29,11 @@ import {retrieveUserData} from '../redux/reducers/login/index.action';
 import {fetchLoginSuccess} from '../redux/reducers/login';
 import {useDispatch, useSelector} from 'react-redux';
 import DrawerNavigation from './DrawerNavigation';
-import BillScreen from '../screens/BillScreen';
-import AddBills from '../components/pages/Bills/AddBills';
-import {IBills} from '../hooks/index.type';
-import Savings from '../screens/Savings';
-import {GoalDetails} from '../components/pages/Savings';
-import AddDebt from '../components/pages/Debt/AddDebt';
-import NotificationScreen from '../screens/NotificationScreen';
+import {BillsScreen, AddBillsScreen} from '../modules/Bills';
+import {MyProfile} from '../modules/Profile/Index';
+import {IBills} from '../modules/Bills/types';
+import {GoalDetails} from '../modules/Savings/components';
+import {NotificationScreen} from '../modules/Notification';
 import BootSplash from 'react-native-bootsplash';
 import {RootState} from '../redux/store';
 
@@ -51,15 +42,14 @@ import notifee, {
   AuthorizationStatus,
   Notification,
 } from '@notifee/react-native';
-import {registerFCMToken} from '../utils/FCMService/FCMToken';
-import messaging, {
-  FirebaseMessagingTypes,
-} from '@react-native-firebase/messaging';
-import DeviceInfo, {getUniqueId} from 'react-native-device-info';
-import {DeviceEventEmitter} from 'react-native';
-import {useSnoozeReminder, useUpdateDeviceToken} from '../hooks';
+import {registerFCMToken} from '../utils/fcmService/FCMToken';
+import messaging from '@react-native-firebase/messaging';
+import {getUniqueId} from 'react-native-device-info';
+import {DeviceEventEmitter, View, ActivityIndicator} from 'react-native';
+import {useUpdateDeviceToken} from '../hooks';
+import {useSnoozeReminder} from '../modules/Dashboard/hooks';
 import {ModalBottomSheet, NotificationSheet} from '../components/common';
-import {createNotificationChannel} from '../utils/FCMService/NotificationUtils';
+import {createNotificationChannel} from '../utils/fcmService/NotificationUtils';
 import {timeZone} from '../utils/datetime';
 import {useNotificationStore} from '../zustang/store/useNotificationStore';
 import {verticalScale} from '../theme/scale';
@@ -69,6 +59,36 @@ import {HomeScreen} from '../modules/Dashboard';
 
 // Analytics imports
 import {analyticsService} from '../utils/analytics';
+import {ReportingScreen} from '../modules/Reporting';
+import {ExpensesScreen} from '../modules/Expenses';
+import Savings from '../modules/Savings/screens/Savings';
+import {
+  AddDebtScreen,
+  DebtManagementScreen,
+  DebtMilestoneScreen,
+  PaymentHistoryScreen,
+} from '../modules/Debt';
+import {BudgetTrackingScreen, BudgetHistoryScreen} from '../modules/Budget';
+import {
+  StartScreen,
+  WelcomeScreen,
+  SetupBudgetScreen,
+} from '../modules/PreAuth';
+import {
+  LoginScreen,
+  RegisterScreen,
+  ForgotPasswordScreen,
+} from '../modules/Auth/Index';
+import BankAccountsScreen from '../modules/Plaid/screens/BankAccountsScreen';
+import AccountDetailsScreen from '../modules/Plaid/screens/AccountDetailsScreen';
+import AllTransactionsScreen from '../modules/Plaid/screens/AllTransactionsScreen';
+import {InstitutionConnection} from '../modules/Plaid/types';
+import BiometricAuthGuard from '../components/common/BiometricAuthGuard';
+import {
+  DebtProgressScreen,
+  PayoffSimulatorScreen,
+  StrategyRecommendationsScreen,
+} from '../modules/Debt/screens';
 
 export type RootStackParamList = {
   Root: undefined;
@@ -82,9 +102,17 @@ export type RootDrawerParamList = {
   SetupBudget?: undefined;
   Home: undefined;
   Budget: undefined;
+  BudgetHistory: {budgetId?: string};
   Expenses: undefined;
+
   Debt?: undefined;
   AddDebt: {id?: string};
+  DebtMilestone: {debtId: string | undefined};
+  PayoffSimulator?: {debt?: any};
+  PaymentHistory?: undefined;
+  StrategyRecommendations?: undefined;
+  DebtProgress?: undefined;
+
   Notifications?: {fromNotification?: boolean};
   MyProfile?: undefined;
   Bills?: undefined;
@@ -93,6 +121,21 @@ export type RootDrawerParamList = {
   GoalDetails: {id?: string};
   Reporting: undefined;
   Notification: undefined;
+
+  // Banking
+  BankAccounts: undefined;
+  AccountDetails: {data: InstitutionConnection};
+  AllTransactions: {
+    itemId?: string;
+    accountId?: string;
+    institutionName?: string;
+    useMockData?: boolean;
+    isImporting?: boolean;
+    importProgress?: {
+      current: number;
+      total: number;
+    };
+  };
 };
 
 export type StackNavigation = StackNavigationProp<RootStackParamList>;
@@ -103,7 +146,7 @@ export type DrawerNavigation = DrawerNavigationProp<RootDrawerParamList>;
 export type DrawerProps = DrawerScreenProps<RootDrawerParamList>;
 const Drawer = createDrawerNavigator<RootDrawerParamList>();
 
-function Root() {
+function Root({initialRouteName}: {initialRouteName?: keyof RootDrawerParamList}) {
   return (
     <Drawer.Navigator
       drawerContent={(props: DrawerContentComponentProps) => (
@@ -114,7 +157,7 @@ function Root() {
         ...TransitionPresets.SlideFromRightIOS,
         headerShown: false,
       }}
-      initialRouteName={'Start'}>
+      initialRouteName={initialRouteName ?? 'Start'}>
       <Drawer.Screen name="Start" component={StartScreen} />
       <Drawer.Screen name="Login" component={LoginScreen} />
       <Drawer.Screen name="Welcome" component={WelcomeScreen} />
@@ -124,21 +167,39 @@ function Root() {
 
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Savings" component={Savings} />
-      <Drawer.Screen name="Bills" component={BillScreen} />
-      <Drawer.Screen name="AddBill" component={AddBills} />
-      <Drawer.Screen name="Reporting" component={Reporting} />
+      <Drawer.Screen name="Bills" component={BillsScreen} />
+      <Drawer.Screen name="AddBill" component={AddBillsScreen} />
+      <Drawer.Screen name="Reporting" component={ReportingScreen} />
       <Drawer.Screen name="MyProfile" component={MyProfile} />
-      <Drawer.Screen name="Debt" component={DebtManagement} />
-      <Drawer.Screen name="AddDebt" component={AddDebt} />
+
+      <Drawer.Screen name="Debt" component={DebtManagementScreen} />
+      <Drawer.Screen name="AddDebt" component={AddDebtScreen} />
+      <Drawer.Screen name="DebtMilestone" component={DebtMilestoneScreen} />
+      <Drawer.Screen name="PayoffSimulator" component={PayoffSimulatorScreen} />
+      <Drawer.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
+      <Drawer.Screen
+        name="StrategyRecommendations"
+        component={StrategyRecommendationsScreen}
+      />
+      <Drawer.Screen name="DebtProgress" component={DebtProgressScreen} />
+
       <Drawer.Screen name="GoalDetails" component={GoalDetails} />
       <Drawer.Screen name="Expenses" component={ExpensesScreen} />
       <Drawer.Screen name="Budget" component={BudgetTrackingScreen} />
+      <Drawer.Screen name="BudgetHistory" component={BudgetHistoryScreen} />
       <Drawer.Screen name="Notifications" component={NotificationScreen} />
+
+      {/* Banking Screen */}
+      <Drawer.Screen name="BankAccounts" component={BankAccountsScreen} />
+      <Drawer.Screen name="AccountDetails" component={AccountDetailsScreen} />
+      <Drawer.Screen name="AllTransactions" component={AllTransactionsScreen} />
+      {/* <Drawer.Screen name="PlaidSuccess" component={PlaidSuccessScreen} />
+      <Drawer.Screen name="PlaidError" component={PlaidErrorScreen} /> */}
     </Drawer.Navigator>
   );
 }
 
-function RootStack() {
+function RootStack({initialRouteName}: {initialRouteName?: keyof RootDrawerParamList}) {
   return (
     <>
       <Stack.Navigator
@@ -147,7 +208,9 @@ function RootStack() {
           headerShown: false,
         }}
         initialRouteName={'Root'}>
-        <Stack.Screen name="Root" component={Root} />
+        <Stack.Screen name="Root">
+          {props => <Root initialRouteName={initialRouteName} {...props} />}
+        </Stack.Screen>
       </Stack.Navigator>
     </>
   );
@@ -167,7 +230,9 @@ type NotifyData = {
 } | null;
 
 const trackScreenView = (navigationState: NavigationState | undefined) => {
-  if (!navigationState) return;
+  if (!navigationState) {
+    return;
+  }
 
   try {
     const currentRoute = navigationState.routes[navigationState.index];
@@ -200,7 +265,7 @@ export default function App() {
   const dispatch = useDispatch();
   const [isNotify, setIsNotify] = React.useState(false);
   const [navigateTo, setNavigateTo] = React.useState<string>('');
-  const [dataLoading, setDataLoading] = React.useState<boolean>(false);
+  const [dataLoading, setDataLoading] = React.useState<boolean>(true); // Start as true to wait for data load
   const [notifyData, setNotifyData] = React.useState<NotifyData | null>(null);
 
   const navigationRef: any = React.createRef();
@@ -270,7 +335,7 @@ export default function App() {
     }
 
     let tokenData = await registerFCMToken();
-    console.log('FCM TOKEN =>', tokenData);
+    // console.log('FCM TOKEN =>', tokenData);
 
     const deviceId = await getUniqueId();
     const formData = {
@@ -322,7 +387,7 @@ export default function App() {
         };
 
         store.setUnreadNotification({
-          id: remoteMessage?.data?.reminderId,
+          id: String(remoteMessage?.data?.reminderId ?? ''),
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -366,7 +431,7 @@ export default function App() {
           },
         };
         store.setUnreadNotification({
-          id: remoteMessage?.data?.reminderId,
+          id: String(remoteMessage?.data?.reminderId ?? ''),
           title: remoteMessage.notification.title,
           body: remoteMessage.notification.body,
           data: remoteMessage?.data,
@@ -393,7 +458,9 @@ export default function App() {
     });
 
     notifee.onForegroundEvent(async ({type, detail}) => {
-      if (!detail?.notification) return;
+      if (!detail?.notification) {
+        return;
+      }
 
       const {notification} = detail;
       const isSnoozeable = notification?.data?.isSnoozeable === 'true';
@@ -406,7 +473,6 @@ export default function App() {
           break;
 
         case EventType.PRESS:
-          // Track notification clicked event
           try {
             const notificationId = String(
               notification?.data?.reminderId ||
@@ -464,6 +530,54 @@ export default function App() {
     await notifee.cancelNotification(notification?.id || reminderId);
     notifee.decrementBadgeCount(1);
   }
+  const isUserLoggedIn = !!loginReducer.userDetails?.success;
+  const getInitialRoute = () => {
+    if (dataLoading) {
+      return undefined;
+    }
+    if (isUserLoggedIn) {
+      if (
+        loginReducer.userDetails?.newUser ||
+        !loginReducer.userDetails?.emailVerified
+      ) {
+        return 'SetupBudget';
+      }
+      return 'Home';
+    }
+    return 'Start';
+  };
+  const initialRouteName = getInitialRoute();
+  React.useEffect(() => {
+    if (!dataLoading && navigationRef.current?.isReady()) {
+      const targetRoute = getInitialRoute();
+      const state = navigationRef.current?.getState();
+      const drawerState = state?.routes?.[0]?.state;
+      const currentDrawerRoute =
+        drawerState?.routes?.[drawerState?.index || 0]?.name;
+
+      if (
+        !initialRouteName ||
+        (currentDrawerRoute !== targetRoute && targetRoute)
+      ) {
+        setTimeout(() => {
+          if (navigationRef.current?.isReady() && targetRoute) {
+            navigationRef.current?.reset({
+              index: 0,
+              routes: [
+                {
+                  name: 'Root',
+                  state: {
+                    routes: [{name: targetRoute as any}],
+                    index: 0,
+                  },
+                },
+              ],
+            });
+          }
+        }, 150);
+      }
+    }
+  }, [dataLoading, isUserLoggedIn, loginReducer.userDetails]);
 
   return (
     <NavigationContainer
@@ -476,7 +590,23 @@ export default function App() {
         BootSplash.hide({fade: true});
         trackScreenView(navigationRef.current?.getRootState());
       }}>
-      <RootStack />
+      {dataLoading ? (
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: '#002C38',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+          <ActivityIndicator size="large" color="#88E1FA" />
+        </View>
+      ) : (
+        <BiometricAuthGuard
+          isUserLoggedIn={isUserLoggedIn}
+          dataLoading={dataLoading}>
+          <RootStack initialRouteName={initialRouteName || 'Start'} />
+        </BiometricAuthGuard>
+      )}
 
       {notifyData !== null ? (
         <ModalBottomSheet
@@ -515,7 +645,6 @@ export default function App() {
               setNotifyData(null);
             }}
             onCancel={() => {
-              // Track cancel action
               try {
                 const notificationId = `notif_${Date.now()}`;
                 (analyticsService as any).logEvent('notification_dismissed', {
@@ -530,7 +659,6 @@ export default function App() {
               setNotifyData(null);
             }}
             onPress={() => {
-              // Track notification sheet press
               try {
                 const notificationId = `notif_${Date.now()}`;
                 (analyticsService as any).logEvent(

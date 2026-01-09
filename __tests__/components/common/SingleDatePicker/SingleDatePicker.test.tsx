@@ -19,7 +19,7 @@ jest.mock('react-native-calendar-picker', () => {
   );
 });
 
-let hookDir = require('../../../../source/hooks')
+let hookDir = require('../../../../source/hooks');
 jest.mock( hookDir, () => ({
   useTheme: () => ({
     Colors: {
@@ -39,13 +39,13 @@ jest.mock( hookDir, () => ({
 }));
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 
 describe('SingleDatePicker Component', () => {
@@ -66,7 +66,7 @@ describe('SingleDatePicker Component', () => {
 
   it('renders correctly with given props', () => {
     const { getByText, getByRole, getByTestId } = wrapper(
-    <SingleDatePicker testID='single-date-picker' {...defaultProps} />);
+    <SingleDatePicker testID="single-date-picker" {...defaultProps} />);
     expect(getByTestId('single-date-picker')).toBeTruthy();
     expect(getByTestId('apply-button')).toBeTruthy();
   });

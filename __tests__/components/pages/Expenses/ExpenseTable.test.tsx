@@ -1,13 +1,13 @@
-import React from "react";
-import { fireEvent, render } from "@testing-library/react-native";
-import { ExpenseTable } from "../../../../source/components/pages/Expenses";
-import { BudgetTableProps } from "../../../../source/components/pages/Expenses/ExpenseTable";
-import { createMockStore } from "../../../__mocks__/mockStore";
-import { Provider } from "react-redux";
+import React from 'react';
+import { fireEvent, render } from '@testing-library/react-native';
+import { ExpenseTable } from '../../../../source/components/pages/Expenses';
+import { BudgetTableProps } from '../../../../source/components/pages/Expenses/ExpenseTable';
+import { createMockStore } from '../../../__mocks__/mockStore';
+import { Provider } from 'react-redux';
 
 
-const mockSetSelectedCategory = jest.fn()
-const mockSetSelectedRange = jest.fn()
+const mockSetSelectedCategory = jest.fn();
+const mockSetSelectedRange = jest.fn();
 
 const defaultProps: BudgetTableProps = {
   expenseCategories: ['Food', 'Travel'],
@@ -20,13 +20,13 @@ const defaultProps: BudgetTableProps = {
 };
 
 const wrapper = (children:React.ReactNode) =>{
-    const store = createMockStore()
+    const store = createMockStore();
     return render(
         <Provider store={store}>
             {children}
         </Provider>
-    )
-}
+    );
+};
 
 describe('ExpenseTable', ()=>{
 
@@ -42,7 +42,7 @@ describe('ExpenseTable', ()=>{
         // Table content
         expect(getByTestId('table-cell-0-0')).toHaveTextContent('2025-01-01');
         expect(getByTestId('table-cell-0-1')).toHaveTextContent('Food');
-        expect(getByTestId('table-cell-0-2')).toHaveTextContent('500');   
+        expect(getByTestId('table-cell-0-2')).toHaveTextContent('500');
     });
 
     it('renders loading skeletons when getSummaryTableLoading is true', ()=>{
@@ -50,42 +50,42 @@ describe('ExpenseTable', ()=>{
             <ExpenseTable {...defaultProps} getSummaryTableLoading={true} />
         );
 
-        const skeletonLoader1 = getByTestId('customizable-skeleton-1-0')
-        expect(skeletonLoader1).toBeTruthy()
+        const skeletonLoader1 = getByTestId('customizable-skeleton-1-0');
+        expect(skeletonLoader1).toBeTruthy();
 
-        const skeletonLoader2 = getByTestId('customizable-skeleton-2-0')
-        expect(skeletonLoader2).toBeTruthy()
+        const skeletonLoader2 = getByTestId('customizable-skeleton-2-0');
+        expect(skeletonLoader2).toBeTruthy();
 
-        const tableSkeleton = getByTestId('table-skeleton')
-        expect(tableSkeleton).toBeTruthy()
+        const tableSkeleton = getByTestId('table-skeleton');
+        expect(tableSkeleton).toBeTruthy();
     });
 
-    it("calls setSelectedCategory when a new category is selected", ()=>{
+    it('calls setSelectedCategory when a new category is selected', ()=>{
         const setSelectedCategory = jest.fn();
         const { getByTestId } = wrapper(
-            <ExpenseTable 
-                {...defaultProps} 
+            <ExpenseTable
+                {...defaultProps}
                 setSelectedCategory={setSelectedCategory}
             />
-        )
+        );
 
         fireEvent(getByTestId('category-dropdown'), 'onChange', { value:'Travel' });
         expect(setSelectedCategory).toHaveBeenCalledWith('Travel');
     });
 
-    it("calls setSelectedRange when a new range is selected", ()=>{
+    it('calls setSelectedRange when a new range is selected', ()=>{
         const setSelectedRange = jest.fn();
         const { getByTestId } = wrapper(
             <ExpenseTable {...defaultProps} setSelectedRange={setSelectedRange} />
         );
 
         fireEvent(getByTestId('month-dropdown'), 'onChange', { value:'1Year'});
-        expect(setSelectedRange).toHaveBeenCalledWith('1Year')
+        expect(setSelectedRange).toHaveBeenCalledWith('1Year');
     });
 
     it('does not render anything if expenseCategories is empty', ()=>{
-        const { getByTestId, queryByTestId } = wrapper(<ExpenseTable {...defaultProps} expenseCategories={[]} />)
-        
+        const { getByTestId, queryByTestId } = wrapper(<ExpenseTable {...defaultProps} expenseCategories={[]} />);
+
         expect(getByTestId('expense-table')).toBeTruthy();
         expect(queryByTestId('section-heading')).toBeNull();
         expect(queryByTestId('category-dropdown')).toBeNull();
@@ -93,4 +93,4 @@ describe('ExpenseTable', ()=>{
         expect(queryByTestId('expense-history-table')).toBeNull();
     });
 
-})
+});

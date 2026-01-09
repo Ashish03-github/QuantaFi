@@ -23,7 +23,7 @@ const stylesFn = (
 ) =>
   StyleSheet.create({
     content: {
-      paddingHorizontal: isPlatformIos() ? 16 : 0
+      paddingHorizontal: isPlatformIos() ? 16 : 0,
     },
     logo: {
       height: 40,
@@ -64,20 +64,20 @@ const stylesFn = (
       marginHorizontal:moderateScale(3),
       paddingVertical: moderateScale(5),
       paddingHorizontal: moderateScale(16),
-      marginTop:verticalScale(10)
+      marginTop:verticalScale(10),
     },
     smallButtonIos:{
-      width:scale(SCREEN_WIDTH*0.4),
+      width:scale(SCREEN_WIDTH * 0.4),
       borderRadius:scale(30),
       height:scale(30),
       marginHorizontal:moderateScale(3),
-      marginTop:verticalScale(10)
+      marginTop:verticalScale(10),
     },
     bottomBtn: {
       ...Layout.alignItemSelfCenter,
       marginTop: verticalScale(10),
     },
-    
+
   });
 
 export default usePreAuthStyles;

@@ -12,8 +12,8 @@ const useToast = () => {
       position: 'top',
       // hideStatusBar: true,
       backgroundColor:
-        type === 'success' ? Colors.backgroundColor2 : type === "warning" ? Colors.orange : Colors.red,
-      color: type === "warning" ? Colors.black : Colors.white,
+        type === 'success' ? Colors.backgroundColor2 : type === 'warning' ? Colors.orange : Colors.red,
+      color: type === 'warning' ? Colors.black : Colors.white,
       titleStyle: {
         ...Fonts.font600,
         ...Fonts.defaultFontSize,

@@ -91,10 +91,10 @@
 
 //   it('renders correctly with header images and texts', () => {
 //     const { getByTestId } = wrapper(
-//       <ImageCarousel 
-//         testID='image-caousel' 
-//         headerImages={headerImages} 
-//         headerTexts={headerTexts} 
+//       <ImageCarousel
+//         testID='image-caousel'
+//         headerImages={headerImages}
+//         headerTexts={headerTexts}
 //       />
 //     );
 
@@ -131,13 +131,13 @@ jest.mock('react-native-reanimated', () =>
 );
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 
 // Sample images and header texts
@@ -172,7 +172,7 @@ describe('ImageCarousel Component', () => {
   });
 
   // it('renders text and triggers button onPress', () => {
-    
+
   //   const {queryAllByTestId, getByTestId} = wrapper(
   //     <ImageCarousel headerImages={mockImages} headerTexts={mockHeaderTexts} />,
   //   );

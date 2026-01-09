@@ -23,7 +23,7 @@ const stylesFn = (
   StyleSheet.create({
     container: {
       paddingHorizontal: scale(16),
-      paddingVertical:verticalScale(10)
+      paddingVertical:verticalScale(10),
     },
     heading: {
       ...Fonts.font600,
@@ -89,26 +89,26 @@ const stylesFn = (
       paddingVertical:scale(14),
       marginTop:verticalScale(20),
       borderRadius:scale(100),
-      backgroundColor:Colors.primaryColor
+      backgroundColor:Colors.primaryColor,
     },
     cancelNotification:{
       width:scale(120),
       paddingVertical:scale(15),
       borderRadius:scale(100),
-      backgroundColor:Colors.lightRed
+      backgroundColor:Colors.lightRed,
     },
     snoozeReminder:{
       paddingVertical:scale(14),
       marginTop:verticalScale(20),
       borderRadius:scale(100),
-      backgroundColor:Colors.primaryColor
+      backgroundColor:Colors.primaryColor,
     },
     cancelNotificationText:{
       ...Fonts.sz14,
       ...Fonts.font500,
-      color: Colors.black
+      color: Colors.black,
     },
-    cancelButtonText: {color: Colors.darkGrey, ...Fonts.sz12,},
+    cancelButtonText: {color: Colors.darkGrey, ...Fonts.sz12},
     rowTextBox: {
       ...Layout.row,
       ...Layout.alignItemsCenter,
@@ -127,7 +127,7 @@ const stylesFn = (
     },
     closeBtn:{
       marginTop:verticalScale(18),
-    }
+    },
   });
 
 export default useBottomSheetStyles;

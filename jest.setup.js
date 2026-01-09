@@ -56,6 +56,27 @@ jest.mock('@react-native-firebase/app', () => ({
   },
 }));
 
+jest.mock('@react-native-firebase/analytics', () => ({
+  __esModule: true,
+  default: () => ({
+    logEvent: jest.fn(),
+    setAnalyticsCollectionEnabled: jest.fn(),
+    setUserId: jest.fn(),
+    setUserProperties: jest.fn(),
+    setUserProperty: jest.fn(),
+  }),
+}));
+
+jest.mock('@react-native-firebase/crashlytics', () => ({
+  __esModule: true,
+  default: () => ({
+    log: jest.fn(),
+    recordError: jest.fn(),
+    setAttribute: jest.fn(),
+    setUserId: jest.fn(),
+  }),
+}));
+
 jest.mock('@react-native-firebase/messaging', () => () => ({
   hasPermission: jest.fn(() => Promise.resolve(true)),
   requestPermission: jest.fn(() => Promise.resolve(true)),
@@ -126,9 +147,9 @@ jest.mock('@react-native-firebase/auth', () => ({
 jest.mock('@react-native-google-signin/google-signin', () => ({
   GoogleSignin: {
     configure:jest.fn().mockResolvedValue({
-      webClientId: "123456",
-      iosClientId: "123456",
-      forceCodeForRefreshToken: true
+      webClientId: '123456',
+      iosClientId: '123456',
+      forceCodeForRefreshToken: true,
     }),
     hasPlayServices: jest.fn().mockResolvedValue(true),
     signIn: jest.fn().mockResolvedValue({

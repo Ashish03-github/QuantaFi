@@ -20,6 +20,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+
+	<!-- Add Plaid redirect scheme -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -32,11 +34,39 @@
 				<string>com.googleusercontent.apps.739922298425-l0okil2grdcjp7fa4elockg43kkabgkp</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>plaid</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>quantafi</string>
+			</array>
+		</dict>
 	</array>
+
+	<!-- Face ID permission commented out - using fingerprint only -->
+	<!-- <key>NSFaceIDUsageDescription</key>
+	<string>This app uses Face ID for secure authentication.</string> -->
+
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+
+	<!-- Allow Plaid & bank redirects -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>plaid</string>
+		<string>chase</string>
+		<string>bankofamerica</string>
+	</array>
+
+	<!-- Optional: Plaid camera permission -->
+	<key>NSCameraUsageDescription</key>
+	<string>Camera access is required for verifying information during Plaid linking.</string>
+
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -52,10 +82,13 @@
 			</dict>
 		</dict>
 	</dict>
+
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>QuantaFI would like to use your current location to share location based contextual content eg. local weather, marine weather, fishing reports, fish counts and to give you the best experience possible.</string>
+
 	<key>UIAppFonts</key>
 	<array>
+		<!-- your existing fonts -->
 		<string>Poppins-Black.ttf</string>
 		<string>Poppins-Bold.ttf</string>
 		<string>Poppins-ExtraBold.ttf</string>
@@ -89,25 +122,32 @@
 		<string>Zocial.ttf</string>
 		<string>Fontisto.ttf</string>
 	</array>
+
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+
 	<key>UILaunchStoryboardName</key>
 	<string>BootSplash</string>
+
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>arm64</string>
 	</array>
+
 	<key>UIRequiresFullScreen</key>
 	<true/>
+
 	<key>UIStatusBarStyle</key>
 	<string></string>
+
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
@@ -115,7 +155,11 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-6560495237687019~8757149650</string>
 </dict>
 </plist>

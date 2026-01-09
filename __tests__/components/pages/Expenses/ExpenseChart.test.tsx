@@ -1,10 +1,10 @@
-import React from "react";
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
-import { ExpenseChart } from "../../../../source/components/pages/Expenses";
-import { ExpenseChartProps } from "../../../../source/components/pages/Expenses/ExpenseChart";
-import { createMockStore } from "../../../__mocks__/mockStore";
-import { Provider } from "react-redux";
-import { Animated } from "react-native";
+import React from 'react';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { ExpenseChart } from '../../../../source/components/pages/Expenses';
+import { ExpenseChartProps } from '../../../../source/components/pages/Expenses/ExpenseChart';
+import { createMockStore } from '../../../__mocks__/mockStore';
+import { Provider } from 'react-redux';
+import { Animated } from 'react-native';
 
 
 jest.mock('react-native-gifted-charts', () => {
@@ -32,18 +32,18 @@ const mockChartData = {
 };
 
 const wrapper = (children:React.ReactNode) =>{
-    const store = createMockStore()
+    const store = createMockStore();
     return render(
         <Provider store={store}>
             {children}
         </Provider>
-    )
-}
+    );
+};
 
 describe('ExpenseChart', ()=>{
 
-    it("renders loading state with skeletons", ()=>{
-        const { getByTestId } = wrapper (
+    it('renders loading state with skeletons', ()=>{
+        const { getByTestId } = wrapper(
             <ExpenseChart
                 chartData={mockChartData}
                 getChartDataLoading={true}
@@ -51,12 +51,12 @@ describe('ExpenseChart', ()=>{
             />
         );
 
-        expect(getByTestId('dropdown-skeleton')).toBeTruthy()
+        expect(getByTestId('dropdown-skeleton')).toBeTruthy();
         expect(getByTestId('budget-chart-skeleton')).toBeTruthy();
     });
 
     it('renders the chart with data', ()=> {
-        const { getByTestId, queryByTestId } = wrapper (
+        const { getByTestId, queryByTestId } = wrapper(
             <ExpenseChart
                 chartData={mockChartData}
                 getChartDataLoading={false}
@@ -71,7 +71,7 @@ describe('ExpenseChart', ()=>{
     });
 
     it('renders legends correctly', ()=>{
-        const { getByTestId } = wrapper (
+        const { getByTestId } = wrapper(
             <ExpenseChart
                 chartData={mockChartData}
                 getChartDataLoading={false}
@@ -84,7 +84,7 @@ describe('ExpenseChart', ()=>{
     });
 
     it('updates date filter on dropdown change', async () => {
-        const { getByTestId, getByText } = wrapper (
+        const { getByTestId, getByText } = wrapper(
             <ExpenseChart
                 chartData={mockChartData}
                 getChartDataLoading={false}
@@ -93,7 +93,7 @@ describe('ExpenseChart', ()=>{
         );
 
         // Find dropdown
-        const dropdown = getByTestId('month-dropdown')
+        const dropdown = getByTestId('month-dropdown');
         // Open dropdown by press
         fireEvent.press(dropdown);
         // find the option from dropdown list
@@ -101,11 +101,11 @@ describe('ExpenseChart', ()=>{
         // select the desired option from dropdown list
         fireEvent.press(getByText('Last 6 months'));
 
-        expect(mockSetFilterDates).toHaveBeenCalled()
+        expect(mockSetFilterDates).toHaveBeenCalled();
     });
 
     it('does not render anything if no chart data', ()=>{
-        const { queryByTestId } = wrapper (
+        const { queryByTestId } = wrapper(
             <ExpenseChart
                 chartData={[]}
                 getChartDataLoading={false}
@@ -113,6 +113,6 @@ describe('ExpenseChart', ()=>{
             />
         );
 
-        expect(queryByTestId('expense-chart-section')).toBeNull()
+        expect(queryByTestId('expense-chart-section')).toBeNull();
     });
-})
+});

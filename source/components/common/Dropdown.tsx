@@ -12,11 +12,11 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {useTheme} from '../../hooks';
 import {ThemeColors, ThemeFonts, ThemeLayout} from '../../theme/theme.type';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { fontScale, scale, verticalScale } from '../../theme/scale';
-import { isPlatformIos } from '../../utils/helper';
+import {fontScale, scale, verticalScale} from '../../theme/scale';
+import {isPlatformIos} from '../../utils/helper';
 
 type DropdownProps = PropsWithChildren<{
-  testID?:string;
+  testID?: string;
   data: any[];
   value: string;
   error?: string;
@@ -55,15 +55,16 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
   }, [props.value]);
 
   const handleFocus = () => {
-    setTempValue(null); // Prevent jump to selected value
+    setTempValue(null);
 
     setTimeout(() => {
-      // Scroll to top
       if (dropdownRef.current && dropdownRef.current?.flatListRef) {
-        dropdownRef.current.flatListRef.scrollToOffset({offset: 0, animated: false});
+        dropdownRef.current.flatListRef.scrollToOffset({
+          offset: 0,
+          animated: false,
+        });
       }
 
-      // Restore value
       setTempValue(props.value);
     }, 500);
 
@@ -74,9 +75,13 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
     <View style={[styles.dropdownContainer, props.containerStyle]}>
       <View style={[styles.container, props.style]}>
         <View
-          style={props.isSpecialDropdown ? styles.customIconRowContainerStyle : {}}>
+          style={
+            props.isSpecialDropdown ? styles.customIconRowContainerStyle : {}
+          }>
           <View
-            style={props.isSpecialDropdown ? styles.dropdownContainerWidth : {}}>
+            style={
+              props.isSpecialDropdown ? styles.dropdownContainerWidth : {}
+            }>
             {props.label && (
               <Text
                 style={[
@@ -97,7 +102,6 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                 {width: 100},
                 props.dropDownStyle,
               ]}
-              dropdownPosition={props.dropdownPosition}
               placeholderStyle={[
                 styles.placeholderStyle,
                 props.placeholderTextStyle,
@@ -106,25 +110,29 @@ const DropdownComponent: React.FC<DropdownProps> = props => {
                 styles.selectedTextStyle,
                 props.selectedTextStyle,
               ]}
-              itemTextStyle={[styles.selectedTextStyle2, {fontSize: fontScale(12)}]}
-              activeColor={Colors.backgroundColor}
-              itemContainerStyle={[{}, props.itemContainerStyle]}
-              inputSearchStyle={styles.inputSearchStyle}
-              showsVerticalScrollIndicator={false}
-              iconStyle={styles.iconStyle}
-              data={props.data}
+              itemTextStyle={[
+                styles.selectedTextStyle2,
+                {fontSize: fontScale(12)},
+              ]}
               search={false}
-              searchPlaceholder="Search..."
               maxHeight={400}
               labelField="label"
+              data={props.data}
               valueField="value"
-              placeholder={props.placeholder}
               value={tempValue}
               onFocus={handleFocus}
               onBlur={props.onBlur}
               onChange={props.onChange}
+              iconStyle={styles.iconStyle}
+              searchPlaceholder="Search..."
+              placeholder={props.placeholder}
+              showsVerticalScrollIndicator={false}
+              activeColor={Colors.backgroundColor}
               renderLeftIcon={props.renderLeftIcon}
               renderRightIcon={props.renderRightIcon}
+              dropdownPosition={props.dropdownPosition}
+              inputSearchStyle={styles.inputSearchStyle}
+              itemContainerStyle={[{}, props.itemContainerStyle]}
             />
           </View>
 
@@ -210,13 +218,13 @@ const stylesFn = (
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
       color: Colors.white,
-      overflow:'hidden'
+      overflow: 'hidden',
     },
     selectedTextStyle2: {
       ...Fonts.font500,
       ...Fonts.defaultFontSize,
       color: Colors.lightGrey,
-      overflow:'hidden'
+      overflow: 'hidden',
     },
     iconStyle: {
       width: scale(20),

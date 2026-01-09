@@ -43,17 +43,7 @@ export interface ISaveBudgetRes {
   success: boolean;
   message: string;
 }
-export interface ICategoriesRes {
-  categories: string[];
-  success: boolean;
-  message: string;
-}
-
-export interface IPaymentCategoriesRes {
-  success: boolean;
-  paymentMethods: string[];
-  message: string;
-}
+// ICategoriesRes and IPaymentCategoriesRes moved to modules/Bills/types/index.ts
 
 export interface IBillDetails {
   name: string;
@@ -154,51 +144,7 @@ export interface IChartDataRes {
     };
   };
 }
-export interface IExpense {
-  amount: number;
-  category: string;
-  date: string;
-  isCustomCategory: boolean;
-  source: string;
-  userId: string;
-  __v: number;
-  _id: string;
-}
-export interface IGetExpensesRes {
-  categories: {amount: number; category: string}[];
-  expenses: IExpense[];
-  period: string;
-  message: string;
-  success: boolean;
-  totalExpenses: number;
-}
-export interface ISaveExpensesReq {
-  category: string;
-  amount: string;
-  date: string;
-}
-
-export interface HExpense {
-  _id: string;
-  userId: string;
-  amount: number;
-  category: string;
-  date: string;
-  isCustomCategory: boolean;
-  source: string;
-  linkedId?: string; // Optional since "Groceries" doesn't have it
-  __v: number;
-  monthYear: string;
-}
-
-export interface IFilteredExpensesResponse {
-  success: boolean;
-  message: string;
-  startDate: string;
-  endDate: string;
-  totalExpenses: number;
-  expenses: HExpense[];
-}
+// Expenses types moved to modules/Expenses/types/index.ts
 
 // const data = {
 //   success: true,
@@ -224,57 +170,7 @@ export interface IFilteredExpensesResponse {
 //   ],
 // };
 
-export interface IBills {
-  _id: string;
-  user?: string;
-  name: string;
-  amount?: any;
-  dueDate: string;
-  recurrence?: string;
-  category?: string;
-  paymentMethod?: string;
-  notes?: string;
-  status?: string;
-  createdAt?: string;
-  daysBefore?: string;
-  timeOfDay?: string;
-  type?: string;
-  __v?: number;
-}
-
-export interface IAllBillsRes {
-  success: boolean;
-  message: string;
-  totalBills: number;
-  totalPages: number;
-  currentPage: number;
-  limit: number;
-  sortBy: string;
-  order: 'asc' | 'desc';
-  upcomingBills: IBills[];
-}
-
-export interface IPastBill {
-  _id: string;
-  user: string;
-  name: string;
-  amount: number;
-  dueDate: string;
-  recurrence: string;
-  category: string;
-  paymentMethod: string;
-  notes: string;
-  status: string;
-  createdAt: string;
-  __v: number;
-}
-
-export interface IPastBillsRes {
-  success: boolean;
-  count: number;
-  message: string;
-  pastBills: IBills[];
-}
+// IBills, IAllBillsRes, IPastBill, IPastBillsRes moved to modules/Bills/types/index.ts
 
 // Saving Screen Props
 export interface IActiveGoals {
@@ -326,84 +222,7 @@ export interface ISaveGoalsRes {
   };
 }
 
-// Debt Management
-export interface Debt {
-  _id: string;
-  name: string;
-  initialAmount: number;
-  interestRate: number;
-  minimumPayment: number;
-  status: string;
-  dueDate: string;
-  createdAt: string;
-  updatedAt: string;
-  user: string;
-  timeOfDay:string;
-  daysBefore:string;
-  __v: number;
-}
-
-export interface DebtsByIdResponse {
-  success: boolean;
-  message: string;
-  strategy: string;
-  debt: Debt;
-}
-
-export interface DebtsResponse {
-  success: boolean;
-  message: string;
-  warning?:string
-  strategy: string;
-  debt: Debt[];
-}
-
-export interface DebtMethod {
-  totalInterestPaid: string;
-}
-
-export interface DebtSummary {
-  totalRemainingDebt: string;
-  estimatedDebtFreeTime: string;
-  totalInterestSaved: string;
-  methods: {
-    snowball: DebtMethod;
-    avalanche: DebtMethod;
-  };
-}
-
-export interface DebtSummaryResponse {
-  success: boolean;
-  message: string;
-  summary: DebtSummary;
-}
-
-export interface DebtComparisonResponse {
-  success: boolean;
-  message: string;
-  totalRemainingDebt: string;
-  snowballMethod: DebtMethodInfo;
-  avalancheMethod: DebtMethodInfo;
-}
-
-export interface DebtMethodInfo {
-  totalInterestPaid: string;
-  estimatedTimeToDebtFree: string;
-  totalInterestSaved: string;
-}
-
-export interface PaymentSchedule {
-  debtName: string;
-  interest: string;
-  month: string;
-  principal: string;
-}
-
-export interface PaymentScheduleResponse {
-  success: boolean;
-  message: string;
-  schedule: PaymentSchedule[];
-}
+// Debt Management types moved to modules/Debt/types/index.ts
 
 interface DatasetConfig {
   color: string;
@@ -420,26 +239,7 @@ interface Dataset {
   label: string;
   values: DatasetValue[];
 }
-export interface DebtProgressDataset {
-  label: string;
-  data: number[];
-  datasets: Dataset[];
-  borderColor: string;
-  backgroundColor: string;
-  tension: number;
-}
-export interface DebtProgressResponse {
-  success: boolean;
-  message: string;
-  labels: string[];
-  xAxisData: string[];
-  // datasets: Dataset[];
-  datasets: {
-    config: {circleColor: string; color: string};
-    label: string;
-    values?: Array<number | LineValue>;
-  }[];
-}
+// DebtProgressDataset and DebtProgressResponse moved to modules/Debt/types/index.ts
 
 // Profile
 export interface UserProfileResponse {
@@ -457,6 +257,7 @@ export interface UserProfile {
   phoneNumber: string;
   password: string;
   notificationMethods: string[];
+  securityMethods?: string[];
 }
 export interface IUser {
   _id: string;
@@ -472,89 +273,15 @@ export interface INotificationPreferenceResponse {
   user: IUser;
 }
 
-// Reporting
-export interface BudgetTrendResponse {
+export interface ISecurityPreferenceResponse {
   success: boolean;
   message: string;
-  xAxisData: string[];
-  datasets: BudgetDataset[];
+  user: IUser;
 }
 
-export interface BudgetDataset {
-  label: string;
-  values: number[];
-  config: BudgetDatasetConfig;
-}
+// Reporting types moved to modules/Reporting/types/index.ts
 
-export interface BudgetDatasetConfig {
-  borderColor?: string;
-  backgroundColor?: string;
-  fill?: boolean;
-  tension?: number;
-  pointRadius?: number;
-  pointHoverRadius?: number;
-  [key: string]: any; // optional catch-all for any other config keys
-}
-
-export interface ExpenseDataItem {
-  month: string;
-  budgeted: number;
-  spent: number;
-}
-
-export interface ChartDataset {
-  label: string;
-  data: number[];
-  backgroundColor?: string;
-  borderColor?: string;
-  fill?: boolean;
-  [key: string]: any; // To allow other chart.js dataset props
-}
-
-export interface ChartConfig {
-  datasets: ChartDataset[];
-  xAxisData: string[];
-}
-
-// export interface CategoryExpenseResponse {
-//   category: string;
-//   chartConfig: ChartConfig;
-//   message: string;
-//   success: boolean;
-//   data: ExpenseDataItem[];
-// }
-
-export interface CategoryExpense {
-  value: number;
-  frontColor: string;
-  spacing?: number;
-  label?: string;
-}
-
-export interface CategoryExpenseResponse {
-  success: boolean;
-  message: string;
-  category: string;
-  data: CategoryExpense[];
-}
-
-export interface MonthlySummary {
-  month: string;
-  savings: string; // e.g. "$0.00"
-  remainingBudget: string; // e.g. "$-3332.00"
-}
-
-export interface ReportingSummaryResponse {
-  success: boolean;
-  message: string;
-  summary: MonthlySummary[];
-}
-
-export interface ExpenseCategoriesResponse {
-  success: boolean;
-  message: string;
-  categories: string[];
-}
+// ExpenseCategoriesResponse moved to modules/Expenses/types/index.ts
 
 // Dashboard Screen
 
@@ -579,67 +306,15 @@ export interface MonthlyBudgetData {
 
 export interface MonthlyBudgetResponse {
   success: boolean;
+  message?: string;
   data: MonthlyBudgetData[];
 }
 
-export interface RecentExpense {
-  _id: string;
-  userId: string;
-  amount: number;
-  category: string;
-  date: string; // ISO string format
-  isCustomCategory: boolean;
-  source: string;
-  __v: number;
-}
+// RecentExpense and RecentExpensesResponse moved to modules/Expenses/types/index.ts
 
-export interface RecentExpensesResponse {
-  success: boolean;
-  message: string;
-  expenses: RecentExpense[];
-}
+// NextUpcomingBill and NextUpcomingBillResponse moved to modules/Bills/types/index.ts
 
-export interface NextUpcomingBill {
-  _id: string;
-  user: string;
-  name: string;
-  amount: number;
-  dueDate: string;
-  recurrence: string;
-  category: string;
-  paymentMethod: string;
-  notes: string;
-  status: string;
-  createdAt: string;
-  __v: number;
-}
-
-export interface NextUpcomingBillResponse {
-  success: boolean;
-  message: string;
-  count: number;
-  upcomingBills: NextUpcomingBill[];
-}
-
-export interface DebtRepaymentMethod {
-  totalInterestPaid: string; // e.g., "$41282.97"
-}
-
-export interface DebtStatus {
-  totalRemainingDebt: string;
-  estimatedDebtFreeTime: string;
-  methods: {
-    snowball: DebtRepaymentMethod;
-    avalanche: DebtRepaymentMethod;
-  };
-  totalInterestSaved: string;
-}
-
-export interface DebtStatusResponse {
-  success: boolean;
-  message: string;
-  summary: DebtStatus;
-}
+// DebtRepaymentMethod, DebtStatus, and DebtStatusResponse moved to modules/Debt/types/index.ts
 
 export interface CategoryExpenditure {
   category: string;

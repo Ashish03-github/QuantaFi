@@ -13,7 +13,7 @@ jest.mock('react-native-charts-wrapper', () => ({
 }));
 
 // Mock useTheme hook
-let hookDir = require('../../../../source/hooks')
+let hookDir = require('../../../../source/hooks');
 jest.mock( hookDir, () => ({
   useTheme: () => ({
     Colors: {
@@ -31,13 +31,13 @@ jest.mock( hookDir, () => ({
 }));
 
 const reduxWrapper = (comonent:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {comonent}
     </Provider>
-  )
-}
+  );
+};
 
 describe('Chart Component', () => {
   const mockProps: ChartProps = {

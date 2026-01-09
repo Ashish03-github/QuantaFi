@@ -9,7 +9,7 @@ import { BASE_URL } from '../theme/variables';
 import { logoutUser } from '../redux/reducers/login/index.action';
 import { signOut } from '../utils/helper';
 import useToast from './useToast';
-import CrashReporter from '../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../utils/crashlytics/CrashReporter';
 
 // Global flag to prevent multiple 401 toasts
 let isTokenExpired = false;
@@ -36,7 +36,7 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
   const dispatch = useDispatch();
   const { userDetails } = useSelector(loginSliceValue);
   const loggedInUser = useSelector(loggedInUserSliceValue);
-  const { showToast } = useToast()
+  const { showToast } = useToast();
   const [loading, setLoading] = useState(false);
   const [reachable, setReachable] = useState(true);
 
@@ -83,6 +83,8 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
         },
       };
 
+      // console.log("CONFIG =>", config)
+
       try {
         const response = await axios(config);
         return {
@@ -102,23 +104,16 @@ export default function ({ url, method = 'POST', useTimeZone = false }: Props) {
           method: config.method,
           status: error.response?.status,
           reason: error,
-          userId: loggedInUser.user?.userProfile._id || "",
-          email: loggedInUser.user?.userProfile.email || "",
+          userId: loggedInUser.user?.userProfile._id || '',
+          email: loggedInUser.user?.userProfile.email || '',
         });
 
         if (error.response?.status === 401 && !isTokenExpired) {
-          // Set flag to prevent multiple toasts
           isTokenExpired = true;
-
-          // Show toast only once
-          showToast('error', 'Your session has expired. Please log in again.')
-
-          // Perform logout operations
-          await signOut()
+          showToast('error', 'Your session has expired. Please log in again.');
+          await signOut();
           dispatch(logoutUser());
           dispatch(resetLoggedInData());
-
-          // Reset flag after a delay to allow for future login attempts
           setTimeout(() => {
             isTokenExpired = false;
           }, 5000);

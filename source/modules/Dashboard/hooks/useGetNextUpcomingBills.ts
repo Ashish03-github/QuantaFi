@@ -8,7 +8,7 @@ const useGetNextUpcomingBills = () => {
     const [comingBill, setComingBill] = React.useState<NextUpcomingBill[]>([]);
 
     const { loading: isComingBillLoading, makeApiCall } = useApi({
-        url: `/auth/bills/next-upcoming`,
+        url: '/auth/bills/next-upcoming',
         method: 'GET',
     });
 
@@ -18,7 +18,7 @@ const useGetNextUpcomingBills = () => {
         const { response, error } = await makeApiCall<undefined, NextUpcomingBillResponse>();
 
         if (response?.success) {
-            setComingBill(response.upcomingBills)
+            setComingBill(response.upcomingBills);
         }
 
         if (!response?.success && response?.message) {
@@ -39,8 +39,8 @@ const useGetNextUpcomingBills = () => {
     return {
         comingBill,
         isComingBillLoading,
-        getNextUpcomingBill
+        getNextUpcomingBill,
     };
 };
 
-export default useGetNextUpcomingBills
+export default useGetNextUpcomingBills;

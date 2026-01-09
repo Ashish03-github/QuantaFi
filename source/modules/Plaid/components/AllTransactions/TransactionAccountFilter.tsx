@@ -1,0 +1,149 @@
+import React, {useMemo} from 'react';
+import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
+import {useTheme} from '../../../../hooks';
+import {scale, verticalScale} from '../../../../theme/scale';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
+import DropdownComponent from '../../../../components/common/Dropdown';
+import {InstitutionAccountWithBalance} from '../../types';
+
+interface TransactionAccountFilterProps {
+  itemId?: string;
+  accounts: InstitutionAccountWithBalance[];
+  selectedAccountId: string;
+  onAccountChange: (accountId: string) => void;
+  isLoadingAccounts?: boolean;
+}
+
+const TransactionAccountFilter: React.FC<TransactionAccountFilterProps> = ({
+  itemId,
+  accounts,
+  selectedAccountId,
+  onAccountChange,
+  isLoadingAccounts,
+}) => {
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  const accountOptions = useMemo(() => {
+    const allOption = {
+      label: 'All Accounts',
+      value: 'all',
+    };
+
+    const accountsList = accounts.map(account => {
+      const truncatedName =
+        account.name.length > 20
+          ? `${account.name.substring(0, 14)}...`
+          : account.name;
+      return {
+        label: `${truncatedName}`,
+        value: account.accountId,
+      };
+    });
+
+    return [allOption, ...accountsList];
+  }, [accounts]);
+
+  const handleDropdownChange = (item: {label: string; value: string}) => {
+    if (item.value === 'all') {
+      onAccountChange('');
+    } else {
+      onAccountChange(item.value);
+    }
+  };
+
+  const currentValue = selectedAccountId || 'all';
+  if (isLoadingAccounts) {
+    return (
+      <View style={[styles.dropdown, {flexDirection: 'row', gap: scale(8)}]}>
+        <ActivityIndicator size="small" color={Colors.primaryColor} />
+        <Text style={styles.loadingText}>Loading accounts...</Text>
+      </View>
+    );
+  }
+
+  if (!accounts || accounts.length === 0) {
+    return null;
+  }
+
+  return (
+    <View style={styles.container}>
+      <DropdownComponent
+        value={currentValue}
+        data={accountOptions}
+        style={styles.dropdown}
+        placeholder="Select account"
+        onChange={handleDropdownChange}
+        dropDownStyle={styles.dropdownMenu}
+        selectedTextStyle={styles.selectedText}
+        containerStyle={styles.dropdownContainer}
+        placeholderTextStyle={styles.placeholderText}
+      />
+    </View>
+  );
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    container: {},
+    label: {
+      ...Fonts.sz12,
+      ...Fonts.font600,
+      color: Colors.white,
+      textAlign: 'right',
+      marginBottom: verticalScale(8),
+    },
+    dropdownContainer: {
+      width: scale(150),
+    },
+    dropdown: {
+      backgroundColor: Colors.backgroundColor,
+      borderWidth: 0.6,
+      borderColor: Colors.white,
+      borderRadius: scale(30),
+      paddingHorizontal: scale(10),
+      paddingVertical: verticalScale(5),
+    },
+    dropdownMenu: {
+      width: scale(130),
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(6),
+    },
+    placeholderText: {
+      ...Fonts.sz10,
+      ...Fonts.font500,
+      color: Colors.lightGrey,
+    },
+    selectedText: {
+      ...Fonts.sz10,
+      ...Fonts.font500,
+      color: Colors.white,
+    },
+    loadingContainer: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      gap: scale(8),
+      paddingVertical: verticalScale(8),
+      paddingHorizontal: scale(12),
+      backgroundColor: Colors.backgroundColor2,
+      borderRadius: scale(6),
+    },
+    loadingText: {
+      ...Fonts.sz12,
+      ...Fonts.font500,
+      color: Colors.lightGrey,
+    },
+  });
+
+export default TransactionAccountFilter;

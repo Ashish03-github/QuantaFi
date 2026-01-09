@@ -98,8 +98,8 @@ const wrapper  = (childeren:React.ReactNode) =>{
         <Provider store={store}>
             { childeren }
         </Provider>
-    )
-}
+    );
+};
 
 
 describe('ForgotPasswordScreen', () => {

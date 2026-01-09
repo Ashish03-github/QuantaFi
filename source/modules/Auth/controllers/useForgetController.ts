@@ -4,7 +4,7 @@ import { useChangeForgotPassword, useCheckEmail, useResendCode, useVerifyCode } 
 import { DrawerNavigation } from '../../../navigation';
 import { useNavigation } from '@react-navigation/native';
 import { IForgotPasswordState } from '../Index';
-import CrashReporter from '../../../utils/Crashlytics/CrashReporter';
+import CrashReporter from '../../../utils/crashlytics/CrashReporter';
 import { getCrashlytics } from '@react-native-firebase/crashlytics';
 
 const crashlytics = getCrashlytics();
@@ -23,8 +23,18 @@ const useForgetController = () => {
     const { verifyCodeLoading, verifyCode } = useVerifyCode();
     const { changePasswordLoading, changePassword } = useChangeForgotPassword();
 
+    const resetForgotPasswordFlow = React.useCallback(() => {
+        setCurrentStep(1);
+        setState({
+            email: { value: '', error: '' },
+            code: { value: '', error: '' },
+            password: { value: '', error: '' },
+        });
+        CrashReporter.logEvent('Forgot password flow reset');
+    }, []);
+
     const handleVerifyEmail = async () => {
-        CrashReporter.logEvent("Forgot password - email verification started");
+        CrashReporter.logEvent('Forgot password - email verification started');
 
         try {
             if (!validateEmail(state.email.value)) {
@@ -32,7 +42,7 @@ const useForgetController = () => {
                     ...prev,
                     email: { value: prev.email.value, error: 'Please enter valid email address' },
                 }));
-                CrashReporter.logEvent("Invalid email entered for forgot password");
+                CrashReporter.logEvent('Invalid email entered for forgot password');
                 return;
             }
 
@@ -41,20 +51,20 @@ const useForgetController = () => {
                 setCurrentStep(prev => prev + 1);
                 setState(prev => ({ ...prev, code: { value: '', error: '' } }));
 
-                CrashReporter.logEvent("Forgot password - email verified successfully");
+                CrashReporter.logEvent('Forgot password - email verified successfully');
             }
         } catch (err) {
-            CrashReporter.reportApiFailure("checkEmail", err, {
-                screen: "ForgotPassword",
-                reason: "Email verification failed",
-                method: "POST",
-                url: "/auth/forgot-password",
+            CrashReporter.reportApiFailure('checkEmail', err, {
+                screen: 'ForgotPassword',
+                reason: 'Email verification failed',
+                method: 'POST',
+                url: '/auth/forgot-password',
             });
         }
     };
 
     const handleResendEmail = async () => {
-        CrashReporter.logEvent("Forgot password - resend code started");
+        CrashReporter.logEvent('Forgot password - resend code started');
 
         try {
             if (!validateEmail(state.email.value)) {
@@ -62,27 +72,27 @@ const useForgetController = () => {
                     ...prev,
                     email: { value: prev.email.value, error: 'Please enter valid email address' },
                 }));
-                CrashReporter.logEvent("Invalid email entered for resend code");
+                CrashReporter.logEvent('Invalid email entered for resend code');
                 return;
             }
 
             const data = await resendCode({ email: state.email.value });
             if (data?.success) {
                 setState(prev => ({ ...prev, code: { value: '', error: '' } }));
-                CrashReporter.logEvent("Forgot password - resend code success");
+                CrashReporter.logEvent('Forgot password - resend code success');
             }
         } catch (err) {
-            CrashReporter.reportApiFailure("resendCode", err, {
-                screen: "ForgotPassword",
-                reason: "Resend code failed",
-                method: "POST",
-                url: "/auth/resend-otp",
+            CrashReporter.reportApiFailure('resendCode', err, {
+                screen: 'ForgotPassword',
+                reason: 'Resend code failed',
+                method: 'POST',
+                url: '/auth/resend-otp',
             });
         }
     };
 
     const handleVerifyCode = async () => {
-        CrashReporter.logEvent("Forgot password - OTP verification started");
+        CrashReporter.logEvent('Forgot password - OTP verification started');
 
         try {
             if (!validateEmail(state.email.value)) {
@@ -96,7 +106,7 @@ const useForgetController = () => {
                     ...prev,
                     code: { value: prev.code.value, error: 'Please enter valid secure code' },
                 }));
-                CrashReporter.logEvent("Invalid OTP entered for forgot password");
+                CrashReporter.logEvent('Invalid OTP entered for forgot password');
                 return;
             }
 
@@ -105,56 +115,44 @@ const useForgetController = () => {
                 setState(prev => ({ ...prev, code: { value: '', error: '' } }));
                 setCurrentStep(prev => prev + 1);
 
-                CrashReporter.logEvent("Forgot password - OTP verified successfully");
+                CrashReporter.logEvent('Forgot password - OTP verified successfully');
             }
         } catch (err) {
-            CrashReporter.reportApiFailure("verifyCode", err, {
-                screen: "ForgotPassword",
-                reason: "OTP verification failed",
-                method: "POST",
-                url: "/auth/verify-otp",
+            CrashReporter.reportApiFailure('verifyCode', err, {
+                screen: 'ForgotPassword',
+                reason: 'OTP verification failed',
+                method: 'POST',
+                url: '/auth/verify-otp',
             });
         }
     };
 
     const handleChangePassword = async () => {
-        CrashReporter.logEvent("Forgot password - change password attempt started");
+        CrashReporter.logEvent('Forgot password - change password attempt started');
 
         try {
             let hasError = false;
-
-            if (!validateEmail(state.email.value)) {
+            let newState = { ...state };
+            if (!state.email.value || !validateEmail(state.email.value)) {
                 hasError = true;
-                setState(prev => ({
-                    ...prev,
-                    email: { ...prev.email, error: 'Please enter valid email address' },
-                }));
+                newState.email = { ...newState.email, error: 'Please enter valid email address' };
+            } else {
+                newState.email = { ...newState.email, error: '' };
             }
+            newState.code = { ...newState.code, error: '' };
 
-            if (state.code.value.length !== 6) {
+            if (!state.password.value || !validatePassword(state.password.value)) {
                 hasError = true;
-                setState(prev => ({
-                    ...prev,
-                    code: { ...prev.code, error: 'Please enter valid secure code' },
-                }));
+                newState.password = {
+                    ...newState.password,
+                    error:
+                        'Password must be at least 8 characters long and contain a number, special char, lowercase, uppercase.',
+                };
+            } else {
+                newState.password = { ...newState.password, error: '' };
             }
 
-            if (!validatePassword(state.password.value)) {
-                hasError = true;
-                setState(prev => ({
-                    ...prev,
-                    password: {
-                        ...prev.password,
-                        error:
-                            'Password must be at least 8 characters long and contain a number, special char, lowercase, uppercase.',
-                    },
-                }));
-            }
-
-            if (hasError) {
-                CrashReporter.logEvent("Forgot password - validation failed before password reset");
-                return;
-            }
+            setState(newState);
 
             const data = await changePassword({
                 email: state.email.value,
@@ -162,16 +160,33 @@ const useForgetController = () => {
             });
 
             if (data?.success) {
-                CrashReporter.logEvent("Forgot password - password reset success");
+                CrashReporter.logEvent('Forgot password - password reset success');
                 navigation.navigate('Login');
+            } else {
+                if (data?.message) {
+                    setState(prev => ({
+                        ...prev,
+                        password: {
+                            ...prev.password,
+                            error: data.message || 'Failed to reset password',
+                        },
+                    }));
+                }
             }
         } catch (err) {
-            CrashReporter.reportApiFailure("changePassword", err, {
-                screen: "ForgotPassword",
-                reason: "Password reset failed",
-                method: "POST",
-                url: "/auth/reset-password",
+            CrashReporter.reportApiFailure('changePassword', err, {
+                screen: 'ForgotPassword',
+                reason: 'Password reset failed',
+                method: 'PUT',
+                url: '/auth/reset-password',
             });
+            setState(prev => ({
+                ...prev,
+                password: {
+                    ...prev.password,
+                    error: 'An error occurred while resetting password. Please try again.',
+                },
+            }));
         }
     };
 
@@ -184,6 +199,7 @@ const useForgetController = () => {
         handleResendEmail,
         handleVerifyCode,
         handleChangePassword,
+        resetForgotPasswordFlow,
         forgotPasswordLoading,
         resendCodeLoading,
         verifyCodeLoading,

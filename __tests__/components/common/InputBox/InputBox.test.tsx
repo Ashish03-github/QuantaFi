@@ -7,13 +7,13 @@ import { Provider } from 'react-redux';
 
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 describe('InputBox', () => {
   const defaultProps = {
@@ -31,7 +31,7 @@ describe('InputBox', () => {
 
   it('displays info icon when isInfoIconVisible is true', () => {
     const {getByText, getByTestId} = wrapper(
-      <InputBox {...defaultProps} testID='input-label' isInfoIconVisible label="Info Label" />
+      <InputBox {...defaultProps} testID="input-label" isInfoIconVisible label="Info Label" />
     );
     expect(getByTestId('input-label')).toBeTruthy();
   });

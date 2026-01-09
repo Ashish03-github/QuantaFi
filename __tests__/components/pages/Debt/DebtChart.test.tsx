@@ -16,12 +16,12 @@ jest.mock('../../../../source/hooks', () => ({
     Layout: {},
     Fonts:{
         font500:{
-            fontWight:"500"
+            fontWight:'500',
         },
         font600:{
-            fontFamily:"inter"
-        }
-    }
+            fontFamily:'inter',
+        },
+    },
   }),
   useGetExpensesAgainstBudget: () => ({
     getChartDataLoading: false,

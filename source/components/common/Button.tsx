@@ -118,7 +118,7 @@ const stylesFn = (
       height:scale(51),
       borderRadius:scale(20),
       paddingHorizontal:0,
-      paddingVertical:0
+      paddingVertical:0,
   },
     buttonGrad: {
       ...Layout.rowCenter,

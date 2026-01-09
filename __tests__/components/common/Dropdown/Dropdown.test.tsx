@@ -14,13 +14,13 @@ const mockData = [
 ];
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 
 describe('DropdownComponent', () => {
@@ -113,7 +113,7 @@ describe('DropdownComponent', () => {
   });
 
   it('renders custom JSX icon when renderCustomRightIcon is a component', () => {
-    const CustomIcon = () => <Icon testID='custom-jsx-icon' name='plus' size={20}/> ;
+    const CustomIcon = () => <Icon testID="custom-jsx-icon" name="plus" size={20}/>;
 
     const {getByTestId} = wrapper(
       <DropdownComponent

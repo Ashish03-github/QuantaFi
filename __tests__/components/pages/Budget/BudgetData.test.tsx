@@ -1,21 +1,21 @@
-import React from "react";
-import { fireEvent, render } from "@testing-library/react-native";
-import { BudgetData } from "../../../../source/components/pages/BudgetTracking";
-import { ButtonProps } from "react-native";
-import { createMockStore } from "../../../__mocks__/mockStore";
-import { Provider } from "react-redux";
-import { ISaveBudgetRes } from "../../../../source/hooks/index.type";
+import React from 'react';
+import { fireEvent, render } from '@testing-library/react-native';
+import { BudgetData } from '../../../../source/components/pages/BudgetTracking';
+import { ButtonProps } from 'react-native';
+import { createMockStore } from '../../../__mocks__/mockStore';
+import { Provider } from 'react-redux';
+import { ISaveBudgetRes } from '../../../../source/hooks/index.type';
 
 
 const mockButton:ButtonProps[] = [
     {
-        title:"Button1",
-        onPress:jest.fn()
+        title:'Button1',
+        onPress:jest.fn(),
     },
     {
-        title:"Button2",
-        onPress:jest.fn()
-    }
+        title:'Button2',
+        onPress:jest.fn(),
+    },
 ];
 
 const mockCategory = {
@@ -32,17 +32,17 @@ const mockBudgetData: ISaveBudgetRes = {
 };
 
 const wrapper = (childeren:React.ReactNode) =>{
-    const store = createMockStore()
+    const store = createMockStore();
     return render(
         <Provider store={store}>
             { childeren }
         </Provider>
-    )
-}
+    );
+};
 
-describe("BudgetData", ()=>{
+describe('BudgetData', ()=>{
 
-    it("renders loading state correctly", ()=>{
+    it('renders loading state correctly', ()=>{
         const { getByTestId } = wrapper(
             <BudgetData
                 loading={true}
@@ -57,13 +57,13 @@ describe("BudgetData", ()=>{
         expect(getByTestId('heading-text').props.children).toBe('Testing Budget');
     });
 
-    it("renders budget data and responds to button actions", ()=>{
+    it('renders budget data and responds to button actions', ()=>{
         let mockNextBtn = jest.fn();
         let mockPrevBtn = jest.fn();
         let mockAddMoreBtn = jest.fn();
         let mockEditBtn = jest.fn();
         let mockDeleteBtn = jest.fn();
-        
+
         const { getByTestId } = wrapper(
             <BudgetData
                 loading={false}
@@ -107,7 +107,7 @@ describe("BudgetData", ()=>{
 
     });
 
-    it("renders fallback text when no budget data is present", ()=>{
+    it('renders fallback text when no budget data is present', ()=>{
         const { getByTestId } = wrapper(
             <BudgetData
                 headingText="Test Budget"

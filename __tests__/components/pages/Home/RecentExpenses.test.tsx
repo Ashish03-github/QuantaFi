@@ -1,137 +1,137 @@
-import React from "react";
-import { render, waitFor } from "@testing-library/react-native";
-import { RecentExpense } from "../../../../source/hooks/index.type";
-import { createMockStore } from "../../../__mocks__/mockStore";
-import { Provider } from "react-redux";
-import { RecentExpensesSection } from "../../../../source/components/pages/Home";
-import { useGetRecentExpenses } from "../../../../source/hooks";
+import React from 'react';
+import { render, waitFor } from '@testing-library/react-native';
+import { RecentExpense } from '../../../../source/hooks/index.type';
+import { createMockStore } from '../../../__mocks__/mockStore';
+import { Provider } from 'react-redux';
+import { RecentExpensesSection } from '../../../../source/components/pages/Home';
+import { useGetRecentExpenses } from '../../../../source/hooks';
 
 
 // directly mock useGetRecentExpenses
-jest.mock("../../../../source/hooks/useGetRecentExpenses", () => ({
+jest.mock('../../../../source/hooks/useGetRecentExpenses', () => ({
   __esModule: true,
-  default: jest.fn()
+  default: jest.fn(),
 }));
 
 // mock useTheme if used inside useDashboardStyle
-jest.mock("../../../../source/hooks/useTheme", () => ({
+jest.mock('../../../../source/hooks/useTheme', () => ({
   __esModule: true,
   default: () => ({
     Layout: {},
     Fonts: {},
-    Colors: {}
-  })
+    Colors: {},
+  }),
 }));
 
-const mockUseGetRecentSection = useGetRecentExpenses as jest.Mock
+const mockUseGetRecentSection = useGetRecentExpenses as jest.Mock;
 const mockValue:RecentExpense[] = [
     {
-        _id: "1",
-        userId: "1",
+        _id: '1',
+        userId: '1',
         amount: 500,
-        category: "",
-        date: "2025-06-12",
+        category: '',
+        date: '2025-06-12',
         isCustomCategory: true,
-        source: "Manual",
-        __v: 123
+        source: 'Manual',
+        __v: 123,
     },
     {
-        _id: "2",
-        userId: "2",
+        _id: '2',
+        userId: '2',
         amount: 500,
-        category: "",
-        date: "2025-06-12",
+        category: '',
+        date: '2025-06-12',
         isCustomCategory: true,
-        source: "Manual",
-        __v: 123
+        source: 'Manual',
+        __v: 123,
     },
     {
-        _id: "3",
-        userId: "3",
+        _id: '3',
+        userId: '3',
         amount: 500,
-        category: "",
-        date: "2025-06-12",
+        category: '',
+        date: '2025-06-12',
         isCustomCategory: true,
-        source: "Manual",
-        __v: 123
-    }
-]
+        source: 'Manual',
+        __v: 123,
+    },
+];
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
-describe("RecentExpenses",()=>{
+describe('RecentExpenses',()=>{
 
     beforeEach(() => {
         mockUseGetRecentSection.mockReturnValue({
             recentExpenses: mockValue,
-            isRecentExpenseLoading: false
+            isRecentExpenseLoading: false,
         });
     });
 
-    it("should render recent expenses component", async () => {
-        const { getByTestId } = wrapper(<RecentExpensesSection loading={false} />)
+    it('should render recent expenses component', async () => {
+        const { getByTestId } = wrapper(<RecentExpensesSection loading={false} />);
 
         await waitFor(()=>{
             // recent expense section
-            expect(getByTestId('recent-expense-section')).toBeTruthy()
+            expect(getByTestId('recent-expense-section')).toBeTruthy();
 
             // recent section heading
-            const sectionHeading = getByTestId('section-heading')
-            expect(sectionHeading).toBeTruthy()
-            expect(sectionHeading.props.children).toEqual("Recent Expenses")
-        })
+            const sectionHeading = getByTestId('section-heading');
+            expect(sectionHeading).toBeTruthy();
+            expect(sectionHeading.props.children).toEqual('Recent Expenses');
+        });
 
     });
 
-    it("should render no data view", ()=>{
+    it('should render no data view', ()=>{
         mockUseGetRecentSection.mockReturnValue({
             recentExpenses: [],
-            isRecentExpenseLoading: false
+            isRecentExpenseLoading: false,
         });
-        const { getByTestId } = wrapper(<RecentExpensesSection loading={false} />)
+        const { getByTestId } = wrapper(<RecentExpensesSection loading={false} />);
 
         // no data view
-        const noDataView = getByTestId('no-data')
-        expect(noDataView).toBeTruthy()
+        const noDataView = getByTestId('no-data');
+        expect(noDataView).toBeTruthy();
 
         // no data text
-        const noDataText = getByTestId('no-expeses-txt')
-        expect(noDataText).toBeTruthy()
-        expect(noDataText.props.children).toEqual("No recent expenses found.")
-    })
+        const noDataText = getByTestId('no-expeses-txt');
+        expect(noDataText).toBeTruthy();
+        expect(noDataText.props.children).toEqual('No recent expenses found.');
+    });
 
     it('should show skeleton loader when receiving data from api', ()=>{
         mockUseGetRecentSection.mockReturnValue({
             recentExpenses: mockValue,
-            isRecentExpenseLoading: true
+            isRecentExpenseLoading: true,
         });
 
-        const { getByTestId } = wrapper(<RecentExpensesSection loading={true}/>)
-        
-        // skeleton loader
-        const skeletonLoader = getByTestId('skeleton-loader-0')
-        expect(skeletonLoader).toBeTruthy()
-    })
+        const { getByTestId } = wrapper(<RecentExpensesSection loading={true}/>);
 
-    it("should render recent expenses list", async ()=>{
-        const { getByTestId } = wrapper(<RecentExpensesSection loading={false} />) 
+        // skeleton loader
+        const skeletonLoader = getByTestId('skeleton-loader-0');
+        expect(skeletonLoader).toBeTruthy();
+    });
+
+    it('should render recent expenses list', async ()=>{
+        const { getByTestId } = wrapper(<RecentExpensesSection loading={false} />);
 
         await waitFor(()=>{
-            const expense1 = getByTestId('recent-expeses-0')
-            const expense2 = getByTestId('recent-expeses-1')
-            const expense3 = getByTestId('recent-expeses-2')
+            const expense1 = getByTestId('recent-expeses-0');
+            const expense2 = getByTestId('recent-expeses-1');
+            const expense3 = getByTestId('recent-expeses-2');
 
-            expect(expense1).toBeTruthy()
-            expect(expense2).toBeTruthy()
-            expect(expense3).toBeTruthy() 
-        })
-    })
+            expect(expense1).toBeTruthy();
+            expect(expense2).toBeTruthy();
+            expect(expense3).toBeTruthy();
+        });
+    });
 
-})
+});

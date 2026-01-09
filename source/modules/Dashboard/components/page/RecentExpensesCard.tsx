@@ -1,12 +1,9 @@
 import {View, Text} from 'react-native';
 import React from 'react';
-import useDashboardStyle from './useDashboardStyle';
+import useDashboardStyle from '../../styles/useDashboardStyle';
 import {Wrench} from '../../assets';
 import {useTheme} from '../../../../hooks';
-import {
-  RecentExpense,
-  RecentExpensesResponse,
-} from '../../../../hooks/index.type';
+import { RecentExpense } from '../../../Expenses/types';
 
 interface IRecentExpensesCard {
   data: RecentExpense;

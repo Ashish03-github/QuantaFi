@@ -1,9 +1,9 @@
-import React from "react";
-import { fireEvent, render } from "@testing-library/react-native";
-import { ExpensesData } from "../../../../source/components/pages/Expenses";
-import { IExpense } from "../../../../source/hooks/index.type";
-import { createMockStore } from "../../../__mocks__/mockStore";
-import { Provider } from "react-redux";
+import React from 'react';
+import { fireEvent, render } from '@testing-library/react-native';
+import { ExpensesData } from '../../../../source/components/pages/Expenses';
+import { IExpense } from '../../../../source/hooks/index.type';
+import { createMockStore } from '../../../__mocks__/mockStore';
+import { Provider } from 'react-redux';
 
 const mockExpense: IExpense = {
     _id: '1',
@@ -11,7 +11,7 @@ const mockExpense: IExpense = {
     amount: 100,
     date: '2025-06-20',
     isCustomCategory: false,
-    source: "",
+    source: '',
     userId: '12',
     __v: 1,
 };
@@ -37,17 +37,17 @@ const defaultProps = {
 };
 
 const wrapper = (children:React.ReactNode) =>{
-    const store = createMockStore()
+    const store = createMockStore();
     return render(
         <Provider store={store}>
             {children}
         </Provider>
-    )
-}
+    );
+};
 
 describe('ExpensesData', () => {
 
-  
+
   it('renders heading and button', () => {
     const {getByTestId} = wrapper(<ExpensesData {...defaultProps} />);
     expect(getByTestId('expenses-heading')).toBeTruthy();

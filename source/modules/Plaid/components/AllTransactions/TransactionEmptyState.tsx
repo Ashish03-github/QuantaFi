@@ -1,0 +1,79 @@
+import React from 'react';
+import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import {useTheme} from '../../../../hooks';
+import {scale, verticalScale} from '../../../../theme/scale';
+import {
+  ThemeColors,
+  ThemeFonts,
+  ThemeLayout,
+} from '../../../../theme/theme.type';
+
+interface TransactionEmptyStateProps {
+  onImportPress?: () => void;
+}
+
+const TransactionEmptyState: React.FC<TransactionEmptyStateProps> = ({
+  onImportPress,
+}) => {
+  const {Colors, Fonts, Layout} = useTheme();
+  const styles = React.useMemo(
+    () => stylesFn(Colors, Fonts, Layout),
+    [Colors, Fonts, Layout],
+  );
+
+  return (
+    <View style={styles.emptyTransactionsState}>
+      <Text style={styles.emptyTransactionsTitle}>No Transactions Yet</Text>
+      <Text style={styles.emptyTransactionsMessage}>
+        Transactions will appear here once your account syncs
+      </Text>
+    </View>
+  );
+};
+
+const stylesFn = (
+  Colors: ThemeColors,
+  Fonts: ThemeFonts,
+  Layout: ThemeLayout,
+) =>
+  StyleSheet.create({
+    emptyTransactionsState: {
+      paddingVertical: verticalScale(60),
+      ...Layout.alignItemsCenter,
+      ...Layout.justifyContentCenter,
+      borderRadius: scale(20),
+    },
+    emptyTransactionsTitle: {
+      ...Fonts.sz12,
+      ...Fonts.font700,
+      color: Colors.white,
+      letterSpacing: 0.5,
+    },
+    emptyTransactionsMessage: {
+      ...Fonts.sz10,
+      ...Fonts.font400,
+      color: Colors.textGrey,
+      textAlign: 'center',
+      paddingHorizontal: scale(50),
+      letterSpacing: 0.2,
+    },
+    importSuggestButton: {
+      ...Layout.row,
+      ...Layout.alignItemsCenter,
+      backgroundColor: 'rgba(136, 225, 250, 0.1)',
+      paddingHorizontal: scale(20),
+      paddingVertical: verticalScale(10),
+      borderRadius: scale(12),
+      marginTop: verticalScale(20),
+      gap: scale(8),
+      borderWidth: 1,
+      borderColor: Colors.primaryColor,
+    },
+    importSuggestText: {
+      ...Fonts.sz14,
+      ...Fonts.font600,
+      color: Colors.primaryColor,
+    },
+  });
+
+export default TransactionEmptyState;

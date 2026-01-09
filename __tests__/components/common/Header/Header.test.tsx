@@ -13,7 +13,7 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: jest.fn(),
 }));
 
-let iconDir = require('../../../../assets/icons')
+let iconDir = require('../../../../assets/icons');
 jest.mock(iconDir, () => {
   const React = require('react');
   const { Text } = require('react-native');
@@ -28,13 +28,13 @@ jest.mock('../../../../source/zustang/store/useNotificationStore', () => ({
 }));
 
 const wrapper = (component:React.ReactNode) =>{
-  const store = createMockStore()
+  const store = createMockStore();
   return render(
     <Provider store={store}>
         {component}
     </Provider>
-  )
-}
+  );
+};
 
 describe('Header Component', () => {
   const mockNavigate = jest.fn();

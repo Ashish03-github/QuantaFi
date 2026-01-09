@@ -35,7 +35,7 @@ const userSlice = createSlice({
           user_id: userProfile._id,
           email: userProfile.email,
           profile_fetched: true,
-          timestamp: new Date().toISOString()
+          timestamp: new Date().toISOString(),
         });
       }
 
@@ -67,7 +67,7 @@ const userSlice = createSlice({
           user_id: userProfile._id,
           email: userProfile.email,
           from_storage: true,
-          timestamp: new Date().toISOString()
+          timestamp: new Date().toISOString(),
         });
       }
     },
@@ -81,7 +81,7 @@ const userSlice = createSlice({
       // Track user data reset analytics
       analyticsService.logEvent('logout', {
         data_reset: true,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       });
     },
     fail: (state, action: PayloadAction<APIErrorResp>) => {
@@ -94,7 +94,7 @@ const userSlice = createSlice({
       analyticsService.logEvent('login', {
         profile_fetch_failed: true,
         error_message: action.payload.message,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       });
     },
   },

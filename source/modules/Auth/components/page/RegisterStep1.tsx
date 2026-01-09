@@ -11,10 +11,11 @@ import {useNavigation} from '@react-navigation/native';
 import Animated, {SlideOutLeft} from 'react-native-reanimated';
 import {DrawerNavigation} from '../../../../navigation';
 import usePreAuthStyles from './usePreAuthStyles';
-import {useSaveProfileInfo, useTheme, useToast} from '../../../../hooks';
+import {useTheme, useToast} from '../../../../hooks';
+import {useSaveProfileInfo} from '../../../Profile/hooks';
 import {Button, InputBox, SimpleButton} from '../../../../components/common';
 import {EmailIcon, LockIcon} from '../../../../../assets/icons';
-import { IForgotPasswordState } from '.';
+import {IForgotPasswordState} from '.';
 import {
   GoogleSignin,
   isErrorWithCode,
@@ -115,8 +116,12 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       if (fullName) {
         const {givenName, familyName} = fullName;
 
-        if (givenName) firstName = givenName;
-        if (familyName) lastName = familyName;
+        if (givenName) {
+          firstName = givenName;
+        }
+        if (familyName) {
+          lastName = familyName;
+        }
 
         await AsyncStorage.setItem('appleFirstName', firstName);
         await AsyncStorage.setItem('appleLastName', lastName);
@@ -228,9 +233,9 @@ const RegisterStep1: React.FC<RegisterStep1Props> = ({
       </View>
 
       <View style={styles.lineContent}>
-        <View style={styles.line}></View>
+        <View style={styles.line} />
         <Text style={styles.lineText}>OR</Text>
-        <View style={styles.line}></View>
+        <View style={styles.line} />
       </View>
 
       <View style={[styles.lineContent, {marginVertical: 5}]}>

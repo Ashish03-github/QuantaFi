@@ -11,7 +11,6 @@ import {ThemeLayout} from '../../theme/theme.type';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 type ContentLoginProps = PropsWithChildren<{}>;
-
 const ContentLogin: React.FC<ContentLoginProps> = props => {
   const {Colors, Layout} = useTheme();
   const styles = React.useMemo(() => stylesFn(Layout), [Layout]);

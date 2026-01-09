@@ -3,5 +3,12 @@ module.exports = {
     ios: {},
     android: {},
   },
-  assets: ['./assets/fonts/']
+  dependencies: {
+    'react-native-navigation': {
+      platforms: {
+        android: null,
+      },
+    },
+  },
+  assets: ['./assets/fonts/'],
 };

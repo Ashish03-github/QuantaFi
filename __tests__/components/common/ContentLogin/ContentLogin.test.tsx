@@ -36,7 +36,7 @@ describe('ContentLogin', () => {
 
     const {getByTestId, getByText} = render(
       <ContentLogin>
-        <Text testID='content-login'>Login Screen</Text>
+        <Text testID="content-login">Login Screen</Text>
       </ContentLogin>,
     );
 
